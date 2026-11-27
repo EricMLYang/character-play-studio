@@ -376,6 +376,23 @@ export const STORIES = [
       { id: 'end', text: '楊捷睿，生日快樂！爸爸媽媽愛你！' },
     ],
   },
+  {
+    id: 'flyking', title: '人馬機器人大戰怪獸', hero: 'flyking', emoji: '🤖',
+    pages: [
+      { id: 'arena', text: '怪獸和小龍坐在門口。' },
+      { id: 'charge', text: '人馬機器人來了！' },
+      { id: 'duel', all: true, ask: '打＿！', options: [
+        { char: '龍', emoji: '🐉', text: '他打小龍，小龍睡了！' },
+        { char: '獸', emoji: '🐯', text: '怪獸坐好，他飛回去了！' },
+      ] },
+      { id: 'idea', text: '楊捷睿來了，手上有根鳥毛！' },
+      { id: 'tickle', ask: '摸摸＿！', options: [
+        { char: '鼻', emoji: '👃', ok: true, text: '摸摸鼻子，怪獸笑到跳起來！' },
+        { char: '腳', emoji: '🦶', ok: true, text: '摸摸小腳，小龍笑到頭下腳上！' },
+      ] },
+      { id: 'win', text: '怪獸跑了！他們大笑跑過門！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
