@@ -1,0 +1,92 @@
+{
+  "name": "火車衝鋒",
+  "look": "火車衝鋒——紅黑色的火車機器人，頭盔兩側翹著金色小翅膀，黑色眼罩下露出銀白色的臉，兩肩扛著亮金燈的車頭，胸前有一盞鑲金邊的綠燈，握著白色拳頭、踩著紅色大腳掌，是大頭小身體的 Q 版模樣。",
+  "about": "Studio「上傳圖片做新角色」做的綠幕姿勢表（3×3，Codex 照家長上傳的圖畫、豬探長的表對齊畫風；上傳的圖在 media/hero-uploads/，不進 git）。A～F 六張表的九格跟豬探長同一套（C 表也是放大鏡 think、抱胸 doubt）；朝左。比例以 A 表的 idle 身高為準。",
+  "ref": "idle",
+  "sheets": {
+    "A": {
+      "file": "trainmachine-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "angry",
+        "cry",
+        "scared",
+        "smug"
+      ]
+    },
+    "B": {
+      "file": "trainmachine-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "walk",
+        "sneak",
+        "flat",
+        "wait",
+        "back"
+      ]
+    },
+    "C": {
+      "file": "trainmachine-C.png",
+      "poses": [
+        "think",
+        "doubt",
+        "sleep",
+        "eat",
+        "dash",
+        "fall",
+        "wave",
+        "push",
+        "cold"
+      ]
+    },
+    "D": {
+      "file": "trainmachine-D.png",
+      "poses": [
+        "kick",
+        "throw",
+        "pull",
+        "lift",
+        "jump",
+        "hug",
+        "blow",
+        "peek",
+        "flee"
+      ]
+    },
+    "E": {
+      "file": "trainmachine-E.png",
+      "poses": [
+        "sour",
+        "spicy",
+        "stinky",
+        "full",
+        "yawn",
+        "sneeze",
+        "drool",
+        "giggle",
+        "tired"
+      ]
+    },
+    "F": {
+      "file": "trainmachine-F.png",
+      "poses": [
+        "hold",
+        "hungry",
+        "hot",
+        "doze",
+        "know",
+        "stomp",
+        "bow",
+        "duck",
+        "slip"
+      ]
+    }
+  }
+}

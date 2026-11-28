@@ -393,6 +393,24 @@ export const STORIES = [
       { id: 'win', text: '怪獸跑了！他們大笑跑過門！' },
     ],
   },
+  {
+    id: 'clockchase', title: '小偷的肚子會叫', hero: 'trainmachine', emoji: '🚂',
+    pages: [
+      { id: 'theft', text: '小鼠偷了大鐘，抱在肚子前。' },
+      { id: 'partners', text: '人馬機器人跳上火車！' },
+      { id: 'speed', ask: '火車開＿了！', options: [
+        { char: '快', emoji: '🚂', text: '太快了！人馬的頭上有個包子！' },
+        { char: '慢', emoji: '🐢', ok: true, text: '慢慢開。聽！誰的肚子在叫？' },
+      ] },
+      { id: 'ring', text: '大鐘一叫，小鼠就跳！' },
+      { id: 'catch', ask: '看＿接！', options: [
+        { char: '馬', ok: true, emoji: '🐭', text: '人馬抱小鼠，小鼠抱人馬！' },
+        { char: '車', ok: true, emoji: '⏰', text: '火車接到鐘，變大鐘車！' },
+      ] },
+      { id: 'home', text: '小鼠說對不起。鐘回家了，大家睡了。' },
+      { id: 'alarm', text: '大鐘再叫！大家都跳起來！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
