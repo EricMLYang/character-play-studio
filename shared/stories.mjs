@@ -494,6 +494,28 @@ export const STORIES = [
       { id: 'end', text: '大家都去爸爸的角上了！' },
     ],
   },
+  {
+    // 2026-11-30：小豬（hero:pig，豬探長）睡著了，在夢裡什麼都可能發生。選項的字是他字卡看過、複習還不熟的：
+    // 寶、怪（寶箱裡是什麼：金子噴出來把他埋住才往下走；怪獸追著他繞一圈又被吸回箱子）與 老、餓（夢裡的小豬好＿，兩個都要選過：
+    // 鬍子拖到地上、走得比蝸牛還慢；吃雲吃到變成氣球）。醒來的回馬槍：他在咬枕頭（餓），羽毛黏在下巴上像白鬍子（老）。
+    // 夢裡用淡紫粉紅的星空背景、四周有雲，進出夢都是「啵」一團白煙。「鬍、枕、箱、咬、醒、嗎」都不在字庫，所以句子用「那是什麼」「真的老了」。
+    // 變老的小豬、寶箱、金幣山、枕頭是道具圖（props-34）
+    id: 'dream', title: '小豬的夢', hero: 'pig', emoji: '💭',
+    pages: [
+      { id: 'night', text: '夜晚了，小豬睡了。' },
+      { id: 'in', text: '小豬在夢裡。看！那是什麼？' },
+      { id: 'open', ask: '裡面是＿！', options: [
+        { char: '寶', emoji: 'prop:chest-open', text: '是寶！好多好多金子！', ok: true },
+        { char: '怪', emoji: 'prop:nian-roar', text: '是怪獸！小豬快跑！' },
+      ] },
+      { id: 'feel', ask: '夢裡的小豬好＿！', all: true, options: [
+        { char: '老', emoji: 'prop:pig-old', text: '好老！小豬走好慢！' },
+        { char: '餓', emoji: '☁️', text: '好餓！小豬把雲吃了！' },
+      ] },
+      { id: 'wake', text: '早上了。小豬在吃什麼？' },
+      { id: 'end', text: '看！小豬真的老了！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)

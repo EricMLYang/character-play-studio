@@ -1,0 +1,7 @@
+{
+  "about": "第三十四張道具表（2026-11-30，Codex 生圖，洋紅底 3×3）：故事屋「小豬的夢」用的。前五格是夢裡變老的豬探長（同一隻：棕色格紋獵鹿帽、米色風衣）：有一點老（白鬍子到胸口、拄拐杖、笑咪咪）／非常老（白鬍子拖地、小圓眼鏡、駝背、雙手拄拐杖）／同一個老法拄拐杖發抖慢慢走／手放耳邊「蛤？」／被自己的鬍子絆倒趴在地上（拐杖飛在上面），五張同一個比例可以 swap。再加一個關著的寶箱、同一個寶箱打開滿出金幣寶石（冒金光）、一大堆金幣小山、一個白色大枕頭。清單在 scripts/sheets/props-34.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-34.png",
+  "key": "#FF00FF",
+  "props": ["pig-old1", "pig-old", "pig-old-walk", "pig-old-huh", "pig-old-trip", "chest", "chest-open", "gold-pile", "pillow"],
+  "together": [["pig-old1", "pig-old", "pig-old-walk", "pig-old-huh", "pig-old-trip"], ["chest", "chest-open"]]
+}
