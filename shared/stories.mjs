@@ -411,6 +411,24 @@ export const STORIES = [
       { id: 'alarm', text: '大鐘再叫！大家都跳起來！' },
     ],
   },
+  {
+    id: 'eggorder', title: '一個蛋來吃餅', hero: 'flyking', emoji: '🥚',
+    pages: [
+      { id: 'knock', text: '一早，一個蛋在門口跳。' },
+      { id: 'order', text: '蛋說，我要一個餅！' },
+      { id: 'toss', ask: '用＿力！', options: [
+        { char: '大', emoji: '💪', text: '餅飛上天，回來變帽子！' },
+        { char: '小', emoji: '🍳', ok: true, text: '小力一丟，火車接到餅！' },
+      ] },
+      { id: 'pass', text: '火車說，人馬，你來接！' },
+      { id: 'catch', ask: '用＿接！', options: [
+        { char: '手', emoji: '✋', ok: true, text: '人馬用手接，餅在手上跳！' },
+        { char: '嘴', emoji: '👄', ok: true, text: '人馬用嘴接，好大一個餅臉！' },
+      ] },
+      { id: 'serve', text: '給你餅！蛋裡是誰？' },
+      { id: 'chick', text: '小鳥吃了餅，把蛋皮給人馬！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
