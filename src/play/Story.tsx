@@ -11,6 +11,7 @@ import { litIndex, missing, nextBook, shelfOf, yourTurn, type Book } from './sto
 import { Confetti, SubBar, emojiArt } from './ui'
 import { stopAfter, type Stop, type StopGo } from './today'
 import { holdCelebrations } from './hold'
+import { BREAKFAST, BREAKFAST_STORY } from '../../shared/breakfast.mjs'
 
 /**
  * 故事屋：他讀的字，決定故事怎麼演（為什麼做、故事怎麼寫在 shared/stories.mjs）。
@@ -34,7 +35,7 @@ const RATE = 0.85
 const lasts = (text: string) => (voiceDuration(text) ?? 0.28 * [...text].length + 0.5) * 1000
 const PUNCT = /[。！？，]/
 
-export default function Story({ library, progress, path, onWalk, onPick, onBack, onSticker, onDone, onRead }: {
+export default function Story({ library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onRead }: {
   library: CharEntry[]
   progress: Progress
   /** 今天的路：讀完一本就給「下一站」按鈕 */
@@ -43,6 +44,7 @@ export default function Story({ library, progress, path, onWalk, onPick, onBack,
   /** 打開一個字的字卡（還沒認識、擋住故事的那幾個字） */
   onPick: (char: string) => void
   onBack: () => void
+  onBreakfast: () => void
   /** 看到一種結果（一張貼紙） */
   onSticker: (story: string, beat: string) => void
   /** 讀完一遍 */
@@ -198,6 +200,7 @@ export default function Story({ library, progress, path, onWalk, onPick, onBack,
     line(STORY_FIXED.storyDone)
     if (fresh.length) line(STORY_FIXED.storyNewSticker)
     line(missing(book) ? STORY_FIXED.storyUnseen : STORY_FIXED.storyAll)
+    if (book.story.id === BREAKFAST_STORY) line(BREAKFAST.invite)
     const { stopDone: done, nextStop: next } = walk.current
     if (done && next) line(next.say)
   }, [step])
@@ -270,6 +273,9 @@ export default function Story({ library, progress, path, onWalk, onPick, onBack,
           </div>
           <p className="story-done-note">{left ? `還有 ${left} 張貼紙沒找到：再讀一次，選別的字！` : '這本的貼紙全部找到了！'}</p>
           <div className="story-actions">
+            {tale.id === BREAKFAST_STORY && (
+              <button className="story-btn go" onClick={() => { tap(); clear(); stopSpeech(); onBreakfast() }}>🥞 怪獸早餐店 →</button>
+            )}
             <button className={'story-btn' + (left ? ' go' : '')} onClick={() => begin(book)}>🔁 再讀一次</button>
             {stopDone && nextStop
               ? <button className="story-btn go" onClick={() => { tap(); clear(); stopSpeech(); onWalk(nextStop.go) }}>下一站：{nextStop.icon} {nextStop.title} →</button>

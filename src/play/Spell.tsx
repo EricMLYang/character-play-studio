@@ -4,9 +4,11 @@ import { preloadVoice, say, sayAll, stopSpeech, voiceDuration } from '../lib/aud
 import { cheer, ladder, stroke as strokeTone, tap } from '../lib/sfx'
 import { taiwanDay } from '../../shared/domain.mjs'
 import { COMBOS, SPELLS, SPELL_FIXED } from '../../shared/spells.mjs'
+import { SUN_SPELL_LINES } from '../../shared/sun-spell.mjs'
 import { FIXED_LINES, LINES } from '../../shared/voice-lines.mjs'
 import { RADICAL_FIXED, familyOf } from '../../shared/radicals.mjs'
 import Strokes, { loadChar } from './Strokes'
+import SunSpell from './SunSpell'
 import Conjure, { inkBox } from './Conjure'
 import Buddy, { useReaction, type ReactionState } from './Buddy'
 import { partnersAt, type Partner } from './partners'
@@ -58,7 +60,7 @@ type Phase = 'choose' | 'ask' | 'write' | 'conjure' | 'thanks' | 'fuse' | 'fused
 /** 變出來的東西；blind＝那個字是沒偷看寫出來的（架子上戴一顆星） */
 type Made = { char: string; emoji: string; blind?: boolean }
 
-export default function Spell({ library, progress, stars, want, focus, path, onWalk, onTraced, onFused, onBack }: {
+export default function Spell({ library, progress, stars, want, focus, path, onWalk, onTraced, onFused, onBack, onTown }: {
   library: CharEntry[]
   progress: Progress
   stars: number
@@ -71,11 +73,14 @@ export default function Spell({ library, progress, stars, want, focus, path, onW
   /** 合體合出一個詞（記下來，魔法世界裡一直住著它） */
   onFused?: (word: string) => void
   onBack: () => void
+  onTown?: () => void
 }) {
   const [round, setRound] = useState(0)
   /** 他自己挑的下一個（結算時「我想變別的」）：下一輪從這個字開始 */
   const [wantNext, setWantNext] = useState<string | undefined>(undefined)
   const [picker, setPicker] = useState(false)
+  const [sunMission, setSunMission] = useState(false)
+  const sunPlaying = useRef(false)
   /** 結算時預告的下一輪（「再變三個」按鈕上露出來的那三個）：按下去就是它們，不重挑 */
   const ahead = useRef<Round | null>(null)
   // 一輪：三個願望；後兩個湊得成一個詞的話最後合體（wishes.ts 的 pickRound）
@@ -290,7 +295,7 @@ export default function Spell({ library, progress, stars, want, focus, path, onW
     const lines = [SPELL_FIXED.done, SPELL_FIXED.world, ...(more ? [SPELL_FIXED.more] : [])]
     speak(lines)
     const said = lines.reduce((t, l) => t + lasts(l) + 160, 0)
-    later(() => holdCelebrations(false), said + 600)
+    later(() => { if (!sunPlaying.current) holdCelebrations(false) }, said + 600)
     if (more) later(() => setInvite(true), said - lasts(SPELL_FIXED.more))
   }
 
@@ -312,10 +317,31 @@ export default function Spell({ library, progress, stars, want, focus, path, onW
     setRound((r) => r + 1)
   }
 
+  // 番外暫停在原本的選字或結算畫面，回來時接著同一輪。
+  const openSun = () => {
+    if (picking.current) return
+    tap()
+    voice.current?.()
+    sunPlaying.current = true
+    holdCelebrations(true)
+    setSunMission(true)
+  }
+  const closeSun = () => {
+    tap()
+    stopSpeech()
+    sunPlaying.current = false
+    setSunMission(false)
+    if (phase === 'done') holdCelebrations(false)
+  }
+  const sunEntry = library.some((e) => e.char === '日') && (
+    <button className="spell-sun-entry" onClick={openSun}>☀️ {SUN_SPELL_LINES.title}</button>
+  )
+  if (sunMission) return <SunSpell onTraced={onTraced} onBack={closeSun} onTown={onTown} />
+
   if (!wishes.length) {
     return (
       <div className="spell">
-        <SubBar title="🪄 魔法筆" onBack={onBack} />
+        <SubBar title="🪄 魔法筆" onBack={onBack} stat={sunEntry || undefined} />
         <p className="spell-empty">先去看幾個字，魔法筆才知道要變什麼！</p>
       </div>
     )
@@ -353,8 +379,11 @@ export default function Spell({ library, progress, stars, want, focus, path, onW
       {/* 背景就是他的魔法世界：每變出一個東西，演完就掉進它住的地方（done 的時候換成正中間那一個大的） */}
       {phase !== 'done' && <World dwellers={world} fresh={made.map((m) => m.char)} hide={hidden} backdrop />}
       <SubBar title="🪄 魔法筆" onBack={onBack}
-        stat={<span className="spell-steps" aria-label={`變出 ${made.length} 個了，一共 ${wishes.length} 個`}>
-          {wishes.map((w, i) => <span key={w.char} className={i < made.length ? 'spell-on' : i === made.length && phase !== 'done' ? 'spell-now' : ''} />)}
+        stat={<span className="spell-sun-stat">
+          <span className="spell-steps" aria-label={`變出 ${made.length} 個了，一共 ${wishes.length} 個`}>
+            {wishes.map((w, i) => <span key={w.char} className={i < made.length ? 'spell-on' : i === made.length && phase !== 'done' ? 'spell-now' : ''} />)}
+          </span>
+          {(phase === 'choose' || phase === 'done') && sunEntry}
         </span>} />
 
       {phase === 'done' ? (

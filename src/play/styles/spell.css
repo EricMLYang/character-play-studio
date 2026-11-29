@@ -181,3 +181,60 @@
 @media (prefers-reduced-motion: reduce) {
   .spell-is-choose .spell-card:not(.spell-picked), .spell-tada img, .spell-tada b, .spell-tada i, .spell-actions .spell-go:not(.spell-invite) { animation: none; }
 }
+
+/* 「日」番外：先看黑夜裡的兩個角色，再在場景中央寫字。 */
+.spell-sun-entry { padding: 4px 2px; min-height: 44px; font-weight: 900; white-space: nowrap; }
+.spell-sun-stat { display: flex; align-items: center; gap: 10px; }
+.spell-sun { overflow: hidden; color: #fff5df; background: #161a3e; transition: background .8s, color .8s; }
+.spell-sun > header > button { color: #32253c; }
+.spell-sun-rise, .spell-sun-day { background: #fff2b9; color: #32253c; }
+.spell-sun-scene { position: relative; isolation: isolate; overflow: hidden; flex: 1; min-height: 0; margin: 0 clamp(8px, 3vw, 28px); border-radius: 22px;
+  background: linear-gradient(#111634, #25365f 67%, #1d3443 68%); }
+.spell-sun-scene::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .85s .2s;
+  background: linear-gradient(#63bdeb, #fff0ad 67%, #86be68 68%); }
+.spell-sun-rise .spell-sun-scene::before, .spell-sun-day .spell-sun-scene::before { opacity: 1; }
+.spell-sun-moon { position: absolute; width: 6%; aspect-ratio: 1; top: 12%; left: 17%; border-radius: 50%; box-shadow: 7px 5px 0 #ecdfb5; opacity: .8; transition: opacity .4s; }
+.spell-sun-rise .spell-sun-moon, .spell-sun-day .spell-sun-moon { opacity: 0; }
+.spell-sun-sky { width: min(27vh, 43vw); aspect-ratio: 1; position: absolute; top: 6%; left: 50%; translate: -50% 0; z-index: 2; pointer-events: none; }
+.spell-sun-ink { display: block; width: 100%; height: 100%; overflow: visible; animation: spellSunRise .9s cubic-bezier(.25,.8,.2,1) both; }
+.spell-sun-hand { fill: none; stroke: #713b24; stroke-width: 40; stroke-linecap: round; stroke-linejoin: round; animation: spellSunGlow .7s both; }
+.spell-sun-rays { stroke: #ffbc37; stroke-width: 36; stroke-linecap: round; fill: #ffe364; animation: spellSunRays .65s .25s both; }
+@keyframes spellSunRise { to { transform: none; } }
+@keyframes spellSunGlow { from { stroke: #fff3b5; } to { stroke: #713b24; } }
+@keyframes spellSunRays { from { opacity: 0; } to { opacity: 1; } }
+
+.spell-sun-track { position: absolute; inset: auto 0 9%; height: 9%; border-block: 4px solid #855d52; opacity: .6;
+  background: repeating-linear-gradient(90deg, transparent 0 15px, #8e6953 15px 24px, transparent 24px 34px); }
+.spell-sun-train, .spell-sun-horse { position: absolute; bottom: 11%; width: min(26vh, 27%); aspect-ratio: 1; transition: filter .5s; filter: brightness(.63) saturate(.8); }
+.spell-sun-train { left: 8%; animation: spellSunArrival .8s ease-out both; }
+.spell-sun-horse { right: 8%; }
+.spell-sun-train > img, .spell-sun-horse > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.spell-sun-train .spell-sun-food { inset: auto auto 10% -7%; width: 38%; height: 38%; }
+.spell-sun-horse .spell-sun-pan { inset: auto auto 18% 4%; width: 42%; height: 42%; rotate: 160deg; transition: rotate .45s .12s, translate .45s .12s; }
+.spell-sun-rise .spell-sun-train, .spell-sun-rise .spell-sun-horse, .spell-sun-day .spell-sun-train, .spell-sun-day .spell-sun-horse { filter: none; }
+.spell-sun-day .spell-sun-horse .spell-sun-pan { rotate: -15deg; translate: -12% 10%; }
+@keyframes spellSunArrival { from { translate: -100% 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+
+.spell-sun-pad { position: absolute; inset: 0; display: grid; place-items: center; z-index: 3; color: #32253c; }
+.spell-sun-pad .strokes { animation: none; }
+.spell-sun-pad .stroke-canvas { width: min(44vh, 76vw); height: min(44vh, 76vw); background-color: #fffdfa; }
+.spell-sun-pad .stroke-tip, .spell-sun-pad .stroke-dots { padding: 4px 12px; border-radius: 18px; background: #fff5df; }
+.spell-sun-line { align-self: center; padding: 8px 14px; margin: 8px 12px 0; border-radius: 16px; max-width: 520px; text-align: center;
+  color: #35264b; background: #fff9e8; font-size: clamp(16px, 2.7vh, 22px); font-weight: 800; }
+.spell-sun-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; padding: 10px 8px 16px; }
+.spell-sun-actions button { min-height: 44px; }
+
+@media (orientation: portrait) {
+  .spell-sun-stat { gap: 5px; }
+  .spell-sun-train, .spell-sun-horse { width: min(31vw, 22vh); }
+  .spell-sun-sky { top: 14%; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .spell-sun-pad .stroke-canvas { width: min(48vh, 36vw); height: min(48vh, 36vw); }
+  .spell-sun-line { margin-top: 4px; padding: 6px 12px; }
+  .spell-sun-actions { padding: 5px 8px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spell-sun-ink { animation-duration: 1ms; }
+  .spell-sun-hand, .spell-sun-rays, .spell-sun-train { animation: none; }
+}

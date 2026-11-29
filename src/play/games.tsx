@@ -5,6 +5,7 @@ import type { WordGroup } from './words'
 import Town from './Town'
 import Train from './Train'
 import Feed from './Feed'
+import Breakfast from './Breakfast'
 import Puzzle from './Puzzle'
 import Roots from './Roots'
 import Book from './Book'
@@ -91,6 +92,7 @@ export const GAMES: Game[] = [
     subtitle: (p) => { const n = Object.values(p.stories || {}).reduce((sum, s) => sum + Object.keys(s.seen || {}).length, 0); return n ? `${n} 張貼紙` : '你讀的字會演出來' },
     render: (ctx) => (
       <Story library={ctx.library} progress={ctx.progress} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
+        onBreakfast={() => ctx.go('breakfast')}
         onSticker={(story, beat) => ctx.record({ kind: 'story', char: story, beat })}
         onDone={(story) => ctx.record({ kind: 'story', char: story, done: true })}
         onRead={(text, char, ok) => ctx.record({ kind: 'book', char, text, ok })} />
@@ -101,7 +103,7 @@ export const GAMES: Game[] = [
     id: 'spell', icon: '🪄', title: '魔法筆', fresh: true,
     subtitle: (p) => { const n = Object.keys(p.town || {}).length; return n ? `寫過 ${n} 個字` : '寫什麼就變什麼' },
     render: (ctx) => (
-      <Spell library={ctx.library} progress={ctx.progress} stars={ctx.stars} want={ctx.want} focus={ctx.focus} path={ctx.path} onWalk={ctx.walk} onBack={ctx.back}
+      <Spell library={ctx.library} progress={ctx.progress} stars={ctx.stars} want={ctx.want} focus={ctx.focus} path={ctx.path} onWalk={ctx.walk} onBack={ctx.back} onTown={() => ctx.go('town')}
         onTraced={(char, strokes, blind) => ctx.record({ kind: 'trace', char, strokes, ...(blind ? { blind: true } : {}) })}
         onFused={(word) => ctx.record({ kind: 'fuse', char: word })} />
     ),
@@ -122,6 +124,7 @@ export const GAMES: Game[] = [
     // 跳石頭過河與小偵探 2026-10-24 併進來了：夥伴來端菜、第三道是一筆一筆畫的神秘料理
     render: (ctx) => (
       <Feed library={ctx.library} progress={ctx.progress} stars={ctx.stars} onPick={ctx.open} onBack={ctx.back} want={ctx.want}
+        onBreakfast={() => ctx.go('breakfast')}
         onRecall={(char, ok) => ctx.record({ kind: 'recall', char, ok })} path={ctx.path} onWalk={ctx.walk} />
     ),
   },
@@ -169,4 +172,7 @@ export const GAMES: Game[] = [
   },
 ]
 
-export const gameById = (id: string) => GAMES.find((g) => g.id === id)
+/** 早餐店從餵大怪獸和故事結尾進去，不另佔遊戲架一格。 */
+const breakfast = { render: (ctx: GameContext) => <Breakfast onBack={ctx.back} /> }
+
+export const gameById = (id: string) => id === 'breakfast' ? breakfast : GAMES.find((g) => g.id === id)

@@ -9,6 +9,7 @@ import { pickDecoy } from './dishes'
 import { Handwriting } from './Glyphs'
 import { SubBar, hueOf, hueVar } from './ui'
 import { nextPartner, partnersAt, serveNextWith } from './partners'
+import TownActivities from './TownActivities'
 
 /** 長多大看憑記憶寫了幾次（shared/domain.mjs 的 residentLevel）：搬進來是小不點，第五級戴皇冠。 */
 
@@ -73,6 +74,7 @@ export default function Town({ residents, progress, library, hues, stars, onPick
 
       <div className="town-land">
         <div className="town-sky" aria-hidden><span className="town-sun">☀️</span><span className="town-cloud c1">☁️</span><span className="town-cloud c2">☁️</span></div>
+        {people.length > 0 && <TownActivities people={people} watched={progress.watched} library={library} />}
         {people.length ? (
           <div className="town-grid">
             {people.map(({ entry, resident }, i) => {

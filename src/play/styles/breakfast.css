@@ -1,0 +1,33 @@
+/* ---------- 怪獸早餐店 ---------- */
+.feed-breakfast.nav-btn { flex: none; align-self: center; min-height: 44px; padding: 6px 12px; white-space: nowrap; }
+
+.breakfast { height: 100%; display: flex; flex-direction: column; background: #fff1da; }
+.breakfast-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center; gap: clamp(12px, 3vh, 32px); padding: 4px clamp(12px, 3vw, 44px) clamp(16px, 4vh, 44px); }
+.breakfast-frame { container-type: size; display: grid; place-items: center; width: 100%; height: 100%; }
+.breakfast-stage { width: min(100cqw, 100cqh * 16 / 9, 900px); aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: clamp(14px, 3vw, 32px); box-shadow: 0 6px 0 #b17a52, 0 14px 26px rgba(93, 54, 31, .18); }
+.breakfast-stage .anim-stage { display: block; width: 100%; height: 100%; }
+.breakfast-stage .anim-stage text { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; user-select: none; }
+.breakfast-controls { position: relative; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.breakfast-speech { min-height: 48px; padding: 8px 18px; border-radius: 24px; background: #fff; font-size: clamp(17px, 2.5vw, 24px);
+  font-weight: 800; box-shadow: 0 3px 0 rgba(93, 54, 31, .14); }
+.breakfast-choices { display: flex; justify-content: center; gap: clamp(18px, 4vw, 42px); }
+.breakfast-card { display: grid; place-items: center; width: clamp(86px, 20vw, 148px); height: clamp(96px, 23vw, 166px); border-radius: 24px;
+  background: #fff; font-family: var(--kai); font-size: clamp(50px, 12vw, 98px); font-weight: 700;
+  box-shadow: 0 6px 0 rgba(93, 54, 31, .14); }
+.breakfast-card:disabled { opacity: .55; }
+.breakfast-card:active:not(:disabled) { scale: .96; }
+.breakfast-controls .game-actions { flex-wrap: wrap; justify-content: center; }
+.breakfast-controls .nav-btn { min-width: min(35vw, 144px); }
+
+@media (orientation: portrait) {
+  .breakfast-main { grid-template-rows: auto auto; align-content: center; }
+  .breakfast-frame { container-type: inline-size; height: auto; }
+  .breakfast-stage { width: min(100%, 86vh, 900px); }
+}
+
+@media (orientation: landscape) {
+  .breakfast-main { grid-template-columns: minmax(0, 1fr) minmax(205px, 32%); grid-template-rows: minmax(0, 1fr); }
+  .breakfast-card { width: clamp(70px, 12vw, 136px); height: clamp(84px, 14vw, 150px); font-size: clamp(50px, 8vw, 90px); }
+}

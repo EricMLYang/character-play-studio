@@ -18,6 +18,9 @@ import { soundLines } from '../shared/phonetics.mjs'
 import { spellLines } from '../shared/spells.mjs'
 import { storyLines } from '../shared/stories.mjs'
 import { nameLines } from '../shared/names.mjs'
+import { breakfastLines } from '../shared/breakfast.mjs'
+import { SUN_SPELL_LINES } from '../shared/sun-spell.mjs'
+import { TOWN_ACTIVITY_LINES } from '../shared/town-activities.mjs'
 import { zhuyinLines } from '../shared/zhuyin.mjs'
 
 export const VOICE_NAME = process.env.CPS_VOICE && process.env.CPS_VOICE !== 'off' ? process.env.CPS_VOICE : 'Meijia'
@@ -95,7 +98,11 @@ export function syncVoice({ texts, onProgress } = {}) {
   const run = async () => {
     fs.mkdirSync(VOICE, { recursive: true })
     const full = !texts
-    const wanted = full ? voiceTexts(loadCharacters(), [...clipSayTexts(), ...Object.values(FIXED_LINES), ...PARTNER_SERVES, ...radicalLines(), ...bookLines(), ...soundLines(), ...spellLines(), ...storyLines(), ...nameLines(), ...zhuyinLines()]) : [...new Set(texts.filter(Boolean))]
+    const wanted = full ? voiceTexts(loadCharacters(), [
+      ...clipSayTexts(), ...Object.values(FIXED_LINES), ...PARTNER_SERVES, ...radicalLines(), ...bookLines(), ...soundLines(),
+      ...spellLines(), ...storyLines(), ...nameLines(), ...zhuyinLines(), ...breakfastLines(),
+      ...Object.values(SUN_SPELL_LINES), ...Object.values(TOWN_ACTIVITY_LINES),
+    ]) : [...new Set(texts.filter(Boolean))]
     const index = loadVoiceIndex()
     if (index.voice !== VOICE_NAME) index.items = {}
     const items = full ? {} : { ...index.items }

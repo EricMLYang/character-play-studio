@@ -62,7 +62,7 @@ export default function PlayApp() {
   // 走進一個地方響那個地方的小旋律（第一次打開不響：還沒有人碰過畫面，瀏覽器也不讓出聲）
   const arrived = useRef(false)
   useEffect(() => {
-    if (arrived.current) arrive(sceneFor(screen).id)
+    if (arrived.current) arrive(sceneFor(screen === 'breakfast' ? 'feed' : screen).id)
     arrived.current = true
   }, [screen])
   const lastActive = useRef<string | null>(null)
@@ -252,7 +252,7 @@ export default function PlayApp() {
   return (
     <div className="play">
       {/* 底下那片景（stageScenes.ts）；餵大怪獸的天色跟著端菜的夥伴，它自己放一片；魔法筆的背景是他的魔法世界 */}
-      {screen !== 'feed' && screen !== 'spell' && <Stage screen={screen} />}
+      {screen !== 'feed' && screen !== 'spell' && screen !== 'breakfast' && <Stage screen={screen} />}
       <div className="screen" ref={home}>
         {/*
           key 帶上 want：他已經站在這個遊戲裡、從字卡點「去 →」進來的時候，

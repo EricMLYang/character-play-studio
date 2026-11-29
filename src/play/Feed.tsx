@@ -55,7 +55,7 @@ let lastFinale: FinaleId | null = null
 /** 夥伴的天色 → 舞台的天色（舞台的傍晚叫 dusk） */
 const STAGE_SKY: Record<ReturnType<typeof skyFor>, StageSky> = { day: 'day', sunset: 'dusk', snow: 'snow', night: 'night' }
 
-export default function Feed({ library, progress, stars, want, onRecall, onPick, onBack, path, onWalk }: {
+export default function Feed({ library, progress, stars, want, onRecall, onPick, onBack, onBreakfast, path, onWalk }: {
   library: CharEntry[]
   progress: Progress
   /** 總共幾顆星星：決定他收集到哪幾位夥伴，輪流來端菜（partners.ts） */
@@ -66,6 +66,7 @@ export default function Feed({ library, progress, stars, want, onRecall, onPick,
   onRecall: (char: string, ok: boolean) => void
   onPick: (char: string) => void
   onBack: () => void
+  onBreakfast: () => void
   /** 今天的路（today.ts）：吃完看「想起來」這一站做完沒、下一站是哪 */
   path: Stop[]
   onWalk: (go: StopGo) => void
@@ -316,6 +317,7 @@ export default function Feed({ library, progress, stars, want, onRecall, onPick,
           <img className="feed-monster" src="/hero/monster/idle.png" alt="" />
           <p>大怪獸只吃你看過的字。<br />先去看幾個字，再回來餵牠！</p>
           <button className="nav-btn primary" onClick={onBack}>去看字 →</button>
+          <button className="nav-btn" onClick={onBreakfast}>🥞 怪獸早餐店</button>
         </div>
       </div>
     )
@@ -335,6 +337,7 @@ export default function Feed({ library, progress, stars, want, onRecall, onPick,
       <Stage screen="feed" sky={STAGE_SKY[skyFor(waiter)]} />
       <SubBar title="🍽️ 餵大怪獸" stat={`餵了 ${served.length} / ${queue.length} 道`} onBack={onBack} />
       <div className="feed-plates" aria-label={`已經餵了 ${served.length} 道`}>
+        <button className="nav-btn feed-breakfast" onClick={onBreakfast}>🥞 怪獸早餐店</button>
         {queue.map((c, i) => (
           <span key={i} className={'feed-plate' + (i < served.length ? ' done' : '') + (i < served.length && i >= served.length - streakOf(served) ? ' hot' : '') + (queue.indexOf(c) < i ? ' encore' : '')}>
             {i < served.length ? byChar.get(served[i].char)?.emoji || '✨' : ''}
