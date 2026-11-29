@@ -33,6 +33,7 @@
 | props-20 | `tiger` 小老虎四腳站好、得意（朝左） | `tiger-roar` 同一隻張大嘴往左吼（嘴前有聲波線） | `tiger-scared` 同一隻嚇到縮成一團、冒汗 | `goose` 大白鵝抬頭挺胸站好（朝左） | `goose-chase` 同一隻張開翅膀、伸長脖子往左追人 | `goose-peck` 同一隻低頭往左下啄 | `wolf` 大野狼兩腳站著叉腰壞笑 | `wolf-howl` 同一隻仰頭閉眼嚎叫 | `wolf-blow` 同一隻鼓腮幫子往左吹氣（嘴前有白色的風） |
 | props-21 | `table` 木頭方桌（斜上方看、桌上是空的） | `chair` 有椅背的木椅（椅面朝左前） | `window` 關著的白框窗戶（田字四格、淺藍玻璃、有窗台） | `window-open` 同一扇窗戶往外打開（裡面深藍色） | `brick-wall` 紅磚矮牆（正面、上緣平） | `lamp` 亮著的黃燈罩立燈 | `bell` 金黃色大銅鐘（有掛環、鐘錘） | `umbrella` 打開的紅雨傘（直立、木握把） | `noodles` 一大碗拉麵（筷子夾起一撮麵、冒熱氣） |
 | props-31 | `moon-sleep` 月公公（戴藍白條紋睡帽的滿月）睡覺、冒鼻涕泡 | `moon-shock` 同一顆嚇一跳冒汗 | `moon-stuck` 同一顆陷在泥巴裡大哭 | `moon-cry` 同一顆整顆大哭 | `moon-dizzy` 同一顆頭暈（螺旋眼、吐舌頭） | `moon-happy` 同一顆開心大笑 | `bow` 直立的木頭弓（弦在右邊、沒有箭） | `bamboo` 又高又瘦的竹子（頂端幾片竹葉） | `mooncake` 壓花的月餅 |
+| props-32 | `sun-happy` 日公公（金黃色太陽、一圈橘色三角形光芒）開心大笑 | `sun-hot` 同一顆漲紅了臉使勁照（光芒又長又尖） | `sun-shock` 同一顆嚇一跳冒汗 | `cloud-scared` 深灰烏雲嚇壞了（波浪嘴、冒汗） | `cloud-sleep` 同一朵睡著流口水 | `book-tent` 藍色精裝書整本打開倒扣成屋頂（人字形） | `book-soggy` 同一本泡水脹胖、軟塌塌滴水 | `leaf` 一片小綠葉（有葉柄、葉脈） | `puddle` 一攤淺藍水窪（寬扁、有漣漪） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -373,3 +374,11 @@ props-31 要注意（九格清單在 `scripts/sheets/props-31.txt`，2026-11-30 
 - 淡黃色、深色描邊，在淺色與深夜的藍底上都看得清楚；夜景裡加 `tint` 的金色 `drop-shadow` 就像在發光。
 - 場景裡有 `prop:moon-*` 時，`night` 背景不畫自己的月亮（`src/anim/AnimPlayer.tsx` 的 `noMoon`），天上不會有兩個月亮。
 - `bow` 的弦在右邊，要讓弦朝向左邊的人就 `flip`；`bamboo` 很細（竹竿在正中間，竹葉往兩邊張開），從小 `scaleTo` 長大就是竹子一節一節長高。
+
+props-32 要注意（九格清單在 `scripts/sheets/props-32.txt`，2026-11-30 第一次生就用了；給故事屋「下大雨了」）：
+- 日公公三張用 `together` 綁成一組（使勁照的 `sun-hot` 光芒最長、撐滿）：同 size、同 x、同 y 直接 swap，圓臉差不多疊在一起。跟月公公成對，一樣是道具圖、沒有手腳，給 `float`、`pivot: 'center'`，小動作自己寫。
+- 場景裡有 `prop:sun-*` 時，背景不畫自己的太陽（`src/anim/AnimPlayer.tsx` 的 `noSun`）：下雨天一開始就把日公公放成 hidden，天上就沒有太陽，他出場時也不會有兩個。
+- `cloud-scared`、`cloud-sleep` 跟 props-15 的 `cloud-dark` 是同一朵，可是畫得比較暗（灰色 92 對 121）：從 `cloud-dark` swap 過去時加 `tint` `brightness(1.3)` 才對得上（`src/story/scenes/rain.ts` 的 `cs`）。兩張是一組（`together`），同 size 直接 swap。
+- `book-tent` 與 `book-soggy` 一組：倒扣的書泡水以後就 swap 成脹胖的那張再 `scaleTo` 放大；`book-soggy` 底下自帶幾滴水。
+- `leaf` 細長（內容只佔畫布寬 0.56），`puddle` 寬扁（內容從 v 0.59 才開始），size 都寫長邊；水窪放在角色前面一格（畫在腳後面）就是站在水裡。
+- 去背逐張看過（淺色、深藍底各看一次）：太陽的橘色光芒、紅暈、淡藍汗滴、烏雲的淺灰描邊與口水、書的金色花紋與泡爛的書頁、水窪的白色反光都完整，九張都沒有洋紅殘留（逐像素數過，0 個洋紅像素）。

@@ -1,0 +1,7 @@
+{
+  "about": "第三十二張道具表（2026-11-30，Codex 生圖，洋紅底 3×3）：故事屋「下大雨了」用的。前三格是同一顆日公公（金黃色太陽、一圈橘色三角形光芒、整顆是一張臉，沒有手腳）：開心大笑／漲紅了臉使勁照／嚇一跳冒汗，三張同一個比例可以 swap。再加同一朵深灰色烏雲的兩個表情（嚇壞了冒汗、睡著流口水，跟 props-15 的 cloud-dark 是同一朵）、倒扣成屋頂的藍色精裝書與同一本泡水脹胖的樣子、一片小綠葉、一攤水窪。清單在 scripts/sheets/props-32.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-32.png",
+  "key": "#FF00FF",
+  "props": ["sun-happy", "sun-hot", "sun-shock", "cloud-scared", "cloud-sleep", "book-tent", "book-soggy", "leaf", "puddle"],
+  "together": [["sun-happy", "sun-hot", "sun-shock"], ["cloud-scared", "cloud-sleep"], ["book-tent", "book-soggy"]]
+}

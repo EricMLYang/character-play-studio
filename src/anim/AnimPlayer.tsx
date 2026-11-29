@@ -43,7 +43,8 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, art = '3d'
 
   const ticks = useMemo(() => landings(clip), [clip])
   const noWindow = useMemo(() => clip.actors.some((a) => a.emoji.includes('🪟')), [clip])
-  const noSun = useMemo(() => clip.actors.some((a) => /☀|🌞|🌤|🌅/u.test(a.emoji)), [clip])
+  // 日公公（prop:sun-*，故事屋「下大雨了」）也算劇本自己的太陽：下雨天背景不能先掛一顆，他出來時天上也不能有兩個
+  const noSun = useMemo(() => clip.actors.some((a) => /☀|🌞|🌤|🌅|^prop:sun-/u.test(a.emoji)), [clip])
   // 月公公（prop:moon-*，故事屋「月公公下來了」）也算劇本自己的月亮：他掉下來以後天上不能還有一個
   const noMoon = useMemo(() => clip.actors.some((a) => /🌙|🌕|🌛|🌜|🌝|🌚|^prop:moon-/u.test(a.emoji)), [clip])
 

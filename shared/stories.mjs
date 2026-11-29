@@ -450,6 +450,28 @@ export const STORIES = [
       { id: 'night', text: '月公公睡了。他沒有下來！' },
     ],
   },
+  {
+    // 2026-11-30：一朵愛搗蛋的烏雲只對著小兔（hero:bunny，兔子女孩）下雨。選項的字是他字卡看過、複習還不熟的：
+    // 傘、葉、書（給她什麼擋雨：葉太小、書吸水脹胖把她壓扁）與 日、月（叫誰來趕雲：白天曬跑、晚上哄睡，兩種結局）。
+    // 雲撐傘以後縮小鑽到傘下面繼續下——所以要叫人來。日公公是道具圖（props-32，跟月公公成對），月公公是上一本的那一顆。
+    // 「擋、遮、濕、乾（多音）」都不能用，所以句子用「雨打不到他」「都是水」
+    id: 'rain', title: '下大雨了', hero: 'bunny', emoji: '🌧️',
+    pages: [
+      { id: 'play', text: '小兔在外面玩。' },
+      { id: 'rain', text: '雲來了！下大雨了！' },
+      { id: 'wet', text: '小兔都是水！好冷！' },
+      { id: 'cover', ask: '給小兔＿！', options: [
+        { char: '傘', emoji: 'prop:umbrella', text: '有傘了！雨打不到他了！', ok: true },
+        { char: '葉', emoji: 'prop:leaf', text: '葉太小了！只有鼻子不冷！' },
+        { char: '書', emoji: 'prop:book-soggy', text: '書喝了好多水！書好胖！' },
+      ] },
+      { id: 'under', text: '雲也到傘下來了！' },
+      { id: 'call', ask: '叫＿公公來！', options: [
+        { char: '日', emoji: 'prop:sun-happy', text: '日公公來了！雲跑了！', ok: true },
+        { char: '月', emoji: 'prop:moon-sleep', text: '月公公來了，雲睡了！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
