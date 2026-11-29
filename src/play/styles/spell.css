@@ -183,8 +183,33 @@
 }
 
 /* 「日」番外：先看黑夜裡的兩個角色，再在場景中央寫字。 */
-.spell-sun-entry { padding: 4px 2px; min-height: 44px; font-weight: 900; white-space: nowrap; }
-.spell-sun-stat { display: flex; align-items: center; gap: 10px; }
+/* 入口：黑夜裡蓋著被子、冒 z z z 的太陽（跟小鎮睡著的居民同一套被子），不用讀字也看得出「點它、叫醒它」。
+   一律排在既有的流式版面裡，不用絕對座標：選字時在架子那一欄（橫放右邊、直放最底下一排），結算時在標題旁邊，
+   沒有願望時在那句話底下——各占各的位置，蓋不到卡片、夥伴、按鈕。觸控區：iPad 上圓圈 82px、手機 56px（10vmin，夾在 56～84） */
+.spell-sun-entry { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; padding: 4px; border-radius: 20px; transition: scale .08s ease-out; }
+.spell-sun-entry:active { scale: .92; }
+.spell-sun-night { position: relative; display: block; overflow: hidden; width: clamp(56px, 10vmin, 84px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 22% 26%, #fffa 0 1.5px, transparent 2.5px), radial-gradient(circle at 68% 16%, #fff8 0 1.5px, transparent 2.5px), linear-gradient(#111634, #25365f);
+  box-shadow: 0 0 0 4px rgba(255,200,80,.4), 0 5px 0 rgba(0,0,0,.12); animation: spellSunDoze 3.2s ease-in-out infinite; }
+.spell-sun-night b { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: calc(clamp(56px, 10vmin, 84px) * .58); line-height: 1; filter: saturate(.7) brightness(.85); }
+.spell-sun-blanket { position: absolute; left: -8%; right: -8%; bottom: -6%; height: 46%; border-radius: 45% 45% 0 0;
+  background: repeating-linear-gradient(45deg, #9DB7F5 0 7px, #B9CCFA 7px 14px); box-shadow: inset 0 3px 0 rgba(255,255,255,.45);
+  transform-origin: 50% 100%; animation: spellSunBreathe 3.2s ease-in-out infinite; }
+.spell-sun-night i { position: absolute; right: 14%; top: 12%; font: 800 12px/1 var(--ui); font-style: normal; color: #d6deff; opacity: 0; animation: spellSunZzz 2.6s ease-out infinite; }
+.spell-sun-night i:nth-of-type(2) { animation-delay: .9s; font-size: 14px; }
+.spell-sun-night i:nth-of-type(3) { animation-delay: 1.8s; font-size: 16px; }
+.spell-sun-entry small { font-size: 13px; font-weight: 800; color: rgba(46,42,38,.7); white-space: nowrap; }
+@keyframes spellSunDoze { 0%, 100% { rotate: 0deg; } 50% { rotate: -5deg; } }
+@keyframes spellSunBreathe { 50% { transform: scaleY(1.08); } }
+@keyframes spellSunZzz { 0% { opacity: 0; translate: 0 6px; } 25% { opacity: 1; } 100% { opacity: 0; translate: 6px -14px; } }
+/* 選字：架子跟太陽一起占 .spell-main 的第三格（橫放是卡片右邊那一欄，本來只有 0～2 個小東西） */
+.spell-choose-side { justify-self: start; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+/* 結算：標題那一行；擠不下就換行（太陽掉到標題底下），多出來的高度由底下會壓扁的世界讓出來 */
+.spell-done-head { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 16px; flex-shrink: 0; }
+.spell-done-head .spell-sun-entry { flex-direction: row; gap: 8px; }
+/* 沒有願望：那句話和太陽疊成一欄，一起置中 */
+.spell-empty { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 0 20px; text-align: center; }
+.spell-empty p { margin: 0; }
 .spell-sun { overflow: hidden; color: #fff5df; background: #161a3e; transition: background .8s, color .8s; }
 .spell-sun > header > button { color: #32253c; }
 .spell-sun-rise, .spell-sun-day { background: #fff2b9; color: #32253c; }
@@ -225,11 +250,13 @@
 .spell-sun-actions button { min-height: 44px; }
 
 @media (orientation: portrait) {
-  .spell-sun-stat { gap: 5px; }
+  .spell-choose-side { justify-self: center; flex-direction: row; }
   .spell-sun-train, .spell-sun-horse { width: min(31vw, 22vh); }
   .spell-sun-sky { top: 14%; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
+  /* 矮的螢幕：小字放在圓圈旁邊，不多占一行高度 */
+  .spell-sun-entry { flex-direction: row; gap: 6px; }
   .spell-sun-pad .stroke-canvas { width: min(48vh, 36vw); height: min(48vh, 36vw); }
   .spell-sun-line { margin-top: 4px; padding: 6px 12px; }
   .spell-sun-actions { padding: 5px 8px 9px; }
@@ -237,4 +264,7 @@
 @media (prefers-reduced-motion: reduce) {
   .spell-sun-ink { animation-duration: 1ms; }
   .spell-sun-hand, .spell-sun-rays, .spell-sun-train { animation: none; }
+  /* 入口不晃、不呼吸；z 停在原地留一個 */
+  .spell-sun-night, .spell-sun-blanket, .spell-sun-night i { animation: none; }
+  .spell-sun-night i:first-of-type { opacity: 1; }
 }

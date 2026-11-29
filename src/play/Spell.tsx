@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { CharEntry, Progress } from '../types'
 import { preloadVoice, say, sayAll, stopSpeech, voiceDuration } from '../lib/audio'
 import { cheer, ladder, stroke as strokeTone, tap } from '../lib/sfx'
@@ -333,16 +333,17 @@ export default function Spell({ library, progress, stars, want, focus, path, onW
     setSunMission(false)
     if (phase === 'done') holdCelebrations(false)
   }
-  const sunEntry = library.some((e) => e.char === '日') && (
-    <button className="spell-sun-entry" onClick={openSun}>☀️ {SUN_SPELL_LINES.title}</button>
-  )
+  const sunEntry = library.some((e) => e.char === '日') ? <SunEntry onOpen={openSun} /> : null
   if (sunMission) return <SunSpell onTraced={onTraced} onBack={closeSun} onTown={onTown} />
 
   if (!wishes.length) {
     return (
       <div className="spell">
-        <SubBar title="🪄 魔法筆" onBack={onBack} stat={sunEntry || undefined} />
-        <p className="spell-empty">先去看幾個字，魔法筆才知道要變什麼！</p>
+        <SubBar title="🪄 魔法筆" onBack={onBack} />
+        <div className="spell-empty">
+          <p>先去看幾個字，魔法筆才知道要變什麼！</p>
+          {sunEntry}
+        </div>
       </div>
     )
   }
@@ -379,15 +380,12 @@ export default function Spell({ library, progress, stars, want, focus, path, onW
       {/* 背景就是他的魔法世界：每變出一個東西，演完就掉進它住的地方（done 的時候換成正中間那一個大的） */}
       {phase !== 'done' && <World dwellers={world} fresh={made.map((m) => m.char)} hide={hidden} backdrop />}
       <SubBar title="🪄 魔法筆" onBack={onBack}
-        stat={<span className="spell-sun-stat">
-          <span className="spell-steps" aria-label={`變出 ${made.length} 個了，一共 ${wishes.length} 個`}>
-            {wishes.map((w, i) => <span key={w.char} className={i < made.length ? 'spell-on' : i === made.length && phase !== 'done' ? 'spell-now' : ''} />)}
-          </span>
-          {(phase === 'choose' || phase === 'done') && sunEntry}
+        stat={<span className="spell-steps" aria-label={`變出 ${made.length} 個了，一共 ${wishes.length} 個`}>
+          {wishes.map((w, i) => <span key={w.char} className={i < made.length ? 'spell-on' : i === made.length && phase !== 'done' ? 'spell-now' : ''} />)}
         </span>} />
 
       {phase === 'done' ? (
-        <SpellDone world={world} fresh={made.map((m) => m.char)} next={showNext} written={writtenRef.current} upcoming={upcoming?.wishes ?? []} invite={invite} onPicker={() => { tap(); setPicker(true); speak([SPELL_FIXED.pick]) }}
+        <SpellDone sun={sunEntry} world={world} fresh={made.map((m) => m.char)} next={showNext} written={writtenRef.current} upcoming={upcoming?.wishes ?? []} invite={invite} onPicker={() => { tap(); setPicker(true); speak([SPELL_FIXED.pick]) }}
           onPick={(c) => { tap(); say(introOf(c), RATE) }} onNext={(go) => { tap(); stopSpeech(); onWalk?.(go) }} onAgain={() => again()} onBack={() => { tap(); onBack() }} />
       ) : phase === 'choose' ? (
         <div className="spell-main">
@@ -401,7 +399,11 @@ export default function Spell({ library, progress, stars, want, focus, path, onW
               <i className="spell-card-level" aria-hidden>{LEVEL_BADGE[w.level]}</i>
             </button>
           ))}</div>
-          <Shelf made={made} />
+          {/* 架子那一欄（橫放在右邊、直放在最底下一排）本來就空著大半：睡覺的太陽排在架子旁邊，跟卡片、夥伴各占各的格子 */}
+          <div className="spell-choose-side">
+            <Shelf made={made} />
+            {sunEntry}
+          </div>
         </div>
       ) : wish && (
         <div className="spell-main">
@@ -458,6 +460,23 @@ function Friend({ text, onReplay, partner, reaction }: { text: string; onReplay:
   )
 }
 
+/**
+ * 「日」番外的入口：黑夜裡蓋著被子、冒著 z z z 的太陽——跟小鎮裡睡著的居民同一個樣子，
+ * 他不用讀「叫太陽起床」也知道：點它，把它叫醒。底下那行小字是給爸媽看的。
+ */
+function SunEntry({ onOpen }: { onOpen: () => void }) {
+  return (
+    <button className="spell-sun-entry" onClick={onOpen} aria-label={SUN_SPELL_LINES.title}>
+      <span className="spell-sun-night" aria-hidden>
+        <b>☀️</b>
+        <span className="spell-sun-blanket" />
+        <i>z</i><i>z</i><i>z</i>
+      </span>
+      <small aria-hidden>{SUN_SPELL_LINES.title}</small>
+    </button>
+  )
+}
+
 /** 這一輪變出來的東西排在旁邊的架子上；沒偷看寫出來的戴一顆星 */
 function Shelf({ made }: { made: Made[] }) {
   return (
@@ -468,7 +487,9 @@ function Shelf({ made }: { made: Made[] }) {
 }
 
 /** 結算：他寫出來的世界攤開（這一輪變出來的從天上掉進來），做完寫一寫這一站就多一顆「下一站」 */
-function SpellDone({ world, fresh, next, written, upcoming, invite, onPick, onNext, onAgain, onPicker, onBack }: {
+function SpellDone({ sun, world, fresh, next, written, upcoming, invite, onPick, onNext, onAgain, onPicker, onBack }: {
+  /** 「日」番外的入口（睡覺的太陽），排在標題旁邊；字庫沒有「日」就是 null */
+  sun?: ReactNode
   /** 「我想變別的」：打開整面圖卡讓他自己挑 */
   onPicker: () => void
   world: Dweller[]
@@ -499,7 +520,10 @@ function SpellDone({ world, fresh, next, written, upcoming, invite, onPick, onNe
   return (
     <div className="spell-done">
       <Confetti />
-      <p className="spell-done-title">{SPELL_FIXED.done}</p>
+      <div className="spell-done-head">
+        <p className="spell-done-title">{SPELL_FIXED.done}</p>
+        {sun}
+      </div>
       <p className="spell-done-sub">{SPELL_FIXED.world}</p>
       {written.length > 0 && (
         <div className="spell-done-hand" aria-label="你這一輪寫的字">
