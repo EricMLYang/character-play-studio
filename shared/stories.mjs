@@ -429,6 +429,27 @@ export const STORIES = [
       { id: 'chick', text: '小鳥吃了餅，把蛋皮給人馬！' },
     ],
   },
+  {
+    // 2026-11-30：月亮打瞌睡掉進田裡，楊捷睿要把他送回天上。「亮、掉、送」都不在字庫，所以月亮叫「月公公」（像太陽公公），
+    // 書名與句子用「下來了」。選項的字是他字卡看過、複習還不熟的：弓、竹、岩（用什麼送回去）與 吃、玩（月公公回送他什麼）。
+    // 月公公是道具圖（props-31，戴藍白條紋睡帽的滿月，六個表情），封面用他
+    id: 'moon', title: '月公公下來了', hero: 'yang', cover: { idle: 'prop:moon-sleep', happy: 'prop:moon-happy' }, emoji: 'prop:moon-happy',
+    pages: [
+      { id: 'sleep', text: '夜晚，月公公在天上睡。' },
+      { id: 'fall', text: '月公公下來了！到田裡了！' },
+      { id: 'cry', text: '月公公哭了。楊捷睿來了！' },
+      { id: 'up', ask: '用＿回天上！', options: [
+        { char: '弓', emoji: 'prop:bump', text: '月公公飛回來，打到他的頭！' },
+        { char: '竹', emoji: 'prop:bamboo', text: '竹好高！月公公回到天上了！', ok: true },
+        { char: '岩', emoji: '🪨', text: '岩好高！岩都下來了！' },
+      ] },
+      { id: 'gift', ask: '月公公給他＿的！', options: [
+        { char: '吃', emoji: 'prop:mooncake', text: '是月餅！好好吃！', ok: true },
+        { char: '玩', emoji: '🎈', text: '好好玩！他飛起來了！', ok: true },
+      ] },
+      { id: 'night', text: '月公公睡了。他沒有下來！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)

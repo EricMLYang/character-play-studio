@@ -32,6 +32,7 @@
 | props-19 | `grandma` 阿嬤站好笑咪咪、雙手交握 | `grandma-serve` 雙手端一碗冒熱氣的湯往左遞 | `grandma-ladle` 舉高湯勺、叉腰（黃色強調線） | `grandma-pinch` 彎腰伸手往左捏臉頰（黃色強調線） | `grandma-shock` 嚇一跳、雙手舉起 | `uncle` 叔叔站好比 YA | `uncle-hide` 雙手藏背後偷笑 | `uncle-tada` 雙手往左攤開「登登」（手上是空的） | `uncle-fall` 嚇一跳往後跌坐、眼鏡歪掉冒汗 |
 | props-20 | `tiger` 小老虎四腳站好、得意（朝左） | `tiger-roar` 同一隻張大嘴往左吼（嘴前有聲波線） | `tiger-scared` 同一隻嚇到縮成一團、冒汗 | `goose` 大白鵝抬頭挺胸站好（朝左） | `goose-chase` 同一隻張開翅膀、伸長脖子往左追人 | `goose-peck` 同一隻低頭往左下啄 | `wolf` 大野狼兩腳站著叉腰壞笑 | `wolf-howl` 同一隻仰頭閉眼嚎叫 | `wolf-blow` 同一隻鼓腮幫子往左吹氣（嘴前有白色的風） |
 | props-21 | `table` 木頭方桌（斜上方看、桌上是空的） | `chair` 有椅背的木椅（椅面朝左前） | `window` 關著的白框窗戶（田字四格、淺藍玻璃、有窗台） | `window-open` 同一扇窗戶往外打開（裡面深藍色） | `brick-wall` 紅磚矮牆（正面、上緣平） | `lamp` 亮著的黃燈罩立燈 | `bell` 金黃色大銅鐘（有掛環、鐘錘） | `umbrella` 打開的紅雨傘（直立、木握把） | `noodles` 一大碗拉麵（筷子夾起一撮麵、冒熱氣） |
+| props-31 | `moon-sleep` 月公公（戴藍白條紋睡帽的滿月）睡覺、冒鼻涕泡 | `moon-shock` 同一顆嚇一跳冒汗 | `moon-stuck` 同一顆陷在泥巴裡大哭 | `moon-cry` 同一顆整顆大哭 | `moon-dizzy` 同一顆頭暈（螺旋眼、吐舌頭） | `moon-happy` 同一顆開心大笑 | `bow` 直立的木頭弓（弦在右邊、沒有箭） | `bamboo` 又高又瘦的竹子（頂端幾片竹葉） | `mooncake` 壓花的月餅 |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -363,3 +364,12 @@ props-21 要注意（九格清單在 `scripts/sheets/props-21.txt`）：
 - `brick-wall` 是矮牆（約五層磚），要更高就疊兩張或用 `stretchTo` 拉高；「狼」當時想要的磚頭房子不是這張。
 - `lamp` 是亮著的；要演關燈用 `tint`（例如 `brightness(.55) saturate(.4)`）壓暗，沒有另外一張關著的。
 - `noodles` 的筷子和夾起來的麵畫在圖的右上，碗在下半。
+
+props-31 要注意（九格清單在 `scripts/sheets/props-31.txt`，2026-11-30 第一次生就用了）：
+- 月公公六張用 `together` 綁成一組，同一個比例（陷在泥巴裡的 `moon-stuck` 撐滿寬）：同 size、同 x、同 y 直接 swap。疊圖比過，六張的圓臉位置差不到 0.045 × size；
+  `moon-stuck` 的月亮跟其他表情疊得剛好，只是下半截被泥巴蓋住——同一個 y 換成別的表情，就是「從泥巴裡出來、坐在地上」。
+- 圓臉的身體在圖上 u 0.14～0.78、v 0.31～0.94（右上角是睡帽和毛球）：身體中心在 (x − 0.04E, y + 0.13E)、身體底部在 y + 0.443E（E 是引擎放大後的大小）。
+  是道具圖、沒有手腳：不登記 `PROP_ANIMALS`（不會走路），劇本裡給 `float`、`pivot: 'center'`，等待的小動作自己寫（`src/story/scenes/moon.ts` 的 `idleMoon`、`sob`）。
+- 淡黃色、深色描邊，在淺色與深夜的藍底上都看得清楚；夜景裡加 `tint` 的金色 `drop-shadow` 就像在發光。
+- 場景裡有 `prop:moon-*` 時，`night` 背景不畫自己的月亮（`src/anim/AnimPlayer.tsx` 的 `noMoon`），天上不會有兩個月亮。
+- `bow` 的弦在右邊，要讓弦朝向左邊的人就 `flip`；`bamboo` 很細（竹竿在正中間，竹葉往兩邊張開），從小 `scaleTo` 長大就是竹子一節一節長高。

@@ -44,7 +44,8 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, art = '3d'
   const ticks = useMemo(() => landings(clip), [clip])
   const noWindow = useMemo(() => clip.actors.some((a) => a.emoji.includes('🪟')), [clip])
   const noSun = useMemo(() => clip.actors.some((a) => /☀|🌞|🌤|🌅/u.test(a.emoji)), [clip])
-  const noMoon = useMemo(() => clip.actors.some((a) => /🌙|🌕|🌛|🌜|🌝|🌚/u.test(a.emoji)), [clip])
+  // 月公公（prop:moon-*，故事屋「月公公下來了」）也算劇本自己的月亮：他掉下來以後天上不能還有一個
+  const noMoon = useMemo(() => clip.actors.some((a) => /🌙|🌕|🌛|🌜|🌝|🌚|^prop:moon-/u.test(a.emoji)), [clip])
 
   // 時鐘：從目前的 t 接著播
   useEffect(() => {

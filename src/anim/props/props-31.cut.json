@@ -1,0 +1,7 @@
+{
+  "about": "第三十一張道具表（2026-11-30，Codex 生圖，洋紅底 3×3）：故事屋「月公公下來了」用的。前六格是同一顆月公公（淡黃色滿月、整顆是一張臉、戴藍白條紋尖端掛白毛球的睡帽，沒有手腳）：睡覺冒鼻涕泡／嚇一跳冒汗／陷在泥巴裡大哭／整顆大哭眼淚往兩邊噴／頭暈螺旋眼吐舌頭／開心大笑，六張同一個比例可以 swap。再加一把直立的木頭弓（弦在右邊、沒有箭）、一根又高又瘦的竹子（頂端幾片竹葉）、一個壓花的月餅。清單在 scripts/sheets/props-31.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-31.png",
+  "key": "#FF00FF",
+  "props": ["moon-sleep", "moon-shock", "moon-stuck", "moon-cry", "moon-dizzy", "moon-happy", "bow", "bamboo", "mooncake"],
+  "together": [["moon-sleep", "moon-shock", "moon-stuck", "moon-cry", "moon-dizzy", "moon-happy"]]
+}
