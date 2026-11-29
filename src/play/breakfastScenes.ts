@@ -7,8 +7,9 @@ const train = { id: 'train', emoji: 'hero:trainmachine/idle', x: 56, y: 71, size
 const monster = { id: 'monster', emoji: 'hero:monster/idle', x: 132, y: 72, size: 43 }
 const table = { id: 'table', emoji: 'prop:table', x: 93, y: 73, size: 35 }
 const pan = { id: 'pan', emoji: 'prop:pan', x: 93, y: 60, size: 20 }
-// 《一個蛋來吃餅》結尾，小鳥送給人馬的蛋殼帽。
-const hat: Actor = { id: 'hat', emoji: '🥚', x: 19, y: 52, size: 15, half: 'bottom', pivot: 'center', float: true }
+// 《一個蛋來吃餅》結尾，小鳥送給人馬的蛋殼帽（下半顆蛋翻過來，切口就是 y）。
+// 要戴在頭上、不是浮在旁邊：切口比安全帽頂低一點（人馬大多是 listen，頭比 idle 低一點，取兩者中間）；寬度跟故事裡一樣，差不多是頭的寬。
+const hat: Actor = { id: 'hat', emoji: '🥚', x: 18.4, y: 58, size: 20, half: 'bottom', pivot: 'center', float: true }
 const dough: Actor = { id: 'dough', emoji: 'prop:snowball', x: 93, y: 58, size: 12, tint: 'sepia(.65)', float: true }
 const cake: Actor = { id: 'cake', emoji: 'prop:pancake', x: 93, y: 57, size: 17, pivot: 'center', float: true, hidden: true }
 const shop = [horse, train, table, pan, monster, hat]
