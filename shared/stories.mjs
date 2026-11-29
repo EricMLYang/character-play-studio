@@ -561,6 +561,27 @@ export const STORIES = [
       { id: 'end', text: '大魚來了！大魚親爸爸！' },
     ],
   },
+  {
+    // 2026-11-30：小豹跑好快，快到停不下來。選項的字是他在「餵大怪獸」實際常答錯的四個：河、茶、棕、黑，每個綁一個忘不掉的畫面——
+    // 跑到哪裡（全部都要）：衝進河裡，濕答答發抖、一條魚咬住尾巴；衝進一大杯茶裡，爬出來好苦、舌頭吐出來。
+    // 又跑太快，啵一團煙，變什麼顏色（全部都要）：棕的，熊以為是自己的小熊，一把抱走；黑的，全身黑只剩亮亮的眼睛和牙，大家嚇跑。
+    // 「豹」不當選項，但幾乎每一句都有。「色、點、斑、紋、停、濕」都不在字庫，所以句子用「好冷」「變回來了」。小豹與茶是道具圖（props-35）
+    id: 'leopard', title: '小豹跑好快', hero: 'mouse', cover: { idle: 'prop:leopard', happy: 'prop:leopard-happy' }, emoji: '🐆',
+    pages: [
+      { id: 'run', text: '小豹跑好快！' },
+      { id: 'fast', text: '太快了！小豹慢不下來！' },
+      { id: 'into', ask: '小豹跑到＿裡了！', all: true, options: [
+        { char: '河', emoji: '🌊', text: '是河！小豹好冷好冷！' },
+        { char: '茶', emoji: 'prop:tea', text: '是茶！小豹好苦！' },
+      ] },
+      { id: 'poof', text: '小豹再跑，跑太快了！' },
+      { id: 'color', ask: '小豹變＿的了！', all: true, options: [
+        { char: '棕', emoji: 'prop:leopard-brown', text: '棕的！熊說他是小熊！' },
+        { char: '黑', emoji: 'prop:leopard-black', text: '黑的！大家只看見牙！' },
+      ] },
+      { id: 'end', text: '小豹變回來了！再跑！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)

@@ -1,0 +1,7 @@
+{
+  "about": "第三十五張道具表（2026-11-30，Codex 生圖，洋紅底 3×3）：故事屋「小豹跑好快」用的。前八格是同一隻 Q 版小豹（黃底黑斑點，朝左）：站好得意插腰／全速衝刺（身體拉長、後面三條速度線）／嚇一跳緊急煞車（腳下一團灰塵）／全身濕透發抖流鼻涕／坐在地上頭暈吐舌頭（頭上繞星星）／開心大笑兩手舉高／全身變咖啡色沒有斑點、歪頭頭上一個問號（像小熊）／全身變黑只剩亮亮的白眼睛和一排尖牙、身上一圈白亮邊，八張同一個比例可以 swap。再加一大杯冒熱氣的茶（白色馬克杯、咖啡色的茶、一片茶葉，杯口夠寬、小豹掉得進去）。清單在 scripts/sheets/props-35.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-35.png",
+  "key": "#FF00FF",
+  "props": ["leopard", "leopard-run", "leopard-brake", "leopard-wet", "leopard-dizzy", "leopard-happy", "leopard-brown", "leopard-black", "tea"],
+  "together": [["leopard", "leopard-run", "leopard-brake", "leopard-wet", "leopard-dizzy", "leopard-happy", "leopard-brown", "leopard-black"]]
+}
