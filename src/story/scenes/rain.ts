@@ -26,6 +26,10 @@ type Cue = Clip['cues'][number]
 type Cam = NonNullable<Clip['camera']>[number]
 // 陰陰的雨天：灰藍的天、綠綠的草地（背景的太陽由日公公關掉：AnimPlayer 的 noSun）
 const BG = { top: '#8EA3BC', bottom: '#D9E1EA', floor: '#86B56F', scenery: 'hills' as const }
+/** 叫日公公：大晴天（同一片山丘，天空換成鮮藍、草地換成鮮綠） */
+const SUNNY = { top: '#3C9BEA', bottom: '#AEE3FF', floor: '#6CC44A', scenery: 'hills' as const }
+/** 叫月公公：跟上一本「月公公下來了」一樣的夜空（深藍、偏亮一點，角色在上面看得清楚；不用 lights 把整個畫面壓暗） */
+const NIGHT = { top: '#1E2A66', bottom: '#5D6FB8', floor: '#4B6A47', scenery: 'night' as const }
 const gy = (size: number) => +(77 - 0.42 * size).toFixed(1)
 const r1 = (n: number) => +n.toFixed(1)
 /** 畫出來的大小：引擎會把小的角色、道具放大（castScale） */
@@ -38,9 +42,9 @@ const BX = 80
 const BE = eff(BS)
 const bp = (u: number, v: number, x = BX, flip = false): Vec => ({ x: r1(x + (flip ? 0.5 - u : u - 0.5) * BE), y: r1(77 - 0.92 * BE + v * BE) })
 
-// —— 烏雲：size 34（不放大），在小兔頭上；頭頂在 y − 6.8，底在 y + 15.6
+// —— 烏雲：size 34（不放大），就在小兔（撐傘時是傘面）頭上不遠；頭頂在 y − 6.8，底在 y + 15.6
 const CS = 34
-const CY = 20
+const CY = 23
 /** 雨從雲底下一點點開始落：錨點在雲的頭頂往下 RAIN_DY（scale 1.2：從 +4.8 落到 +40.8） */
 const RAIN_DY = 18
 /** 縮成小小一朵（W2）：在傘下、小兔的頭上（蓋住耳朵、不蓋到眼睛）；雲以腳底為準縮，所以 y 要另外算（雲底在 58） */
@@ -76,7 +80,9 @@ const bunny = (pose = 'cold', x = BX, more: Partial<Actor> = {}): Actor => ({ id
 const cloud = (pose = 'dark', more: Partial<Actor> = {}): Actor => ({ id: 'cloud', emoji: `prop:cloud-${pose}`, x: BX, y: CY, size: CS, float: true, ...more })
 const umbrella = (more: Partial<Actor> = {}): Actor => ({ id: 'umb', emoji: 'prop:umbrella', ...UMB, size: US, float: true, ...more })
 /** 日公公：沒出場也要在（hidden），背景就不會先掛一顆太陽 */
-const SUN_AT: Vec = { x: 128, y: 19 }
+const SUN_AT: Vec = { x: 114, y: 22 }
+/** 第一頁結尾，白雲停在小兔右上方等著（在定住的鏡頭框裡） */
+const CLOUD_WAIT = 116
 const sun = (more: Partial<Actor> = {}): Actor => ({ id: 'sun', emoji: 'prop:sun-happy', ...SUN_AT, size: 26, float: true, pivot: 'center', hidden: true, ...more })
 
 // —— 雨
@@ -113,11 +119,16 @@ function splash(t0: number, t1: number, xs: number[], y: number, every = 0.16): 
   return out
 }
 
-/** 換頁時鏡頭不跳：每一段開頭、結尾都定在（幾乎）全景，中間交給自動取景 */
-const holdWide = (at: number, dur = 0.5): Cam => ({ at, dur, do: 'zoom', amount: 1.02, to: { x: 80, y: 45 } })
+/**
+ * 換頁時鏡頭不跳：每一段開頭、結尾都定在同一個框（中間交給自動取景）。
+ * 框住雲和小兔就好、不用全景：1.35 倍、中心 (80, 49)，看得到 y 15.6～82.4——雲頂剛好在框裡，小兔佔畫面高的三分之一以上（等他選字的定格看得清表情）
+ */
+const hold = (at: number, dur = 0.5): Cam => ({ at, dur, do: 'zoom', amount: 1.35, to: { x: 80, y: 49 } })
 const release = (at: number, dur = 0.6): Cam => ({ at, dur, do: 'zoom', amount: 1 })
-const START = holdWide(-0.3, 0.01)
-const frame = (duration: number, rel = 0.4): Cam[] => [START, release(rel), holdWide(duration - 0.8, 0.5)]
+const START = hold(-0.3, 0.01)
+const frame = (duration: number, rel = 0.4): Cam[] => [START, release(rel), hold(duration - 0.8, 0.5)]
+/** 戲都在小兔身上的那幾段：整段定在同一個框，不交給自動取景（自動取景要把雲和小兔一起框，會退得太遠） */
+const KEEP: Cam[] = [START]
 
 /** 發抖：一下一下 */
 const shiver = (times: number[], amount = 1, id = 'bunny'): Move[] => times.map((at): Move => ({ at, actor: id, do: 'shake', amount, dur: 0.45 }))
@@ -135,12 +146,16 @@ const KE = eff(KS)
 const BOOK: Vec = { x: BX, y: r1(56 - 0.42 * KE) }
 const BOOK_GROW = 1.45
 const BOOK_DOWN: Vec = { x: BX + 12, y: r1(76.5 - 0.42 * KE) }
-// —— 晚上：月公公在左上方，小雲睡著以後窩在他右邊（就在小兔頭上，口水才滴得到她）；星星避開這兩個
-const MOON_AT: Vec = { x: 60, y: 20 }
-const CLOUD_BED: Vec = { x: 90, y: 14 }
-/** 口水從小雲（0.8 倍）的嘴邊滴下來 */
-const DROOL_FROM: Vec = { x: 91, y: 32 }
-const STARS: [number, number][] = [[16, 10], [30, 30], [112, 8], [134, 26], [150, 10], [146, 44], [10, 44], [40, 8]]
+// —— 晚上：月公公在左上方（跟上一本同一顆、同一個大小、一樣會發光）；睡著以後掉下來，坐在小兔右邊的地上
+const MS = 26
+const ME = eff(MS)
+const GLOW = 'drop-shadow(0 0 1px #FFF6C8) drop-shadow(0 0 4px #FFE27A)'
+const MOON_AT: Vec = { x: 56, y: 27 }
+/** 月公公的圓臉底部在 y + 0.443E：坐在地上 */
+const MOON_DOWN: Vec = { x: 106, y: r1(77 - 0.443 * ME) }
+/** 小雲（0.5 倍、以腳底為準縮）掉在地上當枕頭；小兔躺下來，頭（sleep 的頭在圖的左邊）靠在枕頭右邊 */
+const PILLOW: Vec = { x: 58, y: r1(77 - 0.42 * CS) }
+const SLEEP_X = 75
 
 const scenes: Scenes = {
   // 小兔在外面玩。——一路跳進來，轉一圈；一朵白雲飄進來，她開心地跟雲揮手
@@ -159,7 +174,7 @@ const scenes: Scenes = {
       { at: 2.2, actor: 'bunny', do: 'hop', amount: 7, dur: 0.5 },
       { at: 2.2, actor: 'bunny', do: 'spin', times: 1, dur: 0.5, pivot: 'center' },
       // 白雲飄進來
-      { at: 2.5, actor: 'cloud', do: 'moveTo', to: { x: 128, y: CY }, dur: 1.4, ease: 'out' },
+      { at: 2.5, actor: 'cloud', do: 'moveTo', to: { x: CLOUD_WAIT, y: CY }, dur: 1.4, ease: 'out' },
       { at: 3.5, actor: 'bunny', do: 'flip' },
       bs(3.5, 'wave'),
       { at: 4.0, actor: 'cloud', do: 'hop', amount: 2, dur: 0.35 },
@@ -185,7 +200,7 @@ const scenes: Scenes = {
   rain: scene({
     duration: 6.6,
     bg: BG,
-    actors: [sun(), bunny('wave', BX, { flip: true }), cloud('happy', { x: 128 })],
+    actors: [sun(), bunny('wave', BX, { flip: true }), cloud('happy', { x: CLOUD_WAIT })],
     moves: [
       { at: 0.2, actor: 'cloud', do: 'moveTo', to: { x: BX, y: CY }, dur: 0.9 },
       bs(0.3, 'happy'),
@@ -264,7 +279,7 @@ const scenes: Scenes = {
       { at: 4.6, kind: 'sweat', actor: 'bunny', dur: 0.7 },
     ],
     camera: [
-      ...frame(5.8),
+      ...KEEP,
       { at: 2.65, dur: 0.3, do: 'shake', amount: 1.2 },
       { at: 4.3, dur: 0.3, do: 'shake', amount: 1 },
     ],
@@ -310,7 +325,7 @@ const scenes: Scenes = {
       { at: 3.35, kind: 'pop', actor: 'cloud', emoji: '😤', dx: 16, dy: 4, dur: 1.2 },
       { at: 4.0, kind: 'pop', actor: 'cloud', emoji: '💢', dx: -16, dy: 4, dur: 1.0 },
     ],
-    camera: frame(5.6),
+    camera: KEEP,
     cues: [
       { at: 0.15, sfx: 'whoosh' },
       { at: 0.75, sfx: 'poof' },
@@ -373,7 +388,7 @@ const scenes: Scenes = {
       ...frame(6.6),
       { at: 1.4, dur: 0.5, do: 'zoom', amount: 1.6, to: { x: BX - 4, y: 54 } },
       { at: 4.35, dur: 0.3, do: 'shake', amount: 1.2 },
-      release(4.9, 0.6),
+      hold(4.9, 0.6),
     ],
     cues: [
       { at: 1.45, sfx: 'tap' },
@@ -493,7 +508,7 @@ const scenes: Scenes = {
       { at: 2.15, kind: 'pop', actor: 'bunny', emoji: '❗', dx: 14, dy: 12, dur: 0.6 },
       { at: 3.9, kind: 'pop', x: TINY_AT.x + 13, y: TINY_HEAD + 2, emoji: '😆', dur: 0.9 },
     ],
-    camera: frame(6.0),
+    camera: KEEP,
     cues: [
       { at: 0.2, sfx: 'rumble' },
       { at: 1.0, sfx: 'deflate' },
@@ -507,7 +522,7 @@ const scenes: Scenes = {
   // 日公公越照越起勁，她熱到吐舌頭，又把傘撐起來當陽傘；日公公嚇一跳（照過頭了），哈哈笑
   'call:日': scene({
     duration: 7.6,
-    bg: BG,
+    bg: SUNNY,
     actors: [
       sun({ y: -24 }), PUDDLE, umbrella({ x: UMB_LEAN.x, y: UMB_LEAN.y }), bunny('cry'),
       cloud('dark', { x: TINY_AT.x, y: TINY_AT.y }),
@@ -574,15 +589,16 @@ const scenes: Scenes = {
       { at: 3.0, kind: 'burst', actor: 'bunny', emoji: '💨', n: 8, dy: 10, dur: 0.9 },
       { at: 3.3, kind: 'burst', actor: 'bunny', emoji: '✨', n: 6, dy: 6, dur: 0.7 },
       ...[0, 1, 2].map((i): Fx => ({ at: 4.0 + 0.1 * i, kind: 'line', actor: 'sun', dx: -6, dy: 2 + 3 * i, to: { x: BX + 2, y: 58 + 3 * i }, color: '#FF9A1F', width: 1.8, dur: 0.6 })),
-      { at: 5.65, kind: 'sweat', x: SUN_AT.x + 4, y: 6, dur: 0.8 },
+      { at: 5.65, kind: 'sweat', x: SUN_AT.x + 4, y: SUN_AT.y - 11, dur: 0.8 },
       { at: 6.35, kind: 'pop', actor: 'bunny', emoji: '😎', dx: 14, dy: 12, dur: 1.0 },
     ],
-    // 白天：整個畫面亮一下，之後一直微微發白（陽光）
+    // 放晴：一選「日」，畫面白光一閃（-0.5 是上限），收掉時天空已經換成晴天的鮮藍、草地的鮮綠（SUNNY），之後不再蓋任何一層
     lights: [
-      { at: 0.35, dur: 0.25, level: -0.45 },
-      { at: 0.6, dur: 0.6, level: -0.2 },
+      { at: -0.02, dur: 0.01, level: -0.5 },
+      { at: 0.05, dur: 0.55, level: 0 },
     ],
-    camera: frame(7.6),
+    // 日公公、丟開的傘、小兔都在這個框裡：比全景近，小兔夠大
+    camera: [START, { at: 0.3, dur: 0.6, do: 'zoom', amount: 1.25, to: { x: 90, y: 48 } }],
     cues: [
       { at: 0.2, sfx: 'poof' },
       { at: 0.8, sfx: 'cheer' },
@@ -596,79 +612,107 @@ const scenes: Scenes = {
     ],
   }),
 
-  // 叫月公公：天一黑，星星一顆一顆亮，月公公從左上方飄下來，張大嘴打一個哈欠就睡著了；小雲也跟著打哈欠、睡著，雨停了，飄上去窩在月公公旁邊。
-  // 小兔鬆一口氣、把傘丟開——小雲流的一滴口水正好滴在她頭上。她愣一下，也打哈欠，趴下來睡了
+  // 叫月公公：一選「月」，天黑下來（深藍夜空，月公公發光）。月公公從左上方飄下來，張大嘴打一個超大的哈欠，
+  // 呼——哈欠吹到傘下，小雲跟著打哈欠、睡著，雨停了。睡著的小雲從她頭上滑下來，咚，掉在地上變成一顆枕頭；
+  // 小兔丟開傘、打哈欠，躺下來枕著小雲睡。月公公在天上也越點頭越低——一滑，又從天上掉下來（上一本就是這樣），
+  // 咚！砸在小兔旁邊。小兔嚇得跳起來，月公公還在打呼；她翻白眼、偷笑，躺回去，月公公就在旁邊當她的小夜燈
   'call:月': scene({
-    duration: 7.8,
-    bg: BG,
+    duration: 8.0,
+    bg: NIGHT,
     actors: [
       sun(),
-      ...STARS.map(([x, y], i): Actor => ({ id: `star${i}`, emoji: '⭐', x, y, size: 4, float: true, top: true, hidden: true })),
-      { id: 'moon', emoji: 'prop:moon-happy', x: MOON_AT.x, y: -24, size: 26, float: true, pivot: 'center', top: true, hidden: true,
-        tint: 'drop-shadow(0 0 1px #FFF6C8) drop-shadow(0 0 4px #FFE27A)' },
+      { id: 'moon', emoji: 'prop:moon-happy', x: MOON_AT.x, y: -24, size: MS, float: true, pivot: 'center', hidden: true, tint: GLOW },
       PUDDLE, umbrella({ x: UMB_LEAN.x, y: UMB_LEAN.y }), bunny('cry'),
-      cloud('dark', { x: TINY_AT.x, y: TINY_AT.y, top: true }),
-      { id: 'drool', emoji: '💧', ...DROOL_FROM, size: 6, float: true, top: true, hidden: true },
+      cloud('dark', { x: TINY_AT.x, y: TINY_AT.y }),
     ],
     moves: [
       { at: 0, actor: 'umb', do: 'rotateTo', amount: 12, dur: 0 },
       { at: 0, actor: 'cloud', do: 'scaleTo', amount: TINY, dur: 0 },
-      // 星星一顆一顆亮，一閃一閃
-      ...STARS.flatMap((_, i): Move[] => [
-        { at: r1(0.5 + 0.2 * i), actor: `star${i}`, do: 'pop', dur: 0.3 },
-        { at: r1(2.2 + 0.37 * i), actor: `star${i}`, do: 'squash', amount: 0.3, dur: 0.4 },
-        { at: r1(4.6 + 0.29 * i), actor: `star${i}`, do: 'squash', amount: 0.3, dur: 0.4 },
-      ]),
       // 月公公飄下來
-      { at: 0.4, actor: 'moon', do: 'pop', dur: 0.01 },
-      { at: 0.4, actor: 'moon', do: 'moveTo', to: MOON_AT, dur: 0.8, ease: 'out' },
+      { at: 0.2, actor: 'moon', do: 'pop', dur: 0.01 },
+      { at: 0.2, actor: 'moon', do: 'moveTo', to: MOON_AT, dur: 0.8, ease: 'out' },
       bs(0.9, 'surprised'),
-      { at: 1.3, actor: 'moon', do: 'tilt', amount: -8, dur: 0.6 },
-      // 張大嘴打哈欠，睡著
-      { at: 1.9, actor: 'moon', do: 'squash', amount: -0.15, dur: 0.6 },
-      { at: 2.5, actor: 'moon', do: 'swap', emoji: 'prop:moon-sleep' },
-      // 小雲也打哈欠、睡著，雨停了
-      { at: 2.3, actor: 'cloud', do: 'squash', amount: -0.2, dur: 0.5 },
-      ...cs(2.8, 'sleep'),
-      { at: 2.8, actor: 'cloud', do: 'tilt', amount: 8, dur: 0.6 },
-      // 飄上去窩在月公公旁邊
-      { at: 3.4, actor: 'cloud', do: 'moveTo', to: CLOUD_BED, dur: 1.0 },
-      { at: 3.4, actor: 'cloud', do: 'scaleTo', amount: 1.6, dur: 1.0 },
-      // 小兔鬆一口氣、把傘丟開
-      bs(3.6, 'happy'),
-      { at: 3.6, actor: 'umb', do: 'moveTo', to: { x: 122, y: gy(US) + 2 }, arc: 8, dur: 0.5 },
-      { at: 3.6, actor: 'umb', do: 'rotateTo', amount: 8, dur: 0.5 },
-      bs(4.3, 'smug'),
-      // 口水：滴——咚
-      { at: 4.7, actor: 'drool', do: 'pop', dur: 0.2 },
-      { at: 4.95, actor: 'drool', do: 'moveTo', to: { x: BX + 1, y: 52 }, dur: 0.45, ease: 'in' },
-      { at: 5.4, actor: 'drool', do: 'vanish', dur: 0.05 },
-      bs(5.4, 'surprised'),
-      { at: 5.4, actor: 'bunny', do: 'squash', amount: 0.2, dur: 0.25 },
-      // 算了，也睡吧
-      bs(6.2, 'yawn'),
-      bs(6.9, 'sleep'),
-      ...[5.0, 6.2, 7.2].map((at): Move => ({ at, actor: 'moon', do: 'squash', amount: -0.06, dur: 0.6 })),
-      ...[4.6, 5.8, 6.9].map((at): Move => ({ at, actor: 'cloud', do: 'squash', amount: -0.06, dur: 0.6 })),
+      { at: 0.9, actor: 'bunny', do: 'hop', amount: 3, dur: 0.3 },
+      // 超大的哈欠：拉長、脹大，呼——
+      { at: 1.3, actor: 'moon', do: 'squash', amount: -0.3, dur: 0.9 },
+      { at: 1.3, actor: 'moon', do: 'scaleTo', amount: 1.25, dur: 0.4, ease: 'out' },
+      { at: 2.1, actor: 'moon', do: 'scaleTo', amount: 0.8, dur: 0.3 },
+      // 小雲被傳染：也打哈欠，睡著，雨停了
+      { at: 1.9, actor: 'cloud', do: 'squash', amount: -0.25, dur: 0.5 },
+      ...cs(2.35, 'sleep'),
+      { at: 2.35, actor: 'moon', do: 'swap', emoji: 'prop:moon-sleep' },
+      // 睡著的小雲從頭上滑下來，咚，掉在地上變成枕頭
+      { at: 2.7, actor: 'cloud', do: 'rotateTo', amount: -25, dur: 0.3 },
+      { at: 2.7, actor: 'cloud', do: 'moveTo', to: { x: 70, y: TINY_AT.y + 3 }, dur: 0.3, ease: 'in' },
+      { at: 2.93, actor: 'cloud', do: 'moveTo', to: PILLOW, dur: 0.35, ease: 'in' },
+      { at: 2.93, actor: 'cloud', do: 'rotateTo', amount: 25, dur: 0.35 },
+      { at: 3.21, actor: 'cloud', do: 'stretchTo', amount: 1.25, dur: 0.2 },
+      { at: 3.21, actor: 'cloud', do: 'squash', amount: 0.3, dur: 0.3 },
+      bs(2.78, 'surprised'),
+      // 丟開傘，打哈欠，枕著小雲睡
+      bs(3.36, 'happy'),
+      { at: 3.36, actor: 'umb', do: 'moveTo', to: { x: 130, y: gy(US) + 2 }, arc: 8, dur: 0.5 },
+      { at: 3.36, actor: 'umb', do: 'rotateTo', amount: 8, dur: 0.5 },
+      bs(3.87, 'yawn'),
+      { at: 4.26, actor: 'bunny', do: 'moveTo', to: { x: SLEEP_X, y: BG_Y }, dur: 0.3 },
+      bs(4.49, 'sleep'),
+      // 月公公越點越低……一滑，又從天上掉下來
+      { at: 3.25, actor: 'moon', do: 'tilt', amount: 8, dur: 0.7 },
+      { at: 3.95, actor: 'moon', do: 'tilt', amount: -10, dur: 0.7 },
+      { at: 4.65, actor: 'moon', do: 'tilt', amount: 16, dur: 0.8 },
+      { at: 4.65, actor: 'moon', do: 'hop', amount: -3, dur: 0.8 },
+      { at: 5.27, actor: 'moon', do: 'rotateTo', amount: 35, dur: 0.35, ease: 'in' },
+      { at: 5.27, actor: 'moon', do: 'moveTo', to: { x: MOON_AT.x + 6, y: MOON_AT.y + 4 }, dur: 0.35, ease: 'in' },
+      { at: 5.55, actor: 'moon', do: 'moveTo', to: MOON_DOWN, dur: 0.5, ease: 'in' },
+      { at: 5.55, actor: 'moon', do: 'rotateTo', amount: 325, dur: 0.5 },
+      // 咚！
+      { at: 5.94, actor: 'moon', do: 'squash', amount: 0.3, dur: 0.35 },
+      bs(5.94, 'surprised'),
+      { at: 5.94, actor: 'bunny', do: 'hop', amount: 7, dur: 0.4 },
+      // 他還在睡：打呼
+      ...[6.37, 6.91].map((at): Move => ({ at, actor: 'moon', do: 'squash', amount: -0.08, dur: 0.6 })),
+      bs(6.68, 'giggle'),
+      bs(7.15, 'sleep'),
+      ...[3.87, 4.65, 5.43].map((at): Move => ({ at, actor: 'cloud', do: 'squash', amount: 0.08, dur: 0.6 })),
     ],
     fx: [
-      ...rain(0, 2.8, { seed: 13, ...TINY_RAIN }),
-      { at: 0.95, kind: 'pop', actor: 'bunny', emoji: '❗', dx: -14, dy: 12, dur: 0.6 },
-      { at: 1.95, kind: 'blow', actor: 'moon', dx: 2, dy: 18, to: { x: 30, y: 40 }, dur: 0.6 },
-      { at: 2.6, kind: 'zzz', x: MOON_AT.x + 4, y: 6, dur: 5.2 },
-      { at: 4.4, kind: 'zzz', x: CLOUD_BED.x + 12, y: 12, dur: 3.4 },
-      { at: 5.4, kind: 'burst', actor: 'bunny', emoji: '💦', n: 5, dy: 2, dur: 0.5 },
-      { at: 5.55, kind: 'pop', actor: 'bunny', emoji: '😑', dx: -14, dy: 12, dur: 0.8 },
-      { at: 7.0, kind: 'zzz', actor: 'bunny', dur: 0.8 },
+      ...rain(0, 2.35, { seed: 13, ...TINY_RAIN }),
+      { at: 0.4, kind: 'burst', x: MOON_AT.x, y: MOON_AT.y, emoji: '✨', n: 8, dur: 0.8 },
+      { at: 0.95, kind: 'pop', actor: 'bunny', emoji: '❗', dx: 14, dy: 12, dur: 0.6 },
+      { at: 1.4, kind: 'blow', actor: 'moon', dx: 2, dy: 20, to: { x: TINY_AT.x, y: 52 }, n: 5, dur: 0.9 },
+      { at: 2.45, kind: 'zzz', x: MOON_AT.x + 8, y: 14, dur: 3.7 },
+      { at: 2.5, kind: 'zzz', actor: 'cloud', dx: 6, dur: 0.9 },
+      { at: 3.21, kind: 'puff', actor: 'cloud', dur: 0.45 },
+      { at: 3.91, kind: 'blow', actor: 'bunny', dx: -6, dy: 8, to: { x: 50, y: 50 }, n: 3, dur: 0.6 },
+      { at: 4.65, kind: 'zzz', actor: 'bunny', dur: 1.5 },
+      { at: 5.27, kind: 'pop', x: MOON_AT.x + 14, y: 14, emoji: '💤', dur: 0.4 },
+      { at: 5.94, kind: 'burst', actor: 'moon', n: 1, dur: 0.5 },
+      { at: 5.94, kind: 'puff', actor: 'moon', n: 6, dur: 0.6 },
+      { at: 5.98, kind: 'pop', actor: 'bunny', emoji: '❗', dx: 14, dy: 12, dur: 0.6 },
+      { at: 6.29, kind: 'zzz', actor: 'moon', dx: 6, dur: 1.7 },
+      { at: 6.33, kind: 'pop', actor: 'bunny', emoji: '😑', dx: 14, dy: 12, dur: 0.6 },
+      { at: 6.37, kind: 'sweat', actor: 'bunny', dur: 0.6 },
+      { at: 7.26, kind: 'zzz', actor: 'bunny', dur: 0.45 },
     ],
-    // 晚上：天暗下來，只有月公公、小雲和星星亮著
-    lights: [{ at: 0.2, dur: 0.8, level: 0.5 }],
-    camera: [...frame(7.8), { at: 5.35, dur: 0.6, do: 'punch', amount: 0.12, to: { x: BX, y: 56 } }],
+    // 一選「月」：天先全黑一下，再亮出夜空（之後不蓋任何一層，角色顏色照舊）
+    lights: [
+      { at: -0.02, dur: 0.01, level: 0.75 },
+      { at: 0.05, dur: 0.7, level: 0 },
+    ],
+    camera: [
+      START, release(0.3),
+      // 月公公點頭點到快掉下來：拉近到他和小兔中間，等他掉下來
+      { at: 5.04, dur: 0.6, do: 'zoom', amount: 1.5, to: { x: 86, y: 52 } },
+      { at: 5.94, dur: 0.45, do: 'shake', amount: 2 },
+    ],
     cues: [
-      { at: 0.4, sfx: 'whoosh' },
-      { at: 1.2, say: '月公公來了，雲睡了！' },
-      { at: 4.95, sfx: 'plop' },
-      { at: 5.4, sfx: 'splash' },
+      { at: 0.2, sfx: 'whoosh' },
+      { at: 1.3, say: '月公公來了，雲睡了！' },
+      { at: 3.21, sfx: 'plop' },
+      { at: 3.36, sfx: 'whoosh' },
+      { at: 5.27, sfx: 'slide' },
+      { at: 5.55, sfx: 'whoosh' },
+      { at: 5.94, sfx: 'bonk' },
     ],
   }),
 }
