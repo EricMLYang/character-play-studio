@@ -582,6 +582,25 @@ export const STORIES = [
       { id: 'end', text: '小豹變回來了！再跑！' },
     ],
   },
+  {
+    // 2026-11-30：大魚（hero:shark）牙不好、哭了，最小的小鼠（hero:mouse）當牙醫，整隻走進大魚的嘴裡看。
+    // 選項的字是他在「餵大怪獸」實際答錯過的五個：牙裡有什麼（全部都要）蟲、蜂、龜；用什麼拉牙（有目標）車、機。
+    // 車一衝，拉走的是整隻大魚；機器人一拉，牙下來了，大魚被甩一圈。「鯊、痛、拔、跟、進」都不在字庫，所以叫大魚、「牙不好」
+    id: 'tooth', title: '大魚哭了', hero: 'mouse', emoji: '🦷',
+    pages: [
+      { id: 'cry', text: '大魚哭了！牙不好！' },
+      { id: 'in', ask: '牙裡有＿！', all: true, options: [
+        { char: '蟲', emoji: '🐛', text: '是蟲！蟲在吃糖！' },
+        { char: '蜂', emoji: 'prop:bee', text: '是蜂！小鼠大叫！' },
+        { char: '龜', emoji: 'prop:turtle', text: '是龜！龜在牙上睡！' },
+      ] },
+      { id: 'pull', ask: '用＿拉牙！', options: [
+        { char: '車', emoji: '🚗', text: '是車！車把大魚拉走了！' },
+        { char: '機', emoji: '🤖', text: '是機器人！牙下來了！', ok: true },
+      ] },
+      { id: 'end', text: '好大的牙！大魚笑了！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
