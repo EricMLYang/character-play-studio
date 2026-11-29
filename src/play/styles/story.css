@@ -7,12 +7,13 @@
 .story-empty { margin: auto; font-size: 20px; font-weight: 700; }
 .story-emoji { display: inline-block; width: 1em; height: 1em; line-height: 1; object-fit: contain; vertical-align: middle; }
 
-/* 書架：一本一張大封面，橫的一排（放不下就左右滑） */
-.story-shelf { flex: 1; min-height: 0; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); padding: 8px clamp(16px, 4vw, 48px) calc(18px + env(safe-area-inset-bottom));
-  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
-.story-book { flex: none; display: flex; flex-direction: column; align-items: center; gap: 10px; scroll-snap-align: center; animation: cardIn .4s both; }
+/* 書架依畫面寬度換行，往下捲就能挑後面的書。 */
+.story-shelf { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(145px, 21vw, 210px)), 1fr));
+  align-content: start; align-items: start; gap: 24px clamp(14px, 2.4vw, 28px);
+  padding: 16px clamp(16px, 4vw, 48px) calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; }
+.story-book { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: cardIn .4s both; }
 .story-cover { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px;
-  width: clamp(160px, 24vh, 240px); height: clamp(210px, 46vh, 330px); padding: 12px 10px 14px; border-radius: 10px 26px 26px 10px;
+  width: min(100%, 240px); aspect-ratio: 3 / 4; padding: 12px 10px 14px; border-radius: 10px 26px 26px 10px;
   background: linear-gradient(160deg, #FFFDF6, #FFE9B8); box-shadow: -8px 0 0 #E7B95C, 0 8px 0 rgba(0,0,0,.08), 0 18px 34px rgba(0,0,0,.14);
   transition: transform .15s; }
 .story-cover:active { transform: translateY(3px) scale(.98); }
@@ -23,7 +24,7 @@
 .story-cover-art { position: relative; flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; }
 .story-cover-art > img:first-child { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 4px 0 rgba(0,0,0,.1)); }
 .story-cover-emoji { position: absolute; right: 2px; top: 0; font-size: clamp(30px, 6vh, 46px); transform: rotate(12deg); }
-.story-cover-title { font-family: var(--kai); font-size: min(clamp(20px, 3.7vh, 31px), 6.6vw); line-height: 1.15; white-space: nowrap; }
+.story-cover-title { font-family: var(--kai); font-size: min(clamp(20px, 3.7vh, 31px), 6.6vw); line-height: 1.15; overflow-wrap: anywhere; }
 .story-cover-tag { padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.85); font-size: 14px; font-weight: 800; }
 .story-book.next .story-cover { animation: storyBob 1.6s ease-in-out infinite; }
 .story-book.next .story-cover-tag { background: var(--c4); color: #fff; }
@@ -31,11 +32,11 @@
 .story-book.locked .story-cover-art > img:first-child { opacity: .55; }
 @keyframes storyBob { 0%,100% { transform: translateY(0) rotate(-1.2deg) } 50% { transform: translateY(-8px) rotate(1.2deg) } }
 
-.story-stickers { display: flex; gap: 5px; }
+.story-stickers { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; gap: 5px; }
 .story-dot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(46,42,38,.1);
   font-size: 17px; font-weight: 900; color: rgba(46,42,38,.35); }
 .story-dot.got { background: #fff; box-shadow: 0 2px 0 rgba(0,0,0,.08); font-size: 20px; }
-.story-need { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; }
+.story-need { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; }
 .story-need-char { width: 44px; height: 44px; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.1);
   font-family: var(--kai); font-size: 28px; animation: breathe 1.6s ease-in-out infinite; }
 .story-need-char:active { transform: translateY(2px); box-shadow: none; }
@@ -123,7 +124,6 @@
   .story-char { font-size: clamp(30px, 8.6vw, 44px); }
   .story-line { padding: 4px 10px; }
   .story-blank { width: 40px; height: 40px; }
-  .story-cover { width: 44vw; }
   /* 三個選項要排得下：一張最多 27vw */
   .story-options { gap: 10px; }
   .story-option { width: min(27vw, 128px); height: min(27vw, 128px); border-radius: 20px; }
@@ -149,7 +149,7 @@
   .story-option b { font-size: clamp(36px, 13vh, 52px); }
   .story-options { gap: 10px; }
   .story-btn { padding: 9px 14px; font-size: 15px; }
-  .story-cover { height: 52vh; width: 30vh; }
+  .story-cover { height: min(46vh, 185px); }
   .story-cover-title { font-size: 18px; }
   .story-sticker { width: 62px; }
   .story-sticker-art { width: 54px; height: 54px; }
