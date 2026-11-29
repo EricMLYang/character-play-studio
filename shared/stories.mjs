@@ -472,6 +472,28 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    // 2026-11-30：小鹿一早起來，頭上的角大得像一棵樹，大家都把它當成樹。選項的字是他字卡看過、複習還不熟的：
+    // 果、燕（角上有什麼：猴子爬上來吃光果子、燕子在角上做窩，兩個都要選過）與 林、耳（叫大家去哪裡：去耳裡，耳朵被塞到腫起來；
+    // 去林裡才有真的樹）。最後林裡那棵最大的「樹」是鹿爸爸，大家都搬到他的角上去。
+    // 「像、棵、做、搖、動、又、站」都不在字庫，所以句子用「頭上有樹」「有家了」。小鹿與鹿爸爸是道具圖（props-33），封面用小鹿
+    id: 'antler', title: '小鹿的角', hero: 'raccoon', cover: { idle: 'prop:deer', happy: 'prop:deer-happy' }, emoji: '🦌',
+    pages: [
+      { id: 'wake', text: '早上了，小鹿起來了。' },
+      { id: 'big', text: '角好大！小鹿的頭上有樹！' },
+      { id: 'on', ask: '角上有＿！', all: true, options: [
+        { char: '果', emoji: '🍎', text: '好多果！猴子來吃了！' },
+        { char: '燕', emoji: 'prop:nest', text: '燕在角上有家了！' },
+      ] },
+      { id: 'back', text: '大家都來了！小鹿好累！' },
+      { id: 'go', ask: '大家去＿裡！', options: [
+        { char: '林', emoji: '🌳', text: '好多真的樹！大家都去了！', ok: true },
+        { char: '耳', emoji: '👂', text: '耳裡太多了！耳變大了！' },
+      ] },
+      { id: 'dad', text: '那不是樹！是鹿爸爸！' },
+      { id: 'end', text: '大家都去爸爸的角上了！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
