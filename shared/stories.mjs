@@ -540,6 +540,27 @@ export const STORIES = [
       { id: 'end', text: '他抱大家，太大力了！' },
     ],
   },
+  {
+    // 2026-11-30：晚上，爸爸（hero:eric）拿網子在河邊打魚，說要打一隻大魚給楊捷睿（hero:yang）看，每次打上來的都不是魚。
+    // 選項的字是他在「餵大怪獸」實際常答錯的三個：蛙、蛇、星，每個綁一個忘不掉的畫面——
+    // 第一次（全部都要）：蛙跳到爸爸頭上甩不掉；蛇一出來爸爸嚇得跳到樹上。第二次（有目標）：星又亮又燙，爸爸丟回天上；
+    // 再選蛙是一整群青蛙疊在爸爸頭上把他壓扁（全書最慘）。句子裡多放「爸爸」（他也常錯）。
+    // 「邊、抓、撈、網、次、又、掉、出」都不在字庫，所以書名用「打魚」，第二次問「河裡有＿」
+    id: 'fishing', title: '爸爸去打魚', hero: 'eric', emoji: '🐟',
+    pages: [
+      { id: 'go', text: '晚上，爸爸要打大魚！' },
+      { id: 'catch', ask: '爸爸打到＿了！', all: true, options: [
+        { char: '蛙', emoji: '🐸', text: '是蛙！蛙跳到爸爸頭上！' },
+        { char: '蛇', emoji: '🐍', text: '是蛇！爸爸跳上樹了！' },
+      ] },
+      { id: 'again', text: '沒有大魚。爸爸再打！' },
+      { id: 'river', ask: '河裡有＿！', options: [
+        { char: '星', emoji: '⭐', text: '是星！星好熱好熱！', ok: true },
+        { char: '蛙', emoji: 'prop:frog-wink', text: '好多蛙！都在爸爸頭上！' },
+      ] },
+      { id: 'end', text: '大魚來了！大魚親爸爸！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
