@@ -58,7 +58,7 @@ G 表（2026-11-15 補，**只有狗狗警長有**，給「老」用；用 `npm 
 | 石頭人 | `golem-*.png`（只有 A～C，**洋紅底**） | 見下面「石頭人」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 大腳怪 | `bigfoot-*.png`（只有 A～C） | 見下面「大腳怪」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 天馬 | `pegasus-*.png`（A～C，加一張 G 表「吃」，**四隻腳**） | 見下面「天馬」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
-| 大力士 | `strongman-*.png`（只有 A～C） | 見下面「大力士」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
+| 大力士 | `strongman-*.png`（A～C，加一張 G 表「開門」） | 見下面「大力士」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 
 - **小老鼠換了造型**：舊貼紙是沒穿衣服的調皮小老鼠；新表照爸爸影片裡的紅頭巾忍者小老鼠畫，畫風統一成跟豬探長一樣。
   劇本裡的「小老鼠」從此是忍者打扮（跟 `hero:ninja` 是不同角色）。
@@ -160,7 +160,11 @@ look 加「跟臉同色的馬嘴、直立的馬耳朵」重生一次就好；B�
 - **`refFill` 0.88**：`crushed` 很寬，照身高撐滿會被另外縮成 0.88 倍（`eek`、`show` 也會縮一點），改成全部先一起縮，27 張都用同一個係數。size 40 時站姿高約 32。
 - C 表的 `press`、`easy`、`strain` 身體畫得比 A 表的 `idle` 小一點（約 0.92 倍，手舉高佔了位置），換姿勢時引擎的「換姿勢彈一下」蓋得過去，沒有另外放大。
 - 舉東西：`press` 手掌在圖的 u 0.28、v 0.2，`easy`／`strain` 兩手中間在 u 0.5、v 0.205，`crushed` 的背在 v 0.71（`src/names/scenes/strongman.ts` 的 `on()`）。
-- **D、E、F 表還沒生**：共用的姿勢裡缺的 33 個在 `.cut.json` 的 `fallback` 先借最接近的一張（lift／yawn 借 easy、throw 借 press、pull／bow 借 squat、flee 借 eek、duck 借 peek、tired／hot／sour 借 strain⋯），劇本指到不會壞，但那幾個姿勢演不出來。
+- **D、E、F 表還沒生**：共用的姿勢裡缺的 31 個（G 表補了 kick、pull）在 `.cut.json` 的 `fallback` 先借最接近的一張（lift／yawn 借 easy、throw 借 press、bow 借 squat、flee 借 eek、duck 借 peek、tired／hot／sour 借 strain⋯），劇本指到不會壞，但那幾個姿勢演不出來。
+- **G 表「開門」**（2026-12-01，給故事屋「門打不開」；清單 `scripts/sheets/strongman-G.txt`，`sheet:gen -- hero strongman G` 一次就過）：`kick` 一腳往前踢高（靴底在圖的 u 0.1～0.2、v 0.52～0.66）、`headbutt` 彎腰低頭用光頭撞（額頭在 u 0.2、v 0.47，很矮）、
+  `grin` 咧嘴亮出兩排大白牙、大拇指指著牙（黃色閃光）、`bite` 用牙咬住看不見的東西、身體往後倒（嘴前空的：牙在 u 0.14、v 0.42）、`pull` 雙手往前握拳往後拉、臉漲紅（拳頭在 u 0.12、v 0.5，手上空的）、
+  `poke` 一根食指輕輕推、小指翹起來（指尖在 u 0.045、v 0.476）、`gape` 下巴掉到胸口傻眼（淺藍汗）、`squeeze` 被左右擠扁、手臂貼身、兩旁淺藍擠壓線（像卡在門框裡，門框不在圖上）、`facepalm` 拍額頭吐舌頭好糗（黃色強調線、淺藍汗）。
+  `kick`、`pull` 原本是 fallback 借別張頂著的，加了 G 表就從 fallback 拿掉；其他七個是他自己的新姿勢名。
 
 對應寫在 `src/anim/heroes/<主角>.cut.json`。（還沒生出來的表可以設 `optional`，再用 `fallback` 先借別的姿勢頂著，劇本才不會指到不存在的圖。）
 
