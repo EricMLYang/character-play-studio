@@ -22,6 +22,9 @@ const BUILT_IN: Record<string, string[]> = {
   car: ['broken', 'dizzy', 'fast', 'happy', 'idle', 'surprised'],
   dino: ['dizzy', 'happy', 'idle', 'reach', 'roar', 'surprised'],
   firefighter: ['dizzy', 'happy', 'hose', 'idle', 'ladder', 'surprised'],
+  // 石頭人（2026-11-30，主角館的通用詞）：A、B 表跟大家同一套，C 表九格全是他的招牌（itch 鼻子癢、sneeze 打噴嚏（同共用的 sneeze）、pile 散成一堆、
+  // upside 組錯上下顛倒、ears 手長在頭頂、ball 縮成大圓石、cradle 捧著東西、freeze 不敢動、show 得意亮相）；D、E、F 表還沒生，那些共用姿勢先借最接近的一張（golem.cut.json 的 fallback）
+  golem: ['angry', 'back', 'ball', 'blow', 'bow', 'cold', 'cradle', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'ears', 'eat', 'fall', 'flat', 'flee', 'freeze', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'itch', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'peek', 'pile', 'point', 'ponder', 'pull', 'push', 'reach', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'upside', 'wait', 'walk', 'wave', 'yawn'],
   monster: ['dizzy', 'happy', 'idle', 'oops', 'roar', 'sleep', 'stuffed', 'surprised'],
   mouse: ['angry', 'back', 'blow', 'bow', 'cheese', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'scared', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stance', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
   ninja: ['dizzy', 'happy', 'hide', 'idle', 'surprised', 'throw'],

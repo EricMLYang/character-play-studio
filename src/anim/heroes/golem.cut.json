@@ -1,0 +1,61 @@
+{
+  "name": "石頭人",
+  "look": "石頭人——一顆一顆圓滾滾的大石頭疊成的溫柔大個子，Q 版比例、敦厚圓胖：身體是一顆又大又圓的大圓石（肚子的位置最寬），頭是疊在身體上面、小一點的一顆圓石（頭和身體之間有一道看得見的縫）；兩隻手臂各是一串由大到小、三顆連成一串的小圓石（肩膀那顆最大、拳頭那顆最小），兩隻腳是兩顆扁扁的橢圓石頭；每顆石頭之間都看得出細細的縫，是分開的一顆一顆、可以拆開。石頭是灰藍色：亮面淺灰藍、暗面深灰藍，有柔和的高光和陰影，看得出圓圓的體積，表面有幾道淺淺的刻紋和幾顆小斑點。石縫裡和兩邊肩膀上長著一小片一小片毛茸茸的嫩綠色青苔；頭頂正中間冒出一株兩片葉子的小綠芽（小小的、不要長高）；一邊肩膀上開著兩朵小小的黃色五瓣小花。臉上兩個圓圓的洞是眼睛，洞裡發出暖暖的琥珀色光（表情靠發光的眼睛形狀和眉毛位置的石頭刻紋變化）；嘴巴是一道細細的石縫，會張開、會彎成笑。不穿衣服、沒有任何配件、沒有武器。個性慢吞吞、溫柔、有點害羞，可愛不嚇人。整個角色圓滾滾、沒有稜角，不是方塊、不是尖尖的岩石怪、不是橘色；身上沒有粉紅色、沒有紅色。角色要把自己的格子站滿（身體佔格子高度的大部分），身邊和頭上沒有漂浮的東西。效果線（汗、抖動線、星星）用白色、黃色或淺藍色，不要綠色。用兩隻腳站立。",
+  "about": "主角館的通用詞「石頭人」（演字面意思：一顆一顆圓石疊成的人；原創造型，不是任何作品的角色）。2026-11-30 用 Codex 生圖畫的洋紅底姿勢表（3×3，畫風跟豬探長的表統一；他身上有青苔的綠，綠幕會吃掉，所以每張表都寫 key #FF00FF）。A 表情、B 動作跟豬探長同一套；C 表九格全是石頭人的招牌姿勢（鼻子癢 itch、打噴嚏 sneeze（跟共用的 sneeze 同名同義，所以不用借）、散成一堆 pile、上下顛倒 upside、手長在頭頂 ears、縮成大圓石 ball、捧著東西 cradle、不敢動 freeze、得意亮相 show），沒有共用 C 表的 sleep～cold。D、E、F 表還沒生：共用的那些姿勢先用 fallback 借 A、B、C 表最接近的一張頂著（補表時把 fallback 對應的幾個拿掉、sheets 加上那張表）。朝左（臉大多偏正面）。比例以 A 表的 idle 身高為準。沒有放大鏡，think 跟托下巴的 ponder 同一張。來源與版面規則見 assets/hero-sheets/README.md。",
+  "ref": "idle",
+  "sheets": {
+    "A": {
+      "file": "golem-A.png",
+      "key": "#FF00FF",
+      "poses": ["idle", "happy", "laugh", "surprised", "dizzy", "angry", "cry", "scared", "smug"]
+    },
+    "B": {
+      "file": "golem-B.png",
+      "key": "#FF00FF",
+      "poses": ["reach", "point", "listen", "ponder", "walk", "sneak", "flat", "wait", "back"]
+    },
+    "C": {
+      "file": "golem-C.png",
+      "key": "#FF00FF",
+      "poses": ["itch", "sneeze", "pile", "upside", "ears", "ball", "cradle", "freeze", "show"]
+    }
+  },
+  "alias": {
+    "think": "ponder"
+  },
+  "fallback": {
+    "sleep": "ball",
+    "eat": "happy",
+    "dash": "walk",
+    "fall": "dizzy",
+    "wave": "happy",
+    "push": "reach",
+    "cold": "scared",
+    "kick": "walk",
+    "throw": "point",
+    "pull": "reach",
+    "lift": "happy",
+    "jump": "happy",
+    "hug": "happy",
+    "blow": "angry",
+    "peek": "sneak",
+    "flee": "scared",
+    "sour": "angry",
+    "spicy": "cry",
+    "stinky": "wait",
+    "full": "dizzy",
+    "yawn": "smug",
+    "drool": "happy",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "scared",
+    "hungry": "cry",
+    "hot": "surprised",
+    "doze": "smug",
+    "know": "point",
+    "stomp": "angry",
+    "bow": "smug",
+    "duck": "scared",
+    "slip": "surprised"
+  }
+}
