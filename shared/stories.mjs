@@ -626,6 +626,33 @@ export const STORIES = [
       { id: 'end', text: '花生吃花生。' },
     ],
   },
+  {
+    // 2026-11-30：大腳怪（hero:bigfoot）的腳太大，走路又不看下面，一直踩到東西。大腳是這本的明星：每一頁的鏡頭、道具都圍著那雙腳。
+    // 腳下有什麼（全部都要）：蛙（踩扁了，啵一聲彈回來、跳到他鼻子上不走）、星（掉在地上的星星好燙，他抱著腳一直跳）、
+    // 龜（縮進殼裡變成滑板，他一屁股坐上去，烏龜載著他咻一聲跑掉、繞一圈回來）。
+    // 腳好累、黑黑的，大腳去哪裡洗（有目標）：河（對的：冰冰涼涼，小魚來親腳底，他癢到笑翻）；茶（一大碗熱茶，燙到跳上天）；土（腳被種在土裡，澆水，腳上開花）。
+    // 回馬槍：他學會低頭看腳下了——結果沒看前面，一頭撞上樹，蛙又跳到他鼻子上。
+    // 選項的字是他在「餵大怪獸」答錯過的：蛙、星（各 4 次）、河、茶（各 2）、龜（1）；土看過但從來沒當過選項。
+    // 「踩、痛、髒、放、燙、滑、路、出」都不在字庫，所以說「腳下有」「好熱」「黑黑的」「去河裡洗一洗」。蛙、星、河、茶碗、土堆等是道具圖（props-38）
+    id: 'bigstep', title: '大腳怪的大腳', hero: 'bigfoot', emoji: '🦶',
+    pages: [
+      { id: 'big', text: '大腳怪的腳好大好大！' },
+      { id: 'walk', text: '他走來走去，不看下面。' },
+      { id: 'step', ask: '他的腳下有＿！', all: true, options: [
+        { char: '蛙', emoji: 'prop:frog-flat', text: '是蛙！蛙跳到他的鼻子上！' },
+        { char: '星', emoji: 'prop:star-hot', text: '是星！好熱！好熱！' },
+        { char: '龜', emoji: 'prop:turtle-shell', text: '是龜！他坐在龜上跑了！' },
+      ] },
+      { id: 'dirty', text: '他的大腳好累，黑黑的。' },
+      { id: 'wash', ask: '大腳去＿裡洗一洗！', options: [
+        { char: '河', emoji: 'prop:fish-kiss', text: '是河！小魚親他的腳！', ok: true },
+        { char: '茶', emoji: 'prop:tea-bowl', text: '是茶！他跳到天上了！' },
+        { char: '土', emoji: 'prop:dirt', text: '是土！他的腳開花了！' },
+      ] },
+      { id: 'know', text: '他知道了，要看下面！' },
+      { id: 'end', text: '他沒看前面。是樹！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
