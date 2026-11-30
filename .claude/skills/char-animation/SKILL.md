@@ -644,6 +644,8 @@ emoji 沒有、或硬湊會教錯的東西（楊桃畫成 ⭐，他會學成楊�
 | `pig-old1`、`pig-old`、`pig-old-walk`、`pig-old-huh`、`pig-old-trip` | 夢裡變老的豬探長（props-34，同一隻 `hero:pig`）：白鬍子到胸口拄拐杖／白鬍子拖地、小圓眼鏡、駝背／拄拐杖發抖慢慢走／手放耳邊「蛤？」／被自己的鬍子絆倒趴地。五張同一個比例，跟 `hero:pig` 同 size、同 x 直接 swap；道具圖（不踩步伐、不做小動作），朝左 | 故事屋「小豬的夢」 |
 | `leopard`、`leopard-run`、`leopard-brake`、`leopard-wet`、`leopard-dizzy`、`leopard-happy`、`leopard-brown`、`leopard-black` | Q 版小豹（props-35，黃底黑斑點）：插腰得意／全速衝刺（扁長、自帶速度線）／緊急煞車（腳下灰塵）／濕透發抖／坐著頭暈吐舌頭／開心大笑／全身咖啡色沒斑點（頭上自帶問號）／全身黑只剩白眼睛白牙（白亮邊，暗處也看得到）。八張同一個比例可以 swap；道具圖（不踩步伐、不做小動作），朝左 | 故事屋「小豹跑好快」 |
 | `tea` | 一大杯冒熱氣的茶（props-35，白馬克杯，杯口寬，角色放在它前面一格就像掉進杯子裡） | 故事屋「小豹跑好快」 |
+| `star-flower`、`snake-flower`、`snake-wrap`、`car-flower`、`umbrella-flower`、`melon-flower` | 「花＿」（props-36）：開花的星星（笑臉）／身上印滿小花的蛇（抬頭朝左）／同一條蛇繞成好幾圈（擋在角色身體前面就像被纏住，跟 `snake-flower` 同一個比例）／開滿花的黃色小汽車（朝左）／淺藍色花傘（傘頂一朵大黃花、彎鉤握把）／開花的西瓜。都是道具圖（不踩步伐、不做小動作），蛇要扭自己寫 `tilt` | 故事屋「他叫花生」 |
+| `peanut-pile`、`peanut-big`、`mountain-flower` | 一大堆帶殼花生（寬扁、底部平，擋在角色前面就是被埋住）／一顆超大的帶殼花生／開滿花的小山（底部平）（props-36） | 故事屋「他叫花生」 |
 | `chest`、`chest-open`、`gold-pile`、`pillow` | 關著的寶箱／同一個寶箱打開滿出金幣寶石（同 size swap）；一大堆金幣小山（寬扁，size 36 埋到 size 30 角色的眼睛）；白色大枕頭 | 故事屋「小豬的夢」 |
 
 注意：寬扁的道具（`metro`）size 要寫很大（長邊）：捷運 size 112 才比人高一點。原圖只有 400 像素寬，放到滿畫面會有點軟。

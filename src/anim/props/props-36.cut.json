@@ -1,0 +1,7 @@
+{
+  "about": "第三十六張道具表（2026-11-30，Codex 生圖，洋紅底 3×3）：故事屋「他叫花生」用的「花＿」——叫錯花生的名字，那個字就真的出現：開花的星星（有笑臉，五個角和身上開著白、藍、橘色小花）／花花的蛇（淺綠色、身上印滿小花，抬頭朝左吐舌）／同一條蛇繞成好幾圈（擋在角色身體前面，像被蛇纏住）／開滿花的黃色小汽車（車頭朝左、車頂一大束花）／打開的淺藍色花傘（傘頂一朵大黃花、彎鉤握把）／開花的西瓜（頂上一圈花）。再加一大堆帶殼花生（底部平）、開滿花的小山（花山，底部平）、一顆超大的帶殼花生。清單在 scripts/sheets/props-36.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-36.png",
+  "key": "#FF00FF",
+  "props": ["star-flower", "snake-flower", "snake-wrap", "car-flower", "umbrella-flower", "melon-flower", "peanut-pile", "mountain-flower", "peanut-big"],
+  "together": [["snake-flower", "snake-wrap"]]
+}

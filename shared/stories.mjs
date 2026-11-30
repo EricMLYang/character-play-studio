@@ -601,6 +601,31 @@ export const STORIES = [
       { id: 'end', text: '好大的牙！大魚笑了！' },
     ],
   },
+  {
+    // 2026-11-30：浣熊花生（hero:raccoon）的名字一直被叫錯，而且叫錯的那個字會真的發生在他身上——叫他「花傘」，一把花傘把他吹上天。
+    // 他越來越無奈：小豬先叫錯兩次（全部都要：傘、瓜；只選一個就接「他好累」太快），他每次都爬起來客客氣氣伸手比「是花生」；接著嘆一大口氣、整隻攤平在地上；
+    // 大家再叫錯（全部都要：星、蛇、車），他攤著連動都不動，星砸、蛇纏、車開過去，只抬一下眼；最後跳起來大叫「是花生！」。
+    // 回馬槍：大家終於叫對了——「花生」兩個字也會演出來，一大堆花生從天上掉下來把他埋了；他放棄了，吃花生。
+    // 選項的字是他看過、聽起來像「生」或常錯的：星（最該練）、蛇、車、傘、瓜。「生」還沒看過字卡，只在句子裡（幾乎每頁都有「花生」）。
+    // 花星、花蛇、花車、花傘、花瓜、花生堆是道具圖（props-36）
+    id: 'peanut', title: '他叫花生', hero: 'raccoon', emoji: '🥜',
+    pages: [
+      { id: 'hi', text: '他叫花生。大家好！' },
+      { id: 'pig', ask: '小豬叫他花＿！', all: true, options: [
+        { char: '傘', emoji: 'prop:umbrella-flower', text: '是花傘！他飛上天了！' },
+        { char: '瓜', emoji: 'prop:melon-flower', text: '是花瓜！瓜打到他的頭！' },
+      ] },
+      { id: 'sigh', text: '是花生，花生。他好累。' },
+      { id: 'call', ask: '大家都叫他花＿！', all: true, options: [
+        { char: '星', emoji: 'prop:star-flower', text: '是花星！星打到他了！' },
+        { char: '蛇', emoji: 'prop:snake-flower', text: '是花蛇！蛇把他抱起來！' },
+        { char: '車', emoji: 'prop:car-flower', text: '是花車！車開過去了！' },
+      ] },
+      { id: 'mad', text: '他大叫，是花生！花生！' },
+      { id: 'pile', text: '好！大家叫他花生！' },
+      { id: 'end', text: '花生吃花生。' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
