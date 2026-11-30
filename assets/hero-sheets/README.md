@@ -57,7 +57,7 @@ G 表（2026-11-15 補，**只有狗狗警長有**，給「老」用；用 `npm 
 | 雷公 | `thunder-*.png`（只有 A～C） | 見下面「雷公」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 石頭人 | `golem-*.png`（只有 A～C，**洋紅底**） | 見下面「石頭人」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 大腳怪 | `bigfoot-*.png`（只有 A～C） | 見下面「大腳怪」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
-| 天馬 | `pegasus-*.png`（只有 A～C，**四隻腳**） | 見下面「天馬」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
+| 天馬 | `pegasus-*.png`（A～C，加一張 G 表「吃」，**四隻腳**） | 見下面「天馬」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 大力士 | `strongman-*.png`（只有 A～C） | 見下面「大力士」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 
 - **小老鼠換了造型**：舊貼紙是沒穿衣服的調皮小老鼠；新表照爸爸影片裡的紅頭巾忍者小老鼠畫，畫風統一成跟豬探長一樣。
@@ -139,7 +139,10 @@ look 加「跟臉同色的馬嘴、直立的馬耳朵」重生一次就好；B�
   原本照身高撐滿時有 17 張姿勢各自被縮成 0.88～0.99 倍（大小會跳），現在 27 張全用同一個係數、沒有一張另外縮。size 40 時站姿約高 32、寬 31。
 - **四隻腳在引擎裡沒有另外處理**：主角一律算會走路的角色，水平 `moveTo` 的自動步伐是上下顛＋左右擺，套在 `dash`（四蹄騰空）上看起來就是小跑步；閒著的換重心、點頭也適合他。
   飛的時候（有上下移動的 `moveTo`）引擎本來就不踩步伐。
-- **D、E、F 表還沒生**：共用的姿勢裡缺的 33 個在 `.cut.json` 的 `fallback` 先借最接近的一張（sleep／tired／hot 借 pant、fall／full 借 dizzy、push／pull／bow 借 ready、flee 借 dash、slip 借 tumble、lift 借 show⋯），劇本指到不會壞，但那幾個姿勢演不出來。
+- **D、E、F 表還沒生**：共用的姿勢裡缺的 28 個（G 表補了 eat、drool、hungry、full、bow）在 `.cut.json` 的 `fallback` 先借最接近的一張（sleep／tired／hot 借 pant、fall 借 dizzy、push／pull 借 ready、flee 借 dash、slip 借 tumble、lift 借 show⋯），劇本指到不會壞，但那幾個姿勢演不出來。
+- **G 表「吃」**（2026-12-01，給故事屋「天馬好餓」；清單 `scripts/sheets/pegasus-G.txt`，`sheet:gen -- hero pegasus G` 一次就過）：`eat` 張大嘴咬（露出兩排方形馬牙、嘴前空的：食物另外放在圖的 u 0.15、v 0.46）、`chew` 鼓著臉頰嚼（嘴旁白色嚼動線）、
+  `drool` 流口水盯著左上方（淺藍口水）、`hungry` 肚子扁扁凹進去、旁邊淺藍咕嚕線、`full` 吃撐了後腿坐地摸圓肚子、`burp` 打嗝（嘴前一團白氣、黃色驚嚇線）、`gulp` 脖子鼓一包吞下去、`bow` 前腳跪下低頭道歉（淺藍汗）、`yum` 閉眼舔嘴巴（黃色閃光）。
+  `eat`、`drool`、`hungry`、`full`、`bow` 原本是 fallback 借別張頂著的，加了 G 表就從 fallback 拿掉；`chew`、`burp`、`gulp`、`yum` 是他自己的新姿勢名。`hungry`、`bow` 兩格的耳朵往兩旁攤（難過的樣子，不是垂下來的狗耳朵）。
 - 站在雲上（主角館的名字動畫）：雲 `prop:cloud-happy` size C 在 `c` 時，天馬的 y＝`c.y − 0.08·C − 0.46·S`（`src/names/scenes/pegasus.ts` 的 `onCloud()`）。他是白色的，背景要夠深（那支用深藍到橘紅的黃昏）、也不要讓他飛過背景的太陽。
 
 ### 大力士（2026-11-30 加，主角館的通用詞）

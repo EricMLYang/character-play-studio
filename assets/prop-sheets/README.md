@@ -40,6 +40,7 @@
 | props-36 | `star-flower` 開花的星星（黃色、笑臉、身上開著白藍橘小花） | `snake-flower` 花花的蛇（淺綠、身上印滿小花，抬頭朝左吐舌） | `snake-wrap` 同一條蛇繞成好幾圈（擋在角色身體前面像被纏住） | `car-flower` 開滿花的黃色小汽車（車頭朝左、車頂一大束花） | `umbrella-flower` 打開的淺藍色花傘（傘頂一朵大黃花、彎鉤握把） | `melon-flower` 開花的西瓜（頂上一圈花） | `peanut-pile` 一大堆帶殼花生（底部平） | `mountain-flower` 開滿花的綠色小山（底部平） | `peanut-big` 一顆超大的帶殼花生 |
 | props-37 | `barbell` 老式馬戲團大槓鈴（兩端黑色大鐵球、橫放） | `barbell-bent` 同一根被壓成 V 字（兩顆鐵球翹在兩邊） | `dumbbell` 小啞鈴 | `car-blue` 天藍色圓圓的小汽車（車頭朝左、車頂平） | `kettlebell` 黑色壺鈴 | `anvil` 卡通鐵砧（尖角朝左） | `circus-drum` 紅黃直條紋的馬戲團圓台 | `circus-tent` 紅白條紋的馬戲團大帳篷 | `bunting` 一串彩色三角旗（寬扁） |
 | props-38 | `river` 一段橫著流的小河（藍水、白浪花箭頭、上下綠草岸；寬扁） | `dirt` 一大堆深咖啡色鬆土（土丘、底部平） | `star-hot` 燙得發紅的大星星（黃到橘紅、嚇一跳的小臉、冒熱氣） | `footprint` 淺咖啡色大腳印（直立、五個圓腳趾） | `fish-kiss` 嘟嘴親親的小金魚（朝左、嘴前一顆紅愛心） | `mud` 一坨濺開的深咖啡色泥巴（寬扁） | `watering-can` 天藍色澆水壺（壺嘴朝左上） | `frog-flat` 被踩扁的青蛙（綠餅、螺旋眼、吐舌頭；寬扁） | `tea-bowl` 又大又寬的青花白瓷茶碗（黃褐色熱茶、兩片茶葉、冒熱氣） |
+| props-39 | `moon-bite-cry` 被咬掉一口的月公公大哭（缺口在左、齒痕、碎屑） | `moon-bite-happy` 同一顆開心大笑 | `moon-bite-shock` 同一顆嚇一跳 | `mooncake-bite` 被咬一口的月餅（缺口在左、露出蛋黃） | `star-snack` 胖胖的金黃色星星（沒有臉） | `star-bite` 同一顆左上的角被咬掉 | `cloud-snack` 蓬鬆的白雲（沒有臉；寬扁） | `cloud-bite` 同一朵左邊被咬一口 | `egg-splat` 一灘打破的生蛋（蛋白攤開、圓蛋黃、下緣滴蛋汁；寬扁） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -432,3 +433,11 @@ props-38 要注意（九格清單在 `scripts/sheets/props-38.txt`，2026-12-01 
 - `frog-flat` 跟 props-4 的 `frog` 不同張表，但同 size 時青蛙餅比蹲著的青蛙寬：當「踩扁 → 啵一聲彈回來」直接 `swap` 加 `squash` 就看不出跳。
 - `mud` 寬扁（內容中心在 v 0.695）；貼在腳底當泥巴用 `float`，加 `tint: 'brightness(0.55)'` 變成黑黑的泥巴。
 - `fish-kiss` 朝左（嘴在左邊），從左邊跳過去親東西要 `flip`。`footprint` 畫成直立的腳印（不是平躺在地上的），這次沒用到。
+
+props-39 要注意（九格清單在 `scripts/sheets/props-39.txt`，2026-12-01 給故事屋「天馬好餓」；第一次 Codex 沒存檔（結束碼非 0），重跑一次就好）：
+- 用 `npm run sheet:gen -- prop 39 scripts/sheets/props-39.txt --ref assets/prop-sheets/props-31.png` 生的：`--ref` 是這次替 `scripts/sheet-gen.mjs` 加的，多附一張舊的道具表，清單裡寫「照第一張附圖」的格子就照它畫——被咬一口的月公公、月餅跟 props-31 的長得一樣（帽子、圓坑、臉、壓花）。
+- `moon-bite-*` 三張用 `together` 綁一組；**畫得比 props-31 的月公公大**：從 `moon-*` swap 過去要 `scaleTo` 0.85 才一樣大（腳底對齊，所以 y 往下 0.075 × size）。缺口在左邊（從左邊咬），臉往右偏一點。
+- `mooncake-bite` 跟 props-31 的 `mooncake` 同 size swap 就對齊（寬一樣）；缺口在左，從右邊咬就兩張都 `flip`。
+- `star-snack`／`star-bite`、`cloud-snack`／`cloud-bite` 各綁一組，同 size swap；缺口都在左（嘴巴從左邊來）。星星、雲都沒有臉——這兩個是「被吃的食物」，不是角色。
+- `egg-splat` 寬扁（內容在 v 0.3～0.96，下緣的蛋汁往下滴）；蓋在頭頂當「蛋黃在頭上」：`float`，跟著頭一起移動。
+

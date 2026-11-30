@@ -33,8 +33,9 @@ const BUILT_IN: Record<string, string[]> = {
   ninja: ['dizzy', 'happy', 'hide', 'idle', 'surprised', 'throw'],
   // 天馬（2026-11-30，主角館的通用詞）：四隻腳的 Q 版小馬。A、B 表的姿勢名與意思跟大家同一套（清單改寫成四腳演得出來的樣子），C 表九格全是他的招牌（ready 蹲低預備起跑、
   // dash 四蹄騰空全速跑（同共用的 dash）、flap 拚命拍小翅膀、fly 飛起來得意、lookdown 往下看嚇到、tumble 肚子朝上往下掉、plunge 倒栽蔥屁股朝天、pant 趴著喘、show 後腳站立亮相）；
-  // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（pegasus.cut.json 的 fallback）
-  pegasus: ['angry', 'back', 'blow', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flap', 'flat', 'flee', 'fly', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'lookdown', 'pant', 'peek', 'plunge', 'point', 'ponder', 'pull', 'push', 'reach', 'ready', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'tumble', 'wait', 'walk', 'wave', 'yawn'],
+  // 另有 G 表「吃」（2026-12-01，故事屋「天馬好餓」）：eat 張大嘴咬、chew 鼓臉頰嚼、drool 流口水、hungry 肚子餓、full 吃撐坐著、burp 打嗝、gulp 一口吞下、bow 跪下道歉、yum 舔嘴巴；
+  // D、E、F 表還沒生，其他共用姿勢先借最接近的一張（pegasus.cut.json 的 fallback）
+  pegasus: ['angry', 'back', 'blow', 'bow', 'burp', 'chew', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flap', 'flat', 'flee', 'fly', 'full', 'giggle', 'gulp', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'lookdown', 'pant', 'peek', 'plunge', 'point', 'ponder', 'pull', 'push', 'reach', 'ready', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'tumble', 'wait', 'walk', 'wave', 'yawn', 'yum'],
   // 大力士（2026-11-30，主角館的通用詞）：老派馬戲團的大力士。A、B 表跟大家同一套，C 表九格全是他的招牌（flex 秀二頭肌、squat 深蹲抓槓、press 單手舉過頭（手上空的）、
   // easy 雙手舉過頭打哈欠（手上空的）、strain 舉到臉漲紅腿發抖、crushed 被壓扁趴地只露手腳、eek 嚇到跳起來抱住自己、peek 躲著偷看（同共用的 peek）、show 雙手秀二頭肌亮相）；
   // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（strongman.cut.json 的 fallback）

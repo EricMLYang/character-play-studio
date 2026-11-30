@@ -1,0 +1,7 @@
+{
+  "about": "第三十九張道具表（2026-12-01，Codex 生圖，洋紅底 3×3）：故事屋「天馬好餓」用的。被咬掉一口的月公公三張（左邊一個圓弧缺口＋齒痕＋碎屑；大哭／開心大笑／嚇一跳，照 props-31 的月公公畫的，用 --ref 附了 props-31）／被咬一口的月餅（照 props-31 的月餅，缺口在左、露出蛋黃）／一顆胖胖的金黃色星星（沒有臉）／同一顆星星左上的角被咬掉／一朵蓬鬆的白雲（沒有臉）／同一朵左邊被咬一口／一灘打破的生蛋（蛋白攤開、中間圓蛋黃、下緣往下滴）。清單在 scripts/sheets/props-39.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-39.png",
+  "key": "#FF00FF",
+  "props": ["moon-bite-cry", "moon-bite-happy", "moon-bite-shock", "mooncake-bite", "star-snack", "star-bite", "cloud-snack", "cloud-bite", "egg-splat"],
+  "together": [["moon-bite-cry", "moon-bite-happy", "moon-bite-shock"], ["star-snack", "star-bite"], ["cloud-snack", "cloud-bite"]]
+}

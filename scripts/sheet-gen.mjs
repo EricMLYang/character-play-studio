@@ -6,6 +6,8 @@
 //   npm run sheet:gen -- hero sheriff G scripts/sheets/sheriff-G.txt   主角：<id> <表的代號> <九格清單檔>
 //   npm run sheet:gen -- hero dino A scripts/sheets/hero-A.txt --new --look "……"   全新角色的第一張表
 //   npm run sheet:gen -- prop 9 scripts/sheets/props-9.txt             道具：<第幾張> <九格清單檔>
+//   npm run sheet:gen -- prop 39 scripts/sheets/props-39.txt --ref assets/prop-sheets/props-31.png
+//     道具要跟以前畫過的同一個東西長得一樣（被咬一口的月公公）：--ref 多附一張舊的道具表，清單裡寫「照第一張附圖的第幾格」
 //   npm run sheet:gen -- hero cat A scripts/sheets/hero-A.txt --from 上傳.png --look-out look.txt
 //     以一張圖裡的主角當新角色（Studio 的「角色九宮格 → 上傳圖片做新角色」走這條）：
 //     附兩張圖給 Codex——上傳的圖決定長相、豬探長的 A 表只對齊畫風與版面；沒給 --look 就請 Codex 順便寫一句角色描述存到 --look-out
@@ -31,7 +33,7 @@ const PROP_DIR = path.join(ROOT, 'assets/prop-sheets')
 const fail = (msg) => { console.error(msg); process.exit(1) }
 
 const argv = process.argv.slice(2)
-const flags = { props: false, look: '', force: false, isNew: false, magenta: false, from: '', lookOut: '' }
+const flags = { props: false, look: '', force: false, isNew: false, magenta: false, from: '', lookOut: '', ref: '' }
 const pos = []
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--props') flags.props = true
@@ -41,6 +43,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (argv[i] === '--look') flags.look = argv[++i] ?? ''
   else if (argv[i] === '--from') flags.from = argv[++i] ?? ''
   else if (argv[i] === '--look-out') flags.lookOut = argv[++i] ?? ''
+  else if (argv[i] === '--ref') flags.ref = argv[++i] ?? ''
   else pos.push(argv[i])
 }
 const kind = pos[0]
@@ -100,9 +103,11 @@ ${list}
   name = `props-${n}`
   outDir = PROP_DIR
   ref = path.join(HERO_DIR, 'pig-A.png')
+  if (flags.ref && !fs.existsSync(flags.ref)) fail(`找不到 --ref 的圖：${flags.ref}`)
+  if (flags.ref) extraRefs = [path.resolve(flags.ref)]
   prompt = `請用你的生圖工具（image generation）產生一張圖，存成目前資料夾的 ${name}.png，然後只回報檔案路徑與圖片尺寸。不要寫程式畫圖、不要用其他方式合成，一定要用生圖工具；解析度選最大的正方形。
 
-圖的內容：兒童動畫用的道具圖表。我附上的參考圖只用來對齊畫風（同樣乾淨的深色描邊、柔和的賽璐璐上色、飽和乾淨的顏色），不要畫出參考圖裡的角色。
+圖的內容：兒童動畫用的道具圖表。${flags.ref ? '我附上兩張圖：第一張是之前畫好的道具表，清單裡說「照第一張附圖」的那幾格，要畫成跟它裡面那個東西同一個造型（同樣的臉、配件、顏色、花紋、描邊），只改清單說的地方；第二張只用來對齊畫風，不要畫出第二張圖裡的角色。' : '我附上的參考圖只用來對齊畫風（同樣乾淨的深色描邊、柔和的賽璐璐上色、飽和乾淨的顏色），不要畫出參考圖裡的角色。'}
 
 版面：一張正方形圖，3×3 九宮格，共 9 個動物或道具，每格一個，置中、盡量畫大。格與格之間留白，東西不可以超出自己的格子，也不可以互相碰到。每個都要完整入鏡、一眼認得出是什麼。
 
