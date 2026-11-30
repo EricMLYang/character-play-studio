@@ -1,0 +1,88 @@
+{
+  "name": "大腳怪",
+  "look": "大腳怪——森林裡一隻害羞的長毛小怪獸（原創造型，演字面意思「腳很大的怪」），Q 版比例、圓滾滾：大大的圓頭和小小圓圓的身體連成一顆毛球，兩隻短短的小手；最重要的特徵是一雙超大的腳——每一隻腳都比他的頭還大，兩隻腳併起來比身體寬一倍，扁扁圓圓、前端圓鼓鼓的像兩個大麵包，任何姿勢都看得出腳超大。全身是栗棕色的蓬蓬長毛，毛一撮一撮、有層次，深淺兩階（亮面栗棕帶一點焦糖色的毛尖，暗面深咖啡色），頭頂一撮往上翹的毛；臉和圓肚子是奶油色的短毛；臉上一個圓圓的深棕色大鼻子，一雙圓圓亮亮的黑眼睛（有白色高光），臉頰淡淡的粉橘色，小小的嘴巴，下嘴唇冒出兩顆小小的白色下虎牙（圓圓鈍鈍的、不尖）。腳背蓋著栗棕色的毛，前端露出五根圓圓的奶油色腳趾（大拇趾特別大特別圓），腳底是淺橘色的肉墊（腳掌一個大肉墊、每根腳趾一個小圓肉墊）。脖子圍一條紅黃格紋的毛線圍巾（紅底配黃色格線，看得到織紋和摺痕，打一個結、兩端垂下來、末端一排流蘇），這是他唯一的衣物。手是圓圓的毛手、沒有爪子。個性很害羞、溫柔、可愛，一點都不嚇人。不是藍色、不是紫色、沒有斑點、沒有角、沒有背帶、不是白色的雪怪。身上和圍巾都沒有任何綠色。角色要把自己的格子站滿（大頭、身體加大腳佔格子高度的大部分），身邊和頭上沒有漂浮的東西；每一格的角色與效果線都要離格子邊緣遠一點。效果線（汗、抖動線、星星）用白色、黃色或淺藍色，不要綠色。用兩隻腳站立。",
+  "about": "主角館的通用詞「大腳怪」（演字面意思：腳超大的長毛小怪；原創造型，不是任何作品的角色）。2026-11-30 用 Codex 生圖畫的綠底姿勢表（3×3，畫風跟豬探長的表統一；身上是栗棕、奶油、紅黃格紋圍巾、淺橘肉墊，沒有綠色）。A 表情、B 動作跟豬探長同一套；C 表九格全是大腳怪的招牌姿勢（踮大腳偷溜 tiptoe、蹲著遮眼「你看不到我」hide、抬腳看腳底 sole、抱腳單腳跳喊痛 ouch、用力一跺 stomp（跟共用的 stomp 同名同義，所以不用借）、坐著翹腳動腳趾 wiggle、腳底被搔癢笑翻 tickle、害羞拿圍巾遮臉 blush、秀出大腳亮相 show），沒有共用 C 表的 sleep～cold。D、E、F 表還沒生：共用的那些姿勢先用 fallback 借 A、B、C 表最接近的一張頂著（補表時把 fallback 對應的幾個拿掉、sheets 加上那張表）。朝左（臉大多偏正面）。比例以 A 表的 idle 身高為準。沒有放大鏡，think 跟托下巴的 ponder 同一張。來源與版面規則見 assets/hero-sheets/README.md。",
+  "ref": "idle",
+  "sheets": {
+    "A": {
+      "file": "bigfoot-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "angry",
+        "cry",
+        "scared",
+        "smug"
+      ]
+    },
+    "B": {
+      "file": "bigfoot-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "walk",
+        "sneak",
+        "flat",
+        "wait",
+        "back"
+      ]
+    },
+    "C": {
+      "file": "bigfoot-C.png",
+      "poses": [
+        "tiptoe",
+        "hide",
+        "sole",
+        "ouch",
+        "stomp",
+        "wiggle",
+        "tickle",
+        "blush",
+        "show"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder"
+  },
+  "fallback": {
+    "sleep": "wiggle",
+    "eat": "happy",
+    "dash": "tiptoe",
+    "fall": "dizzy",
+    "wave": "happy",
+    "push": "reach",
+    "cold": "scared",
+    "kick": "stomp",
+    "throw": "point",
+    "pull": "reach",
+    "lift": "happy",
+    "jump": "happy",
+    "hug": "happy",
+    "blow": "angry",
+    "peek": "hide",
+    "flee": "scared",
+    "sour": "angry",
+    "spicy": "cry",
+    "stinky": "wait",
+    "full": "wiggle",
+    "yawn": "smug",
+    "drool": "happy",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "scared",
+    "hungry": "cry",
+    "hot": "surprised",
+    "doze": "smug",
+    "know": "point",
+    "bow": "blush",
+    "duck": "hide",
+    "slip": "ouch",
+    "sneeze": "surprised"
+  }
+}
