@@ -1,0 +1,7 @@
+{
+  "about": "第四十一張道具表（2026-12-01，Codex 生圖，洋紅底 3×3）：故事屋「頭飛走了」用的。石頭人（hero:golem）單獨一顆頭五張同一個比例（微笑／閉眼大笑／嚇一跳冒汗／眼睛轉圈圈頭暈／冷到發抖、頭頂蓋雪、身邊淺藍抖動線；用 --ref 附了 assets/hero-sheets/golem-A.png 照他的頭畫）；大電燈泡兩張同一個比例（沒開燈的透明玻璃燈泡／開燈發黃光、四周放射光線，都是銀灰色螺紋燈頭朝下）；一塊像「田」字的田（四邊和中間十字是淺咖啡色田埂，四格深褐泥土種一排排小菜苗，寬扁）；被咬掉一口的大包子（缺口在右上、露出肉餡、冒熱氣，跟 props 的 bao 長得差不多）。清單在 scripts/sheets/props-41.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-41.png",
+  "key": "#FF00FF",
+  "props": ["golem-head", "golem-head-laugh", "golem-head-shock", "golem-head-dizzy", "golem-head-cold", "bulb", "bulb-on", "field", "bao-bite"],
+  "together": [["golem-head", "golem-head-laugh", "golem-head-shock", "golem-head-dizzy", "golem-head-cold"], ["bulb", "bulb-on"]]
+}

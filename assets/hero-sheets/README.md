@@ -105,6 +105,12 @@ G 表（2026-11-15 補，**只有狗狗警長有**，給「老」用；用 `npm 
 - C 表原圖第 1 列的 `sneeze` 拳頭跟 `pile` 的手臂石頭貼在一起（隔了 0 像素），切圖找不到直的格線：**原圖已把第 1 列第 3 格整格往右平移 8 像素**（補洋紅），內容沒動。
 - **D、E、F 表還沒生**：共用的姿勢裡缺的 33 個在 `.cut.json` 的 `fallback` 先借最接近的一張頂著（sleep 借 ball、duck 借 scared、giggle 借 laugh⋯），劇本指到不會壞，但那幾個姿勢演不出來。
 - 主角館的名字動畫在頭上放東西時：頭頂（小芽旁）在 `idle`／`smug`／`freeze` 約是圖的 u 0.53、v 0.13，`itch` 偏右（u 0.6），`pile` 在 u 0.59、v 0.36（`src/names/scenes/golem.ts` 的 `on()`）。
+- **G 表「沒有頭」**（2026-12-01，給故事屋「頭飛走了」；清單 `scripts/sheets/golem-G.txt`，`sheet:gen -- hero golem G … --magenta` 一次就過）：頭那顆整顆不見，大圓石身體的頂端是一圈青苔圍著的平石頭面（像一個空的洞口），身體上沒有臉。
+  `headless` 站好、`grope` 往左跨一步雙手往前亂摸、`nohead-shock` 嚇得跳起來雙手高舉（白色驚嚇線）、`shrug` 攤手、`pat` 雙手摸脖子找頭（淺藍汗）、`nohead-cradle` 雙手捧在胸前（手心空的）、
+  `swat` 一腳抬起雙手在頭頂上亂揮趕蟲（白色揮動線）、`nohead-lift` 雙手舉高托著（兩手中間空一顆頭的位置）、`nohead-sit` 一屁股坐地（白色暈眩線）。九個都是新的姿勢名（不跟共用的重名）。
+  身體跟 A 表 `idle` 的身體一樣大（同一個比例切，不用 `scale`）；`shrug`、`swat`、`nohead-sit`、`nohead-shock` 照站姿的比例會超出畫布，各自縮成 0.9～0.97 倍。
+  脖子（那一圈平石頭面的中心）在圖上的位置：`headless` u 0.49、v 0.33，`grope` 0.55、0.31，`nohead-shock` 0.42、0.38，`shrug` 0.5、0.36，`pat` 0.49、0.37，`nohead-cradle` 0.49、0.34，`swat` 0.52、0.32，`nohead-lift` 0.51、0.35，`nohead-sit` 0.5、0.34（`src/story/scenes/rockhead.ts` 的 `NECK`）。
+  單獨一顆頭是道具圖 `prop:golem-head*`（props-41），不在這張表。
 
 ### 大腳怪（2026-11-30 加，主角館的通用詞）
 
