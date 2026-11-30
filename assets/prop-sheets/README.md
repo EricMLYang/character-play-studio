@@ -43,6 +43,7 @@
 | props-39 | `moon-bite-cry` 被咬掉一口的月公公大哭（缺口在左、齒痕、碎屑） | `moon-bite-happy` 同一顆開心大笑 | `moon-bite-shock` 同一顆嚇一跳 | `mooncake-bite` 被咬一口的月餅（缺口在左、露出蛋黃） | `star-snack` 胖胖的金黃色星星（沒有臉） | `star-bite` 同一顆左上的角被咬掉 | `cloud-snack` 蓬鬆的白雲（沒有臉；寬扁） | `cloud-bite` 同一朵左邊被咬一口 | `egg-splat` 一灘打破的生蛋（蛋白攤開、圓蛋黃、下緣滴蛋汁；寬扁） |
 | props-40 | `house` 正面平視的小房子（米白牆、橘瓦屋頂、煙囪、兩扇淺藍窗，正中間一個空的門口、裡面黑黑的） | `door` 單獨一片寶藍色門板（上下兩個凹框，沒有門把） | `knob` 金色圓球門把 | `cat` 灰色虎斑小貓很跩地往左走 | `cat-push` 同一隻用後腳站、伸前爪往左推、打哈欠 | `cat-sit` 同一隻坐著舔爪子 | `cow` 黑白乳牛低頭往左衝、鼻孔噴氣 | `cow-fly` 同一頭四腳朝天在空中翻、眼睛轉圈圈 | `leopard-splat` 被拍扁貼在門上的小豹（正面大字形、照 props-35） |
 | props-41 | `golem-head` 石頭人單獨一顆頭（微笑；照 golem-A） | `golem-head-laugh` 同一顆閉眼大笑 | `golem-head-shock` 同一顆嚇一跳冒汗 | `golem-head-dizzy` 同一顆眼睛轉圈圈 | `golem-head-cold` 同一顆冷到發抖、頭頂蓋雪、淺藍抖動線 | `bulb` 大電燈泡（沒開燈，透明玻璃、銀灰螺紋燈頭朝下） | `bulb-on` 同一顆開燈發黃光、四周放射光線 | `field` 一塊像「田」字的田（四邊與十字田埂，四格種一排排小菜苗；寬扁） | `bao-bite` 被咬掉一口的大包子（缺口在右上、露出肉餡、冒熱氣） |
+| props-42 | `big-drum` 雷公的大鼓（正面圓鼓面：橘紅鼓身、金釘、米白鼓面畫靛藍閃電） | `big-drum-broken` 同一面鼓破了一個大洞（破皮往裡翻、冒一縷煙） | `field-dry` 乾掉的田（照 props-41 的 field：龜裂、小苗枯黃垂頭；寬扁） | `frog-thirsty` 好渴的青蛙（照 props-4 的 frog：眼皮垂、舌頭垂出來喘、冒汗） | `sheep` 毛茸茸的白綿羊（灰黑臉、沒有角，朝左） | `sheep-bald` 同一隻羊毛不見、光溜溜粉紅色、害羞遮肚子 | `rice-sack` 一大袋米（打開的麻布袋、滿出一粒一粒白米、前面撒一小堆，袋上沒有字） | `popcorn` 一顆爆米花 | `cloud-cry` 放聲大哭的小白雲（照 props-15 的 cloud-happy，眼淚噴出、下面掛雨滴） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -457,4 +458,11 @@ props-41 要注意（九格清單在 `scripts/sheets/props-41.txt`，2026-12-01 
 - `bulb`／`bulb-on` 綁一組；開燈那張多了一圈光線所以撐滿寬，玻璃的大小一樣，同 size swap 就對齊。燈頭在最下面，放在脖子上就像轉進燈座。
 - `field` 寬扁（內容在 v 0.365～0.961），從斜上方看的四格田；故事裡 `stretchTo` 1.35 壓扁一點，東西（西瓜、頭）放在田的中線上。
 - `bao-bite` 跟 `bao` 不是同一張表，但大小、顏色差不多：同 size swap 就看不出來。
+
+props-42 要注意（九格清單在 `scripts/sheets/props-42.txt`，2026-12-01 給故事屋「雷公打雷」；`--ref` 附了一張拼起來的參考圖（field、frog、cloud-happy、雷公的 idle），一次就過）：
+- `big-drum`／`big-drum-broken` 同一個比例（together），鼓面朝前；破鼓多一縷煙所以內容比較高，鼓身往左偏一點：swap 時 x 往右移 0.02 × size。
+- `frog-thirsty` 撐滿畫布，`frog`／`frog-jump` 只佔 0.72：同一隻蛙從好渴換成開心要 `scaleTo` 1.27（換回來乘回去）。
+- `field-dry` 跟 `field` 一樣寬，但比較高一點（透視比較斜），同 size swap 時田埂會往上長一點，加一下 squash 就看不出來。
+- `cloud-cry` 跟 `cloud-happy` 一樣寬，但下面多了雨滴、雲身畫在圖的上面：同 size swap 時往下移 0.225 × size，雲身才在原地。
+- `sheep`／`sheep-bald` 同一個比例（together）。`popcorn` 很小一顆，當 fx 的 emoji（burst、rain）用要加 `scale`。
 

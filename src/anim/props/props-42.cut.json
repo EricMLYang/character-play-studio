@@ -1,0 +1,7 @@
+{
+  "about": "第四十二張道具表（2026-12-01，Codex 生圖，洋紅底 3×3）：故事屋「雷公打雷」用的。雷公的大鼓兩張同一個比例（正面圓圓的鼓面：橘紅鼓身、金釘、米白鼓面畫靛藍閃電，跟雷公頭上那圈小鼓同一個造型／同一面鼓破了一個大洞、破皮往裡翻、冒一縷煙）；乾掉的田（照 props-41 的 field：田埂一樣，泥土龜裂、小苗枯黃垂頭）；好渴的青蛙（照 props-4 的 frog：眼皮垂下、舌頭垂出來喘、冒汗）；毛茸茸的白綿羊與同一隻羊毛不見、光溜溜粉紅色害羞遮肚子（兩張同一個比例，朝左）；一大袋米（打開的麻布袋、滿出一粒一粒的白米、前面撒一小堆，袋上沒有字）；一顆爆米花；放聲大哭的小白雲（照 props-15 的 cloud-happy，眼淚噴出來、下面掛雨滴）。用 --ref 附了一張拼起來的參考圖（field、frog、cloud-happy、雷公的 idle）。清單在 scripts/sheets/props-42.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-42.png",
+  "key": "#FF00FF",
+  "props": ["big-drum", "big-drum-broken", "field-dry", "frog-thirsty", "sheep", "sheep-bald", "rice-sack", "popcorn", "cloud-cry"],
+  "together": [["big-drum", "big-drum-broken"], ["sheep", "sheep-bald"]]
+}
