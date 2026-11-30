@@ -27,6 +27,7 @@ import { LINES } from './voice-lines.mjs'
  *   text   名字本身（畫面上、唸的都是它，動畫裡那一句 say 要一字不差）
  *   emoji  貼紙。兩種寫法：有 3D 圖的 emoji（public/emoji3d/），或專門畫的圖 'prop:<名字>'（public/props/<名字>.png，
  *          跟劇本裡的 prop: 是同一批圖）。公版人物用專門畫的圖比較精緻，emoji 湊不出孫悟空。
+ *          也可以是自家固定明星的一個姿勢 'hero:<主角>/<姿勢>'（public/hero/，雷公用 hero:thunder/show）。
  *   parts  名字照「動畫裡演的東西」切成幾段，每段一個圖：{ chars, word?, emoji }。
  *          為什麼要有：動畫整支只唸名字，「花朵＋生出來＝花生」這個梗沒有人講，六歲看不出這段戲跟名字有什麼關係
  *          （2026-11-23 看紀錄：當時 44 個只拼過 10 個、沒有一支重看）。拼對一段，那一段的東西就跳出來、唸出來；牆上的卡片也先排出來預告。
@@ -42,6 +43,7 @@ export const NAMES = [
   { id: 'bajie', text: '豬八戒', emoji: 'prop:bajie', parts: [{ chars: '豬', emoji: '🐷' }, { chars: '八戒', emoji: 'prop:bajie-drool' }], note: '公版人物（西遊記），演本尊：「豬八戒吃西瓜」的老故事——吃一片西瓜、把皮往後一丟、才走一步就踩到自己丟的皮滑倒，一次摔得比一次慘；第三次他學乖了大步跨過去，卻踩上前兩片、坐著皮一路滑回去撞翻西瓜堆；頭上扣一片皮當帽子，接住掉下來的西瓜照吃，吃撐躺平。造型用 prop:bajie 那一套（跟自家的豬探長不一樣）' },
   { id: 'snowwhite', text: '白雪公主', emoji: 'prop:snowwhite', parts: [{ chars: '白雪', emoji: '❄️' }, { chars: '公主', emoji: 'prop:snowwhite-happy' }], note: '公版人物（格林童話），演本尊的搞笑版：貪吃的白雪公主咬一口紅蘋果就睡著，森林裡的動物輪流來叫她——小鳥啾、公雞啼、大象吼，一次比一次大聲，她只是打呼翻身；最後小鳥拿羽毛搔她鼻子，她打一個大噴嚏把蘋果塊噴出來才醒。造型用 prop:snowwhite 那一套（原創：麻花辮、淺藍冬裝），不照任何動畫電影的版本' },
   { id: 'duckling', text: '醜小鴨', emoji: 'prop:duckling', parts: [{ chars: '醜', emoji: 'prop:duckling-sad' }, { chars: '小鴨', emoji: '🐥' }], note: '公版人物（安徒生童話），演本尊：灰撲撲的小鴨看水裡的倒影覺得自己醜，想辦法變漂亮（插花、披葉子…），一次打扮得比一次誇張，都被鴨子笑、哭得更慘；冬天過去，他再看一次倒影——水裡是一隻白天鵝，他長大了。造型用 prop:duckling／prop:swan 那一套' },
+  { id: 'thunder', text: '雷公', emoji: 'hero:thunder/show', parts: [{ chars: '雷', word: '打雷', emoji: '⚡' }, { chars: '公', word: '公公', emoji: 'hero:thunder/show' }], note: '公版人物（民間傳說），演本尊：雷公想打一個大雷給大家看，可是頭上的雲在睡覺，他一敲鼓雲只「噗」一顆小火花，越敲越用力還是一樣，第三次他還先摀住耳朵（自己怕自己的雷）；氣到亂敲把雲吵醒，一道大雷劈在他自己屁股上、全身焦黑，甩掉黑灰再得意亮相，這次雲乖乖打雷。造型是自家畫的 hero:thunder（靛藍皮膚、金色鳥嘴、小翅膀、背後一圈五面鼓），不照任何改編作品' },
   { id: 'labrador', text: '拉布拉多警長', emoji: '🚨', parts: [{ chars: '拉', word: '用力拉', emoji: '💪' }, { chars: '布', word: '布袋', emoji: '💰' }, { chars: '拉', word: '用力拉', emoji: '💪' }, { chars: '多', word: '好多', emoji: '🦴' }, { chars: '警長', emoji: '🚨' }], note: '頭上頂著警燈的狗警長（hero:sheriff）抓住小黑貓小偷的布袋往後拉，袋子越拉越長、骨頭越掉越多，最後空袋子彈回去把小偷套住，只剩頭從袋口冒出來' },
   { id: 'pigsleuth', text: '豬探長', emoji: '🔍', parts: [{ chars: '豬', emoji: '🐷' }, { chars: '探長', emoji: '🔍' }], note: '小豬拿放大鏡找犯人，他一回頭，犯人就繞到他背後躲起來' },
   { id: 'peanut', text: '花生', emoji: '🥜', parts: [{ chars: '花', word: '花朵', emoji: '🌻' }, { chars: '生', word: '花生', emoji: '🥜' }], note: '自家的浣熊花生（hero:raccoon）澆一次水土裡就冒出一顆花生砸他頭，越冒越大，最大那顆裂開「生」出一朵花' },

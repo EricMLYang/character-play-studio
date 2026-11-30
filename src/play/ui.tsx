@@ -3,6 +3,8 @@ import type { CharEntry } from '../types'
 import { EMOJI_3D } from '../anim/emoji3d'
 import { PROP_PREFIX, propSrc } from '../anim/clip'
 
+const HERO_PREFIX = 'hero:'
+
 /**
  * 各個遊戲共用的小元件與顏色。新遊戲先從這裡拿，畫面長得才會一致。
  */
@@ -17,6 +19,8 @@ export function emojiArt(emoji?: string) {
   // 專門畫的圖（'prop:<名字>'，public/props/，512×512 透明底）：主角館的公版人物用它，emoji 湊不出孫悟空。
   // 一樣 1em 見方、object-fit contain，跟 3D 圖放在同一個框裡；圖本身四周留白、內容貼底，站的位置跟 3D 圖差不多
   if (emoji.startsWith(PROP_PREFIX)) return propSrc(emoji)
+  // 自家的固定明星（'hero:<主角>/<姿勢>'，public/hero/，一樣 512×512 透明底、腳貼底）：主角館的雷公用他自己的亮相姿勢當貼紙
+  if (emoji.startsWith(HERO_PREFIX)) return emoji.includes('/') ? `/hero/${emoji.slice(HERO_PREFIX.length)}.png` : null
   const code = [...emoji.replace(/\uFE0F/g, '')].map((c) => c.codePointAt(0)!.toString(16)).join('-')
   return EMOJI_3D.has(code) ? `/emoji3d/${code}.png` : null
 }

@@ -36,10 +36,13 @@ const code3d = (e) => [...e.replace(/️/g, '')].map((c) => c.codePointAt(0).toS
 const has3d = (e) => fs.existsSync(path.join(ROOT, 'public/emoji3d', `${code3d(e)}.png`))
 /**
  * 名字的貼紙與 parts 的圖畫不畫得出來：'prop:<名字>' 要有 public/props/<名字>.png（專門畫的圖，公版人物用），
+ * 'hero:<主角>/<姿勢>' 要有 public/hero/<主角>/<姿勢>.png（自家的固定明星，雷公用自己的亮相姿勢），
  * 其他要有 3D 圖（public/emoji3d/）。孩子端畫的時候走同一套（src/play/ui.tsx 的 emojiArt）。tests/names.test.mjs 也用它。
  */
 export const nameArtOk = (e) => typeof e === 'string' && e !== '' &&
-  (e.startsWith('prop:') ? fs.existsSync(path.join(ROOT, 'public/props', `${e.slice(5)}.png`)) : has3d(e))
+  (e.startsWith('prop:') ? fs.existsSync(path.join(ROOT, 'public/props', `${e.slice(5)}.png`))
+    : e.startsWith('hero:') ? /^hero:[a-z]+\/\w+$/i.test(e) && fs.existsSync(path.join(ROOT, 'public/hero', `${e.slice(5)}.png`))
+    : has3d(e))
 
 /** 有動畫檔的名字 id */
 export const sceneIds = () => fs.readdirSync(DIR).filter((f) => f.endsWith('.ts') && f !== 'index.ts').map((f) => f.slice(0, -3))
@@ -97,7 +100,7 @@ export async function nameSceneProblems(name, clip) {
     } else if (/[🧒👦👧👶]/u.test(e)) errors.push(`${where}：不能用兒童 emoji（${e}）`)
     else if (!has3d(e)) errors.push(`${where}：${e} 沒有 3D 圖（public/emoji3d/），換一個有的`)
   }
-  if (!nameArtOk(name.emoji)) errors.push(`${where}：貼紙 ${name.emoji} 沒有圖（emoji 要有 3D 圖，prop: 要有 public/props/ 的圖）`)
+  if (!nameArtOk(name.emoji)) errors.push(`${where}：貼紙 ${name.emoji} 沒有圖（emoji 要有 3D 圖，prop: 要有 public/props/ 的圖，hero: 要有 public/hero/ 的圖）`)
   // parts（拼字時一段一段跳出來的圖、牆上的預告）：寫法在 .claude/skills/name-scenes/SKILL.md 的「parts」
   const parts = name.parts ?? []
   if (!parts.length) errors.push(`${where}：沒有 parts（名字切成幾段、每段一個圖）`)
@@ -105,7 +108,7 @@ export async function nameSceneProblems(name, clip) {
   for (const p of parts) {
     const han = [...(p.chars ?? '')].filter((c) => /\p{Script=Han}/u.test(c)).join('')
     if (!han) errors.push(`${where}：parts「${p.chars}」沒有要拼的國字，併到相鄰那一段`)
-    if (!nameArtOk(p.emoji)) errors.push(`${where}：parts「${p.chars}」的圖 ${p.emoji ?? '（沒寫）'} 沒有圖（emoji 要有 3D 圖，prop: 要有 public/props/ 的圖）`)
+    if (!nameArtOk(p.emoji)) errors.push(`${where}：parts「${p.chars}」的圖 ${p.emoji ?? '（沒寫）'} 沒有圖（emoji 要有 3D 圖，prop: 要有 public/props/ 的圖，hero: 要有 public/hero/ 的圖）`)
     if (p.word !== undefined && !p.word.includes(han)) errors.push(`${where}：parts「${p.chars}」的 word「${p.word}」要包含「${han}」`)
   }
 

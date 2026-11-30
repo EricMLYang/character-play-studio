@@ -75,6 +75,12 @@ test('貼紙與 parts 的圖可以是專門畫的 prop:<名字>：要有 public/
   assert.ok(fs.existsSync(path.join(ROOT, 'public', propSrc('prop:tiger'))))
   // 孩子端的小圖走 emojiArt：prop: 交給 propSrc（ui.tsx 有 JSX，Node 讀不進來，看原始碼）
   assert.match(fs.readFileSync(path.join(ROOT, 'src/play/ui.tsx'), 'utf8'), /startsWith\(PROP_PREFIX\)\) return propSrc\(emoji\)/)
+  // 自家的固定明星也可以當貼紙（'hero:<主角>/<姿勢>'，public/hero/ 的圖；雷公用自己的亮相姿勢）
+  assert.equal(nameArtOk('hero:pig/idle'), true, 'public/hero/pig/idle.png 在')
+  assert.equal(nameArtOk('hero:pig/no-such-pose'), false)
+  assert.equal(nameArtOk('hero:pig'), false, '要寫姿勢')
+  assert.equal(nameArtOk('hero:../props/tiger'), false)
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/play/ui.tsx'), 'utf8'), /startsWith\(HERO_PREFIX\)\) return .*`\/hero\/\$\{emoji\.slice\(HERO_PREFIX\.length\)\}\.png`/)
   // 名字的檢查照樣過：拿一支現成的動畫，把貼紙與 parts 換成 prop: 圖
   const dino = nameById('dino')
   const clip = await loadNameClip('dino')
