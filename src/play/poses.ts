@@ -31,6 +31,10 @@ const BUILT_IN: Record<string, string[]> = {
   monster: ['dizzy', 'happy', 'idle', 'oops', 'roar', 'sleep', 'stuffed', 'surprised'],
   mouse: ['angry', 'back', 'blow', 'bow', 'cheese', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'scared', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stance', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
   ninja: ['dizzy', 'happy', 'hide', 'idle', 'surprised', 'throw'],
+  // 天馬（2026-11-30，主角館的通用詞）：四隻腳的 Q 版小馬。A、B 表的姿勢名與意思跟大家同一套（清單改寫成四腳演得出來的樣子），C 表九格全是他的招牌（ready 蹲低預備起跑、
+  // dash 四蹄騰空全速跑（同共用的 dash）、flap 拚命拍小翅膀、fly 飛起來得意、lookdown 往下看嚇到、tumble 肚子朝上往下掉、plunge 倒栽蔥屁股朝天、pant 趴著喘、show 後腳站立亮相）；
+  // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（pegasus.cut.json 的 fallback）
+  pegasus: ['angry', 'back', 'blow', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flap', 'flat', 'flee', 'fly', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'lookdown', 'pant', 'peek', 'plunge', 'point', 'ponder', 'pull', 'push', 'reach', 'ready', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'tumble', 'wait', 'walk', 'wave', 'yawn'],
   // 八個固定明星（豬探長、花生、小老鼠、楊捷睿、狗狗警長；2026-11 新加的小恐龍 rex、兔子女孩 bunny、小機器人 bot）：從綠幕姿勢表切（npm run hero:cut -- <主角>，assets/hero-sheets/）。
   // 都有同一套 52 個共用姿勢（A～F 六張表）＋各自兩個招牌姿勢；沒有放大鏡的 think 跟托下巴的 ponder 同一張，警長舊的 run 跟 dash 同一張。
   // 舊主角 dino、robot 是本機模型畫的另一隻恐龍、機器人，跟 rex、bot 無關

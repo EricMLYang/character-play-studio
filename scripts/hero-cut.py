@@ -40,8 +40,10 @@ ref = cfg.get('ref', 'idle')
 if ref not in crops:
     sys.exit(f'找不到基準姿勢 {ref}（設定的 ref）')
 inner = SIZE * (1 - MARGIN * 2)
-# 同一個係數：站姿的身高剛好佔滿；站不下的姿勢（手舉很高、橫躺很寬）只縮那一張並提醒
-k = inner / (crops[ref][0].height * crops[ref][1])
+# 同一個係數：站姿的身高剛好佔滿；站不下的姿勢（手舉很高、橫躺很寬）只縮那一張並提醒。
+# refFill（預設 1）：站姿的身高只佔內框的這個比例。四隻腳的天馬比較寬，照身高撐滿時一半的姿勢都要各自縮（大小會跳），
+# 改成全部先一起縮一點（0.87），每張都用同一個係數。
+k = inner * cfg.get('refFill', 1) / (crops[ref][0].height * crops[ref][1])
 out.mkdir(parents=True, exist_ok=True)
 for pose, (im, s) in crops.items():
     f = k * s
