@@ -1,0 +1,22 @@
+{
+  "about": "第三十七張道具表（2026-11-30，Codex 生圖，洋紅底 3×3）：主角館「大力士」用的舉重與馬戲團道具——老式馬戲團大槓鈴（兩端黑色大鐵球、中間咖啡色握把）／同一根被壓成 V 字的槓鈴（跟 barbell 同一個比例）／小啞鈴／天藍色圓圓的小汽車（車頭朝左、車頂平）／黑色壺鈴／卡通鐵砧（尖角朝左）／紅黃直條紋的馬戲團圓台／紅白條紋的馬戲團大帳篷／一串彩色三角旗。清單在 scripts/sheets/props-37.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-37.png",
+  "key": "#FF00FF",
+  "props": [
+    "barbell",
+    "barbell-bent",
+    "dumbbell",
+    "car-blue",
+    "kettlebell",
+    "anvil",
+    "circus-drum",
+    "circus-tent",
+    "bunting"
+  ],
+  "together": [
+    [
+      "barbell",
+      "barbell-bent"
+    ]
+  ]
+}

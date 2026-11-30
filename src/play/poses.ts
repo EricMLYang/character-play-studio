@@ -35,6 +35,10 @@ const BUILT_IN: Record<string, string[]> = {
   // dash 四蹄騰空全速跑（同共用的 dash）、flap 拚命拍小翅膀、fly 飛起來得意、lookdown 往下看嚇到、tumble 肚子朝上往下掉、plunge 倒栽蔥屁股朝天、pant 趴著喘、show 後腳站立亮相）；
   // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（pegasus.cut.json 的 fallback）
   pegasus: ['angry', 'back', 'blow', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flap', 'flat', 'flee', 'fly', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'lookdown', 'pant', 'peek', 'plunge', 'point', 'ponder', 'pull', 'push', 'reach', 'ready', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'tumble', 'wait', 'walk', 'wave', 'yawn'],
+  // 大力士（2026-11-30，主角館的通用詞）：老派馬戲團的大力士。A、B 表跟大家同一套，C 表九格全是他的招牌（flex 秀二頭肌、squat 深蹲抓槓、press 單手舉過頭（手上空的）、
+  // easy 雙手舉過頭打哈欠（手上空的）、strain 舉到臉漲紅腿發抖、crushed 被壓扁趴地只露手腳、eek 嚇到跳起來抱住自己、peek 躲著偷看（同共用的 peek）、show 雙手秀二頭肌亮相）；
+  // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（strongman.cut.json 的 fallback）
+  strongman: ['angry', 'back', 'blow', 'bow', 'cold', 'crushed', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'easy', 'eat', 'eek', 'fall', 'flat', 'flee', 'flex', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'peek', 'point', 'ponder', 'press', 'pull', 'push', 'reach', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'squat', 'stinky', 'stomp', 'strain', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
   // 八個固定明星（豬探長、花生、小老鼠、楊捷睿、狗狗警長；2026-11 新加的小恐龍 rex、兔子女孩 bunny、小機器人 bot）：從綠幕姿勢表切（npm run hero:cut -- <主角>，assets/hero-sheets/）。
   // 都有同一套 52 個共用姿勢（A～F 六張表）＋各自兩個招牌姿勢；沒有放大鏡的 think 跟托下巴的 ponder 同一張，警長舊的 run 跟 dash 同一張。
   // 舊主角 dino、robot 是本機模型畫的另一隻恐龍、機器人，跟 rex、bot 無關

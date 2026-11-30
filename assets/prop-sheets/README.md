@@ -38,6 +38,7 @@
 | props-34 | `pig-old1` 變老的豬探長（白鬍子到胸口、拄拐杖、笑咪咪） | `pig-old` 同一隻非常老（白鬍子拖地、小圓眼鏡、駝背、雙手拄拐杖） | `pig-old-walk` 同一隻拄拐杖發抖慢慢走 | `pig-old-huh` 同一隻手放耳邊「蛤？」 | `pig-old-trip` 同一隻被鬍子絆倒趴地（拐杖飛在上面） | `chest` 關著的寶箱 | `chest-open` 同一個寶箱打開、滿出金幣寶石、冒金光 | `gold-pile` 一大堆金幣小山（夾寶石，底部平） | `pillow` 白色大枕頭 |
 | props-35 | `leopard` Q 版小豹（黃底黑斑點）插腰得意 | `leopard-run` 同一隻全速衝刺（身體拉長、後面速度線） | `leopard-brake` 同一隻嚇一跳緊急煞車（腳下一團灰塵） | `leopard-wet` 同一隻全身濕透發抖流鼻涕 | `leopard-dizzy` 同一隻坐著頭暈吐舌頭（頭上繞星星） | `leopard-happy` 同一隻開心大笑兩手舉高 | `leopard-brown` 同一隻全身咖啡色沒有斑點、歪頭（頭上一個問號，畫在圖裡） | `leopard-black` 同一隻全身黑、白眼睛白牙、身上一圈白亮邊 | `tea` 一大杯冒熱氣的茶（白馬克杯、一片茶葉） |
 | props-36 | `star-flower` 開花的星星（黃色、笑臉、身上開著白藍橘小花） | `snake-flower` 花花的蛇（淺綠、身上印滿小花，抬頭朝左吐舌） | `snake-wrap` 同一條蛇繞成好幾圈（擋在角色身體前面像被纏住） | `car-flower` 開滿花的黃色小汽車（車頭朝左、車頂一大束花） | `umbrella-flower` 打開的淺藍色花傘（傘頂一朵大黃花、彎鉤握把） | `melon-flower` 開花的西瓜（頂上一圈花） | `peanut-pile` 一大堆帶殼花生（底部平） | `mountain-flower` 開滿花的綠色小山（底部平） | `peanut-big` 一顆超大的帶殼花生 |
+| props-37 | `barbell` 老式馬戲團大槓鈴（兩端黑色大鐵球、橫放） | `barbell-bent` 同一根被壓成 V 字（兩顆鐵球翹在兩邊） | `dumbbell` 小啞鈴 | `car-blue` 天藍色圓圓的小汽車（車頭朝左、車頂平） | `kettlebell` 黑色壺鈴 | `anvil` 卡通鐵砧（尖角朝左） | `circus-drum` 紅黃直條紋的馬戲團圓台 | `circus-tent` 紅白條紋的馬戲團大帳篷 | `bunting` 一串彩色三角旗（寬扁） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -415,3 +416,9 @@ props-36 要注意（九格清單在 `scripts/sheets/props-36.txt`，2026-11-30 
   圈與圈之間有空隙，擋在角色身體前面（陣列排在角色後面）就像被纏住。頭在左上會擋到朝左的主角的臉——「他叫花生」用 `flip: true` 把蛇頭放到他的耳朵旁邊、整個往下移到脖子以下。
 - `peanut-pile` 寬扁（內容只佔畫布高的下面 0.58），size 32 擋在 size 28 的主角前面剛好埋到嘴巴、眼睛露出來；size 36 會擋到眼睛。
 - `mountain-flower` 這次沒用到（備著「花山」）。
+
+props-37 要注意（九格清單在 `scripts/sheets/props-37.txt`，2026-11-30 第一次生就用了；給主角館「大力士」）：
+- `barbell` 與 `barbell-bent` 用 `together` 綁成一組（同一個比例），「壓彎」直接 `swap`。槓鈴的鐵槓在圖的 v 0.79（鐵球頂 0.623）；V 字的尖在最底下（0.961），鐵球頂在 0.447。
+- `car-blue` 車頂平（圖的 v 0.332），上面可以疊東西；疊東西的算法在 `src/names/scenes/strongman.ts`（槓鈴、車、大象都 `float`，照 `castScale` 放大後的大小一層一層算）。
+- `dumbbell` 原圖畫得小，切出來放大 1.8 倍、邊有一點糊（這次沒用到）；`kettlebell`、`anvil` 也還沒用到，備著「重」的東西。
+- `bunting` 寬扁（內容只佔畫布高的下面 0.3），掛在天上當背景要加 `float`。
