@@ -1,0 +1,7 @@
+{
+  "about": "第四十五張道具表（2026-12-01，Codex 生圖，洋紅底 3×3，附 props-6 當參考）：故事屋「大力士怕什麼」（大力士的第二本，什麼都不怕、只怕小東西）用的。一隻小小的奶油白小狗寶寶（淺咖啡色垂耳、眼睛旁一塊圓斑、紅項圈金鈴鐺）五張：站著搖尾巴笑、往左汪汪叫（嘴前黃色小聲波線）、用後腳站起來伸舌頭往左上舔（兩顆小愛心）、低頭聞地上（屁股翹高）、坐著歪頭吐舌頭（五張同一個比例，都朝左）；一頂倒放的黑色魔術師高禮帽（帽口朝上、紅緞帶）；照 props-6 的毛毛蟲打大哈欠、同一隻用後半身站起來揮手；照 props-6 的蝴蝶停著、翅膀往上合起來（側面）。清單在 scripts/sheets/props-45.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-45.png",
+  "key": "#FF00FF",
+  "props": ["puppy", "puppy-bark", "puppy-lick", "puppy-sniff", "puppy-sit", "magic-hat", "caterpillar-yawn", "caterpillar-wave", "butterfly-side"],
+  "together": [["puppy", "puppy-bark", "puppy-lick", "puppy-sniff", "puppy-sit"]]
+}

@@ -46,6 +46,7 @@
 | props-42 | `big-drum` 雷公的大鼓（正面圓鼓面：橘紅鼓身、金釘、米白鼓面畫靛藍閃電） | `big-drum-broken` 同一面鼓破了一個大洞（破皮往裡翻、冒一縷煙） | `field-dry` 乾掉的田（照 props-41 的 field：龜裂、小苗枯黃垂頭；寬扁） | `frog-thirsty` 好渴的青蛙（照 props-4 的 frog：眼皮垂、舌頭垂出來喘、冒汗） | `sheep` 毛茸茸的白綿羊（灰黑臉、沒有角，朝左） | `sheep-bald` 同一隻羊毛不見、光溜溜粉紅色、害羞遮肚子 | `rice-sack` 一大袋米（打開的麻布袋、滿出一粒一粒白米、前面撒一小堆，袋上沒有字） | `popcorn` 一顆爆米花 | `cloud-cry` 放聲大哭的小白雲（照 props-15 的 cloud-happy，眼淚噴出、下面掛雨滴） |
 | props-43 | `tent` 亮橘色三角露營帳篷（門簾拉上，左前方斜看） | `tent-flat` 同一頂被吹垮、扁扁趴在地上 | `sleeping-bag` 空的亮紅色睡袋（橫躺、袋口在左翻出白內裡；寬扁） | `campfire` 一小堆營火（木柴、石頭圈、橘黃火焰） | `campfire-out` 同一堆營火被吹熄（炭火、一縷淡紫灰的煙） | `fart-cloud` 一大團黃綠色屁雲（深綠臭味線，沒有臉） | `owl` 站在樹枝上睡覺的咖啡色貓頭鷹（樹枝在圖的最下面） | `owl-shock` 同一隻被嚇醒、黃色大眼睛、羽毛炸開張翅膀 | `lantern` 亮著的綠色露營提燈（四周一圈黃光，光暈邊緣帶一點洋紅） |
 | props-44 | `peak` 又高又瘦的石柱尖山（山頂一小塊蓋雪的平台、山腳一圈草，高撐滿） | `shout-wave` 三道往右擴散的亮黃色聲波線「)))」 | `blanket` 紅白格子野餐毯（四角翹起、拉開撐平，斜上方看；寬扁） | `congee-pot` 一大鍋冒熱氣的白粥（黑鐵鍋、木湯勺、蔥花） | `congee-empty` 同一鍋被吃光（只剩幾粒米、沒有熱氣） | `congee-splat` 一大坨濺開的白粥（寬扁，黏在臉上用） | `sand-pile` 一大堆金黃色的沙（插一支紅色玩具小鏟子，底部平） | `shrimp` 用尾巴站著、舉起鉗子笑的紅橘色大蝦（朝左） | `shrimp-pinch` 同一隻生氣、兩隻鉗子往左伸長夾緊 |
+| props-45 | `puppy` 奶油白小狗寶寶站著搖尾巴（紅項圈金鈴鐺，朝左） | `puppy-bark` 同一隻往左汪汪叫（嘴前黃色小聲波線） | `puppy-lick` 同一隻用後腳站起來伸舌頭往左上舔（兩顆小愛心） | `puppy-sniff` 同一隻低頭聞地上、屁股翹高 | `puppy-sit` 同一隻坐著歪頭吐舌頭 | `magic-hat` 倒放的黑色魔術師高禮帽（帽口朝上、紅緞帶） | `caterpillar-yawn` 照 props-6 的毛毛蟲打大哈欠 | `caterpillar-wave` 同一隻用後半身站起來揮手 | `butterfly-side` 照 props-6 的蝴蝶停著、翅膀往上合起來（側面朝左） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -482,3 +483,7 @@ props-44 要注意（九格清單在 `scripts/sheets/props-44.txt`，2026-12-01 
   要單獨一縷熱氣飄起來，改借 `tea` 的上半截（`half: 'top'`、`cut: 0.29` 只畫三縷熱氣，不畫杯子）。
 - `shout-wave` 開口朝右，要往別的方向傳就 `rotateTo`／`flip`（`pivot: 'center'`）。`congee-splat` 白色有淺灰描邊，貼在白色的天馬臉上也看得出輪廓。
 
+props-45 要注意（九格清單在 `scripts/sheets/props-45.txt`，2026-12-01 給故事屋「大力士怕什麼」；附 props-6 當參考，一次就過）：
+- 小狗五張綁一組 `together`，同 size swap 就對齊；都是道具圖（不踩步伐、不做小動作），小跑步、搖尾巴自己寫（`src/story/scenes/eek.ts` 的 `trot`、`wag`）。
+- `magic-hat` 撐滿寬（帽沿在 v 0.22）：倒栽蔥鑽進去的那一下，是把大力士藏起來、另外放一個只畫下面那截的 `hero:strongman/easy`（`half: 'bottom'`、`cut: 0.72`，轉 180 度）從帽口伸出兩隻腳。
+- `caterpillar-wave` 是站著的，比趴著的 `caterpillar` 窄很多；`butterfly-side` 高撐滿，同 size 比正面的 `butterfly` 大，停在臉上時先 `scaleTo` 0.7。
