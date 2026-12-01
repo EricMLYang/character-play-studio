@@ -44,6 +44,7 @@
 | props-40 | `house` 正面平視的小房子（米白牆、橘瓦屋頂、煙囪、兩扇淺藍窗，正中間一個空的門口、裡面黑黑的） | `door` 單獨一片寶藍色門板（上下兩個凹框，沒有門把） | `knob` 金色圓球門把 | `cat` 灰色虎斑小貓很跩地往左走 | `cat-push` 同一隻用後腳站、伸前爪往左推、打哈欠 | `cat-sit` 同一隻坐著舔爪子 | `cow` 黑白乳牛低頭往左衝、鼻孔噴氣 | `cow-fly` 同一頭四腳朝天在空中翻、眼睛轉圈圈 | `leopard-splat` 被拍扁貼在門上的小豹（正面大字形、照 props-35） |
 | props-41 | `golem-head` 石頭人單獨一顆頭（微笑；照 golem-A） | `golem-head-laugh` 同一顆閉眼大笑 | `golem-head-shock` 同一顆嚇一跳冒汗 | `golem-head-dizzy` 同一顆眼睛轉圈圈 | `golem-head-cold` 同一顆冷到發抖、頭頂蓋雪、淺藍抖動線 | `bulb` 大電燈泡（沒開燈，透明玻璃、銀灰螺紋燈頭朝下） | `bulb-on` 同一顆開燈發黃光、四周放射光線 | `field` 一塊像「田」字的田（四邊與十字田埂，四格種一排排小菜苗；寬扁） | `bao-bite` 被咬掉一口的大包子（缺口在右上、露出肉餡、冒熱氣） |
 | props-42 | `big-drum` 雷公的大鼓（正面圓鼓面：橘紅鼓身、金釘、米白鼓面畫靛藍閃電） | `big-drum-broken` 同一面鼓破了一個大洞（破皮往裡翻、冒一縷煙） | `field-dry` 乾掉的田（照 props-41 的 field：龜裂、小苗枯黃垂頭；寬扁） | `frog-thirsty` 好渴的青蛙（照 props-4 的 frog：眼皮垂、舌頭垂出來喘、冒汗） | `sheep` 毛茸茸的白綿羊（灰黑臉、沒有角，朝左） | `sheep-bald` 同一隻羊毛不見、光溜溜粉紅色、害羞遮肚子 | `rice-sack` 一大袋米（打開的麻布袋、滿出一粒一粒白米、前面撒一小堆，袋上沒有字） | `popcorn` 一顆爆米花 | `cloud-cry` 放聲大哭的小白雲（照 props-15 的 cloud-happy，眼淚噴出、下面掛雨滴） |
+| props-43 | `tent` 亮橘色三角露營帳篷（門簾拉上，左前方斜看） | `tent-flat` 同一頂被吹垮、扁扁趴在地上 | `sleeping-bag` 空的亮紅色睡袋（橫躺、袋口在左翻出白內裡；寬扁） | `campfire` 一小堆營火（木柴、石頭圈、橘黃火焰） | `campfire-out` 同一堆營火被吹熄（炭火、一縷淡紫灰的煙） | `fart-cloud` 一大團黃綠色屁雲（深綠臭味線，沒有臉） | `owl` 站在樹枝上睡覺的咖啡色貓頭鷹（樹枝在圖的最下面） | `owl-shock` 同一隻被嚇醒、黃色大眼睛、羽毛炸開張翅膀 | `lantern` 亮著的綠色露營提燈（四周一圈黃光，光暈邊緣帶一點洋紅） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -465,4 +466,11 @@ props-42 要注意（九格清單在 `scripts/sheets/props-42.txt`，2026-12-01 
 - `field-dry` 跟 `field` 一樣寬，但比較高一點（透視比較斜），同 size swap 時田埂會往上長一點，加一下 squash 就看不出來。
 - `cloud-cry` 跟 `cloud-happy` 一樣寬，但下面多了雨滴、雲身畫在圖的上面：同 size swap 時往下移 0.225 × size，雲身才在原地。
 - `sheep`／`sheep-bald` 同一個比例（together）。`popcorn` 很小一顆，當 fx 的 emoji（burst、rain）用要加 `scale`。
+
+props-43 要注意（九格清單在 `scripts/sheets/props-43.txt`，2026-12-01 給故事屋「晚上想喝水」；沒有附參考圖，一次就過）：
+- `tent`／`tent-flat`、`campfire`／`campfire-out`、`owl`／`owl-shock` 各綁一組 `together`，同 size swap 就對齊。
+- `sleeping-bag` 很扁（內容在 v 0.60～0.96）：蓋在趴著睡的主角（`sleep`）上面一層，袋口（u 0.04）對著肩膀（主角圖的 u 0.45），就像人睡在睡袋裡；
+  轉 90 度（`pivot: 'center'`、`rotateTo` 90）袋口朝上，套在站著的人腿上就是「連人帶睡袋一跳一跳」，轉過後內容在圖中心左邊 0.28 × size（`src/story/scenes/tiptoe.ts` 的 `sackAt`）。
+  要別的顏色用 `tint`（`hue-rotate(45deg)` 變橘黃）。
+- `campfire-out` 的煙、`lantern` 的光暈是半透明的，去背後邊緣帶一點淡淡的洋紅，深色背景上看不太出來。
 

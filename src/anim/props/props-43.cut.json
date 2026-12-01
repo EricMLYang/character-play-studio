@@ -1,0 +1,7 @@
+{
+  "about": "第四十三張道具表（2026-12-01，Codex 生圖，洋紅底 3×3）：故事屋「小聲走」（大腳怪半夜想喝水）用的。亮橘色三角露營帳篷（門簾拉上）與同一頂被吹垮、扁扁趴在地上（兩張同一個比例）；空的亮紅色睡袋（橫躺、袋口在左、翻出白內裡）；一小堆營火（木柴、石頭圈、橘黃火焰）與同一堆被吹熄、只剩炭火冒一縷煙（兩張同一個比例）；一大團黃綠色的屁雲（臭味線，沒有臉）；站在樹枝上睡覺的咖啡色貓頭鷹與同一隻被嚇醒、羽毛炸開張翅膀（兩張同一個比例）；一盞亮著的綠色露營提燈（四周一圈黃光）。清單在 scripts/sheets/props-43.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-43.png",
+  "key": "#FF00FF",
+  "props": ["tent", "tent-flat", "sleeping-bag", "campfire", "campfire-out", "fart-cloud", "owl", "owl-shock", "lantern"],
+  "together": [["tent", "tent-flat"], ["campfire", "campfire-out"], ["owl", "owl-shock"]]
+}
