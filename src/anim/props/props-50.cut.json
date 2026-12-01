@@ -1,0 +1,7 @@
+{
+  "about": "第五十張道具表（2026-12-01，Codex 生圖，洋紅底 3×3，附 props-13 當參考讓往後拉的獅子跟 lion 同一隻）：故事屋「拉不起來的菜」（大力士的第三本：公版「拔蘿蔔」的骨架，田裡一個拉不起來的大菜）用的。一大叢露在土外面的大蘿蔔葉子（鋸齒狀鮮綠葉子散成扇形、底下一束淺綠葉柄、底部平）；同一叢右上角被咬掉一大口（半圓缺口、咬痕、飄兩三片碎葉）；同一叢嚇壞了、葉子全部垂下來捲起來發抖（淺藍抖動線，沒有臉）；一根金子做的大蘿蔔（上胖下尖、尖端捲捲的鬚根、亮晶晶、頂上平的沒有葉子）；一顆超大的卡通白牙齒（大臼齒、兩根牙根、側邊一個咖啡色蛀牙洞）；地上一個大洞（寬扁的橢圓、深咖啡色、洞口一圈翻起來的土塊）；一片裂開的泥土地（寬扁、鋸齒裂縫、旁邊彈起小土塊）；一塊圓圓的土塊（頂上一根小草）；照 lion 的獅子用後腳站、往右後仰、兩隻前腳往前伸用力拉、咬緊牙、頭上一滴汗。三叢葉子一組（同 size swap 大小一樣）。清單在 scripts/sheets/props-50.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-50.png",
+  "key": "#FF00FF",
+  "props": ["veg-leaves", "veg-leaves-bite", "veg-leaves-droop", "gold-radish", "big-tooth", "hole", "ground-crack", "clod", "lion-pull"],
+  "together": [["veg-leaves", "veg-leaves-bite", "veg-leaves-droop"]]
+}
