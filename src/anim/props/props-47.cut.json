@@ -1,0 +1,7 @@
+{
+  "about": "第四十七張道具表（2026-12-01，Codex 生圖，洋紅底 3×3，附雷公的 A 表當參考）：故事屋「電太多了」（雷公的第二本：晚上家裡沒電，雷公來送電，電太多了）用的。一道可愛的亮黃色小閃電（三折鋸齒、圓胖的邊、白色亮線，當「電」從鼓槌跑到東西上）；小朋友畫的愛心卡片（白卡紙、紅色蠟筆大愛心、黃星星藍點點）；一條綠色苦瓜（橫放、一顆一顆疙瘩、蒂頭在右）與同一條左邊被咬一大口（白瓜肉、紅籽）；一根斜放的木棍（樹皮紋、一根小分叉一片綠葉）與同一根燒成一小截黑炭（紅橘火星裂紋、冒一縷灰煙）；一頂炸開的黑色刺刺頭髮（只有頭髮、髮尖幾道黃電光，下緣是往上彎的弧線，疊在頭上）；黑暗裡的雷公（只有兩顆白眼睛、金色閃電眉毛、咧嘴笑的金色鳥嘴）；一雙白色大眼睛（黑眼珠、白亮點，沒有臉）。清單在 scripts/sheets/props-47.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-47.png",
+  "key": "#FF00FF",
+  "props": ["bolt", "heart-card", "bittermelon", "bittermelon-bite", "stick", "stick-burnt", "hair-puff", "thunder-dark", "eyes"],
+  "together": [["bittermelon", "bittermelon-bite"], ["stick", "stick-burnt"]]
+}

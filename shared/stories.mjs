@@ -895,6 +895,26 @@ export const STORIES = [
       { id: 'end', text: '大家呆了！他坐上去睡了。' },
     ],
   },
+  {
+    id: 'spark', title: '電太多了', hero: 'thunder', emoji: 'prop:bolt',
+    pages: [
+      { id: 'dark', text: '天黑了，家裡沒有電了！' },
+      { id: 'come', text: '雷公飛來了！他有好多電！' },
+      { id: 'give', ask: '他把電給＿！', all: true, options: [
+        { char: '機', emoji: '🤖', text: '是機器人！他跳跳跳！' },
+        { char: '車', emoji: '🚗', text: '是小車！小車跑太快了！' },
+        { char: '燈', emoji: 'prop:bulb-on', text: '是燈！燈變大，變大，不見了！' },
+      ] },
+      { id: 'mess', text: '電太多了！頭髮飛起來了！' },
+      { id: 'thank', ask: '大家給他＿！', options: [
+        { char: '心', emoji: 'prop:heart-card', text: '是愛心！燈一個一個開了！', ok: true },
+        { char: '苦', emoji: 'prop:bittermelon-bite', text: '是苦瓜！好苦！好苦！' },
+        { char: '木', emoji: 'prop:stick-burnt', text: '是木頭！木頭黑了！' },
+      ] },
+      { id: 'lit', text: '晚上有光了！大家拍手！' },
+      { id: 'end', text: '他打了一個大雷！沒電了！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
