@@ -1,0 +1,7 @@
+{
+  "about": "第四十八張道具表（2026-12-01，Codex 生圖，洋紅底 3×3，附 props-8 當參考讓過熱的大腦跟 brain 同一顆）：故事屋「大腳怪在這裡」（大腳怪的第三本：白天在花園玩「你看不到我」，他太大了藏不住）用的。一扇自己站著的紅色木門（白門框、灰石階、金色圓門把）關著與同一扇打開（門板轉到左邊、門框中間空的）；一本打開立著的黃色繪本（從外面看：左邊書皮一隻白色小鴨子、右邊一顆紅太陽，倒過來拿一眼看得出拿反了）；想到過熱的大腦（跟 brain 同一顆、整顆通紅、冒三道熱氣、噴汗）；漫畫的「味道」（三條淡黃色波浪線往上飄、幾顆小星點）；剛冒出土的竹筍；一叢三根竹子；一本平放打開的書（左頁小樹、右頁小鳥、紅色書籤帶）；一條紅黃格紋毛線圍巾（跟大腳怪的圍巾同一款）。清單在 scripts/sheets/props-48.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-48.png",
+  "key": "#FF00FF",
+  "props": ["door-frame", "door-frame-open", "picture-book", "brain-hot", "scent", "bamboo-shoot", "bamboo-clump", "book-open", "scarf"],
+  "together": [["door-frame", "door-frame-open"]]
+}

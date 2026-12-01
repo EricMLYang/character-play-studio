@@ -49,6 +49,7 @@
 | props-45 | `puppy` 奶油白小狗寶寶站著搖尾巴（紅項圈金鈴鐺，朝左） | `puppy-bark` 同一隻往左汪汪叫（嘴前黃色小聲波線） | `puppy-lick` 同一隻用後腳站起來伸舌頭往左上舔（兩顆小愛心） | `puppy-sniff` 同一隻低頭聞地上、屁股翹高 | `puppy-sit` 同一隻坐著歪頭吐舌頭 | `magic-hat` 倒放的黑色魔術師高禮帽（帽口朝上、紅緞帶） | `caterpillar-yawn` 照 props-6 的毛毛蟲打大哈欠 | `caterpillar-wave` 同一隻用後半身站起來揮手 | `butterfly-side` 照 props-6 的蝴蝶停著、翅膀往上合起來（側面朝左） |
 | props-46 | `king` 圓滾滾的小國王站好閉眼抬下巴（白鬍子、紅鼻子、光頭、大紅披風白毛邊、金權杖，朝左；頭上沒有皇冠） | `king-sit` 同一位坐著拿權杖往左上指、張嘴下命令 | `king-plunge` 同一位倒栽蔥（頭在最下面、短腿在上面踢、白色晃動線） | `king-shock` 同一位嚇一跳往後跌坐、雙手舉高（淺藍汗） | `crown` 金色大皇冠（五個尖角頂圓珠、紅藍寶石、白毛邊，底部平） | `hive-drip` 圓頂金黃色蜂窩（橫紋、小黑洞口，下緣流下四道蜂蜜） | `bee-dizzy` 照 props-6 的蜜蜂撞暈了（圈圈眼、吐舌頭、尾針彎成問號、頭上繞星星） | `sprout-tall` 長高的小綠芽（細莖、四片圓葉） | `flower-big` 同一株開成一朵超大的黃花（橘色花心） |
 | props-47 | `bolt` 可愛的亮黃色小閃電（三折鋸齒、白色亮線，直放） | `heart-card` 小朋友畫的愛心卡片（白卡紙、紅色蠟筆大愛心、黃星星藍點點） | `bittermelon` 一條綠色苦瓜（橫放、疙瘩、蒂頭在右） | `bittermelon-bite` 同一條苦瓜左邊被咬一大口（白瓜肉、紅籽） | `stick` 一根木棍（左下往右上斜、一根小分叉一片綠葉） | `stick-burnt` 同一根燒成一小截黑炭（火星裂紋、冒一縷灰煙） | `hair-puff` 一頂炸開的黑色刺刺頭髮（髮尖幾道黃電光，下緣是往上彎的弧線） | `thunder-dark` 黑暗裡的雷公：只有兩顆白眼睛、金色閃電眉毛、咧嘴的金色鳥嘴 | `eyes` 一雙白色大眼睛（黑眼珠、白亮點，沒有臉） |
+| props-48 | `door-frame` 自己站著的紅色木門（白門框、灰石階、金色圓門把），關著 | `door-frame-open` 同一扇門打開（門板轉到左邊、門框中間空的） | `picture-book` 打開立著的黃色繪本（從外面看：左邊白色小鴨子、右邊紅太陽） | `brain-hot` 想到過熱的大腦（跟 `brain` 同一顆、通紅、冒三道熱氣、噴汗） | `scent` 漫畫的「味道」（三條淡黃色波浪線往上飄、小星點） | `bamboo-shoot` 剛冒出土的竹筍（土堆上） | `bamboo-clump` 一叢三根竹子（一高一中一矮、底下一小片草） | `book-open` 平放打開的書（左頁小樹、右頁小鳥、紅書籤帶） | `scarf` 紅黃格紋毛線圍巾（S 形平放、兩端流蘇；跟大腳怪的圍巾同一款） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -501,3 +502,11 @@ props-47 要注意（九格清單在 `scripts/sheets/props-47.txt`，2026-12-01 
 - `stick` 是左下往右上斜（約 -47 度）；拿在手上要轉方向用 `pivot: 'center'` 加 `rotateTo`（`src/story/scenes/spark.ts` 的 `thank:木`）。`stick-burnt` 只剩下面那截，比整根小很多，swap 時 `scaleTo` 1.6 才看得清楚。
 - `hair-puff` 下緣弧線的中間在 v 0.75：戴在頭上時把那一點放在頭頂（`spark.ts` 的 `hairOn`），人跳的時候頭髮要一起跳；放大時不用另外往上移。
 - `eyes`、`thunder-dark` 是給「關燈」用的：actor 加 `top: true` 才會畫在黑幕上面；眨眼用 `squash` 0.85。`eyes` 只佔圖的下半（v 0.48～0.96）。
+
+props-48 要注意（九格清單在 `scripts/sheets/props-48.txt`，2026-12-01 給故事屋「大腳怪在這裡」；附 props-8 當參考讓 `brain-hot` 跟 `brain` 同一顆，一次就過）：
+- `door-frame`／`door-frame-open` 綁一組 `together`，同 size swap 大小一樣，但打開那張的門框偏右：**swap 成打開時 x 往左移 0.074 × size**（同一刻 `moveTo` dur 0.01，關上時再移回來），門框才不會跳（`src/story/scenes/hideseek.ts` 的 `doorOpen`／`doorShut`）。打開那張的門框中間是透明的，角色畫在門的後面一層就是站在門口。
+- 角色躲在門後、大腳露在門外：同一張主角圖再放一個只畫下面一截（`half: 'bottom'`）的角色疊在門的前面一層，跟本人一起動、一起換姿勢（`hideseek.ts` 的 `feet`／`both`）。
+- `picture-book` 的內容在 v 0.18～0.96（中心比圖的中心低 0.07 × 大小）；加 `pivot: 'center'` 轉 180 度就是拿反了（鴨子頭下腳上），倒過來的 V 字放在頭頂上像一頂小屋頂。
+- `brain-hot` 頂上有三道熱氣，大腦本身比 `brain` 小一點：從 `brain` swap 過去時同一刻 `scaleTo` 1.12。
+- `scent` 是淡黃色、沒有深色描邊，淺色背景上靠白色貼紙描邊才看得見；當 fx `blow` 的 emoji（`prop:scent`）從大腳飄到鼻子最清楚。
+- `bamboo-clump`、`book-open`、`scarf` 還沒用。
