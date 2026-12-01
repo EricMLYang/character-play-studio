@@ -1,0 +1,7 @@
+{
+  "about": "第五十一張道具表（2026-12-01，Codex 生圖，洋紅底 3×3，附 golem-C 當參考讓六顆球跟石頭人 C 表的 ball 同一顆）：故事屋「石頭人慢不下來」（石頭人的第三本：縮成球一路滾下山）用的。滾動用的石頭人圓石三張（跟 C 表 ball 一樣的臉／嚇壞了：眼睛睜大、波浪嘴、一滴汗／瞇眼張嘴大笑）；同一顆黏滿白飯粒（像大飯糰）、沾滿淺粉紅色的粉、黏滿紅豆；一大鍋堆成小山的白飯（黑鐵鍋、木飯勺、熱氣）；一大袋打開的粉紅色的粉（米白紙袋印草莓）；一大袋倒在地上的紅豆（麻布袋口朝左、豆子堆成寬寬的小山）。六顆球綁一組 together（同 size swap 一樣大）。清單在 scripts/sheets/props-51.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-51.png",
+  "key": "#FF00FF",
+  "props": ["golem-roll", "golem-roll-scared", "golem-roll-happy", "golem-roll-rice", "golem-roll-pink", "golem-roll-beans", "rice-pot", "pink-bag", "bean-sack"],
+  "together": [["golem-roll", "golem-roll-scared", "golem-roll-happy", "golem-roll-rice", "golem-roll-pink", "golem-roll-beans"]]
+}
