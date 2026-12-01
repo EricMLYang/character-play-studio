@@ -1,7 +1,7 @@
 {
   "name": "雷公",
   "look": "雷公——圓滾滾的小個子雷神，大頭小身體的 Q 版比例；全身靛藍色的皮膚（圓肚子是淺一點的靛藍色），臉中間一張短短尖尖的金色鳥嘴，圓圓的大眼睛，兩道眉毛是金色的閃電形狀，頭頂一小撮往上翹的靛藍色短毛；背上一對小小的深藍色羽毛翅膀；腰間繫一條橘紅色的布腰帶，正中間一個金色圓形腰帶扣，腰帶兩端垂下兩條有摺痕的橘紅色飄帶，下身是橘紅色的短褲；兩手腕戴金色護腕，光著腳，腳是金色的三趾小鳥爪；背後浮著一圈五面小鼓，像光環一樣排成半圓（鼓身橘紅色，鼓邊一圈金色圓釘，鼓面是米白色的皮、畫一個靛藍色的閃電紋）；一手拿一支金色鼓槌（細細的棍子、頂端一顆圓球，不是錘子）。可愛、不嚇人，沒有頭盔、沒有披風，用兩隻腳站立。",
-  "about": "主角館的公版人物雷公（民間傳說裡管打雷的神，照傳說的樣子自己畫：靛藍皮膚、金色鳥嘴、背上小翅膀、背後一圈五面鼓、圓頭金鼓槌；不照任何改編作品）。2026-11-30 用 Codex 生圖畫的綠底姿勢表（3×3，畫風跟豬探長的表統一；身上沒有綠色）。A 表情、B 動作跟豬探長同一套；C 表九格全是雷公的招牌姿勢（舉槌、敲鼓、敲完愣住、亂敲、屁股被電、被劈焦、摀耳朵怕雷、拍翅膀飛、得意亮相），沒有共用 C 表的 sleep～cold。2026-12-01 加了 G 表「打東西」（給故事屋「雷公打雷」：往前下方用力敲 smash（手上沒拿鼓，圓球頭在左前方腰的高度）、被彈回來 recoil、全身裹著羊毛 wool、累癱坐地 slump、屁股著火 hotbutt、被吹飛 blown、全身濕透 soaked、頭上腫包 bump、仰頭喝雨水 drink；九個都是新名字，沒有從 fallback 拿掉的）。2026-12-01 再加 H 表「電太多了」（給故事屋「電太多了」：鼓槌往前伸直送電 send、苦到皺臉吐舌 bitter、捧臉害羞 shy、抓頭傻笑露牙 oops、雙手在胸前抱東西 cuddle（手裡空的）、坐著被載走 ride（身下空的）、單腳跳舞 dance、全身冒電毛炸開 crackle、拍手 clap；九個也都是新名字）。D、E、F 表還沒生：共用的那些姿勢先用 fallback 借 A、B、C 表最接近的一張頂著（補表時把 fallback 對應的幾個拿掉、sheets 加上那張表）。朝左。比例以 A 表的 idle 身高為準。沒有放大鏡，think 跟托下巴的 ponder 同一張。來源與版面規則見 assets/hero-sheets/README.md。",
+  "about": "主角館的公版人物雷公（民間傳說裡管打雷的神，照傳說的樣子自己畫：靛藍皮膚、金色鳥嘴、背上小翅膀、背後一圈五面鼓、圓頭金鼓槌；不照任何改編作品）。2026-11-30 用 Codex 生圖畫的綠底姿勢表（3×3，畫風跟豬探長的表統一；身上沒有綠色）。A 表情、B 動作跟豬探長同一套；C 表九格全是雷公的招牌姿勢（舉槌、敲鼓、敲完愣住、亂敲、屁股被電、被劈焦、摀耳朵怕雷、拍翅膀飛、得意亮相），沒有共用 C 表的 sleep～cold。2026-12-01 加了 G 表「打東西」（給故事屋「雷公打雷」：往前下方用力敲 smash（手上沒拿鼓，圓球頭在左前方腰的高度）、被彈回來 recoil、全身裹著羊毛 wool、累癱坐地 slump、屁股著火 hotbutt、被吹飛 blown、全身濕透 soaked、頭上腫包 bump、仰頭喝雨水 drink；九個都是新名字，沒有從 fallback 拿掉的）。2026-12-01 再加 H 表「電太多了」（給故事屋「電太多了」：鼓槌往前伸直送電 send、苦到皺臉吐舌 bitter、捧臉害羞 shy、抓頭傻笑露牙 oops、雙手在胸前抱東西 cuddle（手裡空的）、坐著被載走 ride（身下空的）、單腳跳舞 dance、全身冒電毛炸開 crackle、拍手 clap；九個也都是新名字）。2026-12-01 再加 I 表「睡覺與打拍子」（給故事屋「一打雷就想跳」：坐在地上睡著冒鼻涕泡 sleep、同樣坐著仰頭大聲打呼（頭上的鼓被震歪）snore、站著打瞌睡流口水 doze、伸懶腰打哈欠 yawn、黑眼圈累壞了拖著鼓槌 tired、只用一根食指往前輕輕點（鼓槌藏在背後）tap、兩腳縮起來跳在半空 jump、拿鼓槌的手快到變成一團白色旋風 blur、揮手說掰掰 wave；sleep、doze、yawn、tired、jump、wave 從 fallback 拿掉，snore、tap、blur 是新名字）。D、E、F 表還沒生：共用的那些姿勢先用 fallback 借 A、B、C 表最接近的一張頂著（補表時把 fallback 對應的幾個拿掉、sheets 加上那張表）。朝左。比例以 A 表的 idle 身高為準。沒有放大鏡，think 跟托下巴的 ponder 同一張。來源與版面規則見 assets/hero-sheets/README.md。",
   "ref": "idle",
   "sheets": {
     "A": {
@@ -73,24 +73,35 @@
         "crackle",
         "clap"
       ]
+    },
+    "I": {
+      "file": "thunder-I.png",
+      "poses": [
+        "sleep",
+        "snore",
+        "doze",
+        "yawn",
+        "tired",
+        "tap",
+        "jump",
+        "blur",
+        "wave"
+      ]
     }
   },
   "alias": {
     "think": "ponder"
   },
   "fallback": {
-    "sleep": "dizzy",
     "eat": "happy",
     "dash": "walk",
     "fall": "dizzy",
-    "wave": "happy",
     "push": "reach",
     "cold": "scared",
     "kick": "walk",
     "throw": "windup",
     "pull": "reach",
     "lift": "windup",
-    "jump": "happy",
     "hug": "happy",
     "blow": "angry",
     "peek": "sneak",
@@ -99,15 +110,12 @@
     "spicy": "cry",
     "stinky": "wait",
     "full": "smug",
-    "yawn": "smug",
     "sneeze": "surprised",
     "drool": "happy",
     "giggle": "laugh",
-    "tired": "dizzy",
     "hold": "scared",
     "hungry": "cry",
     "hot": "surprised",
-    "doze": "ponder",
     "know": "point",
     "stomp": "angry",
     "bow": "smug",

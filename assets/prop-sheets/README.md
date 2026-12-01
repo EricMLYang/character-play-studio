@@ -53,6 +53,7 @@
 | props-49 | `monkey-ride` 棕色小猴子張開腿、雙手高舉歡呼（騎在背上用） | `monkey-cover` 同一隻趴著往左下伸手、手掌朝下（從後面蒙住眼睛） | `monkey-tail` 同一隻用尾巴倒掛（尾巴在最上面捲一個圈）、哈哈笑 | `monkey-lift` 同一隻雙手高舉過頭撐著（手上空的）、咬牙冒汗 | `monkey-laugh` 同一隻一手抱肚子一手往左指、仰頭大笑 | `leopard-sit` Q 版小豹抱胸半閉眼、好無聊（站著） | `leopard-yawn` 同一隻張大嘴打哈欠、一手伸懶腰 | `leopard-lift` 同一隻雙手高舉過頭撐著（手上空的）、露牙笑 | `leopard-wave` 同一隻轉回來揮手「快來啊」、吐舌頭眨眼 |
 | props-50 | `veg-leaves` 一大叢露在土外面的大蘿蔔葉子（鋸齒鮮綠葉散成扇形、底下一束淺綠葉柄、底部平） | `veg-leaves-bite` 同一叢右上角被咬掉一大口（半圓缺口、咬痕、碎葉） | `veg-leaves-droop` 同一叢嚇壞了、葉子全部垂下來捲起來發抖（淺藍抖動線） | `gold-radish` 金子做的大蘿蔔（上胖下尖、捲捲的鬚根、頂上平的沒有葉子） | `big-tooth` 超大的卡通白牙齒（大臼齒、兩根牙根、咖啡色蛀牙洞） | `hole` 地上一個大洞（寬扁橢圓、深咖啡色、洞口一圈土塊） | `ground-crack` 一片裂開的泥土地（寬扁、鋸齒裂縫、小土塊） | `clod` 一塊圓圓的土塊（頂上一根小草） | `lion-pull` 照 `lion` 的獅子用後腳站、往右後仰、兩隻前腳往前伸用力拉、咬緊牙、頭上一滴汗 |
 | props-51 | `golem-roll` 縮成大圓石的石頭人（照 golem C 表的 `ball`：灰藍圓石、頂上青苔小芽小黃花、兩個琥珀色發光眼睛） | `golem-roll-scared` 同一顆嚇壞了（眼睛睜大、波浪嘴、一滴汗） | `golem-roll-happy` 同一顆瞇眼張嘴大笑 | `golem-roll-rice` 同一顆黏滿白飯粒（像大飯糰） | `golem-roll-pink` 同一顆沾滿淺粉紅色的粉 | `golem-roll-beans` 同一顆黏滿紅豆（像芝麻球） | `rice-pot` 一大鍋堆成小山的白飯（黑鐵鍋、木飯勺、熱氣） | `pink-bag` 一大袋打開的粉紅色的粉（米白紙袋印草莓） | `bean-sack` 一大袋倒在地上的紅豆（麻布袋口朝左、豆子堆成寬寬的小山） |
+| props-52 | `elephant-dance` 照 `elephant` 的大象後腳站起來單腳跳舞（前腳舉高、鼻子捲起、閉眼大笑） | `elephant-knot` 同一隻四條腿打成一個結、快跌倒冒汗 | `elephant-tired` 同一隻黑眼圈累壞了、耳朵鼻子垂下還抬一隻腳 | `elephant-sleep` 照 `elephant-laugh` 的坐姿坐著睡、鼻子冒鼻涕泡 | `frog-spin` 照 `frog` 的青蛙單腳像陀螺一樣轉（螺旋眼、白色旋轉弧線） | `frog-freeze` 同一隻跳在半空僵成大字形（往下看、冒汗、淺藍抖動線） | `frog-tired` 同一隻蹲著黑眼圈打大哈欠 | `frog-sleep` 同一隻蹲著睡、冒鼻涕泡 | `night-sky` 一大片夜景（深藍漸到藍紫的星空、下面一條墨綠色草地；寬扁長方形） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -530,3 +531,8 @@ props-51 要注意（九格清單在 `scripts/sheets/props-51.txt`，2026-12-01 
 - 六顆球綁一組 `together`，同 size swap 一樣大。圓的直徑約 0.775 × size，**圓心在圖的中心往下約 0.067 × size**（頂上的青苔、小芽把圖撐高了）：以中心轉會偏心晃，要滾就照 `src/story/scenes/rollon.ts` 的 `Roll` 每 0.05 秒把圖的中心移到「圓心不動」的位置。size 36 的球跟 size 42 的石頭人 C 表 `ball` 一樣大。
 - 這是道具圖（不踩步伐、不點頭、不做小動作），所以拿來當「一直在滾的石頭人」比主角圖好用；要站起來就換回 `hero:golem`（`rollon.ts` 的 `toHero`／`toBall`，換的那一刻球的角度要是 360 的倍數）。
 - `golem-roll-pink`、`pink-bag` 的粉紅是淺淺偏橘的鮭魚粉紅（洋紅底去背沒吃掉）；`rice-pot` 的熱氣帶一點淡紫。
+
+props-52 要注意（九格清單在 `scripts/sheets/props-52.txt`，2026-12-01 給故事屋「一打雷就想跳」；`--ref` 附一張自己拼的參考圖（props-13 的 `elephant`、`elephant-laugh` 與 props-4 的 `frog`、`frog-jump` 排成 2×2，放在暫存資料夾，不留檔），一次就過）：
+- 大象四張、青蛙四張各綁一組 `together`。它們跟以前那張表的 `elephant`、`frog` **不同比例**：同 size 畫出來大一點，大象的新四張要縮 0.93、青蛙的新四張（連 `frog-flat`）要縮 0.85 才一樣大；換來換去用 `src/story/scenes/thunderdance.ts` 的 `poser`（換到不同比例的那張就同一刻 `scaleTo` 補回來）。
+- 這八張是道具圖，引擎不當動物（不踩步伐、不做小動作），跳舞、轉圈都要手寫；`frog-spin` 要像陀螺一樣轉，用一直 `flip`（左右翻面）加小 `squash`，不要 `spin`（整隻在畫面上打轉看不出是陀螺）。
+- `night-sky` 是一整片夜景（內容 u 0.041～0.957、v 0.35～0.961，草地上緣在 v 0.816）：size 200、中心放在 `{ x: 80, y: 74.5 − 0.316 × 200 }`，草地上緣就對齊地平線、整個畫面都蓋住（鏡頭推到 1.2 倍以上也露不出邊）。要「天黑了」就讓它出場、`tint` 一步一步換 `opacity(0.15)`→`opacity(1)`（一格一格換，像淡入）；天亮就反過來再 `vanish`。蓋上來以後角色的影子看不到。顏色很藍：疊 `brightness(1.25) saturate(0.75)`，靛藍的雷公要另外加金光（`thunderdance.ts` 的 `GLOW`）才不會糊在夜空裡。

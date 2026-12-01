@@ -1,0 +1,7 @@
+{
+  "about": "第五十二張道具表（2026-12-01，Codex 生圖，洋紅底 3×3，附一張自己拼的參考圖（props-13 的 elephant、elephant-laugh 與 props-4 的 frog、frog-jump）讓大象、青蛙跟以前同一隻）：故事屋「一打雷就想跳」（雷公的第三本：他怎麼打，大家就怎麼跳）用的。大象後腳站起來單腳跳舞、四條腿打成一個結、黑眼圈累壞了還抬腳跳、坐著睡覺冒鼻涕泡；青蛙單腳像陀螺一樣轉圈、跳在半空中僵成大字形冒汗發抖、黑眼圈打哈欠、蹲著睡覺冒鼻涕泡；一大片晚上的夜景（深藍漸到藍紫的星空、下面一條墨綠色草地，寬扁長方形，整張蓋在畫面上就是天黑了）。大象四張、青蛙四張各綁一組 together。清單在 scripts/sheets/props-52.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-52.png",
+  "key": "#FF00FF",
+  "props": ["elephant-dance", "elephant-knot", "elephant-tired", "elephant-sleep", "frog-spin", "frog-freeze", "frog-tired", "frog-sleep", "night-sky"],
+  "together": [["elephant-dance", "elephant-knot", "elephant-tired", "elephant-sleep"], ["frog-spin", "frog-freeze", "frog-tired", "frog-sleep"]]
+}
