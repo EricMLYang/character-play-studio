@@ -1,0 +1,7 @@
+{
+  "about": "第四十四張道具表（2026-12-01，Codex 生圖，洋紅底 3×3）：故事屋「天馬下不來」（天馬的第二本，飛太高下不來）用的。又高又瘦的石柱尖山（山頂一小塊蓋雪的平台、山腳一圈草，底部平的；高撐滿）；三道往右擴散的亮黃色聲波線「)))」；一條四角翹起、拉開撐平的紅白格子野餐毯（斜上方看）；一大鍋冒熱氣的白粥（黑鐵鍋、木湯勺、蔥花）與同一鍋被吃光（只剩幾粒米、沒有熱氣；兩張同一個比例）；一大坨濺開的白粥（寬扁，黏在臉上用）；一大堆金黃色的沙（插一支紅色玩具小鏟子，底部平）；用尾巴站著舉起鉗子笑的紅橘色大蝦與同一隻生氣、兩隻鉗子往左伸長夾緊（兩張同一個比例，都朝左）。清單在 scripts/sheets/props-44.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-44.png",
+  "key": "#FF00FF",
+  "props": ["peak", "shout-wave", "blanket", "congee-pot", "congee-empty", "congee-splat", "sand-pile", "shrimp", "shrimp-pinch"],
+  "together": [["congee-pot", "congee-empty"], ["shrimp", "shrimp-pinch"]]
+}

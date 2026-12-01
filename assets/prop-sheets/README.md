@@ -45,6 +45,7 @@
 | props-41 | `golem-head` 石頭人單獨一顆頭（微笑；照 golem-A） | `golem-head-laugh` 同一顆閉眼大笑 | `golem-head-shock` 同一顆嚇一跳冒汗 | `golem-head-dizzy` 同一顆眼睛轉圈圈 | `golem-head-cold` 同一顆冷到發抖、頭頂蓋雪、淺藍抖動線 | `bulb` 大電燈泡（沒開燈，透明玻璃、銀灰螺紋燈頭朝下） | `bulb-on` 同一顆開燈發黃光、四周放射光線 | `field` 一塊像「田」字的田（四邊與十字田埂，四格種一排排小菜苗；寬扁） | `bao-bite` 被咬掉一口的大包子（缺口在右上、露出肉餡、冒熱氣） |
 | props-42 | `big-drum` 雷公的大鼓（正面圓鼓面：橘紅鼓身、金釘、米白鼓面畫靛藍閃電） | `big-drum-broken` 同一面鼓破了一個大洞（破皮往裡翻、冒一縷煙） | `field-dry` 乾掉的田（照 props-41 的 field：龜裂、小苗枯黃垂頭；寬扁） | `frog-thirsty` 好渴的青蛙（照 props-4 的 frog：眼皮垂、舌頭垂出來喘、冒汗） | `sheep` 毛茸茸的白綿羊（灰黑臉、沒有角，朝左） | `sheep-bald` 同一隻羊毛不見、光溜溜粉紅色、害羞遮肚子 | `rice-sack` 一大袋米（打開的麻布袋、滿出一粒一粒白米、前面撒一小堆，袋上沒有字） | `popcorn` 一顆爆米花 | `cloud-cry` 放聲大哭的小白雲（照 props-15 的 cloud-happy，眼淚噴出、下面掛雨滴） |
 | props-43 | `tent` 亮橘色三角露營帳篷（門簾拉上，左前方斜看） | `tent-flat` 同一頂被吹垮、扁扁趴在地上 | `sleeping-bag` 空的亮紅色睡袋（橫躺、袋口在左翻出白內裡；寬扁） | `campfire` 一小堆營火（木柴、石頭圈、橘黃火焰） | `campfire-out` 同一堆營火被吹熄（炭火、一縷淡紫灰的煙） | `fart-cloud` 一大團黃綠色屁雲（深綠臭味線，沒有臉） | `owl` 站在樹枝上睡覺的咖啡色貓頭鷹（樹枝在圖的最下面） | `owl-shock` 同一隻被嚇醒、黃色大眼睛、羽毛炸開張翅膀 | `lantern` 亮著的綠色露營提燈（四周一圈黃光，光暈邊緣帶一點洋紅） |
+| props-44 | `peak` 又高又瘦的石柱尖山（山頂一小塊蓋雪的平台、山腳一圈草，高撐滿） | `shout-wave` 三道往右擴散的亮黃色聲波線「)))」 | `blanket` 紅白格子野餐毯（四角翹起、拉開撐平，斜上方看；寬扁） | `congee-pot` 一大鍋冒熱氣的白粥（黑鐵鍋、木湯勺、蔥花） | `congee-empty` 同一鍋被吃光（只剩幾粒米、沒有熱氣） | `congee-splat` 一大坨濺開的白粥（寬扁，黏在臉上用） | `sand-pile` 一大堆金黃色的沙（插一支紅色玩具小鏟子，底部平） | `shrimp` 用尾巴站著、舉起鉗子笑的紅橘色大蝦（朝左） | `shrimp-pinch` 同一隻生氣、兩隻鉗子往左伸長夾緊 |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -473,4 +474,11 @@ props-43 要注意（九格清單在 `scripts/sheets/props-43.txt`，2026-12-01 
   轉 90 度（`pivot: 'center'`、`rotateTo` 90）袋口朝上，套在站著的人腿上就是「連人帶睡袋一跳一跳」，轉過後內容在圖中心左邊 0.28 × size（`src/story/scenes/tiptoe.ts` 的 `sackAt`）。
   要別的顏色用 `tint`（`hue-rotate(45deg)` 變橘黃）。
 - `campfire-out` 的煙、`lantern` 的光暈是半透明的，去背後邊緣帶一點淡淡的洋紅，深色背景上看不太出來。
+
+props-44 要注意（九格清單在 `scripts/sheets/props-44.txt`，2026-12-01 給故事屋「天馬下不來」；沒有附參考圖，一次就過）：
+- `peak` 很瘦（內容只佔畫布寬 0.26～0.73），山頂平台在圖的 v 0.058、u 0.5，只有 0.12 × size 寬：主角站上去四隻腳會懸在外面，就是「抱著山尖」。
+  站在地上（size 56）時山頂在 y 28.8；同一張圖放大、加 `tint` 變暗，就是後面更高的那座（`src/story/scenes/toohigh.ts` 的 `peak2`）。
+- `congee-pot`／`congee-empty`、`shrimp`／`shrimp-pinch` 各綁一組 `together`，同 size swap 就對齊。`congee-pot` 的熱氣在圖的 v 0.05～0.38，跟木湯勺（v 0.24 以下）疊在一起，
+  要單獨一縷熱氣飄起來，改借 `tea` 的上半截（`half: 'top'`、`cut: 0.29` 只畫三縷熱氣，不畫杯子）。
+- `shout-wave` 開口朝右，要往別的方向傳就 `rotateTo`／`flip`（`pivot: 'center'`）。`congee-splat` 白色有淺灰描邊，貼在白色的天馬臉上也看得出輪廓。
 
