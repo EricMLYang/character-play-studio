@@ -1,0 +1,7 @@
+{
+  "about": "第四十九張道具表（2026-12-01，Codex 生圖，洋紅底 3×3，附 props-5 的 monkey 與 props-35 的 leopard 當參考，所以跟它們同一隻）：故事屋「大家都要上天」（天馬的第三本：大家輪流坐上天馬的背）用的。前五格是同一隻棕色小猴子：張開腿高舉雙手歡呼（騎在背上）／趴著往左下伸手、手掌朝下（從後面遮住別人的眼睛）／尾巴在最上面捲成一個圈倒吊、哈哈笑／雙手高舉過頭撐著（手上空的）、咬牙冒汗／一手抱肚子一手往左指、仰頭大笑。後四格是同一隻 Q 版小豹：抱胸半閉眼、一臉好無聊（一條腿彎著）／張大嘴打哈欠、一手摀嘴一手伸懶腰／雙手高舉過頭撐著（手上空的）、露牙笑／轉回來揮手「快來啊」、吐舌頭眨眼。猴子五張同一個比例、小豹四張同一個比例（跟 monkey、leopard 不同張表，大小差一點）。清單在 scripts/sheets/props-49.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-49.png",
+  "key": "#FF00FF",
+  "props": ["monkey-ride", "monkey-cover", "monkey-tail", "monkey-lift", "monkey-laugh", "leopard-sit", "leopard-yawn", "leopard-lift", "leopard-wave"],
+  "together": [["monkey-ride", "monkey-cover", "monkey-tail", "monkey-lift", "monkey-laugh"], ["leopard-sit", "leopard-yawn", "leopard-lift", "leopard-wave"]]
+}

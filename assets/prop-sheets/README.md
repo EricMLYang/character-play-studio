@@ -50,6 +50,7 @@
 | props-46 | `king` 圓滾滾的小國王站好閉眼抬下巴（白鬍子、紅鼻子、光頭、大紅披風白毛邊、金權杖，朝左；頭上沒有皇冠） | `king-sit` 同一位坐著拿權杖往左上指、張嘴下命令 | `king-plunge` 同一位倒栽蔥（頭在最下面、短腿在上面踢、白色晃動線） | `king-shock` 同一位嚇一跳往後跌坐、雙手舉高（淺藍汗） | `crown` 金色大皇冠（五個尖角頂圓珠、紅藍寶石、白毛邊，底部平） | `hive-drip` 圓頂金黃色蜂窩（橫紋、小黑洞口，下緣流下四道蜂蜜） | `bee-dizzy` 照 props-6 的蜜蜂撞暈了（圈圈眼、吐舌頭、尾針彎成問號、頭上繞星星） | `sprout-tall` 長高的小綠芽（細莖、四片圓葉） | `flower-big` 同一株開成一朵超大的黃花（橘色花心） |
 | props-47 | `bolt` 可愛的亮黃色小閃電（三折鋸齒、白色亮線，直放） | `heart-card` 小朋友畫的愛心卡片（白卡紙、紅色蠟筆大愛心、黃星星藍點點） | `bittermelon` 一條綠色苦瓜（橫放、疙瘩、蒂頭在右） | `bittermelon-bite` 同一條苦瓜左邊被咬一大口（白瓜肉、紅籽） | `stick` 一根木棍（左下往右上斜、一根小分叉一片綠葉） | `stick-burnt` 同一根燒成一小截黑炭（火星裂紋、冒一縷灰煙） | `hair-puff` 一頂炸開的黑色刺刺頭髮（髮尖幾道黃電光，下緣是往上彎的弧線） | `thunder-dark` 黑暗裡的雷公：只有兩顆白眼睛、金色閃電眉毛、咧嘴的金色鳥嘴 | `eyes` 一雙白色大眼睛（黑眼珠、白亮點，沒有臉） |
 | props-48 | `door-frame` 自己站著的紅色木門（白門框、灰石階、金色圓門把），關著 | `door-frame-open` 同一扇門打開（門板轉到左邊、門框中間空的） | `picture-book` 打開立著的黃色繪本（從外面看：左邊白色小鴨子、右邊紅太陽） | `brain-hot` 想到過熱的大腦（跟 `brain` 同一顆、通紅、冒三道熱氣、噴汗） | `scent` 漫畫的「味道」（三條淡黃色波浪線往上飄、小星點） | `bamboo-shoot` 剛冒出土的竹筍（土堆上） | `bamboo-clump` 一叢三根竹子（一高一中一矮、底下一小片草） | `book-open` 平放打開的書（左頁小樹、右頁小鳥、紅書籤帶） | `scarf` 紅黃格紋毛線圍巾（S 形平放、兩端流蘇；跟大腳怪的圍巾同一款） |
+| props-49 | `monkey-ride` 棕色小猴子張開腿、雙手高舉歡呼（騎在背上用） | `monkey-cover` 同一隻趴著往左下伸手、手掌朝下（從後面蒙住眼睛） | `monkey-tail` 同一隻用尾巴倒掛（尾巴在最上面捲一個圈）、哈哈笑 | `monkey-lift` 同一隻雙手高舉過頭撐著（手上空的）、咬牙冒汗 | `monkey-laugh` 同一隻一手抱肚子一手往左指、仰頭大笑 | `leopard-sit` Q 版小豹抱胸半閉眼、好無聊（站著） | `leopard-yawn` 同一隻張大嘴打哈欠、一手伸懶腰 | `leopard-lift` 同一隻雙手高舉過頭撐著（手上空的）、露牙笑 | `leopard-wave` 同一隻轉回來揮手「快來啊」、吐舌頭眨眼 |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -510,3 +511,9 @@ props-48 要注意（九格清單在 `scripts/sheets/props-48.txt`，2026-12-01 
 - `brain-hot` 頂上有三道熱氣，大腦本身比 `brain` 小一點：從 `brain` swap 過去時同一刻 `scaleTo` 1.12。
 - `scent` 是淡黃色、沒有深色描邊，淺色背景上靠白色貼紙描邊才看得見；當 fx `blow` 的 emoji（`prop:scent`）從大腳飄到鼻子最清楚。
 - `bamboo-clump`、`book-open`、`scarf` 還沒用。
+
+props-49 要注意（九格清單在 `scripts/sheets/props-49.txt`，2026-12-01 給故事屋「大家都要上天」；附一張 props-5 的 `monkey` 與 props-35 的 `leopard` 並排的圖當參考，一次就過）：
+- 猴子五張、小豹四張各綁一組 `together`。**跟舊表的比例不一樣**：props-35 的舊小豹（`leopard`、`leopard-run`、`leopard-happy`、`leopard-wet`、`leopard-black`…）要放大 1.13 倍才跟這張的小豹一樣大（`src/story/scenes/skytaxi.ts` 的 `LEO_OLD`、`leoCtl`）；舊的 `monkey` 大約是這張的 1.12 倍（這本沒用舊的）。
+- 「騎著」的兩張其實是站姿：`leopard-sit`、`leopard-yawn` 是站著抱胸／打哈欠，放在天馬背上就是站在他背上；`monkey-ride` 雙腿張開、胯下在 v 0.74，騎在背上或頭上剛好。
+- `monkey-cover` 的兩隻手掌在 u 0.1～0.35、v 0.85～0.96，對準別人的眼睛擺（`skytaxi.ts` 的 `SEAT`）；`monkey-tail` 尾巴的圈在最上面（u 0.5、v 0.06），勾在別人的尾巴上倒掛。
+- 都是道具圖（不踩步伐、不做小動作），走路與等著的小動作要自己寫。
