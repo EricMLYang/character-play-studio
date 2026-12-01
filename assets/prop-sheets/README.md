@@ -47,6 +47,7 @@
 | props-43 | `tent` 亮橘色三角露營帳篷（門簾拉上，左前方斜看） | `tent-flat` 同一頂被吹垮、扁扁趴在地上 | `sleeping-bag` 空的亮紅色睡袋（橫躺、袋口在左翻出白內裡；寬扁） | `campfire` 一小堆營火（木柴、石頭圈、橘黃火焰） | `campfire-out` 同一堆營火被吹熄（炭火、一縷淡紫灰的煙） | `fart-cloud` 一大團黃綠色屁雲（深綠臭味線，沒有臉） | `owl` 站在樹枝上睡覺的咖啡色貓頭鷹（樹枝在圖的最下面） | `owl-shock` 同一隻被嚇醒、黃色大眼睛、羽毛炸開張翅膀 | `lantern` 亮著的綠色露營提燈（四周一圈黃光，光暈邊緣帶一點洋紅） |
 | props-44 | `peak` 又高又瘦的石柱尖山（山頂一小塊蓋雪的平台、山腳一圈草，高撐滿） | `shout-wave` 三道往右擴散的亮黃色聲波線「)))」 | `blanket` 紅白格子野餐毯（四角翹起、拉開撐平，斜上方看；寬扁） | `congee-pot` 一大鍋冒熱氣的白粥（黑鐵鍋、木湯勺、蔥花） | `congee-empty` 同一鍋被吃光（只剩幾粒米、沒有熱氣） | `congee-splat` 一大坨濺開的白粥（寬扁，黏在臉上用） | `sand-pile` 一大堆金黃色的沙（插一支紅色玩具小鏟子，底部平） | `shrimp` 用尾巴站著、舉起鉗子笑的紅橘色大蝦（朝左） | `shrimp-pinch` 同一隻生氣、兩隻鉗子往左伸長夾緊 |
 | props-45 | `puppy` 奶油白小狗寶寶站著搖尾巴（紅項圈金鈴鐺，朝左） | `puppy-bark` 同一隻往左汪汪叫（嘴前黃色小聲波線） | `puppy-lick` 同一隻用後腳站起來伸舌頭往左上舔（兩顆小愛心） | `puppy-sniff` 同一隻低頭聞地上、屁股翹高 | `puppy-sit` 同一隻坐著歪頭吐舌頭 | `magic-hat` 倒放的黑色魔術師高禮帽（帽口朝上、紅緞帶） | `caterpillar-yawn` 照 props-6 的毛毛蟲打大哈欠 | `caterpillar-wave` 同一隻用後半身站起來揮手 | `butterfly-side` 照 props-6 的蝴蝶停著、翅膀往上合起來（側面朝左） |
+| props-46 | `king` 圓滾滾的小國王站好閉眼抬下巴（白鬍子、紅鼻子、光頭、大紅披風白毛邊、金權杖，朝左；頭上沒有皇冠） | `king-sit` 同一位坐著拿權杖往左上指、張嘴下命令 | `king-plunge` 同一位倒栽蔥（頭在最下面、短腿在上面踢、白色晃動線） | `king-shock` 同一位嚇一跳往後跌坐、雙手舉高（淺藍汗） | `crown` 金色大皇冠（五個尖角頂圓珠、紅藍寶石、白毛邊，底部平） | `hive-drip` 圓頂金黃色蜂窩（橫紋、小黑洞口，下緣流下四道蜂蜜） | `bee-dizzy` 照 props-6 的蜜蜂撞暈了（圈圈眼、吐舌頭、尾針彎成問號、頭上繞星星） | `sprout-tall` 長高的小綠芽（細莖、四片圓葉） | `flower-big` 同一株開成一朵超大的黃花（橘色花心） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -487,3 +488,9 @@ props-45 要注意（九格清單在 `scripts/sheets/props-45.txt`，2026-12-01 
 - 小狗五張綁一組 `together`，同 size swap 就對齊；都是道具圖（不踩步伐、不做小動作），小跑步、搖尾巴自己寫（`src/story/scenes/eek.ts` 的 `trot`、`wag`）。
 - `magic-hat` 撐滿寬（帽沿在 v 0.22）：倒栽蔥鑽進去的那一下，是把大力士藏起來、另外放一個只畫下面那截的 `hero:strongman/easy`（`half: 'bottom'`、`cut: 0.72`，轉 180 度）從帽口伸出兩隻腳。
 - `caterpillar-wave` 是站著的，比趴著的 `caterpillar` 窄很多；`butterfly-side` 高撐滿，同 size 比正面的 `butterfly` 大，停在臉上時先 `scaleTo` 0.7。
+
+props-46 要注意（九格清單在 `scripts/sheets/props-46.txt`，2026-12-01 給故事屋「石頭人睡了」；附 props-6 當參考讓撞暈的蜜蜂跟 `bee` 同一隻，一次就過）：
+- 小國王四張綁一組 `together`，同 size swap 就對齊；**四張都是光頭**，皇冠是另外一個角色 `crown` 疊在頭上（頭頂、也就是皇冠的底：`king` u 0.53、v 0.125，`king-sit` u 0.6、v 0.185，`king-shock` u 0.585、v 0.215），國王一動皇冠就要一起動（`src/story/scenes/rocknap.ts` 的 `kMove`、`kSwap`、`kHop`），所以皇冠可以單獨被彈上天、掉在別人頭上。`king-sit` 的臉轉向右邊看（身體、權杖朝左）。
+- `sprout-tall`、`flower-big` 綁一組，莖的底都在 u 0.5、v 0.957，同 size swap 莖就對齊：放在石頭人頭頂（小芽冒出來的地方）就是芽長高、開花。從小長大用 `scaleTo`，float 是以中心放大，所以同時 `moveTo` 把中心往上移，莖的底才留在頭頂（`rocknap.ts` 的 `grow`）。
+- `hive-drip` 碗的下緣在 v 0.76，下面四道蜂蜜垂到 v 0.96：坐在頭上時以碗的下緣對齊頭頂，蜂蜜才會垂到額頭。
+- `bee-dizzy` 跟 `bee` 不同張表，同 size 時差不多大（撞暈的那張多了星星，稍微高一點），swap 看不出來。

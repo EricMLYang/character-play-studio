@@ -1,0 +1,7 @@
+{
+  "about": "第四十六張道具表（2026-12-01，Codex 生圖，洋紅底 3×3，附 props-6 當參考）：故事屋「石頭人睡了」（石頭人的第二本，睡著了被大家當成石頭用）用的。一位圓滾滾的卡通小國王（白鬍子、紅鼻子、光頭、大紅披風白毛邊、金黃衣服、金權杖頂紅寶石）四張同一個比例、頭上都**沒有**皇冠：站好閉眼抬下巴很得意（朝左）／坐著拿權杖往左上指、張嘴下命令（臉偏右看）／倒栽蔥頭下腳上、短腿在上面亂踢（白色晃動線）／嚇一跳往後跌坐、雙手舉高（淺藍汗）；一頂金色大皇冠（五個尖角頂圓珠、紅藍寶石、白毛邊，底部平的，戴在國王頭上另外疊）；圓頂的金黃色蜂窩（一圈一圈橫紋、小黑洞口，下緣流下四道蜂蜜）；照 props-6 的蜜蜂撞暈了（圈圈眼、吐舌頭、尾針彎成問號、頭上繞兩顆黃星星）；一株長高的小綠芽（細莖、四片圓葉）與同一株開成一朵超大的黃花（橘色花心）。清單在 scripts/sheets/props-46.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-46.png",
+  "key": "#FF00FF",
+  "props": ["king", "king-sit", "king-plunge", "king-shock", "crown", "hive-drip", "bee-dizzy", "sprout-tall", "flower-big"],
+  "together": [["king", "king-sit", "king-plunge", "king-shock"], ["sprout-tall", "flower-big"]]
+}

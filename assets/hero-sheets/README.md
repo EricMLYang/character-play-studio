@@ -116,6 +116,12 @@ G 表（2026-11-15 補，**只有狗狗警長有**，給「老」用；用 `npm 
   身體跟 A 表 `idle` 的身體一樣大（同一個比例切，不用 `scale`）；`shrug`、`swat`、`nohead-sit`、`nohead-shock` 照站姿的比例會超出畫布，各自縮成 0.9～0.97 倍。
   脖子（那一圈平石頭面的中心）在圖上的位置：`headless` u 0.49、v 0.33，`grope` 0.55、0.31，`nohead-shock` 0.42、0.38，`shrug` 0.5、0.36，`pat` 0.49、0.37，`nohead-cradle` 0.49、0.34，`swat` 0.52、0.32，`nohead-lift` 0.51、0.35，`nohead-sit` 0.5、0.34（`src/story/scenes/rockhead.ts` 的 `NECK`）。
   單獨一顆頭是道具圖 `prop:golem-head*`（props-41），不在這張表。
+- **H 表「睡覺」**（2026-12-01，給故事屋「石頭人睡了」；清單 `scripts/sheets/golem-H.txt`，`sheet:gen -- hero golem H … --magenta` 一次就過）：
+  前五格是同一顆縮起來的大圓石（跟 C 表的 `ball` 差不多大，青苔、小芽、小黃花在頂上，看不到手腳）：`sleep` 閉眼微笑睡著（原本 fallback 借 `ball`，加了就從 fallback 拿掉）、
+  `nap-giggle` 睡夢中咯咯笑（兩邊白色抖動線）、`nap-lick` 閉眼伸舌頭往左上舔、`nap-snore` 張大嘴打呼、`nap-frown` 皺眉、一隻手從左邊伸出來遮眼睛；
+  後四格：`wake` 坐在地上揉眼睛（一隻眼半睜）、`yawn` 站著雙手高舉伸懶腰打大哈欠（原本 fallback 借 `smug`，也拿掉了）、`peer` 搔頭、往左下看、`sit-sleep` 坐著頭歪一邊睡、流一滴淺藍口水。
+  全部照 A 表 `idle` 的比例切：`yawn`、`sit-sleep` 照站姿的比例會超出畫布，各自縮成 0.97、0.99 倍。
+  頭頂（小芽冒出來、放花和皇冠的地方）在圖上的位置：圓石五張約 u 0.52、v 0.3（青苔頂上），`wake` 0.533、0.18，`yawn` 0.638、0.145，`peer` 0.364、0.18，`sit-sleep` 0.583、0.155（`src/story/scenes/rocknap.ts` 的 `TOP`）。
 
 ### 大腳怪（2026-11-30 加，主角館的通用詞）
 
