@@ -1,0 +1,24 @@
+{
+  "about": "第五十三張道具表（2026-12-04，Codex 生圖，洋紅底 3×3）：主角館「小偷」（hero:burglar）用的——吊起來用的大鐵籠（鳥籠形、圓頂吊環、底部開口，欄杆之間是空的）／一條銀藍色的魚（頭朝左）／裝滿魚的淺木箱／小偷的芥末黃補丁布袋四張：空的攤在地上、鼓鼓的綁好、裝到快撐破、底部破洞露出魚尾巴和紅白襪子（--ref 附 burglar-C.png，跟他背的同一個布袋）／銀灰色金屬垃圾桶（蓋著）／吃剩的魚骨頭。清單在 scripts/sheets/props-53.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-53.png",
+  "key": "#FF00FF",
+  "props": [
+    "cage",
+    "fish",
+    "fish-crate",
+    "sack-empty",
+    "sack",
+    "sack-huge",
+    "sack-leak",
+    "trash-can",
+    "fish-bone"
+  ],
+  "together": [
+    [
+      "sack-empty",
+      "sack",
+      "sack-huge",
+      "sack-leak"
+    ]
+  ]
+}

@@ -27,7 +27,7 @@ import { LINES } from './voice-lines.mjs'
  *   text   名字本身（畫面上、唸的都是它，動畫裡那一句 say 要一字不差）
  *   emoji  貼紙。兩種寫法：有 3D 圖的 emoji（public/emoji3d/），或專門畫的圖 'prop:<名字>'（public/props/<名字>.png，
  *          跟劇本裡的 prop: 是同一批圖）。公版人物用專門畫的圖比較精緻，emoji 湊不出孫悟空。
- *          也可以是自家固定明星的一個姿勢 'hero:<主角>/<姿勢>'（public/hero/，雷公用 hero:thunder/show、石頭人用 hero:golem/show、大腳怪用 hero:bigfoot/show、天馬用 hero:pegasus/show、大力士用 hero:strongman/show）。
+ *          也可以是自家固定明星的一個姿勢 'hero:<主角>/<姿勢>'（public/hero/，雷公用 hero:thunder/show、石頭人用 hero:golem/show、大腳怪用 hero:bigfoot/show、天馬用 hero:pegasus/show、大力士用 hero:strongman/show、小偷用 hero:burglar/show）。
  *   parts  名字照「動畫裡演的東西」切成幾段，每段一個圖：{ chars, word?, emoji }。
  *          為什麼要有：動畫整支只唸名字，「花朵＋生出來＝花生」這個梗沒有人講，六歲看不出這段戲跟名字有什麼關係
  *          （2026-11-23 看紀錄：當時 44 個只拼過 10 個、沒有一支重看）。拼對一段，那一段的東西就跳出來、唸出來；牆上的卡片也先排出來預告。
@@ -48,6 +48,7 @@ export const NAMES = [
   { id: 'bigfoot', text: '大腳怪', emoji: 'hero:bigfoot/show', parts: [{ chars: '大腳', emoji: 'hero:bigfoot/sole' }, { chars: '怪', word: '怪獸', emoji: 'hero:bigfoot/show' }], note: '通用的詞，演字面意思：腳超大的長毛小怪。他跟楊捷睿玩捉迷藏，楊捷睿數到三，他踮著大腳咚咚咚溜去躲——躲在大樹後面、草叢裡，身體都藏好了，一雙大腳卻整個露在外面，楊捷睿一次比一次快找到、戳他腳趾；第三次他乾脆蹲在空地正中間雙手遮眼「你看不到我」，楊捷睿假裝找不到，偷偷拿羽毛搔他的大腳底，他笑到翻過去，最後跳起來秀出一隻大腳亮相。造型是自家畫的 hero:bigfoot（栗棕色蓬蓬長毛、奶油色臉和肚子、兩顆小下虎牙、紅黃格紋圍巾、比身體還寬的大腳和淺橘色肉墊），原創、不照任何作品' },
   { id: 'pegasus', text: '天馬', emoji: 'hero:pegasus/show', parts: [{ chars: '天', word: '天上', emoji: 'prop:cloud-happy' }, { chars: '馬', word: '小馬', emoji: 'hero:pegasus/idle' }], note: '通用的詞，演字面意思：天上會飛的馬。翅膀比身體小一號的小天馬想飛上天，蹲低、四蹄騰空助跑、拚命拍小翅膀，天上的雲在旁邊憋笑——第一次只離地一點點就趴扁，第二次飛太衝一頭栽進草叢、只剩屁股和尾巴在外面亂踢；第三次終於飛起來，得意不到一秒，往下一看好高，嚇得四腳亂踢翻過來往下掉，一直在笑他的雲衝下來接住他、載他飛上天，他站起來張開翅膀假裝是自己飛的。造型是自家畫的 hero:pegasus（四隻腳的乳白色小馬、雲捲一樣的金色鬃毛和尾巴、額頭小金星、白到天藍的小羽翼、紅底金邊祥雲紋的鞍毯、金色的蹄），原創、不照任何作品' },
   { id: 'strongman', text: '大力士', emoji: 'hero:strongman/show', parts: [{ chars: '大力', emoji: '💪' }, { chars: '士', emoji: 'hero:strongman/idle' }], note: '通用的詞，演字面意思：力氣好大的人。老派馬戲團的大力士先秀二頭肌，再深蹲抓槓、單手把大槓鈴舉過頭；天上掉下一台汽車疊在槓鈴上，他動都不動還挑眉，再掉下一頭大象站在車頂，他乾脆兩手撐著打哈欠——停一拍，一根小羽毛飄啊飄落在大象頭上，他臉漲紅、小短腿發抖，啪地被壓扁，槓鈴壓成 V 字。忍者小老鼠走過來，一隻拳頭就把一整疊舉起來扛走；他彈起來看到老鼠嚇得跳起來抱住自己，馬上又挺胸秀雙手二頭肌亮相。造型是自家畫的 hero:strongman（光頭一撮捲瀏海、往上翹的八字鬍、紅白直條紋單肩舉重服、咖啡色皮帶配金色大扣環、倒三角大胸膛配一雙小短腿），原創、不照任何作品' },
+  { id: 'burglar', text: '小偷', emoji: 'hero:burglar/show', parts: [{ chars: '小偷', emoji: 'hero:burglar/sack' }], note: '通用的詞，演字面意思：偷偷摸摸拿別人東西的人。背著補丁大布袋的貓小偷踮腳溜到吊著的鐵籠底下，撲上去從魚箱抓一條魚塞進布袋就逃，躲在樹旁的小機器人一放繩子，籠子咻—砰地掉下來——第一次他早就跑遠了，回頭摀嘴偷笑；第二次籠子壓住他的尾巴，他趴在地上大哭、硬拔出來，再吹口哨裝沒事；第三次他抓了魚就跑、縮著等那一聲砰，機器人卻摀著嘴不放手，他回頭「咦？」，自己走回籠子底下抬頭看——砰，整個人被罩住、雙手舉高，在籠子裡還是扛著布袋比 V 亮相。造型是自家畫的 hero:burglar（深藍灰色的貓、奶油白嘴邊與白襪子、亮黃大眼睛、酒紅色布眼罩、黑白橫條紋上衣、芥末黃補丁大布袋），原創、不照任何作品' },
   { id: 'labrador', text: '拉布拉多警長', emoji: '🚨', parts: [{ chars: '拉', word: '用力拉', emoji: '💪' }, { chars: '布', word: '布袋', emoji: '💰' }, { chars: '拉', word: '用力拉', emoji: '💪' }, { chars: '多', word: '好多', emoji: '🦴' }, { chars: '警長', emoji: '🚨' }], note: '頭上頂著警燈的狗警長（hero:sheriff）抓住小黑貓小偷的布袋往後拉，袋子越拉越長、骨頭越掉越多，最後空袋子彈回去把小偷套住，只剩頭從袋口冒出來' },
   { id: 'pigsleuth', text: '豬探長', emoji: '🔍', parts: [{ chars: '豬', emoji: '🐷' }, { chars: '探長', emoji: '🔍' }], note: '小豬拿放大鏡找犯人，他一回頭，犯人就繞到他背後躲起來' },
   { id: 'peanut', text: '花生', emoji: '🥜', parts: [{ chars: '花', word: '花朵', emoji: '🌻' }, { chars: '生', word: '花生', emoji: '🥜' }], note: '自家的浣熊花生（hero:raccoon）澆一次水土裡就冒出一顆花生砸他頭，越冒越大，最大那顆裂開「生」出一朵花' },

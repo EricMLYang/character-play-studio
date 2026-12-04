@@ -1,0 +1,90 @@
+{
+  "name": "小偷",
+  "look": "小偷——一隻原創的貓小偷（演字面意思「偷偷摸摸拿東西的人」），Q 版大頭小身體、兩腳站立，大約兩頭半身：圓圓的大頭、圓圓短短的身體、短短的手腳，可愛、有點笨手笨腳，一點都不嚇人。毛色是深藍灰色的短毛（像石板一樣的藍灰色，明顯看得出是藍灰、比海軍藍淺，絕對不是黑色），加上大面積的奶油白：嘴巴周圍和下巴一整片奶油白、胸口到肚子一整片奶油白、四隻腳掌是奶油白的（像穿了白襪子）、尾巴尖一小截奶油白。兩個尖尖的三角形大耳朵（內側淡粉紅），小小的粉紅色倒三角鼻子，臉頰兩邊各三根白色細鬍鬚，一雙超大的圓眼睛是亮黃色的（黑色圓瞳孔、白色高光），任何姿勢都看得清楚。眼睛周圍綁一條酒紅色的布眼罩：一條橫的布帶繞過眼睛周圍、眼睛的地方挖兩個圓洞露出黃眼睛，在後腦勺打一個結、垂下兩條短短的酒紅色布尾巴。穿一件黑白橫條紋的長袖上衣（白底配粗的黑色橫條，大約五條，袖子也是條紋），下襬蓋到屁股；下半身是藍灰色的毛和奶油白的腳，沒有穿鞋。一條長長軟軟的藍灰色尾巴、尾巴尖奶油白，常常翹成問號的形狀。表情很多、很誇張，像默劇演員。臉一律畫四分之三側面、朝向畫面左前方（鼻子朝左）。平常空手、背上沒有東西；只有清單裡寫到布袋的那幾格才畫布袋。不是黑貓、不是虎斑貓、沒有斑紋；沒有蝴蝶結、沒有鈴鐺、沒有項圈；沒有帽子、沒有單片眼鏡、沒有披風、沒有面具以外的配件、沒有任何標誌或字母。身上沒有任何綠色，也沒有洋紅或桃紅；酒紅色是深的紅色。角色要把自己的格子站滿（頭頂到腳底佔格子高度的大部分），身邊和頭上沒有漂浮的東西；每一格的角色與效果線都要離格子邊緣遠一點。效果線（汗、抖動線、星星）用白色、黃色或淺藍色，不要綠色。用兩隻腳站立。",
+  "about": "主角館的通用詞「小偷」（演字面意思：偷偷摸摸拿別人東西的人；貓小偷的原創造型，不是任何作品的角色）。2026-12-04 用 Codex 生圖畫的綠底姿勢表（3×3，畫風跟豬探長的表統一；身上是深藍灰、奶油白、亮黃眼睛、酒紅色布眼罩、黑白橫條紋、芥末黃補丁布袋，沒有綠色）。A 表情、B 動作跟豬探長同一套，**空手、背上沒有布袋**；C 表九格全是小偷的招牌、都背著布袋（背著鼓鼓的布袋踮腳偷溜 sack、吹口哨裝沒事 whistle、往前撲一把抓 grab（手上空的）、摀嘴偷笑 snicker、尾巴被壓住拉不走 pinned（尾巴往右拉直貼地、尾巴尖在 u 0.957）、仰頭往上看「咦？」lookup、背著布袋拔腿逃 getaway、被抓到雙手舉高僵住 freeze、布袋扛肩上比 V 亮相 show），沒有共用 C 表的 sleep～cold。D、E、F 表還沒生：共用的那些姿勢先用 fallback 借 A、B 表最接近的一張頂著（不借 C 表，共用姿勢才不會冒出布袋；補表時把 fallback 對應的幾個拿掉、sheets 加上那張表）。朝左（臉是四分之三側面）。比例以 A 表的 idle 身高為準；refFill 0.79（尾巴拉直的 pinned 很寬，照身高撐滿會被另外縮成 0.79 倍，改成全部先一起縮）。沒有放大鏡，think 跟托下巴的 ponder 同一張。單獨的布袋（空的、鼓的、快撐破、破洞）是道具圖 prop:sack*（props-53）。來源與版面規則見 assets/hero-sheets/README.md。",
+  "ref": "idle",
+  "refFill": 0.79,
+  "sheets": {
+    "A": {
+      "file": "burglar-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "angry",
+        "cry",
+        "scared",
+        "smug"
+      ]
+    },
+    "B": {
+      "file": "burglar-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "walk",
+        "sneak",
+        "flat",
+        "wait",
+        "back"
+      ]
+    },
+    "C": {
+      "file": "burglar-C.png",
+      "poses": [
+        "sack",
+        "whistle",
+        "grab",
+        "snicker",
+        "pinned",
+        "lookup",
+        "getaway",
+        "freeze",
+        "show"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder"
+  },
+  "fallback": {
+    "sleep": "dizzy",
+    "eat": "laugh",
+    "dash": "walk",
+    "fall": "dizzy",
+    "wave": "happy",
+    "push": "reach",
+    "cold": "scared",
+    "kick": "walk",
+    "throw": "point",
+    "pull": "reach",
+    "lift": "happy",
+    "jump": "happy",
+    "hug": "happy",
+    "blow": "angry",
+    "peek": "sneak",
+    "flee": "scared",
+    "sour": "scared",
+    "spicy": "cry",
+    "stinky": "wait",
+    "full": "dizzy",
+    "yawn": "smug",
+    "sneeze": "surprised",
+    "drool": "happy",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "scared",
+    "hungry": "cry",
+    "hot": "dizzy",
+    "doze": "smug",
+    "know": "point",
+    "stomp": "angry",
+    "bow": "sneak",
+    "duck": "scared",
+    "slip": "surprised"
+  }
+}
