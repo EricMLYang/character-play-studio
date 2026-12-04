@@ -74,8 +74,10 @@ const BUILT_IN: Record<string, string[]> = {
   // 忍者（2026-12-04，主角館的通用詞）：Q 版小男生忍者，正圓的包子臉露在葡萄紫頭巾外面（前緣一撮咖啡色瀏海、細短的咖啡色小眉毛、左臉頰叉字形 OK 繃），葡萄紫忍者服、寬寬的亮黃色長圍巾、米色分趾襪配草鞋。
   // A、B 表跟大家同一套（空手、背上沒有東西），C 表九格全是他的招牌（land 帥氣落地單膝跪、sign 結手印、power 漲紅臉用盡全力結手印、
   // log／ball／bone 變成木頭／紅白皮球／超大骨頭（只露出他的臉和黃圍巾）、slobber 被舔得全身口水、dash 忍者跑（同共用的 dash）、show 金雞獨立比 V 亮相）；
-  // D、E、F 表還沒生，那些共用姿勢先借 A、B 表最接近的一張（shinobi.cut.json 的 fallback；不借 C 表，共用姿勢才不會冒出木頭、皮球）。跟舊主角 ninja、小老鼠 mouse 是不同角色
-  shinobi: ['angry', 'back', 'ball', 'blow', 'bone', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'land', 'laugh', 'lift', 'listen', 'log', 'peek', 'point', 'ponder', 'power', 'pull', 'push', 'reach', 'scared', 'show', 'sign', 'sleep', 'slip', 'slobber', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
+  // D、E、F 表還沒生，那些共用姿勢先借 A、B 表最接近的一張（shinobi.cut.json 的 fallback；不借 C 表，共用姿勢才不會冒出木頭、皮球；sneeze 借 G 表的 achoo）。
+  // G 表「忍住」（2026-12-05，故事屋「忍者最會忍」）：still 石像站好、itchy 鼻子癢鬥雞眼、strain 憋到臉紅發抖、frozen 嚇僵瀏海豎起來、achoo 大噴嚏、
+  // sitstill 坐著不敢動（腿上空的）、leopard／star／black 變成戴頭巾的小豹／星星／只剩眼睛和黃圍巾的黑影。跟舊主角 ninja、小老鼠 mouse 是不同角色
+  shinobi: ['achoo', 'angry', 'back', 'ball', 'black', 'blow', 'bone', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'frozen', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'itchy', 'jump', 'kick', 'know', 'land', 'laugh', 'leopard', 'lift', 'listen', 'log', 'peek', 'point', 'ponder', 'power', 'pull', 'push', 'reach', 'scared', 'show', 'sign', 'sitstill', 'sleep', 'slip', 'slobber', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'star', 'still', 'stinky', 'stomp', 'strain', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
   // 雪人（2026-12-04，主角館的通用詞）：兩顆雪球疊成的 Q 版雪人，紅色小鐵桶當帽子、天藍白條紋圍巾、樹枝手戴橘紅連指手套、紅蘿蔔鼻子，沒有腳。
   // A、B 表跟大家同一套（清單改寫成沒有腳的版本：walk 是底下的雪球往前蹭、flat 是兩顆雪球壓成扁餅），C 表九格全是他的招牌（hot 熱到冒汗搧風（同共用的 hot）、
   // inhale 深吸一大口氣脹一圈、blow 往左吹出一道白色冷風（同共用的 blow，冷風畫在圖上）、chill 閉眼張手享受冷風、panic 抱著桶子尖叫、

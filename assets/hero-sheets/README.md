@@ -62,7 +62,7 @@ G 表（2026-11-15 補，**只有狗狗警長有**，給「老」用；用 `npm 
 | 小偷 | `burglar-*.png`（A～C、G） | 見下面「小偷」一節（`.cut.json` 的 `look`） | C 表九格都是招牌、都背著布袋（見下面） | |
 | 雪人 | `snowy-*.png`（A～C 與 G，**沒有腳**，A、B、G 表另有清單） | 見下面「雪人」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 海龍王 | `dragonking-*.png`（A～C，加 G 表「比大小」，**洋紅底**） | 見下面「海龍王」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
-| 忍者 | `shinobi-*.png`（只有 A～C） | 見下面「忍者」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
+| 忍者 | `shinobi-*.png`（A～C，加一張 G 表「忍住」） | 見下面「忍者」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 
 - **小老鼠換了造型**：舊貼紙是沒穿衣服的調皮小老鼠；新表照爸爸影片裡的紅頭巾忍者小老鼠畫，畫風統一成跟豬探長一樣。
   劇本裡的「小老鼠」從此是忍者打扮（跟 `hero:ninja` 是不同角色；2026-12-04 起還有主角館的小男生忍者 `hero:shinobi`，三個都不一樣）。
@@ -311,6 +311,12 @@ id 是 `shinobi`——**不要用 `ninja`**：`hero:ninja` 是還在用的舊主
 - **`refFill` 0.94**：`bone`、`show` 照身高撐滿會被另外縮成 0.98～0.99 倍，改成 27 張全用同一個係數。size 40 時站姿高約 34，腳底在圖的 v 0.961。
 - **D、E、F 表還沒生**：共用的姿勢裡缺的 33 個在 `.cut.json` 的 `fallback` 先借 **A、B 表**最接近的一張（sleep／fall／full／tired 借 dizzy、eat／giggle 借 laugh、flee／cold／duck／hold 借 scared、stomp／blow 借 angry、peek／bow 借 sneak⋯；不借 C 表，共用姿勢才不會冒出木頭、皮球），劇本指到不會壞，但那幾個姿勢演不出來。
 - 名字動畫的對手是 props-45 的奶油白小狗寶寶（`prop:puppy*`），props-56 補了四張同一隻的新姿勢，還有竹籬笆、籬笆門、插手裏劍的練習木樁、狗碗、大卷軸（手裏劍只插在木樁上）。
+- **G 表「忍住」**（2026-12-05，故事屋「忍者最會忍」用；`scripts/sheets/shinobi-G.txt`，`npm run sheet:gen -- hero shinobi G scripts/sheets/shinobi-G.txt`，一次就過）：
+  `still`（站得直直的、兩手貼身、嘴巴抿成一條線、一動也不動，像一顆石頭）、`itchy`（鼻子好癢：鬥雞眼看著鼻尖、鼻子皺起來、嘴巴抿緊）、`strain`（全身用力忍：臉漲紅、緊閉眼咬牙、握拳發抖、淺藍汗）、
+  `frozen`（嚇到僵住：臉發白、眼睛變成小白點、頭髮豎起來、全身繃直）、`achoo`（往左打一個超大的噴嚏，口水往左噴；共用的 `sneeze` 也借這張）、`sitstill`（坐在地上、兩腳往前伸直、乖乖不動、有點委屈）、
+  `leopard`（變成一隻黃底黑斑的豹，四腳站，臉露在豹頭裡、還戴著紫頭巾和黃圍巾）、`star`（變成一顆黃色五角星，臉在正中間、大哭，黃圍巾綁在一個角上）、`black`（全身黑成一個剪影，只剩一雙白眼睛和黃圍巾）。
+  `leopard`、`star`、`black` 三張是變身變出來的（跟 C 表的 `log`、`ball`、`bone` 一樣，變之前用 `prop:smoke` 的 burst 蓋住換圖那一格）。`star` 要轉就寫 `pivot: 'center'`；`black` 不要放在暗背景上。
+  `leopard` 要「被撲倒」就 `rotateTo` 90 加 `pivot: 'center'`，換回站姿前記得轉回來。`sitstill` 的腿伸在圖的 u 0.18～0.45、腳底一樣在 v 0.96；小狗趴腿上就把小狗疊在他前面、x 對到腿。
 
 對應寫在 `src/anim/heroes/<主角>.cut.json`。（還沒生出來的表可以設 `optional`，再用 `fallback` 先借別的姿勢頂著，劇本才不會指到不存在的圖。）
 

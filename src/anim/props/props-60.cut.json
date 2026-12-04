@@ -1,0 +1,21 @@
+{
+  "about": "第六十張道具表（2026-12-05，Codex 生圖，洋紅底 3×3：npm run sheet:gen -- prop 60 scripts/sheets/props-60.txt --ref assets/prop-sheets/props-45.png，附小狗那張，小狗才跟 props-45、56 是同一隻）：故事屋「忍者最會忍」（holdstill）用的——小狗寶寶捲成一團睡覺、坐著打哈欠揉眼睛、被吵醒嘟嘴瞪人；一隻深咖啡色的可愛小蜘蛛（笑咪咪）與同一隻八隻腳亂抓搔癢；一隻橘咖啡色的大暴龍往左大步走、彎下大頭用力聞、張大嘴流口水、臭到吐舌頭小短手摸不到鼻子。清單在 scripts/sheets/props-60.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-60.png",
+  "key": "#FF00FF",
+  "props": [
+    "puppy-sleep",
+    "puppy-yawn",
+    "puppy-grumpy",
+    "spider",
+    "spider-tickle",
+    "trex",
+    "trex-sniff",
+    "trex-gape",
+    "trex-yuck"
+  ],
+  "together": [
+    ["puppy-sleep", "puppy-yawn", "puppy-grumpy"],
+    ["spider", "spider-tickle"],
+    ["trex", "trex-sniff", "trex-gape", "trex-yuck"]
+  ]
+}

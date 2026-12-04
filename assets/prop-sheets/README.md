@@ -61,6 +61,7 @@
 | props-57 | `monster-leg` 紫色大怪獸一條腿的特寫（毛毛的大柱子，底下三顆深紫腳趾肉墊；只有這格不是全身） | `monster-snore` 坐著張大嘴打呼 | `monster-sneeze` 坐著打大噴嚏、往左噴一大片淺藍水花 | `monster-lick` 坐著舌頭往左下伸出來、滴口水 | `monster-cold` 坐著冷到發抖、頭上角上結霜 | `monster-drink` 坐著舉起藍色水桶往嘴裡倒 | `monster-hug` 坐著兩手抱在肚子前、閉眼微笑 | `monster-yawn` 坐著伸懶腰打大哈欠 | `monster-thirsty` 站著吐舌頭好渴、冒汗 |
 | props-58 | `monster-wake` 同一隻坐著醒來嚇一跳、捧臉 | `monster-stand` 站起來雙手高舉大叫 | `monster-peer` 站著彎腰好奇往左下看、手托下巴 | `monster-full` 坐著喝到肚子像水球 | `monster-burp` 圓肚子打一個往左上噴的大嗝 | `monster-happy` 開心跳起來雙手舉高（手上空的） | `monster-grab` 坐著往左前方伸手要撈（手上空的） | `monster-sleepy` 坐著快睡著流口水 | `monster-laugh` 坐著捧肚子大笑、笑出眼淚 |
 | props-59 | `dk-boot` 海龍王的黑色圓頭短靴（一隻、鞋頭朝左、裡面沒有腳） | `th-claw` 雷公的橘黃色大鳥爪（腳踝一圈金環，只畫腳踝以下） | `th-claw-zap` 同一隻充滿電、脹得鼓鼓的、周圍黃色閃電 | `fight-cloud` 一團打架的煙（伸出黑靴、鳥爪、金鼓槌、紅袖子，旁邊星星、閃電、水滴） | `fight-cloud-2` 同一團、伸出來的東西換了位置（多一條白龍鬚） | `fight-cloud-3` 同一團「碰！」炸開成好幾小團、中間黃色爆炸光 | `crab-guard-proud` 照 props-55 的蟹兵戴著海龍王的金冠、兩螯高舉、閉眼得意大笑（沒拿長槍） | `shrimp-guard-wet` 照 props-55 的蝦兵被大水沖過：濕答答、眼睛轉圈、頭盔歪 | `crab-guard-wet` 同樣的蟹兵濕答答、眼睛轉圈、頭盔上頂一片綠海草 |
+| props-60 | `puppy-sleep` 照 props-45 的奶油白小狗寶寶趴著睡（尾巴捲著、閉眼） | `puppy-yawn` 同一隻坐著打大哈欠 | `puppy-grumpy` 同一隻被吵醒、皺眉生氣 | `spider` 咖啡色毛毛的圓蜘蛛（正面、八隻腳、大眼睛） | `spider-tickle` 同一隻舉兩隻前腳搔東西、壞壞地笑 | `trex` 橘咖啡色的 Q 版暴龍朝左站 | `trex-sniff` 同一隻低頭用鼻子聞 | `trex-gape` 同一隻張大嘴、流口水 | `trex-yuck` 同一隻吐舌皺臉、嫌臭 |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -585,3 +586,9 @@ props-59 要注意（九格清單在 `scripts/sheets/props-59.txt`，2026-12-05 
   兩隻大腳不要長超過 size 22～24：再大就把旁邊的角色整個蓋掉，總覽上只看到一隻靴子。
 - `fight-cloud`、`fight-cloud-2` 同一組，每 0.2 秒換一次、左右各挪 5、`hop` 一下，就像兩個人在裡面打；最後換 `fight-cloud-3` 炸開、同一刻讓兩個角色 `pop` 出來。
 - `crab-guard-proud`、`shrimp-guard-wet`、`crab-guard-wet` 跟 props-55 的兵畫得一樣大，同 size 直接 swap（不在 `together` 裡，但看不出差別）。`crab-guard-proud` 頭上就戴著金冠：撿起 `prop:dk-crown` 那一刻讓金冠 `vanish`、同一刻 swap。
+
+props-60 要注意（九格清單在 `scripts/sheets/props-60.txt`，2026-12-05 給故事屋「忍者最會忍」）：
+- `--magenta` 生（暴龍、小狗的舌頭是粉紅的，洋紅底切完放在深色底上看過沒有缺）；`--ref assets/prop-sheets/props-45.png`，清單寫「照附圖的小狗寶寶」，小狗才跟原本的同一隻。一次就過。
+- `puppy-sleep`、`puppy-yawn`、`puppy-grumpy` 一組 `together`，但畫得比 props-45、56 的小狗大一點：同一支戲換來換去時，換到這三張要 `scaleTo` 約 0.86、換回去要乘回 1/0.86（`src/story/scenes/holdstill.ts` 的 `Dog` 會自己補）。
+- `spider`、`spider-tickle` 一組；要從天上吊下來就配一條 `line` fx 當蜘蛛絲。放在臉上會整張臉蓋住：size 10 左右、吊在鼻尖前面（臉的外面）才看得到他的表情。
+- 暴龍四張一組，朝左；size 62 已經比人大很多，放太右邊張嘴、嫌臭那幾張會被畫面切掉，x 放在 126 左右。
