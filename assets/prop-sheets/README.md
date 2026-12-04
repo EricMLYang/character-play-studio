@@ -55,6 +55,7 @@
 | props-51 | `golem-roll` 縮成大圓石的石頭人（照 golem C 表的 `ball`：灰藍圓石、頂上青苔小芽小黃花、兩個琥珀色發光眼睛） | `golem-roll-scared` 同一顆嚇壞了（眼睛睜大、波浪嘴、一滴汗） | `golem-roll-happy` 同一顆瞇眼張嘴大笑 | `golem-roll-rice` 同一顆黏滿白飯粒（像大飯糰） | `golem-roll-pink` 同一顆沾滿淺粉紅色的粉 | `golem-roll-beans` 同一顆黏滿紅豆（像芝麻球） | `rice-pot` 一大鍋堆成小山的白飯（黑鐵鍋、木飯勺、熱氣） | `pink-bag` 一大袋打開的粉紅色的粉（米白紙袋印草莓） | `bean-sack` 一大袋倒在地上的紅豆（麻布袋口朝左、豆子堆成寬寬的小山） |
 | props-52 | `elephant-dance` 照 `elephant` 的大象後腳站起來單腳跳舞（前腳舉高、鼻子捲起、閉眼大笑） | `elephant-knot` 同一隻四條腿打成一個結、快跌倒冒汗 | `elephant-tired` 同一隻黑眼圈累壞了、耳朵鼻子垂下還抬一隻腳 | `elephant-sleep` 照 `elephant-laugh` 的坐姿坐著睡、鼻子冒鼻涕泡 | `frog-spin` 照 `frog` 的青蛙單腳像陀螺一樣轉（螺旋眼、白色旋轉弧線） | `frog-freeze` 同一隻跳在半空僵成大字形（往下看、冒汗、淺藍抖動線） | `frog-tired` 同一隻蹲著黑眼圈打大哈欠 | `frog-sleep` 同一隻蹲著睡、冒鼻涕泡 | `night-sky` 一大片夜景（深藍漸到藍紫的星空、下面一條墨綠色草地；寬扁長方形） |
 | props-53 | `cage` 吊起來用的大鐵籠（鳥籠形、圓頂吊環、底部開口） | `fish` 銀藍色的魚（頭朝左） | `fish-crate` 裝滿魚的淺木箱 | `sack-empty` 小偷的芥末黃補丁布袋，空的攤在地上 | `sack` 同一個布袋裝得鼓鼓的 | `sack-huge` 同一個裝到快撐破 | `sack-leak` 同一個底部破洞，露出魚尾巴和紅白襪子 | `trash-can` 銀灰色金屬垃圾桶（蓋著） | `fish-bone` 吃剩的魚骨頭 |
+| props-54 | `bonfire` 熊熊燃燒的大營火（石頭圈、木柴堆成小山、火焰很高） | `bonfire-out` 同一堆被水澆熄（黑木柴、石頭圈裡一攤水、冒一大團白蒸氣） | `log` 一根木柴（橫放） | `log-bundle` 一大捆木柴（麻繩綁、橫放） | `snowy-bucket` 雪人頭上的紅色小鐵桶（倒扣） | `carrot-nose` 雪人的紅蘿蔔鼻子（尖端朝左） | `mitten` 雪人的橘紅連指手套（一隻） | `snow-pile` 一堆雪（寬扁） | `cocoa` 一杯熱可可（棉花糖、冒熱氣） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -542,3 +543,10 @@ props-53 要注意（九格清單在 `scripts/sheets/props-53.txt`，2026-12-04 
 - `sack-empty`、`sack`、`sack-huge`、`sack-leak` 用 `together` 綁成一組（同一個比例，最寬的 `sack-empty` 撐滿），同 size、同 x 直接 `swap` 就是「越偷越鼓」。
 - `cage` 的欄杆之間是透明的（洋紅底去掉了），擋在角色前面一層就是被關在籠子裡、臉從欄杆中間看得到；內容 u 0.16～0.836、v 0.043～0.959（寬 0.676 × size），頂上吊環在 v 0.06。深灰色欄杆在夜景上很暗，`src/names/scenes/burglar.ts` 加了 `tint: 'brightness(1.35)'`。
 - `fish` 寬扁（內容 v 0.43～0.961）；`fish-crate` 箱口有魚翹出來；`trash-can`、`fish-bone` 這次沒用到，備著給故事屋（躲在垃圾桶後面、偷吃完只剩魚骨頭）。
+
+props-54 要注意（九格清單在 `scripts/sheets/props-54.txt`，2026-12-04 給主角館「雪人」；`--ref assets/hero-sheets/snowy-C.png` 附他的 C 表，鐵桶、鼻子、手套才跟他身上的是同一個，一次就過）：
+- `bonfire`／`bonfire-out` 用 `together` 綁成一組，同 size swap 就是「大火被澆熄」。它們跟 props-43 的 `campfire`／`campfire-out` **不同比例**（石頭圈差不多寬，大營火的火焰高很多）：
+  `src/names/scenes/snowy.ts` 用兩個 actor（小營火 size 19、大營火 size 38），轟的那一刻小的 `vanish`、大的 `pop`；亮相時再把大的 swap 成 `campfire-out`（蒸氣散了，不跟主角搶畫面）。
+- `bonfire-out` 的白蒸氣是實心不透明的，很大一團（佔圖的上半），會蓋住後面的東西。
+- `log`、`log-bundle`、`carrot-nose`、`snow-pile` 寬扁，size 寫長邊；丟出去的木柴加 `pivot: 'center'` 再 `spin`。`snowy-bucket` 是倒扣的（桶口朝下），落地就是戴在頭上那個方向。
+- `carrot-nose`、`mitten`、`snow-pile`、`cocoa` 這次沒用到，備著給故事屋（鼻子被拿走、手套掉了、熱可可一喝就融）。

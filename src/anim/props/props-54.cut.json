@@ -1,0 +1,22 @@
+{
+  "about": "第五十四張道具表（2026-12-04，Codex 生圖，洋紅底 3×3）：主角館「雪人」（hero:snowy）用的——熊熊燃燒的大營火（石頭圈、木柴堆成小山）／同一堆被水澆熄（黑木柴、石頭圈裡一攤水、冒一大團白蒸氣）／一根木柴／一大捆木柴（麻繩綁）／雪人頭上的紅色小鐵桶（倒扣）／雪人的紅蘿蔔鼻子（尖端朝左）／雪人的橘紅連指手套（一隻）／一堆雪／一杯熱可可（棉花糖、冒熱氣）。鐵桶、鼻子、手套 --ref 附 snowy-C.png，跟他身上的是同一個。清單在 scripts/sheets/props-54.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-54.png",
+  "key": "#FF00FF",
+  "props": [
+    "bonfire",
+    "bonfire-out",
+    "log",
+    "log-bundle",
+    "snowy-bucket",
+    "carrot-nose",
+    "mitten",
+    "snow-pile",
+    "cocoa"
+  ],
+  "together": [
+    [
+      "bonfire",
+      "bonfire-out"
+    ]
+  ]
+}
