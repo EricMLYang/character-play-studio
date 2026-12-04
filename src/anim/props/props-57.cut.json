@@ -1,0 +1,7 @@
+{
+  "about": "第五十七張道具表（2026-12-05，Codex 生圖，綠底 3×3——大怪獸是紫色的，第一次用洋紅底生，紫色的毛被當成背景吃掉一半（毛變成一塊一塊半透明），改用主角表的生圖方式畫：npm run sheet:gen -- hero monster57 X scripts/sheets/props-57.txt --props --from <參考圖> --look \"大怪獸——…\"，生好搬來這裡當道具表切（同 props-26）。參考圖是自己拼的（public/hero/monster 的 sleep、idle、roar、surprised 排成 2×2 洋紅底，放在暫存資料夾，不留檔），讓牠跟 hero:monster 是同一隻）：故事屋「小偷摸到什麼」（nightgrab）用的——大怪獸一條腿的特寫（紫色毛毛的粗柱子、頂端平切、底下三根圓腳趾），和同一隻大怪獸八張新姿勢（坐著睡著張大嘴打呼、打一個往左噴的大噴嚏、睡著伸出長舌頭舔嘴滴口水、冷到抱著自己發抖頭上結霜、把藍色水桶舉高往嘴裡倒、睡著笑咪咪抱著肚子、坐著伸懶腰打大哈欠、站著吐舌頭指嘴巴好渴；八張同一個比例，都朝左前方）。清單在 scripts/sheets/props-57.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-57.png",
+  "key": "#00FF00",
+  "props": ["monster-leg", "monster-snore", "monster-sneeze", "monster-lick", "monster-cold", "monster-drink", "monster-hug", "monster-yawn", "monster-thirsty"],
+  "together": [["monster-snore", "monster-sneeze", "monster-lick", "monster-cold", "monster-drink", "monster-hug", "monster-yawn", "monster-thirsty"]]
+}

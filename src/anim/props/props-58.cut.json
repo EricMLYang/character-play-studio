@@ -1,0 +1,7 @@
+{
+  "about": "第五十八張道具表（2026-12-05，Codex 生圖，綠底 3×3，跟 props-57 同一種做法：npm run sheet:gen -- hero monster58 X scripts/sheets/props-58.txt --from assets/prop-sheets/props-57.png --look \"大怪獸——…\"，生好搬來這裡當道具表切；--from 附 props-57 讓牠跟那張的大怪獸是同一隻）：故事屋「小偷摸到什麼」（nightgrab）用的大怪獸九張醒著的姿勢——坐著醒來嚇一跳捧臉、站起來雙手高舉大叫、站著彎腰好奇往左下看（手托下巴）、喝到肚子圓滾滾坐著、圓肚子打一個往左上噴的大嗝、開心跳起來雙手舉高（手上空的）、坐著往左前方伸手要抓（手上空的）、坐著快睡著流口水、坐著捧肚子大笑；九張同一個比例，都朝左前方。舊的 hero:monster 有兩張角是半透明的（idle、roar：在深色背景上角不見了）、兩張畫成兩根角（happy、stuffed），這本不用它，大怪獸全部用 props-57、props-58。清單在 scripts/sheets/props-58.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-58.png",
+  "key": "#00FF00",
+  "props": ["monster-wake", "monster-stand", "monster-peer", "monster-full", "monster-burp", "monster-happy", "monster-grab", "monster-sleepy", "monster-laugh"],
+  "together": [["monster-wake", "monster-stand", "monster-peer", "monster-full", "monster-burp", "monster-happy", "monster-grab", "monster-sleepy", "monster-laugh"]]
+}

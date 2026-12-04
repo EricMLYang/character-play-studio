@@ -58,6 +58,8 @@
 | props-54 | `bonfire` 熊熊燃燒的大營火（石頭圈、木柴堆成小山、火焰很高） | `bonfire-out` 同一堆被水澆熄（黑木柴、石頭圈裡一攤水、冒一大團白蒸氣） | `log` 一根木柴（橫放） | `log-bundle` 一大捆木柴（麻繩綁、橫放） | `snowy-bucket` 雪人頭上的紅色小鐵桶（倒扣） | `carrot-nose` 雪人的紅蘿蔔鼻子（尖端朝左） | `mitten` 雪人的橘紅連指手套（一隻） | `snow-pile` 一堆雪（寬扁） | `cocoa` 一杯熱可可（棉花糖、冒熱氣） |
 | props-55 | `shrimp-guard` 蝦兵（橘紅色 Q 版小蝦、紅纓銀頭盔、小長槍）用尾巴站好敬禮 | `shrimp-guard-scared` 同一隻嚇到跳起來 | `shrimp-guard-giggle` 同一隻摀嘴偷笑 | `crab-guard` 蟹兵（深橘紅圓殼、同樣的頭盔和小長槍）立正敬禮 | `crab-guard-scared` 同一隻兩螯高舉嚇壞了 | `crab-guard-giggle` 同一隻摀嘴偷笑 | `dk-wave` 一道大海浪（深藍到青藍、白浪花，浪頭朝右） | `dk-crown` 海龍王的金冠（鑲白色大珍珠） | `splash` 一大朵濺起的水花（皇冠形，底部平） |
 | props-56 | `puppy-bow` 照 props-45 的小狗前腳趴低、屁股翹高「來玩嘛」 | `puppy-drool` 同一隻坐著眼睛變星星、流口水 | `puppy-run` 同一隻往左全速開心跑（嘴裡空的） | `puppy-shock` 同一隻四腳離地嚇一跳 | `bamboo-fence` 一段竹籬笆（寬扁） | `fence-gate` 同一款竹籬笆的兩扇小門（關著） | `practice-post` 插著兩支手裏劍的練習木樁 | `dog-bowl` 淺藍色狗碗（裝滿飼料） | `scroll` 綁紅繩的大卷軸（橫放） |
+| props-57 | `monster-leg` 紫色大怪獸一條腿的特寫（毛毛的大柱子，底下三顆深紫腳趾肉墊；只有這格不是全身） | `monster-snore` 坐著張大嘴打呼 | `monster-sneeze` 坐著打大噴嚏、往左噴一大片淺藍水花 | `monster-lick` 坐著舌頭往左下伸出來、滴口水 | `monster-cold` 坐著冷到發抖、頭上角上結霜 | `monster-drink` 坐著舉起藍色水桶往嘴裡倒 | `monster-hug` 坐著兩手抱在肚子前、閉眼微笑 | `monster-yawn` 坐著伸懶腰打大哈欠 | `monster-thirsty` 站著吐舌頭好渴、冒汗 |
+| props-58 | `monster-wake` 同一隻坐著醒來嚇一跳、捧臉 | `monster-stand` 站起來雙手高舉大叫 | `monster-peer` 站著彎腰好奇往左下看、手托下巴 | `monster-full` 坐著喝到肚子像水球 | `monster-burp` 圓肚子打一個往左上噴的大嗝 | `monster-happy` 開心跳起來雙手舉高（手上空的） | `monster-grab` 坐著往左前方伸手要撈（手上空的） | `monster-sleepy` 坐著快睡著流口水 | `monster-laugh` 坐著捧肚子大笑、笑出眼淚 |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -567,3 +569,11 @@ props-56 要注意（九格清單在 `scripts/sheets/props-56.txt`，2026-12-04 
 - `bamboo-fence`、`fence-gate` 寬撐滿、底部平，size 42 時高約 26～28；一排三段 x 間隔 39 接得起來。當背景時 `tint` `saturate(0.6) brightness(1.06)` 退後一點，前面奶油白的小狗、紫色的忍者才跳得出來。
 - `dog-bowl`、`scroll` 這次沒用到（狗碗會擋到落地的腳，拿掉了），備著給故事屋。
 
+props-57、props-58 要注意（九格清單在 `scripts/sheets/props-57.txt`、`props-58.txt`，2026-12-05 給故事屋「小偷摸到什麼」，一張大怪獸的十八個樣子）：
+- **綠底、用主角模式生**：第一次照道具的規矩用洋紅底生 props-57，紫色的毛被去背吃成一塊一塊半透明，整張丟掉。改成跟 props-26 一樣：`npm run sheet:gen -- hero monster57 X scripts/sheets/props-57.txt --props --from <大怪獸參考圖> --look "大怪獸——…"`，
+  生在綠底，搬來 `assets/prop-sheets/` 改名，`.cut.json` 加 `"key": "#00FF00"`。props-58 一樣做法，`--from assets/prop-sheets/props-57.png` 讓牠跟那張是同一隻。兩張各一次就過。
+- 兩張十八格畫成同一個比例（坐著的都是頭頂在圖的 v 0.13 上下、屁股在 0.96），同一個 size 直接 swap；都朝左。全部用 `together` 綁成一組（`monster-leg` 是特寫，不綁）。
+- 主角館的 `hero:monster` 是舊的貼紙畫風：`idle`、`roar` 的角是半透明的（深色背景上角不見了）、`happy`、`stuffed` 畫成兩根角——這本的大怪獸全部用這兩張道具圖，不用 `hero:monster`。
+- 量好的位置（size 84、x、y 照 `gy(84)` 站好時）：`monster-hug` 眼睛在 (0.37, 0.35)、(0.53, 0.33)，抱在肚子前的地方在 (0.47, 0.64)；`monster-snore` 嘴巴在 u 0.31～0.62、v 0.47～0.67（下嘴唇 v 0.665，用 `half: 'bottom'`、`cut` 0.665 疊一層在前面就能讓人走進嘴巴裡）；
+  `monster-sneeze` 臉比 `monster-hug` 往右下偏 (0.17, 0.08)、整隻往右偏約 0.09，換圖要同一刻往左挪；`monster-lick` 舌頭伸到 (0.12, 0.8)；`monster-leg` 柱子在 u 0.28～0.73，腳掌在 v 0.80～0.96。
+- 用 `tint` 的 `opacity()` 一格一格淡入淡出（「黑裡摸到才看得到」）時，會上下移動的道具要設 `float: true`：不然換位置會被當成落地、多一下壓扁。

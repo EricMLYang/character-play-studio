@@ -59,7 +59,7 @@ G 表（2026-11-15 補，**只有狗狗警長有**，給「老」用；用 `npm 
 | 大腳怪 | `bigfoot-*.png`（A～C，加 G） | 見下面「大腳怪」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 天馬 | `pegasus-*.png`（A～C，加一張 G 表「吃」，**四隻腳**） | 見下面「天馬」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 大力士 | `strongman-*.png`（A～C，加一張 G 表「開門」） | 見下面「大力士」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
-| 小偷 | `burglar-*.png`（只有 A～C） | 見下面「小偷」一節（`.cut.json` 的 `look`） | C 表九格都是招牌、都背著布袋（見下面） | |
+| 小偷 | `burglar-*.png`（A～C、G） | 見下面「小偷」一節（`.cut.json` 的 `look`） | C 表九格都是招牌、都背著布袋（見下面） | |
 | 雪人 | `snowy-*.png`（只有 A～C，**沒有腳**，A、B 表另有清單） | 見下面「雪人」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 海龍王 | `dragonking-*.png`（只有 A～C，**洋紅底**） | 見下面「海龍王」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 忍者 | `shinobi-*.png`（只有 A～C） | 見下面「忍者」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
@@ -221,7 +221,11 @@ Q 版大頭小身體的貓，兩腳站立；**深藍灰色**的短毛（不是�
   共用的 `dash`、`giggle` 刻意**不**用 C 表的 `getaway`、`snicker` 頂（會冒出布袋），所以 C 表沒有跟共用同名的姿勢。
 - **`refFill` 0.79**：`pinned` 尾巴拉得很長、很寬，照身高撐滿會被另外縮成 0.79 倍，改成 27 張全用同一個係數。size 42 時站姿高約 30。腳底在圖的 v 0.959。
 - `getaway` 布袋下緣有一小塊綠幕溢色壓成的橄欖色（沒有純綠像素，動畫裡看不出來）。
-- **D、E、F 表還沒生**：共用的姿勢裡缺的 34 個在 `.cut.json` 的 `fallback` 先借 **A、B 表**最接近的一張（sleep／fall／full／tired／hot 借 dizzy、dash／kick 借 walk、flee／cold／duck／hold 借 scared、giggle／eat 借 laugh、peek／bow 借 sneak⋯），劇本指到不會壞，但那幾個姿勢演不出來。
+- **G 表「摸黑」**（2026-12-05，故事屋「小偷摸到什麼」，`scripts/sheets/burglar-G.txt`，一次就過、跟 A 表同一隻）：`grope` 瞇著眼、兩手往左前方伸出去摸黑（手在圖的 u 0.18～0.35、v 0.65～0.72）、
+  `heave` 抱著東西用力扛、臉漲紅（手在 u 0.15～0.3、v 0.6～0.75）、`slimed` 全身滴口水、`splat` 扁成大字形（中心在 u 0.5、v 0.65，貼牆、當被子都用它）、
+  `bucket` 提一桶水（藍色水桶在 u 0.25～0.47、v 0.65～0.85，跟 props-57 `monster-drink` 的水桶同一個顏色）、`tired` 彎腰喘、`sleep` 側躺睡（v 0.41～0.96，頭在左邊 u 0.3、v 0.65）、
+  `sneaksack` 空布袋甩在肩上、比「噓」踮腳、`insack` 整隻裝在自己的布袋裡只露出頭（袋子在 u 0.18～0.8、v 0.57～0.96）。`sleep`、`tired` 原本是 fallback，現在是真的。
+- **D、E、F 表還沒生**：共用的姿勢裡缺的在 `.cut.json` 的 `fallback` 先借 **A、B 表**最接近的一張（fall／full／hot 借 dizzy、dash／kick 借 walk、flee／cold／duck／hold 借 scared、giggle／eat 借 laugh、peek／bow 借 sneak⋯），劇本指到不會壞，但那幾個姿勢演不出來。
 - 單獨的布袋是道具圖（props-53，`--ref` 附這張 C 表，跟他背的是同一個袋子）：`sack-empty` 空的攤在地上、`sack` 鼓鼓的、`sack-huge` 快撐破、`sack-leak` 破洞露出魚尾巴和紅白襪子，四張同一個比例可以 swap（「越偷越鼓」）。
 
 ### 雪人（2026-12-04 加，主角館的通用詞）

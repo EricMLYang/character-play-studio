@@ -26,8 +26,10 @@ const BUILT_IN: Record<string, string[]> = {
   // 小偷（2026-12-04，主角館的通用詞）：深藍灰色、奶油白嘴邊與白襪子、亮黃大眼睛、酒紅色布眼罩、黑白橫條紋上衣的貓小偷。A、B 表跟大家同一套（空手、背上沒有布袋），
   // C 表九格全是他的招牌、**都背著芥末黃補丁布袋**（sack 背著鼓鼓的布袋踮腳偷溜、whistle 吹口哨裝沒事、grab 往前撲一把抓（手上空的）、snicker 摀嘴偷笑、
   // pinned 尾巴被壓住拉不走（尾巴往右拉直貼地）、lookup 仰頭往上看「咦？」、getaway 背著布袋拔腿逃、freeze 被抓到雙手舉高僵住、show 布袋扛肩上比 V 亮相）；
+  // 另有 G 表「摸黑」（2026-12-05，故事屋「小偷摸到什麼」）：grope 瞇眼伸手摸黑、heave 抱著大東西用力抬、slimed 全身滴口水、splat 大字形撞扁、bucket 提一桶水快跑、
+  // tired 彎腰吐舌喘、sleep 側躺蜷著睡、sneaksack 肩上甩著空布袋比噓偷溜、insack 整隻裝在自己的布袋裡；
   // D、E、F 表還沒生，那些共用姿勢先借 A、B 表最接近的一張（burglar.cut.json 的 fallback；不借 C 表，共用姿勢才不會冒出布袋）
-  burglar: ['angry', 'back', 'blow', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'freeze', 'full', 'getaway', 'giggle', 'grab', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'lookup', 'peek', 'pinned', 'point', 'ponder', 'pull', 'push', 'reach', 'sack', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'snicker', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'whistle', 'yawn'],
+  burglar: ['angry', 'back', 'blow', 'bow', 'bucket', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'freeze', 'full', 'getaway', 'giggle', 'grab', 'grope', 'happy', 'heave', 'hold', 'hot', 'hug', 'hungry', 'idle', 'insack', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'lookup', 'peek', 'pinned', 'point', 'ponder', 'pull', 'push', 'reach', 'sack', 'scared', 'show', 'sleep', 'slimed', 'slip', 'smug', 'sneak', 'sneaksack', 'sneeze', 'snicker', 'sour', 'spicy', 'splat', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'whistle', 'yawn'],
   cape: ['dizzy', 'fly', 'happy', 'idle', 'pose', 'surprised'],
   car: ['broken', 'dizzy', 'fast', 'happy', 'idle', 'surprised'],
   dino: ['dizzy', 'happy', 'idle', 'reach', 'roar', 'surprised'],
