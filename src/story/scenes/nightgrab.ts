@@ -239,6 +239,9 @@ const scenes: Scenes = {
     )
     b.c({ at: BUMP, dur: 0.25, do: 'shake', amount: 0.9 })
     b.s(BUMP, 'bonk').s(r2(BUMP + 0.4), 'plop')
+    // 坐在地上甩甩頭
+    b.m({ at: 1.75, actor: 'cat', do: 'tilt', amount: 12, dur: 0.2 }, { at: 1.95, actor: 'cat', do: 'tilt', amount: -12, dur: 0.2 }, { at: 2.15, actor: 'cat', do: 'tilt', amount: 0, dur: 0.15 })
+    b.s(1.75, 'blip')
     // 爬起來，摸到椅子，推開
     b.m(
       cs(2.3, 'grope'),
@@ -273,7 +276,8 @@ const scenes: Scenes = {
   })(),
 
   // 是腿！好大的腿！——他往前摸，一根紫色毛毛的大柱子在黑裡淡出來；他拍一拍，想著鑽石（是寶貝！），抱住用力扛（G 表 heave）——
-  // 扛不動，臉漲紅、腳發抖、冒汗；腳趾一踢，把他彈上天轉一圈、一屁股坐在地上頭暈；柱子淡回黑暗裡，他爬起來摸回原位（W1）
+  // 腿被抬起來一點點（腳掌離地）——砰地掉回去壓到他的腳，他抱著腳跳、哭；再抱一次、更用力，腳趾動一動……一踢，把他彈上天轉一圈、
+// 一屁股坐在地上頭暈；柱子淡回黑暗裡，他爬起來摸回原位（W1）
   'touch:腿': (() => {
     const b = new Bag()
     const LS = 100
@@ -290,18 +294,48 @@ const scenes: Scenes = {
     )
     b.f({ at: 0.7, kind: 'pop', actor: 'cat', emoji: '❓', scale: 1.1, dur: 0.4 }, { at: 1.1, kind: 'bubble', actor: 'cat', emoji: '💎', scale: 1.3, dur: 0.75 })
     b.s(0.65, 'tap').s(0.85, 'tap').s(1.1, 'clink')
-    // 抱住用力扛：扛不動
+    // 抱住用力扛
     const HEAVE = 1.85
-    b.m(cs(HEAVE, 'heave'), { at: HEAVE, actor: 'cat', do: 'moveTo', to: { x: 60, y: G }, dur: 0.15 })
-    for (let at = r2(HEAVE + 0.1), i = 0; at < 2.95; at = r2(at + 0.3), i++) {
-      b.m({ at, actor: 'cat', do: 'squash', amount: -0.1, dur: 0.26 }, { at: r2(at + 0.05), actor: 'cat', do: 'shake', amount: 0.7, dur: 0.22 })
-      b.s(at, 'deflate')
-    }
-    b.f({ at: 2.15, kind: 'sweat', actor: 'cat', scale: 0.8, dur: 0.6 }, { at: 2.65, kind: 'sweat', actor: 'cat', dx: -3, scale: 0.9, dur: 0.5 })
-    // 腳趾一動，踢！
-    const KICK = 3.0
+    b.m(cs(HEAVE, 'heave'), { at: HEAVE, actor: 'cat', do: 'moveTo', to: { x: 60, y: G }, dur: 0.15 },
+      { at: 1.95, actor: 'cat', do: 'squash', amount: -0.1, dur: 0.2 }, { at: 2.0, actor: 'cat', do: 'shake', amount: 0.7, dur: 0.15 })
+    b.s(1.95, 'deflate')
+    // 腿被抬起來一點點：腳掌離地，他也跟著離地
+    const LIFT = 2.05
     b.m(
-      { at: r2(KICK - 0.2), actor: 'leg', do: 'squash', amount: 0.05, dur: 0.15 },
+      // 腿不是 float，moveTo 會被放回地上：用 hop 抬起來、落下去（落地自己會壓扁一下）
+      { at: LIFT, actor: 'leg', do: 'hop', amount: 18, dur: 0.55 },
+      { at: LIFT, actor: 'cat', do: 'moveTo', to: { x: 60, y: r1(G - 15) }, dur: 0.2, ease: 'out' },
+    )
+    b.f({ at: r2(LIFT + 0.1), kind: 'sweat', actor: 'cat', scale: 0.9, dur: 0.4 }, { at: r2(LIFT + 0.2), kind: 'pop', actor: 'cat', emoji: '😆', scale: 0.9, dur: 0.3 })
+    // 砰！掉回去壓到他的腳：抱著腳跳、哭
+    const DROP = 2.5
+    b.m(
+      { at: DROP, actor: 'cat', do: 'moveTo', to: { x: 56, y: G }, dur: 0.1, ease: 'in' },
+      cs(r2(DROP + 0.1), 'cry'),
+      { at: r2(DROP + 0.12), actor: 'cat', do: 'hop', amount: 4, dur: 0.22 },
+      { at: r2(DROP + 0.36), actor: 'cat', do: 'hop', amount: 3, dur: 0.2 },
+    )
+    b.f({ at: r2(DROP + 0.1), kind: 'burst', x: 64, y: 75, emoji: '💥', n: 1, scale: 1.0, dur: 0.3 })
+    b.c({ at: r2(DROP + 0.1), dur: 0.2, do: 'shake', amount: 0.7 })
+    b.s(r2(DROP + 0.1), 'bonk')
+    // 再抱一次，更用力（臉更紅、汗噴出來）
+    const AGAIN = 3.0
+    b.m(
+      cs(AGAIN, 'heave'), { at: AGAIN, actor: 'cat', do: 'moveTo', to: { x: 60, y: G }, dur: 0.12 },
+      { at: r2(AGAIN + 0.1), actor: 'cat', do: 'squash', amount: -0.13, dur: 0.3 },
+      { at: r2(AGAIN + 0.1), actor: 'cat', do: 'shake', amount: 1.1, dur: 0.35 },
+    )
+    b.f({ at: r2(AGAIN + 0.1), kind: 'burst', actor: 'cat', emoji: '💦', n: 4, scale: 0.7, dur: 0.4 })
+    b.s(r2(AGAIN + 0.1), 'deflate')
+    // 腳趾動一動……
+    b.m(
+      { at: 3.3, actor: 'leg', do: 'squash', amount: 0.06, dur: 0.12 },
+      { at: 3.42, actor: 'leg', do: 'squash', amount: -0.05, dur: 0.1 },
+    )
+    b.f({ at: 3.3, kind: 'pop', actor: 'cat', emoji: '❗', scale: 1.0, dur: 0.3 })
+    // 踢！
+    const KICK = 3.55
+    b.m(
       { at: KICK, actor: 'leg', do: 'tilt', amount: 8, dur: 0.3, pivot: 'center' },
       cs(KICK, 'surprised'),
       { at: KICK, actor: 'cat', do: 'moveTo', to: { x: 38, y: G }, arc: 24, dur: 0.6, ease: 'linear' },
@@ -317,18 +351,19 @@ const scenes: Scenes = {
     b.c({ at: KICK, dur: 0.25, do: 'shake', amount: 0.8 })
     b.s(KICK, 'boing').s(r2(KICK + 0.6), 'plop')
     // 柱子淡回黑暗裡；他爬起來摸回原位（W1）
-    const BACK = 4.3
+    const BACK = 4.85
     b.m(
-      fadeOut('leg', 4.1),
+      fadeOut('leg', 4.65),
       cs(BACK, 'grope'),
+      { at: BACK, actor: 'cat', do: 'tilt', amount: 0, dur: 0.1 },
       { at: BACK, actor: 'cat', do: 'hop', amount: 2, dur: 0.2 },
     )
-    tiptoe(b, 4.45, 38, BX, 2, 0.26, 1.6)
-    b.c(frame(4.1, 0.6, W1C))
-    b.m({ at: 5.1, actor: 'cat', do: 'tilt', amount: 6, dur: 0.28 })
+    tiptoe(b, 5.0, 38, BX, 2, 0.26, 1.6)
+    b.c(frame(4.65, 0.6, W1C))
+    b.m({ at: 5.65, actor: 'cat', do: 'tilt', amount: 6, dur: 0.28 })
     b.say(1.0, '是腿！好大的腿！')
     return scene({
-      duration: 5.6,
+      duration: 6.15,
       bg: BG,
       actors: [...ROOM(), { id: 'leg', emoji: 'prop:monster-leg', ...LEG, size: LS, hidden: true }, cat('grope')],
       ...b.out(),
@@ -336,8 +371,8 @@ const scenes: Scenes = {
     })
   })(),
 
-  // 是臉！好大的臉！——一大團軟軟的紫色毛淡出來（大怪獸睡著的臉，大到只看得到一半）；他摸一摸，想著枕頭，抱上去閉眼蹭臉好舒服——
-  // 大怪獸的臉抽一下、再抽一下、吸一大口氣……哈啾！噴嚏把他噴飛，扁成大字形（G 表 splat）貼在牆上，慢慢滑下來坐在地上頭暈；
+  // 是臉！好大的臉！——一大團軟軟的紫色毛淡出來（大怪獸睡著的臉，大到只看得到一半）；他摸一摸，想著床（🛏️），拍一拍，整個人跳上去趴著睡——
+  // 臉頰被壓凹下去再彈回來；大怪獸的鼻子抽一下、再抽一下（鼻子那邊冒 👃）、吸一大口氣……哈啾！噴嚏把他噴飛，扁成大字形（G 表 splat）貼在牆上，慢慢滑下來坐在地上頭暈；
   // 臉淡回黑暗裡，他爬起來摸回原位（W1）
   'touch:臉': (() => {
     const b = new Bag()
@@ -350,30 +385,42 @@ const scenes: Scenes = {
     tiptoe(b, 0.08, BX, 62, 1, 0.3, 1.6)
     b.m(fadeIn('face', 0.25, FACE))
     b.c(frame(0.25, 0.5, NEAR))
-    breathe(b, 0.6, 2.2, 'face', 0.8)
+    breathe(b, 0.6, 1.9, 'face', 0.8)
     b.f({ at: 0.5, kind: 'zzz', x: r1(FACE.x - 4), y: 14, dur: 1.4 })
     // 摸一摸：好軟，是枕頭！
     b.m(
       { at: 0.65, actor: 'cat', do: 'squash', amount: 0.08, dur: 0.14 },
       { at: 0.85, actor: 'cat', do: 'squash', amount: 0.08, dur: 0.14 },
     )
-    b.f({ at: 0.7, kind: 'pop', actor: 'cat', emoji: '❓', scale: 1.1, dur: 0.4 }, { at: 1.05, kind: 'bubble', actor: 'cat', emoji: 'prop:pillow', scale: 1.4, dur: 0.75 })
+    b.f({ at: 0.7, kind: 'pop', actor: 'cat', emoji: '❓', scale: 1.1, dur: 0.4 }, { at: 1.05, kind: 'bubble', actor: 'cat', emoji: '🛏️', scale: 1.8, dur: 0.75 })
     b.s(0.65, 'tap').s(1.1, 'blip')
-    // 抱上去蹭臉
-    b.m(cs(1.8, 'smug'), { at: 1.8, actor: 'cat', do: 'moveTo', to: { x: 66, y: G }, dur: 0.2 })
-    for (const [i, at] of [1.95, 2.25, 2.55].entries()) b.m({ at, actor: 'cat', do: 'tilt', amount: i % 2 ? -12 : 12, dur: 0.28 })
-    b.f({ at: 1.95, kind: 'burst', x: 64, y: 44, emoji: '💕', n: 2, scale: 0.5, dur: 0.6 })
-    // 臉抽一下、再一下、吸一口氣……
+    // 好軟，是枕頭！拍一拍
+    b.m(cs(1.8, 'smug'), { at: 1.8, actor: 'cat', do: 'moveTo', to: { x: 64, y: G }, dur: 0.15 })
+    for (const at of [1.95, 2.1]) b.m({ at, actor: 'cat', do: 'squash', amount: 0.08, dur: 0.12 }, { at, actor: 'face', do: 'squash', amount: 0.03, dur: 0.12 })
+    b.s(1.95, 'tap').s(2.1, 'tap')
+    // 整個人跳上去趴著睡：臉頰被壓凹下去、再彈回來
+    const LIE: Vec = { x: 86, y: r1(48 - 0.19 * S) }
+    b.m(cs(2.25, 'happy'), { at: 2.25, actor: 'cat', do: 'moveTo', to: LIE, arc: 8, dur: 0.28 }, cs(2.53, 'sleep'))
     b.m(
-      { at: 2.3, actor: 'face', do: 'squash', amount: 0.05, dur: 0.15 },
-      { at: 2.55, actor: 'face', do: 'squash', amount: 0.06, dur: 0.15 },
-      { at: 2.75, actor: 'face', do: 'squash', amount: -0.09, dur: 0.4 },
-      cs(2.85, 'surprised'),
+      { at: 2.53, actor: 'face', do: 'squash', amount: 0.1, dur: 0.18 },
+      { at: 2.53, actor: 'cat', do: 'squash', amount: 0.12, dur: 0.18 },
+      { at: 2.72, actor: 'face', do: 'squash', amount: -0.06, dur: 0.18 },
+      { at: 2.72, actor: 'cat', do: 'hop', amount: 3, dur: 0.22 },
     )
-    b.f({ at: 2.75, kind: 'pop', actor: 'cat', emoji: '❗', scale: 1.0, dur: 0.35 })
-    b.s(2.3, 'bubble').s(2.75, 'bubble')
+    b.f({ at: 2.6, kind: 'zzz', actor: 'cat', dur: 0.7 })
+    b.s(2.53, 'plop').s(2.72, 'boing')
+    // 鼻子抽一下、再一下、吸一大口氣……（鼻子那邊冒 👃，一次比一次大）
+    const NOSE: Vec = { x: r1(FACE.x - 0.05 * FZ - 6), y: r1(FACE.y - 0.08 * FZ + 6) }
+    b.m(
+      { at: 2.95, actor: 'face', do: 'squash', amount: 0.05, dur: 0.12 },
+      { at: 3.15, actor: 'face', do: 'squash', amount: 0.06, dur: 0.12 },
+      cs(3.2, 'surprised'),
+      { at: 3.35, actor: 'face', do: 'squash', amount: -0.09, dur: 0.3 },
+    )
+    b.f({ at: 2.95, kind: 'pop', ...NOSE, emoji: '👃', scale: 1.6, dur: 0.18 }, { at: 3.15, kind: 'pop', ...NOSE, emoji: '👃', scale: 2.1, dur: 0.4 })
+    b.s(2.95, 'bubble').s(3.15, 'bubble')
     // 哈啾！
-    const ACHOO = 3.15
+    const ACHOO = 3.6
     b.m(
       fp(ACHOO, 'monster-sneeze'),
       { at: ACHOO, actor: 'face', do: 'moveTo', to: SNZ, dur: 0.01 },
@@ -391,25 +438,25 @@ const scenes: Scenes = {
     b.s(ACHOO, 'achoo').s(r2(ACHOO + 0.27), 'bonk')
     // 貼在牆上……慢慢滑下來
     b.m(
-      fp(3.65, 'monster-hug'),
-      { at: 3.65, actor: 'face', do: 'moveTo', to: FACE, dur: 0.01 },
-      { at: 3.75, actor: 'cat', do: 'moveTo', to: { x: 36, y: G }, dur: 0.6, ease: 'in' },
-      cs(4.35, 'dizzy'),
+      fp(4.1, 'monster-hug'),
+      { at: 4.1, actor: 'face', do: 'moveTo', to: FACE, dur: 0.01 },
+      { at: 4.2, actor: 'cat', do: 'moveTo', to: { x: 36, y: G }, dur: 0.6, ease: 'in' },
+      cs(4.8, 'dizzy'),
     )
-    b.f({ at: 4.4, kind: 'dizzy', actor: 'cat', scale: 0.8, dur: 0.6 })
-    b.s(3.75, 'slide').s(4.35, 'plop')
+    b.f({ at: 4.85, kind: 'dizzy', actor: 'cat', scale: 0.8, dur: 0.6 })
+    b.s(4.2, 'slide').s(4.8, 'plop')
     // 臉淡回黑暗裡；他爬起來摸回原位（W1）
     b.m(
-      fadeOut('face', 4.4),
-      cs(4.85, 'grope'),
-      { at: 4.85, actor: 'cat', do: 'hop', amount: 2, dur: 0.2 },
+      fadeOut('face', 4.85),
+      cs(5.3, 'grope'),
+      { at: 5.3, actor: 'cat', do: 'hop', amount: 2, dur: 0.2 },
     )
-    tiptoe(b, 5.0, 36, BX, 2, 0.26, 1.6)
-    b.c(frame(4.4, 0.6, W1C))
-    b.m({ at: 5.65, actor: 'cat', do: 'tilt', amount: 6, dur: 0.28 })
+    tiptoe(b, 5.45, 36, BX, 2, 0.26, 1.6)
+    b.c(frame(4.85, 0.6, W1C))
+    b.m({ at: 6.1, actor: 'cat', do: 'tilt', amount: 6, dur: 0.28 })
     b.say(1.0, '是臉！好大的臉！')
     return scene({
-      duration: 6.15,
+      duration: 6.6,
       bg: BG,
       actors: [...ROOM(), { id: 'face', emoji: 'prop:monster-hug', ...FACE, size: FZ, hidden: true, float: true }, cat('grope')],
       ...b.out(),
@@ -638,115 +685,145 @@ const scenes: Scenes = {
     return scene({ duration: 7.1, bg: BG, actors: W2_ACTORS(), ...b.out(), camera: [start(W2C), ...b.out().camera] })
   })(),
 
-  // 是好夢！他在夢裡抱小偷！——大怪獸打一個大哈欠，迷迷糊糊伸手把他撈過去當娃娃，抱著搖啊搖；他偷偷溜下來踮腳逃，被撈回去；
-  // 再逃快一點，又被撈回去；他只好放棄，打個哈欠，也睡了（E）
+  // 是好夢！他在夢裡抱小偷！——大怪獸打一個大哈欠，閉上眼睛睡著了，頭上冒出一個大大的夢泡泡：夢裡抱著一隻小熊娃娃。
+  // 牠閉著眼睛身子一歪，把旁邊的他撈過去抱住——泡泡裡的小熊「啵」一聲變成小偷（冒愛心）：牠夢到在抱小偷。
+  // 他偷偷溜下來踮腳逃，被閉著眼睛撈回去；再逃快一點，又被撈回去；他只好放棄，也睡了（E）。大怪獸從頭到尾閉著眼睛（yawn、hug，不用睜眼的 grab）
   'want:夢': (() => {
     const b = new Bag()
-    b.m(ms(0.2, 'monster-yawn'), { at: 0.2, actor: 'mon', do: 'squash', amount: -0.08, dur: 0.45 }, cs(0.3, 'surprised'))
-    b.s(0.2, 'blip')
-    /** 撈回去抱著：at 伸手、他飛過去、抱住 */
+    /** 夢的泡泡是角色（💭 翻面，小圓點朝右下指著大怪獸的頭），裡面的小熊、小偷也是角色：效果的泡泡裡東西太小、換不了 */
+    const DC: Vec = { x: 74, y: 21 }
+    const DREAM: Actor[] = [
+      { id: 'dream', emoji: '💭', x: DC.x, y: r1(DC.y + 0.07 * 40), size: 40, flip: true, float: true, hidden: true },
+      { id: 'teddy', emoji: '🧸', ...DC, size: sizeFor(14), float: true, hidden: true },
+      { id: 'dcat', emoji: B('scared'), x: DC.x, y: r1(DC.y - 0.1 * sizeFor(26)), size: sizeFor(26), flip: true, float: true, hidden: true },
+    ]
+    b.m(ms(0.15, 'monster-yawn'), { at: 0.15, actor: 'mon', do: 'squash', amount: -0.08, dur: 0.35 }, cs(0.2, 'surprised'))
+    b.s(0.15, 'blip')
+    // 閉上眼睛睡著，夢到抱小熊
+    b.m(ms(0.55, 'monster-hug'), { at: 0.55, actor: 'mon', do: 'squash', amount: 0.06, dur: 0.2 })
+    b.m({ at: 0.6, actor: 'dream', do: 'pop', dur: 0.2 }, { at: 0.7, actor: 'teddy', do: 'pop', dur: 0.2 })
+    b.f({ at: 0.65, kind: 'zzz', actor: 'mon', dx: 10, dur: 1.0 })
+    b.s(0.6, 'bubble')
+    // 泡泡一直輕輕地鼓一鼓
+    for (let at = 1.0, i = 0; at < 5.6; at = r2(at + 0.5), i++) b.m({ at, actor: 'dream', do: 'squash', amount: i % 2 ? 0.04 : -0.04, dur: 0.45 })
+    b.m({ at: 0.85, actor: 'mon', do: 'tilt', amount: 4, dur: 0.3 }, { at: 0.85, actor: 'cat', do: 'tilt', amount: -6, dur: 0.3 })
+    /** 閉著眼睛撈回去：身子往左一歪，他飛過去，抱住 */
     const scoop = (at: number, pose: string, dur = 0.28) => {
       b.m(
-        ms(at, 'monster-grab'),
-        cs(r2(at + 0.15), 'surprised'),
-        { at: r2(at + 0.15), actor: 'cat', do: 'moveTo', to: HELD, arc: 8, dur },
-        ms(r2(at + 0.15 + dur), 'monster-hug'),
-        { at: r2(at + 0.15 + dur), actor: 'mon', do: 'squash', amount: 0.07, dur: 0.2 },
-        cs(r2(at + 0.15 + dur), pose),
-        { at: r2(at + 0.15 + dur), actor: 'cat', do: 'squash', amount: 0.15, dur: 0.2 },
+        { at, actor: 'mon', do: 'tilt', amount: -10, dur: 0.15 },
+        cs(r2(at + 0.05), 'surprised'),
+        { at: r2(at + 0.05), actor: 'cat', do: 'moveTo', to: HELD, arc: 8, dur },
+        { at: r2(at + 0.05 + dur), actor: 'mon', do: 'tilt', amount: 0, dur: 0.15 },
+        { at: r2(at + 0.05 + dur), actor: 'mon', do: 'squash', amount: 0.07, dur: 0.2 },
+        cs(r2(at + 0.05 + dur), pose),
+        { at: r2(at + 0.05 + dur), actor: 'cat', do: 'squash', amount: 0.15, dur: 0.2 },
       )
-      b.f({ at: r2(at + 0.2 + dur), kind: 'burst', actor: 'mon', dy: 10, emoji: '💕', n: 3, scale: 0.5, dur: 0.5 })
-      b.s(r2(at + 0.15 + dur), 'boing')
-      return r2(at + 0.15 + dur)
+      b.f({ at: r2(at + 0.1 + dur), kind: 'burst', ...DC, emoji: '💕', n: 3, scale: 0.7, dur: 0.5 })
+      b.m({ at: r2(at + 0.1 + dur), actor: 'dcat', do: 'squash', amount: 0.12, dur: 0.2 })
+      b.s(r2(at + 0.05 + dur), 'boing')
+      return r2(at + 0.05 + dur)
     }
-    b.m({ at: 0.9, actor: 'cat', do: 'flip' })
-    let t = scoop(0.85, 'scared')
+    b.m({ at: 1.2, actor: 'cat', do: 'flip' })
+    scoop(1.2, 'scared')
+    // 泡泡裡的小熊「啵」變成小偷
+    b.m({ at: 1.72, actor: 'teddy', do: 'vanish', dur: 0.05 }, { at: 1.75, actor: 'dcat', do: 'pop', dur: 0.2 })
+    b.f({ at: 1.8, kind: 'burst', ...DC, emoji: '💕', n: 4, scale: 0.7, dur: 0.5 })
+    b.s(1.72, 'blip')
+    // 他也睡著了，夢的泡泡收起來（接下一頁）
+    b.m({ at: 5.7, actor: 'dcat', do: 'vanish', dur: 0.2 }, { at: 5.75, actor: 'dream', do: 'vanish', dur: 0.2 })
     // 抱著搖啊搖
-    for (const [i, at] of [1.5, 1.85].entries()) {
+    for (const [i, at] of [1.95, 2.25].entries()) {
       const amount = i % 2 ? -5 : 5
-      b.m({ at, actor: 'mon', do: 'tilt', amount, dur: 0.33 }, { at, actor: 'cat', do: 'tilt', amount, dur: 0.33 })
+      b.m({ at, actor: 'mon', do: 'tilt', amount, dur: 0.28 }, { at, actor: 'cat', do: 'tilt', amount, dur: 0.28 })
     }
     // 偷偷溜下來踮腳逃
-    b.m(cs(2.25, 'sneak'), { at: 2.25, actor: 'cat', do: 'moveTo', to: { x: 84, y: G }, dur: 0.25, ease: 'in' })
-    tiptoe(b, 2.5, 84, 70, 2, 0.22, 1.8)
-    t = scoop(2.9, 'cry')
+    b.m(cs(2.55, 'sneak'), { at: 2.55, actor: 'cat', do: 'tilt', amount: 0, dur: 0.1 }, { at: 2.55, actor: 'mon', do: 'tilt', amount: 0, dur: 0.1 },
+      { at: 2.55, actor: 'cat', do: 'moveTo', to: { x: 84, y: G }, dur: 0.25, ease: 'in' })
+    tiptoe(b, 2.8, 84, 70, 2, 0.22, 1.8)
+    let t = scoop(3.25, 'cry')
     b.f({ at: r2(t + 0.1), kind: 'sweat', actor: 'cat', dur: 0.5 })
     // 再逃快一點
-    b.m(cs(3.75, 'sneak'), { at: 3.75, actor: 'cat', do: 'moveTo', to: { x: 84, y: G }, dur: 0.18, ease: 'in' }, cs(3.93, 'walk'), { at: 3.93, actor: 'cat', do: 'moveTo', to: { x: 62, y: G }, dur: 0.3 })
-    b.s(3.93, 'whoosh')
-    t = scoop(4.2, 'tired', 0.24)
+    b.m(cs(4.0, 'sneak'), { at: 4.0, actor: 'cat', do: 'moveTo', to: { x: 84, y: G }, dur: 0.18, ease: 'in' }, cs(4.18, 'walk'), { at: 4.18, actor: 'cat', do: 'moveTo', to: { x: 62, y: G }, dur: 0.3 })
+    b.s(4.18, 'whoosh')
+    t = scoop(4.5, 'tired', 0.24)
     // 他只好也睡了（E）
-    b.m({ at: r2(t + 0.3), actor: 'cat', do: 'tilt', amount: -8, dur: 0.3 }, cs(5.2, 'sleep'), { at: 5.2, actor: 'cat', do: 'moveTo', to: HELD_SLEEP, dur: 0.15 })
-    b.f({ at: 5.25, kind: 'zzz', actor: 'mon', dur: 0.8 })
-    breathe(b, 5.35, 6.0)
-    b.say(0.4, '是好夢！他在夢裡抱小偷！')
-    return scene({ duration: 6.0, bg: BG, actors: W2_ACTORS(), ...b.out(), camera: [start(W2C), ...b.out().camera] })
+    b.m({ at: r2(t + 0.25), actor: 'cat', do: 'tilt', amount: -8, dur: 0.3 }, cs(5.35, 'sleep'), { at: 5.35, actor: 'cat', do: 'tilt', amount: 0, dur: 0.1 },
+      { at: 5.35, actor: 'cat', do: 'moveTo', to: HELD_SLEEP, dur: 0.15 })
+    b.f({ at: 5.4, kind: 'zzz', actor: 'mon', dur: 0.8 })
+    breathe(b, 5.5, 6.15)
+    b.say(1.55, '是好夢！他在夢裡抱小偷！')
+    return scene({ duration: 6.15, bg: BG, actors: [...W2_ACTORS(), ...DREAM], ...b.out(), camera: [start(W2C), ...b.out().camera] })
   })(),
 
-  // 小偷太小了！腳好冷！——大怪獸冷得發抖、頭上結霜，一把抓起他當被子蓋在肚子上——太小了：拉上去蓋臉，腳就結冰；
-  // 拉下去蓋腳，頭冷到打一個大噴嚏；越拉越快，最後乾脆把他整個抱在懷裡，不冷了，睡著（E）
+  // 小偷太小了！腳好冷！——大怪獸冷得發抖，一把抓起他當被子蓋在身上——他蓋在胸口，底下兩隻大腳丫露在外面，腳邊一直冒大顆 ❄️、腳丫抖個不停（這時唸「腳好冷」）；
+  // 牠把他整個拉下去蓋住腳——這下頭頂角上冒 ❄️、打一個大噴嚏；再拉上去、拉下來，像拉一條太短的被子，越拉越快，最後乾脆把他整個抱在懷裡，不冷了，睡著（E）
   'want:冷': (() => {
     const b = new Bag()
-    b.m(ms(0.2, 'monster-cold'), { at: 0.2, actor: 'mon', do: 'shake', amount: 0.8, dur: 0.5 }, cs(0.25, 'surprised'))
-    b.f({ at: 0.25, kind: 'burst', actor: 'mon', emoji: '❄️', n: 4, scale: 0.6, dur: 0.5 })
+    b.m(ms(0.2, 'monster-cold'), { at: 0.2, actor: 'mon', do: 'shake', amount: 0.8, dur: 0.4 }, cs(0.25, 'surprised'))
+    b.f({ at: 0.25, kind: 'burst', actor: 'mon', emoji: '❄️', n: 4, scale: 0.7, dur: 0.45 })
     b.s(0.2, 'clink')
-    // 一把抓起他，蓋在肚子上
+    /** 蓋上面（胸口）、蓋下面（整個趴在兩隻腳丫上）：上下差將近 30 */
+    const UP: Vec = { x: HELD.x, y: r1(HELD.y - 11) }
+    const DOWN: Vec = { x: HELD.x, y: 66 }
+    const FEET: Vec = { x: MX, y: 74 }
+    const HEAD: Vec = { x: r1(MX + 6), y: 16 }
+    /** 沒蓋到的地方冷：腳邊（或頭上）冒大顆雪花、大怪獸抖 */
+    const cold = (at: number, p: Vec) => {
+      b.f({ at, kind: 'burst', ...p, emoji: '❄️', n: 4, scale: 2.2, dur: 0.45 })
+      // 冷的那一頭再釘一顆大雪花（腳那邊兩隻腳丫各一顆）：pop 畫在錨點右上 (6, −6)
+      const spots = p === FEET ? [{ x: r1(MX - 20), y: 76 }, { x: r1(MX + 8), y: 76 }] : [{ x: r1(p.x - 6), y: r1(p.y + 6) }]
+      for (const q of spots) b.f({ at, kind: 'pop', ...q, emoji: '❄️', scale: 1.5, dur: 0.4 })
+      b.m({ at, actor: 'mon', do: 'shake', amount: 0.9, dur: 0.3 })
+      b.s(at, 'clink')
+    }
+    // 一把抓起他，蓋在胸口
     b.m(
-      ms(0.85, 'monster-grab'),
-      { at: 1.0, actor: 'cat', do: 'flip' }, cs(1.0, 'splat'),
-      { at: 1.0, actor: 'cat', do: 'moveTo', to: HELD, arc: 8, dur: 0.28 },
-      ms(1.28, 'monster-cold'),
-      { at: 1.28, actor: 'cat', do: 'squash', amount: 0.15, dur: 0.2 },
+      ms(0.6, 'monster-grab'),
+      { at: 0.75, actor: 'cat', do: 'flip' }, cs(0.75, 'splat'),
+      { at: 0.75, actor: 'cat', do: 'moveTo', to: UP, arc: 8, dur: 0.28 },
+      ms(1.03, 'monster-cold'),
+      { at: 1.03, actor: 'cat', do: 'squash', amount: 0.15, dur: 0.2 },
     )
-    b.s(1.28, 'plop')
-    const UPY = r1(HELD.y - 11)
-    const DOWNY = r1(HELD.y + 8)
-    const FEET = { x: MX, y: 76 }
-    const HEAD = { x: r1(MX + 4), y: 18 }
-    /** 拉上去蓋臉：腳結冰 */
-    const up = (at: number, dur: number) => {
-      b.m({ at, actor: 'cat', do: 'moveTo', to: { x: HELD.x, y: UPY }, dur }, { at: r2(at + dur), actor: 'mon', do: 'shake', amount: 0.7, dur: 0.25 })
-      b.f({ at: r2(at + dur), kind: 'burst', ...FEET, emoji: '❄️', n: 4, scale: 1.0, dur: 0.4 })
-      b.s(r2(at + dur), 'clink')
+    b.s(1.03, 'plop')
+    // 蓋不到腳：腳邊一直冒雪花、發抖（唸「腳好冷」）
+    for (const at of [1.25, 1.65, 2.05]) cold(at, FEET)
+    b.f({ at: 1.3, kind: 'pop', x: r1(MX - 22), y: 66, emoji: '🥶', scale: 1.8, dur: 0.9 })
+    /** 拉被子：一把拉到 to，到了另一邊冷 */
+    const pull = (at: number, dur: number, to: Vec, p: Vec) => {
+      b.m({ at, actor: 'cat', do: 'moveTo', to, dur, ease: 'inOut' }, { at, actor: 'mon', do: 'squash', amount: to === DOWN ? 0.05 : -0.05, dur })
+      b.s(at, 'whoosh')
+      cold(r2(at + dur + 0.05), p)
     }
-    /** 拉下去蓋腳：頭結冰 */
-    const down = (at: number, dur: number) => {
-      b.m({ at, actor: 'cat', do: 'moveTo', to: { x: HELD.x, y: DOWNY }, dur }, { at: r2(at + dur), actor: 'mon', do: 'shake', amount: 0.7, dur: 0.25 })
-      b.f({ at: r2(at + dur), kind: 'burst', ...HEAD, emoji: '❄️', n: 4, scale: 1.0, dur: 0.4 })
-      b.s(r2(at + dur), 'clink')
-    }
-    up(1.5, 0.2)
-    down(1.95, 0.2)
+    pull(2.35, 0.3, DOWN, HEAD)
     // 頭冷到打一個大噴嚏
-    const ACHOO = 2.35
+    const ACHOO = 2.95
     b.m(
       ms(ACHOO, 'monster-sneeze'),
       { at: ACHOO, actor: 'mon', do: 'moveTo', to: { x: r1(MX + SNEEZE_DX), y: MY }, dur: 0.01 },
       { at: ACHOO, actor: 'mon', do: 'squash', amount: 0.1, dur: 0.25 },
       { at: ACHOO, actor: 'cat', do: 'shake', amount: 1, dur: 0.3 },
-      ms(2.75, 'monster-cold'),
-      { at: 2.75, actor: 'mon', do: 'moveTo', to: { x: MX, y: MY }, dur: 0.01 },
+      ms(3.35, 'monster-cold'),
+      { at: 3.35, actor: 'mon', do: 'moveTo', to: { x: MX, y: MY }, dur: 0.01 },
     )
     b.c({ at: ACHOO, dur: 0.3, do: 'shake', amount: 0.9 })
     b.s(ACHOO, 'achoo')
     // 越拉越快
-    up(2.85, 0.15)
-    down(3.2, 0.15)
-    up(3.5, 0.13)
-    down(3.78, 0.13)
+    pull(3.45, 0.22, UP, FEET)
+    pull(3.95, 0.18, DOWN, HEAD)
+    pull(4.35, 0.15, UP, FEET)
     // 乾脆整個抱在懷裡，睡著（E）
-    const HUG = 4.1
+    const HUG = 4.75
     b.m(
       ms(HUG, 'monster-hug'),
       { at: HUG, actor: 'mon', do: 'squash', amount: 0.07, dur: 0.2 },
       cs(HUG, 'sleep'),
       { at: HUG, actor: 'cat', do: 'moveTo', to: HELD_SLEEP, dur: 0.2 },
     )
-    b.f({ at: r2(HUG + 0.1), kind: 'burst', actor: 'mon', dy: 10, emoji: '💕', n: 3, scale: 0.5, dur: 0.5 }, { at: r2(HUG + 0.5), kind: 'zzz', actor: 'mon', dur: 0.8 })
+    b.f({ at: r2(HUG + 0.1), kind: 'burst', actor: 'mon', dy: 10, emoji: '💕', n: 3, scale: 0.6, dur: 0.5 }, { at: r2(HUG + 0.45), kind: 'zzz', actor: 'mon', dur: 0.8 })
     b.s(HUG, 'boing')
-    breathe(b, 4.4, 5.1)
-    b.say(0.4, '小偷太小了！腳好冷！')
-    return scene({ duration: 5.1, bg: BG, actors: W2_ACTORS(), ...b.out(), camera: [start(W2C), ...b.out().camera] })
+    breathe(b, 5.05, 5.7)
+    b.say(1.3, '小偷太小了！腳好冷！')
+    return scene({ duration: 5.7, bg: BG, actors: W2_ACTORS(), ...b.out(), camera: [start(W2C), ...b.out().camera] })
   })(),
 
   // 早上了，小偷什麼都沒偷到！——天亮了，他醒來嚇一跳、跳下去，跑去看他的布袋：倒過來抖一抖——空的，什麼都沒有，大哭；
