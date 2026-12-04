@@ -131,13 +131,14 @@ const H2 = WHISTLE + 0.1
 // ③ 第三次：超小心地溜過來，抓了就跑……籠子沒有掉
 const w3 = tiptoe(WHISTLE + 0.65, X_SAFE, X_GRAB, 4, 0.18)
 const s3 = steal(w3.end + 0.03, X_SAFE, 0.35)
-const BRACE = s3.run + 0.4 // 縮著等那一聲砰
-const HUH = BRACE + 0.45 // 沒有？回頭「咦？」
+const BRACE = s3.run + 0.36 // 站定、縮著舉手等那一聲砰
+const HUH = BRACE + 0.55 // 沒有？回頭「咦？」
 const w4 = tiptoe(HUH + 0.4, X_SAFE, X_LOOK, 3, 0.19) // 自己走回籠子底下
 const LOOK = w4.end + 0.03 // 抬頭看籠子
 const d3 = drop(LOOK + 0.45, 2)
 const CAUGHT = d3.hit
 const SHOW = CAUGHT + 0.65
+const FRONT_CUT = 0.6 // show 的頭、手、布袋都在圖的 v 0.6 以上
 
 export default scene({
   duration: SHOW + 1.35,
@@ -150,6 +151,9 @@ export default scene({
     { id: 'cat', emoji: 'hero:burglar/sack', x: 160, y: G, size: S },
     { id: 'fish', emoji: 'prop:fish', x: CX + 3, y: 65, size: FISH, float: true, hidden: true, pivot: 'center' },
     { id: 'cage', emoji: 'prop:cage', x: CX, y: CAGE_UP, size: C, float: true, tint: 'brightness(1.35)' },
+    // 亮相時疊在籠子前面的同一隻小偷，只畫上面一截（頭、比 V 的手、布袋）：看起來是頭擠出欄杆外，臉上沒有欄杆。
+    // 為什麼要疊：引擎給每個角色描一圈白色貼紙邊，籠子一根根細欄杆描完邊就像一層白霧，擋在臉前面整張臉會糊掉
+    { id: 'catf', emoji: 'hero:burglar/freeze', x: X_LOOK, y: G, size: S, hidden: true, half: 'top', cut: FRONT_CUT },
   ],
   moves: [
     // ① 第一次
@@ -197,8 +201,9 @@ export default scene({
     { at: s3.run - 0.1, actor: 'bot', do: 'swap', emoji: 'hero:bot/giggle' },
     { at: s3.run + 0.05, actor: 'bot', do: 'shake', amount: 0.4, dur: LOOK + 0.4 - s3.run - 0.05 },
     // 縮著等那一聲砰……
-    { at: BRACE, actor: 'cat', do: 'squash', amount: 0.12, dur: 0.4 },
-    { at: BRACE, actor: 'cat', do: 'shake', amount: 0.4, dur: 0.4 },
+    { at: BRACE, actor: 'cat', do: 'swap', emoji: 'hero:burglar/freeze' },
+    { at: BRACE + 0.05, actor: 'cat', do: 'squash', amount: 0.14, dur: 0.45 },
+    { at: BRACE + 0.05, actor: 'cat', do: 'shake', amount: 0.5, dur: 0.45 },
     // 沒有？回頭「咦？」
     { at: HUH, actor: 'cat', do: 'flip' },
     { at: HUH, actor: 'cat', do: 'swap', emoji: 'hero:burglar/lookup' },
@@ -214,10 +219,14 @@ export default scene({
     { at: CAUGHT + 0.2, actor: 'cat', do: 'shake', amount: 0.6, dur: SHOW - CAUGHT - 0.25 },
     // 機器人跳出來大笑
     { at: CAUGHT + 0.15, actor: 'bot', do: 'swap', emoji: 'hero:bot/laugh' },
-    { at: CAUGHT + 0.15, actor: 'bot', do: 'moveTo', to: { x: 45, y: BG }, dur: 0.4, ease: 'out' },
+    { at: CAUGHT + 0.15, actor: 'bot', do: 'moveTo', to: { x: 39, y: BG }, dur: 0.4, ease: 'out' },
     // ⑤ 在籠子裡還是要扛著布袋比 V
+    { at: SHOW - 0.02, actor: 'catf', do: 'pop', dur: 0.01 },
     { at: SHOW, actor: 'cat', do: 'swap', emoji: 'hero:burglar/show' },
+    { at: SHOW, actor: 'catf', do: 'swap', emoji: 'hero:burglar/show', half: 'top', cut: FRONT_CUT },
     { at: SHOW, actor: 'cat', do: 'hop', amount: 2.5, dur: 0.25 },
+    { at: SHOW, actor: 'catf', do: 'hop', amount: 2.5, dur: 0.25 },
+    { at: SHOW + 0.85, actor: 'catf', do: 'tilt', amount: 5, dur: 0.3 },
     { at: SHOW + 0.6, actor: 'bot', do: 'hop', amount: 3, dur: 0.25 },
     { at: SHOW + 0.85, actor: 'cat', do: 'tilt', amount: 5, dur: 0.3 },
     { at: SHOW + 1.05, actor: 'bot', do: 'hop', amount: 3, dur: 0.25 },
@@ -234,8 +243,6 @@ export default scene({
     { at: FREE, kind: 'burst', x: CAGE_RIGHT, y: 72, emoji: '💨', n: 3, dur: 0.4, scale: 0.8 },
     ...s3.fx,
     { at: BRACE + 0.05, kind: 'sweat', actor: 'cat', dur: 0.4 },
-    { at: HUH + 0.05, kind: 'pop', actor: 'cat', emoji: '❓', dur: 0.5 },
-    { at: LOOK + 0.05, kind: 'pop', actor: 'cat', emoji: '❓', dur: 0.4 },
     ...d3.fx,
     // 亮相：星星彩帶往上噴（不蓋到臉）
     { at: SHOW + 0.05, kind: 'burst', actor: 'cat', emoji: '✨', n: 10, dy: -14, dur: 0.9, scale: 1.3 },
@@ -247,14 +254,13 @@ export default scene({
     ...d2.camera,
     ...d3.camera,
     // 亮相：推近籠子
-    { at: SHOW - 0.1, dur: 0.45, do: 'zoom', amount: 1.7, to: aim({ x: 66, y: 58 }, 1.7) },
+    { at: SHOW - 0.1, dur: 0.45, do: 'zoom', amount: 1.7, to: aim({ x: 73, y: 58 }, 1.7) },
     { at: SHOW, dur: 0.3, do: 'shake', amount: 0.6 },
   ],
   lights: [
-    { at: CAUGHT, dur: 0.05, level: -0.3 },
-    { at: CAUGHT + 0.05, dur: 0.35, level: 0 },
-    { at: SHOW, dur: 0.05, level: -0.25 },
-    { at: SHOW + 0.05, dur: 0.4, level: 0 },
+    // 砰那一下只閃一點點（白光太強整個畫面會蒙白）；亮相不閃
+    { at: CAUGHT, dur: 0.05, level: -0.12 },
+    { at: CAUGHT + 0.05, dur: 0.25, level: 0 },
   ],
   cues: [
     ...w1.cues,
