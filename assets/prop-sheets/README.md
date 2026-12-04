@@ -60,6 +60,7 @@
 | props-56 | `puppy-bow` 照 props-45 的小狗前腳趴低、屁股翹高「來玩嘛」 | `puppy-drool` 同一隻坐著眼睛變星星、流口水 | `puppy-run` 同一隻往左全速開心跑（嘴裡空的） | `puppy-shock` 同一隻四腳離地嚇一跳 | `bamboo-fence` 一段竹籬笆（寬扁） | `fence-gate` 同一款竹籬笆的兩扇小門（關著） | `practice-post` 插著兩支手裏劍的練習木樁 | `dog-bowl` 淺藍色狗碗（裝滿飼料） | `scroll` 綁紅繩的大卷軸（橫放） |
 | props-57 | `monster-leg` 紫色大怪獸一條腿的特寫（毛毛的大柱子，底下三顆深紫腳趾肉墊；只有這格不是全身） | `monster-snore` 坐著張大嘴打呼 | `monster-sneeze` 坐著打大噴嚏、往左噴一大片淺藍水花 | `monster-lick` 坐著舌頭往左下伸出來、滴口水 | `monster-cold` 坐著冷到發抖、頭上角上結霜 | `monster-drink` 坐著舉起藍色水桶往嘴裡倒 | `monster-hug` 坐著兩手抱在肚子前、閉眼微笑 | `monster-yawn` 坐著伸懶腰打大哈欠 | `monster-thirsty` 站著吐舌頭好渴、冒汗 |
 | props-58 | `monster-wake` 同一隻坐著醒來嚇一跳、捧臉 | `monster-stand` 站起來雙手高舉大叫 | `monster-peer` 站著彎腰好奇往左下看、手托下巴 | `monster-full` 坐著喝到肚子像水球 | `monster-burp` 圓肚子打一個往左上噴的大嗝 | `monster-happy` 開心跳起來雙手舉高（手上空的） | `monster-grab` 坐著往左前方伸手要撈（手上空的） | `monster-sleepy` 坐著快睡著流口水 | `monster-laugh` 坐著捧肚子大笑、笑出眼淚 |
+| props-59 | `dk-boot` 海龍王的黑色圓頭短靴（一隻、鞋頭朝左、裡面沒有腳） | `th-claw` 雷公的橘黃色大鳥爪（腳踝一圈金環，只畫腳踝以下） | `th-claw-zap` 同一隻充滿電、脹得鼓鼓的、周圍黃色閃電 | `fight-cloud` 一團打架的煙（伸出黑靴、鳥爪、金鼓槌、紅袖子，旁邊星星、閃電、水滴） | `fight-cloud-2` 同一團、伸出來的東西換了位置（多一條白龍鬚） | `fight-cloud-3` 同一團「碰！」炸開成好幾小團、中間黃色爆炸光 | `crab-guard-proud` 照 props-55 的蟹兵戴著海龍王的金冠、兩螯高舉、閉眼得意大笑（沒拿長槍） | `shrimp-guard-wet` 照 props-55 的蝦兵被大水沖過：濕答答、眼睛轉圈、頭盔歪 | `crab-guard-wet` 同樣的蟹兵濕答答、眼睛轉圈、頭盔上頂一片綠海草 |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -577,3 +578,10 @@ props-57、props-58 要注意（九格清單在 `scripts/sheets/props-57.txt`、
 - 量好的位置（size 84、x、y 照 `gy(84)` 站好時）：`monster-hug` 眼睛在 (0.37, 0.35)、(0.53, 0.33)，抱在肚子前的地方在 (0.47, 0.64)；`monster-snore` 嘴巴在 u 0.31～0.62、v 0.47～0.67（下嘴唇 v 0.665，用 `half: 'bottom'`、`cut` 0.665 疊一層在前面就能讓人走進嘴巴裡）；
   `monster-sneeze` 臉比 `monster-hug` 往右下偏 (0.17, 0.08)、整隻往右偏約 0.09，換圖要同一刻往左挪；`monster-lick` 舌頭伸到 (0.12, 0.8)；`monster-leg` 柱子在 u 0.28～0.73，腳掌在 v 0.80～0.96。
 - 用 `tint` 的 `opacity()` 一格一格淡入淡出（「黑裡摸到才看得到」）時，會上下移動的道具要設 `float: true`：不然換位置會被當成落地、多一下壓扁。
+
+props-59 要注意（九格清單在 `scripts/sheets/props-59.txt`，2026-12-05 給故事屋「誰最大」）：
+- `--magenta` 生（蟹兵頭盔上的海草是綠的）；`--ref` 附一張把 `dragonking-A`、`thunder-A`、`props-55` 拼成 2×2 的圖，清單寫「照第一張附圖左上／右上／左下」，靴子、鳥爪、蝦兵蟹兵才跟原本的一樣。一次就過。
+- `dk-boot`、`th-claw` 寬撐滿、底部平（內容 v 0.23～0.96），蓋在角色前面那隻腳上當「腳變大」：size 10 起跳，`scaleTo` 一下一下長大、`moveTo` 同時往外挪讓它長在原地；`th-claw` 與 `th-claw-zap` 用 `together` 綁成一組（同 size swap）。
+  兩隻大腳不要長超過 size 22～24：再大就把旁邊的角色整個蓋掉，總覽上只看到一隻靴子。
+- `fight-cloud`、`fight-cloud-2` 同一組，每 0.2 秒換一次、左右各挪 5、`hop` 一下，就像兩個人在裡面打；最後換 `fight-cloud-3` 炸開、同一刻讓兩個角色 `pop` 出來。
+- `crab-guard-proud`、`shrimp-guard-wet`、`crab-guard-wet` 跟 props-55 的兵畫得一樣大，同 size 直接 swap（不在 `together` 裡，但看不出差別）。`crab-guard-proud` 頭上就戴著金冠：撿起 `prop:dk-crown` 那一刻讓金冠 `vanish`、同一刻 swap。

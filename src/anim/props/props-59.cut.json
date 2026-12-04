@@ -1,0 +1,26 @@
+{
+  "about": "第五十九張道具表（2026-12-05，Codex 生圖，洋紅底 3×3：npm run sheet:gen -- prop 59 scripts/sheets/props-59.txt --magenta --ref <拼圖>，--ref 附一張把 dragonking-A、thunder-A、props-55 拼在一起的圖，讓靴子、鳥爪、蟹兵跟原本的是同一個）：故事屋「誰最大」（kingclash）用的——海龍王的一隻大黑靴（比腳時蓋在他的前腳上一跺一跺變大）、雷公的一隻黃色大鳥爪與充滿電脹鼓鼓的同一隻、打架的煙團兩張（伸出靴子、鳥爪、鼓槌、袖子、龍鬚，位置不一樣，輪流換就像在裡面打）與「碰！」炸開的煙、戴著海龍王金冠舉螯大笑的蟹兵（沒有長槍）、被大水沖過濕答答頭暈的蝦兵、蟹兵。清單在 scripts/sheets/props-59.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-59.png",
+  "key": "#FF00FF",
+  "props": [
+    "dk-boot",
+    "th-claw",
+    "th-claw-zap",
+    "fight-cloud",
+    "fight-cloud-2",
+    "fight-cloud-3",
+    "crab-guard-proud",
+    "shrimp-guard-wet",
+    "crab-guard-wet"
+  ],
+  "together": [
+    [
+      "th-claw",
+      "th-claw-zap"
+    ],
+    [
+      "fight-cloud",
+      "fight-cloud-2"
+    ]
+  ]
+}
