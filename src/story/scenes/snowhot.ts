@@ -6,14 +6,16 @@ import type { Scenes } from './index'
 // 雪人好熱：雪人（hero:snowy）的第一本故事。藍天綠草地（白色的雪人要襯在有顏色的背景上），太陽從左上角跑進來、越照越大，
 // 雪人熱到冒汗、一滴一滴往下滴，一縮一縮地變小；他急著找涼的地方跳進去。
 // 太陽來了：雪人在草地上開心地蹦，日公公咻地從左上角飛進來，越變越大、漲紅臉使勁照；雪人抬頭指著它，開始冒汗搧風。
-// 他變小了：太陽一照一照，雪人一縮、再一縮、再一縮（腳下的水窪越來越大）；急得左看右看，最後熱得搧風（W1）。
+// 他變小了：鏡頭定住（太陽當比例尺），雪人啵、啵、啵一階一階縮小（腳下的水窪越來越大）；紅鐵桶沒跟著縮，滑下來蓋住眼睛，他頂起來桶子才縮好；
+//   鏡頭這時才推近，急得左看右看，最後熱得搧風（W1）。
 // 雪人跳到＿裡（有目標；東西都在他右邊一秒內出現）：
 //   冰：一大堆冰塊嘩啦掉下來，他一頭鑽進去，抱著冰塊一縮一縮的冰塊、自己一節一節長回原來的大小；跳回來，轉身對著太陽深吸一口氣吹一口冷風，太陽嚇得逃出畫面（E0）。
 //   茶：一大杯冒熱氣的茶掉下來，他以為是澡盆，跳進去泡——舒服地搖頭晃腦一秒，然後冒汗、往下沉，噗一團蒸氣，只剩一顆頭頂著桶子漂在茶上大叫；
 //     頭像瓶蓋一樣啵一聲彈出杯子、落在原地，抖一抖，噗一團煙長回快融化的樣子；杯子滑走（回到 W1）。
-//   河：一條河啵一聲出現，他跳進去，撲通！凍成一塊扁扁的浮冰往右漂；一條魚跳起來咬走他的紅蘿蔔鼻子，他大哭，撲過去跟魚搶，搶回來；
+//   河：一條河啵一聲出現，他跳進去，撲通！凍成一塊扁扁的浮冰往右漂；一條魚跳起來咬走他的紅蘿蔔鼻子，他大哭，撲過去跟魚拔河（魚拖著浮冰滑過去、他扯回來，兩次），魚甩飛、鼻子彈回臉上；
 //     一個大浪把他打回岸上，噗一團煙長回快融化的樣子；河和浪不見了（回到 W1）。
-// 大家來了：小豬（hero:pig）從左邊、楊捷睿（hero:yang）從右邊，一人舉著一顆大雪球跑來；雪人開心地跳，張開雙手等著（W2）。
+// 大家來了：小豬（hero:pig）從左邊、楊捷睿（hero:yang）從右邊，一人捧著一顆雪球跑來，輪流啪地拍在他身上（好涼）；
+//   再各變出一顆大雪球舉高，雪人張開雙手等著（W2）。
 // 雪人變＿了（都可以，三個結局都收在 E：雪人原本的大小站在中間、小豬和楊捷睿站回原位）：
 //   高：兩個人一顆接一顆把雪球往他底下丟，雪人一節一節被頂高，一朵雲飄到他頭旁邊，一隻燕子停在他手套上；他低頭往下看，搖搖晃晃——整疊倒了，雪球滾出畫面，他咚一聲落回地上。
 //   短：楊捷睿用力一丟，把他下面那顆身體打飛了，只剩一顆矮矮圓圓的雪球掉在地上；他一滾就停不下來，滾過去撞楊捷睿、滾回來小豬跳開，
@@ -199,47 +201,92 @@ const scenes: Scenes = {
     })
   })(),
 
-  // 雪人好熱，他變小了！——太陽一下一下使勁照；雪人滴汗，一縮、再一縮、再一縮（腳下的水窪越來越大，鏡頭跟著推近）；
-  // 急得左看、右看，最後朝右熱得搧風（W1）
+  // 雪人好熱，他變小了！——太陽一下一下使勁照；鏡頭定住不動（太陽和他都在畫面裡），他滴汗，啵、啵、啵一階一階縮小，每縮一下停一頓，腳下的水窪越來越大；
+  // 可是紅鐵桶沒跟著縮，一節一節往下滑，最後整個蓋住他的眼睛；他看不見、東倒西歪，用手把桶子頂起來——桶子這才「啵」地縮成剛好的大小戴回去；
+  // 鏡頭這時才推近，他急得左看、右看，最後朝右熱得搧風（W1）
   hot: (() => {
     const b = new Bag()
-    glare(b, 0.1, 2.9)
-    b.f({ at: 0.15, kind: 'sweat', actor: 'sn', dur: 0.55 })
-    b.m({ at: 0.15, actor: 'sn', do: 'tilt', amount: 8, dur: 0.3 }, { at: 0.45, actor: 'sn', do: 'tilt', amount: -6, dur: 0.25 })
-    const STEP = [0.75, 1.3, 1.85]
+    glare(b, 0.1, 3.0)
+    // 縮的時候鏡頭定住（太陽整顆都在，當比例尺）
+    b.c(frame(0.1, 0.4, { z: 1.3, c: { x: 68, y: 48 } }))
+    b.f({ at: 0.15, kind: 'sweat', actor: 'sn', dur: 0.5 })
+    b.m({ at: 0.15, actor: 'sn', do: 'tilt', amount: 6, dur: 0.25 }, { at: 0.4, actor: 'sn', do: 'tilt', amount: 0, dur: 0.2 })
+    /** 縮一下是原本的幾倍（三下乘起來是 K2） */
+    const K = r2(K2 ** (1 / 3))
+    /** 紅鐵桶（hot 姿勢的桶子在圖的 u 0.555、v 0.33）：k 是縮過幾下時身上那個桶子的中心 */
+    const capAt = (k: number, dy = 0): Vec => {
+      const e = S * K ** k
+      return { x: r1(SX + 0.055 * e), y: r1(77 - (0.92 - 0.33) * e + dy) }
+    }
+    const STEP = [0.6, 1.1, 1.6]
     STEP.forEach((at, i) => {
       b.m(
-        { at, actor: 'sn', do: 'scaleTo', amount: r2(K2 ** (1 / 3)), dur: 0.25, ease: 'out' },
-        { at, actor: 'sn', do: 'squash', amount: 0.12, dur: 0.25 },
+        { at, actor: 'sn', do: 'scaleTo', amount: K, dur: 0.12, ease: 'out' },
+        { at, actor: 'sn', do: 'squash', amount: 0.18, dur: 0.22 },
+        // 桶子沒跟著縮：一節一節往下滑，第三下蓋住眼睛
+        { at, actor: 'cap', do: 'moveTo', to: capAt(i + 1, [0.8, 2, 3.4][i]), dur: 0.18, ease: 'in' },
         ...(i === 0
-          ? [{ at, actor: 'pud', do: 'pop', dur: 0.25 }, { at, actor: 'pud', do: 'scaleTo', amount: 0.64, dur: 0 }] as Move[]
-          : [{ at, actor: 'pud', do: 'scaleTo', amount: 1.25, dur: 0.25 }] as Move[]),
+          ? [{ at, actor: 'cap', do: 'pop', dur: 0.01 }, { at, actor: 'cap', do: 'tilt', amount: 12, dur: 0 }, { at: r2(at + 0.2), actor: 'cap', do: 'tilt', amount: 0, dur: 0.2 }, { at, actor: 'pud', do: 'pop', dur: 0.15 }, { at, actor: 'pud', do: 'scaleTo', amount: 0.64, dur: 0 }] as Move[]
+          : [{ at, actor: 'pud', do: 'scaleTo', amount: 1.25, dur: 0.15 }] as Move[]),
       )
-      b.f({ at, kind: 'burst', x: SX, y: 72, emoji: '💧', n: 4, scale: 0.6, dur: 0.45 })
+      b.f({ at, kind: 'burst', x: SX, y: 72, emoji: '💧', n: 4, scale: 0.6, dur: 0.4 })
       b.s(at, 'deflate')
     })
-    b.c(frame(0.8, 1.6, W1C))
-    // 急：左看、右看
+    // 眼睛被桶子蓋住：東倒西歪
     b.m(
-      ss(2.35, 'panic'),
-      { at: 2.35, actor: 'sn', do: 'hop', amount: 3, dur: 0.22 },
-      { at: 2.6, actor: 'sn', do: 'flip' },
-      { at: 2.6, actor: 'sn', do: 'hop', amount: 3, dur: 0.22 },
-      { at: 2.85, actor: 'sn', do: 'flip' },
-      { at: 2.85, actor: 'sn', do: 'hop', amount: 3, dur: 0.22 },
-      { at: 3.1, actor: 'sn', do: 'flip' },
-      { at: 3.1, actor: 'sn', do: 'hop', amount: 3, dur: 0.22 },
+      { at: 1.85, actor: 'sn', do: 'tilt', amount: -10, dur: 0.2 }, { at: 1.85, actor: 'cap', do: 'tilt', amount: -10, dur: 0.2 },
+      { at: 1.85, actor: 'sn', do: 'moveTo', to: { x: SX - 5, y: gy(S) }, dur: 0.2 },
+      { at: 2.05, actor: 'sn', do: 'tilt', amount: 10, dur: 0.2 }, { at: 2.05, actor: 'cap', do: 'tilt', amount: 10, dur: 0.2 },
+      { at: 2.05, actor: 'sn', do: 'moveTo', to: { x: SX + 4, y: gy(S) }, dur: 0.2 },
+      { at: 2.25, actor: 'sn', do: 'tilt', amount: 0, dur: 0.15 }, { at: 2.25, actor: 'cap', do: 'tilt', amount: 0, dur: 0.15 },
+      { at: 2.25, actor: 'sn', do: 'moveTo', to: { x: SX, y: gy(S) }, dur: 0.15 },
     )
-    b.f({ at: 2.4, kind: 'burst', actor: 'sn', emoji: '💦', n: 4, scale: 0.6, dur: 0.5 })
-    b.s(2.35, 'boing')
+    // cap 跟著他左右晃
+    b.m(
+      { at: 1.86, actor: 'cap', do: 'moveTo', to: { x: r1(capAt(3).x - 5), y: capAt(3, 3.4).y }, dur: 0.19 },
+      { at: 2.05, actor: 'cap', do: 'moveTo', to: { x: r1(capAt(3).x + 4), y: capAt(3, 3.4).y }, dur: 0.2 },
+      { at: 2.25, actor: 'cap', do: 'moveTo', to: capAt(3, 3.4), dur: 0.15 },
+    )
+    b.f({ at: 1.9, kind: 'pop', x: SX, y: 46, emoji: '❓', scale: 0.8, dur: 0.45 })
+    b.s(1.85, 'bonk')
+    // 用手把桶子頂起來——啵！桶子縮成剛好戴回去
+    const UP = 2.45
+    b.m(
+      ss(UP, 'holdup'),
+      { at: UP, actor: 'cap', do: 'moveTo', to: capAt(3, -9), dur: 0.2, ease: 'out' },
+      { at: r2(UP + 0.3), actor: 'cap', do: 'moveTo', to: capAt(3), dur: 0.12, ease: 'in' },
+      { at: r2(UP + 0.3), actor: 'cap', do: 'scaleTo', amount: K2, dur: 0.12 },
+      ss(r2(UP + 0.42), 'surprised'),
+      { at: r2(UP + 0.42), actor: 'cap', do: 'vanish', dur: 0.01 },
+      { at: r2(UP + 0.42), actor: 'sn', do: 'hop', amount: 2, dur: 0.2 },
+    )
+    b.f({ at: r2(UP + 0.38), kind: 'burst', x: capAt(3).x, y: capAt(3).y, emoji: '✨', n: 5, scale: 0.6, dur: 0.4 })
+    b.s(r2(UP + 0.3), 'blip')
+    // 鏡頭這時才推近；急得左看、右看
+    b.c(frame(3.0, 0.6, W1C))
+    b.m(
+      ss(3.1, 'panic'),
+      { at: 3.1, actor: 'sn', do: 'hop', amount: 3, dur: 0.2 },
+      { at: 3.3, actor: 'sn', do: 'flip' },
+      { at: 3.3, actor: 'sn', do: 'hop', amount: 3, dur: 0.2 },
+      { at: 3.5, actor: 'sn', do: 'flip' },
+      { at: 3.5, actor: 'sn', do: 'hop', amount: 3, dur: 0.2 },
+      { at: 3.7, actor: 'sn', do: 'flip' },
+      { at: 3.7, actor: 'sn', do: 'hop', amount: 3, dur: 0.2 },
+    )
+    b.f({ at: 3.15, kind: 'burst', actor: 'sn', emoji: '💦', n: 4, scale: 0.6, dur: 0.45 })
+    b.s(3.1, 'boing')
     // 熱得搧風（W1）
-    b.m(ss(3.4, 'hot'))
-    sweaty(b, 3.5, 4.1)
+    b.m(ss(3.95, 'hot'))
+    sweaty(b, 4.0, 4.65)
     b.say(0.4, '雪人好熱，他變小了！')
     return scene({
-      duration: 4.1,
+      duration: 4.65,
       bg: BG,
-      actors: [sun(), { ...PUD, hidden: true }, sn('hot')],
+      actors: [
+        sun(), { ...PUD, hidden: true }, sn('hot'),
+        { id: 'cap', emoji: 'prop:snowy-bucket', ...capAt(0), size: 11, float: true, hidden: true },
+      ],
       ...b.out(),
       camera: [start(WIDE), ...b.out().camera],
     })
@@ -438,7 +485,7 @@ const scenes: Scenes = {
   })(),
 
   // 是河！魚要他的鼻子！——啵！一條河出現在他右邊；他開心地跳進去，撲通！凍成一塊扁扁的浮冰（G 表 floe），涼涼地往右漂；
-  // 一條魚跳起來，一口咬走他的紅蘿蔔鼻子（floe-nonose，大哭）；他撲過去跟魚拉來拉去，搶回來、裝回去；
+  // 一條魚跳起來，一口咬走他的紅蘿蔔鼻子（floe-nonose，大哭）；他撲過去咬住跟魚拔河：魚拖著他整塊浮冰滑過去、他扯回來，再一次，最後魚被甩飛、鼻子啪地彈回臉上；
   // 一個大浪從右邊打過來，把他整塊打回岸上，噗一團煙長回快融化的樣子；河和浪不見了（回到 W1）
   'jump:河': (() => {
     const b = new Bag()
@@ -502,40 +549,54 @@ const scenes: Scenes = {
       { at: 3.4, actor: 'nose', do: 'hop', amount: 3, dur: 0.22 },
     )
     b.f({ at: 3.0, kind: 'burst', actor: 'sn', emoji: '💧', n: 4, scale: 0.55, dur: 0.5 })
-    // 撲過去搶：拉過來、拉過去
-    const F2 = floeAt(122)
-    b.m(
-      { at: 3.6, actor: 'sn', do: 'moveTo', to: F2, dur: 0.2, ease: 'in' },
-      { at: 3.6, actor: 'sn', do: 'hop', amount: 3, dur: 0.2 },
-    )
-    for (const [i, at] of [3.85, 4.1].entries()) {
-      const dx = i % 2 ? 4 : -4
-      b.m(
-        { at, actor: 'sn', do: 'moveTo', to: { x: r1(F2.x + dx), y: F2.y }, dur: 0.2 },
-        { at, actor: 'sn', do: 'tilt', amount: i % 2 ? 8 : -8, dur: 0.22 },
-        { at, actor: 'fish', do: 'moveTo', to: { x: r1(fishFor(M2).x + dx), y: fishFor(M2).y }, dur: 0.2 },
-        { at, actor: 'nose', do: 'moveTo', to: { x: r1(noseFor(M2).x + dx), y: noseFor(M2).y }, dur: 0.2 },
-      )
+    // 撲過去咬住鼻子另一頭，拔河：魚拖著他整塊浮冰往右滑一大段 → 他往回扯、魚被甩回來 → 魚再拖 → 他用力一扯，魚甩飛、鼻子啪地彈回臉上
+    /** 拉著的時候：浮冰在 x，鼻子還在洞前面，魚咬著鼻尖 */
+    const tug = (at: number, x: number, dur: number, ease: 'in' | 'out' | 'inOut' = 'out', arc = 0): Move[] => {
+      const n = noseAt(x)
+      return [
+        { at, actor: 'sn', do: 'moveTo', to: floeAt(x), dur, ease },
+        { at, actor: 'nose', do: 'moveTo', to: noseFor(n), dur, ease, arc },
+        { at, actor: 'fish', do: 'moveTo', to: fishFor(n), dur, ease, arc },
+      ]
     }
-    b.s(3.85, 'tap').s(4.1, 'tap')
-    // 搶回來了！裝回去；魚轉著圈掉回水裡
-    const GOT = 4.35
+    const GRAB = 3.5
+    b.c(frame(3.45, 0.3, { z: 1.8, c: { x: 114, y: 58 } }))
+    b.m(...tug(GRAB, 114, 0.15, 'in'), { at: GRAB, actor: 'sn', do: 'hop', amount: 3, dur: 0.15 })
+    b.f({ at: r2(GRAB + 0.15), kind: 'pop', actor: 'sn', emoji: '❗', scale: 0.7, dur: 0.3 })
+    // 魚拖：整塊浮冰被拖著往右滑
+    b.m(...tug(3.7, 128, 0.3), { at: 3.7, actor: 'sn', do: 'tilt', amount: 12, dur: 0.25 }, { at: 3.7, actor: 'fish', do: 'shake', amount: 0.8, dur: 0.3 })
+    b.f({ at: 3.75, kind: 'burst', x: 123, y: 70, emoji: '💦', n: 4, scale: 0.6, dur: 0.4 })
+    b.s(3.7, 'slide')
+    // 他往回扯，魚被甩回來
+    b.m(...tug(4.05, 105, 0.22, 'out', 6), { at: 4.05, actor: 'sn', do: 'tilt', amount: -14, dur: 0.2 })
+    b.s(4.05, 'whoosh')
+    // 魚再拖
+    b.m(...tug(4.35, 121, 0.28), { at: 4.35, actor: 'sn', do: 'tilt', amount: 12, dur: 0.25 }, { at: 4.35, actor: 'fish', do: 'shake', amount: 0.8, dur: 0.3 })
+    b.f({ at: 4.4, kind: 'burst', x: 117, y: 70, emoji: '💦', n: 4, scale: 0.6, dur: 0.4 })
+    b.s(4.35, 'slide')
+    // 更大力一扯：魚甩飛，鼻子啪地彈回臉上
+    const YANK = 4.7
+    const F2 = floeAt(103)
     const N2 = noseAt(F2.x)
     b.m(
-      { at: GOT, actor: 'nose', do: 'moveTo', to: noseFor(N2), arc: 6, dur: 0.2 },
-      { at: GOT, actor: 'fish', do: 'moveTo', to: { x: 172, y: 76 }, arc: 12, dur: 0.4 },
-      { at: GOT, actor: 'fish', do: 'spin', times: 1, dur: 0.4, pivot: 'center' },
-      { at: r2(GOT + 0.2), actor: 'nose', do: 'vanish', dur: 0.01 },
-      ss(r2(GOT + 0.2), 'floe'),
-      { at: r2(GOT + 0.2), actor: 'sn', do: 'hop', amount: 3, dur: 0.22 },
-      { at: r2(GOT + 0.45), actor: 'fish', do: 'vanish', dur: 0.01 },
+      { at: YANK, actor: 'sn', do: 'moveTo', to: F2, dur: 0.22, ease: 'out' },
+      { at: YANK, actor: 'sn', do: 'tilt', amount: -16, dur: 0.2 },
+      { at: YANK, actor: 'nose', do: 'moveTo', to: noseFor(N2), dur: 0.22, ease: 'out' },
+      { at: YANK, actor: 'fish', do: 'moveTo', to: { x: 92, y: 26 }, arc: 10, dur: 0.4, ease: 'out' },
+      { at: YANK, actor: 'fish', do: 'spin', times: 2, dur: 0.4, pivot: 'center' },
+      { at: r2(YANK + 0.4), actor: 'fish', do: 'moveTo', to: { x: 150, y: 80 }, arc: 14, dur: 0.4, ease: 'in' },
+      { at: r2(YANK + 0.8), actor: 'fish', do: 'vanish', dur: 0.01 },
+      { at: r2(YANK + 0.22), actor: 'nose', do: 'vanish', dur: 0.01 },
+      ss(r2(YANK + 0.22), 'floe'),
+      { at: r2(YANK + 0.22), actor: 'sn', do: 'tilt', amount: 0, dur: 0.15 },
+      { at: r2(YANK + 0.25), actor: 'sn', do: 'hop', amount: 3, dur: 0.22 },
     )
-    b.f({ at: r2(GOT + 0.25), kind: 'burst', actor: 'sn', emoji: '✨', n: 4, scale: 0.6, dur: 0.4 })
-    b.s(GOT, 'boing')
+    b.f({ at: r2(YANK + 0.22), kind: 'burst', x: N2.x, y: N2.y, emoji: '💥', n: 1, scale: 0.5, dur: 0.25 }, { at: r2(YANK + 0.3), kind: 'burst', actor: 'sn', emoji: '✨', n: 4, scale: 0.6, dur: 0.4 })
+    b.s(YANK, 'whoosh').s(r2(YANK + 0.22), 'boing').s(r2(YANK + 0.8), 'splash')
     // 嘩——大浪從右邊打過來，把他打回岸上
-    const WAVE = 4.75
+    const WAVE = 5.25
     const WS = 40
-    b.c(frame(4.7, 0.4, OPT))
+    b.c(frame(5.2, 0.4, OPT))
     b.m(
       { at: WAVE, actor: 'wave', do: 'enter', from: { x: 190, y: gy(WS) }, dur: 0.3, ease: 'out' },
       { at: r2(WAVE + 0.3), actor: 'wave', do: 'moveTo', to: { x: 128, y: gy(WS) }, dur: 0.2, ease: 'in' },
@@ -546,18 +607,18 @@ const scenes: Scenes = {
     b.c({ at: r2(WAVE + 0.35), dur: 0.3, do: 'shake', amount: 0.9 })
     b.s(WAVE, 'rumble').s(r2(WAVE + 0.35), 'splash')
     // 噗一團煙長回快融化的樣子；河和浪不見了（W1）
-    const BACK = 5.55
+    const BACK = 6.05
     poof(b, BACK, { x: SX, y: 62 }, 2.2)
     b.m(
       ss(BACK, 'hot'),
-      { at: 5.4, actor: 'wave', do: 'vanish', dur: 0.3 },
-      { at: 5.55, actor: 'river', do: 'vanish', dur: 0.35 },
+      { at: 5.9, actor: 'wave', do: 'vanish', dur: 0.3 },
+      { at: 6.05, actor: 'river', do: 'vanish', dur: 0.35 },
     )
-    b.c(frame(5.45, 0.5, W1C))
-    sweaty(b, 5.8, 6.3)
+    b.c(frame(5.95, 0.5, W1C))
+    sweaty(b, 6.3, 6.8)
     b.say(1.6, '是河！魚要他的鼻子！')
     return scene({
-      duration: 6.3,
+      duration: 6.8,
       bg: BG,
       actors: [
         sun(), PUD,
@@ -571,58 +632,82 @@ const scenes: Scenes = {
       camera: [start(W1C), ...b.out().camera],
     })
   })(),
-  // 大家來了，給他好多雪！——小豬從左邊、楊捷睿從右邊，一人舉著一顆雪球跑過來；雪人左看、右看，開心得跳了兩下，
-  // 兩個人把雪球舉高、往後仰準備丟，雪人張開雙手閉上眼睛等著（W2）
+  // 大家來了，給他好多雪！——小豬從左邊、楊捷睿從右邊，一人捧著一顆雪球跑過來；雪人左看、右看；
+  // 小豬衝上來把雪球啪地拍在他身上（雪花噴一下，他抖一抖、好涼好高興），楊捷睿也衝上來拍一下，他涼到轉一圈；
+  // 兩個人跑回原位，手上又各變出一顆大雪球舉高，雪人張開雙手閉上眼睛等著（W2）
   help: (() => {
     const b = new Bag()
-    const ARRIVE = 1.25
+    /** 捧著的雪球（hold 的手在胸前） */
+    const HAND_Y = r1(77 - 0.37 * eff(FS))
+    const handOf = (x: number, k: number): Vec => ({ x: r1(x + 0.3 * eff(FS) * k), y: HAND_Y })
+    // 跑進來
     b.m(
-      { at: 0.2, actor: 'pig', do: 'enter', from: { x: -16, y: FG }, dur: 1.05, ease: 'out' },
-      { at: 0.2, actor: 'pb', do: 'enter', from: { x: -16, y: held(PX).y }, dur: 1.05, ease: 'out' },
-      { at: 0.3, actor: 'yang', do: 'enter', from: { x: 176, y: FG }, dur: 0.95, ease: 'out' },
-      { at: 0.3, actor: 'yb', do: 'enter', from: { x: 176, y: held(YX).y }, dur: 0.95, ease: 'out' },
+      ps(0, 'dash'), ys(0, 'dash'),
+      { at: 0.15, actor: 'pig', do: 'enter', from: { x: -16, y: FG }, dur: 0.6, ease: 'out' },
+      { at: 0.15, actor: 'pb', do: 'enter', from: handOf(-16, 1), dur: 0.6, ease: 'out' },
+      { at: 0.25, actor: 'yang', do: 'enter', from: { x: 176, y: FG }, dur: 0.6, ease: 'out' },
+      { at: 0.25, actor: 'yb', do: 'enter', from: handOf(176, -1), dur: 0.6, ease: 'out' },
+      ps(0.75, 'hold'), ys(0.85, 'hold'),
     )
-    b.c(frame(0.2, 0.9, W2C))
+    b.c(frame(0.15, 0.6, W2C))
     // 雪人左看（小豬）、右看（楊捷睿）
-    b.m(ss(0.35, 'surprised'), { at: 0.35, actor: 'sn', do: 'hop', amount: 2, dur: 0.2 }, { at: 0.85, actor: 'sn', do: 'flip' }, { at: 0.85, actor: 'sn', do: 'hop', amount: 2, dur: 0.2 })
+    b.m(ss(0.35, 'surprised'), { at: 0.35, actor: 'sn', do: 'hop', amount: 2, dur: 0.2 }, { at: 0.8, actor: 'sn', do: 'flip' }, { at: 0.8, actor: 'sn', do: 'hop', amount: 2, dur: 0.2 })
     b.f({ at: 0.4, kind: 'pop', actor: 'sn', emoji: '❗', scale: 0.8, dur: 0.35 })
-    // 舉著雪球蹦一下：給你！
-    for (const id of ['pig', 'pb', 'yang', 'yb']) b.m({ at: r2(ARRIVE + 0.1), actor: id, do: 'hop', amount: 3, dur: 0.25 })
-    b.s(r2(ARRIVE + 0.1), 'boing')
-    // 開心得跳兩下
-    b.m(
-      ss(1.45, 'happy'),
-      { at: 1.45, actor: 'sn', do: 'hop', amount: 5, dur: 0.3 },
-      { at: 1.85, actor: 'sn', do: 'flip' },
-      { at: 1.85, actor: 'sn', do: 'hop', amount: 5, dur: 0.3 },
-    )
-    b.f({ at: 1.5, kind: 'burst', actor: 'sn', emoji: '✨', n: 6, scale: 0.8, dur: 0.6 }, { at: 1.9, kind: 'burst', actor: 'sn', emoji: '❄️', n: 5, scale: 0.7, dur: 0.6 })
-    // 開心得轉一圈
-    b.m({ at: 2.3, actor: 'sn', do: 'rotateTo', amount: 360, dur: 0.45, pivot: 'center' }, { at: 2.3, actor: 'sn', do: 'hop', amount: 6, dur: 0.45 })
-    b.s(2.3, 'whoosh')
-    // 舉高、往後仰準備丟（往後仰再回來）
-    for (const [id, ball, k] of [['pig', 'pb', 1], ['yang', 'yb', -1]] as const) {
-      const home = held(id === 'pig' ? PX : YX)
+    /** 衝上來把雪球拍在他身上，再跑回去：k 是方向（小豬 1 往右、楊捷睿 -1 往左） */
+    const pat = (at: number, id: 'pig' | 'yang', ball: string, home: number, k: 1 | -1) => {
+      const near = r1(SX - 19 * k)
+      const swap = id === 'pig' ? ps : ys
+      const hit: Vec = { x: r1(SX - 8 * k), y: 62 }
       b.m(
-        { at: 2.55, actor: id, do: 'squash', amount: -0.12, dur: 0.3 },
-        { at: 2.55, actor: id, do: 'tilt', amount: -12 * k, dur: 0.3 },
-        { at: 2.55, actor: ball, do: 'moveTo', to: { x: r1(home.x - 5 * k), y: r1(home.y + 1) }, dur: 0.3 },
-        { at: 3.0, actor: id, do: 'tilt', amount: 0, dur: 0.25 },
-        { at: 3.0, actor: ball, do: 'moveTo', to: home, dur: 0.25 },
+        swap(at, 'dash'),
+        { at, actor: id, do: 'moveTo', to: { x: near, y: FG }, dur: 0.25, ease: 'in' },
+        { at, actor: ball, do: 'moveTo', to: handOf(near, k), dur: 0.25, ease: 'in' },
+        swap(r2(at + 0.25), 'push'),
+        { at: r2(at + 0.25), actor: ball, do: 'moveTo', to: hit, dur: 0.1 },
+        { at: r2(at + 0.35), actor: ball, do: 'squash', amount: 0.5, dur: 0.12 },
+        { at: r2(at + 0.4), actor: ball, do: 'vanish', dur: 0.08 },
+        { at: r2(at + 0.35), actor: 'sn', do: 'shake', amount: 0.8, dur: 0.3 },
+        { at: r2(at + 0.35), actor: 'sn', do: 'squash', amount: 0.1, dur: 0.2 },
+        swap(r2(at + 0.55), 'happy'),
+        { at: r2(at + 0.55), actor: id, do: 'moveTo', to: { x: home, y: FG }, arc: 5, dur: 0.3 },
       )
+      b.f(
+        { at: r2(at + 0.35), kind: 'burst', x: hit.x, y: hit.y, emoji: '❄️', n: 7, scale: 0.8, dur: 0.5 },
+        { at: r2(at + 0.35), kind: 'puff', x: hit.x, y: hit.y, dur: 0.35 },
+      )
+      b.s(r2(at + 0.35), 'plop')
     }
+    // 小豬拍一下：好涼！
+    pat(1.15, 'pig', 'pb', PX, 1)
+    b.m(ss(1.7, 'happy'), { at: 1.7, actor: 'sn', do: 'hop', amount: 4, dur: 0.25 }, { at: 1.75, actor: 'sn', do: 'flip' })
+    // 楊捷睿拍一下：涼到轉一圈
+    pat(1.85, 'yang', 'yb', YX, -1)
+    b.m({ at: 2.35, actor: 'sn', do: 'rotateTo', amount: 360, dur: 0.4, pivot: 'center' }, { at: 2.35, actor: 'sn', do: 'hop', amount: 6, dur: 0.4 })
+    b.f({ at: 2.4, kind: 'burst', actor: 'sn', emoji: '✨', n: 6, scale: 0.8, dur: 0.5 })
+    b.s(2.35, 'whoosh')
+    // 跑回原位，手上又各變出一顆大雪球舉高
+    for (const [id, ball, x, at] of [['pig', 'pb', PX, 2.5], ['yang', 'yb', YX, 2.6]] as const) {
+      b.m(
+        (id === 'pig' ? ps : ys)(at, 'lift'),
+        { at, actor: ball, do: 'moveTo', to: held(x), dur: 0.01 },
+        { at: r2(at + 0.01), actor: ball, do: 'pop', dur: 0.25 },
+        { at, actor: id, do: 'hop', amount: 3, dur: 0.25 },
+      )
+      b.f({ at: r2(at + 0.05), kind: 'burst', x, y: held(x).y, emoji: '✨', n: 4, scale: 0.6, dur: 0.4 })
+    }
+    b.s(2.5, 'boing')
     // 雪人張開雙手、閉上眼睛等著（W2）
-    b.m(ss(3.05, 'chill'), { at: 3.05, actor: 'sn', do: 'hop', amount: 2, dur: 0.22 })
-    b.f({ at: 3.1, kind: 'burst', actor: 'sn', emoji: '💕', n: 3, scale: 0.55, dur: 0.5 })
-    b.say(0.85, '大家來了，給他好多雪！')
+    b.m(ss(2.95, 'chill'), { at: 2.95, actor: 'sn', do: 'hop', amount: 2, dur: 0.22 })
+    b.f({ at: 3.0, kind: 'burst', actor: 'sn', emoji: '💕', n: 3, scale: 0.55, dur: 0.5 })
+    b.say(0.6, '大家來了，給他好多雪！')
     return scene({
-      duration: 3.8,
+      duration: 3.65,
       bg: BG,
       actors: [
         sun('hot', { hidden: true }),
         pig('lift', { hidden: true }), yang('lift', { hidden: true }),
         sn('show'),
-        ball('pb', held(PX), { hidden: true }), ball('yb', held(YX), { hidden: true }),
+        ball('pb', handOf(PX, 1), { hidden: true }), ball('yb', handOf(YX, -1), { hidden: true }),
       ],
       ...b.out(),
       camera: [start(WIDE), ...b.out().camera],
