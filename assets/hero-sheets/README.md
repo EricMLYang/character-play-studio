@@ -60,7 +60,7 @@ G 表（2026-11-15 補，**只有狗狗警長有**，給「老」用；用 `npm 
 | 天馬 | `pegasus-*.png`（A～C，加一張 G 表「吃」，**四隻腳**） | 見下面「天馬」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 大力士 | `strongman-*.png`（A～C，加一張 G 表「開門」） | 見下面「大力士」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 小偷 | `burglar-*.png`（A～C、G） | 見下面「小偷」一節（`.cut.json` 的 `look`） | C 表九格都是招牌、都背著布袋（見下面） | |
-| 雪人 | `snowy-*.png`（只有 A～C，**沒有腳**，A、B 表另有清單） | 見下面「雪人」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
+| 雪人 | `snowy-*.png`（A～C 與 G，**沒有腳**，A、B、G 表另有清單） | 見下面「雪人」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 海龍王 | `dragonking-*.png`（只有 A～C，**洋紅底**） | 見下面「海龍王」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 忍者 | `shinobi-*.png`（只有 A～C） | 見下面「忍者」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 
@@ -253,8 +253,14 @@ id 是 `snowy`——**不要用 `snowman`**：那是 2026-11-24 拿掉的「雪�
 - **`refFill` 0.97**：`blow`（冷風很寬）、`steam`（桶子浮在頭上）照身高撐滿會被另外縮成 0.98、0.97 倍，改成 27 張全用同一個係數。size 38 時站姿高約 33.5，腳底（雪球底）在圖的 v 0.96。
 - 桶子飛走：`steam` 的桶子浮在圖的 u 0.5、v 0.05 附近，接 `melt`／`puddle` 時頭上沒有桶子——飛走的桶子用道具圖 `prop:snowy-bucket` 從那一點往上拋（`src/names/scenes/snowy.ts` 的 `POP`）。
   `puddle` 要「水流過去」就 `stretchTo` 1.35 加往旁邊 `moveTo`，換回站姿時記得 `stretchTo` 回 1/1.35。
-- **D、E、F 表還沒生**：共用的姿勢裡缺的 32 個在 `.cut.json` 的 `fallback` 先借最接近的一張（sleep／yawn／doze 借 chill、cold／sour／hold 借 scared、spicy／tired 借 hot、flee／duck 借 panic、dash／kick 借 walk、full 借 smug⋯），劇本指到不會壞，但那幾個姿勢演不出來。
+- **D、E、F 表還沒生**：共用的姿勢裡缺的 31 個（G 表補了 hug）在 `.cut.json` 的 `fallback` 先借最接近的一張（sleep／yawn／doze 借 chill、cold／sour／hold 借 scared、spicy／tired 借 hot、flee／duck 借 panic、dash／kick 借 walk、full 借 smug⋯），劇本指到不會壞，但那幾個姿勢演不出來。
 - 單獨的紅鐵桶、紅蘿蔔鼻子、一隻手套是道具圖（props-54，`--ref` 附這張 C 表，跟他身上的是同一個）：`snowy-bucket`、`carrot-nose`、`mitten`。
+- **G 表「熱」**（2026-12-05，故事屋「雪人好熱」用；`scripts/sheets/snowy-G.txt`，`npm run sheet:gen -- hero snowy G scripts/sheets/snowy-G.txt`，一次就過）：
+  `headonly`（化到只剩一顆頭、含淚大叫）、`floe`（凍成一塊扁扁的浮冰，臉在冰塊正面、桶子歪在頂上）、`floe-nonose`（同一塊浮冰、鼻子被咬走只剩小洞，大哭）、
+  `short`（身體不見了，只剩一顆矮矮的雪球，圍巾、手套還在）、`short-dizzy`（同一顆滾到頭暈）、`lookdown`（從高處往下看、手張開保持平衡）、
+  `holdup`（一手高舉握拳、手裡是空的，傘另外疊 `prop:umbrella`；拳頭約在圖的 u 0.25、v 0.24）、`hug`（雙手往前圍成圓圈抱東西；原本借 `fallback`，現在是真的）、`cough`（被煙嗆到咳嗽）。
+  `headonly` 那顆頭畫得比站姿的頭大約 1.3 倍，要接成「同一顆頭」縮成 0.78 倍；`short` 也比原本的頭大，縮成 0.7 倍才比朋友矮。
+  浮冰兩張的紅蘿蔔鼻尖在圖的 u 0.234、v 0.77（翻面時鏡射），換成 `floe-nonose` 時在那一點 `pop` 一根 `prop:carrot-nose` 就接得上。
 
 ### 海龍王（2026-12-04 加，主角館的公版人物）
 

@@ -46,6 +46,20 @@
         "puddle",
         "show"
       ]
+    },
+    "G": {
+      "file": "snowy-G.png",
+      "poses": [
+        "headonly",
+        "floe",
+        "floe-nonose",
+        "short",
+        "short-dizzy",
+        "lookdown",
+        "holdup",
+        "hug",
+        "cough"
+      ]
     }
   },
   "alias": {
@@ -64,7 +78,6 @@
     "pull": "reach",
     "lift": "happy",
     "jump": "happy",
-    "hug": "happy",
     "peek": "sneak",
     "flee": "panic",
     "sour": "scared",

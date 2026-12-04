@@ -79,8 +79,11 @@ const BUILT_IN: Record<string, string[]> = {
   // A、B 表跟大家同一套（清單改寫成沒有腳的版本：walk 是底下的雪球往前蹭、flat 是兩顆雪球壓成扁餅），C 表九格全是他的招牌（hot 熱到冒汗搧風（同共用的 hot）、
   // inhale 深吸一大口氣脹一圈、blow 往左吹出一道白色冷風（同共用的 blow，冷風畫在圖上）、chill 閉眼張手享受冷風、panic 抱著桶子尖叫、
   // steam 熱到像水壺（桶子被蒸氣頂起來）、melt 融掉一半（頭上沒有桶子）、puddle 融成一攤水（臉和鼻子、圍巾、手套漂在水上，沒有桶子）、show 比讚眨眼亮相）；
+  // 另有 G 表「熱」（2026-12-05，故事屋「雪人好熱」）：headonly 只剩一顆頭（頂著桶子、含淚大叫、下緣滴水）、floe 凍成一塊扁扁的浮冰（臉在冰塊正面）、
+  // floe-nonose 同一塊浮冰、鼻子被咬走大哭、short 只剩一顆矮矮圓圓的雪球、short-dizzy 同一顆滾到頭暈、lookdown 在高處往下看（張手保持平衡）、
+  // holdup 一手高舉握拳（撐傘，傘另外放）、hug 張開雙手往前抱、cough 被煙嗆到咳嗽；
   // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（snowy.cut.json 的 fallback）
-  snowy: ['angry', 'back', 'blow', 'bow', 'chill', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'inhale', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'melt', 'panic', 'peek', 'point', 'ponder', 'puddle', 'pull', 'push', 'reach', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'steam', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
+  snowy: ['angry', 'back', 'blow', 'bow', 'chill', 'cold', 'cough', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'floe', 'floe-nonose', 'full', 'giggle', 'happy', 'headonly', 'hold', 'holdup', 'hot', 'hug', 'hungry', 'idle', 'inhale', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'lookdown', 'melt', 'panic', 'peek', 'point', 'ponder', 'puddle', 'pull', 'push', 'reach', 'scared', 'short', 'short-dizzy', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'steam', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
   // 雷公（2026-11-30，主角館的公版人物）：A、B 表跟大家同一套，C 表九格全是他的招牌（windup 舉槌、bang 敲鼓、huh 敲完愣住、frenzy 亂敲、
   // ouch 屁股被電、zapped 被劈焦、cover 摀耳朵怕雷、fly 拍翅膀飛、show 得意亮相）；
   // G 表「打東西」（2026-12-01，故事屋「雷公打雷」）：smash 往前下方敲、recoil 被彈回來、wool 裹著羊毛、slump 累癱、hotbutt 屁股著火、blown 被吹飛、soaked 濕透、bump 頭上腫包、drink 仰頭喝雨水；H 表「電太多了」（2026-12-01，故事屋「電太多了」）：send 鼓槌往前伸直送電、bitter 苦到皺臉吐舌、shy 捧臉害羞、oops 抓頭傻笑露牙、cuddle 雙手在胸前抱東西、ride 坐著被載走、dance 單腳跳舞、crackle 全身冒電毛炸開、clap 拍手；I 表「睡覺與打拍子」（2026-12-01，故事屋「一打雷就想跳」）：sleep 坐著睡冒鼻涕泡、snore 坐著仰頭打呼、doze 站著打瞌睡、yawn 打哈欠、tired 黑眼圈累壞、tap 一根手指輕輕點、jump 跳在半空、blur 手快到變成一團旋風、wave 揮手掰掰；D、E、F 表還沒生，那些共用姿勢先借最接近的一張（thunder.cut.json 的 fallback）
