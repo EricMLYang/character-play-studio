@@ -68,6 +68,11 @@ const BUILT_IN: Record<string, string[]> = {
   robot: ['broken', 'dizzy', 'fly', 'happy', 'idle', 'surprised'],
   shark: ['chomp', 'dizzy', 'happy', 'idle', 'spin', 'surprised'],
   sheriff: ['angry', 'back', 'blow', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'old1', 'old2', 'old3', 'oldHuh', 'oldLaugh', 'oldPoint', 'oldShock', 'oldSleep', 'oldWalk', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'run', 'salute', 'scared', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'whistle', 'yawn'],
+  // 忍者（2026-12-04，主角館的通用詞）：Q 版小男生忍者，正圓的包子臉露在葡萄紫頭巾外面（前緣一撮咖啡色瀏海、細短的咖啡色小眉毛、左臉頰叉字形 OK 繃），葡萄紫忍者服、寬寬的亮黃色長圍巾、米色分趾襪配草鞋。
+  // A、B 表跟大家同一套（空手、背上沒有東西），C 表九格全是他的招牌（land 帥氣落地單膝跪、sign 結手印、power 漲紅臉用盡全力結手印、
+  // log／ball／bone 變成木頭／紅白皮球／超大骨頭（只露出他的臉和黃圍巾）、slobber 被舔得全身口水、dash 忍者跑（同共用的 dash）、show 金雞獨立比 V 亮相）；
+  // D、E、F 表還沒生，那些共用姿勢先借 A、B 表最接近的一張（shinobi.cut.json 的 fallback；不借 C 表，共用姿勢才不會冒出木頭、皮球）。跟舊主角 ninja、小老鼠 mouse 是不同角色
+  shinobi: ['angry', 'back', 'ball', 'blow', 'bone', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'land', 'laugh', 'lift', 'listen', 'log', 'peek', 'point', 'ponder', 'power', 'pull', 'push', 'reach', 'scared', 'show', 'sign', 'sleep', 'slip', 'slobber', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
   // 雪人（2026-12-04，主角館的通用詞）：兩顆雪球疊成的 Q 版雪人，紅色小鐵桶當帽子、天藍白條紋圍巾、樹枝手戴橘紅連指手套、紅蘿蔔鼻子，沒有腳。
   // A、B 表跟大家同一套（清單改寫成沒有腳的版本：walk 是底下的雪球往前蹭、flat 是兩顆雪球壓成扁餅），C 表九格全是他的招牌（hot 熱到冒汗搧風（同共用的 hot）、
   // inhale 深吸一大口氣脹一圈、blow 往左吹出一道白色冷風（同共用的 blow，冷風畫在圖上）、chill 閉眼張手享受冷風、panic 抱著桶子尖叫、

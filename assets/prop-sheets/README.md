@@ -57,6 +57,7 @@
 | props-53 | `cage` 吊起來用的大鐵籠（鳥籠形、圓頂吊環、底部開口） | `fish` 銀藍色的魚（頭朝左） | `fish-crate` 裝滿魚的淺木箱 | `sack-empty` 小偷的芥末黃補丁布袋，空的攤在地上 | `sack` 同一個布袋裝得鼓鼓的 | `sack-huge` 同一個裝到快撐破 | `sack-leak` 同一個底部破洞，露出魚尾巴和紅白襪子 | `trash-can` 銀灰色金屬垃圾桶（蓋著） | `fish-bone` 吃剩的魚骨頭 |
 | props-54 | `bonfire` 熊熊燃燒的大營火（石頭圈、木柴堆成小山、火焰很高） | `bonfire-out` 同一堆被水澆熄（黑木柴、石頭圈裡一攤水、冒一大團白蒸氣） | `log` 一根木柴（橫放） | `log-bundle` 一大捆木柴（麻繩綁、橫放） | `snowy-bucket` 雪人頭上的紅色小鐵桶（倒扣） | `carrot-nose` 雪人的紅蘿蔔鼻子（尖端朝左） | `mitten` 雪人的橘紅連指手套（一隻） | `snow-pile` 一堆雪（寬扁） | `cocoa` 一杯熱可可（棉花糖、冒熱氣） |
 | props-55 | `shrimp-guard` 蝦兵（橘紅色 Q 版小蝦、紅纓銀頭盔、小長槍）用尾巴站好敬禮 | `shrimp-guard-scared` 同一隻嚇到跳起來 | `shrimp-guard-giggle` 同一隻摀嘴偷笑 | `crab-guard` 蟹兵（深橘紅圓殼、同樣的頭盔和小長槍）立正敬禮 | `crab-guard-scared` 同一隻兩螯高舉嚇壞了 | `crab-guard-giggle` 同一隻摀嘴偷笑 | `dk-wave` 一道大海浪（深藍到青藍、白浪花，浪頭朝右） | `dk-crown` 海龍王的金冠（鑲白色大珍珠） | `splash` 一大朵濺起的水花（皇冠形，底部平） |
+| props-56 | `puppy-bow` 照 props-45 的小狗前腳趴低、屁股翹高「來玩嘛」 | `puppy-drool` 同一隻坐著眼睛變星星、流口水 | `puppy-run` 同一隻往左全速開心跑（嘴裡空的） | `puppy-shock` 同一隻四腳離地嚇一跳 | `bamboo-fence` 一段竹籬笆（寬扁） | `fence-gate` 同一款竹籬笆的兩扇小門（關著） | `practice-post` 插著兩支手裏劍的練習木樁 | `dog-bowl` 淺藍色狗碗（裝滿飼料） | `scroll` 綁紅繩的大卷軸（橫放） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -558,4 +559,11 @@ props-55 要注意（九格清單在 `scripts/sheets/props-55.txt`，2026-12-04 
 - `dk-wave` 浪頭朝右（從角色背後往右撲過來，不用 flip），寬撐滿、高 0.77 × size；size 74 時浪頭蓋得到 size 22 的兩個兵頭上。要「浪退回去」用 `moveTo` 往左下滑出去比 `scaleTo` 縮小清楚（縮小在 0.25 秒一格的總覽上一閃就沒了）。
 - `dk-crown` 原圖只有 283 像素寬，放大 1.7 倍有點軟；劇本裡 size 8.5 上下（跟 size 40 的龍王頭上的一樣大），看不出來。
 - `splash` 寬扁（內容 v 0.354～0.961），浪打下來那一刻 `pop` 在兩個兵腳邊。
+
+props-56 要注意（九格清單在 `scripts/sheets/props-56.txt`，2026-12-04 給主角館「忍者」；`--ref assets/prop-sheets/props-45.png` 附小狗那張，一次就過）：
+- 小狗四張用 `together` 綁成一組。跟 props-45 的 `puppy` 五張不是同一組，但兩張表的小狗畫得一樣大，切出來只差約 3%（props-56 小一點），同 size 直接 swap 看不出來。都朝左、是**道具**（不踩步伐、不做小動作）：小跑步、搖尾巴自己寫（`src/names/scenes/shinobi.ts` 的 `trot`、`wag`）。
+- `puppy-bow` 翻面朝右時嘴巴約在 x + 0.22 × size（照放大後的 size）、y + 0.27 × size：咬住東西一頭往後扯就用它，小狗畫在被咬的東西**前面**一層。
+- `puppy-run` 嘴巴張開、嘴裡空的（u 0.21、v 0.64），要叼東西另外放。
+- `bamboo-fence`、`fence-gate` 寬撐滿、底部平，size 42 時高約 26～28；一排三段 x 間隔 39 接得起來。當背景時 `tint` `saturate(0.6) brightness(1.06)` 退後一點，前面奶油白的小狗、紫色的忍者才跳得出來。
+- `dog-bowl`、`scroll` 這次沒用到（狗碗會擋到落地的腳，拿掉了），備著給故事屋。
 

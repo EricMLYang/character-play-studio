@@ -1,0 +1,7 @@
+{
+  "about": "第五十六張道具表（2026-12-04，Codex 生圖，洋紅底 3×3，--ref 附 props-45 讓小狗跟 puppy 是同一隻）：主角館「忍者」（hero:shinobi）用的——同一隻奶油白小狗寶寶四張新姿勢（前腳趴低屁股翹高「來玩嘛」、坐著眼睛變星星流口水、往左全速開心跑（嘴裡空的）、四腳離地嚇一跳；四張同一個比例，都朝左）、一段竹籬笆、同一款竹籬笆的兩扇小門、插著兩支手裏劍的練習木樁、淺藍色狗碗（裝滿飼料）、一個綁紅繩的大卷軸。清單在 scripts/sheets/props-56.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-56.png",
+  "key": "#FF00FF",
+  "props": ["puppy-bow", "puppy-drool", "puppy-run", "puppy-shock", "bamboo-fence", "fence-gate", "practice-post", "dog-bowl", "scroll"],
+  "together": [["puppy-bow", "puppy-drool", "puppy-run", "puppy-shock"]]
+}
