@@ -6,10 +6,10 @@ import type { Scenes } from './index'
 // 忍者最會忍：忍者（hero:shinobi）的第一本故事。演「忍」字面上的意思：忍住。白天暖黃的竹籬笆院子（紫色的他、奶油白的小狗都跳得出來，
 // 「變黑」那段黑影襯在亮亮的院子裡才看得見），看門的小狗汪汪在他腳邊睡午覺，他站成一尊石像不走、不說話，免得把汪汪吵醒。
 // 忍者說，我最會忍：他空翻跳進院子帥氣落地，拍胸口得意、金雞獨立亮相；汪汪打呼，他趕快比「噓」。
-// 汪汪睡了：他深吸一口氣、全身一挺，變成石像（G 表 still）；汪汪一吸一吐、冒 Zzz，鏡頭慢慢推近（W1）。
+// 汪汪睡了：他深吸一口氣、全身一挺，變成石像（G 表 still）；蝴蝶停在他頭上、汪汪翻身滾到他腳邊，他一下鬥雞眼、一下嚇僵，都忍回石像（W1）。
 // ＿來了（全部都要；三種忍法：蜘蛛是癢、蛙是壓、恐龍是怕；每段都有憋到臉紅發抖的 strain，東西走了再站回石像）：
 //   蜘：小蜘蛛吊著一條絲垂下來，停在他鼻尖上，八隻腳一直搔（spider-tickle），他鬥雞眼（itchy）、憋紅臉、頭往後仰「啊……」又忍住；蜘蛛玩夠了咻地爬回去。
-//   蛙：一隻、兩隻、三隻蛙跳上他的頭疊成蛙塔，他被壓得越來越矮（stretchTo）、憋紅臉腿一直抖，蛙塔左搖右晃；最上面那隻眨眼，三隻一隻一隻跳走，他彈回原來的高度。
+//   蛙：一隻、兩隻、三隻蛙跳上他的頭疊成蛙塔，他被壓得越來越矮（stretchTo）、憋紅臉腿一直抖，蛙塔整疊往左歪、往右歪（他跟著斜過去），三隻一起跳一下把他壓到蹲下去；最上面那隻眨眼，三隻一隻一隻跳走，他彈回原來的高度。
 //   恐：咚、咚、咚，一隻大暴龍走來，他嚇得瀏海豎起來（frozen）；暴龍彎下大頭聞他、張開大嘴流口水，他憋紅臉忍住不叫；
 //     再聞一下——臭！（他嚇出一身汗）暴龍吐舌頭、小短手摸不到鼻子，掉頭咚咚走掉。
 // 他不能忍了：蜘蛛、蛙、暴龍一起回來，他憋到臉紅、頭往後仰——哈啾！一個超大的噴嚏把蜘蛛、蛙、暴龍全噴飛，口水噴到汪汪臉上；
@@ -17,8 +17,8 @@ import type { Scenes } from './index'
 // 忍者變＿了（都可以，三個結局都收在 E：他變回來坐在地上頭暈，汪汪坐在旁邊搖尾巴）：
 //   豹：砰！變成戴著頭巾的小豹，吼！想把汪汪嚇回去睡——汪汪眼睛變星星、趴低「來玩嘛」，一撲把小豹撲倒、站起來舔個不停；砰！變回來全身口水，一屁股坐下頭暈。
 //   星：砰！變成一顆星星，咻地飛上天掛在那裡，哭著下不來；汪汪對著天上汪汪叫、跳；星星掉下來，咚！變回來坐在地上頭暈。
-//   黑：砰！變成一大塊黑影，只剩兩顆白眼睛和黃圍巾；汪汪聞著地慢慢靠過來，盯著那兩顆眼睛歪頭，眼睛往旁邊一瞄，汪汪嚇得跳起來；
-//     汪汪再湊過去舔——好癢，他抖到忍不住，砰！變回來笑倒在地上頭暈。
+//   黑：砰！變成一大塊黑影，只剩兩顆白眼睛和黃圍巾；一二三木頭人：汪汪轉頭他就踮腳溜兩步，汪汪一回頭他就定住，兩次；
+//     汪汪湊到他臉前面只看見兩顆眼睛眨呀眨，站起來舔下去——好癢，他抖到忍不住，砰！變回來笑倒在地上頭暈。
 // 回馬槍（汪汪在他腿上睡了！他真的不能走了！）：汪汪打一個大哈欠，爬到他腿上捲成一團睡著；他想偷偷站起來，汪汪哼一聲，他趕快坐好；
 //   小蜘蛛又垂下來，停在他鼻子上。
 // 聲音：落地 plop、噓 blip、蜘蛛 whoosh／blip、蛙 boing／plop、暴龍腳步 bonk＋rumble、聞 gulp、臭 deflate、噴嚏 achoo、汪 hic、變身 poof、
@@ -168,6 +168,10 @@ const HEAD_X = onNi(0.45, 0).x
 const stackAt = (i: number, k: number, dx = 0): Vec => frogAt(r1(HEAD_X + dx * (i + 1)), r1(headTop(k) + 1.5 - i * (FH - 1.5)))
 const frog = (id: string): Actor => ({ id, emoji: 'prop:frog', x: 176, y: gy(FS), size: FS, float: true, hidden: true })
 
+// —— 蝴蝶（props 的 butterfly，正面張開翅膀；內容底在 v 0.92）：nap 那段停在他頭上
+const BS = 10
+const BE = eff(BS)
+
 // —— 暴龍（props-60）：從右邊走來
 const TS = 62
 const TX = 126
@@ -234,32 +238,56 @@ const scenes: Scenes = {
     })
   })(),
 
-  // 汪汪睡了。他不走，也不說話！——汪汪一吸一吐、冒 Zzz；他深吸一口氣（拉高）、全身一挺，變成石像（still），
-  // 頭上冒一顆小星星；汪汪睡夢中搖尾巴、翻身，他眼睛都不眨；鏡頭慢慢推近（W1）
+  // 汪汪睡了。他不走，也不說話！——他深吸一口氣（拉高）、全身一挺，變成石像（still）；接著一件一件小事來考他：
+  // 一隻蝴蝶飛來停在他頭上拍翅膀，他鬥雞眼（itchy）抖一下又忍回石像；汪汪睡夢中翻身、一路滾到他腳邊，腳掌搭到他腳上，
+  // 他嚇一跳（frozen）冒一滴汗又忍回去；汪汪翻回去睡，他偷偷得意一下（smug），一挺把蝴蝶嚇飛，趕快站好（W1）
   nap: (() => {
     const b = new Bag()
     new Dog(b, 'puppy-sleep')
-    snore(b, 0.0, 4.0)
+    snore(b, 0.0, 2.2)
     // 深吸一口氣
-    b.m(ns(0.35, 'smug'), { at: 0.35, actor: 'ni', do: 'squash', amount: -0.12, dur: 0.45 })
-    b.s(0.35, 'gulp')
+    b.m(ns(0.25, 'smug'), { at: 0.25, actor: 'ni', do: 'squash', amount: -0.12, dur: 0.4 })
+    b.s(0.25, 'gulp')
     // 一挺：石像
-    const STILL = 0.9
+    const STILL = 0.7
     b.m(ns(STILL, 'still'), { at: STILL, actor: 'ni', do: 'squash', amount: 0.1, dur: 0.18 })
-    b.f({ at: r2(STILL + 0.05), kind: 'burst', actor: 'ni', emoji: '✨', n: 5, dy: -4, scale: 0.7, dur: 0.5 })
+    b.f({ at: r2(STILL + 0.05), kind: 'burst', actor: 'ni', emoji: '✨', n: 5, dy: -4, scale: 0.7, dur: 0.45 })
     b.s(STILL, 'clink')
-    // 汪汪睡夢中搖尾巴、翻身
-    wag(b, 1.6, 2.3, 4)
-    b.m({ at: 2.7, actor: 'dog', do: 'hop', amount: 1.5, dur: 0.2 }, { at: 2.7, actor: 'dog', do: 'flip' }, { at: 3.2, actor: 'dog', do: 'flip' }, { at: 3.2, actor: 'dog', do: 'hop', amount: 1.5, dur: 0.2 })
-    // 他：眼睛都不眨，只有圍巾被風吹一下、頭上冒一個驕傲的小星星
-    b.f({ at: 2.1, kind: 'pop', actor: 'ni', emoji: '⭐', scale: 0.7, dur: 0.5 })
-    b.c(frame(0.2, 3.4, { z: 1.55, c: { x: 82, y: 54 } }))
-    b.c(frame(3.55, 0.4, CAM))
+    // 蝴蝶從左上飛來，停在他頭上，一直拍翅膀
+    const ON = { x: r1(HEAD_X + 1), y: r1(headTop(1) - 0.42 * BE + 1.5) }
+    b.m({ at: 0.85, actor: 'bf', do: 'enter', from: { x: 40, y: 8 }, arc: 8, dur: 0.55, ease: 'out' })
+    for (let at = 0.85, i = 0; at < 3.6; at = r2(at + 0.15), i++) b.m({ at, actor: 'bf', do: 'squash', amount: i % 2 ? -0.1 : 0.35, dur: 0.14 })
+    b.s(0.85, 'whoosh')
+    // 停下來：他鬥雞眼往上看、抖一下
+    b.m(ns(1.45, 'itchy'), { at: 1.45, actor: 'ni', do: 'shake', amount: 0.5, dur: 0.3 })
+    b.f({ at: 1.5, kind: 'pop', actor: 'ni', emoji: '❗', dx: 12, dy: 4, scale: 0.7, dur: 0.35 })
+    // 忍回石像
+    b.m(ns(1.85, 'still'), { at: 1.85, actor: 'ni', do: 'squash', amount: 0.06, dur: 0.15 })
+    // 汪汪睡夢中翻身，一路滾到他腳邊，腳掌搭上來
+    b.m({ at: 2.0, actor: 'dog', do: 'flip' }, { at: 2.0, actor: 'dog', do: 'hop', amount: 2, dur: 0.2 },
+      { at: 2.0, actor: 'dog', do: 'moveTo', to: { x: 76, y: PG }, dur: 0.3, ease: 'out' }, { at: 2.0, actor: 'dog', do: 'tilt', amount: 25, dur: 0.3 })
+    b.s(2.0, 'bubble')
+    b.m(ns(2.3, 'frozen'), { at: 2.3, actor: 'ni', do: 'hop', amount: 3, dur: 0.2 })
+    b.f({ at: 2.32, kind: 'sweat', actor: 'ni', dur: 0.45 })
+    tremble(b, 2.4, 2.75, 0.5)
+    b.m(ns(2.75, 'strain'))
+    // 汪汪翻回去，滾回原位繼續睡
+    b.m({ at: 2.85, actor: 'dog', do: 'flip' }, { at: 2.85, actor: 'dog', do: 'hop', amount: 2, dur: 0.2 },
+      { at: 2.85, actor: 'dog', do: 'moveTo', to: { x: PX, y: PG }, dur: 0.3, ease: 'out' }, { at: 2.85, actor: 'dog', do: 'tilt', amount: -25, dur: 0.3 })
+    snore(b, 3.2, 4.0)
+    // 他偷偷得意一下，一挺把蝴蝶嚇飛
+    b.m(ns(3.3, 'smug'), { at: 3.3, actor: 'ni', do: 'hop', amount: 2.5, dur: 0.2 })
+    b.f({ at: 3.33, kind: 'pop', actor: 'ni', emoji: '😏', dx: 12, dy: 4, scale: 0.6, dur: 0.3 })
+    b.m({ at: 3.3, actor: 'bf', do: 'moveTo', to: { x: 150, y: -6 }, arc: 6, dur: 0.4, ease: 'in' }, { at: 3.7, actor: 'bf', do: 'vanish', dur: 0.01 })
+    // 趕快站好
+    b.m(ns(3.65, 'still'), { at: 3.65, actor: 'ni', do: 'squash', amount: 0.08, dur: 0.18 })
+    b.f({ at: 3.7, kind: 'sweat', actor: 'ni', dur: 0.4 })
+    b.c(frame(0.8, 0.5, { z: 1.5, c: { x: 82, y: 50 } }), frame(3.4, 0.5, CAM))
     b.say(0.45, '汪汪睡了。他不走，也不說話！')
     return scene({
       duration: 4.0,
       bg: BG,
-      actors: [...FENCES, dogActor('puppy-sleep', PX), ni('wait')],
+      actors: [...FENCES, dogActor('puppy-sleep', PX), ni('wait'), { id: 'bf', emoji: 'prop:butterfly', ...ON, size: BS, float: true, hidden: true }],
       ...b.out(),
       camera: [start(CAM), ...b.out().camera],
     })
@@ -321,7 +349,7 @@ const scenes: Scenes = {
   'come:蛙': (() => {
     const b = new Bag()
     new Dog(b, 'puppy-sleep')
-    snore(b, 0.0, 4.4)
+    snore(b, 0.0, 5.0)
     const IDS = ['g1', 'g2', 'g3']
     const K = [1.12, 1.24, 1.36]
     // 第 i 隻跳上來：前面幾隻、他一起往下沉
@@ -352,47 +380,70 @@ const scenes: Scenes = {
     tremble(b, r2(H2 + 0.1), 1.4, 0.5)
     const H3 = land(2, 1.05)
     b.f({ at: r2(H3 + 0.05), kind: 'burst', actor: 'ni', emoji: '💦', n: 4, dx: 10, dy: 10, scale: 0.6, dur: 0.45 })
-    // 蛙塔左搖右晃，他一直抖；蛙一隻一隻呱一下
-    const SWAY = [[1.6, 2], [1.95, -2], [2.3, 2.5], [2.65, -2]] as const
-    for (const [at, dx] of SWAY) {
-      b.m(
-        { at, actor: 'ni', do: 'tilt', amount: dx * 1.5, dur: 0.33 },
-        ...IDS.map((g, j): Move => ({ at, actor: g, do: 'moveTo', to: stackAt(j, K[2], dx), dur: 0.3 })),
-      )
+    // 蛙塔往左歪、往右歪：他整個人跟著斜過去（以腳底為支點轉 deg 度），蛙塔再多偏出去一點，整疊偏出他的肩膀
+    const PIV = { x: NX, y: r1(NG + 0.5 * S) }
+    const lean = (v: Vec, deg: number, extra: number): Vec => {
+      const a = (deg * Math.PI) / 180
+      const dx = v.x - PIV.x, dy = v.y - PIV.y
+      return { x: r1(PIV.x + dx * Math.cos(a) - dy * Math.sin(a) + extra), y: r1(PIV.y + dx * Math.sin(a) + dy * Math.cos(a)) }
     }
-    tremble(b, 1.6, 2.95, 0.7)
-    for (const [j, at] of [1.7, 2.05, 2.4].entries()) {
-      b.m({ at, actor: IDS[j], do: 'hop', amount: 2, dur: 0.18 })
-      b.s(at, 'hic')
-    }
-    b.f({ at: 2.2, kind: 'sweat', actor: 'ni', dy: 10, dur: 0.5 })
-    // 最上面那隻眨眼（frog-wink 縮 0.79 倍才一樣大）
-    b.m(
-      ...IDS.map((g, j): Move => ({ at: 2.95, actor: g, do: 'moveTo', to: stackAt(j, K[2]), dur: 0.15 })),
-      { at: 3.0, actor: 'g3', do: 'swap', emoji: 'prop:frog-wink' }, { at: 3.0, actor: 'g3', do: 'scaleTo', amount: 0.79, dur: 0.01 },
-      { at: 3.0, actor: 'g3', do: 'hop', amount: 2, dur: 0.2 },
+    const tower = (at: number, k: number, deg: number, dur: number, turn: number) => b.m(
+      { at, actor: 'ni', do: 'rotateTo', amount: turn, dur, ease: 'out' },
+      ...IDS.flatMap((g, j): Move[] => [
+        { at, actor: g, do: 'moveTo', to: lean(stackAt(j, k), deg, (deg > 0 ? 3 : deg < 0 ? -3 : 0) * j), dur, ease: 'out' },
+        { at, actor: g, do: 'rotateTo', amount: r1(turn * 1.3), dur, ease: 'out', pivot: 'center' },
+      ]),
     )
-    b.f({ at: 3.05, kind: 'pop', actor: 'g3', emoji: '😉', dx: 6, scale: 0.6, dur: 0.35 })
+    tremble(b, 1.5, 1.85, 0.5)
+    // 最上面那隻呱一聲，整疊往左歪
+    b.m({ at: 1.55, actor: 'g3', do: 'hop', amount: 2.5, dur: 0.18 })
+    b.f({ at: 1.55, kind: 'pop', actor: 'g3', emoji: '🎵', dx: 6, scale: 0.6, dur: 0.3 })
+    b.s(1.55, 'hic')
+    tower(1.85, K[2], -20, 0.25, -20)
+    b.f({ at: 1.95, kind: 'sweat', actor: 'ni', dur: 0.4 })
+    b.s(1.85, 'whoosh')
+    // 換邊：往右歪
+    tower(2.35, K[2], 20, 0.3, 40)
+    b.f({ at: 2.45, kind: 'pop', actor: 'ni', emoji: '💦', dx: -10, scale: 0.7, dur: 0.35 })
+    b.s(2.35, 'whoosh')
+    // 回正，三隻一起在他頭上跳一下：他被壓到蹲下去、臉更紅
+    const SQ = 1.25
+    tower(2.85, K[2], 0, 0.15, -20)
+    const DOWN = 3.0
+    b.m(...IDS.map((g): Move => ({ at: DOWN, actor: g, do: 'hop', amount: 4, dur: 0.22 })))
+    const HIT = r2(DOWN + 0.22)
+    b.m({ at: HIT, actor: 'ni', do: 'stretchTo', amount: SQ, dur: 0.1, ease: 'out' },
+      ...IDS.map((g, j): Move => ({ at: HIT, actor: g, do: 'moveTo', to: stackAt(j, r2(K[2] * SQ)), dur: 0.1 })))
+    b.f({ at: HIT, kind: 'burst', x: HEAD_X, y: r1(headTop(K[2] * SQ) - 2), emoji: '💥', n: 1, scale: 0.6, dur: 0.25 })
+    b.f({ at: r2(HIT + 0.05), kind: 'burst', actor: 'ni', emoji: '💦', n: 5, dy: 4, scale: 0.6, dur: 0.45 })
+    b.c({ at: HIT, dur: 0.2, do: 'shake', amount: 0.6 })
+    b.s(DOWN, 'boing').s(HIT, 'bonk')
+    tremble(b, r2(HIT + 0.1), 3.65, 0.9)
+    // 最上面那隻眨眼（frog-wink 縮 0.79 倍才一樣大）
+    b.m({ at: 3.4, actor: 'g3', do: 'swap', emoji: 'prop:frog-wink' }, { at: 3.4, actor: 'g3', do: 'scaleTo', amount: 0.79, dur: 0.01 },
+      { at: 3.4, actor: 'g3', do: 'hop', amount: 2, dur: 0.2 })
+    b.f({ at: 3.42, kind: 'pop', actor: 'g3', emoji: '😉', dx: 6, scale: 0.6, dur: 0.3 })
     // 一隻一隻跳走，他一節一節彈回來
-    const OFF = [[3.3, 'g3', 2], [3.5, 'g2', 1], [3.7, 'g1', 0]] as const
+    const OFF = [[3.65, 'g3', 2], [3.85, 'g2', 1], [4.05, 'g1', 0]] as const
     for (const [at, id, j] of OFF) {
       const k = j ? K[j - 1] : 1
+      const from = j === 2 ? r2(K[2] * SQ) : K[j]
       b.m(
         { at, actor: id, do: 'swap', emoji: 'prop:frog-jump' },
         ...(id === 'g3' ? [{ at, actor: id, do: 'scaleTo', amount: 1 / 0.79, dur: 0.01 } as Move] : []),
         { at, actor: id, do: 'moveTo', to: { x: 186, y: r1(30 + 8 * j) }, arc: 10, dur: 0.4, ease: 'in' },
         { at: r2(at + 0.42), actor: id, do: 'vanish', dur: 0.01 },
-        { at, actor: 'ni', do: 'stretchTo', amount: r2(k / K[j]), dur: 0.12, ease: 'back' },
+        { at, actor: 'ni', do: 'stretchTo', amount: r2(k / from), dur: 0.12, ease: 'back' },
         ...IDS.slice(0, j).map((g, i): Move => ({ at, actor: g, do: 'moveTo', to: stackAt(i, k), dur: 0.12, ease: 'back' })),
       )
       b.s(at, 'boing')
     }
-    b.m(ns(3.85, 'still'), { at: 3.85, actor: 'ni', do: 'hop', amount: 2, dur: 0.2 })
-    b.f({ at: 3.9, kind: 'sweat', actor: 'ni', dur: 0.4 })
-    b.c(frame(3.6, 0.5, CAM))
+    b.m(ns(4.2, 'still'), { at: 4.2, actor: 'ni', do: 'hop', amount: 2, dur: 0.2 })
+    b.f({ at: 4.25, kind: 'sweat', actor: 'ni', dur: 0.4 })
+    b.c(frame(3.95, 0.5, CAM))
     b.say(0.85, '是蛙！好多蛙在他頭上！')
     return scene({
-      duration: 4.5,
+      duration: 4.85,
       bg: BG,
       actors: [...W1_ACTORS(), ...IDS.map(frog)],
       ...b.out(),
@@ -661,9 +712,10 @@ const scenes: Scenes = {
     })
   })(),
 
-  // 是黑！汪汪只看見他的眼！——他用力一結手印，砰！變成一大塊黑影，只剩兩顆白眼睛和黃圍巾（以為躲起來了，可是大白天的院子好亮）；
-  // 汪汪聞著地慢慢靠過來，坐下來盯著那兩顆眼睛歪頭；黑影左瞄右瞄，汪汪嚇得跳起來、汪汪叫；汪汪再湊過去站起來舔——
-  // 好癢，黑影抖到忍不住，砰！變回來笑倒，坐在地上頭暈；汪汪坐回旁邊搖尾巴（E）
+  // 是黑！汪汪只看見他的眼！——他用力一結手印，砰！變成一大塊黑影，只剩兩顆白眼睛和黃圍巾，得意地想偷溜（一二三木頭人）：
+  // 汪汪轉頭聞地上，黑影踮腳往右溜兩步；汪汪一回頭，他立刻挺直定住（❗、冒汗）；再溜一次、再定住——
+  // 汪汪走過來，鼻子湊到他臉前面，只看見兩顆白眼睛眨呀眨（鏡頭推近）；汪汪站起來對著眼睛舔下去，他抖到破功，
+  // 砰！變回來笑倒，坐在地上頭暈；汪汪坐回旁邊搖尾巴（E）
   'hide:黑': (() => {
     const b = new Bag()
     const dog = new Dog(b, 'puppy-bark')
@@ -672,50 +724,84 @@ const scenes: Scenes = {
     poof(b, POOF)
     b.m(ns(r2(POOF + 0.1), 'black'))
     b.c({ at: POOF, dur: 0.3, do: 'shake', amount: 0.7 })
-    // 以為躲起來了：得意地挺一下
-    b.m({ at: 0.85, actor: 'ni', do: 'squash', amount: 0.08, dur: 0.2 })
-    b.f({ at: 0.9, kind: 'pop', actor: 'ni', emoji: '😎', dx: 12, scale: 0.7, dur: 0.4 })
-    // 汪汪聞著地慢慢靠過來
-    dog.to(1.1, 'puppy-sniff')
-    for (const [i, at] of [1.1, 1.35, 1.6].entries()) {
-      b.m({ at, actor: 'dog', do: 'moveTo', to: { x: r1(PX2 + 4 * (i + 1)), y: PG }, dur: 0.22 }, { at, actor: 'dog', do: 'hop', amount: 1.2, dur: 0.2 })
+    b.f({ at: 0.75, kind: 'pop', actor: 'ni', emoji: '😎', dx: 12, scale: 0.7, dur: 0.35 })
+    // 汪汪轉頭往左聞地上
+    const away = (at: number) => {
+      dog.to(at, 'puppy-sniff')
+      b.m({ at, actor: 'dog', do: 'flip' }, { at, actor: 'dog', do: 'hop', amount: 1.5, dur: 0.18 })
       b.s(at, 'tap')
     }
-    // 坐下來盯著眼睛歪頭
-    dog.to(1.9, 'puppy-sit')
-    b.m({ at: 1.95, actor: 'dog', do: 'tilt', amount: -12, dur: 0.35 })
-    b.f({ at: 1.95, kind: 'pop', actor: 'dog', emoji: '❓', dx: 4, scale: 0.75, dur: 0.45 })
-    // 黑影左瞄右瞄
-    b.m({ at: 2.35, actor: 'ni', do: 'flip' }, { at: 2.6, actor: 'ni', do: 'flip' })
-    b.s(2.35, 'blip').s(2.6, 'blip')
-    // 汪汪嚇得跳起來、汪汪叫
-    dog.to(2.65, 'puppy-shock')
-    b.m({ at: 2.65, actor: 'dog', do: 'hop', amount: 6, dur: 0.3 }, { at: 2.65, actor: 'dog', do: 'moveTo', to: { x: PX2 + 4, y: PG }, dur: 0.3 })
-    dog.to(3.0, 'puppy-bark')
-    b.m({ at: 3.0, actor: 'dog', do: 'hop', amount: 3, dur: 0.18 })
-    b.s(3.0, 'hic')
-    // 再湊過去站起來舔
-    dog.to(3.3, 'puppy-lick')
-    b.m({ at: 3.3, actor: 'dog', do: 'moveTo', to: { x: 80, y: PG }, dur: 0.2 })
-    for (const at of [3.5, 3.7, 3.9]) {
-      b.m({ at, actor: 'dog', do: 'hop', amount: 2.5, dur: 0.18 }, { at, actor: 'ni', do: 'shake', amount: 0.8, dur: 0.18 })
+    // 汪汪一回頭：他立刻挺直定住
+    const look = (at: number) => {
+      dog.to(at, 'puppy-bark')
+      b.m({ at, actor: 'dog', do: 'flip' }, { at, actor: 'dog', do: 'hop', amount: 3, dur: 0.2 }, { at: r2(at + 0.05), actor: 'dog', do: 'tilt', amount: -14, dur: 0.4 })
+      b.f({ at: r2(at + 0.05), kind: 'pop', actor: 'dog', emoji: '❓', dx: 4, scale: 0.7, dur: 0.4 })
+      b.s(at, 'hic')
+    }
+    // 踮腳往右溜兩步（身體往前傾，一步一小跳）
+    let nx = NX
+    const sneak = (at: number) => {
+      b.m({ at, actor: 'ni', do: 'rotateTo', amount: 12, dur: 0.12 })
+      for (const k of [0, 1]) {
+        const t = r2(at + 0.12 + k * 0.22)
+        nx = r1(nx + 5)
+        b.m({ at: t, actor: 'ni', do: 'moveTo', to: { x: nx, y: NG }, dur: 0.2 }, { at: t, actor: 'ni', do: 'hop', amount: 3, dur: 0.2 })
+        b.s(t, 'tap')
+      }
+    }
+    const freeze = (at: number) => {
+      b.m({ at, actor: 'ni', do: 'rotateTo', amount: -12, dur: 0.06 }, { at, actor: 'ni', do: 'squash', amount: -0.1, dur: 0.15 })
+      b.f({ at, kind: 'pop', actor: 'ni', emoji: '❗', dx: 12, dy: 2, scale: 0.75, dur: 0.35 }, { at: r2(at + 0.1), kind: 'sweat', actor: 'ni', dur: 0.4 })
+      b.s(at, 'blip')
+    }
+    away(0.95)
+    sneak(1.05)
+    look(1.55)
+    freeze(1.55)
+    away(2.0)
+    sneak(2.1)
+    look(2.6)
+    freeze(2.6)
+    // 汪汪走過來，鼻子湊到他臉前面：只看見兩顆白眼睛
+    const DX = r1(nx - 18)
+    dog.to(2.95, 'puppy-sniff')
+    for (const [k, at] of [2.95, 3.15].entries()) {
+      b.m({ at, actor: 'dog', do: 'moveTo', to: { x: r1(PX2 + ((DX - PX2) * (k + 1)) / 2), y: PG }, dur: 0.18 }, { at, actor: 'dog', do: 'hop', amount: 1.5, dur: 0.18 })
+      b.s(at, 'tap')
+    }
+    b.c(frame(2.95, 0.4, { z: 1.85, c: { x: r1(nx - 10), y: 50 } }))
+    dog.to(3.35, 'puppy-sit')
+    b.m({ at: 3.4, actor: 'dog', do: 'tilt', amount: -12, dur: 0.4 })
+    // 眼睛眨呀眨、左瞄右瞄
+    b.m({ at: 3.45, actor: 'ni', do: 'flip' }, { at: 3.45, actor: 'ni', do: 'squash', amount: 0.06, dur: 0.12 },
+      { at: 3.75, actor: 'ni', do: 'flip' }, { at: 3.75, actor: 'ni', do: 'squash', amount: 0.06, dur: 0.12 })
+    b.s(3.45, 'blip').s(3.75, 'blip')
+    b.f({ at: 3.5, kind: 'sweat', actor: 'ni', dur: 0.45 })
+    // 站起來對著眼睛舔下去
+    dog.to(4.0, 'puppy-lick')
+    b.m({ at: 4.0, actor: 'dog', do: 'moveTo', to: { x: r1(DX + 5), y: PG }, dur: 0.15 })
+    for (const at of [4.05, 4.25]) {
+      b.m({ at, actor: 'dog', do: 'hop', amount: 2.5, dur: 0.18 }, { at, actor: 'ni', do: 'shake', amount: 1, dur: 0.18 })
       b.s(at, 'bubble')
     }
-    b.f({ at: 3.55, kind: 'burst', x: r1(NX - 6), y: 52, emoji: '💦', n: 4, scale: 0.6, dur: 0.45 }, { at: 3.75, kind: 'pop', actor: 'ni', emoji: '😆', dx: 12, scale: 0.75, dur: 0.4 })
-    // 砰！變回來笑倒
-    const BACK = 4.1
-    poof(b, BACK)
-    b.m(ns(r2(BACK + 0.1), 'laugh'))
+    b.f({ at: 4.1, kind: 'burst', x: r1(nx - 4), y: 50, emoji: '💦', n: 4, scale: 0.6, dur: 0.4 }, { at: 4.3, kind: 'pop', actor: 'ni', emoji: '😆', dx: 12, scale: 0.75, dur: 0.35 })
+    // 砰！變回來笑倒（回到原位）
+    const BACK = 4.5
+    poof(b, BACK, { x: r1((nx + NX) / 2), y: BODY.y })
+    b.m(ns(r2(BACK + 0.1), 'laugh'), { at: r2(BACK + 0.1), actor: 'ni', do: 'moveTo', to: { x: NX, y: NG }, dur: 0.2 })
     dog.to(r2(BACK + 0.1), 'puppy-sit')
     b.m({ at: r2(BACK + 0.1), actor: 'dog', do: 'moveTo', to: { x: PXE, y: PG }, arc: 5, dur: 0.3 })
     b.s(r2(BACK + 0.15), 'cheer')
-    b.m(ns(4.6, 'dizzy'))
-    b.f({ at: 4.65, kind: 'dizzy', actor: 'ni', dur: 0.75 })
-    b.s(4.6, 'plop')
-    wag(b, 4.55, 5.3, 5)
-    b.say(0.65, '是黑！汪汪只看見他的眼！')
+    b.c(frame(BACK, 0.4, CAM))
+    b.m(ns(4.95, 'dizzy'))
+    b.f({ at: 5.0, kind: 'dizzy', actor: 'ni', dur: 0.6 })
+    b.s(4.95, 'plop')
+    // 頭暈：頭晃來晃去
+    for (const [k, at] of [5.0, 5.25].entries()) b.m({ at, actor: 'ni', do: 'tilt', amount: k ? -7 : 7, dur: 0.25 })
+    wag(b, 4.9, 5.65, 5)
+    b.say(2.6, '是黑！汪汪只看見他的眼！')
     return scene({
-      duration: 5.3,
+      duration: 5.65,
       bg: BG,
       actors: W2_ACTORS(),
       ...b.out(),
