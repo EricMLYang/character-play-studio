@@ -14974,6 +14974,31 @@
       "priority": 385,
       "media": [],
       "feedback": []
+    },
+    {
+      "char": "者",
+      "zhuyin": "ㄓㄜˇ",
+      "meaning": "one who does something (as in ninja, author)",
+      "emoji": "🥷",
+      "words": [
+        {
+          "text": "忍者",
+          "emoji": "🥷"
+        },
+        {
+          "text": "記者",
+          "emoji": "📷"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "者是忍者的者，忍者咻一下躲起來，可是他的腳還露在外面。"
+      },
+      "status": "seed",
+      "priority": 386,
+      "media": [],
+      "feedback": []
     }
   ],
   "production": {
