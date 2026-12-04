@@ -56,6 +56,7 @@
 | props-52 | `elephant-dance` 照 `elephant` 的大象後腳站起來單腳跳舞（前腳舉高、鼻子捲起、閉眼大笑） | `elephant-knot` 同一隻四條腿打成一個結、快跌倒冒汗 | `elephant-tired` 同一隻黑眼圈累壞了、耳朵鼻子垂下還抬一隻腳 | `elephant-sleep` 照 `elephant-laugh` 的坐姿坐著睡、鼻子冒鼻涕泡 | `frog-spin` 照 `frog` 的青蛙單腳像陀螺一樣轉（螺旋眼、白色旋轉弧線） | `frog-freeze` 同一隻跳在半空僵成大字形（往下看、冒汗、淺藍抖動線） | `frog-tired` 同一隻蹲著黑眼圈打大哈欠 | `frog-sleep` 同一隻蹲著睡、冒鼻涕泡 | `night-sky` 一大片夜景（深藍漸到藍紫的星空、下面一條墨綠色草地；寬扁長方形） |
 | props-53 | `cage` 吊起來用的大鐵籠（鳥籠形、圓頂吊環、底部開口） | `fish` 銀藍色的魚（頭朝左） | `fish-crate` 裝滿魚的淺木箱 | `sack-empty` 小偷的芥末黃補丁布袋，空的攤在地上 | `sack` 同一個布袋裝得鼓鼓的 | `sack-huge` 同一個裝到快撐破 | `sack-leak` 同一個底部破洞，露出魚尾巴和紅白襪子 | `trash-can` 銀灰色金屬垃圾桶（蓋著） | `fish-bone` 吃剩的魚骨頭 |
 | props-54 | `bonfire` 熊熊燃燒的大營火（石頭圈、木柴堆成小山、火焰很高） | `bonfire-out` 同一堆被水澆熄（黑木柴、石頭圈裡一攤水、冒一大團白蒸氣） | `log` 一根木柴（橫放） | `log-bundle` 一大捆木柴（麻繩綁、橫放） | `snowy-bucket` 雪人頭上的紅色小鐵桶（倒扣） | `carrot-nose` 雪人的紅蘿蔔鼻子（尖端朝左） | `mitten` 雪人的橘紅連指手套（一隻） | `snow-pile` 一堆雪（寬扁） | `cocoa` 一杯熱可可（棉花糖、冒熱氣） |
+| props-55 | `shrimp-guard` 蝦兵（橘紅色 Q 版小蝦、紅纓銀頭盔、小長槍）用尾巴站好敬禮 | `shrimp-guard-scared` 同一隻嚇到跳起來 | `shrimp-guard-giggle` 同一隻摀嘴偷笑 | `crab-guard` 蟹兵（深橘紅圓殼、同樣的頭盔和小長槍）立正敬禮 | `crab-guard-scared` 同一隻兩螯高舉嚇壞了 | `crab-guard-giggle` 同一隻摀嘴偷笑 | `dk-wave` 一道大海浪（深藍到青藍、白浪花，浪頭朝右） | `dk-crown` 海龍王的金冠（鑲白色大珍珠） | `splash` 一大朵濺起的水花（皇冠形，底部平） |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -550,3 +551,11 @@ props-54 要注意（九格清單在 `scripts/sheets/props-54.txt`，2026-12-04 
 - `bonfire-out` 的白蒸氣是實心不透明的，很大一團（佔圖的上半），會蓋住後面的東西。
 - `log`、`log-bundle`、`carrot-nose`、`snow-pile` 寬扁，size 寫長邊；丟出去的木柴加 `pivot: 'center'` 再 `spin`。`snowy-bucket` 是倒扣的（桶口朝下），落地就是戴在頭上那個方向。
 - `carrot-nose`、`mitten`、`snow-pile`、`cocoa` 這次沒用到，備著給故事屋（鼻子被拿走、手套掉了、熱可可一喝就融）。
+
+props-55 要注意（九格清單在 `scripts/sheets/props-55.txt`，2026-12-04 給主角館「海龍王」；`--ref assets/hero-sheets/dragonking-C.png` 附他的 C 表，金冠才跟他頭上的是同一頂，一次就過）：
+- 蝦兵三張、蟹兵三張各用 `together` 綁成一組（同一個比例，同 size、同 x 直接 swap）。都朝左前方，面向右邊的龍王要 `flip`。是**道具**（不在 `PROP_ANIMALS`：不踩步伐、不做小動作），跳、抖由劇本自己寫。
+  蟹兵的 `crab-guard-scared` 兩螯舉高，頭盔頂（翻面朝右時）約在 x − 0.04 × size、y − 0.47 × size（照 `77 − 0.42 × size` 站在地上的 y 算），金冠就戴在那裡；`crab-guard-giggle` 矮一點，金冠要往下移到 y − 0.34 × size（`src/names/scenes/dragonking.ts` 的 `CRAB_HEAD`）。
+- `dk-wave` 浪頭朝右（從角色背後往右撲過來，不用 flip），寬撐滿、高 0.77 × size；size 74 時浪頭蓋得到 size 22 的兩個兵頭上。要「浪退回去」用 `moveTo` 往左下滑出去比 `scaleTo` 縮小清楚（縮小在 0.25 秒一格的總覽上一閃就沒了）。
+- `dk-crown` 原圖只有 283 像素寬，放大 1.7 倍有點軟；劇本裡 size 8.5 上下（跟 size 40 的龍王頭上的一樣大），看不出來。
+- `splash` 寬扁（內容 v 0.354～0.961），浪打下來那一刻 `pop` 在兩個兵腳邊。
+

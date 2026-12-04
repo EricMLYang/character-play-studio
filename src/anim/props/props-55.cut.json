@@ -1,0 +1,20 @@
+{
+  "about": "第五十五張道具表（2026-12-04，Codex 生圖，洋紅底 3×3）：主角館「海龍王」（hero:dragonking）用的——原創的 Q 版蝦兵三張（戴紅纓銀頭盔、拿小長槍：立正敬禮／嚇到跳起來／摀嘴偷笑）、蟹兵三張（同樣的頭盔與小長槍：立正敬禮／兩螯高舉嚇壞了／摀嘴偷笑）、一道往右捲的大海浪、海龍王的金冠（--ref 附 dragonking-C.png，跟他頭上的是同一頂）、一大朵濺起的水花。清單在 scripts/sheets/props-55.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-55.png",
+  "key": "#FF00FF",
+  "props": [
+    "shrimp-guard",
+    "shrimp-guard-scared",
+    "shrimp-guard-giggle",
+    "crab-guard",
+    "crab-guard-scared",
+    "crab-guard-giggle",
+    "dk-wave",
+    "dk-crown",
+    "splash"
+  ],
+  "together": [
+    ["shrimp-guard", "shrimp-guard-scared", "shrimp-guard-giggle"],
+    ["crab-guard", "crab-guard-scared", "crab-guard-giggle"]
+  ]
+}

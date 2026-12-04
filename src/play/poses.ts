@@ -31,6 +31,11 @@ const BUILT_IN: Record<string, string[]> = {
   cape: ['dizzy', 'fly', 'happy', 'idle', 'pose', 'surprised'],
   car: ['broken', 'dizzy', 'fast', 'happy', 'idle', 'surprised'],
   dino: ['dizzy', 'happy', 'idle', 'reach', 'roar', 'surprised'],
+  // 海龍王（2026-12-04，主角館的公版人物）：龍頭人身的 Q 版老龍王，青藍色的臉和手、金色鹿角、兩條捲捲的白色長龍鬚、金冠鑲一顆大珍珠、大紅金邊龍袍、玉帶、青藍色龍尾巴。
+  // A、B 表跟大家同一套，C 表九格全是他的招牌（windup 抬腳預備跺、stomp 用力一跺（同共用的 stomp）、stroke 得意捻鬍鬚、leap 跳到半空準備全力一跺、
+  // thud 落地太用力金冠被震飛、gape 仰頭嚇呆、bald 抱著光頭好丟臉、catch 雙手往上接東西、show 得意亮相；thud、gape、bald、catch 四張頭上沒有金冠）；
+  // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（dragonking.cut.json 的 fallback；jump 借 C 表的 leap，其他都借 A、B 表）
+  dragonking: ['angry', 'back', 'bald', 'blow', 'bow', 'catch', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'gape', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'leap', 'lift', 'listen', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'stroke', 'surprised', 'think', 'throw', 'thud', 'tired', 'wait', 'walk', 'wave', 'windup', 'yawn'],
   firefighter: ['dizzy', 'happy', 'hose', 'idle', 'ladder', 'surprised'],
   // 石頭人（2026-11-30，主角館的通用詞）：A、B 表跟大家同一套，C 表九格全是他的招牌（itch 鼻子癢、sneeze 打噴嚏（同共用的 sneeze）、pile 散成一堆、
   // upside 組錯上下顛倒、ears 手長在頭頂、ball 縮成大圓石、cradle 捧著東西、freeze 不敢動、show 得意亮相）；
