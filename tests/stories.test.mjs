@@ -147,9 +147,10 @@ test('選對字記成小書紀錄，那個字拿到「在詞裡讀到」那顆�
   assert.equal(charStars(r.progress, '火').puzzle, true)
 })
 
-test('書架：選項的字都看過才打開，還沒看過的列出來', () => {
+test('書架：選項的字都看過才打開，還沒看過的列出來；最新的書在最上面', () => {
   const none = shelfOf(library, { watched: {} })
   assert.equal(none.length, STORIES.length)
+  assert.deepEqual(none.map((b) => b.story.id), STORIES.map((s) => s.id).reverse(), '書架是 STORIES 倒過來：最後加的在最上面')
   assert.ok(none.every((b) => !b.open && b.need.length > 0))
   assert.equal(nextBook(none), undefined)
 
@@ -173,6 +174,11 @@ test('推薦：沒讀過的先，再來是貼紙沒收齊的，最後是最久�
   const others = Object.fromEntries(rest.map((s) => [s.id, log(s, '2026-11-11T00:00:00Z')]))
   let shelf = shelfOf(library, { watched: all, stories: { [a.id]: log(a, at), ...others } })
   assert.equal(nextBook(shelf).story.id, b.id, '還沒讀過的先')
+  // 好幾本沒讀過：挑書架上最上面（最新）的那本
+  const newest = STORIES.at(-1)
+  const { [newest.id]: _unread, ...readOthers } = others
+  shelf = shelfOf(library, { watched: all, stories: { [a.id]: log(a, at), ...readOthers } })
+  assert.equal(nextBook(shelf).story.id, newest.id, '沒讀過的有好幾本就挑最新的')
   shelf = shelfOf(library, { watched: all, stories: { [a.id]: log(a, at, {}), [b.id]: log(b, at), ...others } })
   assert.equal(nextBook(shelf).story.id, a.id, '貼紙沒收齊的')
   shelf = shelfOf(library, { watched: all, stories: { [a.id]: log(a, '2026-11-10T00:00:00Z'), [b.id]: log(b, at), ...others } })

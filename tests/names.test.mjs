@@ -207,15 +207,19 @@ test('格子：不是國字的（Ａ）一開始就填好；照順序點，同�
   assert.equal(fits(s2, f2, { key: 'n1', char: '汪', decoy: false }), true, '第二塊汪也可以填第一格')
 })
 
-test('牆：只放有動畫、而且字都在字庫的名字；看過的字多的排前面；沒看過的字標出來', () => {
-  // 用名單上留下來的三個：恐龍（看過兩個字）、花生（看過花）、大野狼（都沒看過），名單上的順序是 花生、大野狼、恐龍
+test('牆：只放有動畫、而且字都在字庫的名字；最新的排最上面；沒看過的字標出來', () => {
+  // 用名單上留下來的三個：恐龍（看過兩個字）、花生（看過花）、大野狼（都沒看過），名單上的順序（舊到新）是 花生、大野狼、恐龍
   const has = (id) => ['peanut', 'wolf', 'dino'].includes(id)
   const watched = Object.fromEntries([...'恐龍花'].map((c) => [c, { count: 1, last: at }]))
   const wall = wallOf(library, { watched }, has)
-  assert.deepEqual(wall.map((c) => c.name.id), ['dino', 'peanut', 'wolf'])
+  assert.deepEqual(wall.map((c) => c.name.id), ['dino', 'wolf', 'peanut'], '照名單倒過來，跟看過幾個字無關')
   assert.deepEqual(wall[0].fresh, [])
-  assert.deepEqual(wall[1].fresh, ['生'])
-  assert.equal(wall[2].seen, 0)
+  assert.deepEqual(wall[1].fresh, [...'大野狼'])
+  assert.deepEqual(wall[2].fresh, ['生'])
+  // 整面牆就是名單倒過來：最後加的（最新的）在最上面
+  const whole = wallOf(library, { watched }, () => true)
+  assert.deepEqual(whole.map((c) => c.name.id), NAMES.map((n) => n.id).reverse())
+  assert.equal(whole[0].name.id, NAMES.at(-1).id)
   // 家長把名字裡的字收起來：那張先不出現
   assert.ok(!wallOf(library.filter((c) => c.char !== '龍'), { watched }, has).some((c) => c.name.id === 'dino'))
   // 拼過幾次

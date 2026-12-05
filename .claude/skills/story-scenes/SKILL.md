@@ -8,7 +8,7 @@ description: 幫孩子端的「故事屋」寫新故事，或替一本故事寫�
 故事屋（`src/play/Story.tsx`）：**他讀的字，決定故事怎麼演**。一本故事一頁一頁走，走到一半停下來讓他選一個字
 （選項只有字，沒有圖、不唸），選了哪個字，那個字的意思就演出來。每一種結果是一張貼紙。
 
-- 故事的文字：`shared/stories.mjs`（檔頭有為什麼這樣設計、資料格式）
+- 故事的文字：`shared/stories.mjs`（檔頭有為什麼這樣設計、資料格式）。**新書加在 `STORIES` 的最後面**：書架是倒過來排，最新的在最上面（`src/play/stories.ts` 的 `shelfOf`）
 - 每一頁的戲：`src/story/scenes/<故事 id>.ts`，一段戲是一份**沒有國字**的動畫劇本（`scene({...})`，見 `src/story/scene.ts`）
 - 範本：`src/story/scenes/cold.ts`（小豬好冷）。先整份讀過再動手
 - 引擎怎麼寫（動作、效果、鏡頭、音效、主角、場景）：`.claude/skills/char-animation/SKILL.md` 的「讓它好笑的小技巧」「引擎速查」「主角」三節。

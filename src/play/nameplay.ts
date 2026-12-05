@@ -13,28 +13,25 @@ export type Card = {
   count: number
   /** 拼過、但看的是重做前的舊版（hasNewScene）：牆上標 🆕，點進去先告訴他、看完要記一筆 */
   redo: boolean
-  /** 名字裡他看過的字佔幾成（0～1）：高的排前面 */
-  seen: number
   /** 名字裡還沒看過的字：卡片上小小標「有新字」 */
   fresh: string[]
 }
 
 /**
  * 牆：只放「每個國字都在孩子端字庫裡」的名字（家長把某個字收起來，那張就先不出現）；不鎖。
- * 名字裡看過的字比例高的排前面（他比較讀得出來），一樣高就照 NAMES 的順序。
+ * 照新舊排，最新的在最上面：NAMES 是照加入的先後寫的（新的加在最後），這裡倒過來。
+ * 2026-12-05 爸爸說「主角館和故事館，按照新舊排列，最新的在上面」；之前是「看過的字多的排前面」，新主角常常被排到後面找不到。
  */
 export function wallOf(library: CharEntry[], progress: Progress, has: (id: string) => boolean = () => true): Card[] {
   const known = new Set(library.map((c) => c.char))
   const watched = progress.watched || {}
   return NAMES.filter((name) => has(name.id) && nameChars(name).every((c) => known.has(c)))
-    .map((name, order) => {
-      const chars = nameChars(name)
-      const fresh = chars.filter((c) => !watched[c]?.count)
+    .map((name) => {
+      const fresh = nameChars(name).filter((c) => !watched[c]?.count)
       const log = progress.names?.[name.id]
-      return { card: { name, count: log?.count ?? 0, redo: hasNewScene(log), seen: (chars.length - fresh.length) / chars.length, fresh }, order }
+      return { name, count: log?.count ?? 0, redo: hasNewScene(log), fresh }
     })
-    .sort((a, b) => b.card.seen - a.card.seen || a.order - b.order)
-    .map((x) => x.card)
+    .reverse()
 }
 
 /** 一格：國字是要他拼的空格；不是國字的（Ａ）given，一開始就填好 */

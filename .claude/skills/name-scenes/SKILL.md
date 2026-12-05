@@ -11,6 +11,7 @@ description: 幫孩子端的「主角館」寫名字的動畫（src/names/scenes
 
 - 名字的資料：`shared/names.mjs` 的 `NAMES`（`{ id, text, emoji, parts, note }`）。`note` 是可以怎麼演的建議，寫好動畫後就是「演的是什麼」；
   `parts` 是名字切成幾段、每段一個圖（下面「parts」一節），**加新名字一定要寫**
+  **新名字加在 `NAMES` 的最後面**：牆是名單倒過來排，最新的在最上面（`src/play/nameplay.ts` 的 `wallOf`），不要為了分類插在中間
 - 每個名字一支動畫：`src/names/scenes/<id>.ts`，`export default scene({...})`（沒有國字的劇本，`src/story/scene.ts`）。**有檔案的名字才會上牆**
 - 範本（先整份讀過再動手，套路都不一樣）：`robot`（加強版的第一支：主軸寫成函式呼叫三次、最後反轉）、`labrador`（拔河、拉破掉出一堆）、
   `dino`（變大、被小東西嚇到）、`pigsleuth`（其實在你背後）、`threepigs`（公版童話：疊羅漢）、`wolf`（公版童話：吹房子吹到自己飛走）

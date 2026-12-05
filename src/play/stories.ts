@@ -22,6 +22,8 @@ export type Book = {
 /**
  * 書架：只放「每個字都在孩子端字庫裡」的故事（家長把某個字收起來，那本就先不出現，不會讀到點不開的字）。
  * 選項是他要自己讀的字，全部看過才打開；故事裡其他字會唸給他聽，不擋。
+ * 照新舊排，最新的在最上面：STORIES 是照加入的先後寫的（新書加在最後），這裡倒過來
+ * （2026-12-05 爸爸說「主角館和故事館，按照新舊排列，最新的在上面」；之前新書在最底下，要捲四十幾本才看得到）。
  */
 export function shelfOf(library: CharEntry[], progress: Progress): Book[] {
   const known = new Set(library.map((c) => c.char))
@@ -33,15 +35,15 @@ export function shelfOf(library: CharEntry[], progress: Progress): Book[] {
       story, need, open: need.length === 0, count: log?.count ?? 0, last: log?.last,
       stickers: stickersOf(story).map((s) => ({ ...s, got: Boolean(log?.seen?.[s.beat]) })),
     }
-  })
+  }).reverse()
 }
 
 /** 還有幾張貼紙沒拿到 */
 export const missing = (book: Book) => book.stickers.filter((s) => !s.got).length
 
 /**
- * 接下來推薦哪一本（書架上會跳的那本）：還沒讀過的先，再來是貼紙還沒收齊的，都收齊了就挑最久沒讀的。
- * 都打不開就沒有。
+ * 接下來推薦哪一本（書架上會跳的那本）：還沒讀過的先（有好幾本就挑書架上最上面、也就是最新的那本），
+ * 再來是貼紙還沒收齊的，都收齊了就挑最久沒讀的。都打不開就沒有。
  */
 export function nextBook(shelf: Book[]): Book | undefined {
   const open = shelf.filter((b) => b.open)
