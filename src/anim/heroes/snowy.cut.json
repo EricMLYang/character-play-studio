@@ -60,6 +60,20 @@
         "hug",
         "cough"
       ]
+    },
+    "H": {
+      "file": "snowy-H.png",
+      "poses": [
+        "nn",
+        "nn-cry",
+        "nn-shock",
+        "nn-cross",
+        "nn-proud",
+        "nn-happy",
+        "nn-tickle",
+        "nn-itch",
+        "nn-sneeze"
+      ]
     }
   },
   "alias": {

@@ -481,7 +481,8 @@ const PROP_ANIMALS = new Set(['bear', 'bear-sleep', 'bear-roar', 'panda', 'frog'
   'goat', 'goat-butt', 'goat-rear', 'caterpillar', 'butterfly', 'bee', 'bee-sting', 'turtle-old', 'rooster',
   'panda-daze', 'panda-wave', 'rooster-sleep', 'beetle', 'frog-wink',
   'elephant', 'elephant-suck', 'elephant-spray', 'elephant-laugh', 'lion', 'lion-roar', 'lion-scared', 'swallow',
-  'tiger', 'tiger-roar', 'tiger-scared', 'goose', 'goose-chase', 'goose-peck', 'wolf', 'wolf-howl', 'wolf-blow'])
+  'tiger', 'tiger-roar', 'tiger-scared', 'goose', 'goose-chase', 'goose-peck', 'wolf', 'wolf-howl', 'wolf-blow',
+  'rabbit', 'rabbit-hop', 'rabbit-chomp', 'rabbit-drool', 'rabbit-dizzy', 'chick', 'egg-chick'])
 /** 人（姑姑）：跟 🧍 一樣算角色——會走、會跳、閒著換重心、唸字時點頭；彎腰嘟嘴要親的那張不踩步伐（湊過去是整個人滑過去） */
 const PROP_PEOPLE = new Set(['aunt', 'aunt-run', 'aunt-kiss', 'aunt-cake', 'aunt-laugh', 'aunt-shock',
   'dad', 'dad-throw', 'dad-catch', 'dad-flex', 'dad-shock', 'mom', 'mom-open', 'mom-hug', 'mom-tired',
@@ -490,7 +491,8 @@ const PROP_PEOPLE = new Set(['aunt', 'aunt-run', 'aunt-kiss', 'aunt-cake', 'aunt
   'grandma', 'grandma-serve', 'grandma-ladle', 'grandma-pinch', 'grandma-shock', 'uncle', 'uncle-hide', 'uncle-tada', 'uncle-fall'])
 const PROP_NO_STEPS = new Set(['bear-sleep', 'frog-jump', 'crab-pinch', 'turtle-shell', 'monkey-hang', 'goat-rear', 'caterpillar', 'aunt-kiss',
   'dad-catch', 'mom-open', 'mom-tired', 'grandpa', 'grandpa-sleep', 'grandpa-wake', 'uncle-fall',
-  'elephant-suck', 'elephant-laugh', 'lion-scared', 'tiger-scared'])
+  'elephant-suck', 'elephant-laugh', 'lion-scared', 'tiger-scared',
+  'rabbit', 'rabbit-hop', 'rabbit-chomp', 'rabbit-drool', 'rabbit-dizzy', 'egg-chick'])
 const propName = (emoji: string) => (emoji.startsWith(PROP_PREFIX) ? emoji.slice(PROP_PREFIX.length) : '')
 /**
  * 'prop:<名字>' 的圖檔網址（不是 prop: 的回 ''）。舞台（AnimPlayer）與孩子端的小圖（ui.tsx 的 emojiArt：主角館的貼紙、圖位）

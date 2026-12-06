@@ -1,0 +1,17 @@
+{
+  "about": "第六十三張道具表（2026-12-06，Codex 生圖，洋紅底 3×3：npm run sheet:gen -- prop 63 scripts/sheets/props-63.txt --magenta --ref <egg、bulb、carrot-nose 拼成的一張>）：故事屋「雪人沒有鼻子」（snownose）用的——偷吃雪人紅蘿蔔鼻子的淺咖啡色小兔子（蹲坐、往左跳、抱著紅蘿蔔嚼、眼睛變愛心流口水、撞暈坐地），照 props-14 egg 的雞蛋裂開探出鳥嘴、孵出小雞（上下兩截蛋殼）、單獨的小雞，照 props-41 bulb 的燈泡發紅光。清單在 scripts/sheets/props-63.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-63.png",
+  "key": "#FF00FF",
+  "props": [
+    "rabbit",
+    "rabbit-hop",
+    "rabbit-chomp",
+    "rabbit-drool",
+    "rabbit-dizzy",
+    "egg-crack",
+    "egg-chick",
+    "chick",
+    "bulb-red"
+  ],
+  "together": [["rabbit", "rabbit-hop", "rabbit-chomp", "rabbit-drool", "rabbit-dizzy"]]
+}
