@@ -16,9 +16,9 @@ import type { Scenes } from './index'
 //   書：一本打開的書啪地掉到桌上；吞下去眼睛一亮、鼓起臉——嘴巴像印表機一樣一張一張噴出紙，越噴越快，紙飛得到處都是，
 //     最後一張貼在他的臉上；他甩掉那張紙，張大嘴把紙全部吸回去，打一個嗝，又流口水。
 // 他吃太多了！他的頭怪怪的：他一屁股坐下，肚子撐得圓圓的，打嗝；站起來——當機：螢幕變雜訊、大問號，頭上冒煙，
-//   全身一抽一抽、電花亂冒，最後歪著頭定住、還在冒煙（W2）。
-// 他摸一摸燈，開機了：他摸胸前的藍燈，第一次沒反應（螢幕黑掉），第二次白光一閃、眼睛亮起來，開心跳起來；
-//   天線忽然「嗶」一下，他抬眼看天線（W3）。
+//   漩渦眼坐下、天線冒火花；手臂自己伸出去想摸胸前的燈，卻抓到天線（滋！），最後歪著頭定住、還在冒煙（W2）。
+// 他摸一摸燈，開機了：伸縮手臂彎回來碰胸前的藍燈，第一次燈暗、頭垂下去，第二次白光一閃、眼睛亮起來，開心跳起來；
+//   光從胸燈跑上天線，「嗶」，他低頭看看自己的身體（W3）。
 // 機器人變＿（都可以，三個結局各一張貼紙）：砰！一團白煙，煙散開——他的方頭接在那個動物的身上（先停在原地亮相半秒多）：
 //   豹：豹的身體、他的頭；蹲低，衝刺！在廚房裡來回跑，一趟比一趟快，最後煞不住，方頭咚地打在門上（💥、星星、門晃），
 //     彈回來坐著頭暈。
@@ -31,7 +31,7 @@ import type { Scenes } from './index'
 // 站位（接戲靠這幾個數字）：小機器人 size S 44（不放大），站在 BX，朝左（看著桌子）；鏡頭 CW 推近 1.6 倍，他佔畫面高六成。
 // W1（等「他吃＿」，三段吃的戲的開頭與結尾）：他 drool 站在 BX；桌上空的；鏡頭 CW。
 // W2（他的頭怪怪的＝打頭的開頭）：他 glitch 站在 BX、往右歪 TILT 度。
-// W3（等「機器人變＿」）：他 ponder（抬眼看天線）站在 BX。
+// W3（等「機器人變＿」）：他 bow（低頭看自己的身體）站在 BX。
 // 變身以後的頭（他的姿勢圖只畫脖子以上：half 'top'）和動物的身體都畫在最上層（top：引擎不幫他們加步伐、小動作，兩塊才不會錯開），
 //   一起移動（Chim 類別）。
 type Fx = NonNullable<Clip['fx']>[number]
@@ -341,7 +341,7 @@ const scenes: Scenes = {
     b.m({ at: POP, actor: 'bot', do: 'vanish', dur: 0.01 }, { at: POP, actor: 'head', do: 'pop', dur: 0.01 }, { at: POP, actor: 'body', do: 'pop', dur: 0.01 })
     b.m({ at: POP, actor: 'head', do: 'moveTo', to: { x: BX, y: r1(BY - UP) }, dur: 0.22, ease: 'out' })
     b.s(POP, 'poof')
-    b.c(frame(r2(POP - 0.05), 0.25, { z: 1.45, c: { x: 80, y: 46 } }), { at: r2(POP + 0.05), dur: 0.25, do: 'shake', amount: 0.5 })
+    b.c(frame(r2(POP - 0.25), 0.25, { z: 1.4, c: { x: 80, y: 46 } }), { at: r2(POP + 0.05), dur: 0.25, do: 'shake', amount: 0.5 })
     b.f({ at: POP, dur: 1.4, kind: 'tube', actor: 'head', dx: r1((NK.u - 0.5) * S), dy: r1((NK.cut - 0.5) * S - 0.5), to: { x: neck.x, y: r1(neck.y + 0.5) }, color: ARM_COLOR, width: 3.2, n: 1.6 })
     // 脖子噴白煙，頭在彈簧上晃三下
     for (const [i, at] of [POP, r2(POP + 0.35), r2(POP + 0.7), r2(POP + 1.05)].entries()) steam(b, at, { x: r1(neck.x + (i % 2 ? 5 : -5)), y: r1(neck.y - 3) }, i ? 0.9 : 1.6)
@@ -395,26 +395,33 @@ const scenes: Scenes = {
     b.m({ at: IN, actor: 'inball', do: 'pop', dur: 0.1 })
     b.f({ at: r2(IN + 0.05), kind: 'pop', actor: 'bot', emoji: '❗', scale: 0.8, dur: 0.4, dx: 4 })
     let t = r2(IN + 0.12)
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
       b.m({ at: t, actor: 'inball', do: 'moveTo', to: hi, dur: 0.14, ease: 'out' }, { at: r2(t + 0.14), actor: 'inball', do: 'moveTo', to: lo, dur: 0.14, ease: 'in' })
-      // 球往上頂：肚子被撐高（拉長），第三下把他頂得腳尖離地一點點
-      b.m({ at: t, actor: 'bot', do: 'squash', amount: -0.14, dur: 0.22 })
-      if (i === 2) b.m({ at: r2(t + 0.04), actor: 'bot', do: 'hop', amount: 1.5, dur: 0.18 }, { at: r2(t + 0.04), actor: 'inball', do: 'hop', amount: 1.5, dur: 0.18 })
+      // 球往上頂：肚子一鼓（拉長）
+      b.m({ at: t, actor: 'bot', do: 'squash', amount: -0.12, dur: 0.22 })
       b.s(t, 'boing')
       t = r2(t + 0.3)
     }
     b.c(frame(r2(IN + 0.4), 0.4, CW))
-    // 他也跳：一下比一下高（球跟著他一起上去）
-    const JUMPS: [number, number][] = [[r2(t + 0.05), 7], [r2(t + 0.5), 10], [r2(t + 1.0), 13]]
-    for (const [at, h] of JUMPS) {
-      const d = r2(0.3 + h * 0.012)
-      b.m(bs(at, 'jump'), { at: r2(at - 0.08), actor: 'bot', do: 'squash', amount: 0.12, dur: 0.1 }, { at, actor: 'bot', do: 'hop', amount: h, dur: d }, { at, actor: 'inball', do: 'hop', amount: h, dur: d })
-      b.m({ at: r2(at - 0.06), actor: 'inball', do: 'moveTo', to: { x: lo.x, y: r1(lo.y - UPB) }, dur: 0.05 }, { at: r2(at + d + 0.01), actor: 'inball', do: 'moveTo', to: lo, dur: 0.04 })
-      b.m(bs(r2(at + d), 'surprised'))
-      b.s(at, 'boing')
-    }
+    // 他也跳，一下比一下高：第一下只有肚皮被頂起來（腳釘在地上）；第二下腳跟離地；第三下整個人飛起來
+    const J1 = r2(t + 0.05)
+    b.m({ at: J1, actor: 'inball', do: 'moveTo', to: { x: hi.x, y: r1(hi.y - 1.5) }, dur: 0.12, ease: 'out' }, { at: r2(J1 + 0.2), actor: 'inball', do: 'moveTo', to: lo, dur: 0.14, ease: 'in' })
+    b.m({ at: J1, actor: 'bot', do: 'squash', amount: -0.24, dur: 0.34 })
+    b.f({ at: r2(J1 + 0.05), kind: 'burst', x: r1(BELLY.x - 7), y: BELLY.y, emoji: '💢', n: 1, scale: 0.6, dur: 0.3 })
+    b.s(J1, 'boing')
+    const J2 = r2(J1 + 0.5)
+    b.m({ at: r2(J2 - 0.04), actor: 'inball', do: 'moveTo', to: hi, dur: 0.06 }, { at: J2, actor: 'bot', do: 'hop', amount: 3.5, dur: 0.32 }, { at: J2, actor: 'inball', do: 'hop', amount: 3.5, dur: 0.32 })
+    b.m({ at: J2, actor: 'bot', do: 'squash', amount: -0.12, dur: 0.3 }, { at: r2(J2 + 0.33), actor: 'inball', do: 'moveTo', to: lo, dur: 0.06 })
+    b.s(J2, 'boing')
+    const J3 = r2(J2 + 0.55)
+    const h = 14
+    const d = r2(0.3 + h * 0.012)
+    b.m(bs(J3, 'jump'), { at: r2(J3 - 0.08), actor: 'bot', do: 'squash', amount: 0.12, dur: 0.1 }, { at: J3, actor: 'bot', do: 'hop', amount: h, dur: d }, { at: J3, actor: 'inball', do: 'hop', amount: h, dur: d })
+    b.m({ at: r2(J3 - 0.06), actor: 'inball', do: 'moveTo', to: { x: lo.x, y: r1(lo.y - UPB) }, dur: 0.05 }, { at: r2(J3 + d + 0.01), actor: 'inball', do: 'moveTo', to: lo, dur: 0.04 })
+    b.m(bs(r2(J3 + d), 'surprised'))
+    b.s(J3, 'boing')
     // 嗝！球從嘴裡飛出去，彈出畫面
-    const HIC = r2(JUMPS[2][0] + 0.65)
+    const HIC = r2(J3 + 0.65)
     b.m(bs(HIC, 'sneeze'), { at: HIC, actor: 'bot', do: 'squash', amount: -0.15, dur: 0.25 })
     b.s(HIC, 'hic')
     b.m({ at: HIC, actor: 'inball', do: 'vanish', dur: 0.01 }, { at: HIC, actor: 'outball', do: 'pop', dur: 0.01 },
@@ -434,7 +441,7 @@ const scenes: Scenes = {
       duration: r2(SIT + 1.5),
       bg: BG,
       actors: [...room(), bot('drool'), item('⚽', BALL),
-        { id: 'inball', emoji: '⚽', ...BELLY, size: 5, float: true, pivot: 'center', hidden: true, tint: 'opacity(0.8)' },
+        { id: 'inball', emoji: '⚽', ...BELLY, size: 5, float: true, pivot: 'center', hidden: true, tint: 'opacity(0.6)' },
         { id: 'outball', emoji: '⚽', ...MOUTH, size: 10, float: true, pivot: 'center', hidden: true },
         claw()],
       ...b.out(),
@@ -442,7 +449,7 @@ const scenes: Scenes = {
     })
   })(),
 
-  // 是書！他噴紙了！好多紙！——一本打開的書啪地掉到桌上；手臂夾回來，一口吞下；眼睛一亮、鼓起臉——
+  // 是書！他吃書了。好多紙！——一本打開的書啪地掉到桌上；手臂夾回來，一口吞下；眼睛一亮、鼓起臉——
   // 嘴巴像印表機一樣一張一張噴出紙，越噴越快，紙飛得到處都是，最後一張貼在他的臉上；
   // 他甩掉那張紙，張大嘴把紙全部吸回去，打一個嗝，又流口水（W1）
   'eat:書': (() => {
@@ -487,7 +494,8 @@ const scenes: Scenes = {
     b.m(bs(STICK, 'surprised'))
     b.s(STICK, 'plop')
     // 甩掉
-    const SHAKE = r2(STICK + 0.5)
+    // 啪！貼住整張臉：他和紙一起停半拍，再甩掉
+    const SHAKE = r2(STICK + 0.75)
     b.m({ at: SHAKE, actor: 'bot', do: 'tilt', amount: 12, dur: 0.15 }, { at: r2(SHAKE + 0.15), actor: 'bot', do: 'tilt', amount: -12, dur: 0.15 })
     b.m({ at: r2(SHAKE + 0.2), actor: 'face', do: 'moveTo', to: { x: 110, y: 72 }, dur: 0.35, arc: 6, ease: 'out' }, { at: r2(SHAKE + 0.2), actor: 'face', do: 'rotateTo', amount: 160, dur: 0.35 })
     // 張大嘴全部吸回去
@@ -504,7 +512,7 @@ const scenes: Scenes = {
     b.s(BURP, 'gulp')
     b.f({ at: r2(BURP + 0.1), kind: 'burst', x: MOUTH.x, y: MOUTH.y, emoji: '💨', n: 1, scale: 0.7, dur: 0.35 })
     toW1(b, r2(BURP + 0.55))
-    b.say(0.4, '是書！他噴紙了！好多紙！')
+    b.say(0.4, '是書！他吃書了。好多紙！')
     const papers: Actor[] = ids.map((id) => ({ id, emoji: '📄', ...mouth, size: 10, float: true, pivot: 'center', hidden: true }))
     return scene({
       duration: r2(BURP + 1.2),
@@ -555,28 +563,34 @@ const scenes: Scenes = {
     b.s(SWIRL, 'plop')
     b.f({ at: r2(SWIRL + 0.05), kind: 'burst', x: ANTENNA.x, y: r1(ANTENNA.y - 2), emoji: '⚡', n: 5, scale: 1.2, dur: 0.45 })
     b.s(r2(SWIRL + 0.05), 'blip')
-    // 跳起來全身發抖、冒冰（凍住）
-    const ICE = r2(SWIRL + 0.45)
-    b.m(bs(ICE, 'cold'), { at: ICE, actor: 'bot', do: 'hop', amount: 3, dur: 0.2 }, { at: r2(ICE + 0.15), actor: 'bot', do: 'shake', amount: 1, dur: 0.3 })
-    b.f({ at: r2(ICE + 0.05), kind: 'burst', x: FACE.x, y: r1(FACE.y - 4), emoji: '❄️', n: 5, scale: 0.9, dur: 0.5 })
-    b.s(ICE, 'blip')
-    // 一隻手臂自己伸出去亂抓（上、下、上），他嚇一跳
-    const ARM = r2(ICE + 0.5)
+    // 失控的手：手臂自己伸出去，想摸胸前的燈（在胸前晃兩下），卻一下抓到頭上的天線——滋！
+    const ARM = r2(SWIRL + 0.45)
     const armDy = r1((ARM_V - 0.5) * S)
     const home = onGround(BX, S, ...CLAW)
     const clawTo = (p: Vec): Vec => ({ x: r1(BX + p.x - home.x), y: r1(BY + p.y - home.y) })
-    const GRAB: Vec[] = [{ x: 56, y: 36 }, { x: 46, y: 62 }, { x: 60, y: 30 }]
+    /** extend 這張的胸燈與天線頂的球 */
+    const LIGHT_E = onGround(BX, S, 0.705, 0.735)
+    const ANT_E = onGround(BX, S, 0.823, 0.276)
+    const AIM: [number, Vec, number][] = [
+      [0, { x: r1(BX - 26), y: r1(BY + 4) }, 0.15],
+      [0.2, { x: r1(BX - 8), y: r1(LIGHT_E.y + 1) }, 0.14],
+      [0.38, { x: r1(BX - 11), y: r1(LIGHT_E.y - 4) }, 0.1],
+      [0.52, { x: r1(ANT_E.x - 2.5), y: r1(ANT_E.y + 1) }, 0.12],
+    ]
     b.m({ at: ARM, actor: 'bot', do: 'swap', emoji: BOT('extend'), half: 'right' }, { at: ARM, actor: 'claw', do: 'pop', dur: 0.01 })
     b.s(ARM, 'whoosh')
-    for (const [i, p] of GRAB.entries()) {
-      const at = r2(ARM + 0.2 * i)
-      b.m({ at, actor: 'claw', do: 'moveTo', to: clawTo(p), dur: 0.18, ease: 'out' })
-      b.s(at, 'clink')
-    }
-    const ARMBACK = r2(ARM + 0.65)
+    for (const [dt, p, d] of AIM) b.m({ at: r2(ARM + dt), actor: 'claw', do: 'moveTo', to: clawTo(p), dur: d, ease: 'out' })
+    b.s(r2(ARM + 0.2), 'clink')
+    const ZAP = r2(ARM + 0.64)
+    b.f({ at: ZAP, kind: 'burst', x: ANT_E.x, y: r1(ANT_E.y - 1), emoji: '⚡', n: 6, scale: 1.3, dur: 0.45 })
+    b.lights.push({ at: ZAP, dur: 0.05, level: -0.2 }, { at: r2(ZAP + 0.05), dur: 0.15, level: 0 })
+    b.m({ at: ZAP, actor: 'bot', do: 'shake', amount: 1.2, dur: 0.3 }, { at: ZAP, actor: 'claw', do: 'shake', amount: 1.2, dur: 0.3 })
+    b.s(ZAP, 'blip')
+    b.f({ at: r2(ZAP + 0.05), kind: 'pop', actor: 'bot', emoji: '❗', scale: 0.8, dur: 0.4, dx: -4 })
+    steam(b, r2(ZAP + 0.1), { x: ANT_E.x, y: r1(ANT_E.y - 5) }, 0.9)
+    const ARMBACK = r2(ZAP + 0.3)
     b.m({ at: ARMBACK, actor: 'claw', do: 'moveTo', to: { x: BX, y: BY }, dur: 0.18, ease: 'in' })
     b.f({ at: ARM, dur: r2(ARMBACK + 0.18 - ARM), kind: 'tube', actor: 'claw', dx: 0, dy: armDy, to: { x: BX, y: r1(BY + armDy) }, color: ARM_COLOR, width: 2.6, n: 2.2 })
-    b.f({ at: r2(ARM + 0.2), kind: 'pop', actor: 'bot', emoji: '❗', scale: 0.8, dur: 0.4, dx: 4 })
     // 手臂縮回來：問號臉，上身左右亂甩
     const SPIN = r2(ARMBACK + 0.18)
     b.m({ at: SPIN, actor: 'claw', do: 'vanish', dur: 0.01 }, { at: SPIN, actor: 'bot', do: 'swap', emoji: BOT('glitch'), half: 'whole' })
@@ -599,53 +613,73 @@ const scenes: Scenes = {
     })
   })(),
 
-  // 他摸一摸燈，開機了！——他扶正歪掉的頭，手伸到胸前的藍燈摸一下：燈閃一下，沒反應，螢幕黑掉、垂下頭；
-  // 再摸一下：燈亮起來、白光一閃，眼睛亮了，開心跳起來；天線忽然「嗶」一下，他抬眼看天線（W3：等著變什麼）
+  // 他摸一摸燈，開機了！——他扶正歪掉的頭，伸縮手臂伸出去、彎回來，夾子手碰一下胸前的藍燈（鏡頭推近）：
+  // 第一次燈暗，頭垂下去；第二次燈亮，眼睛也跟著亮。光從胸燈一路跑上天線，「嗶」，他低頭看看自己的身體（W3）
   boot: (() => {
     const b = new Bag()
     steam(b, 0.1, { x: r1(ANTENNA.x + 2), y: r1(ANTENNA.y - 5) }, 0.9)
-    /** think 的手在胸前；胸前的藍燈 */
-    const LIGHT = onGround(BX, S, 0.49, 0.65)
-    const CHEST: Frame = { z: 1.9, c: { x: BX, y: 53 } }
-    // 第一次摸：燈閃一下，沒反應
-    const T1 = 0.45
-    b.m({ at: 0.25, actor: 'bot', do: 'rotateTo', amount: 0, dur: 0.15 }, bs(0.25, 'think'))
+    b.m({ at: 0.2, actor: 'bot', do: 'rotateTo', amount: 0, dur: 0.15 })
+    /** extend 這張的胸燈；手臂彎回來（夾子翻過來朝右）時，夾子的中心（圖 u 0.08 翻面後在中心 +0.42 S）貼在燈的左邊 */
+    const LIGHT_E = onGround(BX, S, 0.705, 0.735)
+    const poke: Vec = { x: r1(LIGHT_E.x - 2.5 - 0.42 * S), y: r1(LIGHT_E.y - (CLAW[1] - 0.5) * S) }
+    const away: Vec = { x: r1(poke.x - 10), y: r1(poke.y + 6) }
+    const armDy = r1((ARM_V - 0.5) * S)
+    const CHEST: Frame = { z: 2.2, c: { x: r1(LIGHT_E.x - 8), y: r1(LIGHT_E.y - 6) } }
+    /** 伸手臂、彎回來碰燈、縮回去；回傳碰到的時間 */
+    const press = (t0: number) => {
+      b.m({ at: t0, actor: 'bot', do: 'swap', emoji: BOT('extend'), half: 'right' }, { at: t0, actor: 'claw', do: 'pop', dur: 0.01 })
+      b.m({ at: t0, actor: 'claw', do: 'moveTo', to: away, dur: 0.18, ease: 'out' })
+      b.s(t0, 'whoosh')
+      const touch = r2(t0 + 0.32)
+      b.m({ at: r2(t0 + 0.2), actor: 'claw', do: 'moveTo', to: poke, dur: 0.12, ease: 'in' })
+      b.m({ at: touch, actor: 'claw', do: 'squash', amount: 0.15, dur: 0.15 }, { at: touch, actor: 'bot', do: 'squash', amount: 0.05, dur: 0.15 })
+      b.s(touch, 'tap')
+      const back = r2(touch + 0.35)
+      b.m({ at: back, actor: 'claw', do: 'moveTo', to: { x: BX, y: BY }, dur: 0.15, ease: 'in' }, { at: r2(back + 0.15), actor: 'claw', do: 'vanish', dur: 0.01 })
+      b.m({ at: r2(back + 0.15), actor: 'bot', do: 'swap', emoji: BOT('extend'), half: 'whole' })
+      b.f({ at: t0, dur: r2(back + 0.15 - t0), kind: 'tube', actor: 'claw', dx: 0, dy: armDy, to: { x: BX, y: r1(BY + armDy) }, color: ARM_COLOR, width: 2.6, n: 1.6 })
+      return { touch, done: r2(back + 0.15) }
+    }
     b.c(frame(0.3, 0.3, CHEST))
-    b.m({ at: T1, actor: 'bot', do: 'squash', amount: 0.06, dur: 0.15 })
-    b.s(T1, 'tap')
-    b.f({ at: T1, kind: 'burst', x: LIGHT.x, y: LIGHT.y, emoji: '✨', n: 2, scale: 0.5, dur: 0.3 })
-    const NOPE = r2(T1 + 0.35)
-    b.m(bs(NOPE, 'doze'), { at: NOPE, actor: 'bot', do: 'squash', amount: 0.08, dur: 0.3 })
-    b.s(NOPE, 'deflate')
-    b.f({ at: r2(NOPE + 0.1), kind: 'pop', actor: 'bot', emoji: '❓', scale: 0.8, dur: 0.45, dx: 4 })
-    // 第二次摸：燈亮起來，白光一閃，眼睛亮了
-    const T2 = r2(NOPE + 0.6)
-    b.m(bs(T2, 'think'), { at: T2, actor: 'bot', do: 'squash', amount: 0.1, dur: 0.15 })
-    b.s(T2, 'tap')
-    const ON = r2(T2 + 0.2)
-    b.lights.push({ at: ON, dur: 0.06, level: -0.35 }, { at: r2(ON + 0.06), dur: 0.3, level: 0 })
-    b.f({ at: ON, kind: 'burst', x: LIGHT.x, y: LIGHT.y, emoji: '✨', n: 8, scale: 1.1, dur: 0.55 })
-    b.m(bs(ON, 'surprised'), { at: ON, actor: 'bot', do: 'hop', amount: 2, dur: 0.2 })
+    // 第一次：燈暗暗的，頭垂下去
+    const P1 = press(0.35)
+    b.f({ at: P1.touch, kind: 'burst', x: LIGHT_E.x, y: LIGHT_E.y, emoji: '💨', n: 1, scale: 0.4, dur: 0.3 })
+    b.m(bs(P1.done, 'doze'), { at: P1.done, actor: 'bot', do: 'squash', amount: 0.1, dur: 0.3 })
+    b.s(P1.done, 'deflate')
+    b.f({ at: r2(P1.done + 0.1), kind: 'pop', actor: 'bot', emoji: '❓', scale: 0.8, dur: 0.45, dx: 4 })
+    // 第二次：燈亮了，白光一閃，眼睛跟著亮
+    const P2 = press(r2(P1.done + 0.5))
+    const ON = r2(P2.touch + 0.05)
+    b.lights.push({ at: ON, dur: 0.06, level: -0.3 }, { at: r2(ON + 0.06), dur: 0.3, level: 0 })
+    b.f({ at: ON, kind: 'burst', x: LIGHT_E.x, y: LIGHT_E.y, emoji: '✨', n: 8, scale: 1, dur: 0.55 })
     b.s(ON, 'blip')
-    b.c(frame(r2(ON + 0.1), 0.35, CW))
+    b.m(bs(P2.done, 'surprised'), { at: P2.done, actor: 'bot', do: 'hop', amount: 2, dur: 0.2 })
+    b.f({ at: r2(P2.done + 0.02), kind: 'burst', x: FACE.x, y: FACE.y, emoji: '✨', n: 5, scale: 0.8, dur: 0.45 })
+    b.c(frame(r2(P2.done - 0.05), 0.35, CW))
     // 開心跳起來
-    const YAY = r2(ON + 0.4)
-    b.m(bs(YAY, 'happy'), { at: YAY, actor: 'bot', do: 'hop', amount: 6, dur: 0.4 })
+    const YAY = r2(P2.done + 0.35)
+    b.m(bs(YAY, 'happy'), { at: YAY, actor: 'bot', do: 'hop', amount: 5, dur: 0.36 })
     b.s(YAY, 'cheer')
-    // 天線忽然「嗶」一下：他抬眼看天線（W3）
-    const BEEP = r2(YAY + 0.55)
-    b.f({ at: BEEP, kind: 'burst', x: ANTENNA.x, y: r1(ANTENNA.y - 2), emoji: '✨', n: 5, scale: 0.9, dur: 0.45 })
-    b.m({ at: BEEP, actor: 'bot', do: 'squash', amount: -0.08, dur: 0.15 })
+    // 光從胸燈一路跑上天線：嗶！他低頭看看自己的身體（W3）
+    const RUN = r2(YAY + 0.4)
+    const LIGHT = onGround(BX, S, 0.46, 0.674)
+    b.m({ at: RUN, actor: 'glow', do: 'pop', dur: 0.05 }, { at: RUN, actor: 'glow', do: 'moveTo', to: LIGHT, dur: 0.01 },
+      { at: r2(RUN + 0.05), actor: 'glow', do: 'moveTo', to: { x: ANTENNA.x, y: r1(ANTENNA.y + 1) }, dur: 0.4, ease: 'inOut' },
+      { at: r2(RUN + 0.45), actor: 'glow', do: 'vanish', dur: 0.05 })
+    b.m(bs(RUN, 'surprised'))
+    const BEEP = r2(RUN + 0.45)
+    b.f({ at: BEEP, kind: 'burst', x: ANTENNA.x, y: r1(ANTENNA.y - 1), emoji: '✨', n: 6, scale: 1, dur: 0.45 })
+    b.m({ at: BEEP, actor: 'bot', do: 'squash', amount: -0.1, dur: 0.15 })
     b.s(BEEP, 'blip')
-    b.m(bs(r2(BEEP + 0.15), 'ponder'))
-    b.f({ at: r2(BEEP + 0.2), kind: 'pop', actor: 'bot', emoji: '❗', scale: 0.8, dur: 0.4, dx: 6 })
-    b.s(r2(BEEP + 0.45), 'blip')
-    b.f({ at: r2(BEEP + 0.45), kind: 'burst', x: ANTENNA.x, y: r1(ANTENNA.y - 2), emoji: '✨', n: 3, scale: 0.6, dur: 0.35 })
+    const LOOK = r2(BEEP + 0.25)
+    b.m(bs(LOOK, 'bow'), { at: LOOK, actor: 'bot', do: 'squash', amount: 0.06, dur: 0.2 })
+    b.f({ at: r2(LOOK + 0.2), kind: 'pop', actor: 'bot', emoji: '❓', scale: 0.8, dur: 0.4, dx: 4 })
     b.say(0.3, '他摸一摸燈，開機了！')
     return scene({
-      duration: r2(BEEP + 0.9),
+      duration: r2(LOOK + 0.75),
       bg: BG,
-      actors: [...room(), bot('glitch')],
+      actors: [...room(), bot('glitch'), { id: 'claw', emoji: BOT('extend'), x: BX, y: BY, size: S, half: 'left', flip: true, hidden: true },
+        { id: 'glow', emoji: '✨', x: BX, y: BY, size: 8, float: true, hidden: true }],
       moves: [{ at: 0, actor: 'bot', do: 'rotateTo', amount: TILT, dur: 0 }, ...b.out().moves],
       fx: b.out().fx,
       cues: b.out().cues,
@@ -729,13 +763,13 @@ const scenes: Scenes = {
     return scene({
       duration: r2(Math.max(OK + 0.7, 4.4)),
       bg: BG,
-      actors: [...room(), bot('ponder'), ...cm0(LEO, 'surprised', { x: X0, y: gyOf(LEO) })],
+      actors: [...room(), bot('bow'), ...cm0(LEO, 'surprised', { x: X0, y: gyOf(LEO) })],
       ...b.out(),
       camera: [start(CW), ...b.out().camera],
     })
   })(),
 
-  // 是蛙！他跳起來，吃了一隻蟲！——砰！白煙散開：蛙的身體、他的方頭，蹲在地上；一隻蒼蠅嗡嗡飛進來在左上繞；
+  // 是蛙！有蟲！他跳起來吃！——砰！白煙散開：蛙的身體、他的方頭，蹲在地上；一隻蒼蠅嗡嗡飛進來在左上繞；
   // 他盯著看、蹲低——跳起來！舌頭一伸黏住蒼蠅、拉回嘴裡吞下；落地，打一個嗝，開心地跳兩下
   'turn:蛙': (() => {
     const b = new Bag()
@@ -795,11 +829,11 @@ const scenes: Scenes = {
     b.f({ at: r2(HIC + 0.03), kind: 'burst', ...mouthOf(cm), emoji: '💨', n: 1, scale: 0.8, dur: 0.4 })
     cm.face(b, r2(HIC + 0.4), 'laugh')
     for (const [i, at] of [r2(HIC + 0.45), r2(HIC + 0.85)].entries()) { cm.hop(b, at, 5 + 2 * i, 0.3); b.s(at, 'boing') }
-    b.say(0.5, '是蛙！他跳起來，吃了一隻蟲！')
+    b.say(0.5, '是蛙！有蟲！他跳起來吃！')
     return scene({
       duration: r2(HIC + 1.45),
       bg: BG,
-      actors: [...room(), bot('ponder'), ...cm0(FROG, 'surprised', { x: X0, y: gyOf(FROG) }),
+      actors: [...room(), bot('bow'), ...cm0(FROG, 'surprised', { x: X0, y: gyOf(FROG) }),
         { id: 'fly', emoji: '🪰', x: 10, y: 20, size: 11, float: true, hidden: true }],
       ...b.out(),
       camera: [start(CW), ...b.out().camera],
@@ -815,25 +849,26 @@ const scenes: Scenes = {
     const P0: Vec = { x: 86, y: 46 }
     const cm = new Chim(SWAL, 'surprised', P0)
     cm.show(b, 0.1)
-    cm.face(b, 0.55, 'laugh')
+    cm.face(b, 0.4, 'laugh')
     // 拍翅膀
     const flap = (t0: number, t1: number) => {
       for (let at = t0, i = 0; at < t1; at = r2(at + 0.15), i++) b.m({ at, actor: 'an', do: 'swap', emoji: (i % 2 ? SWAL : SWAL2).emoji })
     }
     // 飛一圈
-    const PATH: [Vec, number][] = [[{ x: 100, y: 44 }, 0.35], [{ x: 80, y: 38 }, 0.35], [{ x: 64, y: 40 }, 0.3]]
-    let t = 0.9
+    const PATH: [Vec, number][] = [[{ x: 80, y: 38 }, 0.35], [{ x: 64, y: 40 }, 0.3]]
+    // 側身滑翔半秒：翅膀張開、叉尾整個張開（鏡頭先退遠，翅尖不碰上緣）
+    b.c(frame(0.35, 0.3, { z: 1.3, c: { x: 82, y: 46 } }))
+    cm.go(b, 0.5, 0.5, { x: 100, y: 42 }, 'inOut')
+    b.s(0.5, 'whoosh')
+    let t = 1.0
     for (const [p, d] of PATH) {
       flap(t, r2(t + d))
       cm.go(b, t, d, p, 'inOut')
       t = r2(t + d)
     }
-    b.s(0.9, 'whoosh')
-    /** 飛起來之前先退鏡：翅膀張開也不碰到上緣 */
-    b.c(frame(0.75, 0.3, { z: 1.3, c: { x: 80, y: 46 } }))
     // 鏡頭帶到左上的牆角：燕子窩從畫面外推進來
-    b.c(frame(1.35, 0.6, { z: 1.6, c: { x: 54, y: 34 } }))
-    b.m({ at: 1.3, actor: 'nest', do: 'enter', from: { x: -40, y: NEST.y }, dur: 0.5, ease: 'out' }, { at: 1.3, actor: 'nestF', do: 'enter', from: { x: -40, y: NEST.y }, dur: 0.5, ease: 'out' })
+    b.c(frame(1.3, 0.55, { z: 1.6, c: { x: 54, y: 34 } }))
+    b.m({ at: 1.2, actor: 'nest', do: 'enter', from: { x: -40, y: NEST.y }, dur: 0.5, ease: 'out' }, { at: 1.2, actor: 'nestF', do: 'enter', from: { x: -40, y: NEST.y }, dur: 0.5, ease: 'out' })
     // 飛進燕子窩：身體收起來，只剩頭擠在小燕子中間
     const IN = t
     // 方頭縮小一點，擠在中間那隻小燕子的位置：左右兩隻小燕子露在旁邊，螢幕（雙眼）整個在窩沿上面，下巴藏在窩沿後面
@@ -845,29 +880,47 @@ const scenes: Scenes = {
     b.m({ at: r2(IN + 0.25), actor: 'nest', do: 'rotateTo', amount: -8, dur: 0.2, ease: 'back' }, { at: r2(IN + 0.25), actor: 'nestF', do: 'rotateTo', amount: -8, dur: 0.2, ease: 'back' })
     b.f({ at: r2(IN + 0.25), kind: 'burst', x: NEST.x, y: r1(NEST.y + 4), emoji: '🪶', n: 4, scale: 0.6, dur: 0.5 })
     // 小燕子跳起來張嘴叫
-    for (const [i, at] of [r2(IN + 0.55), r2(IN + 0.85), r2(IN + 1.15)].entries()) {
+    for (const [i, at] of [r2(IN + 0.5), r2(IN + 0.8)].entries()) {
       b.m({ at, actor: 'nest', do: 'hop', amount: 1.5, dur: 0.18 }, { at, actor: 'nestF', do: 'hop', amount: 1.5, dur: 0.18 }, { at, actor: 'hd', do: 'hop', amount: 1.5, dur: 0.18 })
       b.f({ at, kind: 'pop', actor: 'nest', emoji: i % 2 ? '🎶' : '🎵', scale: 0.7, dur: 0.4, dx: -6 + 6 * i })
       b.s(at, 'blip')
     }
-    b.m({ at: r2(IN + 0.7), actor: 'hd', do: 'tilt', amount: 8, dur: 0.3 })
-    // 燕子媽媽叼著東西飛回來：家裡怎麼多了一個方頭？嚇一跳；他不好意思地笑
-    const MOM = r2(IN + 1.15)
-    b.m({ at: MOM, actor: 'mom', do: 'enter', from: { x: 150, y: 18 }, dur: 0.4, ease: 'out' })
+    // 燕子媽媽叼著蟲飛回來：小燕子一起張嘴等餵，他慢半拍也張大嘴
+    /** 媽媽（朝左）的嘴在圖的 u 0.08、v 0.42；蟲叼在嘴上 */
+    const MS = 24
+    const beak = (p: Vec): Vec => onActor(p, MS, 0.08, 0.42)
+    const wormAt = (p: Vec): Vec => { const k = beak(p); return { x: r1(k.x - 1.5), y: k.y } }
+    const MOMP: Vec = { x: 92, y: 22 }
+    const MOM = r2(IN + 0.85)
+    const momFrom: Vec = { x: 150, y: 14 }
+    b.m({ at: MOM, actor: 'mom', do: 'enter', from: momFrom, dur: 0.4, ease: 'out' }, { at: MOM, actor: 'worm', do: 'enter', from: wormAt(momFrom), dur: 0.4, ease: 'out' })
     b.s(MOM, 'whoosh')
-    for (let at = MOM, i = 0; at < MOM + 1.1; at = r2(at + 0.15), i++) b.m({ at, actor: 'mom', do: 'swap', emoji: i % 2 ? 'prop:swallow' : 'prop:swallow-carry' })
-    const HUH = r2(MOM + 0.45)
-    b.m({ at: HUH, actor: 'mom', do: 'hop', amount: 3, dur: 0.2 })
-    b.f({ at: HUH, kind: 'pop', actor: 'mom', emoji: '❗', scale: 0.8, dur: 0.45 })
-    b.s(HUH, 'boing')
-    b.m({ at: r2(HUH + 0.2), actor: 'hd', do: 'swap', emoji: BOT('surprised'), half: 'top', cut: NECK.laugh.cut }, { at: r2(HUH + 0.2), actor: 'hd', do: 'hop', amount: 2, dur: 0.2 })
-    b.f({ at: r2(HUH + 0.35), kind: 'sweat', actor: 'hd', dur: 0.5 })
+    const WANT = r2(MOM + 0.4)
+    b.m({ at: WANT, actor: 'nest', do: 'hop', amount: 2.5, dur: 0.2 }, { at: WANT, actor: 'nestF', do: 'hop', amount: 2.5, dur: 0.2 }, { at: r2(WANT + 0.25), actor: 'nest', do: 'hop', amount: 2.5, dur: 0.2 }, { at: r2(WANT + 0.25), actor: 'nestF', do: 'hop', amount: 2.5, dur: 0.2 })
+    b.f({ at: WANT, kind: 'pop', actor: 'nest', emoji: '🎵', scale: 0.9, dur: 0.45, dx: -8 })
+    b.s(WANT, 'blip')
+    const ME = r2(WANT + 0.25)
+    b.m({ at: ME, actor: 'hd', do: 'swap', emoji: BOT('drool'), half: 'top', cut: NECK.laugh.cut }, { at: ME, actor: 'hd', do: 'hop', amount: 2.5, dur: 0.2 })
+    b.s(ME, 'boing')
+    // 媽媽把蟲送到他嘴邊——才發現：這不是我的孩子！停住、嚇一跳
+    const FEED = r2(ME + 0.3)
+    const mouthR: Vec = { x: r1(headIn.x + 8), y: r1(headIn.y - 1) }
+    const momFeed: Vec = { x: r1(MOMP.x + mouthR.x - wormAt(MOMP).x), y: r1(MOMP.y + mouthR.y - wormAt(MOMP).y) }
+    b.m({ at: FEED, actor: 'mom', do: 'moveTo', to: momFeed, dur: 0.3, ease: 'out' }, { at: FEED, actor: 'worm', do: 'moveTo', to: mouthR, dur: 0.3, ease: 'out' })
+    const STOP = r2(FEED + 0.4)
+    b.m({ at: STOP, actor: 'mom', do: 'hop', amount: 3, dur: 0.2 }, { at: STOP, actor: 'worm', do: 'hop', amount: 3, dur: 0.2 })
+    b.f({ at: STOP, kind: 'pop', actor: 'mom', emoji: '❗', scale: 0.9, dur: 0.45 })
+    b.s(STOP, 'boing')
+    b.m({ at: r2(STOP + 0.15), actor: 'hd', do: 'swap', emoji: BOT('surprised'), half: 'top', cut: NECK.laugh.cut })
+    b.f({ at: r2(STOP + 0.3), kind: 'sweat', actor: 'hd', dur: 0.5 })
+    b.m({ at: r2(STOP + 0.3), actor: 'mom', do: 'moveTo', to: { x: r1(momFeed.x + 6), y: r1(momFeed.y - 2) }, dur: 0.25, ease: 'out' }, { at: r2(STOP + 0.3), actor: 'worm', do: 'moveTo', to: { x: r1(mouthR.x + 6), y: r1(mouthR.y - 2) }, dur: 0.25, ease: 'out' })
     b.say(0.45, '是燕子！他飛到燕子的家了！')
     return scene({
-      duration: r2(HUH + 0.95),
+      duration: r2(STOP + 0.85),
       bg: BG,
-      actors: [...room(), nest(), bot('ponder'), ...cm0(SWAL, 'surprised', P0),
-        { id: 'mom', emoji: 'prop:swallow-carry', x: 82, y: 22, size: 24, float: true, hidden: true },
+      actors: [...room(), nest(), bot('bow'), ...cm0(SWAL, 'surprised', P0),
+        { id: 'mom', emoji: 'prop:swallow', x: 92, y: 22, size: 24, float: true, hidden: true },
+        { id: 'worm', emoji: '🐛', ...wormAt(MOMP), size: 7, float: true, pivot: 'center', hidden: true },
         nestFront()],
       ...b.out(),
       camera: [start(CW), ...b.out().camera],

@@ -1431,13 +1431,13 @@ export const STORIES = [
       { id: 'eat', ask: '他吃＿！', all: true, options: [
         { char: '餅', emoji: 'prop:pancake', text: '是餅！好熱！他的頭飛起來了！' },
         { char: '球', emoji: '⚽', text: '是球！球在肚子裡跳，他也跳！' },
-        { char: '書', emoji: 'prop:book-open', text: '是書！他噴紙了！好多紙！' },
+        { char: '書', emoji: 'prop:book-open', text: '是書！他吃書了。好多紙！' },
       ] },
       { id: 'full', text: '他吃太多了！他的頭怪怪的！' },
       { id: 'boot', text: '他摸一摸燈，開機了！' },
       { id: 'turn', ask: '機器人變＿！', options: [
         { char: '豹', emoji: 'prop:leopard-run', text: '是豹！他跑好快，頭打到門了！', ok: true },
-        { char: '蛙', emoji: 'prop:frog-jump', text: '是蛙！他跳起來，吃了一隻蟲！', ok: true },
+        { char: '蛙', emoji: 'prop:frog-jump', text: '是蛙！有蟲！他跳起來吃！', ok: true },
         { char: '燕', emoji: 'prop:swallow', text: '是燕子！他飛到燕子的家了！', ok: true },
       ] },
     ],
