@@ -13,24 +13,25 @@ import type { Scenes } from './index'
 //     重得膝蓋一軟、冒汗、晃一晃，再用力撐住；猴盪到低一點的枝上，用力一晃樹，滿樹的果子嘩啦啦掉下來，在樹下堆成一堆（E1）。
 //   蛇：花花的蛇從左邊溜進來，從她身後溜到樹下，沿著樹幹往上爬，伸長身子去搆大果——尾巴一滑，蛇頭往下看，
 //     小兔張開手想接，下一拍整條掉下來，反把小兔纏成一捆，蛇還冒愛心（蛇抱了小兔）；鬆開以後蛇溜走，小兔頭暈，再回到喘（W1）。
-//   蜂：蜜蜂飛進來，抱住大果的底下拚命往下拉（鏡頭推近大果與蜂：果子被拉長、蜂滿頭汗），拉三下拉不下來；一失手，蜂往後一衝、翻一圈，
-//     屁股撞上小兔的屁屁——兩個一起彈開：小兔咻地飛上天、轉著圈，掉下來趴著；蜂暈頭、醒來偷笑飛走，她爬起來喘（W1）。
-// 好多好多果！大家來吃！——小兔把大果舉到左邊放好（留給自己），跳回來，那堆果子閃一閃，她對右邊招手（W2）。
+//   蜂：蜜蜂飛進來，抱住大果的底下拚命往下拉（鏡頭推近大果與蜂：果子被拉長、蜂滿頭汗），拉三下拉不下來；一失手，蜂往後摔、
+//     回頭看到小兔的屁股，往後退——屁股對屁股碰扁、停一格——兩個一起彈開：小兔咻地飛起來（對「飛」）、轉著圈，掉下來趴著；
+//     蜂暈頭、醒來偷笑飛走，她爬起來喘（W1）。
+// 好多好多果！大家來吃！——小兔把大果舉到左邊，放在小花旁邊（留給自己；之後吃東西的頁都看得到它），跳回來，那堆果子閃一閃，她對右邊招手（W2）。
 // 給＿吃（全部都要；誰吃掉幾顆，樹上的猴子就再丟幾顆下來補回那一堆）：
 //   熊：熊走進來，拿起最上面那顆一口吞下，往後一倒就睡（頭倒在右邊，睡臉不被果子擋）、打呼；猴丟一顆果下來打在熊頭上，熊嚇醒逃走，
 //     那顆果彈回那堆上面。
-//   牛：乳牛衝進來急煞，低頭張大嘴一吸，整堆果子咻咻咻全飛進嘴裡，肚子撐圓、打嗝，搖搖擺擺走掉；猴一顆一顆丟回來。
-//   蟲：毛毛蟲從天上掉下來，停在藍天前揮手亮相；一跳兩跳跳上那堆果子最上面，鑽進最上面那顆（鏡頭推近到兩倍），果子抖個不停，
-//     咔滋咔滋——果子上多了一個洞，牠從洞裡探頭揮手；鏡頭拉回，整顆果子帶著牠一跳一跳往遠處的山坡跳走、越來越小，猴再丟一顆補上。
+//   牛：乳牛衝進來，在那堆果右邊煞住（畫在果堆前面，角、鼻口、鈴鐺都看得到），停一下才低頭張大嘴一吸，整堆果子咻咻咻全飛進嘴裡，肚子撐圓、打嗝，搖搖擺擺走掉；猴一顆一顆丟回來。
+//   蟲：毛毛蟲從天上掉下來，停在兔耳與那堆果中間的藍天前揮手亮相；一跳兩跳跳上那堆果子最上面，鑽進最上面那顆（鏡頭推近到兩倍），果子抖個不停，
+//     咔滋咔滋——果子上多了一個洞，牠的上半身從洞裡探出來揮手（蟲畫在洞後面）；鏡頭拉回，整顆果子帶著牠一跳一跳往遠處的山坡跳走、越來越小，猴再丟一顆補上。
 // 大家都吃了。小兔也要吃大果！——猴從樹上跳下來，把那堆果子一顆一顆塞進嘴裡吃光（吃得好開心，不笑她）；小兔走去舉起她的大果，流口水、張大嘴……果子抖了一下。
 // 大果裡都是蟲！小兔的肚子叫了！——一隻、兩隻、三隻、四隻毛毛蟲從大果裡探出頭來，第四隻最高，連猴都嚇一跳；
-//   小兔放下果子往後跳，肚子咕嚕咕嚕叫——蟲聽到了一起縮回洞裡，再探出一隻偷看；牠遞一小塊果給她，兩個一起笑。
+//   小兔放下果子往後跳，肚子咕嚕咕嚕叫——蟲聽到了一起縮回洞裡，再探出一隻偷看；牠托著一小塊果遞過來，小兔伸手接住、看一看，再一口吃掉，兩個一起笑。
 // 聲音：跳 boing、跌 bonk、亮相 clink、丟 whoosh、果子落地 plop、吞 gulp、打呼 zzz、嗝 hic、咔滋 crack、肚子 rumble。
 //
 // 站位（接戲靠這幾個數字）：小兔 size S 46、一律翻面朝右（看著樹）。樹 x TRX 134、size 124（樹冠左緣約 x 80）。大果 APPLE (72, 13)。
 // W1（等「＿來了」）：小兔 BX 62 tired，大果在枝上（在鏡頭外）；左邊 x 25～45 空著（幫手在那裡亮相）。
 // E1（猴的結尾＝many 的開頭）：小兔 BX 雙手把大果舉在頭上，猴倒掛在 MH2，樹下一堆果子（PILE，最上面是 p5）。
-// W2（等「給＿吃」）：小兔 WX 64 wave，大果放在 BIG_DOWN（x 14 的地上，鏡頭外），猴倒掛在 MH2，那堆果子在 PX 106；吃的動物從右邊來。
+// W2（等「給＿吃」）：小兔 WX 64 wave，大果放在 BIG_DOWN（x 41 的地上、小花 FLOWER 的右邊，一直看得到），猴倒掛在 MH2，那堆果子在 PX 106；吃的動物從右邊來。
 // 鏡頭（2026-12-07 退修：小兔要佔畫面高一半以上）：等著的樣子都推近小兔（FW1、FB2、FC2）；
 //   要看大果的時候（大果在枝上、跳、爬上樹、被戳上天）才拉遠到 FT，演完再推回來。大果一進畫面就整顆都在。
 type Fx = NonNullable<Clip['fx']>[number]
@@ -86,7 +87,7 @@ const bunny = (pose: string, x: number, more: Partial<Actor> = {}): Actor => ({ 
 const bs = (at: number, pose: string): Move => ({ at, actor: 'bunny', do: 'swap', emoji: P(pose) })
 const bm = (at: number, dur: number, x: number, y = BY, more: Partial<Move> = {}): Move => ({ at, dur, actor: 'bunny', do: 'moveTo', to: { x, y }, ...more })
 /** 舉在頭上的大果（lift／jump：雙手舉高，果子在手上面，不擋臉） */
-const overhead = (x: number): Vec => ({ x: r1(x + 1), y: r1(BY - 0.684 * S) })
+const overhead = (x: number): Vec => ({ x: r1(x + 1), y: r1(BY - 0.66 * S) })
 /** 送到嘴邊（eat，朝左：果子貼在嘴的左邊，不蓋住臉） */
 const atMouth = (x: number): Vec => ({ x: r1(x - 0.47 * S), y: r1(BY - 0.08 * S) })
 /** 隱身的角色先移到 p，再在 at 出現（enter 會走向角色「當下」的位置，所以先搬過去） */
@@ -104,7 +105,9 @@ const TRUNK_X = 124
 const RED = 'hue-rotate(12deg) saturate(1.35)'
 const AS = 18
 const APPLE: Vec = { x: 72, y: 13 }
-const BIG_DOWN: Vec = { x: 14, y: 65 }
+const BIG_DOWN: Vec = { x: 41, y: 65 }
+/** 大果放在這朵小花的右邊（many 放、bite 拿都在這裡）；花一直開在草地上，吃東西的那幾頁鏡頭只看得到大果 */
+const FLOWER: Vec = { x: 21, y: gy(9) }
 
 // —— 那堆果（3D 🍎，size 11 → 約 14.3；三、二、一疊起來，最上面是 p5）
 const PX = 106
@@ -122,7 +125,7 @@ const MS = 28
 const MG = gy(MS)
 const MH: Vec = { x: 88, y: 18 }
 const MHAND: Vec = { x: MH.x, y: r1(MH.y + 12) }
-const MH2: Vec = { x: 100, y: 29 }
+const MH2: Vec = { x: 115, y: 29 }
 /** 倒掛時手的位置（monkey-tail 的手在圖的最下面） */
 const MHAND2: Vec = { x: MH2.x, y: r1(MH2.y + 12) }
 const M = (pose: string) => `prop:${pose}`
@@ -138,9 +141,9 @@ const BE = 15
 
 // —— 吃的動物（從右邊來）
 const BEARX = 126
-const COWX = 120
+const COWX = 130
 const BEAR = 50
-const COW = 52
+const COW = 50
 const CAT = 21
 
 /** 全部的角色（陣列順序＝繪製順序） */
@@ -150,21 +153,22 @@ const CAST = (b: Actor, extra: Partial<Record<string, Partial<Actor>>> = {}): Ac
   { id: 'mk', emoji: M('monkey'), x: -20, y: MG, size: MS, hidden: true, ...extra.mk },
   { id: 'snake', emoji: 'prop:snake-flower', x: -20, y: SNG, size: SN, hidden: true, ...extra.snake },
   { id: 'bear', emoji: 'prop:bear', x: 185, y: gy(BEAR), size: BEAR, hidden: true, ...extra.bear },
-  { id: 'cow', emoji: 'prop:cow', x: 185, y: gy(COW), size: COW, hidden: true, ...extra.cow },
   { id: 'cat', emoji: 'prop:caterpillar', x: 110, y: 20, size: CAT, hidden: true, ...extra.cat },
+  { id: 'flower', emoji: '🌼', ...FLOWER, size: 9, ...extra.flower },
   ...PILE.map((p, i): Actor => ({ id: `p${i}`, emoji: '🍎', x: p.x, y: p.y, size: PS, hidden: true, tint: RED, ...extra[`p${i}`] })),
+  { id: 'cow', emoji: 'prop:cow', x: 185, y: gy(COW), size: COW, hidden: true, ...extra.cow },
+  { id: 'wh', emoji: 'prop:caterpillar-wave', x: TOP.x, y: TOP.y, size: 12, float: true, hidden: true, ...extra.wh },
   { id: 'hole', emoji: '🕳️', x: TOP.x, y: TOP.y, size: 9, float: true, hidden: true, ...extra.hole },
-  { id: 'wh', emoji: 'prop:caterpillar-wave', x: TOP.x, y: TOP.y, size: 14, float: true, hidden: true, ...extra.wh },
   b,
   ...[1, 2, 3, 4].map((i): Actor => ({ id: `w${i}`, emoji: 'prop:caterpillar-wave', x: 40, y: 60, size: 13, float: true, hidden: true, ...extra[`w${i}`] })),
   { id: 'big', emoji: '🍎', ...APPLE, size: AS, float: true, hidden: true, tint: RED, ...extra.big },
   { id: 'wrap', emoji: 'prop:snake-wrap', ...WRAP, size: r1(0.58 * S), float: true, hidden: true, ...extra.wrap },
   { id: 'bee', emoji: 'prop:bee', x: 180, y: 10, size: BE, float: true, hidden: true, ...extra.bee },
-  { id: 'bit', emoji: '🍎', x: 40, y: 60, size: 6, float: true, hidden: true, tint: RED, ...extra.bit },
+  { id: 'bit', emoji: '🍎', x: 40, y: 60, size: 8, float: true, hidden: true, tint: RED, ...extra.bit },
 ]
 const pileShown = (): Partial<Record<string, Partial<Actor>>> => Object.fromEntries(PILE.map((_, i) => [`p${i}`, { hidden: false }]))
 const W1 = (): Actor[] => CAST(bunny('tired', BX))
-const E1 = (): Actor[] => CAST(bunny('jump', BX), { ...pileShown(), mk: { emoji: M('monkey-tail'), ...MH2, hidden: false }, hang: { hidden: true }, big: { ...overhead(BX), hidden: false } })
+const E1 = (): Actor[] => CAST(bunny('lift', BX), { ...pileShown(), mk: { emoji: M('monkey-tail'), ...MH2, hidden: false }, hang: { hidden: true }, big: { ...overhead(BX), hidden: false } })
 const W2 = (more: Partial<Record<string, Partial<Actor>>> = {}): Actor[] =>
   CAST(bunny('wave', WX), { ...pileShown(), mk: { emoji: M('monkey-tail'), ...MH2, hidden: false }, hang: { hidden: true }, big: { ...BIG_DOWN, hidden: false }, ...more })
 
@@ -222,17 +226,18 @@ const scenes: Scenes = {
     b.m(bs(LOW, 'ready'), { at: LOW, actor: 'bunny', do: 'squash', amount: 0.22, dur: 0.3 })
     b.f({ at: LOW, kind: 'puff', actor: 'bunny', n: 3, dur: 0.3 })
     const LEAP = 2.45
-    const H = 12.4
-    b.m(bs(LEAP, 'leap'), bm(LEAP, 0.3, BX + 3, r1(BY - H), { ease: 'out' }))
+    /** 最高點：右手（翻面後）在大果正下方，指尖離果底只差一點點 */
+    const PEAK = { x: 53, y: 33.5 }
+    b.m(bs(LEAP, 'leap'), bm(LEAP, 0.3, PEAK.x, PEAK.y, { ease: 'out' }), bs(r2(LEAP + 0.2), 'jump'))
     b.s(LEAP, 'boing')
     b.f({ at: LEAP, kind: 'puff', actor: 'bunny', n: 5, dur: 0.4 })
     // 差一點點：鏡頭推近空隙、大果晃一晃
     const TOPT = r2(LEAP + 0.3)
-    b.c(frame(r2(TOPT - 0.1), 0.2, view(2, 50, 72)))
-    b.m({ at: TOPT, actor: 'bunny', do: 'shake', amount: 0.6, dur: 0.3 })
-    b.m({ at: r2(TOPT + 0.05), actor: 'hang', do: 'tilt', amount: 12, dur: 0.4 })
+    b.c(frame(r2(TOPT - 0.1), 0.2, view(0, 80, 62)))
+    b.m({ at: r2(TOPT + 0.05), actor: 'bunny', do: 'shake', amount: 0.4, dur: 0.3 })
+    b.m({ at: r2(TOPT + 0.1), actor: 'hang', do: 'tilt', amount: 12, dur: 0.4 })
     // 掉下來，一屁股跌坐（鏡頭跟著下來、推近她）
-    const DOWN = r2(TOPT + 0.4)
+    const DOWN = r2(TOPT + 0.45)
     b.m(bs(DOWN, 'surprised'), bm(DOWN, 0.22, BX, BY, { ease: 'in' }), bs(r2(DOWN + 0.22), 'fall'))
     b.c(frame(r2(DOWN - 0.05), 0.3, FW1))
     b.c({ at: r2(DOWN + 0.22), dur: 0.25, do: 'shake', amount: 0.5 })
@@ -299,7 +304,7 @@ const scenes: Scenes = {
     b.s(SAG, 'slide')
     // ……再用力撐住，開心地跳一下
     const HOLD = r2(SAG + 0.6)
-    b.m(bs(HOLD, 'jump'), { at: HOLD, actor: 'bunny', do: 'hop', amount: 3, dur: 0.25 }, { at: HOLD, actor: 'big', do: 'hop', amount: 3, dur: 0.25 })
+    b.m({ at: HOLD, actor: 'bunny', do: 'hop', amount: 3, dur: 0.25 }, { at: HOLD, actor: 'big', do: 'hop', amount: 3, dur: 0.25 })
     b.f({ at: r2(HOLD + 0.1), kind: 'burst', x: r1(BX - 12), y: 24, emoji: '💕', n: 4, scale: 0.7, dur: 0.5 })
     b.s(HOLD, 'boing')
     // 猴盪到低一點的枝上，晃樹：好多果掉下來
@@ -397,8 +402,9 @@ const scenes: Scenes = {
     return scene({ duration: r2(BACK + 0.6), bg: BG, actors: W1(), ...b.out(), camera: [start(FW1), ...b.out().camera] })
   })(),
 
-  // 是蜂！拉不下來！蜂打小兔的屁屁！——蜜蜂飛進來，抱住大果的底下拚命往下拉（鏡頭推近大果與蜂：果子被拉長、蜂滿頭汗），拉不下來；
-  // 一失手，蜂往後一衝、翻一圈，屁股撞上小兔的屁屁——兩個一起彈開，小兔轉著圈飛上天、掉下來趴著；蜂偷笑飛走，她爬起來喘（W1）
+  // 是蜂！拉不下來！小兔飛起來了！——蜜蜂飛進來，抱住大果的底下拚命往下拉（鏡頭推近大果與蜂：果子被拉長、蜂滿頭汗），拉不下來；
+  // 一失手，蜂往後摔；回頭看到小兔的屁股，往後退——屁股對屁股碰扁、停一格——兩個一起彈開，小兔轉著圈飛上天、掉下來趴著；
+  // 蜂偷笑飛走，她爬起來喘（W1）
   'help:蜂': (() => {
     const b = new Bag()
     const flap = (from: number, to: number) => { for (let at = from, i = 0; at < to; at = r2(at + 0.1), i++) b.m({ at, actor: 'bee', do: 'squash', amount: i % 2 ? -0.1 : 0.1, dur: 0.09 }) }
@@ -414,7 +420,7 @@ const scenes: Scenes = {
     const ON = { x: r1(APPLE.x + 1), y: r1(APPLE.y + 13) }
     b.m({ at: GRAB, actor: 'bee', do: 'moveTo', to: ON, dur: 0.25, ease: 'out' }, { at: r2(GRAB + 0.25), actor: 'bee', do: 'swap', emoji: 'prop:bee-carry' })
     b.c(frame(GRAB, 0.35, view(0, 58, 74)))
-    flap(r2(GRAB + 0.25), 2.1)
+    flap(r2(GRAB + 0.25), 2.05)
     for (const [i, at] of [1.1, 1.45].entries()) {
       const d = 3 + i
       b.m({ at, actor: 'bee', do: 'moveTo', to: { x: ON.x, y: r1(ON.y + d) }, dur: 0.22, ease: 'out' }, { at, actor: 'hang', do: 'moveTo', to: { x: APPLE.x, y: r1(APPLE.y + d) }, dur: 0.22, ease: 'out' },
@@ -428,34 +434,38 @@ const scenes: Scenes = {
     const HARD = 1.8
     b.m({ at: HARD, actor: 'bee', do: 'moveTo', to: { x: ON.x, y: r1(ON.y + 7) }, dur: 0.25, ease: 'out' }, { at: HARD, actor: 'hang', do: 'moveTo', to: { x: APPLE.x, y: r1(APPLE.y + 6) }, dur: 0.25, ease: 'out' },
       { at: HARD, actor: 'hang', do: 'stretchTo', amount: 0.78, dur: 0.25, ease: 'out' })
-    for (let at = 2.05, i = 0; at < 2.15; at = r2(at + 0.05), i++) b.m({ at, actor: 'bee', do: 'shake', amount: 0.8, dur: 0.05 })
-    // 一失手：大果彈回去，蜂往後一衝（屁股在前）、翻一圈，屁股撞上小兔的屁屁（「打」2.41 亮）；鏡頭拉遠
-    const SLIP = 2.15
+    for (let at = 2.0, i = 0; at < 2.1; at = r2(at + 0.05), i++) b.m({ at, actor: 'bee', do: 'shake', amount: 0.8, dur: 0.05 })
+    // 一失手：大果彈回去，蜂往後摔（還是面朝右）；鏡頭拉開，框住小兔與蜂
+    const SLIP = 2.1
     b.m({ at: SLIP, actor: 'hang', do: 'moveTo', to: APPLE, dur: 0.1, ease: 'in' }, { at: SLIP, actor: 'hang', do: 'stretchTo', amount: r2(1 / 0.78), dur: 0.1, ease: 'in' },
       { at: r2(SLIP + 0.1), actor: 'hang', do: 'tilt', amount: 14, dur: 0.4 })
     b.s(SLIP, 'boing')
-    b.c(frame(r2(SLIP - 0.05), 0.25, FT))
-    b.m({ at: SLIP, actor: 'bee', do: 'swap', emoji: 'prop:bee-sting' }, { at: SLIP, actor: 'bee', do: 'moveTo', to: { x: 38, y: 44 }, dur: 0.12, ease: 'out' })
-    b.f({ at: SLIP, kind: 'pop', x: 56, y: 28, emoji: '❗', dur: 0.3 })
+    b.c(frame(r2(SLIP - 0.05), 0.25, view(10, 88, 62)))
+    const BACK = { x: 34, y: 46 }
+    b.m({ at: SLIP, actor: 'bee', do: 'swap', emoji: 'prop:bee-sting' }, { at: SLIP, actor: 'bee', do: 'moveTo', to: BACK, dur: 0.18, ease: 'out', arc: 4 })
+    b.m({ at: SLIP, actor: 'bee', do: 'spin', times: 1, dur: 0.18, pivot: 'center' })
     b.s(SLIP, 'whoosh')
-    // 屁股（尾針）在蜂的右下：撞的時候蜂在她左後方、面朝左
+    // 回頭：蜂轉身、看到小兔的屁股（❗）（「小兔」2.18）
+    const LOOK = 2.32
+    b.m({ at: LOOK, actor: 'bee', do: 'flip' }, { at: LOOK, actor: 'bee', do: 'hop', amount: 2, dur: 0.15 })
+    b.f({ at: r2(LOOK + 0.02), kind: 'pop', x: BACK.x, y: r1(BACK.y - 11), emoji: '❗', dur: 0.3 })
+    // 往後退、屁股對屁股碰上：兩個都壓扁，停一格
     const BUTT = { x: r1(BX - 0.25 * S), y: r1(BY + 0.12 * S) }
     const AT = { x: r1(BUTT.x - 9), y: r1(BUTT.y - 5) }
-    const TURN = r2(SLIP + 0.12)
-    b.m({ at: TURN, actor: 'bee', do: 'flip' }, { at: TURN, actor: 'bee', do: 'spin', times: 1, dur: 0.13, pivot: 'center' }, { at: TURN, actor: 'bee', do: 'moveTo', to: AT, dur: 0.13, ease: 'in' })
-    const POKE = r2(TURN + 0.13)
-    b.f({ at: POKE, kind: 'burst', ...BUTT, emoji: '💥', n: 1, scale: 0.8, dur: 0.3 })
-    b.s(POKE, 'bonk')
-    b.m(bs(POKE, 'surprised'), { at: POKE, actor: 'bunny', do: 'squash', amount: 0.15, dur: 0.12 })
-    // 兩個一起彈開：小兔咻地飛上天、轉著圈（比大果還高，可是手沒抓到）；蜂往左下彈開、暈頭
-    const FLY = r2(POKE + 0.12)
+    b.m({ at: r2(LOOK + 0.12), actor: 'bee', do: 'moveTo', to: AT, dur: 0.16, ease: 'in' })
+    const BUMP = r2(LOOK + 0.28)
+    b.s(BUMP, 'bonk')
+    b.m(bs(BUMP, 'surprised'), { at: BUMP, actor: 'bunny', do: 'squash', amount: 0.16, dur: 0.34 }, { at: BUMP, actor: 'bee', do: 'squash', amount: 0.3, dur: 0.34 })
+    b.f({ at: BUMP, kind: 'puff', ...BUTT, n: 3, dur: 0.3 })
+    // 一起彈開（「飛」2.67 亮）：小兔咻地飛上天、轉著圈；蜂往左下彈開、暈頭
+    const FLY = r2(BUMP + 0.3)
     b.m(bs(FLY, 'flee'), bm(FLY, 0.45, 46, 41, { ease: 'out' }), { at: FLY, actor: 'bunny', do: 'spin', times: 2, dur: 0.75, pivot: 'center' })
     b.s(FLY, 'whoosh')
     b.m({ at: r2(FLY + 0.3), actor: 'hang', do: 'tilt', amount: -14, dur: 0.4 })
-    b.m({ at: POKE, actor: 'bee', do: 'swap', emoji: 'prop:bee-dizzy' }, { at: r2(POKE + 0.02), actor: 'bee', do: 'moveTo', to: { x: 30, y: 52 }, dur: 0.3, arc: 6, ease: 'out' })
-    b.f({ at: r2(POKE + 0.3), kind: 'dizzy', actor: 'bee', dur: 0.8 })
-    flap(r2(POKE + 0.05), 4.4)
-    // 掉下來趴著（「屁屁」3.4 亮）；鏡頭推回她身上
+    b.m({ at: FLY, actor: 'bee', do: 'swap', emoji: 'prop:bee-dizzy' }, { at: r2(FLY + 0.02), actor: 'bee', do: 'moveTo', to: { x: 30, y: 54 }, dur: 0.3, arc: 6, ease: 'out' })
+    b.f({ at: r2(FLY + 0.3), kind: 'dizzy', actor: 'bee', dur: 0.8 })
+    flap(r2(FLY + 0.35), 4.9)
+    // 掉下來趴著；鏡頭推回她身上
     const DROP = r2(FLY + 0.75)
     b.m(bs(DROP, 'surprised'), bm(DROP, 0.25, BX, BY, { ease: 'in' }), bs(r2(DROP + 0.25), 'flat'))
     b.c({ at: r2(DROP + 0.25), dur: 0.25, do: 'shake', amount: 0.5 }, frame(r2(DROP + 0.05), 0.35, FW1))
@@ -469,29 +479,30 @@ const scenes: Scenes = {
     const UP = r2(DROP + 1.0)
     b.m(bs(UP, 'tired'), { at: UP, actor: 'bunny', do: 'squash', amount: -0.08, dur: 0.2 })
     b.f({ at: r2(UP + 0.1), kind: 'sweat', actor: 'bunny', dur: 0.5 })
-    b.say(0.35, '是蜂！拉不下來！蜂打小兔的屁屁！')
+    b.say(0.35, '是蜂！拉不下來！小兔飛起來了！')
     return scene({ duration: r2(UP + 0.55), bg: BG, actors: W1(), ...b.out(), camera: [start(FW1), ...b.out().camera] })
   })(),
 
   // 好多好多果！大家來吃！——小兔舉著大果走到左邊放好（留給自己），跳回來，那堆果閃一閃，她對右邊招手（W2）
   many: (() => {
     const b = new Bag()
-    const LEFT = 36
+    const LEFT = 52
     b.m({ at: 0.15, actor: 'bunny', do: 'flip' }, bm(0.15, 0.45, LEFT, BY, { arc: 3 }), { at: 0.15, actor: 'big', do: 'moveTo', to: overhead(LEFT), dur: 0.45, arc: 3 })
     b.c(frame(0.15, 0.45, view(12, 84, 66)))
     const PUT = 0.65
     b.m(bs(PUT, 'reach'), { at: PUT, actor: 'big', do: 'moveTo', to: BIG_DOWN, dur: 0.22, ease: 'in' }, { at: PUT, actor: 'bunny', do: 'squash', amount: 0.12, dur: 0.2 })
     b.s(r2(PUT + 0.22), 'plop')
     b.m({ at: 0.95, actor: 'bunny', do: 'tilt', amount: -6, dur: 0.2 }, { at: 0.95, actor: 'big', do: 'squash', amount: 0.1, dur: 0.2 })
-    b.f({ at: 1.0, kind: 'pop', x: BIG_DOWN.x, y: 50, emoji: '💕', dur: 0.45 })
+    b.f({ at: 0.95, kind: 'burst', x: r1((BIG_DOWN.x + FLOWER.x) / 2), y: 58, emoji: '✨', n: 5, scale: 0.7, dur: 0.5 })
+    b.m({ at: 1.0, actor: 'flower', do: 'tilt', amount: 12, dur: 0.3 })
     // 跳回來，那堆果閃一閃（「果」1.28 亮）
-    const BACK = 1.2
+    const BACK = 1.3
     b.m({ at: BACK, actor: 'bunny', do: 'flip' }, bs(BACK, 'happy'), bm(BACK, 0.35, WX, BY, { arc: 6 }))
-    b.c(frame(BACK, 0.45, FB2))
+    b.c(frame(r2(BACK + 0.05), 0.45, FB2))
     b.s(BACK, 'boing')
-    b.f({ at: 1.25, kind: 'burst', x: PX, y: 60, emoji: '✨', n: 7, scale: 1, dur: 0.6 })
-    for (const [i] of PILE.entries()) b.m({ at: r2(1.25 + i * 0.05), actor: `p${i}`, do: 'hop', amount: 2.5, dur: 0.2 })
-    b.s(1.3, 'clink')
+    b.f({ at: 1.4, kind: 'burst', x: PX, y: 60, emoji: '✨', n: 7, scale: 1, dur: 0.6 })
+    for (const [i] of PILE.entries()) b.m({ at: r2(1.4 + i * 0.05), actor: `p${i}`, do: 'hop', amount: 2.5, dur: 0.2 })
+    b.s(1.4, 'clink')
     // 大家來吃！（1.69 起）
     const WAVE = 1.7
     b.m(bs(WAVE, 'wave'), { at: WAVE, actor: 'bunny', do: 'hop', amount: 2.5, dur: 0.22 })
@@ -560,16 +571,17 @@ const scenes: Scenes = {
   'eat:牛': (() => {
     const b = new Bag()
     const CG = gy(COW)
-    b.m(show(0.03, 'cow', { x: 180, y: CG }), { at: 0.04, actor: 'cow', do: 'moveTo', to: { x: COWX, y: CG }, dur: 0.3, ease: 'in' })
+    b.m(show(0.03, 'cow', { x: 180, y: CG }), { at: 0.04, actor: 'cow', do: 'moveTo', to: { x: COWX, y: CG }, dur: 0.24, ease: 'out' })
     b.s(0.04, 'whoosh')
-    const BRAKE = 0.34
-    b.m({ at: BRAKE, actor: 'cow', do: 'tilt', amount: -8, dur: 0.3 })
+    const BRAKE = 0.28
+    b.m({ at: BRAKE, actor: 'cow', do: 'tilt', amount: -6, dur: 0.22 })
     b.f({ at: BRAKE, kind: 'burst', x: r1(COWX + 18), y: 72, emoji: 'prop:dust-dash', n: 1, scale: 1.2, dur: 0.4 })
     b.s(BRAKE, 'slide')
-    b.f({ at: 0.55, kind: 'burst', actor: 'cow', emoji: '✨', n: 5, scale: 0.8, dur: 0.5 })
+    b.f({ at: 0.5, kind: 'burst', actor: 'cow', emoji: '✨', n: 5, scale: 0.8, dur: 0.5 })
+    b.m({ at: 0.6, actor: 'cow', do: 'hop', amount: 2.5, dur: 0.25 })
     b.m(bs(0.5, 'surprised'), { at: 0.5, actor: 'bunny', do: 'hop', amount: 2.5, dur: 0.22 })
-    // 低頭張大嘴一吸（「一口」1.32）
-    const SUCK = 1.0
+    // 停一下才低頭，張大嘴一吸（「一口」1.32）
+    const SUCK = 1.08
     b.m({ at: SUCK, actor: 'cow', do: 'swap', emoji: 'prop:cow-drink' })
     const MOUTH = { x: r1(COWX - 21), y: 68 }
     for (const [k, i] of [5, 4, 3, 2, 1, 0].entries()) {
@@ -579,7 +591,7 @@ const scenes: Scenes = {
     b.f({ at: r2(SUCK + 0.25), kind: 'blow', x: r1(PX - 14), y: 64, to: MOUTH, dur: 0.6 })
     b.s(r2(SUCK + 0.25), 'whoosh')
     // 吃光光：肚子撐圓、打嗝（「吃光光」1.84）
-    const FULL = 1.8
+    const FULL = 1.9
     b.m({ at: FULL, actor: 'cow', do: 'swap', emoji: 'prop:cow-full' }, { at: FULL, actor: 'cow', do: 'scaleTo', amount: 1.08, dur: 0.25, ease: 'back' })
     b.s(FULL, 'gulp')
     b.m(bs(FULL, 'surprised'), { at: FULL, actor: 'bunny', do: 'hop', amount: 3, dur: 0.22 })
@@ -602,12 +614,12 @@ const scenes: Scenes = {
   })(),
 
   // 是蟲！蟲在果裡吃了一個洞！——毛毛蟲從天上掉下來，停在藍天前揮手；一跳兩跳跳上那堆果最上面，鑽進去（鏡頭推近到兩倍），
-  // 果子抖個不停、咔滋咔滋；果子上多了一個洞，牠從洞裡探頭揮手；鏡頭拉回，整顆果子帶著牠往遠處的山坡一跳一跳走掉，猴再丟一顆補上（W2）
+  // 果子抖個不停、咔滋咔滋；果子上多了一個洞，牠的上半身從洞裡探出來揮手（蟲畫在洞後面）；鏡頭拉回，整顆果子帶著牠往遠處的山坡一跳一跳走掉，猴再丟一顆補上（W2）
   'eat:蟲': (() => {
     const b = new Bag()
-    const SKY = { x: 41, y: 25 }
+    const SKY = { x: 88, y: 27 }
     const SIT = { x: r1(TOP.x + 2), y: r1(TOP.y - 10) }
-    // 從樹上掉下來，停在藍天前面揮手（「蟲」0.57 亮）
+    // 從樹上掉下來，停在兔耳與那堆果中間的藍天前面揮手（「蟲」0.57 亮）
     b.m(show(0.05, 'cat', { x: SKY.x, y: -8 }), { at: 0.06, actor: 'cat', do: 'moveTo', to: SKY, dur: 0.25, ease: 'in' },
       { at: 0.31, actor: 'cat', do: 'swap', emoji: 'prop:caterpillar-wave' }, { at: 0.31, actor: 'cat', do: 'squash', amount: 0.2, dur: 0.2 })
     b.s(0.31, 'boing')
@@ -616,8 +628,8 @@ const scenes: Scenes = {
     b.m({ at: 0.45, actor: 'bunny', do: 'hop', amount: 2.5, dur: 0.22 })
     // 一跳、兩跳，跳到那堆果最上面（「果」1.40）
     const CRAWL = 1.0
-    const MIDW = { x: 90, y: 50 }
-    b.m({ at: CRAWL, actor: 'cat', do: 'moveTo', to: MIDW, dur: 0.18, arc: 1 }, { at: r2(CRAWL + 0.18), actor: 'cat', do: 'swap', emoji: 'prop:caterpillar' },
+    const MIDW = { x: 97, y: 33 }
+    b.m({ at: CRAWL, actor: 'cat', do: 'moveTo', to: MIDW, dur: 0.18, arc: 4 }, { at: r2(CRAWL + 0.18), actor: 'cat', do: 'swap', emoji: 'prop:caterpillar' },
       { at: r2(CRAWL + 0.18), actor: 'cat', do: 'moveTo', to: SIT, dur: 0.18, arc: 6 })
     for (const at of [CRAWL, r2(CRAWL + 0.18)]) b.s(at, 'boing')
     b.m({ at: r2(CRAWL + 0.36), actor: 'cat', do: 'squash', amount: 0.2, dur: 0.15 })
@@ -637,7 +649,8 @@ const scenes: Scenes = {
     // 一個洞，探頭揮手（「洞」2.74）
     const HOLE = 2.47
     const holeAt = (p: Vec, k = 1): Vec => ({ x: r1(p.x - 1 * k), y: r1(p.y - 6 * k) })
-    const headAt = (p: Vec, k = 1): Vec => ({ x: r1(p.x - 1 * k), y: r1(p.y - 15 * k) })
+    /** 蟲畫在洞的後面：只有上半身從洞口冒出來 */
+    const headAt = (p: Vec, k = 1): Vec => ({ x: r1(p.x - 1 * k), y: r1(p.y - 11 * k) })
     b.m(show(HOLE, 'hole', holeAt(TOP)), { at: HOLE, actor: 'hole', do: 'pop', dur: 0.2 })
     b.s(HOLE, 'poof')
     b.m(show(r2(HOLE + 0.25), 'wh', headAt(TOP)), { at: r2(HOLE + 0.25), actor: 'wh', do: 'pop', dur: 0.2 })
@@ -691,7 +704,7 @@ const scenes: Scenes = {
     b.f({ at: 0.75, kind: 'pop', actor: 'bunny', emoji: '❗', dur: 0.4, dx: 7, dy: 8 })
     // 小兔轉身去拿大果（「小兔也要吃大果」1.58～2.93）
     const TURN = 1.4
-    const AX = 46
+    const AX = 58
     b.m({ at: TURN, actor: 'bunny', do: 'flip' }, bs(TURN, 'walk'), bm(TURN, 0.4, AX))
     b.c(frame(1.4, 0.5, FC2))
     b.m(bs(1.85, 'drool'), { at: 1.85, actor: 'bunny', do: 'hop', amount: 2, dur: 0.2 })
@@ -714,10 +727,10 @@ const scenes: Scenes = {
 
   // 大果裡都是蟲！小兔的肚子叫了！——一隻、兩隻、三隻、四隻毛毛蟲從大果裡探出頭來，第四隻最高、把那堆果旁邊的猴也嚇一跳；
   // 小兔把果子放下、往後跳；她的肚子咕嚕咕嚕叫——蟲聽到了，一起縮回洞裡；再探出一隻偷看，跟小兔對看，
-  // 牠遞一小塊果給她，她一口吃掉，兩個一起笑
+  // 牠托著一小塊果遞過來，她伸手接住、看一看，再一口吃掉，兩個一起笑
   end: (() => {
     const b = new Bag()
-    const AX = 46
+    const AX = 58
     const A0 = atMouth(AX)
     const MSPOT = { x: 116, y: MG }
     // 從果子後面冒出來：探出頭的位置（相對大果；都在果子的上面與左邊，不蓋到她的臉）
@@ -740,8 +753,8 @@ const scenes: Scenes = {
     b.s(SCARE, 'boing')
     // 小兔把果子放在地上，往後一跳（「小兔」1.69）
     const DOWN = 1.55
-    const GROUND = { x: 26, y: 65 }
-    const AWAY = 56
+    const GROUND = BIG_DOWN
+    const AWAY = 71
     b.m({ at: DOWN, actor: 'big', do: 'moveTo', to: GROUND, dur: 0.25, ease: 'in' })
     for (const [i, o] of OUT.entries()) b.m({ at: DOWN, actor: `w${i + 1}`, do: 'moveTo', to: { x: r1(GROUND.x + o.x), y: r1(GROUND.y + o.y) }, dur: 0.25, ease: 'in' })
     b.s(r2(DOWN + 0.25), 'plop')
@@ -773,19 +786,25 @@ const scenes: Scenes = {
     b.m(show(PEEK, 'w1', GROUND), { at: r2(PEEK + 0.01), actor: 'w1', do: 'moveTo', to: PEEKAT, dur: 0.3, ease: 'out' })
     b.m({ at: r2(PEEK + 0.35), actor: 'w1', do: 'tilt', amount: 14, dur: 0.3 })
     b.m(bs(3.35, 'ponder'), { at: 3.35, actor: 'bunny', do: 'tilt', amount: -8, dur: 0.3 })
-    // 牠遞一小塊果給她，她一口吃掉
+    // 牠托著一小塊果遞過來；小兔伸手接住，看一看（停一拍），再一口吃掉
     const GIVE = 3.7
+    const HELD = { x: r1(PEEKAT.x + 4), y: r1(PEEKAT.y - 3) }
+    b.m(show(GIVE, 'bit', HELD), { at: GIVE, actor: 'bit', do: 'pop', dur: 0.2 }, { at: GIVE, actor: 'w1', do: 'tilt', amount: -16, dur: 0.3 })
+    b.s(GIVE, 'blip')
+    const TAKE = 3.95
+    const HAND = { x: r1(AWAY - 0.38 * S), y: r1(BY - 0.15 * S) }
+    b.m(bs(TAKE, 'reach'), { at: TAKE, actor: 'bit', do: 'moveTo', to: HAND, dur: 0.15 })
+    b.s(TAKE, 'tap')
+    b.m({ at: r2(TAKE + 0.2), actor: 'bunny', do: 'tilt', amount: -6, dur: 0.3 }, { at: r2(TAKE + 0.2), actor: 'bit', do: 'hop', amount: 1.5, dur: 0.3 })
     const MOUTH = { x: r1(AWAY - 0.21 * S), y: r1(BY - 0.18 * S) }
-    b.m(show(GIVE, 'bit', { x: r1(PEEKAT.x + 4), y: r1(PEEKAT.y + 2) }), { at: r2(GIVE + 0.01), actor: 'bit', do: 'moveTo', to: MOUTH, dur: 0.3, arc: 6 })
-    b.m({ at: GIVE, actor: 'w1', do: 'tilt', amount: -16, dur: 0.25 })
-    b.s(GIVE, 'whoosh')
-    const BITE = r2(GIVE + 0.31)
-    b.m(bs(BITE, 'eat'), { at: BITE, actor: 'bit', do: 'vanish', dur: 0.05 }, { at: BITE, actor: 'bunny', do: 'squash', amount: 0.1, dur: 0.2 })
-    b.s(BITE, 'gulp')
+    const BITE = r2(TAKE + 0.55)
+    b.m(bs(BITE, 'eat'), { at: BITE, actor: 'bit', do: 'moveTo', to: MOUTH, dur: 0.12 }, { at: r2(BITE + 0.12), actor: 'bit', do: 'vanish', dur: 0.05 },
+      { at: r2(BITE + 0.12), actor: 'bunny', do: 'squash', amount: 0.1, dur: 0.2 })
+    b.s(r2(BITE + 0.12), 'gulp')
     // 兩個一起笑
-    const LAUGH = r2(BITE + 0.3)
+    const LAUGH = r2(BITE + 0.4)
     b.m(bs(LAUGH, 'laugh'), { at: LAUGH, actor: 'bunny', do: 'hop', amount: 3, dur: 0.25 }, { at: LAUGH, actor: 'w1', do: 'hop', amount: 3, dur: 0.25 })
-    b.f({ at: r2(LAUGH + 0.05), kind: 'burst', x: 40, y: 40, emoji: '💕', n: 4, scale: 0.7, dur: 0.6 })
+    b.f({ at: r2(LAUGH + 0.05), kind: 'burst', x: 52, y: 40, emoji: '💕', n: 4, scale: 0.7, dur: 0.6 })
     b.m({ at: r2(LAUGH + 0.35), actor: 'bunny', do: 'hop', amount: 2.5, dur: 0.22 }, { at: r2(LAUGH + 0.35), actor: 'w1', do: 'tilt', amount: 14, dur: 0.22 })
     b.m({ at: r2(LAUGH + 0.2), actor: 'mk', do: 'hop', amount: 3, dur: 0.25 })
     b.say(0.3, '大果裡都是蟲！小兔的肚子叫了！')
