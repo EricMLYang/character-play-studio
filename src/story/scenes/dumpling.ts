@@ -8,25 +8,26 @@ import type { Scenes } from './index'
 // 楊捷睿的麵皮放在桌子右邊（WS），他伸手就包得到。
 //
 // 爸爸和楊捷睿在包餃子！——爸爸拍麵皮（唸到「爸爸」）、楊捷睿捏麵皮（唸到「楊捷睿」），唸到「包餃子」兩個人一起捏，
-//   噗一團麵粉，兩顆餃子包好了；爸爸拍拍手上的麵粉，麵粉噴到臉上，一個大噴嚏噴向楊捷睿；兩個人一起笑。
+//   麵皮跟著指尖對折成半月形、捏出褶，噗一團麵粉，兩顆餃子包好了；爸爸拍拍手上的麵粉，麵粉噴到臉上，一個大噴嚏噴向楊捷睿；兩個人一起笑。
 // 爸爸的餃子好大！楊捷睿的好小！——爸爸把他那顆舉過頭：鼓、鼓，一下子變好大，啪地整顆蓋到他頭上當帽子；
 //   楊捷睿把他那顆小小的頂在指尖上（好小），爸爸頭上蓋著大餃子、拿放大鏡湊過來看，父子並排同框；兩個人一起笑，各自丟進鍋裡。
 //   爸爸閉上眼睛顧鍋子哼歌（🎵），楊捷睿頭上冒出燈泡、摀嘴偷笑，桌上又擺好一張麵皮（W1）。
 // 楊捷睿偷偷包＿（全部都要；東西先啵一聲浮在麵皮上方亮相，再掉到麵皮上，他捏兩下、噗一團麵粉包好；三段都從 W1 開始、回到 W1）：
-//   糖：餃子變成金色、閃閃發亮，飄起來轉一圈；爸爸睜開眼，眼睛變星星流口水，伸手要拿——楊捷睿搶先把它丟進鍋裡，
+//   糖：餃子變成金色、閃閃發亮（旁邊露出一小截糖果，出鍋時還認得），飄起來左右搖；爸爸睜開眼，眼睛變星星流口水，伸手要拿——楊捷睿搶先把它丟進鍋裡，
 //     爸爸撲空，低頭看看空手（❓），停一下才大哭；又閉眼哼歌。
 //   果（唸「是水果！」）：蘋果晚一點才掉（唸到「果」還看得到）；餃子一下、一下、一下鼓起來，一角露出紅果皮；
 //     在桌上彈兩下，彈到爸爸頭上咚一聲，再彈進鍋裡；爸爸頭暈坐下，楊捷睿笑翻；爸爸爬起來繼續哼歌。
 //   蟲：餃子前面探出毛毛蟲的頭，跳下桌、變大一點跑過楊捷睿腳下，在桌腳前急煞；爸爸衝過去撲過頭，轉身接住，
 //     抱回去丟向鍋子——餃子掉進水裡，毛毛蟲在鍋口一跳、跳下地跑掉（活的蟲不進滾鍋）；爸爸喘氣。
-// 餃子好了！爸爸吃一口！——鍋子咕嘟咕嘟冒煙，麵皮的位置換成空盤子，三顆怪餃子一顆一顆從鍋裡跳到盤上（金的、帶紅果皮的、有蟲的）；
-//   蟲從餃子裡探頭，父子一起盯著牠，牠才跳下盤子跑掉；爸爸挑起帶紅果皮的那顆一口吃下、鼓著臉嚼……停住，眼睛瞪大、臉變紅、冒一縷煙。
+// 餃子好了！爸爸吃一口！——鍋子咕嘟咕嘟冒煙，麵皮的位置換成空盤子，三顆怪餃子一顆一顆從鍋裡跳到盤上
+//   （帶一截糖果的金餃子、帶紅果皮的、扁扁的空餃子）；父子湊近看空的那顆（❓），地上的蟲從桌腳後面探頭一下；
+//   兩個人一起看帶紅果皮的那顆，爸爸流口水伸手，唸到「口」時餃子正好碰到嘴；爸爸挑起帶紅果皮的那顆一口吃下、鼓著臉嚼……停住，眼睛瞪大、臉變紅、冒一縷煙。
 // 好熱！好熱！爸爸的嘴裡有火！——爸爸吐舌頭搧風跳兩下、頭上冒煙；臉漲紅，嘴裡噴出一團火；楊捷睿嚇到發抖（W2）。
 // 爸爸，這是＿（都可以，三個結局各一張貼紙；楊捷睿把東西舉過頭亮相，再跑到爸爸面前）：
 //   冰：冰塊伸向火，一碰到就滴滴答答融掉，嘩——水澆在爸爸身上，火不見了；接著冷到發抖，楊捷睿抱住他，爸爸也抱回去（抱抱只留給冰）。
 //   茶：好熱的茶！爸爸一口喝下，噴出一大團火，火跳到他頭上燒，他左跳右跳；砰一團白煙，火熄了、頭髮炸開；兩個人一起笑翻。
 //     （不把爸爸整個染黑：染黑的人臉會像在扮別的膚色，改成頭上著火）
-//   心（唸「是愛心！」）：楊捷睿畫的愛心卡；火變成一串愛心，爸爸感動到噴眼淚，把卡緊緊貼在胸口；楊捷睿拍拍自己的心口，兩個人都笑了。
+//   心（唸「是愛心！」）：楊捷睿畫的愛心卡；火變成一串愛心，爸爸眼角一滴淚，把卡緊緊貼在胸口；楊捷睿拍拍自己的心口；唸到「開心」爸爸大笑。
 // 聲音：拍麵皮 tap、麵粉 poof、噴嚏 achoo、丟進鍋 splash／plop、東西出現 blip、捏 tap、金光 blip、鼓起來 boing、彈 boing、
 //   打頭 bonk、跑 tap、鍋子 bubble、吃 gulp／tap、熱 hic、火 whoosh、冰 deflate、牙齒打架 tap、黑煙 poof、愛心 cheer。
 //
@@ -116,7 +117,7 @@ const skin = (hidden = false): Actor => ({ id: 'skin', emoji: '⚪', ...SKIN, si
 /** 開場就擺好的：桌子拉寬、麵皮壓扁 */
 const setup = (ids: string[] = ['skin']): Move[] => [
   { at: 0, actor: 'table', do: 'stretchTo', amount: TW, dur: 0 },
-  ...ids.map((actor) => ({ at: 0, actor, do: 'stretchTo' as const, amount: actor === 'plate' ? PLW : SKW, dur: 0 })),
+  ...ids.map((actor) => ({ at: 0, actor, do: 'stretchTo' as const, amount: actor === 'plate' ? PLW : actor === 'empty' ? EW : SKW, dur: 0 })),
 ]
 
 // —— 餃子
@@ -134,6 +135,16 @@ const ON_PLATE: Vec[] = [onPlate(-12, DM), onPlate(-2, DM), onPlate(8, DM)]
 const GOLD = 'sepia(1) saturate(5) hue-rotate(-10deg) brightness(1.15)'
 const plate = (hidden = false): Actor => ({ id: 'plate', emoji: '⚪', ...PL, size: PLS, float: true, tint: PLATE_T, hidden })
 const goldDum = (hidden = false): Actor => ({ id: 'gold', emoji: 'prop:dumpling', ...ON_PLATE[0], size: DM, float: true, tint: GOLD, pivot: 'center', hidden })
+/** 金餃子左邊露出一小截糖果（認得出是包了糖的那顆） */
+const CS = 5
+const candyOf = (p: Vec, k = 1): Vec => ({ x: r1(p.x - 0.36 * eff(DM) * k), y: r1(p.y - 0.12 * eff(DM) * k) })
+const candy = (p: Vec = ON_PLATE[0], hidden = false): Actor => ({ id: 'candy', emoji: '🍬', ...candyOf(p), size: CS, float: true, pivot: 'center', hidden })
+/** 有蟲的那顆出鍋時是空的：扁扁地趴在盤子上 */
+const EW = 1.3
+const EMPTY_ON: Vec = { x: WS + 3, y: r1(ON_PLATE[2].y + 1) }
+const emptyDum = (hidden = false): Actor => ({ id: 'empty', emoji: 'prop:dumpling', ...EMPTY_ON, size: DM, float: true, pivot: 'center', hidden })
+/** W2 的桌面：盤子、帶糖的金餃子、空餃子 */
+const w2Table = (): Actor[] => [table(), pot(), plate(), candy(), goldDum(), emptyDum()]
 
 /** 噗一團麵粉 */
 const flour = (b: Bag, at: number, p: Vec, scale = 0.9) => {
@@ -282,6 +293,16 @@ const scenes: Scenes = {
       b.m({ at, actor: 'skinD', do: 'squash', amount: 0.3, dur: 0.15 }, { at, actor: 'skin', do: 'squash', amount: 0.3, dur: 0.15 })
       b.s(at, 'tap')
     }
+    // 麵皮跟著指尖折起來：第一下對折成半月形（只畫白圓的上半），第二下捏出褶（換成米白的餃子）
+    const HALF = 1.3
+    for (const id of ['skin', 'skinD']) {
+      const x = id === 'skin' ? SKIN.x : SKIN_D.x
+      b.m({ at: PINCH, actor: id, do: 'swap', half: 'top' }, { at: PINCH, actor: id, do: 'stretchTo', amount: r2(HALF / SKW), dur: 0.1 },
+        { at: PINCH, actor: id, do: 'moveTo', to: { x, y: REST }, dur: 0.1 })
+      const at = r2(PINCH + 0.2)
+      b.m({ at, actor: id, do: 'swap', emoji: 'prop:dumpling', half: 'whole' }, { at, actor: id, do: 'stretchTo', amount: r2(1 / HALF), dur: 0.01 },
+        { at, actor: id, do: 'moveTo', to: { x, y: r1(REST - 0.3 * eff(id === 'skin' ? SK : 11)) }, dur: 0.01 })
+    }
     const DONE = r2(PINCH + 0.4)
     flour(b, DONE, { x: SKIN_D.x, y: r1(SKIN_D.y - 4) }, 1)
     flour(b, r2(DONE + 0.05), { x: WS, y: r1(SKIN.y - 2) }, 0.7)
@@ -350,22 +371,33 @@ const scenes: Scenes = {
     b.m(ys(SMALL, 'know'), { at: SMALL, actor: 'tiny', do: 'moveTo', to: onTip, dur: 0.25, ease: 'out' })
     b.m({ at: r2(SMALL + 0.3), actor: 'yang', do: 'hop', amount: 2, dur: 0.2 }, { at: r2(SMALL + 0.3), actor: 'tiny', do: 'hop', amount: 2, dur: 0.2 })
     b.f({ at: r2(SMALL + 0.35), kind: 'burst', ...onTip, emoji: '✨', n: 5, scale: 0.5, dur: 0.45 })
-    // 爸爸（頭上蓋著大餃子）拿放大鏡湊過來看：父子並排，大的、小的、兩張臉都在畫面裡
+    // 爸爸（頭上蓋著大餃子）拿放大鏡湊過來；楊捷睿把小餃子放在桌邊，放大鏡正好在它前面：
+    // 鏡片裡是一顆看得到褶的餃子，鏡片外還是小小一粒
     const LOOK = 2.05
-    const NX = 92
+    const NX = 90
+    const LENS = dadAt(0.285, 0.39, NX)
+    const onT: Vec = { x: r1(LENS.x + 4), y: r1(REST - 0.46 * eff(TINY)) }
     b.m(ds(LOOK, 'think'), { at: LOOK, actor: 'dad', do: 'moveTo', to: { x: NX, y: DY }, dur: 0.35, ease: 'out' },
       { at: LOOK, actor: 'bigD', do: 'moveTo', to: hat(NX), dur: 0.35, ease: 'out' })
     b.m({ at: LOOK, actor: 'dad', do: 'tilt', amount: 0, dur: 0.2 }, { at: LOOK, actor: 'bigD', do: 'tilt', amount: 0, dur: 0.2 })
-    for (const at of [2.8, 3.05]) {
-      b.m({ at, actor: 'dad', do: 'hop', amount: 1.5, dur: 0.18 }, { at, actor: 'bigD', do: 'hop', amount: 1.5, dur: 0.18 })
-      b.m({ at: r2(at + 0.05), actor: 'tiny', do: 'hop', amount: 2, dur: 0.18 }, { at: r2(at + 0.05), actor: 'yang', do: 'hop', amount: 1.5, dur: 0.18 })
+    const PUT = 2.4
+    b.m(ys(PUT, 'reach'), { at: PUT, actor: 'tiny', do: 'moveTo', to: onT, dur: 0.2, arc: 3, ease: 'out' })
+    b.s(r2(PUT + 0.2), 'tap')
+    const ZOOM = r2(PUT + 0.25)
+    b.m({ at: ZOOM, actor: 'lensD', do: 'pop', dur: 0.2 }, { at: ZOOM, actor: 'lensD', do: 'scaleTo', amount: 1.5, dur: 0.2, ease: 'back' }, ys(r2(ZOOM + 0.1), 'point'))
+    b.f({ at: r2(ZOOM + 0.1), kind: 'burst', ...LENS, emoji: '✨', n: 5, scale: 0.5, dur: 0.4 })
+    b.s(ZOOM, 'blip')
+    for (const at of [2.9, 3.15]) {
+      b.m({ at, actor: 'dad', do: 'hop', amount: 1.5, dur: 0.18 }, { at, actor: 'bigD', do: 'hop', amount: 1.5, dur: 0.18 }, { at, actor: 'lensD', do: 'hop', amount: 1.5, dur: 0.18 })
+      b.m({ at: r2(at + 0.05), actor: 'yang', do: 'hop', amount: 1.5, dur: 0.18 })
     }
+    b.m({ at: 3.4, actor: 'lensD', do: 'vanish', dur: 0.1 })
     // 一起笑（鏡頭退回來）
     const HAHA = 3.4
     b.c(frame(r2(HAHA - 0.1), 0.35, { z: 1, c: { x: 80, y: 45 } }))
     b.m(ds(HAHA, 'laugh'), ys(r2(HAHA + 0.05), 'laugh'))
     b.m({ at: HAHA, actor: 'dad', do: 'hop', amount: 2, dur: 0.22 }, { at: HAHA, actor: 'bigD', do: 'hop', amount: 2, dur: 0.22 },
-      { at: r2(HAHA + 0.1), actor: 'yang', do: 'hop', amount: 3, dur: 0.22 }, { at: r2(HAHA + 0.1), actor: 'tiny', do: 'hop', amount: 3, dur: 0.22 })
+      { at: r2(HAHA + 0.1), actor: 'yang', do: 'hop', amount: 3, dur: 0.22 })
     // 丟進鍋裡：爸爸的大的、楊捷睿的小的；爸爸走回原位
     const T1 = 3.75
     b.m(ds(T1, 'throw'))
@@ -383,7 +415,8 @@ const scenes: Scenes = {
     return scene({
       duration: r2(W + 0.8),
       bg: BG,
-      actors: [table(), pot(), skin(true), bigD(), tiny(), dad('laugh'), yang('laugh')],
+      actors: [table(), pot(), skin(true), bigD(), tiny(), dad('laugh'), yang('laugh'),
+        { id: 'lensD', emoji: 'prop:dumpling', ...dadAt(0.285, 0.39, 90), size: TINY, float: true, pivot: 'center', hidden: true }],
       ...b.out(),
     })
   })(),
@@ -395,13 +428,16 @@ const scenes: Scenes = {
     b.m(setup())
     hum(b, 0.05, 0.9)
     const DONE = wrap(b, 'item')
-    // 變金色、閃閃的：飄起來轉一圈
+    // 變金色、閃閃的（旁邊露出一小截糖果）：飄起來左右搖
     const GLOW = r2(DONE + 0.15)
-    b.m({ at: GLOW, actor: 'dum', do: 'tint', filter: GOLD, dur: 0.2 })
+    b.m({ at: GLOW, actor: 'dum', do: 'tint', filter: GOLD, dur: 0.2 }, { at: GLOW, actor: 'candy', do: 'pop', dur: 0.2 })
     b.s(GLOW, 'blip')
     const HIGH: Vec = { x: WS, y: 40 }
-    b.m({ at: r2(GLOW + 0.1), actor: 'dum', do: 'moveTo', to: HIGH, dur: 0.4, ease: 'out' }, { at: r2(GLOW + 0.35), actor: 'dum', do: 'spin', times: 1, dur: 0.5 })
-    b.m({ at: r2(GLOW + 0.1), actor: 'dum', do: 'scaleTo', amount: 1.5, dur: 0.4, ease: 'back' })
+    b.m({ at: r2(GLOW + 0.1), actor: 'dum', do: 'moveTo', to: HIGH, dur: 0.4, ease: 'out' }, { at: r2(GLOW + 0.1), actor: 'candy', do: 'moveTo', to: candyOf(HIGH, 1.5), dur: 0.4, ease: 'out' })
+    b.m({ at: r2(GLOW + 0.1), actor: 'dum', do: 'scaleTo', amount: 1.5, dur: 0.4, ease: 'back' }, { at: r2(GLOW + 0.1), actor: 'candy', do: 'scaleTo', amount: 1.5, dur: 0.4, ease: 'back' })
+    for (const [i, at] of [r2(GLOW + 0.4), r2(GLOW + 0.65)].entries()) {
+      b.m({ at, actor: 'dum', do: 'tilt', amount: i ? -12 : 12, dur: 0.25 }, { at, actor: 'candy', do: 'hop', amount: 1.5, dur: 0.25 }, { at, actor: 'dum', do: 'hop', amount: 1.5, dur: 0.25 })
+    }
     for (const [i, at] of [GLOW, r2(GLOW + 0.35), r2(GLOW + 0.7)].entries()) {
       b.f({ at, kind: 'burst', x: WS, y: i ? HIGH.y : DUM.y, emoji: i === 1 ? '🌟' : '✨', n: 8, scale: 0.9, dur: 0.5 })
       if (i) b.s(at, 'blip')
@@ -416,7 +452,7 @@ const scenes: Scenes = {
     // 楊捷睿搶先丟進鍋裡
     const THROW = r2(GRAB + 0.1)
     b.m(ys(THROW, 'throw'))
-    const IN = toss(b, r2(THROW + 0.05), ['dum'], 0.35, 6)
+    const IN = toss(b, r2(THROW + 0.05), ['dum', 'candy'], 0.35, 6)
     b.f({ at: IN, kind: 'burst', x: RIM.x, y: r1(RIM.y - 3), emoji: '✨', n: 6, scale: 0.8, dur: 0.5 })
     b.m({ at: r2(IN - 0.1), actor: 'dad', do: 'squash', amount: 0.15, dur: 0.2 })
     // 爸爸撲空：低頭看看空空的手……停一下，才大哭
@@ -434,7 +470,7 @@ const scenes: Scenes = {
     return scene({
       duration: r2(CRY + 1.35),
       bg: BG,
-      actors: [table(), pot(), skin(), hover('🍬', 11), dum(), dad('smug'), yang('giggle')],
+      actors: [table(), pot(), skin(), hover('🍬', 11), candy(DUM, true), dum(), dad('smug'), yang('giggle')],
       ...b.out(),
     })
   })(),
@@ -600,8 +636,8 @@ const scenes: Scenes = {
     })
   })(),
 
-  // 餃子好了！爸爸吃一口！——鍋子咕嘟咕嘟冒煙，一盤餃子出現在麵皮的位置，三顆怪餃子一顆一顆跳上盤子；有蟲的那顆又跳下盤子跑掉；
-  // 爸爸流口水，圓的那顆飛到他手上，一口吃下、鼓著臉嚼……停住，眼睛瞪大、臉變紅、頭上冒一縷煙
+  // 餃子好了！爸爸吃一口！——空盤子上一顆一顆落下帶糖的金餃子、帶紅果皮的、扁扁的空餃子；父子湊近看空的那顆，
+  // 地上的蟲從桌腳後面探頭一下；兩個人一起看帶紅果皮的那顆，爸爸伸手、一口吃下、鼓著臉嚼……停住，眼睛瞪大、臉變紅、頭上冒一縷煙
   cook: (() => {
     const b = new Bag()
     b.m(setup(['skin']))
@@ -616,49 +652,47 @@ const scenes: Scenes = {
     const PLATE = 0.3
     b.m({ at: PLATE, actor: 'skin', do: 'vanish', dur: 0.01 }, { at: PLATE, actor: 'plate', do: 'pop', dur: 0.25 }, { at: PLATE, actor: 'plate', do: 'stretchTo', amount: PLW, dur: 0.01 })
     b.s(PLATE, 'plop')
-    // 三顆怪餃子從鍋裡一顆一顆跳到盤子上：金的、帶紅果皮的、有蟲的
-    const LAND = [0.55, 1.05, 1.55]
+    // 三顆怪餃子從鍋裡一顆一顆跳到盤上：帶糖的金餃子、帶紅果皮的、空的
+    const LAND = [0.55, 1.0, 1.45]
     const fly = (at: number, id: string, to: Vec) => {
       b.m({ at, actor: id, do: 'pop', dur: 0.1 }, { at: r2(at + 0.01), actor: id, do: 'moveTo', to, dur: 0.35, arc: 12, ease: 'linear' })
     }
     fly(r2(LAND[0] - 0.35), 'gold', ON_PLATE[0])
+    fly(r2(LAND[0] - 0.35), 'candy', candyOf(ON_PLATE[0]))
     b.f({ at: LAND[0], kind: 'burst', ...ON_PLATE[0], emoji: '✨', n: 6, scale: 0.7, dur: 0.45 })
     b.s(LAND[0], 'blip')
     fly(r2(LAND[1] - 0.35), 'bao', FRUIT_ON)
     fly(r2(LAND[1] - 0.35), 'peel', peelOf(FRUIT_ON, FD))
     b.m({ at: LAND[1], actor: 'bao', do: 'squash', amount: 0.25, dur: 0.2 }, { at: LAND[1], actor: 'bao', do: 'hop', amount: 3, dur: 0.25 }, { at: LAND[1], actor: 'peel', do: 'hop', amount: 3, dur: 0.25 })
     b.s(LAND[1], 'boing')
-    fly(r2(LAND[2] - 0.35), 'bug', ON_PLATE[2])
-    b.s(LAND[2], 'plop')
-    b.m(ys(0.6, 'happy'), { at: 0.6, actor: 'yang', do: 'hop', amount: 3, dur: 0.25 }, { at: 1.1, actor: 'yang', do: 'hop', amount: 2, dur: 0.22 })
-    // 蟲從餃子裡探頭：父子一起盯著牠
-    const PEEK = r2(LAND[2] + 0.2)
-    b.m({ at: PEEK, actor: 'cat', do: 'pop', dur: 0.2 })
-    b.s(PEEK, 'blip')
-    b.m(ds(r2(PEEK + 0.05), 'surprised'), ys(r2(PEEK + 0.05), 'surprised'))
-    b.m({ at: r2(PEEK + 0.05), actor: 'dad', do: 'hop', amount: 2, dur: 0.2 }, { at: r2(PEEK + 0.05), actor: 'yang', do: 'hop', amount: 2, dur: 0.2 })
-    b.f({ at: r2(PEEK + 0.1), kind: 'pop', actor: 'yang', emoji: '❗', dur: 0.4 })
-    b.m({ at: r2(PEEK + 0.3), actor: 'cat', do: 'tilt', amount: 15, dur: 0.2 })
-    // 牠跳下盤子跑掉
-    const ESC = r2(PEEK + 0.5)
-    const bugTo = (at: number, to: Vec, dur: number, arc?: number) => {
-      b.m({ at, actor: 'bug', do: 'moveTo', to, dur, ease: 'linear', ...(arc ? { arc } : {}) }, { at, actor: 'cat', do: 'moveTo', to: catOf(to), dur, ease: 'linear', ...(arc ? { arc } : {}) })
-    }
-    bugTo(ESC, { x: 108, y: 71 }, 0.3, 5)
-    bugTo(r2(ESC + 0.3), { x: 185, y: 70 }, 0.45)
-    for (let at = r2(ESC + 0.3); at < ESC + 0.7; at = r2(at + 0.15)) {
-      b.m({ at, actor: 'bug', do: 'hop', amount: 2, dur: 0.13 }, { at, actor: 'cat', do: 'hop', amount: 2, dur: 0.13 })
-      b.s(at, 'tap')
-    }
-    b.m(ys(r2(ESC + 0.2), 'laugh'), { at: r2(ESC + 0.35), actor: 'yang', do: 'hop', amount: 4, dur: 0.3 })
-    // 爸爸不管蟲了：流口水，挑起帶紅果皮的那顆，送到嘴邊
-    const DROOL = r2(ESC + 0.1)
-    b.m(ds(DROOL, 'drool'), { at: DROOL, actor: 'dad', do: 'hop', amount: 2, dur: 0.2 })
-    b.f({ at: r2(DROOL + 0.05), kind: 'burst', ...FRUIT_ON, emoji: '✨', n: 5, scale: 0.6, dur: 0.4 })
-    const TAKE = r2(DROOL + 0.35)
+    // 第三顆：扁扁地落在盤子上，裡面空空的
+    fly(r2(LAND[2] - 0.35), 'empty', EMPTY_ON)
+    b.m({ at: LAND[2], actor: 'empty', do: 'stretchTo', amount: EW, dur: 0.15 })
+    b.s(LAND[2], 'deflate')
+    b.m(ys(0.6, 'happy'), { at: 0.6, actor: 'yang', do: 'hop', amount: 3, dur: 0.25 }, { at: 1.05, actor: 'yang', do: 'hop', amount: 2, dur: 0.22 })
+    // 父子湊近看：是空的
+    const LEAN = r2(LAND[2] + 0.2)
+    b.m(ds(LEAN, 'peek'), ys(LEAN, 'listen'), { at: LEAN, actor: 'dad', do: 'moveTo', to: { x: r1(DX + 6), y: DY }, dur: 0.2 })
+    b.m({ at: r2(LEAN + 0.15), actor: 'empty', do: 'squash', amount: 0.25, dur: 0.2 })
+    b.f({ at: r2(LEAN + 0.15), kind: 'pop', actor: 'dad', emoji: '❓', dur: 0.45 })
+    // 地上的蟲從桌腳後面探頭一下
+    const BUG = r2(LEAN + 0.35)
+    b.m({ at: BUG, actor: 'cat', do: 'pop', dur: 0.2 }, { at: r2(BUG + 0.2), actor: 'cat', do: 'tilt', amount: 15, dur: 0.25 })
+    b.s(BUG, 'blip')
+    b.m(ys(r2(BUG + 0.05), 'surprised'), { at: r2(BUG + 0.05), actor: 'yang', do: 'hop', amount: 2, dur: 0.2 })
+    b.f({ at: r2(BUG + 0.1), kind: 'pop', actor: 'yang', emoji: '❗', dur: 0.4 })
+    b.m({ at: r2(BUG + 0.5), actor: 'cat', do: 'vanish', dur: 0.15 }, ys(r2(BUG + 0.45), 'giggle'))
+    // 兩個人一起看帶紅果皮的那顆：爸爸流口水，伸手
+    const LOOKF = r2(BUG + 0.55)
+    b.m(ds(LOOKF, 'drool'), { at: LOOKF, actor: 'dad', do: 'moveTo', to: { x: DX, y: DY }, dur: 0.2 }, { at: LOOKF, actor: 'dad', do: 'hop', amount: 2, dur: 0.2 })
+    b.m(ys(r2(LOOKF + 0.05), 'happy'))
+    b.m({ at: LOOKF, actor: 'bao', do: 'hop', amount: 2, dur: 0.2 }, { at: LOOKF, actor: 'peel', do: 'hop', amount: 2, dur: 0.2 })
+    b.f({ at: r2(LOOKF + 0.05), kind: 'burst', ...FRUIT_ON, emoji: '✨', n: 5, scale: 0.6, dur: 0.4 })
+    const TAKE = r2(LOOKF + 0.3)
     b.m(ds(TAKE, 'reach'))
     b.m({ at: r2(TAKE + 0.05), actor: 'bao', do: 'moveTo', to: EAT, dur: 0.3, arc: 8, ease: 'inOut' }, { at: r2(TAKE + 0.05), actor: 'peel', do: 'moveTo', to: peelOf(EAT, FD), dur: 0.3, arc: 8, ease: 'inOut' })
     b.s(r2(TAKE + 0.05), 'whoosh')
+    // 唸到「口」：餃子正好碰到嘴
     const BITE = r2(TAKE + 0.35)
     b.m(ds(BITE, 'eat'), { at: BITE, actor: 'dad', do: 'squash', amount: 0.12, dur: 0.2 })
     b.s(BITE, 'gulp')
@@ -678,15 +712,15 @@ const scenes: Scenes = {
     b.f({ at: r2(RED + 0.1), kind: 'burst', x: r1(DAD_TOP.x + 2), y: r1(DAD_TOP.y - 4), emoji: 'prop:smoke', n: 1, scale: 0.7, dur: 0.45 })
     b.f({ at: r2(RED + 0.15), kind: 'sweat', actor: 'dad', dur: 0.45 })
     b.s(r2(RED + 0.1), 'poof')
-    b.say(0.45, '餃子好了！爸爸吃一口！')
+    // 「口」在這句的第 8.7 個字寬（標點 0.7），一個字寬約 0.22 秒：讓「口」亮的時候正好 BITE
+    b.say(r2(BITE - 1.9), '餃子好了！爸爸吃一口！')
     const hid = { x: RIM.x, y: r1(RIM.y - 2) }
     return scene({
       duration: r2(RED + 0.65),
       bg: BG,
-      actors: [table(), pot(), skin(), plate(true), { ...goldDum(true), ...hid },
-        dad('smug'), yang('giggle'),
-        { id: 'cat', emoji: 'prop:caterpillar', ...catOf(ON_PLATE[2]), size: CT, float: true, flip: true, hidden: true },
-        { id: 'bug', emoji: 'prop:dumpling', ...hid, size: DM, float: true, hidden: true }, { ...peel(), ...hid }, { ...bao(), ...hid }],
+      actors: [{ id: 'cat', emoji: 'prop:caterpillar', x: 111, y: 69, size: CT, float: true, hidden: true },
+        table(), pot(), skin(), plate(true), { ...candy(ON_PLATE[0], true), ...hid }, { ...goldDum(true), ...hid }, { ...emptyDum(true), ...hid },
+        dad('smug'), yang('giggle'), { ...peel(), ...hid }, { ...bao(), ...hid }],
       ...b.out(),
     })
   })(),
@@ -694,7 +728,7 @@ const scenes: Scenes = {
   // 好熱！好熱！爸爸的嘴裡有火！——爸爸吐舌頭搧風跳兩下、頭上冒煙；臉漲紅，嘴裡噴出一團火；楊捷睿嚇到發抖（W2）
   hot: (() => {
     const b = new Bag()
-    b.m(setup(['plate']))
+    b.m(setup(['plate', 'empty']))
     b.m({ at: 0.05, actor: 'bao', do: 'vanish', dur: 0.05 }, { at: 0.05, actor: 'peel', do: 'vanish', dur: 0.05 })
     b.s(0.05, 'gulp')
     // 好熱！好熱！吐舌頭搧風跳兩下
@@ -731,7 +765,7 @@ const scenes: Scenes = {
     return scene({
       duration: r2(FIRE_AT + 1.75),
       bg: BG,
-      actors: [table(), pot(), plate(), goldDum(), dad('spicy'), yang('surprised'), peel(EAT, false), bao(EAT, false), fire(true)],
+      actors: [...w2Table(), dad('spicy'), yang('surprised'), peel(EAT, false), bao(EAT, false), fire(true)],
       ...b.out(),
     })
   })(),
@@ -740,7 +774,7 @@ const scenes: Scenes = {
   // 嘩——一大片水澆在爸爸身上，嘶一團白煙，火不見了；爸爸鬆一口氣，接著冷到發抖、牙齒打架，楊捷睿抱住他，爸爸也抱回去
   'give:冰': (() => {
     const b = new Bag()
-    b.m(setup(['plate']))
+    b.m(setup(['plate', 'empty']))
     flicker(b, 0.1)
     const IC = 14
     const AT = bring(b, IC)
@@ -785,7 +819,7 @@ const scenes: Scenes = {
     return scene({
       duration: r2(BACK + 1.0),
       bg: BG,
-      actors: [table(), pot(), plate(), goldDum(), dad('spicy'), yang('scared'), fire(), gift('prop:ice', IC)],
+      actors: [...w2Table(), dad('spicy'), yang('scared'), fire(), gift('prop:ice', IC)],
       ...b.out(),
     })
   })(),
@@ -794,14 +828,19 @@ const scenes: Scenes = {
   // 火跳到他的頭上燒；他嚇得左跳右跳，頭上的火跟著跳；砰一團白煙，火熄了，頭髮炸成刺刺的一團；兩個人對看，一起笑翻
   'give:茶': (() => {
     const b = new Bag()
-    b.m(setup(['plate']))
+    b.m(setup(['plate', 'empty']))
     flicker(b, 0.1)
     const TE = 14
     const AT = bring(b, TE)
+    // 杯面浮著一大片綠茶葉（一看就是茶，不是湯），跟著杯子走
+    const onCup = (p: Vec, k = 1): Vec => ({ x: r1(p.x - 0.05 * eff(TE) * k), y: r1(p.y - 0.2 * eff(TE) * k) })
+    b.m({ at: 0.05, actor: 'leaf', do: 'pop', dur: 0.25 }, { at: 0.1, actor: 'leaf', do: 'hop', amount: 3, dur: 0.25 })
+    b.m({ at: 0.6, actor: 'leaf', do: 'moveTo', to: onCup(GIFT_UP(TE, NEAR)), dur: 0.4, ease: 'out' })
     // 給爸爸：茶到嘴邊，一口喝下
     b.m(ys(AT, 'reach'), { at: AT, actor: 'gift', do: 'moveTo', to: EAT, dur: 0.2, ease: 'out' }, { at: AT, actor: 'gift', do: 'scaleTo', amount: 0.75, dur: 0.2 })
+    b.m({ at: AT, actor: 'leaf', do: 'moveTo', to: onCup(EAT, 0.75), dur: 0.2, ease: 'out' }, { at: AT, actor: 'leaf', do: 'scaleTo', amount: 0.75, dur: 0.2 })
     const SIP = r2(AT + 0.2)
-    b.m(ds(SIP, 'eat'), { at: SIP, actor: 'gift', do: 'rotateTo', amount: 35, dur: 0.2 })
+    b.m(ds(SIP, 'eat'), { at: SIP, actor: 'gift', do: 'rotateTo', amount: 35, dur: 0.2 }, { at: SIP, actor: 'leaf', do: 'vanish', dur: 0.15 })
     b.s(SIP, 'gulp')
     b.m({ at: r2(SIP + 0.3), actor: 'gift', do: 'vanish', dur: 0.1 })
     // 好熱！一大團火往上衝
@@ -825,36 +864,39 @@ const scenes: Scenes = {
       b.m({ at, actor: 'fire', do: 'squash', amount: i % 2 ? 0.2 : -0.2, dur: 0.25 })
       b.s(at, 'hic')
     }
-    b.m(ys(r2(ONTOP + 0.45), 'laugh'), { at: r2(ONTOP + 0.6), actor: 'yang', do: 'hop', amount: 3, dur: 0.25 })
+    // 楊捷睿盯著爸爸頭上的火，跟著緊張地跳
+    b.m(ys(r2(ONTOP + 0.3), 'scared'), { at: r2(ONTOP + 0.6), actor: 'yang', do: 'hop', amount: 3, dur: 0.25 })
     // 砰！一團白煙，火熄了，頭髮炸成刺刺的一團
     const POOF = r2(ONTOP + 1.25)
     b.f({ at: POOF, kind: 'burst', x: DAD_TOP.x, y: r1(DAD_TOP.y + 4), emoji: 'prop:smoke', n: 1, scale: 2.6, dur: 0.5 })
     b.s(POOF, 'poof')
     const UNDER = r2(POOF + 0.1)
     b.m({ at: UNDER, actor: 'fire', do: 'vanish', dur: 0.01 }, ds(UNDER, 'surprised'), { at: UNDER, actor: 'hair', do: 'pop', dur: 0.01 })
+    b.m(ys(POOF, 'surprised'), { at: POOF, actor: 'yang', do: 'hop', amount: 2, dur: 0.2 })
     // 眨眨眼：頭髮冒一縷煙
     const BLINK = r2(POOF + 0.5)
     b.m({ at: BLINK, actor: 'dad', do: 'hop', amount: 2, dur: 0.2 }, { at: BLINK, actor: 'hair', do: 'hop', amount: 2, dur: 0.2 })
     b.f({ at: r2(BLINK + 0.1), kind: 'burst', x: r1(HAIR.x + 4), y: r1(HAIR.y - 8), emoji: 'prop:smoke', n: 1, scale: 0.6, dur: 0.4 })
     b.s(BLINK, 'deflate')
-    // 兩個人對看，一起笑翻
-    const LOL = r2(BLINK + 0.35)
-    b.m(ds(LOL, 'laugh'), { at: LOL, actor: 'dad', do: 'hop', amount: 3, dur: 0.25 }, { at: LOL, actor: 'hair', do: 'hop', amount: 3, dur: 0.25 })
+    // 白煙散了、炸毛露出來：兩個人對看一下，才一起笑翻
+    b.f({ at: r2(BLINK + 0.05), kind: 'pop', actor: 'yang', emoji: '❗', dur: 0.35 })
+    const LOL = r2(BLINK + 0.4)
+    b.m(ds(LOL, 'laugh'), ys(LOL, 'laugh'), { at: LOL, actor: 'dad', do: 'hop', amount: 3, dur: 0.25 }, { at: LOL, actor: 'hair', do: 'hop', amount: 3, dur: 0.25 }, { at: LOL, actor: 'yang', do: 'hop', amount: 3, dur: 0.25 })
     b.m({ at: r2(LOL + 0.4), actor: 'yang', do: 'hop', amount: 3, dur: 0.25 }, { at: r2(LOL + 0.45), actor: 'dad', do: 'hop', amount: 2, dur: 0.25 }, { at: r2(LOL + 0.45), actor: 'hair', do: 'hop', amount: 2, dur: 0.25 })
     b.say(0.4, '是茶！好熱！爸爸的頭上也有火！')
     return scene({
       duration: r2(LOL + 1.05),
       bg: BG,
-      actors: [table(), pot(), plate(), goldDum(), dad('spicy'), { id: 'hair', emoji: 'prop:hair-puff', ...HAIR, size: HS, float: true, hidden: true }, yang('scared'), fire(), gift('prop:tea', TE)],
+      actors: [...w2Table(), dad('spicy'), { id: 'hair', emoji: 'prop:hair-puff', ...HAIR, size: HS, float: true, hidden: true }, yang('scared'), fire(), gift('prop:tea', TE), { id: 'leaf', emoji: '🍃', ...{ x: r1(GIFT_UP(14).x - 0.05 * eff(14)), y: r1(GIFT_UP(14).y - 0.2 * eff(14)) }, size: 6, float: true, pivot: 'center', hidden: true }],
       ...b.out(),
     })
   })(),
 
   // 是愛心！爸爸不熱了，他好開心！——楊捷睿舉起他畫的愛心卡，跑到爸爸面前；爸爸看到卡，嘴裡的火變成一串愛心，
-  // 感動到噴眼淚；他把卡緊緊貼在胸口、低頭看著；楊捷睿拍拍自己的心口，兩個人都笑了
+  // 眼角一滴淚；他把卡緊緊貼在胸口、低頭看著；楊捷睿拍拍自己的心口；唸到「開心」爸爸大大一個笑臉
   'give:心': (() => {
     const b = new Bag()
-    b.m(setup(['plate']))
+    b.m(setup(['plate', 'empty']))
     flicker(b, 0.1)
     const HC = 14
     // 卡片舉在兩個人中間，不蓋到臉：楊捷睿站遠一點
@@ -868,20 +910,20 @@ const scenes: Scenes = {
     b.m({ at: LOVE, actor: 'fire', do: 'vanish', dur: 0.1 })
     b.f({ at: LOVE, kind: 'burst', ...FIRE, emoji: '💕', n: 6, scale: 0.9, dur: 0.6 })
     b.s(LOVE, 'blip')
-    // 感動到噴眼淚
+    // 好感動：眼角一滴淚（跟糖那段的大哭分開）
     const TEAR = r2(LOVE + 0.3)
-    b.m(ds(TEAR, 'cry'), { at: TEAR, actor: 'dad', do: 'shake', amount: 0.6, dur: 0.4 })
-    // 把卡緊緊貼在胸口，低頭看著
-    const CHEST = r2(TEAR + 0.7)
-    const ON_CHEST = dadAt(0.5, 0.52)
-    b.m(ds(CHEST, 'hungry'), { at: CHEST, actor: 'gift', do: 'moveTo', to: ON_CHEST, dur: 0.2, ease: 'out' }, { at: CHEST, actor: 'gift', do: 'scaleTo', amount: 0.8, dur: 0.2 })
+    b.m(ds(TEAR, 'smug'), { at: TEAR, actor: 'dad', do: 'squash', amount: -0.06, dur: 0.3 })
+    b.f({ at: r2(TEAR + 0.1), kind: 'pop', actor: 'dad', emoji: '💧', dur: 0.6, dx: 0, dy: 14, scale: 0.6 })
+    // 把卡緊緊貼在胸口（卡在嘴巴下面，不遮臉）
+    const CHEST = r2(TEAR + 0.65)
+    const ON_CHEST = dadAt(0.5, 0.64)
+    b.m(ds(CHEST, 'hungry'), { at: CHEST, actor: 'gift', do: 'moveTo', to: ON_CHEST, dur: 0.2, ease: 'out' }, { at: CHEST, actor: 'gift', do: 'scaleTo', amount: 0.7, dur: 0.2 })
     b.m(ys(CHEST, 'happy'), { at: CHEST, actor: 'yang', do: 'moveTo', to: { x: 84, y: YY }, dur: 0.2 })
     b.m({ at: r2(CHEST + 0.25), actor: 'dad', do: 'squash', amount: 0.08, dur: 0.25 }, { at: r2(CHEST + 0.25), actor: 'gift', do: 'squash', amount: 0.08, dur: 0.25 })
-    b.m({ at: r2(CHEST + 0.3), actor: 'dad', do: 'tilt', amount: 6, dur: 0.35 }, { at: r2(CHEST + 0.3), actor: 'gift', do: 'tilt', amount: 6, dur: 0.35 })
-    b.f({ at: r2(CHEST + 0.3), kind: 'burst', x: ON_CHEST.x, y: r1(ON_CHEST.y - 6), emoji: '❤️', n: 5, scale: 0.7, dur: 0.6 })
-    b.s(r2(CHEST + 0.3), 'cheer')
+    b.f({ at: r2(CHEST + 0.25), kind: 'burst', x: ON_CHEST.x, y: r1(ON_CHEST.y - 5), emoji: '❤️', n: 5, scale: 0.7, dur: 0.6 })
+    b.s(r2(CHEST + 0.25), 'cheer')
     // 楊捷睿拍拍自己的心口
-    const PAT = r2(CHEST + 0.65)
+    const PAT = r2(CHEST + 0.5)
     const YC = onGround(84, YS, 0.5, 0.55)
     b.m(ys(PAT, 'laugh'))
     for (const at of [r2(PAT + 0.1), r2(PAT + 0.35)]) {
@@ -889,16 +931,19 @@ const scenes: Scenes = {
       b.f({ at, kind: 'burst', ...YC, emoji: '❤️', n: 1, scale: 0.5, dur: 0.3 })
       b.s(at, 'tap')
     }
-    // 兩個人都笑了
-    const SMILE = r2(PAT + 0.75)
-    b.m(ds(SMILE, 'giggle'), { at: SMILE, actor: 'dad', do: 'hop', amount: 3, dur: 0.3 }, { at: SMILE, actor: 'gift', do: 'hop', amount: 3, dur: 0.3 }, { at: SMILE, actor: 'gift', do: 'tilt', amount: 0, dur: 0.2 })
+    // 唸到「開心」：爸爸大大的笑臉（卡還貼在胸口）
+    const SMILE = 3.2
+    b.m(ds(SMILE, 'happy'), { at: SMILE, actor: 'dad', do: 'hop', amount: 3, dur: 0.3 }, { at: SMILE, actor: 'gift', do: 'hop', amount: 3, dur: 0.3 })
     b.m({ at: r2(SMILE + 0.1), actor: 'yang', do: 'hop', amount: 3, dur: 0.3 })
     b.f({ at: r2(SMILE + 0.15), kind: 'burst', x: 66, y: 36, emoji: '💕', n: 5, scale: 0.8, dur: 0.6 })
+    b.s(SMILE, 'cheer')
+    b.m({ at: r2(SMILE + 0.6), actor: 'dad', do: 'hop', amount: 2, dur: 0.25 }, { at: r2(SMILE + 0.6), actor: 'gift', do: 'hop', amount: 2, dur: 0.25 }, { at: r2(SMILE + 0.7), actor: 'yang', do: 'hop', amount: 2, dur: 0.25 })
+    b.m({ at: r2(SMILE + 1.0), actor: 'dad', do: 'tilt', amount: 6, dur: 0.3 }, { at: r2(SMILE + 1.0), actor: 'gift', do: 'tilt', amount: 6, dur: 0.3 }, { at: r2(SMILE + 1.0), actor: 'yang', do: 'tilt', amount: -6, dur: 0.3 })
     b.say(0.4, '是愛心！爸爸不熱了，他好開心！')
     return scene({
-      duration: r2(SMILE + 0.9),
+      duration: r2(SMILE + 1.3),
       bg: BG,
-      actors: [table(), pot(), plate(), goldDum(), dad('spicy'), yang('scared'), fire(), gift('prop:heart-card', HC)],
+      actors: [...w2Table(), dad('spicy'), yang('scared'), fire(), gift('prop:heart-card', HC)],
       ...b.out(),
     })
   })(),
