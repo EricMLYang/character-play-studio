@@ -1,5 +1,4 @@
 import { scene } from '../scene'
-import { pressStack } from '../../anim/helpers'
 import { castScale } from '../../anim/clip'
 import type { Actor, Clip, Move, Vec } from '../../anim/clip'
 import type { Scenes } from './index'
@@ -10,7 +9,8 @@ import type { Scenes } from './index'
 // 今天是海龍王的生日：他捻著鬍鬚得意；兩個兵拉響彩炮、跳起來，氣球飄上去；他亮相；蟹兵丟來一個禮物，咚地落在他面前，他開心地跳（W1）。
 // 打開看，是＿（全部都要；開頭結尾都是 W1；東西都先從盒子裡彈出來，在盒子上方的空中放大亮相半秒）：
 //   星：星星飛過來啪地黏在他臉上（近景），他伸手亂摸，往後撞到蝦兵、往前絆到盒子撲倒，星星彈開飛回天上；他爬起來。
-//   蝶：蝴蝶繞著他的頭飛，停在他的鼻尖（近景）；他皺臉憋、憋——大噴嚏，蟹兵被噴飛到畫面外；蝴蝶還停在鼻子上，最後自己飛走；蟹兵暈暈地走回來。
+//   蝶：蝴蝶繞著他的頭飛，停在他的鼻尖（近景，蝴蝶大到看得清翅膀）；他仰頭「哈——」、再仰、憋到整顆頭鼓起來——往前一大噴，
+//     蟹兵被噴得在空中翻滾、掉進海裡濺起水花（都在畫面裡）；蝴蝶還停在鼻子上，最後自己飛走；蟹兵爬起來暈暈地走回原位。
 //   蛙：青蛙跳到他頭上，把金冠擠飛，金冠掉在蟹兵頭上；青蛙坐在他光光的頭頂呱呱叫，叫一下他就被壓一下；青蛙跳進海裡，蟹兵把金冠丟回來。
 //   每段最後：打開的盒子噗一團煙不見，蟹兵再丟一個新的禮物過來（W1）。
 // 大蛋糕來了！上面有火：蟹兵把禮物盒扛走，換頂著一個插滿蠟燭的大蛋糕走回來，放在地上；蠟燭的火一下冒起來（🔥 疊在畫好的小火上）。
@@ -329,8 +329,8 @@ const scenes: Scenes = {
     })
   })(),
 
-  // 是蝶！蝶在他鼻子上！蟹兵飛了！——蝴蝶從盒子裡飛出來亮相，繞著他的頭飛一圈，停在他的鼻尖（近景）；他皺起臉憋、憋——
-  // 哈啾！大噴嚏把蟹兵噴飛到畫面外；蝴蝶還停在鼻子上，拍拍翅膀自己飛走；蟹兵暈暈地走回來；新的禮物（W1）
+  // 是蝶！蝶在他鼻子上！蟹兵飛了！——蝴蝶從盒子裡飛出來亮相，繞著他的頭飛一圈，停在他的鼻尖（近景）；仰頭吸氣兩次（gape、bighead）——
+  // 往前一大噴（spicy＋噴氣＋💦），蟹兵翻滾上天、掉進海裡濺起水花；蝴蝶還停在鼻子上，拍拍翅膀自己飛走；蟹兵爬回原位；新的禮物（W1）
   'gift:蝶': (() => {
     const b = new Bag()
     const BS = 8
@@ -342,13 +342,28 @@ const scenes: Scenes = {
     flap(0.55, 1.5)
     b.m({ at: 0.6, actor: 'bf', do: 'hop', amount: 2, dur: 0.35 })
     b.s(0.25, 'blip')
-    /** 每個姿勢的鼻尖（圖上的 u、v） */
-    const NOSE: Record<string, [number, number]> = { surprised: [0.24, 0.32], strain: [0.53, 0.52], wail: [0.48, 0.34] }
-    /** 停在鼻尖上的蝴蝶（側面、翅膀合起來）中心 */
-    const SIDE = 6.5
-    const perch = (pose: string): Vec => { const [u, v] = NOSE[pose]; const n = onDk(u, v); return { x: n.x, y: r1(n.y - 0.42 * eff(SIDE)) } }
-    const face = (at: number, pose: string) => b.m(ds(at, pose), { at, actor: 'bf', do: 'moveTo', to: perch(pose), dur: 0.01 }, { at, actor: 'bf', do: 'squash', amount: 0.12, dur: 0.18 })
-    // 繞著他的頭飛一圈，停在鼻尖
+    /** 每個姿勢的鼻尖（圖上的 u、v）：gape 仰頭張嘴「哈——」、bighead 憋到整顆頭鼓起來、spicy 閉眼張大嘴「啾！」 */
+    const NOSE: Record<string, [number, number]> = { surprised: [0.24, 0.34], gape: [0.38, 0.38], bighead: [0.43, 0.37], spicy: [0.4, 0.38] }
+    /** 停在鼻尖上的蝴蝶（側面、翅膀合起來）：要大到小圖上也看得出翅膀 */
+    const SIDE = 11
+    const perch = (pose: string): Vec => { const [u, v] = NOSE[pose]; const n = onDk(u, v); return { x: n.x, y: r1(n.y - 0.32 * eff(SIDE)) } }
+    /** 他以腳底為支點往後仰 deg 度（順時針）時，停在鼻尖上的蝴蝶跟著到哪裡 */
+    const FEET: Vec = { x: DX, y: 77 }
+    const tipped = (p: Vec, deg: number): Vec => {
+      const r = (deg * Math.PI) / 180
+      const dx = p.x - FEET.x, dy = p.y - FEET.y
+      return { x: r1(FEET.x + dx * Math.cos(r) - dy * Math.sin(r)), y: r1(FEET.y + dx * Math.sin(r) + dy * Math.cos(r)) }
+    }
+    /** 換臉（同時把蝴蝶搬到新的鼻尖；deg 是那一刻他仰了幾度） */
+    const face = (at: number, pose: string, deg = 0) =>
+      b.m(ds(at, pose), { at, actor: 'bf', do: 'moveTo', to: tipped(perch(pose), deg), dur: 0.01 }, { at, actor: 'bf', do: 'squash', amount: 0.12, dur: 0.18 })
+    /** 他仰（往後 +、往前 −）：身體轉、蝴蝶跟著鼻尖走、也跟著轉 */
+    const tip = (at: number, pose: string, from: number, to: number, dur: number) => b.m(
+      { at, actor: 'dk', do: 'rotateTo', amount: to - from, dur, ease: 'out' },
+      { at, actor: 'bf', do: 'moveTo', to: tipped(perch(pose), to), dur, ease: 'out' },
+      { at, actor: 'bf', do: 'rotateTo', amount: to - from, dur, ease: 'out', pivot: 'center' },
+    )
+    // 繞著他的頭飛一圈，停在鼻尖（一路都是大大的）
     b.m(
       { at: 0.95, actor: 'bf', do: 'moveTo', to: { x: 86, y: 30 }, dur: 0.25, ease: 'out' },
       { at: 0.95, actor: 'bf', do: 'scaleTo', amount: r2(1.4 / BIG), dur: 0.25 },
@@ -364,51 +379,70 @@ const scenes: Scenes = {
     b.m(ds(1.0, 'happy'))
     face(ON, 'surprised')
     b.s(ON, 'tap')
-    b.c(frame(1.3, 0.25, close(onDk(0.33, 0.3), 2.0)), frame(2.25, 0.3, WC))
-    // 鼻子好癢：皺起臉，憋一下、兩下
-    face(1.85, 'strain')
-    for (const [i, at] of [1.9, 2.2].entries()) {
-      const k = -0.12 - 0.06 * i
-      b.m({ at, actor: 'dk', do: 'squash', amount: k, dur: 0.25 }, ...pressStack(at, 0.25, k * 0.6, DS, ['bf']))
-      b.s(at, 'hic')
-    }
-    b.f({ at: 1.95, kind: 'sweat', actor: 'dk', dur: 0.5 })
-    // 哈啾！蟹兵被噴飛
-    const ACHOO = 2.5
-    face(ACHOO, 'wail')
-    b.m({ at: ACHOO, actor: 'dk', do: 'tilt', amount: -12, dur: 0.35 }, { at: ACHOO, actor: 'bf', do: 'shake', amount: 0.8, dur: 0.35 })
+    // 近景：蝴蝶停在鼻子上，看得清翅膀；吸氣也在近景裡
+    b.c(frame(1.3, 0.25, close({ x: 88, y: 50 }, 1.9)), frame(2.3, 0.15, WC))
+    // 鼻子好癢：哈——（仰頭張嘴）、哈——（再往後仰，憋到整顆頭鼓起來）
+    const IN1 = 1.75
+    face(IN1, 'gape')
+    tip(IN1, 'gape', 0, 9, 0.25)
+    b.s(IN1, 'hic')
+    const IN2 = 2.05
+    face(IN2, 'bighead', 9)
+    tip(IN2, 'bighead', 9, 18, 0.25)
+    b.f({ at: r2(IN2 + 0.05), kind: 'sweat', actor: 'dk', dur: 0.4 })
+    b.s(IN2, 'hic')
+    // 啾！整個人往前一大噴（蝴蝶抓緊鼻子沒掉），蟹兵被噴得翻滾上天
+    const ACHOO = 2.45
+    face(ACHOO, 'spicy', 18)
+    tip(ACHOO, 'spicy', 18, -12, 0.12)
     b.f(
-      { at: ACHOO, kind: 'blow', actor: 'dk', dx: -10, dy: -6, to: { x: CRX, y: 60 }, dur: 0.45, scale: 1.4 },
-      { at: ACHOO, kind: 'burst', x: 78, y: 52, emoji: '💦', n: 7, scale: 1.1, dur: 0.45 },
+      { at: ACHOO, kind: 'blow', x: r1(perch('spicy').x - 10), y: r1(perch('spicy').y + 8), to: { x: 38, y: 48 }, dur: 0.5, scale: 1.8 },
+      { at: ACHOO, kind: 'burst', x: 72, y: 50, emoji: '💦', n: 9, scale: 1.4, dur: 0.5 },
+      { at: r2(ACHOO + 0.1), kind: 'burst', x: 52, y: 52, emoji: '💦', n: 6, scale: 1.1, dur: 0.45 },
     )
     b.s(ACHOO, 'achoo')
-    b.c({ at: ACHOO, dur: 0.35, do: 'shake', amount: 0.9 })
-    b.m(crs(r2(ACHOO + 0.08), 'crab-guard-scared'),
-      { at: r2(ACHOO + 0.08), actor: 'cr', do: 'moveTo', to: { x: -22, y: 34 }, arc: 8, dur: 0.5, ease: 'out' },
-      { at: r2(ACHOO + 0.08), actor: 'cr', do: 'spin', times: 2, dur: 0.5, pivot: 'center' })
+    b.c({ at: ACHOO, dur: 0.4, do: 'shake', amount: 1.2 })
+    b.m({ at: ACHOO, actor: 'bf', do: 'shake', amount: 0.8, dur: 0.35 }, { at: ACHOO, actor: 'gift', do: 'tilt', amount: -14, dur: 0.35 })
+    // 蟹兵：往上翻滾、在空中轉、掉進海裡（水花在畫面裡）
+    const UP = r2(ACHOO + 0.05)
+    const SPLASH = r2(ACHOO + 0.9)
+    const CR_SEA: Vec = { x: 45, y: r1(GG + 2) }
+    b.m(crs(UP, 'crab-guard-scared'),
+      { at: UP, actor: 'cr', do: 'moveTo', to: { x: 51, y: liftY(GS, 54) }, dur: 0.45, ease: 'out' },
+      { at: UP, actor: 'cr', do: 'spin', times: 2, dur: 0.85, pivot: 'center' },
+      { at: r2(UP + 0.45), actor: 'cr', do: 'moveTo', to: CR_SEA, dur: 0.4, ease: 'in' })
+    b.f({ at: r2(UP + 0.2), kind: 'burst', actor: 'cr', emoji: '💦', n: 4, scale: 0.8, dur: 0.4 })
+    b.m({ at: SPLASH, actor: 'splash', do: 'pop', dur: 0.1 }, { at: r2(SPLASH + 0.5), actor: 'splash', do: 'vanish', dur: 0.2 })
+    b.f({ at: SPLASH, kind: 'burst', x: CR_SEA.x, y: 62, emoji: '💦', n: 6, scale: 1.1, dur: 0.5 })
+    b.s(SPLASH, 'splash')
+    b.m(crs(SPLASH, 'crab-guard-wet'), { at: SPLASH, actor: 'cr', do: 'squash', amount: 0.25, dur: 0.25 })
     b.m(shs(r2(ACHOO + 0.15), 'shrimp-guard-scared'), { at: r2(ACHOO + 0.15), actor: 'sh', do: 'hop', amount: 4, dur: 0.3 })
-    // 蝴蝶還在！拍拍翅膀，自己飛走
-    face(3.0, 'surprised')
-    b.f({ at: 3.05, kind: 'pop', actor: 'dk', emoji: '❓', dur: 0.45, dx: 4 })
+    // 他站直，蝴蝶還在鼻子上！拍拍翅膀，自己飛走
+    tip(2.75, 'spicy', -12, 0, 0.2)
+    face(2.95, 'surprised')
+    b.m({ at: 2.95, actor: 'bf', do: 'squash', amount: -0.3, dur: 0.15 }, { at: 3.1, actor: 'bf', do: 'squash', amount: -0.3, dur: 0.15 })
+    b.f({ at: 3.0, kind: 'pop', actor: 'dk', emoji: '❓', dur: 0.45, dx: 4 })
     const FLY = 3.35
     b.m({ at: FLY, actor: 'bf', do: 'swap', emoji: 'prop:butterfly' }, { at: FLY, actor: 'bf', do: 'scaleTo', amount: r2(BS / SIDE), dur: 0.01 },
       { at: FLY, actor: 'bf', do: 'moveTo', to: { x: 110, y: 22 }, dur: 0.35, ease: 'out' }, { at: r2(FLY + 0.35), actor: 'bf', do: 'moveTo', to: { x: 150, y: -8 }, dur: 0.4, ease: 'in' }, { at: r2(FLY + 0.76), actor: 'bf', do: 'vanish', dur: 0.01 })
     for (let at = FLY; at < FLY + 0.75; at = r2(at + 0.12)) b.m({ at, actor: 'bf', do: 'squash', amount: -0.35, dur: 0.1 })
     b.f({ at: r2(FLY + 0.1), kind: 'burst', x: 104, y: 26, emoji: '💕', n: 2, scale: 0.7, dur: 0.4 })
-    b.m(shs(3.3, 'shrimp-guard-giggle'), shs(4.2, 'shrimp-guard'))
-    // 蟹兵暈暈地走回來
-    const BACK = 3.6
-    b.m(crs(BACK, 'crab-guard-wet'), { at: BACK, actor: 'cr', do: 'rotateTo', amount: 0, dur: 0.01 }, { at: BACK, actor: 'cr', do: 'moveTo', to: { x: -14, y: GG }, dur: 0.01 },
-      { at: r2(BACK + 0.02), actor: 'cr', do: 'moveTo', to: { x: CRX, y: GG }, dur: 0.55, ease: 'out' })
-    b.f({ at: r2(BACK + 0.3), kind: 'dizzy', actor: 'cr', dur: 0.6 })
+    b.m(shs(3.4, 'shrimp-guard-giggle'), shs(4.3, 'shrimp-guard'))
+    // 蟹兵從海裡爬起來，甩甩水、暈暈地走回原位
+    const BACK = r2(SPLASH + 0.35)
+    b.f({ at: r2(BACK + 0.05), kind: 'dizzy', actor: 'cr', dur: 0.6 })
+    b.m({ at: r2(BACK + 0.1), actor: 'cr', do: 'shake', amount: 0.8, dur: 0.3 }, { at: r2(BACK + 0.45), actor: 'cr', do: 'moveTo', to: { x: CRX, y: GG }, dur: 0.35 })
     b.m(crs(r2(BACK + 0.85), 'crab-guard'), { at: r2(BACK + 0.85), actor: 'cr', do: 'hop', amount: 2, dur: 0.2 })
-    b.m(ds(r2(BACK + 0.2), 'laugh'), { at: r2(BACK + 0.3), actor: 'dk', do: 'squash', amount: 0.1, dur: 0.2 })
+    b.m(ds(r2(BACK + 0.1), 'laugh'), { at: r2(BACK + 0.2), actor: 'dk', do: 'squash', amount: 0.1, dur: 0.2 }, { at: r2(BACK + 0.5), actor: 'dk', do: 'squash', amount: 0.1, dur: 0.2 })
     const LAND = nextGift(b, r2(BACK + 1.0))
     b.say(0.4, '是蝶！蝶在他鼻子上！蟹兵飛了！')
     return scene({
       duration: r2(LAND + 0.7),
       bg: BG,
-      actors: W1({ id: 'bf', emoji: 'prop:butterfly', ...BOX_TOP, size: BS, float: true, hidden: true }),
+      actors: W1(
+        { id: 'bf', emoji: 'prop:butterfly', ...BOX_TOP, size: BS, float: true, hidden: true },
+        { id: 'splash', emoji: 'prop:splash', x: 45, y: gy(26), size: 26, hidden: true },
+      ),
       ...b.out(),
       camera: [start(WC), ...b.out().camera],
     })
@@ -430,7 +464,7 @@ const scenes: Scenes = {
       const top = pose === 'gape' ? onDk(0.46, 0.24) : onDk(0.5, 0.26)
       return { x: r1(top.x + 1), y: r1(top.y - 0.4 * eff(FS) + (pose === 'thud' ? 2 : 1)) }
     }
-    b.m({ at: 1.0, actor: 'frog', do: 'moveTo', to: sitOn('thud'), arc: 12, dur: 0.3, ease: 'in' }, { at: 1.0, actor: 'frog', do: 'scaleTo', amount: r2(1 / FB), dur: 0.3 })
+    b.m({ at: 1.0, actor: 'frog', do: 'moveTo', to: sitOn('thud'), arc: 12, dur: 0.3, ease: 'in' }, { at: 1.22, actor: 'frog', do: 'scaleTo', amount: r2(1 / FB), dur: 0.1 })
     b.s(1.0, 'whoosh')
     b.m({ at: HIT, actor: 'frog', do: 'swap', emoji: 'prop:frog' }, { at: HIT, actor: 'frog', do: 'squash', amount: 0.25, dur: 0.2 })
     b.m(ds(HIT, 'thud'), { at: HIT, actor: 'dk', do: 'squash', amount: 0.15, dur: 0.2 }, { at: HIT, actor: 'frog', do: 'hop', amount: -2, dur: 0.2 })
@@ -624,7 +658,7 @@ const scenes: Scenes = {
     b.f({ at: 1.9, kind: 'fountain', actor: 'dk', dur: 1.0 }, { at: 1.75, kind: 'dizzy', actor: 'dk', dur: 0.9 })
     b.f({ at: 2.0, kind: 'burst', actor: 'cr', emoji: '💧', n: 4, scale: 0.6, dur: 0.5 }, { at: 2.3, kind: 'burst', actor: 'sh', emoji: '💧', n: 4, scale: 0.6, dur: 0.5 })
     b.s(1.9, 'bubble')
-    b.c(frame(1.6, 0.35, close({ x: 82, y: 55 }, 1.45)), frame(3.1, 0.35, WC))
+    b.c(frame(r2(WET - 0.05), 0.25, close({ x: 82, y: 55 }, 1.42)), frame(3.1, 0.35, WC))
     // 又一道小浪，把濕蛋糕捲走
     const SWEEP = 3.2
     const SS = 34
@@ -668,25 +702,31 @@ const scenes: Scenes = {
     })
   })(),
 
-  // 是雷公！火沒了！蛋糕變黑了！——雷公拍著翅膀從左上飛來亮相；舉槌、敲鼓，一道雷劈在蛋糕上——火熄了，蛋糕變黑冒煙；
-  // 電還跳到他身上（龍鬚炸開、再變焦黑），兩個兵頭上炸出黑色刺刺頭；黑蛋糕垮成一堆灰，雷公不好意思地飛走；噗一團煙大家變回來，他哭了（E）
+  // 是雷公！火沒了！蛋糕變黑了！——雷公從天上飛下來，停在蛋糕左上方亮相；舉槌、往下一衝敲鼓，一道雷劈在蛋糕上——火熄了，蛋糕變黑冒煙；
+  // 電還跳到他身上（龍鬚炸開、再變焦黑），兩個兵頭上炸出黑色刺刺頭。接著一拍一拍：他咳出一大團黑煙；兩個兵的刺刺頭彈一下、
+  // 轉頭互看、指著對方笑；雷公笑到在空中打滾；雷公發現闖禍（抓頭冒汗），再捂著臉不好意思；黑蛋糕垮成一堆灰，雷公溜走；
+  // 噗一團煙大家變回來，他哭了（E）
+  // 鏡頭：整段退到 1.05 倍（海龍王還有畫面高度 47%），雷公整隻在框裡、頭頂離上緣 8 以上；雷劈下去時他往下衝，推近也框得到他
   'fire:雷': (() => {
     const b = new Bag()
     const TS = 36
-    const TSHOW: Vec = { x: 47, y: 35 }
+    /** 停在蛋糕左上方（火的上面）；劈雷時往下衝到 TDIVE */
+    const TSHOW: Vec = { x: 50, y: 28 }
+    const TDIVE: Vec = { x: 54, y: 33 }
     const ts = (at: number, pose: string): Move => ({ at, actor: 'th', do: 'swap', emoji: `hero:thunder/${pose}` })
-    b.m({ at: 0.05, actor: 'th', do: 'enter', from: { x: -14, y: 6 }, dur: 0.4, ease: 'out' })
-    b.f({ at: 0.45, kind: 'burst', actor: 'th', emoji: '⚡', n: 5, scale: 1, dur: 0.45 })
+    // 從天上飛下來
+    b.m({ at: 0.05, actor: 'th', do: 'enter', from: { x: 56, y: -28 }, dur: 0.4, ease: 'out' })
+    b.f({ at: 0.45, kind: 'burst', ...TSHOW, emoji: '⚡', n: 5, scale: 1, dur: 0.45 })
     b.s(0.05, 'whoosh').s(0.45, 'crack')
-    b.m({ at: 0.55, actor: 'th', do: 'hop', amount: 2, dur: 0.35 })
+    b.m({ at: 0.5, actor: 'th', do: 'hop', amount: 2, dur: 0.3 })
     b.m(ds(0.5, 'gape'), crs(0.5, 'crab-guard-scared'), { at: 0.5, actor: 'cr', do: 'hop', amount: 3, dur: 0.25 })
-    // 舉槌——咚！雷劈下來
-    b.m(ts(0.85, 'windup'), { at: 0.85, actor: 'th', do: 'squash', amount: -0.1, dur: 0.25 })
+    // 舉槌——往下一衝，咚！雷劈下來
+    b.m(ts(0.8, 'windup'), { at: 0.8, actor: 'th', do: 'moveTo', to: { x: 48, y: 27 }, dur: 0.3, ease: 'out' }, { at: 0.8, actor: 'th', do: 'squash', amount: -0.1, dur: 0.25 })
     const BANG = 1.15
-    b.m(ts(BANG, 'bang'), { at: BANG, actor: 'th', do: 'squash', amount: 0.12, dur: 0.2 })
+    b.m(ts(BANG, 'bang'), { at: r2(BANG - 0.05), actor: 'th', do: 'moveTo', to: TDIVE, dur: 0.12, ease: 'in' }, { at: BANG, actor: 'th', do: 'squash', amount: 0.12, dur: 0.2 })
     b.f({ at: BANG, kind: 'zap', actor: 'th', target: 'cake', dur: 0.3 })
     b.s(BANG, 'crack')
-    b.c({ at: BANG, dur: 0.35, do: 'shake', amount: 1.1 })
+    b.c({ at: BANG, dur: 0.35, do: 'shake', amount: 1.1 }, { at: r2(BANG + 0.05), dur: 0.8, do: 'punch', amount: 0.15, to: { x: 74, y: 50 } })
     const BURN = r2(BANG + 0.1)
     douse(b, BURN, FLAME_K2)
     unlit(b, BURN, 'brightness(.25) saturate(.3)')
@@ -701,25 +741,52 @@ const scenes: Scenes = {
       b.f({ at: ZAP, kind: 'burst', ...hairOn(head), emoji: '⚡', n: 3, scale: 0.6, dur: 0.35 })
     }
     b.m(crs(ZAP, 'crab-guard-scared'), shs(ZAP, 'shrimp-guard-scared'))
-    b.m(ds(1.75, 'charred'))
-    b.f({ at: 1.8, kind: 'blow', actor: 'dk', dx: -6, dy: -2, to: { x: 76, y: 30 }, emoji: '💨', dur: 0.5 })
-    b.s(1.75, 'deflate')
-    b.m(ts(1.55, 'laugh'), { at: 1.55, actor: 'th', do: 'moveTo', to: { x: 48, y: 34 }, dur: 0.3 }, { at: 1.9, actor: 'th', do: 'hop', amount: 2, dur: 0.2 })
-    // 蛋糕變黑了：鏡頭靠過去看
-    for (const at of [2.1, 2.5, 2.9]) b.f({ at, kind: 'burst', x: r1(GX + (at === 2.5 ? -4 : 4)), y: r1(CAKE_C - 14), emoji: 'prop:smoke', n: 1, scale: 0.8, dur: 0.5 })
-    b.m({ at: 2.3, actor: 'cake', do: 'shake', amount: 0.5, dur: 0.3 })
-    b.m(ts(2.35, 'oops'))
-    // 黑蛋糕垮成一堆灰
-    const FALL = 3.2
+    b.m({ at: 1.5, actor: 'th', do: 'moveTo', to: TSHOW, dur: 0.3, ease: 'out' }, ts(1.5, 'fly'))
+    b.m(ds(1.7, 'charred'))
+    // 一拍：他咳出一大團黑煙
+    const COUGH = 1.95
+    b.m({ at: COUGH, actor: 'dk', do: 'squash', amount: 0.18, dur: 0.2 }, { at: COUGH, actor: 'dk', do: 'hop', amount: 2, dur: 0.2 }, { at: r2(COUGH + 0.2), actor: 'dk', do: 'squash', amount: 0.12, dur: 0.18 })
+    // 黑煙：染黑的煙團從嘴巴噗出來，往左上飄、變大、散掉
+    b.m({ at: COUGH, actor: 'smk', do: 'pop', dur: 0.12 }, { at: COUGH, actor: 'smk', do: 'moveTo', to: { x: 78, y: 34 }, dur: 0.5, ease: 'out' },
+      { at: COUGH, actor: 'smk', do: 'scaleTo', amount: 1.8, dur: 0.5, ease: 'out' }, { at: r2(COUGH + 0.55), actor: 'smk', do: 'vanish', dur: 0.2 })
+    b.f({ at: r2(COUGH + 0.25), kind: 'burst', ...onDk(0.25, 0.38), emoji: '💨', n: 2, scale: 0.8, dur: 0.4 })
+    b.s(COUGH, 'hic').s(r2(COUGH + 0.2), 'hic')
+    // 二拍：兩個兵的刺刺頭彈一下，轉頭互看、指著對方的頭笑
+    const BOING = 2.4
+    for (const [id, hid] of [['cr', 'hp1'], ['sh', 'hp2']] as const) {
+      b.m({ at: BOING, actor: id, do: 'hop', amount: 4, dur: 0.3 }, { at: BOING, actor: hid, do: 'hop', amount: 7, dur: 0.35 }, { at: BOING, actor: hid, do: 'squash', amount: -0.3, dur: 0.35 })
+    }
+    b.s(BOING, 'boing')
+    b.m({ at: 2.75, actor: 'cr', do: 'tilt', amount: 12, dur: 0.35 }, { at: 2.75, actor: 'sh', do: 'tilt', amount: -12, dur: 0.35 },
+      { at: 2.75, actor: 'hp1', do: 'tilt', amount: 12, dur: 0.35 }, { at: 2.75, actor: 'hp2', do: 'tilt', amount: -12, dur: 0.35 })
+    b.f({ at: 2.75, kind: 'pop', actor: 'cr', emoji: '❗', dur: 0.35, dy: -6 }, { at: 2.75, kind: 'pop', actor: 'sh', emoji: '❗', dur: 0.35, dy: -6 })
+    b.m(crs(2.95, 'crab-guard-giggle'), shs(2.95, 'shrimp-guard-giggle'))
+    // 三拍：雷公笑到在空中打滾
+    const HAHA = 2.6
+    b.m(ts(HAHA, 'rolllaugh'), { at: HAHA, actor: 'th', do: 'spin', times: 1, dur: 0.5, pivot: 'center' }, { at: r2(HAHA + 0.5), actor: 'th', do: 'hop', amount: 3, dur: 0.25 })
+    b.f({ at: r2(HAHA + 0.1), kind: 'burst', ...TSHOW, emoji: '💦', n: 3, scale: 0.6, dur: 0.4 })
+    b.s(HAHA, 'blip')
+    // 黑蛋糕冒煙、垮成一堆灰
+    for (const at of [2.1, 2.6, 3.1]) b.f({ at, kind: 'burst', x: r1(GX + (at === 2.6 ? -4 : 4)), y: r1(CAKE_C - 14), emoji: 'prop:smoke', n: 1, scale: 0.8, dur: 0.5 })
+    // 四拍：雷公發現闖禍（抓頭冒汗），再捂著臉不好意思
+    const OOPS = 3.25
+    b.m(ts(OOPS, 'oops'), { at: OOPS, actor: 'th', do: 'squash', amount: 0.12, dur: 0.2 })
+    b.f({ at: r2(OOPS + 0.05), kind: 'burst', x: r1(TSHOW.x + 7), y: r1(TSHOW.y - 6), emoji: '💦', n: 1, scale: 0.7, dur: 0.5 })
+    b.m(crs(r2(OOPS + 0.1), 'crab-guard-scared'), shs(r2(OOPS + 0.1), 'shrimp-guard-scared'))
+    const FALL = 3.4
     b.m({ at: FALL, actor: 'cake', do: 'stretchTo', amount: 1.7, dur: 0.3, ease: 'in' })
     b.s(FALL, 'deflate')
     poof(b, r2(FALL + 0.3), { x: GX, y: 68 }, 2.2)
     b.m({ at: r2(FALL + 0.35), actor: 'cake', do: 'vanish', dur: 0.01 })
-    // 雷公不好意思地飛走
-    b.m(ts(3.05, 'shy'), ts(3.6, 'fly'), { at: 3.65, actor: 'th', do: 'moveTo', to: { x: -24, y: 2 }, dur: 0.5, ease: 'in' })
-    b.s(3.65, 'whoosh')
+    const SHY = 3.7
+    b.m(ts(SHY, 'shy'), { at: SHY, actor: 'th', do: 'tilt', amount: -10, dur: 0.3 })
+    b.f({ at: r2(SHY + 0.05), kind: 'burst', x: r1(TSHOW.x + 8), y: r1(TSHOW.y - 2), emoji: '💕', n: 2, scale: 0.6, dur: 0.45 })
+    // 雷公溜走（往上飛出去）
+    const GO = 4.05
+    b.m(ts(GO, 'fly'), { at: GO, actor: 'th', do: 'moveTo', to: { x: 40, y: -30 }, dur: 0.4, ease: 'in' })
+    b.s(GO, 'whoosh')
     // 噗一團煙，大家變回來；他哭了
-    const BACK = 3.85
+    const BACK = 4.2
     poof(b, BACK, onDk(0.5, 0.45), 2.6)
     b.m(ds(r2(BACK + 0.05), 'cry'))
     for (const [id, hid] of [['cr', 'hp1'], ['sh', 'hp2']] as const) {
@@ -728,25 +795,24 @@ const scenes: Scenes = {
       b.m({ at: r2(BACK + 0.15), actor: hid, do: 'vanish', dur: 0.01 }, { at: r2(BACK + 0.15), actor: id, do: 'tint', filter: '' })
     }
     b.m(crs(r2(BACK + 0.15), 'crab-guard'), shs(r2(BACK + 0.15), 'shrimp-guard'))
-    for (let at = r2(BACK + 0.25); at < BACK + 0.85; at = r2(at + 0.14)) b.m({ at, actor: 'dk', do: 'shake', amount: 0.6, dur: 0.12 })
+    for (let at = r2(BACK + 0.25); at < BACK + 0.75; at = r2(at + 0.14)) b.m({ at, actor: 'dk', do: 'shake', amount: 0.6, dur: 0.12 })
     b.say(0.4, '是雷公！火沒了！蛋糕變黑了！')
     return scene({
-      duration: r2(BACK + 0.9),
+      duration: r2(BACK + 0.8),
       bg: BG,
       actors: [
         ...W2(),
         { id: 'hp1', emoji: 'prop:hair-puff', ...hairOn(CRAB_TOP), size: HP, float: true, hidden: true },
         { id: 'hp2', emoji: 'prop:hair-puff', ...hairOn(SH_TOP), size: HP, float: true, hidden: true },
         { id: 'th', emoji: 'hero:thunder/fly', ...TSHOW, size: TS, flip: true, float: true, hidden: true },
+        { id: 'smk', emoji: 'prop:smoke', ...onDk(0.3, 0.42), size: 10, float: true, hidden: true, tint: 'brightness(.3)' },
       ],
       ...b.out(),
       lights: [{ at: BANG, dur: 0.05, level: -0.45 }, { at: r2(BANG + 0.05), dur: 0.3, level: 0 }],
-      camera: [start(WC), ...b.out().camera],
+      camera: [start(WC), frame(0.05, 0.3, { z: 1.05, c: { x: 80, y: 43 } }), frame(4.15, 0.35, WC), ...b.out().camera],
     })
   })(),
 
-  // 是屁！火沒了！蛋糕飛到蟹兵臉上！——他轉過身、憋紅臉，噗——一大團屁雲把火吹熄；再噗一下，蛋糕飛起來糊在蟹兵臉上（近景）；
-  // 蟹兵舔一舔，好吃，吃光；他轉回來看，哭了（E）
   'fire:屁': (() => {
     const b = new Bag()
     // 轉過身，憋紅臉
@@ -764,7 +830,7 @@ const scenes: Scenes = {
     )
     b.m({ at: TOOT, actor: 'dk', do: 'hop', amount: 4, dur: 0.3 }, ds(r2(TOOT + 0.3), 'surprised'))
     b.s(TOOT, 'deflate').s(r2(TOOT + 0.05), 'rumble')
-    b.c({ at: TOOT, dur: 0.3, do: 'shake', amount: 0.8 })
+    b.c({ at: TOOT, dur: 0.3, do: 'shake', amount: 0.8 }, { at: TOOT, dur: 0.7, do: 'punch', amount: 0.3, to: { x: 84, y: 56 } })
     b.f({ at: r2(TOOT + 0.2), kind: 'stink', actor: 'gas', dur: 1.2 })
     // 屁雲從蛋糕上面吹過去：火往左一歪，熄了，冒煙（屁雲飄到左上角散掉，蛋糕露出來）
     lean(b, r2(TOOT + 0.1), -45, 0.3)
@@ -793,7 +859,7 @@ const scenes: Scenes = {
     b.m({ at: HIT, actor: 'cake', do: 'vanish', dur: 0.01 }, { at: HIT, actor: 'cream', do: 'pop', dur: 0.12 }, crs(HIT, 'crab-guard-scared'), { at: HIT, actor: 'cr', do: 'moveTo', to: { x: r1(CRX - 3), y: GG }, dur: 0.15, ease: 'out' }, { at: HIT, actor: 'cream', do: 'moveTo', to: { x: r1(CRAB_FACE.x - 3), y: CRAB_FACE.y }, dur: 0.15, ease: 'out' })
     b.f({ at: HIT, kind: 'burst', ...CRAB_FACE, emoji: '🍓', n: 4, scale: 0.8, dur: 0.45 })
     b.s(HIT, 'plop')
-    b.c(frame(r2(HIT - 0.1), 0.25, close({ x: 66, y: 57 }, 1.55)), frame(3.55, 0.35, WC))
+    b.c(frame(r2(HIT - 0.1), 0.25, close({ x: 71, y: 57 }, 1.5)), frame(3.55, 0.35, WC))
     // 舔一舔，好吃，吃光
     b.m(crs(3.05, 'crab-guard-giggle'))
     for (const [i, at] of [3.1, 3.4, 3.7].entries()) {
