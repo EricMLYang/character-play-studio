@@ -1523,7 +1523,6 @@ export const STORIES = [
       ] },
     ],
   },
-]
   {
     // 2026-12-07：兔子女孩（hero:bunny）的第二本（第一本是「下大雨了」，故事裡一樣叫她「小兔」）。晴天的果園，一棵好高的蘋果樹，
     // 樹下最低的那根枝上掛著一顆好大的紅果子。小兔最會跳，卻跳、跳、跳，一次比一次高——手指就差那麼一點點。
@@ -1562,6 +1561,7 @@ export const STORIES = [
       { id: 'end', text: '大果裡都是蟲！小兔沒有果了！' },
     ],
   },
+]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
 
