@@ -9,8 +9,8 @@ import type { Scenes } from './index'
 //
 // 爸爸和楊捷睿在包餃子！——爸爸拍麵皮（唸到「爸爸」）、楊捷睿捏麵皮（唸到「楊捷睿」），唸到「包餃子」兩個人一起捏，
 //   噗一團麵粉，兩顆餃子包好了；爸爸拍拍手上的麵粉，麵粉噴到臉上，一個大噴嚏噴向楊捷睿；兩個人一起笑。
-// 爸爸的好大好醜！楊捷睿的好小！——爸爸把他那顆舉過頭：越鼓越大（好大），接著軟趴趴地垂下來、餡從裂口掉出一坨（好醜）；
-//   楊捷睿舉起他那顆小小的（好小），爸爸湊過來瞇眼看；兩個人一起笑，各自把餃子丟進鍋裡。
+// 爸爸的好大好醜！楊捷睿的好小！——爸爸把他那顆舉過頭：鼓、鼓，一下子變好大（好大），啪地整顆蓋到他頭上當帽子（好醜）；
+//   楊捷睿把他那顆小小的頂在指尖上（好小），爸爸頭上蓋著大餃子、拿放大鏡湊過來看；兩個人一起笑，各自把餃子丟進鍋裡。
 //   爸爸閉上眼睛顧鍋子哼歌（🎵），楊捷睿頭上冒出燈泡、摀嘴偷笑，桌上又擺好一張麵皮（W1）。
 // 楊捷睿偷偷包＿（全部都要；東西先啵一聲浮在麵皮上方亮相，再掉到麵皮上，他捏兩下、噗一團麵粉包好；三段都從 W1 開始、回到 W1）：
 //   糖：餃子變成金色、閃閃發亮，飄起來轉一圈；爸爸睜開眼，眼睛變星星流口水，伸手要拿——楊捷睿搶先把它丟進鍋裡，爸爸撲空大哭，
@@ -19,9 +19,9 @@ import type { Scenes } from './index'
 //     楊捷睿笑翻；爸爸爬起來繼續哼歌。
 //   蟲：餃子前面探出毛毛蟲的頭，餃子一跳一跳跑下桌，從楊捷睿腳邊跑出畫面；爸爸睜眼追出去，抱著餃子走回來丟進鍋裡，喘氣。
 // 餃子好了！爸爸吃一口！——鍋子咕嘟咕嘟冒煙，一盤餃子出現在麵皮的位置，三顆怪餃子一顆一顆跳上盤子（金的、圓的、有蟲的）；
-//   有蟲的那顆又跳下盤子跑掉了；爸爸流口水，圓的那顆飛到他手上，一口吃下、鼓著臉嚼……停住。
+//   有蟲的那顆又跳下盤子跑掉了；爸爸流口水，圓的那顆飛到他手上，一口吃下、鼓著臉嚼……停住，眼睛瞪大、臉變紅、頭上冒一縷煙。
 // 好熱！好熱！爸爸的嘴裡有火！——爸爸吐舌頭搧風跳兩下、頭上冒煙；臉漲紅，嘴裡噴出一團火；楊捷睿嚇到發抖（W2）。
-// 給爸爸＿（都可以，三個結局各一張貼紙；楊捷睿把東西舉過頭亮相，再跑到爸爸面前）：
+// 爸爸，這是＿（都可以，三個結局各一張貼紙；楊捷睿把東西舉過頭亮相，再跑到爸爸面前）：
 //   冰：爸爸一口咬住冰塊，嘶——一大團白煙，火不見了、冰越來越小；接著冷到發抖，楊捷睿抱住他，爸爸也抱回去。
 //   茶：好熱的茶！爸爸一口喝下，噴出一大團火，火跳到他頭上燒，他左跳右跳；砰一團白煙，火熄了、頭髮炸開；兩個人一起笑翻。
 //     （不把爸爸整個染黑：染黑的人臉會像在扮別的膚色，改成頭上著火）
@@ -32,7 +32,7 @@ import type { Scenes } from './index'
 // 站位（接戲靠這幾個數字）：
 // 爸爸 size DS 46 站在 DX、朝右（flip）；楊捷睿 size YS 36 站在 YX、朝左。桌子 TS 40 在 TX、拉寬 TW 倍。鍋子在桌子中間 PX。
 // W1（等「楊捷睿偷偷包＿」）：爸爸 smug（閉眼）、楊捷睿 giggle；桌上 WS 有一張麵皮；鍋子。
-// W2（等「給爸爸＿」）：爸爸 spicy、嘴前一團火（fire）；楊捷睿 scared；桌上一盤餃子（盤子 PL、上面一顆金餃子）。
+// W2（等「爸爸，這是＿」）：爸爸 spicy、嘴前一團火（fire）；楊捷睿 scared；桌上一盤餃子（盤子 PL、上面一顆金餃子）。
 type Fx = NonNullable<Clip['fx']>[number]
 type Cam = NonNullable<Clip['camera']>[number]
 type Cue = Clip['cues'][number]
@@ -192,7 +192,7 @@ const hover = (emoji: string, size: number, more: Partial<Actor> = {}): Actor =>
 
 // —— 火（爸爸嘴前）
 const FS = 13
-const FIRE: Vec = { x: r1(MOUTH.x + 7), y: r1(MOUTH.y - 3) }
+const FIRE: Vec = { x: r1(MOUTH.x + 10), y: r1(MOUTH.y - 9) }
 const fire = (hidden = false): Actor => ({ id: 'fire', emoji: '🔥', ...FIRE, size: FS, float: true, top: true, hidden })
 /** 火一直在燒（W2 的開頭）：抖兩下 */
 const flicker = (b: Bag, at: number, n = 2) => {
@@ -240,6 +240,11 @@ const catOf = (p: Vec): Vec => ({ x: r1(p.x + 0.5 * eff(DM)), y: r1(p.y - 1.5) }
 // —— 茶那段：頭髮炸開（頭髮的底部蓋在額頭上）
 const HS = 24
 const HAIR: Vec = { x: DX, y: r1(dadAt(0.5, 0.2).y + 3 - 0.46 * eff(HS)) }
+
+// —— 鏡頭：zoom 的 to 是不動的定點；要讓畫面中心落在 c、推到 z 倍，定點要放這裡
+const MID: Vec = { x: 80, y: 45 }
+const aim = (c: Vec, z: number): Vec => (z === 1 ? MID : { x: r1((z * c.x - MID.x) / (z - 1)), y: r1((z * c.y - MID.y) / (z - 1)) })
+const frame = (at: number, dur: number, f: { z: number; c: Vec }): Cam => ({ at, dur, do: 'zoom', amount: f.z, to: aim(f.c, f.z) })
 
 const scenes: Scenes = {
   // 爸爸和楊捷睿在包餃子！——爸爸拍麵皮、楊捷睿捏麵皮，一起捏好兩顆餃子；爸爸拍手上的麵粉，打一個大噴嚏，兩個人一起笑
@@ -296,8 +301,9 @@ const scenes: Scenes = {
     })
   })(),
 
-  // 爸爸的好大好醜！楊捷睿的好小！——爸爸把大餃子舉過頭，越鼓越大，接著軟趴趴垂下來、餡掉出一坨；楊捷睿舉起小小的那顆，
-  // 爸爸湊過來瞇眼看；兩個人一起笑，各自丟進鍋裡；爸爸閉眼顧鍋子哼歌，楊捷睿想到壞點子、摀嘴偷笑（W1）
+  // 爸爸的好大好醜！楊捷睿的好小！——爸爸把大餃子舉過頭，鼓、鼓，一下子變好大，啪地整顆蓋到他頭上（鏡頭推近：餃子邊蓋住頭頂、
+  // 爸爸眼睛往上看）；鏡頭轉到楊捷睿：他舉起小小的那顆，頭上蓋著大餃子的爸爸拿放大鏡湊過來看；兩個人一起笑，各自丟進鍋裡；
+  // 爸爸閉眼顧鍋子哼歌，楊捷睿想到壞點子、摀嘴偷笑（W1）
   size: (() => {
     const b = new Bag()
     b.m(setup(['skin']))
@@ -306,63 +312,69 @@ const scenes: Scenes = {
     const e0 = eff(BIG)
     b.m(ds(UP, 'lift'), { at: UP, actor: 'bigD', do: 'moveTo', to: { x: DX, y: r1(DAD_HANDS - 0.4 * e0) }, dur: 0.3, ease: 'out' })
     b.s(UP, 'whoosh')
-    // 好大：鼓兩下（往上長，不壓到頭）
+    // 好大：鼓、鼓（往上長，不壓到頭）
     let k = 1
-    for (const at of [0.9, 1.15]) {
-      k *= 1.2
-      b.m({ at, actor: 'bigD', do: 'scaleTo', amount: 1.2, dur: 0.2, ease: 'back' }, { at, actor: 'bigD', do: 'moveTo', to: { x: DX, y: r1(DAD_HANDS - 0.4 * e0 * k) }, dur: 0.2, ease: 'back' })
-      b.m({ at, actor: 'dad', do: 'squash', amount: 0.08, dur: 0.2 })
+    for (const at of [0.75, 0.92]) {
+      k *= 1.25
+      b.m({ at, actor: 'bigD', do: 'scaleTo', amount: 1.25, dur: 0.12, ease: 'back' }, { at, actor: 'bigD', do: 'moveTo', to: { x: DX, y: r1(DAD_HANDS - 0.4 * e0 * k) }, dur: 0.12, ease: 'back' })
+      b.m({ at, actor: 'dad', do: 'squash', amount: 0.08, dur: 0.15 })
       b.s(at, 'boing')
     }
-    // 好醜：軟趴趴垂下來，整顆趴在爸爸頭上，餡掉出一坨
-    const SAG = 1.5
-    const hat = (x: number): Vec => ({ x: r1(x + 2), y: r1(dadAt(0.5, 0.24).y - 0.36 * e0 * k) })
-    b.m({ at: SAG, actor: 'bigD', do: 'moveTo', to: hat(DX), dur: 0.25, ease: 'in' }, { at: SAG, actor: 'bigD', do: 'rotateTo', amount: 14, dur: 0.4, ease: 'elastic' },
-      { at: SAG, actor: 'bigD', do: 'stretchTo', amount: 1.2, dur: 0.4, ease: 'elastic' })
-    const FLOP = r2(SAG + 0.25)
-    b.m(ds(FLOP, 'surprised'), { at: FLOP, actor: 'dad', do: 'squash', amount: 0.15, dur: 0.25 })
+    // 好醜：啪！整顆蓋到爸爸頭上當帽子（餃子的下緣蓋住頭頂），爸爸眼睛往上看
+    const SAG = 1.15
+    const hat = (x: number): Vec => ({ x: r1(x + 1), y: r1(DAD_TOP.y + 7 - 0.3 * e0 * k) })
+    b.m({ at: SAG, actor: 'bigD', do: 'moveTo', to: hat(DX), dur: 0.16, ease: 'in' }, { at: SAG, actor: 'bigD', do: 'rotateTo', amount: 8, dur: 0.4, ease: 'elastic' },
+      { at: SAG, actor: 'bigD', do: 'stretchTo', amount: 1.25, dur: 0.4, ease: 'elastic' })
+    const FLOP = r2(SAG + 0.16)
+    b.c(frame(r2(FLOP - 0.1), 0.2, { z: 1.6, c: { x: DX + 8, y: 43 } }))
+    b.m(ds(FLOP, 'surprised'), { at: FLOP, actor: 'dad', do: 'squash', amount: 0.2, dur: 0.25 }, { at: FLOP, actor: 'bigD', do: 'squash', amount: 0.25, dur: 0.25 })
     b.s(FLOP, 'plop')
-    const lumpFrom: Vec = { x: r1(DX + 0.4 * e0 * k), y: r1(hat(DX).y + 6) }
-    b.m({ at: FLOP, actor: 'lump', do: 'pop', dur: 0.01 }, { at: FLOP, actor: 'lump', do: 'moveTo', to: lumpFrom, dur: 0.01 },
-      { at: r2(FLOP + 0.05), actor: 'lump', do: 'moveTo', to: { x: lumpFrom.x, y: 72 }, dur: 0.3, ease: 'in' })
-    b.m({ at: r2(FLOP + 0.35), actor: 'lump', do: 'squash', amount: 0.4, dur: 0.2 })
-    b.s(r2(FLOP + 0.35), 'plop')
-    b.f({ at: r2(FLOP + 0.1), kind: 'sweat', actor: 'dad', dur: 0.5 })
-    b.m(ys(r2(SAG + 0.3), 'giggle'))
-    // 楊捷睿的好小：他舉起小小的那顆
-    const SMALL = 2.05
-    b.m(ys(SMALL, 'lift'), { at: SMALL, actor: 'tiny', do: 'moveTo', to: { x: YX, y: r1(yangUp().y - 0.4 * eff(TINY)) }, dur: 0.25, ease: 'out' })
+    b.c({ at: FLOP, dur: 0.2, do: 'shake', amount: 0.4 })
+    b.m(ds(r2(FLOP + 0.3), 'ponder'), { at: r2(FLOP + 0.3), actor: 'dad', do: 'tilt', amount: -6, dur: 0.3 }, { at: r2(FLOP + 0.3), actor: 'bigD', do: 'tilt', amount: -6, dur: 0.3 })
+    b.f({ at: r2(FLOP + 0.35), kind: 'sweat', actor: 'dad', dur: 0.45 })
+    b.m(ys(r2(FLOP + 0.2), 'giggle'))
+    // 楊捷睿的好小：鏡頭轉過去，他把小小的那顆頂在指尖上
+    const SMALL = 1.95
+    const TIP = onGround(YX, YS, 0.33, 0.1)
+    const onTip: Vec = { x: r1(TIP.x + 1.5), y: r1(TIP.y + 1.5 - 0.45 * eff(TINY)) }
+    b.c(frame(SMALL, 0.3, { z: 1.9, c: { x: 103, y: 44 } }))
+    b.m(ys(SMALL, 'know'), { at: SMALL, actor: 'tiny', do: 'moveTo', to: onTip, dur: 0.25, ease: 'out' })
     b.m({ at: r2(SMALL + 0.3), actor: 'yang', do: 'hop', amount: 2, dur: 0.2 }, { at: r2(SMALL + 0.3), actor: 'tiny', do: 'hop', amount: 2, dur: 0.2 })
-    b.f({ at: r2(SMALL + 0.35), kind: 'burst', x: YX, y: r1(yangUp().y - 5), emoji: '✨', n: 5, scale: 0.6, dur: 0.45 })
-    // 爸爸（頭上趴著大餃子）湊過來瞇眼看：好小！
-    const LOOK = 2.75
-    b.m(ds(LOOK, 'ponder'), { at: LOOK, actor: 'dad', do: 'moveTo', to: { x: r1(DX + 8), y: DY }, dur: 0.3, ease: 'out' },
-      { at: LOOK, actor: 'bigD', do: 'moveTo', to: hat(DX + 8), dur: 0.3, ease: 'out' })
-    b.f({ at: r2(LOOK + 0.3), kind: 'pop', actor: 'dad', emoji: '❓', dur: 0.5, dx: 14, dy: 6 })
-    b.m({ at: r2(LOOK + 0.35), actor: 'dad', do: 'tilt', amount: 8, dur: 0.4 }, { at: r2(LOOK + 0.35), actor: 'bigD', do: 'tilt', amount: 8, dur: 0.4 })
-    // 一起笑
-    const HAHA = 3.55
+    b.f({ at: r2(SMALL + 0.35), kind: 'burst', ...onTip, emoji: '✨', n: 5, scale: 0.5, dur: 0.45 })
+    // 爸爸（頭上蓋著大餃子）拿放大鏡湊過來看：好小！
+    const LOOK = 2.3
+    const NX = 92
+    b.m(ds(LOOK, 'think'), { at: LOOK, actor: 'dad', do: 'moveTo', to: { x: NX, y: DY }, dur: 0.35, ease: 'out' },
+      { at: LOOK, actor: 'bigD', do: 'moveTo', to: hat(NX), dur: 0.35, ease: 'out' })
+    b.m({ at: LOOK, actor: 'dad', do: 'tilt', amount: 0, dur: 0.2 }, { at: LOOK, actor: 'bigD', do: 'tilt', amount: 0, dur: 0.2 })
+    for (const at of [2.8, 3.05]) {
+      b.m({ at, actor: 'dad', do: 'hop', amount: 1.5, dur: 0.18 }, { at, actor: 'bigD', do: 'hop', amount: 1.5, dur: 0.18 })
+      b.m({ at: r2(at + 0.05), actor: 'tiny', do: 'hop', amount: 2, dur: 0.18 }, { at: r2(at + 0.05), actor: 'yang', do: 'hop', amount: 1.5, dur: 0.18 })
+    }
+    // 一起笑（鏡頭退回來）
+    const HAHA = 3.4
+    b.c(frame(r2(HAHA - 0.1), 0.35, { z: 1, c: { x: 80, y: 45 } }))
     b.m(ds(HAHA, 'laugh'), ys(r2(HAHA + 0.05), 'laugh'))
     b.m({ at: HAHA, actor: 'dad', do: 'hop', amount: 2, dur: 0.22 }, { at: HAHA, actor: 'bigD', do: 'hop', amount: 2, dur: 0.22 },
       { at: r2(HAHA + 0.1), actor: 'yang', do: 'hop', amount: 3, dur: 0.22 }, { at: r2(HAHA + 0.1), actor: 'tiny', do: 'hop', amount: 3, dur: 0.22 })
-    // 丟進鍋裡：爸爸的大的、楊捷睿的小的
-    const T1 = 4.0
-    b.m(ds(T1, 'throw'), { at: T1, actor: 'dad', do: 'moveTo', to: { x: DX, y: DY }, dur: 0.3 })
-    toss(b, r2(T1 + 0.05), ['bigD'], 0.4, 8, true)
-    b.m({ at: r2(T1 + 0.05), actor: 'bigD', do: 'scaleTo', amount: 0.6, dur: 0.4 }, { at: r2(T1 + 0.05), actor: 'bigD', do: 'rotateTo', amount: -14, dur: 0.4 })
-    const T2 = r2(T1 + 0.3)
+    // 丟進鍋裡：爸爸的大的、楊捷睿的小的；爸爸走回原位
+    const T1 = 3.75
+    b.m(ds(T1, 'throw'))
+    toss(b, r2(T1 + 0.05), ['bigD'], 0.3, 8, true)
+    b.m({ at: r2(T1 + 0.05), actor: 'bigD', do: 'scaleTo', amount: 0.6, dur: 0.3 }, { at: r2(T1 + 0.05), actor: 'bigD', do: 'rotateTo', amount: -14, dur: 0.3 })
+    const T2 = r2(T1 + 0.25)
     b.m(ys(T2, 'throw'))
-    toss(b, r2(T2 + 0.05), ['tiny'], 0.45, 14)
-    b.m({ at: r2(T1 + 0.5), actor: 'lump', do: 'vanish', dur: 0.2 })
+    toss(b, r2(T2 + 0.05), ['tiny'], 0.35, 14)
+    b.m(ds(r2(T1 + 0.4), 'walk'), { at: r2(T1 + 0.4), actor: 'dad', do: 'moveTo', to: { x: DX, y: DY }, dur: 0.35, ease: 'out' })
     // 爸爸閉眼顧鍋子哼歌，桌上又一張麵皮；楊捷睿想到壞點子（W1）
-    const W = r2(T2 + 0.75)
+    const W = r2(T2 + 0.55)
     toW1(b, W)
     b.f({ at: r2(W + 0.3), kind: 'pop', actor: 'yang', emoji: '💡', dur: 0.5, scale: 1.4 })
     b.say(0.35, '爸爸的好大好醜！楊捷睿的好小！')
     return scene({
-      duration: r2(W + 0.9),
+      duration: r2(W + 0.8),
       bg: BG,
-      actors: [table(), pot(), skin(true), bigD(), tiny(), { id: 'lump', emoji: '🟤', ...BIG_ON, size: 4, float: true, hidden: true }, dad('laugh'), yang('laugh')],
+      actors: [table(), pot(), skin(true), bigD(), tiny(), dad('laugh'), yang('laugh')],
       ...b.out(),
     })
   })(),
@@ -466,12 +478,15 @@ const scenes: Scenes = {
     })
   })(),
 
-  // 是蟲！餃子跑走了！——一隻毛毛蟲浮在麵皮上方，掉下來包好；餃子抖一抖，前面探出毛毛蟲的頭，一跳一跳跑下桌、從楊捷睿腳邊跑出畫面；
-  // 爸爸睜眼追出去，抱著餃子走回來丟進鍋裡，喘氣；又閉眼哼歌（W1）
+  // 是蟲！餃子跑走了！——一隻毛毛蟲浮在麵皮上方，掉下來包好（鏡頭推近桌上）；餃子抖一抖，前面探出毛毛蟲的頭，楊捷睿嚇得往後跳；
+  // 餃子跳下桌、變大一點，一跳一跳從楊捷睿腳下跑出畫面；爸爸睜眼追出去，楊捷睿遮眼偷看——畫面外「咚」！
+  // 爸爸抱著餃子走回來丟進鍋裡，喘氣；又閉眼哼歌（W1）
   'fill:蟲': (() => {
     const b = new Bag()
     b.m(setup())
     hum(b, 0.05, 0.9)
+    // 鏡頭推近桌上：包好、探頭都看得清楚
+    b.c(frame(0.9, 0.35, { z: 1.7, c: { x: 101, y: 50 } }))
     const DONE = wrap(b, 'item')
     // 餃子抖一抖，探出毛毛蟲的頭
     b.m({ at: r2(DONE + 0.1), actor: 'dum', do: 'shake', amount: 0.8, dur: 0.3 })
@@ -481,9 +496,11 @@ const scenes: Scenes = {
     // 楊捷睿嚇得往後一跳
     b.m(ys(r2(PEEK + 0.05), 'surprised'), { at: r2(PEEK + 0.05), actor: 'yang', do: 'moveTo', to: { x: 126, y: YY }, dur: 0.2, ease: 'out' })
     b.s(PEEK, 'blip')
-    // 一跳一跳跑走：桌上 → 跳下桌 → 從楊捷睿腳邊跑出去
-    const both = (at: number, to: Vec, dur: number, more: Partial<Move> = {}) => {
-      b.m({ at, actor: 'dum', do: 'moveTo', to, dur, ease: 'linear', ...more }, { at, actor: 'cat', do: 'moveTo', to: catOf(to), dur, ease: 'linear', ...more })
+    // 一跳一跳跑走：桌上 → 跳下桌（變大一點）→ 從楊捷睿腳下跑出去
+    const K = 1.6
+    const catK = (p: Vec, k: number): Vec => ({ x: r1(p.x + 0.5 * eff(DM) * k), y: r1(p.y - 1.5 * k) })
+    const both = (at: number, to: Vec, dur: number, k: number, more: Partial<Move> = {}) => {
+      b.m({ at, actor: 'dum', do: 'moveTo', to, dur, ease: 'linear', ...more }, { at, actor: 'cat', do: 'moveTo', to: catK(to, k), dur, ease: 'linear', ...more })
     }
     const hopBoth = (at: number, amount = 2.5, dur = 0.15) => {
       b.m({ at, actor: 'dum', do: 'hop', amount, dur }, { at, actor: 'cat', do: 'hop', amount, dur })
@@ -493,47 +510,58 @@ const scenes: Scenes = {
     // 原地跳兩下，從桌子前緣跳下去
     hopBoth(RUN)
     hopBoth(r2(RUN + 0.15))
-    const floor: Vec = { x: 99, y: 71 }
-    both(r2(RUN + 0.3), floor, 0.3, { arc: 4 })
-    const gone: Vec = { x: 185, y: 70 }
-    both(r2(RUN + 0.6), gone, 0.5)
-    for (let at = r2(RUN + 0.6); at < RUN + 1.05; at = r2(at + 0.15)) hopBoth(at, 2, 0.13)
-    b.m(ys(r2(RUN + 0.6), 'jump'), { at: r2(RUN + 0.6), actor: 'yang', do: 'hop', amount: 7, dur: 0.35 })
+    const JUMP = r2(RUN + 0.3)
+    const floor: Vec = { x: 100, y: r1(74 - 0.45 * eff(DM) * K) }
+    both(JUMP, floor, 0.3, K, { arc: 4 })
+    b.m({ at: JUMP, actor: 'dum', do: 'scaleTo', amount: K, dur: 0.3 }, { at: JUMP, actor: 'cat', do: 'scaleTo', amount: K, dur: 0.3 })
+    b.c(frame(JUMP, 0.35, { z: 1, c: MID }))
+    const GO = r2(JUMP + 0.3)
+    both(GO, { x: 185, y: floor.y }, 0.45, K)
+    for (let at = GO; at < GO + 0.45; at = r2(at + 0.15)) hopBoth(at, 3, 0.13)
+    b.m(ys(GO, 'jump'), { at: GO, actor: 'yang', do: 'hop', amount: 9, dur: 0.35 })
     // 爸爸睜眼，追出去
-    const SEE = r2(RUN + 0.5)
+    const SEE = r2(JUMP + 0.05)
     b.m(ds(SEE, 'surprised'), { at: SEE, actor: 'dad', do: 'hop', amount: 3, dur: 0.2 })
     b.f({ at: r2(SEE + 0.05), kind: 'pop', actor: 'dad', emoji: '❗', dur: 0.4 })
-    const CHASE = r2(SEE + 0.35)
-    b.m(ds(CHASE, 'dash'), { at: CHASE, actor: 'dad', do: 'moveTo', to: { x: 195, y: DY }, dur: 0.55, ease: 'in', anticipate: 3 })
-    b.m(ys(r2(CHASE + 0.25), 'laugh'), { at: r2(CHASE + 0.25), actor: 'yang', do: 'moveTo', to: { x: YX, y: YY }, dur: 0.3 })
-    // 畫面外抓到了（咚），爸爸抱著餃子走回來
-    const CATCH = r2(CHASE + 0.6)
+    const CHASE = r2(SEE + 0.3)
+    b.m(ds(CHASE, 'dash'), { at: CHASE, actor: 'dad', do: 'moveTo', to: { x: 195, y: DY }, dur: 0.45, ease: 'in', anticipate: 3 })
+    // 楊捷睿遮著眼睛偷看：畫面外「咚」！
+    const HIDE = r2(CHASE + 0.35)
+    b.m(ys(HIDE, 'peek'))
+    const CATCH = r2(CHASE + 0.5)
     b.s(CATCH, 'bonk')
+    b.f({ at: CATCH, kind: 'burst', x: 152, y: 58, emoji: '💥', n: 1, scale: 1.1, dur: 0.35 })
+    b.c({ at: CATCH, dur: 0.25, do: 'shake', amount: 0.5 })
+    b.m({ at: CATCH, actor: 'yang', do: 'hop', amount: 2, dur: 0.18 })
+    // 爸爸抱著餃子走回來（餃子回到原本大小）
     const BACK = r2(CATCH + 0.1)
     const carry = (x: number): Vec => ({ x, y: r1(DAD_HANDS - 0.4 * eff(DM)) })
     b.m({ at: BACK, actor: 'dad', do: 'flip' }, ds(BACK, 'lift'))
-    both(BACK, carry(195), 0.01)
+    b.m({ at: BACK, actor: 'dum', do: 'scaleTo', amount: 1, dur: 0.01 }, { at: BACK, actor: 'cat', do: 'scaleTo', amount: 1, dur: 0.01 })
+    both(BACK, carry(185), 0.01, 1)
     b.m({ at: BACK, actor: 'cat', do: 'flip' })
-    b.m({ at: BACK, actor: 'cat', do: 'moveTo', to: { x: r1(195 - 0.5 * eff(DM)), y: r1(carry(195).y - 1.5) }, dur: 0.01 })
+    b.m({ at: BACK, actor: 'cat', do: 'moveTo', to: { x: r1(185 - 0.5 * eff(DM)), y: r1(carry(185).y - 1.5) }, dur: 0.01 })
+    b.m({ at: BACK, actor: 'dad', do: 'moveTo', to: { x: 185, y: DY }, dur: 0.01 })
     const AT_POT = 96
-    b.m({ at: r2(BACK + 0.05), actor: 'dad', do: 'moveTo', to: { x: AT_POT, y: DY }, dur: 0.65, ease: 'out' })
-    b.m({ at: r2(BACK + 0.05), actor: 'dum', do: 'moveTo', to: carry(AT_POT), dur: 0.65, ease: 'out' },
-      { at: r2(BACK + 0.05), actor: 'cat', do: 'moveTo', to: { x: r1(AT_POT - 0.5 * eff(DM)), y: r1(carry(AT_POT).y - 1.5) }, dur: 0.65, ease: 'out' })
-    for (const at of [r2(BACK + 0.3), r2(BACK + 0.55)]) b.m({ at, actor: 'cat', do: 'tilt', amount: 15, dur: 0.2 })
+    b.m({ at: r2(BACK + 0.05), actor: 'dad', do: 'moveTo', to: { x: AT_POT, y: DY }, dur: 0.55, ease: 'out' })
+    b.m({ at: r2(BACK + 0.05), actor: 'dum', do: 'moveTo', to: carry(AT_POT), dur: 0.55, ease: 'out' },
+      { at: r2(BACK + 0.05), actor: 'cat', do: 'moveTo', to: { x: r1(AT_POT - 0.5 * eff(DM)), y: r1(carry(AT_POT).y - 1.5) }, dur: 0.55, ease: 'out' })
+    for (const at of [r2(BACK + 0.25), r2(BACK + 0.45)]) b.m({ at, actor: 'cat', do: 'tilt', amount: 15, dur: 0.2 })
+    b.m(ys(r2(BACK + 0.2), 'laugh'), { at: r2(BACK + 0.2), actor: 'yang', do: 'moveTo', to: { x: YX, y: YY }, dur: 0.3 })
     // 丟進鍋裡
-    const DUNK = r2(BACK + 0.72)
+    const DUNK = r2(BACK + 0.6)
     b.m(ds(DUNK, 'throw'))
-    toss(b, r2(DUNK + 0.05), ['dum', 'cat'], 0.3, 5)
+    toss(b, r2(DUNK + 0.03), ['dum', 'cat'], 0.3, 5)
     // 走回原位、轉回來，喘氣
-    const HOME = r2(DUNK + 0.45)
-    b.m(ds(HOME, 'walk'), { at: HOME, actor: 'dad', do: 'moveTo', to: { x: DX, y: DY }, dur: 0.5, ease: 'out' })
-    const TIRED = r2(HOME + 0.55)
+    const HOME = r2(DUNK + 0.38)
+    b.m(ds(HOME, 'walk'), { at: HOME, actor: 'dad', do: 'moveTo', to: { x: DX, y: DY }, dur: 0.45, ease: 'out' })
+    const TIRED = r2(HOME + 0.48)
     b.m({ at: TIRED, actor: 'dad', do: 'flip' }, ds(TIRED, 'tired'))
-    b.f({ at: r2(TIRED + 0.05), kind: 'sweat', actor: 'dad', dur: 0.5 })
-    toW1(b, r2(TIRED + 0.45))
+    b.f({ at: r2(TIRED + 0.05), kind: 'sweat', actor: 'dad', dur: 0.45 })
+    toW1(b, r2(TIRED + 0.35))
     b.say(0.4, '是蟲！餃子跑走了！')
     return scene({
-      duration: r2(TIRED + 1.1),
+      duration: r2(TIRED + 1.0),
       bg: BG,
       actors: [table(), pot(), skin(), hover('prop:caterpillar', 13), dad('smug'), yang('giggle'),
         { id: 'cat', emoji: 'prop:caterpillar', ...catOf(DUM), size: CT, float: true, flip: true, hidden: true }, dum()],
@@ -542,7 +570,7 @@ const scenes: Scenes = {
   })(),
 
   // 餃子好了！爸爸吃一口！——鍋子咕嘟咕嘟冒煙，一盤餃子出現在麵皮的位置，三顆怪餃子一顆一顆跳上盤子；有蟲的那顆又跳下盤子跑掉；
-  // 爸爸流口水，圓的那顆飛到他手上，一口吃下、鼓著臉嚼……停住
+  // 爸爸流口水，圓的那顆飛到他手上，一口吃下、鼓著臉嚼……停住，眼睛瞪大、臉變紅、頭上冒一縷煙
   cook: (() => {
     const b = new Bag()
     b.m(setup())
@@ -588,19 +616,26 @@ const scenes: Scenes = {
     const BITE = r2(TAKE + 0.35)
     b.m(ds(BITE, 'eat'), { at: BITE, actor: 'dad', do: 'squash', amount: 0.12, dur: 0.2 })
     b.s(BITE, 'gulp')
-    for (const at of [r2(BITE + 0.2), r2(BITE + 0.4), r2(BITE + 0.6)]) {
+    for (const at of [r2(BITE + 0.2), r2(BITE + 0.4)]) {
       b.m({ at, actor: 'dad', do: 'squash', amount: 0.07, dur: 0.15 }, { at, actor: 'bao', do: 'squash', amount: 0.15, dur: 0.15 })
       b.s(at, 'tap')
     }
-    // ……停住
-    const STOP = r2(BITE + 0.85)
-    b.f({ at: STOP, kind: 'sweat', actor: 'dad', dur: 0.6 })
-    b.f({ at: r2(STOP + 0.15), kind: 'pop', actor: 'dad', emoji: '❗', dur: 0.4 })
-    b.m({ at: r2(BITE + 0.3), actor: 'yang', do: 'hop', amount: 2, dur: 0.22 }, ys(r2(STOP + 0.1), 'surprised'), { at: r2(STOP + 0.1), actor: 'yang', do: 'hop', amount: 2, dur: 0.2 })
-    b.m({ at: r2(STOP + 0.1), actor: 'dad', do: 'shake', amount: 0.5, dur: 0.4 })
+    b.m({ at: r2(BITE + 0.3), actor: 'yang', do: 'hop', amount: 2, dur: 0.22 })
+    // 嚼一嚼……停住：眼睛瞪大
+    const STOP = r2(BITE + 0.6)
+    b.m(ds(STOP, 'surprised'), { at: STOP, actor: 'dad', do: 'squash', amount: -0.12, dur: 0.25 })
+    b.f({ at: r2(STOP + 0.05), kind: 'pop', actor: 'dad', emoji: '❗', dur: 0.4 })
+    b.s(STOP, 'blip')
+    b.m(ys(r2(STOP + 0.1), 'surprised'), { at: r2(STOP + 0.1), actor: 'yang', do: 'hop', amount: 2, dur: 0.2 })
+    // 臉變紅、頭上冒一縷煙
+    const RED = r2(STOP + 0.4)
+    b.m(ds(RED, 'spicy'), { at: RED, actor: 'dad', do: 'shake', amount: 0.6, dur: 0.35 })
+    b.f({ at: r2(RED + 0.1), kind: 'burst', x: r1(DAD_TOP.x + 2), y: r1(DAD_TOP.y - 4), emoji: 'prop:smoke', n: 1, scale: 0.7, dur: 0.45 })
+    b.f({ at: r2(RED + 0.15), kind: 'sweat', actor: 'dad', dur: 0.45 })
+    b.s(r2(RED + 0.1), 'poof')
     b.say(0.35, '餃子好了！爸爸吃一口！')
     return scene({
-      duration: r2(STOP + 0.7),
+      duration: r2(RED + 0.65),
       bg: BG,
       actors: [table(), pot(), skin(), plate(true), goldDum(true),
         dad('smug'), yang('giggle'),
@@ -650,7 +685,7 @@ const scenes: Scenes = {
     return scene({
       duration: r2(FIRE_AT + 1.75),
       bg: BG,
-      actors: [table(), pot(), plate(), goldDum(), dad('eat'), yang('laugh'), bao(EAT, false), fire(true)],
+      actors: [table(), pot(), plate(), goldDum(), dad('spicy'), yang('surprised'), bao(EAT, false), fire(true)],
       ...b.out(),
     })
   })(),
