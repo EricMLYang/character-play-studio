@@ -8,7 +8,7 @@ import type { Scenes } from './index'
 // 忍者的球飛到樹上了：他抱著球往上丟一下、接住；再用力一丟——丟太高，球卡在樹頂的葉子裡，他傻眼、指著上面。
 // 好高！他跳，跳不上去：他走到樹下跳三下，一次比一次高，手還差一大截；抱著樹幹爬兩步，咻地滑下來，一屁股坐地，站起來又指著球（W1）。
 // 爬上＿（有目標；三樣東西都先在空的地方亮相，才去幫他）：
-//   竹：他腳下的土裂開，冒出一根竹筍把他頂開；竹筍變成一根小竹子，他跳上竹子頂端，竹子一節一節變高，把他整個人頂到樹頂，一把抱住球（E1）。
+//   竹：他腳下的土裂開，冒出一根竹筍把他頂開；竹筍變成一叢粗竹子（bamboo-clump），他跳上最高那根的竿頂，竹子一節一節變高，把他頂到樹頂，一把抱住球（E1）。
 //   蛇：一條花花的蛇從左邊游過來，站起來、拉得又細又高，像一根竿子貼著樹幹；他抱著蛇一步一步爬上去，真的快到了——
 //     他的手搔到蛇的下巴，蛇笑到扭來扭去，整根軟掉；他和蛇一起掉下來，他趴在地上，蛇在他背上打成一個蝴蝶結、頭暈；蛇解開溜走，他站起來（回到 W1）。
 //   牛：一頭乳牛從右邊走進來，走到樹下；他爬上牛背、踮腳伸手，指尖碰到球、球晃了一下；牛看見右邊的草，轉身走過去吃——
@@ -16,8 +16,8 @@ import type { Scenes } from './index'
 // 他有球了！汪汪也想要：竹子縮回地下，把他放回地上，他高舉著球得意；汪汪從右邊跑進來，眼睛變星星、想著那顆球，
 //   趴低屁股翹高「來玩嘛」、汪汪叫；他抱緊球發抖（W2）。
 // 忍者變＿（都可以；三個結局都收在 E：他變回來坐在地上頭暈，汪汪坐在右邊，球在汪汪腳前面）：
-//   木：砰！變成一根木頭，臉在左邊、黃圍巾在右邊；汪汪聞一聞，咬住黃圍巾，往後一拖、再一拖，甩頭甩木頭，像撿到一根大樹枝；
-//     放開以後砰！他變回來頭暈，球從煙裡滾出來，汪汪去坐好。
+//   木：砰！變成一根木頭，臉在左邊、黃圍巾在右邊；汪汪聞一聞，咬住木頭右端，皺眉往後拉、後腿蹬地揚灰（木頭只動一點點），
+//     再用力——木頭被一路拖過去一大段；汪汪鬆口、一屁股跌坐；砰！他變回來頭暈，球從煙裡滾出來，汪汪去坐好。
 //   岩：砰！變成一顆大岩石，只露兩顆大眼睛；汪汪聞一聞，跳上去坐好、扭一扭屁股；岩石憋到發紅、抖、抖——
 //     噗！左邊噴出一大團屁，岩石往右跳、汪汪被衝上天，轉一圈掉下來；砰！他變回來頭暈。
 //   葉：砰！變成一片大葉子，只露兩顆大眼睛；汪汪聞一聞；一陣風從左邊來，葉子飄呀飄，一路飄到樹頂，卡在剛才卡球的地方；
@@ -29,7 +29,7 @@ import type { Scenes } from './index'
 //
 // 站位（接戲靠這幾個數字）：忍者 size S 40（不放大），朝左；樹在 TX、球卡在 BALL_T。
 // W1（等「爬上＿」）：忍者 point 站在 WX，球在樹上，鏡頭 CW。
-// E1（竹演完＝「他有球了」的開頭）：竹子（BX）頂著忍者 happy，球在他的左拳，鏡頭 TOPF。
+// E1（竹演完＝「他有球了」的開頭）：竹子（BX，竿頂在 HX）頂著忍者 happy，球在他的左拳，鏡頭 TOPF。
 // W2（等「忍者變＿」）：忍者 scared 站在 HX、翻面朝右、球抱在胸口；汪汪 puppy-bow 在 PX2；鏡頭 C2。
 // E（三個結局＝最後一頁的開頭）：忍者 dizzy 坐在 EX（沒翻面）；汪汪 puppy-sit 在 PXE；球在 BE；鏡頭 C2。
 type Fx = NonNullable<Clip['fx']>[number]
@@ -71,14 +71,12 @@ const aim = (c: Vec, z: number): Vec => ({ x: r1((z * c.x - MID.x) / (z - 1)), y
 type Frame = { z: number; c: Vec }
 const frame = (at: number, dur: number, f: Frame): Cam => ({ at, dur, do: 'zoom', amount: f.z, to: aim(f.c, f.z) })
 const start = (f: Frame) => frame(-0.3, 0, f)
-/** 開場：他抱著球（佔畫面五成） */
-const OPEN: Frame = { z: 1.35, c: { x: 82, y: 53 } }
-/** 樹頂到地上都在（球在樹上的那幾頁） */
-const CW: Frame = { z: 1.2, c: { x: 73, y: 47 } }
-/** 爬到樹頂：他和球 */
-const TOPF: Frame = { z: 1.4, c: { x: 68, y: 39 } }
-/** 地上：他和汪汪 */
-const C2: Frame = { z: 1.4, c: { x: 91, y: 52 } }
+/** 樹頂的球到地上的他都在：樹在畫面四成的地方，球離上緣還有空，他佔畫面五成多（球在樹上的那幾頁） */
+const CW: Frame = { z: 1.4, c: { x: 74, y: 48 } }
+/** 站在竹子頂上：他和球 */
+const TOPF: Frame = { z: 1.35, c: { x: 76, y: 45 } }
+/** 地上：他和汪汪，樹頂的球也完整在畫面裡（引擎會把定點夾在畫好的背景裡：畫面右緣最多到 150 左右） */
+const C2: Frame = { z: 1.3, c: { x: 88, y: 46 } }
 
 // —— 角色圖上 (u, v) 那一點在舞台上的位置（跟引擎同一個畫法：畫布的 v 0.92 對到腳底 y + 0.42 size，
 // 地上的腳底是 77；離地的高度照引擎一起放大 castScale 倍）。f 是「踩的高度」：地上是 74，墊高 d 就是 74 − d
@@ -101,26 +99,26 @@ const ns = (at: number, pose: string): Move => ({ at, actor: 'ni', do: 'swap', e
 /** 開場站的地方 */
 const NX = 88
 /** W1：指著樹上的球 */
-const WX = 70
+const WX = 84
 /** W2：抱著球、朝右看著汪汪 */
-const HX = 68
+const HX = 78
 /** E：坐在地上頭暈 */
-const EX = 90
+const EX = 104
 /** happy 的左拳在圖的 u 0.2、v 0.27；reach 伸出去的手在 u 0.13、v 0.57；scared 抱在胸口 u 0.45、v 0.6 */
 const FIST: [number, number] = [0.2, 0.27]
 const HAND: [number, number] = [0.13, 0.57]
 const CHEST: [number, number] = [0.45, 0.6]
 
 // —— 樹：好高好細，只有樹頂一小團葉子（tall-tree：內容在 u 0.38～0.62，樹頂葉子在 v 0.04～0.23）
-const TS = 76
-const TX = 50
+const TS = 68
+const TX = 60
 const tree = (): Actor => ({ id: 'tree', emoji: 'prop:tall-tree', x: TX, y: gy(TS), size: TS })
 
 // —— 球（⚽，float：以中心放大）
 const BS = 7
 const BALL_E = eff(BS)
 /** 卡在樹頂葉子的右邊 */
-const BALL_T: Vec = { x: 57, y: 18 }
+const BALL_T: Vec = { x: 66, y: 25 }
 /** 球在地上 */
 const ballFloor = (x: number): Vec => ({ x, y: r1(GROUND_LINE - BALL_E / 2) })
 const ball = (p: Vec, more: Partial<Actor> = {}): Actor => ({ id: 'ball', emoji: '⚽', ...p, size: BS, float: true, pivot: 'center', ...more })
@@ -140,8 +138,8 @@ const FENCES: Actor[] = [18, 57, 96, 135, 174].map((x, i): Actor => ({ id: `f${i
 const P = 28
 const PE = eff(P)
 const PG = gy(P)
-const PX2 = 108
-const PXE = 120
+const PX2 = 116
+const PXE = 128
 /** 球在汪汪的前腳前面 */
 const BE: Vec = ballFloor(r1(PXE - 0.4 * PE))
 const dog = (pose: string, x: number, more: Partial<Actor> = {}): Actor => ({ id: 'dog', emoji: `prop:${pose}`, x, y: PG, size: P, ...more })
@@ -179,21 +177,24 @@ const backToE = (b: Bag, at: number) => {
   b.m({ at: r2(at + 0.55), actor: 'ball', do: 'hop', amount: 2, dur: 0.2 })
 }
 
-// —— 竹子（bamboo：竿子在 u 0.5，內容 v 0.041～0.961；從腳底往上長）
-const BX = 68
-/** 竹子最後多高：他站在頂端，happy 的左拳剛好在球上 */
-/** 竹竿的頂（葉子下面）在圖的 v 0.06 */
-const BAM_TOP_V = 0.06
-/** 竹子最後多大：他 happy 站在頂端，左拳剛好在球上（拳頭在腳的高度往上 23） */
+// —— 竹子（bamboo-clump：一叢三根粗竹子，最高那根的竿頂在圖的 u 0.37、v 0.12；從腳底往上長）
+/** 竹子最高那根的竿頂（葉子下面）在圖的 u、v */
+const BAM_TOP_U = 0.37
+const BAM_TOP_V = 0.12
+/** 竹子最後多大：他 happy 站在最高那根的竿頂，左拳剛好在球上（拳頭在腳的高度往上 23） */
 const BAM = r1((77 - (BALL_T.y + 23 + 3 + 0.041 * S - HAPPY_DROP)) / (0.92 - BAM_TOP_V))
-/** 竹子縮放成 k 倍時，站在頂端的他踩的高度（宣告的 size 是 BAM，引擎不放大；縮放從腳底） */
-const bamTop = (k: number, happy = true) => r1(feetOn(77 - (0.92 - BAM_TOP_V) * BAM * k, S) + (happy ? HAPPY_DROP : 0))
-/** 竹子一開始（剛冒出來）多大 */
-const BAM0 = 28
 /** 竹子畫得粗一點：寬變 BAM_W 倍（宣告的 size 是 BAM × √BAM_W，再 stretchTo √BAM_W，高度剛好是 BAM） */
 const BAM_W = 2.2
 const BW = r1(BAM * Math.sqrt(BAM_W))
 const fatBam = (at: number): Move => ({ at, actor: 'bam', do: 'stretchTo', amount: Math.sqrt(BAM_W), dur: 0.01 })
+/** 竹子長完時，竿頂正好在 HX（他拿到球的地方） */
+const BX = r1(HX + (0.5 - BAM_TOP_U) * BAM * BAM_W)
+/** 竹子縮放成 k 倍時，竿頂的 x */
+const bamX = (k: number) => r1(BX - (0.5 - BAM_TOP_U) * BAM * BAM_W * k)
+/** 竹子縮放成 k 倍時，站在竿頂的他踩的高度（宣告的 size 夠大，引擎不放大；縮放從腳底） */
+const bamTop = (k: number, happy = true) => r1(feetOn(77 - (0.92 - BAM_TOP_V) * BAM * k, S) + (happy ? HAPPY_DROP : 0))
+/** 竹子一開始（剛冒出來）多大 */
+const BAM0 = 25
 
 // —— W1、W2、E 的角色
 const W1 = (...extra: Actor[]): Actor[] => [...FENCES, tree(), ...extra, ni('point', WX), ball(BALL_T)]
@@ -218,25 +219,26 @@ const scenes: Scenes = {
     b.m({ at: 1.05, actor: 'ni', do: 'squash', amount: 0.16, dur: 0.2 })
     const UP = 1.2
     b.m(ns(UP, 'happy'), { at: UP, actor: 'ni', do: 'hop', amount: 6, dur: 0.45 })
-    b.m({ at: UP, actor: 'ball', do: 'moveTo', to: BALL_T, dur: 0.5, arc: 10, ease: 'out' }, { at: UP, actor: 'ball', do: 'spin', times: 2, dur: 0.5, pivot: 'center' })
+    b.m({ at: UP, actor: 'ball', do: 'moveTo', to: BALL_T, dur: 0.5, arc: 4, ease: 'out' }, { at: UP, actor: 'ball', do: 'spin', times: 2, dur: 0.5, pivot: 'center' })
     b.s(UP, 'whoosh')
-    b.c(frame(UP, 0.5, CW))
     stuck(b, r2(UP + 0.5))
     // 傻眼，指著上面
     b.m(ns(1.85, 'surprised'), { at: 1.85, actor: 'ni', do: 'hop', amount: 2.5, dur: 0.2 })
     b.f({ at: 1.88, kind: 'pop', actor: 'ni', emoji: '❗', scale: 0.8, dur: 0.4 })
-    b.m(ns(2.45, 'point'), { at: 2.45, actor: 'ni', do: 'tilt', amount: 6, dur: 0.3 })
-    // 球在上面晃一晃（下不來），他跺一下指一下
-    b.m({ at: 2.85, actor: 'ball', do: 'tilt', amount: 15, dur: 0.3 })
-    b.m({ at: 3.1, actor: 'ni', do: 'hop', amount: 3, dur: 0.25 })
-    b.f({ at: 3.15, kind: 'sweat', actor: 'ni', dur: 0.45 })
+    b.m(ns(2.3, 'point'), { at: 2.3, actor: 'ni', do: 'tilt', amount: 6, dur: 0.3 })
+    // 球在上面晃一晃（下不來），他氣得跳腳，再指著它
+    b.m({ at: 2.6, actor: 'ball', do: 'tilt', amount: 15, dur: 0.3 })
+    b.m(ns(2.7, 'stomp'), { at: 2.7, actor: 'ni', do: 'hop', amount: 3.5, dur: 0.22 }, { at: 2.95, actor: 'ni', do: 'hop', amount: 2.5, dur: 0.2 })
+    b.f({ at: 2.72, kind: 'puff', actor: 'ni', n: 3, dur: 0.35 })
+    b.s(2.9, 'bonk')
+    b.m(ns(3.15, 'point'), { at: 3.15, actor: 'ni', do: 'tilt', amount: 6, dur: 0.3 })
     b.say(1.05, '忍者的球飛到樹上了！')
     return scene({
       duration: 3.7,
       bg: BG,
       actors: [...FENCES, tree(), ni('reach', NX), ball(hand(NX))],
       ...b.out(),
-      camera: [start(OPEN), ...b.out().camera],
+      camera: [start(CW), ...b.out().camera],
     })
   })(),
 
@@ -244,7 +246,8 @@ const scenes: Scenes = {
   // 咻地滑下來，一屁股坐地；站起來走回來，又指著球（W1）
   high: (() => {
     const b = new Bag()
-    const JX = 66
+    /** 拳頭正好在球的下面 */
+    const JX = r1(BALL_T.x + 12)
     b.m(ns(0.15, 'walk'), { at: 0.15, actor: 'ni', do: 'moveTo', to: { x: JX, y: gy(S) }, dur: 0.6, ease: 'out' })
     // 跳三下，一次比一次高
     const jumps: [number, number][] = [[0.85, 7], [1.4, 10], [2.0, 13]]
@@ -256,7 +259,7 @@ const scenes: Scenes = {
     b.f({ at: 2.55, kind: 'sweat', actor: 'ni', dur: 0.4 })
     // 抱著樹幹爬兩步
     const CLIMB = 2.7
-    const HUGX = 57
+    const HUGX = r1(TX + 7)
     b.m({ at: CLIMB, actor: 'ni', do: 'moveTo', to: { x: HUGX, y: r1(gy(S) - 5) }, dur: 0.2, ease: 'out' })
     b.m({ at: r2(CLIMB + 0.3), actor: 'ni', do: 'moveTo', to: { x: HUGX, y: r1(gy(S) - 10) }, dur: 0.2, ease: 'out' })
     b.s(CLIMB, 'tap').s(r2(CLIMB + 0.3), 'tap')
@@ -271,10 +274,16 @@ const scenes: Scenes = {
     // 站起來走回來，又指著球
     const UP = r2(SIT + 0.45)
     b.m(ns(UP, 'walk'), { at: UP, actor: 'ni', do: 'moveTo', to: { x: WX, y: gy(S) }, dur: 0.35, ease: 'out' })
-    b.m(ns(r2(UP + 0.35), 'point'), { at: r2(UP + 0.4), actor: 'ni', do: 'tilt', amount: 6, dur: 0.3 })
+    // 氣得跳腳，再指著球
+    const STOMP = r2(UP + 0.35)
+    b.m(ns(STOMP, 'stomp'), { at: STOMP, actor: 'ni', do: 'hop', amount: 3.5, dur: 0.22 }, { at: r2(STOMP + 0.25), actor: 'ni', do: 'hop', amount: 2.5, dur: 0.2 })
+    b.f({ at: r2(STOMP + 0.02), kind: 'puff', actor: 'ni', n: 3, dur: 0.35 })
+    b.s(r2(STOMP + 0.2), 'bonk')
+    const PT = r2(STOMP + 0.5)
+    b.m(ns(PT, 'point'), { at: PT, actor: 'ni', do: 'tilt', amount: 6, dur: 0.3 })
     b.say(0.75, '好高！他跳，跳不上去！')
     return scene({
-      duration: r2(UP + 1.0),
+      duration: r2(PT + 0.6),
       bg: BG,
       actors: [...FENCES, tree(), ni('point', NX), ball(BALL_T)],
       ...b.out(),
@@ -291,21 +300,21 @@ const scenes: Scenes = {
     b.f({ at: 0.1, kind: 'burst', x: BX, y: 72, emoji: 'prop:dirt', n: 4, scale: 0.6, dur: 0.45 })
     b.m({ at: 0.1, actor: 'shoot', do: 'pop', dur: 0.2 })
     b.s(0.1, 'crack')
-    b.m(ns(0.12, 'surprised'), { at: 0.12, actor: 'ni', do: 'moveTo', to: { x: 88, y: gy(S) }, dur: 0.4, arc: 8, ease: 'out' })
+    b.m(ns(0.12, 'surprised'), { at: 0.12, actor: 'ni', do: 'moveTo', to: { x: r1(BX + 26), y: gy(S) }, dur: 0.4, arc: 8, ease: 'out' })
     // 竹筍變成小竹子
-    const SPROUT = 0.45
-    b.m({ at: SPROUT, actor: 'shoot', do: 'vanish', dur: 0.01 }, { at: SPROUT, actor: 'bam', do: 'pop', dur: 0.2 },
+    const SPROUT = 0.4
+    b.m({ at: SPROUT, actor: 'shoot', do: 'vanish', dur: 0.01 }, { at: SPROUT, actor: 'bam', do: 'pop', dur: 0.15 },
       { at: SPROUT, actor: 'bam', do: 'scaleTo', amount: K0, dur: 0.01 }, fatBam(SPROUT))
     b.f({ at: SPROUT, kind: 'burst', x: BX, y: 60, emoji: '✨', n: 6, scale: 0.8, dur: 0.45 })
     b.s(SPROUT, 'boing')
     b.f({ at: 0.75, kind: 'pop', actor: 'ni', emoji: '❗', scale: 0.7, dur: 0.35 })
     // 跳上竹子頂端
     const ON = 1.05
-    const onTop = (k: number, happy = false): Vec => ({ x: BX, y: standY(S, bamTop(k, happy)) })
+    const onTop = (k: number, happy = false): Vec => ({ x: bamX(k), y: standY(S, bamTop(k, happy)) })
     b.m(ns(ON, 'happy'), { at: ON, actor: 'ni', do: 'moveTo', to: onTop(K0, true), dur: 0.35, arc: 6, ease: 'out' })
     b.s(ON, 'whoosh')
     // 一節一節變高
-    const steps = [24 / BAM, 31 / BAM, 1]
+    const steps = [r2((BAM0 + (BAM - BAM0) / 3) / BAM), r2((BAM0 + (2 * (BAM - BAM0)) / 3) / BAM), 1]
     let k = K0
     steps.forEach((k1, i) => {
       const at = r2(1.55 + i * 0.4)
@@ -318,7 +327,7 @@ const scenes: Scenes = {
     // 到了！左拳抓住球
     const GRAB = 2.85
     b.m(ns(GRAB, 'happy'), { at: GRAB, actor: 'ni', do: 'moveTo', to: onTop(1, true), dur: 0.08 }, { at: GRAB, actor: 'ni', do: 'squash', amount: -0.08, dur: 0.2 })
-    const F = onGround(BX, S, ...FIST, false, bamTop(1))
+    const F = onGround(HX, S, ...FIST, false, bamTop(1))
     b.m({ at: GRAB, actor: 'ball', do: 'moveTo', to: F, dur: 0.1 })
     b.f({ at: GRAB, kind: 'burst', x: F.x, y: F.y, emoji: '✨', n: 7, scale: 0.8, dur: 0.5 })
     b.s(GRAB, 'cheer')
@@ -332,8 +341,8 @@ const scenes: Scenes = {
       duration: 4.25,
       bg: BG,
       actors: W1(
-        { id: 'bam', emoji: 'prop:bamboo', x: BX, y: gy(BW), size: BW, hidden: true },
-        { id: 'shoot', emoji: 'prop:bamboo-shoot', x: BX, y: gy(12), size: 12, hidden: true },
+        { id: 'bam', emoji: 'prop:bamboo-clump', x: BX, y: gy(BW), size: BW, hidden: true },
+        { id: 'shoot', emoji: 'prop:bamboo-shoot', x: BX, y: gy(16), size: 16, hidden: true },
       ),
       ...b.out(),
       camera: [start(CW), ...b.out().camera],
@@ -345,17 +354,17 @@ const scenes: Scenes = {
   'climb:蛇': (() => {
     const b = new Bag()
     const SK = 36
-    const SKX = 34
-    /** 他在蛇的右邊，左手抓著蛇往上爬 */
-    const CX2 = 52
+    const SKX = 26
+    /** 他在蛇的右邊，舉高的左拳碰得到蛇的下巴 */
+    const CX2 = 54
     /** 拉高成幾倍（寬變 1／TALL） */
-    const TALL = 2.0
+    const TALL = 1.75
     /** 單獨的蛇頭（snake-head／snake-sing，翻面朝右看著他）：蓋在拉長的蛇身頂端 */
     const HS = 15
     /** 蛇還沒站起來時，牠自己的頭（翻面：圖的 u 0.8、v 0.25） */
     const HEAD0: Vec = { x: r1(SKX + 0.3 * SK), y: r1(77 + (0.25 - 0.92) * SK) }
-    /** 站起來以後蛇頭在這裡：他的頭的左邊、比球低一點 */
-    const HEAD_T: Vec = { x: 37, y: 24 }
+    /** 站起來以後蛇頭在這裡（蓋住拉長的蛇身自己的頭）：他爬到頂時，臉的左邊（兩個頭左右錯開，不疊在一起） */
+    const HEAD_T: Vec = { x: r1(SKX + (0.3 * SK) / TALL), y: r1(77 + (0.25 - 0.92) * SK * TALL) }
     // 游過來（朝右）
     b.m({ at: 0.1, actor: 'sk', do: 'pop', dur: 0.01 }, { at: 0.1, actor: 'sk', do: 'moveTo', to: { x: SKX, y: gy(SK) }, dur: 0.5, ease: 'out' })
     for (const [i, at] of [0.1, 0.27, 0.44].entries()) b.m({ at, actor: 'sk', do: 'tilt', amount: i % 2 ? -8 : 8, dur: 0.16 })
@@ -367,7 +376,7 @@ const scenes: Scenes = {
     b.m({ at: RISE, actor: 'skh', do: 'pop', dur: 0.01 }, { at: RISE, actor: 'skh', do: 'moveTo', to: HEAD_T, dur: 0.4, ease: 'back' })
     b.s(RISE, 'boing')
     // 抓著蛇一步一步爬上去
-    const feet = [66, 58, 50]
+    const feet = [68, 63, 58]
     const CL = 1.15
     feet.forEach((f, i) => {
       const at = r2(CL + i * 0.25)
@@ -376,11 +385,11 @@ const scenes: Scenes = {
       b.s(at, 'tap')
     })
     b.m(ns(CL, 'happy'))
-    b.c(frame(1.2, 0.6, { z: 1.35, c: { x: 62, y: 40 } }))
+    b.c(frame(1.2, 0.6, { z: 1.4, c: { x: 64, y: 48 } }))
     // 左手搔到蛇的下巴：蛇笑到扭來扭去（他跟著晃）
     const TICKLE = 2.0
     b.m({ at: TICKLE, actor: 'skh', do: 'swap', emoji: 'prop:snake-sing' })
-    b.f({ at: r2(TICKLE + 0.05), kind: 'pop', x: r1(HEAD_T.x - 6), y: r1(HEAD_T.y - 4), emoji: '😆', scale: 1.1, dur: 0.6 })
+    b.f({ at: r2(TICKLE + 0.05), kind: 'pop', x: r1(HEAD_T.x - 13), y: r1(HEAD_T.y + 4), emoji: '😆', scale: 1.0, dur: 0.6 })
     for (let at = TICKLE, i = 0; at < TICKLE + 0.6; at = r2(at + 0.12), i++) {
       const k = i % 2 ? -1 : 1
       b.m({ at, actor: 'sk', do: 'tilt', amount: 3 * k, dur: 0.11 }, { at, actor: 'skh', do: 'tilt', amount: 14 * k, dur: 0.11 },
@@ -433,7 +442,7 @@ const scenes: Scenes = {
   'climb:牛': (() => {
     const b = new Bag()
     const CS = 38
-    const CX = 60
+    const CX = 72
     const CG = gy(CS)
     /** 牛走路：一步一頓 */
     const plod = (t0: number, x0: number, x1: number, n: number, gap = 0.2) => {
@@ -447,26 +456,27 @@ const scenes: Scenes = {
     }
     // 走進來，停一下（右邊空的地方）
     b.m({ at: 0.1, actor: 'cow', do: 'pop', dur: 0.01 })
-    plod(0.1, 190, 122, 3, 0.15)
+    plod(0.1, 190, 118, 3, 0.15)
     b.m({ at: 0.6, actor: 'cow', do: 'tilt', amount: 6, dur: 0.3 })
     b.m(ns(0.55, 'surprised'), { at: 0.55, actor: 'ni', do: 'hop', amount: 2, dur: 0.2 })
     // 走到樹下
-    plod(0.95, 122, CX, 4, 0.18)
+    plod(0.95, 118, CX, 4, 0.18)
     // 他爬上牛背
     const BACK = onGround(CX, CS, 0.5, 0.3)
-    const HX0 = 66
+    /** 拳頭正好在球的下面 */
+    const HX0 = r1(BALL_T.x + 12)
     const UP = 1.75
     b.m(ns(UP, 'happy'), { at: UP, actor: 'ni', do: 'moveTo', to: { x: HX0, y: standY(S, feetOn(BACK.y, S) + HAPPY_DROP) }, dur: 0.35, arc: 6, ease: 'out' })
     b.s(UP, 'whoosh')
     b.m({ at: r2(UP + 0.35), actor: 'cow', do: 'squash', amount: 0.08, dur: 0.2 })
-    b.c(frame(1.7, 0.5, { z: 1.3, c: { x: 74, y: 43 } }))
+    b.c(frame(1.7, 0.5, { z: 1.25, c: { x: 78, y: 43 } }))
     // 踮腳伸手：一跳，指尖碰到球，球晃一下
     const TOUCH = 2.3
     b.m({ at: r2(TOUCH - 0.15), actor: 'ni', do: 'squash', amount: 0.1, dur: 0.12 }, { at: TOUCH, actor: 'ni', do: 'hop', amount: 9, dur: 0.36 })
     b.m({ at: r2(TOUCH + 0.17), actor: 'ball', do: 'tilt', amount: 20, dur: 0.35 }, { at: r2(TOUCH + 0.17), actor: 'ball', do: 'hop', amount: 1.5, dur: 0.2 })
     b.s(r2(TOUCH + 0.17), 'tap')
     // 牛看見草
-    const GRASS: Vec = { x: 126, y: gy(13) }
+    const GRASS: Vec = { x: 122, y: gy(13) }
     b.m({ at: 2.2, actor: 'grass', do: 'pop', dur: 0.25 })
     const SEE = 2.55
     b.f({ at: SEE, kind: 'pop', actor: 'cow', emoji: '❤️', scale: 0.9, dur: 0.45, dx: -22, dy: 6 })
@@ -474,7 +484,7 @@ const scenes: Scenes = {
     // 轉身走過去吃：他還站在半空中
     const GO = 2.85
     b.m({ at: GO, actor: 'cow', do: 'flip' })
-    const AT_GRASS = plod(GO, CX, 112, 3, 0.17)
+    const AT_GRASS = plod(GO, CX, 108, 3, 0.17)
     b.m({ at: AT_GRASS, actor: 'cow', do: 'swap', emoji: 'prop:cow-drink' })
     for (let at = r2(AT_GRASS + 0.1), i = 0; at < AT_GRASS + 1.3; at = r2(at + 0.25), i++) {
       b.m({ at, actor: 'cow', do: 'squash', amount: i % 2 ? -0.05 : 0.07, dur: 0.22 })
@@ -493,7 +503,7 @@ const scenes: Scenes = {
     b.c({ at: FLAT, dur: 0.25, do: 'shake', amount: 0.6 }, frame(r2(FLAT - 0.15), 0.45, CW))
     // 牛吃完走掉；他站起來，走回來指著球
     const LEAVE = r2(AT_GRASS + 1.45)
-    plod(LEAVE, 112, 200, 4, 0.16)
+    plod(LEAVE, 108, 200, 4, 0.16)
     const STAND = r2(FLAT + 0.55)
     b.m(ns(STAND, 'dizzy'), { at: STAND, actor: 'ni', do: 'hop', amount: 2, dur: 0.2 })
     b.f({ at: r2(STAND + 0.05), kind: 'dizzy', actor: 'ni', dur: 0.5 })
@@ -522,8 +532,8 @@ const scenes: Scenes = {
     const DOWN = 0.1
     const KEND = 0.04
     b.m({ at: DOWN, actor: 'bam', do: 'scaleTo', amount: KEND, dur: 0.6, ease: 'inOut' },
-      { at: DOWN, actor: 'ni', do: 'moveTo', to: { x: BX, y: standY(S, bamTop(KEND)) }, dur: 0.6, ease: 'inOut' },
-      { at: DOWN, actor: 'ball', do: 'moveTo', to: onGround(BX, S, ...FIST, false, bamTop(KEND)), dur: 0.6, ease: 'inOut' })
+      { at: DOWN, actor: 'ni', do: 'moveTo', to: { x: HX, y: standY(S, bamTop(KEND)) }, dur: 0.6, ease: 'inOut' },
+      { at: DOWN, actor: 'ball', do: 'moveTo', to: onGround(HX, S, ...FIST, false, bamTop(KEND)), dur: 0.6, ease: 'inOut' })
     b.s(DOWN, 'slide')
     const LAND = r2(DOWN + 0.6)
     b.m({ at: LAND, actor: 'bam', do: 'vanish', dur: 0.01 }, { at: LAND, actor: 'ni', do: 'moveTo', to: { x: HX, y: gy(S) }, dur: 0.05 },
@@ -561,62 +571,71 @@ const scenes: Scenes = {
     return scene({
       duration: Math.max(r2(BOW + 1.1), 3.75),
       bg: BG,
-      actors: [...FENCES, tree(), { id: 'bam', emoji: 'prop:bamboo', x: BX, y: gy(BW), size: BW }, dog('puppy-run', 178, { hidden: true }),
-        { ...ni('happy', BX), y: standY(S, bamTop(1)) }, ball(onGround(BX, S, ...FIST, false, bamTop(1)))],
+      actors: [...FENCES, tree(), { id: 'bam', emoji: 'prop:bamboo-clump', x: BX, y: gy(BW), size: BW }, dog('puppy-run', 178, { hidden: true }),
+        { ...ni('happy', HX), y: standY(S, bamTop(1)) }, ball(onGround(HX, S, ...FIST, false, bamTop(1)))],
       ...b.out(),
       camera: [start(TOPF), ...b.out().camera],
     })
   })(),
 
-  // 是木頭！汪汪把木頭拉走了！——砰！他變成一根木頭（臉在左、黃圍巾在右）；汪汪聞一聞，咬住黃圍巾，往後拖、再拖，
-  // 甩頭甩木頭；放開以後砰！他變回來頭暈，球從煙裡彈出來，汪汪坐好（E）
+  // 是木頭！汪汪把木頭拉走了！——砰！他變成一根木頭（臉在左、黃圍巾在右）；汪汪聞一聞，咬住木頭的右端；
+  // 往後拉：皺眉用力、後腿蹬地揚起灰（木頭只動一點點），再用力——木頭被一路拖過去一大段；汪汪鬆口、一屁股跌坐；
+  // 砰！他變回來頭暈，球從煙裡彈出來，汪汪坐好（E）
   'hide:木': (() => {
     const b = new Bag()
     const JUTSU = 0.15
     b.m(ns(0.05, 'sign'))
     poof(b, JUTSU, { x: HX, y: 58 })
     b.m(ns(JUTSU, 'log'), { at: JUTSU, actor: 'ni', do: 'flip' }, { at: JUTSU, actor: 'ball', do: 'vanish', dur: 0.01 })
-    /** log 右端的木頭切面在圖的 u 0.9、v 0.75（汪汪咬這裡，像咬一根大樹枝） */
+    /** log 右端的木頭切面在圖的 u 0.9、v 0.75（汪汪咬這裡） */
     const end = (x: number) => onGround(x, S, 0.9, 0.75)
-    b.f({ at: 0.6, kind: 'sweat', actor: 'ni', dx: -12, dy: 10, dur: 0.5 })
-    // 汪汪聞一聞
-    b.m(ds(0.45, 'puppy-sniff'))
-    trot(b, 0.45, r1(end(HX).x + 0.3 * PE), 0.4)
-    for (const at of [0.95, 1.2]) b.m({ at, actor: 'dog', do: 'squash', amount: 0.08, dur: 0.2 })
-    b.s(0.95, 'bubble')
-    // 咬住木頭的一端
-    const BITE = 1.5
-    /** puppy-bark 張開的嘴在圖的 u 0.23、v 0.72 */
+    /** 汪汪的嘴對著木頭右端時，汪汪站的位置 */
     const biteX = (x: number) => r1(end(x).x + 0.25 * PE)
-    b.m(ds(BITE, 'puppy-bark'), { at: BITE, actor: 'dog', do: 'moveTo', to: { x: biteX(HX), y: PG }, dur: 0.12 })
+    b.f({ at: 0.55, kind: 'sweat', actor: 'ni', dx: -12, dy: 10, dur: 0.5 })
+    // 汪汪聞一聞
+    b.m(ds(0.4, 'puppy-sniff'))
+    trot(b, 0.4, r1(biteX(HX) + 3), 0.35)
+    b.m({ at: 0.85, actor: 'dog', do: 'squash', amount: 0.08, dur: 0.2 })
+    b.s(0.85, 'bubble')
+    // 一口咬住
+    const BITE = 1.1
+    b.m(ds(BITE, 'puppy-bark'), { at: BITE, actor: 'dog', do: 'moveTo', to: { x: biteX(HX), y: PG }, dur: 0.1 })
     b.s(BITE, 'crack')
     b.f({ at: r2(BITE + 0.05), kind: 'pop', actor: 'ni', emoji: '❗', dx: -12, dy: 8, scale: 0.7, dur: 0.35 })
-    // 往後拖、再拖
-    const tugs = [1.95, 2.45]
+    // 皺眉用力往後拉、後腿蹬地揚灰：木頭只動一點點（兩下）
     let lx = HX
-    tugs.forEach((at, i) => {
-      const nx = r1(lx + (EX - HX) / 2)
-      b.m({ at, actor: 'dog', do: 'moveTo', to: { x: biteX(nx), y: PG }, dur: 0.3, ease: 'out', anticipate: 1.5 },
-        { at, actor: 'ni', do: 'moveTo', to: { x: nx, y: gy(S) }, dur: 0.3, ease: 'out' },
-        { at, actor: 'ni', do: 'hop', amount: 2, dur: 0.3 }, { at, actor: 'ni', do: 'tilt', amount: i % 2 ? -6 : 6, dur: 0.3 },
-        { at: r2(at - 0.15), actor: 'dog', do: 'tilt', amount: -14, dur: 0.45 })
-      b.f({ at, kind: 'puff', actor: 'ni', n: 4, dur: 0.4 })
+    const heave = (at: number, dx: number) => {
+      lx = r1(lx + dx)
+      b.m(ds(at, 'puppy-grumpy'), { at, actor: 'dog', do: 'moveTo', to: { x: biteX(lx), y: PG }, dur: 0.25, ease: 'out', anticipate: 1.5 },
+        { at, actor: 'dog', do: 'tilt', amount: -16, dur: 0.4 }, { at, actor: 'dog', do: 'squash', amount: 0.1, dur: 0.3 },
+        { at, actor: 'ni', do: 'moveTo', to: { x: lx, y: gy(S) }, dur: 0.25, ease: 'out' }, { at, actor: 'ni', do: 'tilt', amount: 5, dur: 0.25 })
+      b.f({ at: r2(at + 0.05), kind: 'burst', x: r1(biteX(lx) + 0.35 * PE), y: 74, emoji: 'prop:dirt', n: 5, scale: 0.9, dur: 0.45 })
       b.s(at, 'slide')
-      lx = nx
-    })
-    // 甩頭甩木頭
-    const SHAKE = 2.95
-    for (let at = SHAKE, i = 0; at < SHAKE + 0.6; at = r2(at + 0.12), i++) {
-      b.m({ at, actor: 'dog', do: 'tilt', amount: i % 2 ? -16 : 16, dur: 0.11 }, { at, actor: 'ni', do: 'tilt', amount: i % 2 ? 10 : -10, dur: 0.11 }, { at, actor: 'ni', do: 'hop', amount: 1.5, dur: 0.11 })
     }
-    b.f({ at: SHAKE, kind: 'burst', x: r1(lx - 12), y: 62, emoji: '💦', n: 4, scale: 0.6, dur: 0.4 })
-    b.s(SHAKE, 'whoosh')
-    // 放開，砰！變回來
-    const LET = r2(SHAKE + 0.65)
-    b.m(ds(LET, 'puppy'), { at: LET, actor: 'dog', do: 'moveTo', to: { x: r1(biteX(lx) + 3), y: PG }, dur: 0.15 })
-    backToE(b, r2(LET + 0.1))
-    const SIT = r2(LET + 0.6)
-    b.m(ds(SIT, 'puppy-sit'), { at: SIT, actor: 'dog', do: 'moveTo', to: { x: PXE, y: PG }, dur: 0.2, arc: 3 })
+    heave(1.5, 3)
+    heave(1.95, 3)
+    // 再用力——木頭一路被拖過去
+    const DRAG = 2.4
+    const DRAG_D = 0.45
+    lx = EX
+    b.m(ds(DRAG, 'puppy-bark'), { at: DRAG, actor: 'dog', do: 'moveTo', to: { x: biteX(EX), y: PG }, dur: DRAG_D, ease: 'out' },
+      { at: DRAG, actor: 'ni', do: 'moveTo', to: { x: EX, y: gy(S) }, dur: DRAG_D, ease: 'out' })
+    for (let i = 0; i < 3; i++) {
+      const at = r2(DRAG + i * 0.13)
+      b.m({ at, actor: 'ni', do: 'hop', amount: 1.5, dur: 0.12 }, { at, actor: 'dog', do: 'hop', amount: 1.5, dur: 0.12 })
+      b.f({ at, kind: 'puff', x: r1(HX + 6 + i * 9), y: 75, n: 3, dur: 0.4 })
+    }
+    b.s(DRAG, 'whoosh').s(r2(DRAG + 0.1), 'slide')
+    // 鬆口，一屁股跌坐
+    const PLOP = r2(DRAG + DRAG_D)
+    b.m(ds(PLOP, 'puppy-shock'), { at: PLOP, actor: 'dog', do: 'moveTo', to: { x: r1(PXE + 4), y: PG }, dur: 0.2, arc: 4, ease: 'out' },
+      { at: PLOP, actor: 'dog', do: 'tilt', amount: -20, dur: 0.35 })
+    b.s(r2(PLOP + 0.2), 'plop')
+    b.f({ at: r2(PLOP + 0.2), kind: 'puff', actor: 'dog', n: 4, dur: 0.4 })
+    // 砰！變回來
+    backToE(b, r2(PLOP + 0.35))
+    const SIT = r2(PLOP + 0.75)
+    b.m(ds(SIT, 'puppy-sit'), { at: SIT, actor: 'dog', do: 'hop', amount: 2, dur: 0.2 }, { at: SIT, actor: 'dog', do: 'moveTo', to: { x: PXE, y: PG }, dur: 0.2 })
     wag(b, r2(SIT + 0.25), r2(SIT + 0.85), 4)
     b.say(0.55, '是木頭！汪汪把木頭拉走了！')
     return scene({
@@ -680,7 +699,7 @@ const scenes: Scenes = {
     b.m({ at: PFF, actor: 'rock', do: 'tint', filter: '' })
     b.m({ at: PFF, actor: 'rock', do: 'moveTo', to: { x: EX, y: gy(RS) }, dur: 0.4, arc: 8, ease: 'out' },
       { at: PFF, actor: 'eyes', do: 'moveTo', to: eyesOn(EX), dur: 0.4, arc: 8, ease: 'out' }, { at: PFF, actor: 'eyes', do: 'scaleTo', amount: r2(1 / 1.3), dur: 0.2 })
-    b.m(ds(PFF, 'puppy-shock'), { at: PFF, actor: 'dog', do: 'moveTo', to: { x: 104, y: 34 }, dur: 0.4, ease: 'out' }, { at: PFF, actor: 'dog', do: 'spin', times: 1, dur: 0.75, pivot: 'center' })
+    b.m(ds(PFF, 'puppy-shock'), { at: PFF, actor: 'dog', do: 'moveTo', to: { x: 114, y: 30 }, dur: 0.4, ease: 'out' }, { at: PFF, actor: 'dog', do: 'spin', times: 1, dur: 0.75, pivot: 'center' })
     b.s(PFF, 'whoosh')
     const DOWN = r2(PFF + 0.42)
     b.m({ at: DOWN, actor: 'dog', do: 'moveTo', to: { x: PXE, y: PG }, dur: 0.35, ease: 'in' })
@@ -733,14 +752,14 @@ const scenes: Scenes = {
     b.f({ at: 1.0, kind: 'sweat', actor: 'leaf', dx: -4, dur: 0.45 })
     // 一陣風從左邊來
     const WIND = 1.45
-    b.f({ at: WIND, kind: 'blow', x: 30, y: 50, to: { x: HX, y: 56 }, dur: 0.7, scale: 1.8 })
-    b.f({ at: r2(WIND + 0.05), kind: 'burst', x: 44, y: 52, emoji: '🍂', n: 6, scale: 1.4, dur: 0.6 })
-    b.f({ at: r2(WIND + 0.3), kind: 'burst', x: 62, y: 46, emoji: '🍃', n: 5, scale: 1.2, dur: 0.6 })
+    b.f({ at: WIND, kind: 'blow', x: 42, y: 50, to: { x: HX, y: 56 }, dur: 0.7, scale: 1.8 })
+    b.f({ at: r2(WIND + 0.05), kind: 'burst', x: 52, y: 52, emoji: '🍂', n: 6, scale: 1.4, dur: 0.6 })
+    b.f({ at: r2(WIND + 0.3), kind: 'burst', x: 70, y: 46, emoji: '🍃', n: 5, scale: 1.2, dur: 0.6 })
     b.s(WIND, 'whoosh')
     b.m(ds(r2(WIND + 0.2), 'puppy-shock'), { at: r2(WIND + 0.2), actor: 'dog', do: 'hop', amount: 2, dur: 0.2 })
     // 飄呀飄，一路飄到樹頂
-    b.c(frame(1.6, 0.6, CW))
-    const path: [Vec, number][] = [[{ x: 84, y: 46 }, 25], [{ x: 62, y: 34 }, -20], [{ x: 76, y: 24 }, 20], [{ x: BALL_T.x, y: 20 }, -10]]
+    b.c(frame(1.6, 0.6, { z: 1.3, c: { x: 80, y: 44 } }))
+    const path: [Vec, number][] = [[{ x: 94, y: 48 }, 25], [{ x: 74, y: 38 }, -20], [{ x: 88, y: 32 }, 20], [{ x: BALL_T.x, y: 29 }, -10]]
     let rot = 0
     path.forEach(([p, r], i) => {
       leafTo(r2(1.65 + i * 0.35), p, 0.33, r - rot)
@@ -748,16 +767,16 @@ const scenes: Scenes = {
     })
     const STUCK = r2(1.65 + path.length * 0.35)
     b.m({ at: STUCK, actor: 'tree', do: 'tilt', amount: 2, dur: 0.3 })
-    b.f({ at: STUCK, kind: 'burst', x: BALL_T.x, y: 17, emoji: '🍃', n: 5, scale: 0.7, dur: 0.5 })
+    b.f({ at: STUCK, kind: 'burst', x: BALL_T.x, y: 22, emoji: '🍃', n: 5, scale: 0.7, dur: 0.5 })
     b.s(STUCK, 'bonk')
     // 汪汪跑到樹下對著上面叫
     b.m(ds(r2(STUCK - 0.4), 'puppy-bark'))
-    trot(b, r2(STUCK - 0.4), 112, 0.35)
+    trot(b, r2(STUCK - 0.4), 92, 0.35)
     bark(b, r2(STUCK + 0.1))
     bark(b, r2(STUCK + 0.45))
     // 左右擺著落下來
     const FALL = r2(STUCK + 0.6)
-    const down: [Vec, number][] = [[{ x: 70, y: 28 }, 25], [{ x: 62, y: 42 }, -20], [{ x: EX, y: L0.y }, 0]]
+    const down: [Vec, number][] = [[{ x: 82, y: 32 }, 25], [{ x: 70, y: 46 }, -20], [{ x: EX, y: L0.y }, 0]]
     down.forEach(([p, r], i) => {
       leafTo(r2(FALL + i * 0.32), p, 0.3, r - rot)
       rot = r
@@ -787,7 +806,7 @@ const scenes: Scenes = {
     const b = new Bag()
     // 汪汪用鼻子推球
     b.m(ds(0.15, 'puppy-sniff'), { at: 0.15, actor: 'dog', do: 'moveTo', to: { x: r1(PXE - 4), y: PG }, dur: 0.25, ease: 'out' })
-    const NEAR = ballFloor(r1(EX + 12))
+    const NEAR = ballFloor(r1(EX + 10))
     b.m({ at: 0.35, actor: 'ball', do: 'moveTo', to: NEAR, dur: 0.4, ease: 'out' }, { at: 0.35, actor: 'ball', do: 'rotateTo', amount: -300, dur: 0.4 })
     b.s(0.35, 'tap')
     // 他醒過來，轉過去撿起球
@@ -813,7 +832,6 @@ const scenes: Scenes = {
     b.s(HEADBUTT, 'boing')
     b.f({ at: HEADBUTT, kind: 'burst', x: MEET.x, y: MEET.y, emoji: '💥', n: 1, scale: 0.8, dur: 0.3 })
     b.m({ at: HEADBUTT, actor: 'ball', do: 'moveTo', to: BALL_T, dur: 0.5, ease: 'out', arc: 6 }, { at: HEADBUTT, actor: 'ball', do: 'spin', times: 2, dur: 0.5, pivot: 'center' })
-    b.c(frame(r2(HEADBUTT - 0.1), 0.6, CW))
     stuck(b, r2(HEADBUTT + 0.5))
     b.m({ at: r2(HEADBUTT + 0.1), actor: 'dog', do: 'moveTo', to: { x: PXE, y: PG }, dur: 0.3, ease: 'in' })
     // 一起抬頭傻眼
