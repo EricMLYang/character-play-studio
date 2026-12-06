@@ -14,20 +14,21 @@ import type { Scenes } from './index'
 // 叫＿來（有目標；三個都在一秒內出現）：
 //   鹿：小鹿從左邊跳進來（在他身後的空地亮相），他跳上鹿背（坐在鹿屁股那邊，鹿的臉一路露出來），鹿一路衝到小偷面前急煞；
 //     他在鹿背上對著小偷的臉吹哨子，一道聲波打到小偷，小偷毛都豎起來、雙手舉高；他跳下來敬禮，鹿跳走；
-//     小偷看看背上的布袋，布袋掉下來，他低著頭把肉遞回來，警犬接住抱著（E1）。
+//     還肉一步一步演：小偷看袋口、肉先從袋口露出一端（骨頭朝上）、布袋放下來、他雙手把肉拿出來低頭遞過去、警犬接住抱著（E1）。
 //   龜：烏龜爬進來，他坐上龜殼；龜一步、一步，好慢，他指著前面急得跳腳；小偷吹著口哨走回來，在他面前偷笑，
-//     龜嚇得縮進殼裡，他滾下來趴在地上；小偷走回去，龜殼咻地滑走（比來的時候快好多），他爬起來（回到 W1）。
-//   蝶：小蝴蝶先在空地上方飛一下；抓著他的帽子拚命拍翅膀，他離地一點點好開心；蝴蝶沒力一鬆手，他咚地趴下，
+//     龜嚇得縮進殼裡，他滾下來趴在地上；小偷走回去，龜殼從他屁股旁邊探出來、停一下，再咻地滑走（比來的時候快好多），他爬起來（回到 W1）。
+//   蝶：小蝴蝶飛進來，在他面前繞一圈（好小）；抓著他的帽子拚命拍翅膀，他離地一點點好開心（「飛不高」落在這裡）；蝴蝶沒力一鬆手，他咚地趴下，
 //     蝴蝶停在他鼻子上——哈啾！蝴蝶被噴走（回到 W1）。
 // 警犬吃了肉。小偷哭了，他也好餓！——他抱著肉往後跳開、一口吞下，只剩骨頭丟掉；小偷把地上的空布袋踢走、大哭；
 //   肚子咕嚕叫，他摀著肚子；警犬彎下腰順著看過去（肚子又咕嚕一聲），然後攤開雙手（W2）。
 // 給他吃＿（都可以，三個結局各一張貼紙；東西都從天上咚一聲掉在他們中間亮相）：
-//   冰：小偷抱起冰塊舔，越舔越冷、發抖、變藍，冰塊一下罩住他；警犬敲敲冰塊，小偷從裡面敲回兩下，冰裂成兩半，
+//   冰：小偷抱起冰塊舔，越舔越冷、發抖、變藍，冰塊一下罩住他（「小偷在冰裡」唸在這裡）；警犬敲敲冰塊，小偷從裡面敲回兩下，冰裂成兩半，
 //     兩個對看一眼，一起大笑（不是處罰）。
-//   豆：袋口滾出三顆紅豆停在中間（鏡頭推近），小偷張大嘴一顆一顆接住，再把整袋倒進嘴裡；肚子咕嚕咕嚕——噗！一大團屁
-//     把他噴上天，只剩兩隻腳掛在畫面上緣亂踢；警犬抬頭看、捏著鼻子閃開，小偷掉下來坐著頭暈。
-//   飯：小偷伸手往鍋裡抓飯、塞進嘴裡，三口；鍋裡的飯一口比一口低，他的臉不變、肚子（身體下半截）一口比一口寬，
-//     從鍋子旁邊鼓出來；退回來站好、圓滾滾停半拍，打一個大嗝，把自己震得往後滾走。
+//   豆：袋口滾出三顆紅豆停在中間（鏡頭推近，「紅豆」唸在這裡），小偷張大嘴一顆一顆接住，再把整袋倒進嘴裡；肚子咕嚕咕嚕——噗！一大團屁
+//     把他噴上天（屁噴起來才唸「他飛上天了」），只剩兩隻腳掛在畫面上緣亂踢；警犬抬頭看、捏著鼻子閃開，小偷掉下來坐著頭暈；
+//     警犬走回來伸手，小偷睜眼站穩，兩個互看一眼一起大笑。
+//   飯：小偷站在鍋子右邊，彎腰把嘴湊到飯邊吃三口；鍋裡的飯一口比一口低，他橫條紋的肚子（疊上去的一顆球）一口比一口圓，
+//     臉、腳、尾巴都不變；退開來雙手按著圓肚子停半拍，打一個大嗝，把自己震得往後滾走。
 // 聲音：踮腳 tap、咬空 clink、哨子 blip、咻 whoosh、急煞 slide、落地 bonk、吞 gulp、肚子 rumble、屁 deflate、冰 crack、嗝 hic。
 //
 // 站位（接戲靠這幾個數字）：警犬 size D 38、小偷 size C 48，都站在地上（gy）。警犬一律翻面朝右（看著小偷），小偷朝左。
@@ -97,9 +98,24 @@ const sackOf = (x: number): Vec => ({ x: r1(x + 0.2 * C), y: r1(CG - 2) })
 /** 還肉時布袋從背上掉下來，落在他右邊的地上 */
 const SACK = 24
 const SACK_DOWN: Vec = { x: r1(TX + 8), y: gy(SACK) }
-/** 飯：身體從這裡橫著切開（上面一截是頭，下面一截是肚子和腳；肚子變寬、臉不變）。肚子那截切高一點，兩截疊一點才不會露縫 */
-const HEAD_CUT = 0.66
-const BELLY_CUT = 0.64
+/** 背上布袋的袋口（還肉時肉從這裡先露出一端） */
+const MOUTH: Vec = { x: r1(TX + 10), y: r1(CG - 6) }
+/**
+ * 飯：圓肚子是疊在小偷肚子上的一顆球（西瓜去掉蒂、轉 90 度、染成黑白，就是他橫條紋的衣服鼓起來），一口比一口大、橫著鼓出去；
+ * 前面再疊一層小偷的上半身（chest，切在手的下面），雙手就按在肚子上。
+ * 臉、腳、尾巴都是原本的圖，不會被拉寬（第二輪退修：拆圖拉寬會連腳、尾巴、鬍子一起拉長）。
+ * BELLY_DY：肚子的中心在小偷 y 下面多少（eat／hug 的肚子在圖的 v 0.62～0.86）
+ */
+const BELLY_EMOJI = 'prop:watermelon'
+const BELLY_TINT = 'grayscale(1) contrast(1.9) brightness(1.2)'
+/**
+ * 浮著的道具轉了 90 度（pivot center）以後，畫面上的中心＝(x, y + 0.42·size·(1 − sy))，sy＝scale ÷ stretch。
+ * bellyY 反過來算：要讓肚子的中心落在小偷 y 下面 drop 的地方，actor 的 y 要放哪裡。
+ */
+const BELLY_SIZE = 34
+const bellyY = (sy: number, drop: number) => r1(CG + drop - 0.42 * BELLY_SIZE * (1 - sy))
+/** 前面那層上半身切在哪裡（eat 的雙手在 v 0.62～0.72） */
+const CHEST_CUT = 0.73
 
 // —— 肉（props-9 meat，橫的，內容在圖的 v 0.42～0.96）
 const M = 26
@@ -131,11 +147,11 @@ const FOOD_X = 100
 const ICE = 28
 const BEAN = 28
 /** 從袋口滾出來的一顆紅豆（🫘 是三顆，只畫下面那一顆） */
-const BEAN1 = 13
+const BEAN1 = 16
 const BEAN_Y = 69.5
 /** 豆的那一頁：袋子掉在 BEAN_SX（袋口朝右），紅豆從 BEAN_X0 滾出來 */
-const BEAN_SX = 96
-const BEAN_X0 = 106
+const BEAN_SX = 90
+const BEAN_X0 = 100
 const RICE = 32
 
 /** 全部的角色（陣列順序＝繪製順序：鹿、龜在他後面；肉、蝴蝶、冰在前面） */
@@ -147,8 +163,9 @@ const CAST = (dogActor: Actor, catActor: Actor, extra: Partial<Record<string, Pa
   { id: 'beans', emoji: 'prop:bean-sack', x: FOOD_X, y: -30, size: BEAN, flip: true, hidden: true, ...extra.beans },
   ...[1, 2, 3].map((i): Actor => ({ id: `b${i}`, emoji: '🫘', x: BEAN_X0, y: BEAN_Y, size: BEAN1, float: true, half: 'bottom', cut: 0.52, hidden: true })),
   { id: 'rice', emoji: 'prop:rice-pot', x: FOOD_X, y: -30, size: RICE, hidden: true, ...extra.rice },
-  // 飯：肚子那截畫在鍋子前面（從鍋旁鼓出來），頭那截（cat）在鍋子後面（臉埋進飯裡）
-  { id: 'belly', emoji: B('eat'), x: KX, y: CG, size: C, half: 'bottom', cut: BELLY_CUT, hidden: true, ...extra.belly },
+  // 飯：圓肚子疊在小偷身上、畫在鍋子前面
+  { id: 'belly', emoji: BELLY_EMOJI, x: KX, y: CG, size: BELLY_SIZE, float: true, tint: BELLY_TINT, half: 'bottom', cut: 0.14, pivot: 'center', hidden: true, ...extra.belly },
+  { id: 'chest', emoji: B('eat'), x: KX, y: CG, size: C, half: 'top', cut: CHEST_CUT, hidden: true },
   dogActor,
   meatActor(extra.meat),
   { id: 'bone', emoji: 'prop:bone', ...atMouth(GX), size: 22, float: true, hidden: true, ...extra.bone },
@@ -344,37 +361,47 @@ const scenes: Scenes = {
     const UP = r2(BLOW + 0.15)
     b.m(cs(UP, 'freeze'), { at: UP, actor: 'cat', do: 'hop', amount: 5, dur: 0.3 })
     for (let at = r2(UP + 0.3); at < UP + 1.4; at = r2(at + 0.12)) b.m({ at, actor: 'cat', do: 'shake', amount: 0.6, dur: 0.11 })
-    // 跳下來敬禮；鹿開心地跳走
-    const DOWN = r2(UP + 0.65)
+    // 跳下來敬禮；鹿開心地跳走（第二輪退修：吹完哨馬上跳下來，把時間留給還肉）
+    const DOWN = r2(UP + 0.35)
     b.m(ds(DOWN, 'jump'), dm(DOWN, 0.3, EX, DG, { arc: 5 }), ds(r2(DOWN + 0.3), 'salute'))
     b.s(r2(DOWN + 0.3), 'tap')
     b.m({ at: r2(DOWN + 0.2), actor: 'deer', do: 'flip' }, { at: r2(DOWN + 0.2), actor: 'deer', do: 'swap', emoji: 'prop:deer-happy' },
       { at: r2(DOWN + 0.35), actor: 'deer', do: 'moveTo', to: { x: -30, y: DEG }, dur: 0.6, ease: 'in', arc: 6 })
     b.s(r2(DOWN + 0.35), 'whoosh')
-    // 小偷看看背上的布袋（冒汗）……
-    const LOOK = r2(DOWN + 0.55)
+    // 還肉，一步一步演：小偷看袋口（冒汗）……
+    const LOOK = r2(DOWN + 0.4)
     b.m(cs(LOOK, 'lookup'), { at: LOOK, actor: 'cat', do: 'tilt', amount: 6, dur: 0.3 })
     b.f({ at: r2(LOOK + 0.1), kind: 'sweat', actor: 'cat', dur: 0.6 })
-    // ……布袋掉下來，他低著頭把肉遞回來
-    const GIVE = r2(LOOK + 0.55)
+    // ……肉先從袋口露出一端（只畫肉的一半、轉成直的，骨頭朝上）……
+    const PEEK = r2(LOOK + 0.35)
+    b.m({ at: PEEK, actor: 'meat', do: 'enter', from: MOUTH, dur: 0.01 }, { at: PEEK, actor: 'meat', do: 'rotateTo', amount: 90, dur: 0.01, pivot: 'center' },
+      { at: r2(PEEK + 0.01), actor: 'meat', do: 'moveTo', to: { x: MOUTH.x, y: r1(MOUTH.y - 4) }, dur: 0.25, ease: 'out' })
+    b.m({ at: r2(PEEK + 0.3), actor: 'meat', do: 'shake', amount: 0.6, dur: 0.2 })
+    b.s(PEEK, 'boing')
+    b.m(ds(r2(PEEK + 0.1), 'surprised'), { at: r2(PEEK + 0.1), actor: 'dog', do: 'hop', amount: 2, dur: 0.2 })
+    b.f({ at: r2(PEEK + 0.15), kind: 'pop', actor: 'dog', emoji: '❗', dur: 0.4, dx: 7, dy: 8 })
+    // ……布袋放下來，他雙手把肉拿出來，低著頭遞過去……
+    const PULL = r2(PEEK + 0.5)
     const HANDS = { x: r1(TX - 0.3 * C), y: r1(CG + 0.08 * C) }
-    b.m(cs(GIVE, 'bow'), { at: GIVE, actor: 'cat', do: 'squash', amount: 0.08, dur: 0.2 })
-    b.m({ at: GIVE, actor: 'sack', do: 'enter', from: sackOf(TX), dur: 0.01 }, { at: r2(GIVE + 0.01), actor: 'sack', do: 'moveTo', to: SACK_DOWN, dur: 0.25, ease: 'in' })
-    b.s(r2(GIVE + 0.26), 'plop')
-    b.m({ at: GIVE, actor: 'meat', do: 'enter', from: HANDS, dur: 0.01 }, { at: r2(GIVE + 0.05), actor: 'meat', do: 'hop', amount: 1.5, dur: 0.25 })
-    b.m(ds(r2(GIVE + 0.15), 'surprised'), { at: r2(GIVE + 0.15), actor: 'dog', do: 'hop', amount: 2, dur: 0.2 })
-    // 警犬伸手接住、抱在胸前
-    const TAKE = r2(GIVE + 0.55)
-    b.m(ds(TAKE, 'reach'), { at: r2(TAKE + 0.1), actor: 'meat', do: 'moveTo', to: atChest(EX), dur: 0.25, ease: 'out' })
-    b.m(ds(r2(TAKE + 0.35), 'drool'), { at: r2(TAKE + 0.35), actor: 'dog', do: 'squash', amount: 0.1, dur: 0.2 })
-    b.f({ at: r2(TAKE + 0.4), kind: 'pop', actor: 'dog', emoji: '💧', dur: 0.45, dx: 4, dy: 3 })
-    b.s(r2(TAKE + 0.35), 'clink')
+    b.m(cs(PULL, 'bow'), { at: PULL, actor: 'cat', do: 'squash', amount: 0.08, dur: 0.2 })
+    b.m({ at: PULL, actor: 'sack', do: 'enter', from: sackOf(TX), dur: 0.01 }, { at: r2(PULL + 0.01), actor: 'sack', do: 'moveTo', to: SACK_DOWN, dur: 0.25, ease: 'in' })
+    b.s(r2(PULL + 0.26), 'plop')
+    b.m({ at: PULL, actor: 'meat', do: 'swap', emoji: 'prop:meat', half: 'whole' }, { at: PULL, actor: 'meat', do: 'rotateTo', amount: -90, dur: 0.3, pivot: 'center' },
+      { at: PULL, actor: 'meat', do: 'moveTo', to: HANDS, dur: 0.3, arc: 5 })
+    const OFFER = r2(PULL + 0.4)
+    b.m({ at: OFFER, actor: 'cat', do: 'tilt', amount: -8, dur: 0.45 }, { at: OFFER, actor: 'meat', do: 'moveTo', to: { x: r1(HANDS.x - 4), y: HANDS.y }, dur: 0.2 })
+    // ……警犬伸手接住、抱在胸前
+    const TAKE = r2(OFFER + 0.3)
+    b.m(ds(TAKE, 'reach'), { at: r2(TAKE + 0.1), actor: 'meat', do: 'moveTo', to: atChest(EX), dur: 0.3, ease: 'out' })
+    b.m(ds(r2(TAKE + 0.4), 'drool'), { at: r2(TAKE + 0.4), actor: 'dog', do: 'squash', amount: 0.1, dur: 0.2 })
+    b.f({ at: r2(TAKE + 0.45), kind: 'pop', actor: 'dog', emoji: '💧', dur: 0.45, dx: 4, dy: 3 })
+    b.s(r2(TAKE + 0.4), 'clink')
     b.say(0.35, '是鹿！鹿跑好快！小偷不跑了！')
-    return scene({ duration: r2(TAKE + 0.95), bg: BG, actors: CAST(dog('tired', DX), cat('snicker', TX), { meat: HANDS }), ...b.out(), camera: [start(WC), ...b.out().camera] })
+    return scene({ duration: r2(TAKE + 1.0), bg: BG, actors: CAST(dog('tired', DX), cat('snicker', TX), { meat: { ...MOUTH, half: 'left' } }), ...b.out(), camera: [start(WC), ...b.out().camera] })
   })(),
 
   // 是龜！好慢！小偷回來笑他！——烏龜爬進來，他坐上龜殼；龜一步一步好慢，他指著前面急得跳腳；小偷吹著口哨走回來，
-  // 在他面前偷笑；龜嚇得縮進殼裡，他滾下來趴著；小偷走回去，龜殼咻地滑走，他爬起來（W1）
+  // 在他面前偷笑；龜嚇得縮進殼裡，他滾下來趴著；小偷走回去，龜殼從他屁股旁探出來、停一下，再咻地滑走，他爬起來（W1）
   'ride:龜': (() => {
     const b = new Bag()
     b.m({ at: 0.05, actor: 'tt', do: 'enter', from: { x: -20, y: TUG }, dur: 0.01 }, { at: 0.06, actor: 'tt', do: 'moveTo', to: { x: TU0, y: TUG }, dur: 0.45, ease: 'out' })
@@ -421,10 +448,16 @@ const scenes: Scenes = {
     const AWAY = r2(HIDE - 0.05)
     b.m({ at: AWAY, actor: 'cat', do: 'flip' }, cs(AWAY, 'whistle'), cm(AWAY, 0.9, TX))
     b.m({ at: r2(AWAY + 0.9), actor: 'cat', do: 'flip' }, cs(r2(AWAY + 0.9), 'snicker'))
-    b.m({ at: r2(HIDE + 0.7), actor: 'tt', do: 'moveTo', to: { x: -25, y: TUG }, dur: 0.3, ease: 'in' })
-    b.s(r2(HIDE + 0.7), 'whoosh')
+    // 龜殼先從他屁股旁邊探出來，停一下……再咻地滑走（全段最快的一下）
+    const PEEK = r2(HIDE + 0.6)
+    b.m({ at: PEEK, actor: 'tt', do: 'moveTo', to: { x: 31, y: TUG }, dur: 0.15, ease: 'out' }, { at: r2(PEEK + 0.15), actor: 'tt', do: 'squash', amount: 0.12, dur: 0.15 })
+    b.s(PEEK, 'slide')
+    const ZIP = r2(PEEK + 0.4)
+    b.m({ at: ZIP, actor: 'tt', do: 'moveTo', to: { x: -25, y: TUG }, dur: 0.22, ease: 'in' })
+    b.f({ at: r2(ZIP + 0.05), kind: 'burst', x: 26, y: 72, emoji: 'prop:dust-dash', n: 1, scale: 1.0, dur: 0.35 })
+    b.s(ZIP, 'whoosh')
     // 他爬起來，喘
-    const UP = r2(HIDE + 1.0)
+    const UP = r2(HIDE + 1.3)
     b.m(ds(UP, 'tired'), dm(UP, 0.6, DX), { at: UP, actor: 'dog', do: 'squash', amount: -0.08, dur: 0.2 })
     b.f({ at: r2(UP + 0.65), kind: 'sweat', actor: 'dog', dur: 0.6 })
     b.m({ at: r2(UP + 0.5), actor: 'cat', do: 'hop', amount: 2.5, dur: 0.25 })
@@ -432,31 +465,35 @@ const scenes: Scenes = {
     return scene({ duration: r2(UP + 1.15), bg: BG, actors: W1(), ...b.out(), camera: [start(WC), ...b.out().camera] })
   })(),
 
-  // 是蝶！蝶好小！他飛不起來！——小蝴蝶先在空地上方飛一下；抓著他的帽子拚命拍翅膀，他離地一點點好開心；
-  // 蝴蝶沒力一鬆手，他咚地趴下，蝴蝶停在他鼻子上——哈啾！蝴蝶被噴走；他爬起來喘（W1）
+  // 是蝶！蝶好小！警犬飛不高！——小蝴蝶飛進來，在他面前繞一圈（好小）；抓著他的帽子拚命拍翅膀，他離地一點點好開心
+  // （「飛不高」就落在他腳剛離地的時候）；蝴蝶沒力一鬆手，他咚地趴下，蝴蝶停在他鼻子上——哈啾！蝴蝶被噴走；他爬起來喘（W1）
   'ride:蝶': (() => {
     const b = new Bag()
     const HOV = { x: 98, y: 26 }
     b.m({ at: 0.05, actor: 'bf', do: 'enter', from: { x: 120, y: -8 }, dur: 0.01 }, { at: 0.06, actor: 'bf', do: 'moveTo', to: HOV, dur: 0.35, ease: 'out' })
-    for (let at = 0.4, i = 0; at < 1.0; at = r2(at + 0.12), i++) b.m({ at, actor: 'bf', do: 'squash', amount: i % 2 ? -0.15 : 0.15, dur: 0.11 })
     b.m({ at: 0.45, actor: 'bf', do: 'hop', amount: 2, dur: 0.3 })
     b.m(ds(0.5, 'surprised'), { at: 0.5, actor: 'dog', do: 'hop', amount: 2, dur: 0.22 })
+    // 在他面前繞一圈：好小的蝴蝶
+    const LOOP: Vec[] = [{ x: 84, y: 34 }, { x: 74, y: 24 }, { x: 86, y: 18 }, { x: 94, y: 28 }]
+    LOOP.forEach((to, i) => b.m({ at: r2(0.8 + i * 0.32), actor: 'bf', do: 'moveTo', to, dur: 0.3, ease: 'inOut' }))
+    b.m(ds(1.55, 'happy'), { at: 1.55, actor: 'dog', do: 'hop', amount: 2.5, dur: 0.22 })
     // 抓住帽子
     const HAT = { x: r1(DX + 1), y: r1(DG - 0.46 * D - 6) }
-    const GRAB = 1.0
+    const GRAB = 2.45
+    for (let at = 0.4, i = 0; at < GRAB + 1.0; at = r2(at + 0.1), i++) b.m({ at, actor: 'bf', do: 'squash', amount: i % 2 ? -0.16 : 0.16, dur: 0.09 })
     b.m({ at: r2(GRAB - 0.3), actor: 'bf', do: 'moveTo', to: HAT, dur: 0.3, arc: 4 })
     b.m(ds(GRAB, 'jump'))
-    // 拚命拍：他離地一點點
+    // 拚命拍：他離地一點點（腳剛離地＝「飛不高」）
     const LIFT = r2(GRAB + 0.1)
     const HIGH = 6
     b.m(dm(LIFT, 0.7, DX, r1(DG - HIGH), { ease: 'out' }), { at: LIFT, actor: 'bf', do: 'moveTo', to: { x: HAT.x, y: r1(HAT.y - HIGH) }, dur: 0.7, ease: 'out' })
-    for (let at = GRAB, i = 0; at < 2.0; at = r2(at + 0.08), i++) b.m({ at, actor: 'bf', do: 'squash', amount: i % 2 ? -0.18 : 0.18, dur: 0.07 })
-    b.f({ at: 1.35, kind: 'sweat', actor: 'bf', dur: 0.7 })
-    b.f({ at: 1.2, kind: 'burst', actor: 'dog', emoji: '✨', n: 4, scale: 0.7, dur: 0.5 })
+    b.f({ at: r2(LIFT + 0.25), kind: 'sweat', actor: 'bf', dur: 0.7 })
+    b.f({ at: r2(LIFT + 0.1), kind: 'burst', actor: 'dog', emoji: '✨', n: 4, scale: 0.7, dur: 0.5 })
+    b.f({ at: r2(LIFT + 0.05), kind: 'puff', actor: 'dog', n: 3, dur: 0.35 })
     b.s(LIFT, 'whoosh')
-    for (let at = 1.5; at < 2.0; at = r2(at + 0.1)) b.m({ at, actor: 'bf', do: 'shake', amount: 0.8, dur: 0.09 })
+    for (let at = r2(LIFT + 0.4); at < LIFT + 0.9; at = r2(at + 0.1)) b.m({ at, actor: 'bf', do: 'shake', amount: 0.8, dur: 0.09 })
     // 一鬆手：咚
-    const DROP = 2.0
+    const DROP = r2(LIFT + 0.9)
     b.m({ at: DROP, actor: 'bf', do: 'moveTo', to: { x: r1(HAT.x + 8), y: r1(HAT.y - 12) }, dur: 0.3, ease: 'out' })
     b.m(ds(DROP, 'surprised'), dm(DROP, 0.12, DX, DG, { ease: 'in' }), ds(r2(DROP + 0.12), 'flat'))
     b.f({ at: r2(DROP + 0.12), kind: 'puff', actor: 'dog', n: 4, dur: 0.4 })
@@ -464,13 +501,13 @@ const scenes: Scenes = {
     b.s(r2(DROP + 0.12), 'bonk')
     // 蝴蝶停在他鼻子上（flat 的臉在圖的 u 0.3、v 0.82，翻面後在右邊）
     const NOSE = { x: r1(DX + 0.24 * D), y: r1(DG + 0.2 * D) }
-    const LAND = 2.5
+    const LAND = r2(DROP + 0.5)
     b.m({ at: LAND, actor: 'bf', do: 'moveTo', to: NOSE, dur: 0.3, arc: 3 }, { at: r2(LAND + 0.3), actor: 'bf', do: 'swap', emoji: 'prop:butterfly-side' },
       { at: r2(LAND + 0.3), actor: 'bf', do: 'scaleTo', amount: 0.7, dur: 0.01 })
     b.m({ at: r2(LAND + 0.5), actor: 'dog', do: 'shake', amount: 0.6, dur: 0.3 })
-    b.c(frame(r2(LAND + 0.2), 0.3, { z: 1.5, c: { x: r1(NOSE.x - 4), y: r1(NOSE.y - 12) } }), frame(3.25, 0.3, WC))
+    const ACHOO = r2(LAND + 0.8)
+    b.c(frame(r2(LAND + 0.2), 0.3, { z: 1.5, c: { x: r1(NOSE.x - 4), y: r1(NOSE.y - 12) } }), frame(r2(ACHOO - 0.05), 0.3, WC))
     // 哈啾！
-    const ACHOO = 3.3
     b.m(ds(ACHOO, 'sneeze'), { at: ACHOO, actor: 'dog', do: 'squash', amount: -0.1, dur: 0.2 })
     b.s(ACHOO, 'achoo')
     b.m({ at: ACHOO, actor: 'bf', do: 'swap', emoji: 'prop:butterfly' }, { at: ACHOO, actor: 'bf', do: 'scaleTo', amount: r2(1 / 0.7), dur: 0.01 },
@@ -478,16 +515,16 @@ const scenes: Scenes = {
       { at: r2(ACHOO + 0.9), actor: 'bf', do: 'moveTo', to: { x: 175, y: -15 }, dur: 0.3, ease: 'in' }, { at: r2(ACHOO + 1.2), actor: 'bf', do: 'vanish', dur: 0.01 })
     // 小偷一直在偷笑
     b.m({ at: 1.3, actor: 'cat', do: 'hop', amount: 2, dur: 0.25 })
-    b.m({ at: 2.2, actor: 'cat', do: 'hop', amount: 4, dur: 0.3 })
-    b.f({ at: 2.25, kind: 'pop', actor: 'cat', emoji: '😆', dur: 0.6, dx: -4, dy: -4 })
-    for (let at = 2.5; at < 3.0; at = r2(at + 0.12)) b.m({ at, actor: 'cat', do: 'shake', amount: 0.7, dur: 0.11 })
+    b.m({ at: r2(DROP + 0.2), actor: 'cat', do: 'hop', amount: 4, dur: 0.3 })
+    b.f({ at: r2(DROP + 0.25), kind: 'pop', actor: 'cat', emoji: '😆', dur: 0.6, dx: -4, dy: -4 })
+    for (let at = r2(DROP + 0.5); at < DROP + 1.0; at = r2(at + 0.12)) b.m({ at, actor: 'cat', do: 'shake', amount: 0.7, dur: 0.11 })
     // 爬起來喘
-    const UP = 3.95
+    const UP = r2(ACHOO + 0.65)
     b.m(ds(UP, 'tired'), { at: UP, actor: 'dog', do: 'squash', amount: 0.1, dur: 0.2 })
     b.f({ at: r2(UP + 0.1), kind: 'sweat', actor: 'dog', dur: 0.6 })
-    b.m({ at: 3.9, actor: 'cat', do: 'hop', amount: 3, dur: 0.25 })
-    b.say(0.35, '是蝶！蝶好小！他飛不起來！')
-    return scene({ duration: 4.6, bg: BG, actors: W1(), ...b.out(), camera: [start(WC), ...b.out().camera] })
+    b.m({ at: r2(UP - 0.05), actor: 'cat', do: 'hop', amount: 3, dur: 0.25 })
+    b.say(0.35, '是蝶！蝶好小！警犬飛不高！')
+    return scene({ duration: r2(UP + 0.65), bg: BG, actors: W1(), ...b.out(), camera: [start(WC), ...b.out().camera] })
   })(),
 
   // 警犬吃了肉。小偷哭了，他也好餓！——他抱著肉往後跳開、一口吞下，只剩骨頭丟掉；小偷把地上的空布袋踢走、大哭；
@@ -545,7 +582,7 @@ const scenes: Scenes = {
     return scene({ duration: r2(OPEN + 0.75), bg: BG, actors: E1(), ...b.out(), camera: [start(WC), ...b.out().camera] })
   })(),
 
-  // 是冰！好冷！小偷變冰了！——一大塊冰咚地掉下來；小偷開心地抱起來舔，越舔越冷、發抖、變藍，冰塊一下罩住他；
+  // 是冰！好冷！小偷在冰裡！——一大塊冰咚地掉下來；小偷開心地抱起來舔，越舔越冷、發抖、變藍，冰塊一下罩住他；
   // 警犬走過去敲敲冰塊，小偷從裡面敲回兩下，冰裂成兩半，兩個對看一眼，一起大笑
   'give:冰': (() => {
     const b = new Bag()
@@ -615,13 +652,14 @@ const scenes: Scenes = {
     for (let at = r2(LAUGH + 0.3); at < LAUGH + 0.8; at = r2(at + 0.15)) {
       b.m({ at, actor: 'dog', do: 'shake', amount: 0.6, dur: 0.14 }, { at, actor: 'cat', do: 'shake', amount: 0.6, dur: 0.14 })
     }
-    b.say(0.4, '是冰！好冷！小偷變冰了！')
+    b.say(0.7, '是冰！好冷！小偷在冰裡！')
     return scene({ duration: r2(LAUGH + 0.95), bg: BG, actors: W2(), ...b.out(), camera: [start(WC), ...b.out().camera] })
   })(),
 
-  // 是豆！小偷的屁好大，他飛上天了！——一大袋紅豆咚地掉下來（袋口朝小偷），兩個人往後一跳；三顆紅豆從袋口滾出來停在中間（鏡頭推近）；
-  // 小偷張大嘴一顆一顆接住，再把整袋倒進嘴裡；肚子咕嚕咕嚕——噗！一大團屁把他噴上天，飛到警犬頭上，只剩兩隻腳掛在畫面上緣亂踢；
-  // 警犬抬頭看、捏著鼻子閃開，小偷掉下來坐著頭暈
+  // 是紅豆！小偷的屁好大，他飛上天了！——一大袋紅豆咚地掉下來（袋口朝小偷），兩個人往後一跳；三顆紅豆從袋口滾出來停在中間
+  // （鏡頭推近，「紅豆」就唸在這裡）；小偷張大嘴一顆一顆接住，再把整袋倒進嘴裡；肚子咕嚕咕嚕——噗！一大團屁把他噴上天
+  // （「他飛上天了」等屁噴起來才唸），飛到警犬頭上，只剩兩隻腳掛在畫面上緣亂踢；警犬抬頭看、捏著鼻子閃開，小偷掉下來坐著頭暈；
+  // 警犬走回來伸手，小偷睜開眼、站穩，兩個互看一眼，一起大笑
   'give:豆': (() => {
     const b = new Bag()
     const BY = gy(BEAN)
@@ -632,7 +670,7 @@ const scenes: Scenes = {
     b.m(ds(0.45, 'surprised'), dm(0.45, 0.25, DX2, DG, { arc: 4 }), cs(0.45, 'surprised'), cm(0.45, 0.25, CX2, CG, { arc: 4 }))
     // 三顆紅豆從袋口滾出來，停在中間
     const ROLL = 0.75
-    const STOPS = [113, 118, 123]
+    const STOPS = [110, 116, 122]
     STOPS.forEach((x, i) => {
       const at = r2(ROLL + i * 0.12)
       const id = `b${i + 1}`
@@ -641,11 +679,11 @@ const scenes: Scenes = {
       b.s(r2(at + 0.3), 'tap')
     })
     const PAUSE = 1.2
-    b.c(frame(r2(ROLL + 0.1), 0.35, { z: 1.3, c: { x: 104, y: 56 } }))
+    b.c(frame(r2(ROLL + 0.1), 0.35, { z: 1.25, c: { x: 102, y: 58 } }))
     b.m(cs(PAUSE, 'surprised'), { at: PAUSE, actor: 'cat', do: 'tilt', amount: -8, dur: 0.3 })
     // 張大嘴，一顆一顆接住
     const MOUTH = { x: r1(CX2 - 0.1 * C), y: r1(CG - 0.04 * C) }
-    const CATCH = 1.75
+    const CATCH = 2.15
     b.m(cs(r2(CATCH - 0.15), 'drool'))
     STOPS.forEach((_, i) => {
       const at = r2(CATCH + i * 0.22)
@@ -656,24 +694,24 @@ const scenes: Scenes = {
     })
     b.c(frame(r2(CATCH + 0.6), 0.3, WC))
     // 整袋倒進嘴裡
-    const POUR = 2.5
+    const POUR = 2.9
     const OVER = { x: r1(CX2 - 6), y: r1(CG - 0.45 * C) }
     b.m(cs(POUR, 'heave'), { at: POUR, actor: 'beans', do: 'moveTo', to: OVER, dur: 0.2, ease: 'out' }, { at: POUR, actor: 'beans', do: 'rotateTo', amount: 60, dur: 0.2, pivot: 'center' })
-    for (const at of [2.75, 2.95]) {
+    for (const at of [3.15, 3.35]) {
       b.f({ at, kind: 'burst', x: r1(CX2 - 8), y: r1(CG - 0.2 * C), emoji: '🫘', n: 4, scale: 0.6, dur: 0.3 })
       b.m({ at, actor: 'cat', do: 'squash', amount: -0.06, dur: 0.18 })
       b.s(at, 'gulp')
     }
-    b.m({ at: 3.1, actor: 'beans', do: 'moveTo', to: { x: 180, y: 10 }, dur: 0.4, arc: 8, ease: 'linear' }, { at: 3.1, actor: 'beans', do: 'spin', times: 1, dur: 0.4, pivot: 'center' })
-    b.m(ds(2.5, 'giggle'))
+    b.m({ at: 3.5, actor: 'beans', do: 'moveTo', to: { x: 180, y: 10 }, dur: 0.4, arc: 8, ease: 'linear' }, { at: 3.5, actor: 'beans', do: 'spin', times: 1, dur: 0.4, pivot: 'center' })
+    b.m(ds(2.9, 'giggle'))
     // 肚子咕嚕咕嚕
-    const RUMBLE = 3.15
+    const RUMBLE = 3.55
     b.m(cs(RUMBLE, 'scared'))
     for (let at = RUMBLE; at < RUMBLE + 0.4; at = r2(at + 0.1)) b.m({ at, actor: 'cat', do: 'shake', amount: 1, dur: 0.09 })
     b.s(RUMBLE, 'rumble')
     b.f({ at: r2(RUMBLE + 0.05), kind: 'sweat', actor: 'cat', dur: 0.4 })
     // 噗！噴上天，飛到警犬頭上；只剩兩隻腳掛在畫面上緣亂踢
-    const FART = 3.6
+    const FART = 4.0
     const HANG = { x: r1(DX2 + 4), y: -5 }
     b.f({ at: FART, kind: 'burst', x: r1(CX2 - 4), y: 64, emoji: 'prop:fart-cloud', n: 1, scale: 2.4, dur: 1.4 })
     b.s(FART, 'deflate')
@@ -694,57 +732,97 @@ const scenes: Scenes = {
     b.c({ at: r2(DROP + 0.3), dur: 0.3, do: 'shake', amount: 0.6 }, frame(r2(DROP + 0.2), 0.4, WC))
     b.s(r2(DROP + 0.3), 'bonk')
     b.f({ at: r2(DROP + 0.35), kind: 'dizzy', actor: 'cat', dur: 0.9 })
-    b.m(ds(r2(DROP + 0.5), 'laugh'), { at: r2(DROP + 0.5), actor: 'dog', do: 'hop', amount: 3, dur: 0.25 })
-    b.say(0.9, '是豆！小偷的屁好大，他飛上天了！')
-    return scene({ duration: r2(DROP + 1.15), bg: BG, actors: W2(), ...b.out(), camera: [start(WC), ...b.out().camera] })
+    // 警犬走回來伸手……
+    const HAND = r2(DROP + 0.4)
+    b.m(ds(HAND, 'walk'), dm(HAND, 0.3, 44, DG), ds(r2(HAND + 0.3), 'reach'))
+    // ……小偷睜開眼、站穩
+    const STAND = r2(HAND + 0.4)
+    b.m(cs(STAND, 'surprised'), { at: STAND, actor: 'cat', do: 'hop', amount: 3, dur: 0.25 })
+    b.f({ at: r2(STAND + 0.05), kind: 'pop', actor: 'cat', emoji: '❗', dur: 0.35, dx: -4, dy: 6 })
+    // 兩個互看一眼，一起大笑
+    const LOOK = r2(STAND + 0.35)
+    b.m({ at: LOOK, actor: 'dog', do: 'tilt', amount: 6, dur: 0.3 }, { at: LOOK, actor: 'cat', do: 'tilt', amount: -6, dur: 0.3 })
+    const LAUGH = r2(LOOK + 0.35)
+    b.m(ds(LAUGH, 'laugh'), cs(LAUGH, 'laugh'), { at: LAUGH, actor: 'dog', do: 'hop', amount: 3, dur: 0.25 }, { at: LAUGH, actor: 'cat', do: 'hop', amount: 3, dur: 0.25 })
+    b.f({ at: r2(LAUGH + 0.05), kind: 'pop', actor: 'dog', emoji: '😆', dur: 0.6, dx: 6, dy: 4 }, { at: r2(LAUGH + 0.05), kind: 'pop', actor: 'cat', emoji: '😆', dur: 0.6, dx: -4, dy: -4 })
+    b.s(LAUGH, 'cheer')
+    for (let at = r2(LAUGH + 0.3); at < LAUGH + 0.8; at = r2(at + 0.15)) {
+      b.m({ at, actor: 'dog', do: 'shake', amount: 0.6, dur: 0.14 }, { at, actor: 'cat', do: 'shake', amount: 0.6, dur: 0.14 })
+    }
+    b.say(1.35, '是紅豆！小偷的屁好大，他飛上天了！')
+    return scene({ duration: r2(LAUGH + 0.85), bg: BG, actors: W2(), ...b.out(), camera: [start(WC), ...b.out().camera] })
   })(),
 
-  // 是飯！好多飯！小偷的肚子好大！——一大鍋白飯咚地掉下來；小偷走到鍋邊，把臉埋進飯裡吃三口：鍋裡的飯一口比一口低，
-  // 他的臉不變，肚子（身體下半截）一口比一口寬、從鍋子旁邊鼓出來；退回來站好，圓滾滾停半拍；打一個大嗝，把自己震得往後滾走
+  // 是飯！好多飯！小偷的肚子好大！——一大鍋白飯咚地掉下來；小偷走到鍋子右邊，彎腰把嘴湊到飯邊，大口吃三口：
+  // 鍋裡的飯一口比一口低，他橫條紋的肚子一口比一口圓、往兩邊鼓出去（臉、腳、尾巴不變）；
+  // 退開來，雙手按著圓滾滾的大肚子，停半拍；打一個大嗝，把自己震得往後滾走
   'give:飯': (() => {
     const b = new Bag()
     const RY = gy(RICE)
     dropIn(b, 0.05, 'rice', RY)
     b.f({ at: 0.4, kind: 'burst', actor: 'rice', emoji: 'prop:popcorn', n: 6, scale: 0.45, dur: 0.5 })
     b.m(ds(0.45, 'surprised'), cs(0.45, 'surprised'), { at: 0.45, actor: 'cat', do: 'hop', amount: 2, dur: 0.22 })
-    /** 上面一截（cat）與肚子那截（belly）一起動 */
-    const both = (m: Omit<Move, 'actor'>): Move[] => [{ ...m, actor: 'cat' } as Move, { ...m, actor: 'belly' } as Move]
-    const pose = (at: number, name: string, head = HEAD_CUT, belly = BELLY_CUT): Move[] => [
-      { at, actor: 'cat', do: 'swap', emoji: B(name), half: 'top', cut: head }, { at, actor: 'belly', do: 'swap', emoji: B(name), half: 'bottom', cut: belly }]
-    // 從這裡開始身體分成兩截；走到鍋子旁邊
-    const SPLIT = 0.8
-    const EATX = 114
-    b.m(pose(SPLIT, 'walk'), { at: SPLIT, actor: 'belly', do: 'enter', from: { x: KX, y: CG }, dur: 0.01 })
-    b.m(both({ at: SPLIT, do: 'moveTo', to: { x: EATX, y: CG }, dur: 0.3 }))
-    b.m(pose(r2(SPLIT + 0.3), 'eat'))
-    // 臉埋進飯裡吃三口：飯一口比一口低，肚子一口比一口寬
+    /** 小偷（下半截）與前面那層上半身（chest）一起動 */
+    const body = (m: Omit<Move, 'actor'>): Move[] => [{ ...m, actor: 'cat' } as Move, { ...m, actor: 'chest' } as Move]
+    // 走到鍋子右邊（嘴在飯邊，整張臉在鍋沿上面）
+    const WALK = 0.8
+    const EATX = 122
+    b.m(cs(WALK, 'walk'), cm(WALK, 0.3, EATX), cs(r2(WALK + 0.3), 'eat'))
+    // 肚子的四個階段：scale、stretch（轉了 90 度，stretch 小於 1＝橫著變寬）、肚子中心在小偷 y 下面多少
+    const STAGES: { s: number; a: number; drop: number }[] = [
+      { s: 0.5, a: 1, drop: 11 }, { s: 0.6, a: 0.9, drop: 10.5 }, { s: 0.72, a: 0.81, drop: 10 }, { s: 0.85, a: 0.7, drop: 9 }]
+    const syOf = (i: number) => STAGES[i].s / STAGES[i].a
+    const BX = (x: number) => r1(x + 1)
+    // 小偷本人只留下半截（腳），上半截由 chest 畫在肚子前面：兩層的接縫藏在肚子後面
+    const ON = 1.15
+    b.m({ at: ON, actor: 'cat', do: 'swap', emoji: B('eat'), half: 'bottom', cut: CHEST_CUT })
+    b.m({ at: ON, actor: 'chest', do: 'enter', from: { x: EATX, y: CG }, dur: 0.01 },
+      { at: ON, actor: 'belly', do: 'moveTo', to: { x: BX(EATX), y: bellyY(syOf(0), STAGES[0].drop) }, dur: 0.01 },
+      { at: ON, actor: 'belly', do: 'enter', from: { x: BX(EATX), y: bellyY(syOf(0), STAGES[0].drop) }, dur: 0.01 },
+      { at: ON, actor: 'belly', do: 'rotateTo', amount: 90, dur: 0.01, pivot: 'center' },
+      { at: ON, actor: 'belly', do: 'scaleTo', amount: STAGES[0].s, dur: 0.01 })
+    // 彎腰吃三口：飯一口比一口低，肚子一口比一口圓
     const BITES = [1.2, 1.75, 2.3]
     const CUTS = [0.32, 0.4, 0.47]
-    const DIP = { x: r1(EATX - 7), y: r1(CG + 6) }
     BITES.forEach((at, i) => {
-      b.m({ at, actor: 'cat', do: 'moveTo', to: DIP, dur: 0.12, ease: 'in' }, { at, actor: 'cat', do: 'rotateTo', amount: -20, dur: 0.12, pivot: 'center' })
-      b.m({ at: r2(at + 0.12), actor: 'rice', do: 'swap', emoji: 'prop:rice-pot', half: 'bottom', cut: CUTS[i] }, { at: r2(at + 0.12), actor: 'rice', do: 'shake', amount: 0.6, dur: 0.15 })
-      b.f({ at: r2(at + 0.12), kind: 'burst', x: r1(FOOD_X + 2), y: r1(RY - 8), emoji: 'prop:popcorn', n: 5, scale: 0.45, dur: 0.35 })
-      b.m({ at: r2(at + 0.27), actor: 'cat', do: 'moveTo', to: { x: EATX, y: CG }, dur: 0.12, ease: 'out' }, { at: r2(at + 0.27), actor: 'cat', do: 'rotateTo', amount: 20, dur: 0.12, pivot: 'center' })
+      b.m(body({ at, do: 'tilt', amount: -14, dur: 0.4 }))
+      b.m({ at: r2(at + 0.15), actor: 'rice', do: 'swap', emoji: 'prop:rice-pot', half: 'bottom', cut: CUTS[i] }, { at: r2(at + 0.15), actor: 'rice', do: 'shake', amount: 0.6, dur: 0.15 })
+      b.f({ at: r2(at + 0.15), kind: 'burst', x: r1(FOOD_X + 8), y: r1(RY - 8), emoji: 'prop:popcorn', n: 5, scale: 0.45, dur: 0.35 })
       b.s(r2(at + 0.3), 'gulp')
-      b.m({ at: r2(at + 0.35), actor: 'belly', do: 'stretchTo', amount: 1.1, dur: 0.2, ease: 'back' }, { at: r2(at + 0.35), actor: 'belly', do: 'scaleTo', amount: 1.1, dur: 0.2, ease: 'back' })
+      const p = STAGES[i], q = STAGES[i + 1]
+      const g = r2(at + 0.4)
+      b.m({ at: g, actor: 'belly', do: 'scaleTo', amount: r2(q.s / p.s), dur: 0.2, ease: 'back' }, { at: g, actor: 'belly', do: 'stretchTo', amount: r2(q.a / p.a), dur: 0.2, ease: 'back' },
+        { at: g, actor: 'belly', do: 'moveTo', to: { x: BX(EATX), y: bellyY(syOf(i + 1), q.drop) }, dur: 0.2, ease: 'back' })
     })
+    const LAST = STAGES.length - 1
+    const BY = bellyY(syOf(LAST), STAGES[LAST].drop)
     b.m(ds(1.5, 'giggle'))
-    // 退回來站好，摸著圓滾滾的肚子，肚子再鼓一下；停半拍
-    const SIT = 2.8
-    b.m(both({ at: SIT, do: 'moveTo', to: { x: KX, y: CG }, dur: 0.3, arc: 4 }))
-    b.m({ at: r2(SIT + 0.3), actor: 'belly', do: 'scaleTo', amount: 1.08, dur: 0.2, ease: 'back' }, { at: r2(SIT + 0.3), actor: 'belly', do: 'squash', amount: 0.1, dur: 0.25 })
-    b.s(r2(SIT + 0.3), 'boing')
-    b.m(ds(2.95, 'point'), { at: 2.95, actor: 'dog', do: 'hop', amount: 2.5, dur: 0.22 })
-    b.f({ at: 3.0, kind: 'pop', actor: 'dog', emoji: '😮', dur: 0.5, dx: 7, dy: 8 })
+    // 退開來，雙手按著圓肚子；停半拍
+    const BACKOFF = 2.85
+    const BACK_X = 132
+    b.m(body({ at: BACKOFF, do: 'moveTo', to: { x: BACK_X, y: CG }, dur: 0.3 }), { at: BACKOFF, actor: 'belly', do: 'moveTo', to: { x: BX(BACK_X), y: BY }, dur: 0.3 })
+    b.m({ at: r2(BACKOFF + 0.3), actor: 'belly', do: 'squash', amount: 0.12, dur: 0.25 }, ...body({ at: r2(BACKOFF + 0.3), do: 'squash', amount: 0.05, dur: 0.25 }))
+    b.s(r2(BACKOFF + 0.3), 'boing')
+    b.m(ds(3.0, 'point'), { at: 3.0, actor: 'dog', do: 'hop', amount: 2.5, dur: 0.22 })
+    b.f({ at: 3.05, kind: 'pop', actor: 'dog', emoji: '😮', dur: 0.5, dx: 7, dy: 8 })
     // 打一個大嗝……
-    const HIC = 3.7
-    b.m(both({ at: HIC, do: 'hop', amount: 4, dur: 0.25 }))
-    b.f({ at: HIC, kind: 'burst', x: r1(KX - 8), y: r1(CG - 2), emoji: '💨', n: 1, scale: 0.8, dur: 0.4 })
+    const HIC = 3.75
+    b.m(body({ at: HIC, do: 'hop', amount: 4, dur: 0.25 }), { at: HIC, actor: 'belly', do: 'hop', amount: 4, dur: 0.25 })
+    b.f({ at: HIC, kind: 'burst', x: r1(BACK_X - 8), y: r1(CG - 2), emoji: '💨', n: 1, scale: 0.8, dur: 0.4 })
     b.s(HIC, 'hic')
-    // ……把自己震得往後滾走
+    // ……把自己震得往後滾走（肚子跟著身體的中心繞）
     const ROLL = r2(HIC + 0.3)
-    b.m(both({ at: ROLL, do: 'rotateTo', amount: 450, dur: 0.85, ease: 'in', pivot: 'center' }), both({ at: ROLL, do: 'moveTo', to: { x: 195, y: CG }, dur: 0.85, ease: 'in' }))
+    const N = 10
+    const STEP = 0.08
+    const END_X = 200
+    const VC = STAGES[LAST].drop
+    b.m(body({ at: ROLL, do: 'rotateTo', amount: 450, dur: r2(N * STEP), ease: 'linear', pivot: 'center' }),
+      body({ at: ROLL, do: 'moveTo', to: { x: END_X, y: CG }, dur: r2(N * STEP), ease: 'linear' }))
+    for (let k = 1; k <= N; k++) {
+      const th = (450 * k / N) * Math.PI / 180
+      const x = BACK_X + (END_X - BACK_X) * k / N
+      b.m({ at: r2(ROLL + (k - 1) * STEP), actor: 'belly', do: 'moveTo', to: { x: BX(x - VC * Math.sin(th)), y: r1(BY - VC + VC * Math.cos(th)) }, dur: STEP, ease: 'linear' })
+    }
     b.s(ROLL, 'whoosh')
     b.m(ds(r2(ROLL + 0.2), 'laugh'), { at: r2(ROLL + 0.2), actor: 'dog', do: 'hop', amount: 3, dur: 0.25 })
     for (let at = r2(ROLL + 0.5); at < ROLL + 1.0; at = r2(at + 0.15)) b.m({ at, actor: 'dog', do: 'shake', amount: 0.6, dur: 0.14 })
