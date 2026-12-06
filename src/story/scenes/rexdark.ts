@@ -165,7 +165,8 @@ const LX0 = 100
 const GROUP: Record<string, Vec> = (() => {
   const top = 77 - 0.92 * LEO_S
   const headY = r1(top + 0.36 * LEO_S)
-  const hx = r1(LX0 - 0.03 * LEO_S)
+  // 進黑影時豹臉朝左（頭在左半、尾巴在右半）
+  const hx = r1(LX0 - 0.06 * LEO_S)
   const e = eff(11), t = eff(4.2)
   return {
     geyes: { x: hx, y: r1(headY - (0.72 - 0.5) * e) },
@@ -248,9 +249,13 @@ const scenes: Scenes = {
     // 跳進睡袋
     const JUMP = 3.05
     b.m({ at: r2(JUMP - 0.15), actor: 'rex', do: 'swap', emoji: REX('jump') }, { at: r2(JUMP - 0.15), actor: 'rex', do: 'squash', amount: 0.12, dur: 0.15 })
-    b.m({ at: JUMP, actor: 'rex', do: 'moveTo', to: { x: SX, y: RG }, arc: 12, dur: 0.42, ease: 'inOut' })
+    // 沿弧線落進睡袋口（他排在睡袋後面，腳被睡袋蓋住），坐一下再躺下
+    b.m({ at: JUMP, actor: 'rex', do: 'moveTo', to: SIT, arc: 14, dur: 0.42, ease: 'inOut' })
     b.s(JUMP, 'whoosh')
-    lieDown(b, r2(JUMP + 0.42))
+    const IN = r2(JUMP + 0.42)
+    b.m(face(IN, 'happy'), { at: IN, actor: 'bag', do: 'squash', amount: 0.15, dur: 0.22 })
+    b.s(IN, 'plop')
+    lieDown(b, r2(IN + 0.3))
     b.f({ at: r2(JUMP + 0.6), kind: 'zzz', actor: 'rex', dur: 2.2 })
     b.m({ at: r2(JUMP + 1.1), actor: 'rex', do: 'squash', amount: 0.08, dur: 0.4 })
     b.say(1.3, '天黑了。小恐龍要睡了。')
@@ -296,7 +301,7 @@ const scenes: Scenes = {
     b.m(face(4.15, 'surprised'), { at: 4.15, actor: 'rex', do: 'squash', amount: -0.15, dur: 0.2 })
     dive(b, 4.4)
     shiver(b, 4.6, 0.6)
-    b.say(0.2, '好黑！那是誰的眼？他看不見是誰！')
+    b.say(0.2, '好黑！那是誰的眼？他想看一看！')
     return scene({
       duration: 5.45,
       bg: BG,
@@ -318,13 +323,13 @@ const scenes: Scenes = {
     b.f({ at: WAKE, kind: 'burst', x: MOON.x, y: MOON.y, emoji: '✨', n: 8, dur: 0.6 })
     b.s(WAKE, 'clink')
     // 唸到「月」
-    const MOONW = 1.25
+    const MOONW = 1.05
     b.m({ at: MOONW, actor: 'moon', do: 'hop', amount: 3, dur: 0.3 }, { at: MOONW, actor: 'moon', do: 'squash', amount: -0.12, dur: 0.3 })
     b.f({ at: MOONW, kind: 'burst', x: MOON.x, y: MOON.y, emoji: '✨', n: 8, scale: 1.2, dur: 0.6 })
     // 月光照下來：大樹亮了，那對眼還在
-    const LIGHT = 1.65
-    b.f({ at: LIGHT, kind: 'beam', actor: 'moon', n: 46, dur: 1.6 })
-    b.m({ at: LIGHT, actor: 'tree', do: 'tint', filter: '' })
+    const LIGHT = 1.35
+    b.f({ at: LIGHT, kind: 'beam', actor: 'moon', n: 46, dur: 1.9 })
+    b.m({ at: r2(LIGHT + 0.2), actor: 'tree', do: 'tint', filter: '' })
     b.s(LIGHT, 'blip')
     sitUp(b, 1.85, 'surprised')
     b.f({ at: 1.9, kind: 'pop', actor: 'rex', emoji: '❗', dur: 0.5 })
@@ -356,6 +361,9 @@ const scenes: Scenes = {
   'come:豹': (() => {
     const b = new Bag()
     const LX = 100
+    /** 黑影的位置；出來的時候往右挪一點 */
+    const DX = 104
+    const OUTX = 0
     const L = (m: Record<string, unknown>): Move[] => [{ ...m, actor: 'leo' } as unknown as Move, { ...m, actor: 'leot' } as unknown as Move]
     // 衝進來（朝左）
     b.m(L({ at: 0.05, do: 'enter', from: { x: 185, y: LY }, dur: 0.45, ease: 'out' }))
@@ -372,36 +380,36 @@ const scenes: Scenes = {
     const PROUD = 1.15
     b.m(L({ at: PROUD, do: 'flip' }), L({ at: PROUD, do: 'swap', emoji: 'prop:leopard-sit' }), L({ at: PROUD, do: 'hop', amount: 2, dur: 0.2 }))
     sitUp(b, 1.2, 'happy')
-    // 走進樹下的黑影：越走越黑
-    const IN = 1.5
-    const DX = 112
-    b.m(L({ at: IN, do: 'swap', emoji: 'prop:leopard' }), L({ at: IN, do: 'flip' }), L({ at: IN, do: 'moveTo', to: { x: DX, y: LY }, dur: 0.35 }))
-    b.m(L({ at: 1.6, do: 'tint', filter: 'brightness(.55)' }), [{ at: 1.72, actor: 'leo', do: 'tint', filter: 'brightness(.25)' }], L({ at: 1.85, do: 'flip' }))
-    // 身體黑掉不見，只剩眼和牙在原地笑；斑點尾巴最後才不見
-    const GLOW = 1.9
-    b.m({ at: GLOW, actor: 'leo', do: 'tint', filter: 'brightness(0)' }, { at: r2(GLOW + 0.1), actor: 'leo', do: 'vanish', dur: 0.15 })
+    // 走進樹下的黑影：越走越黑，身體先黑掉不見，斑點尾巴最後才不見
+    const IN = 1.45
+    b.m(L({ at: IN, do: 'swap', emoji: 'prop:leopard' }), L({ at: IN, do: 'flip' }), L({ at: IN, do: 'moveTo', to: { x: DX, y: LY }, dur: 0.3 }))
+    b.m(L({ at: 1.55, do: 'tint', filter: 'brightness(.5)' }))
+    b.m({ at: 1.65, actor: 'leo', do: 'tint', filter: 'brightness(.2)' }, { at: 1.75, actor: 'leo', do: 'tint', filter: 'brightness(0)' }, { at: 1.8, actor: 'leo', do: 'vanish', dur: 0.1 })
+    b.m({ at: 1.9, actor: 'leot', do: 'shake', amount: 0.6, dur: 0.2 }, { at: 2.0, actor: 'leot', do: 'tint', filter: 'brightness(.15)' }, { at: 2.05, actor: 'leot', do: 'vanish', dur: 0.1 })
+    // 黑裡只剩眼和牙，在原地笑
+    const GLOW = 2.18
     for (const id of Object.keys(GROUP)) b.m({ at: GLOW, actor: id, do: 'pop', dur: 0.15 })
     b.s(GLOW, 'blip')
-    for (const at of [2.15, 2.4, 2.65]) for (const id of ['t1', 't2', 't3']) b.m({ at, actor: id, do: 'hop', amount: 1, dur: 0.14 })
-    b.m({ at: 2.15, actor: 'leot', do: 'shake', amount: 0.6, dur: 0.25 }, { at: 2.4, actor: 'leot', do: 'tint', filter: 'brightness(.2)' }, { at: 2.5, actor: 'leot', do: 'vanish', dur: 0.15 })
+    for (const at of [2.45, 2.7, 2.95]) for (const id of ['t1', 't2', 't3']) b.m({ at, actor: id, do: 'hop', amount: 1, dur: 0.14 })
     // 他尖叫，縮回去
-    const EEK = 2.25
+    const EEK = 2.35
     b.m(face(EEK, 'surprised'), { at: EEK, actor: 'rex', do: 'squash', amount: -0.25, dur: 0.22 }, { at: EEK, actor: 'rex', do: 'shake', amount: 0.8, dur: 0.25 })
     b.f({ at: EEK, kind: 'pop', actor: 'rex', emoji: '‼️', dur: 0.45 })
     b.s(EEK, 'boing')
-    dive(b, 2.6)
-    shiver(b, 2.8, 0.6, 1)
-    // 斑點尾巴先探出來
+    dive(b, 2.7)
+    shiver(b, 2.9, 0.5, 1)
+    // 只伸出斑點尾巴（往右邊挪開，不跟眼和牙疊在一起）
     const TAIL = 3.1
-    b.m({ at: r2(TAIL - 0.01), actor: 'leot', do: 'tint', filter: '' }, { at: TAIL, actor: 'leot', do: 'pop', dur: 0.2 }, { at: r2(TAIL + 0.2), actor: 'leot', do: 'shake', amount: 0.8, dur: 0.3 })
+    b.m({ at: r2(TAIL - 0.02), actor: 'leot', do: 'moveTo', to: { x: r1(DX + OUTX), y: LY }, dur: 0.01 }, { at: r2(TAIL - 0.01), actor: 'leot', do: 'tint', filter: '' },
+      { at: TAIL, actor: 'leot', do: 'pop', dur: 0.2 }, { at: r2(TAIL + 0.2), actor: 'leot', do: 'shake', amount: 0.8, dur: 0.3 })
     b.s(TAIL, 'plop')
-    // 再露出豹的問號臉
-    const FACE = 3.5
-    b.m({ at: r2(FACE - 0.01), actor: 'leo', do: 'tint', filter: '' }, { at: FACE, actor: 'leo', do: 'pop', dur: 0.2 })
-    for (const id of Object.keys(GROUP)) b.m({ at: FACE, actor: id, do: 'vanish', dur: 0.05 })
-    b.f({ at: r2(FACE + 0.05), kind: 'pop', actor: 'leo', emoji: '❓', dur: 0.6 })
+    // 收掉眼和牙，才探出困惑的豹臉
+    const FACE = 3.55
+    for (const id of Object.keys(GROUP)) b.m({ at: r2(FACE - 0.1), actor: id, do: 'vanish', dur: 0.08 })
+    b.m({ at: r2(FACE - 0.02), actor: 'leo', do: 'moveTo', to: { x: r1(DX + OUTX), y: LY }, dur: 0.01 }, { at: r2(FACE - 0.01), actor: 'leo', do: 'tint', filter: '' }, { at: FACE, actor: 'leo', do: 'pop', dur: 0.2 })
+    b.f({ at: r2(FACE + 0.1), kind: 'pop', actor: 'leo', emoji: '❓', dur: 0.6 })
     b.s(FACE, 'boing')
-    b.m(L({ at: r2(FACE + 0.3), do: 'tilt', amount: 12, dur: 0.35 }))
+    b.m(L({ at: r2(FACE + 0.35), do: 'tilt', amount: 12, dur: 0.35 }))
     b.f({ at: r2(FACE + 0.35), kind: 'sweat', actor: 'leo' })
     const GO = 4.05
     b.m(L({ at: GO, do: 'flip' }), L({ at: GO, do: 'moveTo', to: { x: 185, y: LY }, dur: 0.7, ease: 'in' }))
@@ -418,8 +426,8 @@ const scenes: Scenes = {
     return scene({
       duration: 5.5,
       bg: BG,
-      actors: [...darkSky(), owl('owl-shock', false), eyes(true), hidden(), sbag(), leo('leot', 'left'), leo('leo', 'right'),
-        ...Object.entries(GROUP).map(([id, v]): Actor => ({ id, emoji: id === 'geyes' ? 'prop:eyes' : '🦷', x: r1(v.x + 112 - LX0), y: v.y, size: id === 'geyes' ? 11 : 4.2, float: true, hidden: true, ...(id === 'geyes' ? { tint: YELLOW } : {}) }))],
+      actors: [...darkSky(), owl('owl-shock', false), eyes(true), hidden(), sbag(), leo('leot', 'right'), leo('leo', 'left'),
+        ...Object.entries(GROUP).map(([id, v]): Actor => ({ id, emoji: id === 'geyes' ? 'prop:eyes' : '🦷', x: r1(v.x + DX - LX0), y: v.y, size: id === 'geyes' ? 11 : 4.2, float: true, hidden: true, ...(id === 'geyes' ? { tint: YELLOW } : {}) }))],
       ...b.out(),
       camera: [start(BED), ...b.out().camera],
     })
@@ -519,7 +527,7 @@ const scenes: Scenes = {
     b.f({ at: 1.65, kind: 'burst', x: CANDY.x, y: r1(CANDY.y - 4), emoji: '✨', n: 8, scale: 1.2, dur: 0.5 })
     b.s(1.6, 'boing')
     // 跳起來吃一口：嘴巴咬在糖的左邊
-    const BITE = 2.5
+    const BITE = 2.2
     const AT: Vec = { x: 105, y: r1(DREX_Y - 4.5) }
     b.m({ at: r2(BITE - 0.4), actor: 'drex', do: 'swap', emoji: DREX('eat') }, { at: r2(BITE - 0.35), actor: 'drex', do: 'moveTo', to: AT, arc: 6, dur: 0.35, ease: 'out' })
     b.m({ at: BITE, actor: 'candy', do: 'squash', amount: 0.15, dur: 0.2 }, { at: BITE, actor: 'drex', do: 'squash', amount: 0.15, dur: 0.2 },
@@ -529,25 +537,26 @@ const scenes: Scenes = {
     const mouth: Vec = { x: r1(AT.x + 0.2 * eff(DREX_S)), y: r1(AT.y - 0.1 * eff(DREX_S)) }
     b.f({ at: BITE, kind: 'burst', x: r1(mouth.x + 3), y: mouth.y, emoji: '💥', n: 1, scale: 0.9, dur: 0.35 })
     // 喀！牙飛了
-    const FLY = 2.75
-    b.m({ at: FLY, actor: 'tooth', do: 'pop', dur: 0.01 }, { at: FLY, actor: 'tooth', do: 'moveTo', to: { x: 88, y: 17 }, dur: 0.5, ease: 'out' },
-      { at: FLY, actor: 'tooth', do: 'spin', times: -2, dur: 0.9 },
-      { at: r2(FLY + 0.5), actor: 'tooth', do: 'moveTo', to: { x: 78, y: r1(DFLOOR - 0.46 * eff(11)) }, dur: 0.4, ease: 'in' })
+    // 「飛」亮（2.55）時牙正在往上走
+    const FLY = 2.4
+    b.m({ at: FLY, actor: 'tooth', do: 'pop', dur: 0.01 }, { at: FLY, actor: 'tooth', do: 'moveTo', to: { x: 88, y: 17 }, dur: 0.55, ease: 'out' },
+      { at: FLY, actor: 'tooth', do: 'spin', times: -2, dur: 0.95 },
+      { at: r2(FLY + 0.55), actor: 'tooth', do: 'moveTo', to: { x: 78, y: r1(DFLOOR - 0.46 * eff(11)) }, dur: 0.4, ease: 'in' })
     b.m({ at: FLY, actor: 'drex', do: 'swap', emoji: DREX('surprised') }, { at: FLY, actor: 'drex', do: 'moveTo', to: { x: 102, y: DREX_Y }, dur: 0.25, ease: 'in' })
     b.s(FLY, 'whoosh')
-    b.s(r2(FLY + 0.9), 'tap')
-    b.m({ at: r2(FLY + 0.9), actor: 'tooth', do: 'squash', amount: 0.25, dur: 0.2 })
+    b.s(r2(FLY + 0.95), 'tap')
+    b.m({ at: r2(FLY + 0.95), actor: 'tooth', do: 'squash', amount: 0.25, dur: 0.2 })
     // 他轉頭看牙，愣一下；摸摸嘴，張大嘴給大家看缺了一顆牙；再大笑
     b.m({ at: 3.45, actor: 'drex', do: 'flip' })
     b.f({ at: 3.5, kind: 'pop', actor: 'drex', emoji: '❗', dur: 0.45 })
     b.m({ at: 3.8, actor: 'drex', do: 'swap', emoji: DREX('ponder') }, { at: 3.8, actor: 'drex', do: 'tilt', amount: -8, dur: 0.3 })
-    b.f({ at: 3.85, kind: 'pop', actor: 'drex', emoji: '❓', dur: 0.4 })
-    b.m({ at: 4.2, actor: 'drex', do: 'flip' }, { at: 4.2, actor: 'drex', do: 'swap', emoji: DREX('roar') }, { at: 4.2, actor: 'drex', do: 'squash', amount: -0.15, dur: 0.25 })
+    // 舌尖從缺牙的地方伸出來
+    b.m({ at: 4.2, actor: 'drex', do: 'flip' }, { at: 4.2, actor: 'drex', do: 'swap', emoji: DREX('hot') }, { at: 4.2, actor: 'drex', do: 'squash', amount: -0.15, dur: 0.25 })
     b.s(4.2, 'boing')
     b.m({ at: 4.6, actor: 'drex', do: 'swap', emoji: DREX('laugh') }, { at: 4.6, actor: 'drex', do: 'hop', amount: 3, dur: 0.3 })
     b.m({ at: 4.95, actor: 'drex', do: 'hop', amount: 2.5, dur: 0.25 })
     const END = dreamEnd(b, 5.2, ['candy', 'tooth'])
-    b.say(0.9, '是糖！好大！他吃一口，牙飛了！')
+    b.say(0.9, '是糖！好大！牙飛了！')
     return scene({
       duration: END,
       bg: BG,
@@ -624,7 +633,7 @@ const scenes: Scenes = {
     dreamIn(b, DY)
     const FLOOR = DFLOOR + DY
     const DRY = onCloud(DREX_S, FLOOR)
-    const EX = 134
+    const EX = 120
     const ES = 30
     /** 大象站在雲的前緣，比他低一點 */
     const EY = onCloud(ES, FLOOR + 5)
@@ -633,7 +642,7 @@ const scenes: Scenes = {
     b.m({ at: 0.6, actor: 'ele', do: 'pop', dur: 0.3 })
     b.s(0.6, 'boing')
     // 他跑過去看
-    const NEAR = r1(TIP.x - 11)
+    const NEAR = r1(TIP.x - 15)
     b.m({ at: 1.05, actor: 'drex', do: 'moveTo', to: { x: NEAR, y: DRY }, dur: 0.35 }, { at: 1.05, actor: 'drex', do: 'hop', amount: 2, dur: 0.35 })
     // 鼻子舉起來
     const RAISE = 1.45
@@ -642,23 +651,27 @@ const scenes: Scenes = {
     // 往上一噴：水柱頂在他屁股下
     const SPRAY = 1.8
     const butt = (y: number): Vec => ({ x: r1(NEAR + 2), y: r1(y + 0.25 * eff(DREX_S)) })
-    b.f({ at: SPRAY, kind: 'line', actor: 'ele', dx: r1(TIP.x - EX), dy: r1(TIP.y - EY), to: butt(DRY), color: '#8FD8FF', width: 3.6, dur: 0.3 })
+    b.f({ at: SPRAY, kind: 'line', actor: 'ele', dx: r1(TIP.x - EX), dy: r1(TIP.y - EY), target: 'wpt', color: '#8FD8FF', width: 3.6, dur: 0.3 })
     b.m({ at: SPRAY, actor: 'drex', do: 'swap', emoji: DREX('surprised') }, { at: SPRAY, actor: 'drex', do: 'squash', amount: -0.15, dur: 0.15 })
     b.f({ at: r2(SPRAY + 0.05), kind: 'burst', ...butt(DRY), emoji: '💦', n: 5, scale: 0.9, dur: 0.4 })
     // 咻地頂上去
     const LIFT = r2(SPRAY + 0.25)
     const UPY = 22
-    b.c(frame(LIFT, 0.35, { z: 1.25, c: { x: 102, y: 36 } }))
+    // 「飛」亮（2.89）時他還在往上升
+    b.c(frame(LIFT, 0.5, { z: 1.3, c: { x: 98, y: 36 } }))
     b.m({ at: r2(LIFT - 0.05), actor: 'drex', do: 'swap', emoji: DREX('jump') },
-      { at: LIFT, actor: 'drex', do: 'moveTo', to: { x: NEAR, y: UPY }, dur: 0.4, ease: 'out' })
-    b.f({ at: LIFT, kind: 'line', actor: 'ele', dx: r1(TIP.x - EX), dy: r1(TIP.y - EY), to: butt(UPY), color: '#8FD8FF', width: 3.6, dur: 0.85 })
+      { at: LIFT, actor: 'drex', do: 'moveTo', to: { x: NEAR, y: UPY }, dur: 0.9, ease: 'inOut' },
+      { at: LIFT, actor: 'wpt', do: 'moveTo', to: butt(UPY), dur: 0.9, ease: 'inOut' })
+    b.f({ at: LIFT, kind: 'line', actor: 'ele', dx: r1(TIP.x - EX), dy: r1(TIP.y - EY), target: 'wpt', color: '#8FD8FF', width: 3.6, dur: 1.2 })
     b.s(LIFT, 'whoosh')
-    // 在水柱上彈兩下
-    b.m({ at: r2(LIFT + 0.42), actor: 'drex', do: 'hop', amount: 2.5, dur: 0.18 }, { at: r2(LIFT + 0.62), actor: 'drex', do: 'hop', amount: 2.5, dur: 0.18 })
-    b.f({ at: r2(LIFT + 0.4), kind: 'burst', ...butt(UPY), emoji: '💦', n: 5, scale: 0.8, dur: 0.5 })
+    // 到頂了，在水柱上彈一下
+    b.m({ at: r2(LIFT + 0.92), actor: 'drex', do: 'hop', amount: 2.5, dur: 0.18 })
+    b.f({ at: r2(LIFT + 0.9), kind: 'burst', ...butt(UPY), emoji: '💦', n: 5, scale: 0.8, dur: 0.5 })
     // 水停了，咚地掉下來，坐在雲上頭暈
-    const STOP = r2(LIFT + 0.85)
+    const STOP = r2(LIFT + 1.2)
     b.m({ at: STOP, actor: 'ele', do: 'swap', emoji: 'prop:elephant' })
+    b.m({ at: STOP, actor: 'wpt', do: 'vanish', dur: 0.05 })
+    b.m({ at: r2(SPRAY - 0.02), actor: 'wpt', do: 'pop', dur: 0.01 })
     b.f({ at: r2(STOP + 0.05), kind: 'pop', actor: 'ele', emoji: '❓', dur: 0.5 })
     const FALL = r2(STOP + 0.15)
     b.m({ at: r2(FALL - 0.05), actor: 'drex', do: 'swap', emoji: DREX('dizzy') },
@@ -678,6 +691,8 @@ const scenes: Scenes = {
       bg: BG,
       actors: [...moonSky(), sleeping(), sbag(), ...dreamActors(DY),
         { id: 'ele', emoji: 'prop:elephant', x: EX, y: EY, size: ES, float: true, hidden: true },
+        /** 水柱的末端（他屁股下面），跟著他往上 */
+        { id: 'wpt', emoji: '💧', ...butt(DRY), size: 1, float: true, hidden: true },
         { id: 'drex', emoji: DREX('happy'), x: DREX_X, y: DRY, size: DREX_S, flip: true, float: true, hidden: true }],
       ...b.out(),
       camera: [start(BED), ...b.out().camera],

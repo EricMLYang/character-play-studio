@@ -1445,7 +1445,7 @@ export const STORIES = [
   {
     // 2026-12-07：小恐龍（hero:rex）的第二本故事（第一本是「好大的屁」）。晚上在外面露營：小恐龍睡在紅色睡袋裡，右邊一棵大樹，樹上有月亮。
     // 天黑了：戴睡帽的月亮打哈欠，一朵愛睏的烏雲飄過來把它蓋住，大樹一下子黑成剪影；小恐龍打個哈欠，跳進睡袋睡了。
-    // 好黑！那是誰的眼？他看不見是誰（「清」不在字庫）：黑黑的樹上睜開一對黃黃的大眼，眨一眨；小恐龍坐起來嚇一跳，縮進睡袋，
+    // 好黑！那是誰的眼？他想看一看（「清」不在字庫）：黑黑的樹上睜開一對黃黃的大眼，眨一眨；小恐龍坐起來嚇一跳，縮進睡袋，
     //   又探頭瞇眼想看清楚——那對眼一眨，他又縮回去（等著選：孩子要想「誰能讓他看清楚」）。
     // ＿來了（有目標）：
     //   月（對的：烏雲被推開，月亮醒來笑咪咪，一道月光照在樹上——大樹亮起來，那對眼是一隻貓頭鷹的；牠揮揮翅膀，小恐龍笑了）、
@@ -1468,7 +1468,7 @@ export const STORIES = [
     id: 'rexdark', title: '小恐龍怕黑', hero: 'rex', emoji: 'prop:moon-happy',
     pages: [
       { id: 'night', text: '天黑了。小恐龍要睡了。' },
-      { id: 'eyes', text: '好黑！那是誰的眼？他看不見是誰！' },
+      { id: 'eyes', text: '好黑！那是誰的眼？他想看一看！' },
       { id: 'come', ask: '＿來了！', options: [
         { char: '月', emoji: 'prop:moon-happy', text: '有月光了！那是小鳥的眼！', ok: true },
         { char: '豹', emoji: 'prop:leopard-black', text: '是豹！好黑，只看見眼和牙！' },
@@ -1476,7 +1476,7 @@ export const STORIES = [
       ] },
       { id: 'sleep', text: '有月光，他不怕了。他睡了。' },
       { id: 'dream', ask: '他夢見＿！', options: [
-        { char: '糖', emoji: '🍭', text: '是糖！好大！他吃一口，牙飛了！', ok: true },
+        { char: '糖', emoji: '🍭', text: '是糖！好大！牙飛了！', ok: true },
         { char: '鹿', emoji: 'prop:deer-dizzy', text: '是鹿！他坐上去，鹿坐下了！', ok: true },
         { char: '象', emoji: 'prop:elephant-spray', text: '是象！象噴水，他飛上天了！', ok: true },
       ] },
