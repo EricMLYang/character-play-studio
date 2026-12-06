@@ -28,8 +28,10 @@ const BUILT_IN: Record<string, string[]> = {
   // pinned 尾巴被壓住拉不走（尾巴往右拉直貼地）、lookup 仰頭往上看「咦？」、getaway 背著布袋拔腿逃、freeze 被抓到雙手舉高僵住、show 布袋扛肩上比 V 亮相）；
   // 另有 G 表「摸黑」（2026-12-05，故事屋「小偷摸到什麼」）：grope 瞇眼伸手摸黑、heave 抱著大東西用力抬、slimed 全身滴口水、splat 大字形撞扁、bucket 提一桶水快跑、
   // tired 彎腰吐舌喘、sleep 側躺蜷著睡、sneaksack 肩上甩著空布袋比噓偷溜、insack 整隻裝在自己的布袋裡；
+  // H 表「過河」（2026-12-06，故事屋「小偷要過河」）：ride 跨坐、carry 開心抱著大東西、runhold 抱著東西跑、wet 全身濕透、stung 屁股被叮彈起來、
+  // dangle 吊在半空、flail 在水裡掙扎、blush 被親、tug 拔河；
   // D、E、F 表還沒生，那些共用姿勢先借 A、B 表最接近的一張（burglar.cut.json 的 fallback；不借 C 表，共用姿勢才不會冒出布袋）
-  burglar: ['angry', 'back', 'blow', 'bow', 'bucket', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'freeze', 'full', 'getaway', 'giggle', 'grab', 'grope', 'happy', 'heave', 'hold', 'hot', 'hug', 'hungry', 'idle', 'insack', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'lookup', 'peek', 'pinned', 'point', 'ponder', 'pull', 'push', 'reach', 'sack', 'scared', 'show', 'sleep', 'slimed', 'slip', 'smug', 'sneak', 'sneaksack', 'sneeze', 'snicker', 'sour', 'spicy', 'splat', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'whistle', 'yawn'],
+  burglar: ['angry', 'back', 'blow', 'blush', 'bow', 'bucket', 'carry', 'cold', 'cry', 'dangle', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flail', 'flat', 'flee', 'freeze', 'full', 'getaway', 'giggle', 'grab', 'grope', 'happy', 'heave', 'hold', 'hot', 'hug', 'hungry', 'idle', 'insack', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'lookup', 'peek', 'pinned', 'point', 'ponder', 'pull', 'push', 'reach', 'ride', 'runhold', 'sack', 'scared', 'show', 'sleep', 'slimed', 'slip', 'smug', 'sneak', 'sneaksack', 'sneeze', 'snicker', 'sour', 'spicy', 'splat', 'stinky', 'stomp', 'stung', 'surprised', 'think', 'throw', 'tired', 'tug', 'wait', 'walk', 'wave', 'wet', 'whistle', 'yawn'],
   cape: ['dizzy', 'fly', 'happy', 'idle', 'pose', 'surprised'],
   car: ['broken', 'dizzy', 'fast', 'happy', 'idle', 'surprised'],
   dino: ['dizzy', 'happy', 'idle', 'reach', 'roar', 'surprised'],

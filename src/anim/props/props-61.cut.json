@@ -1,0 +1,20 @@
+{
+  "about": "第六十一張道具表（2026-12-06，Codex 生圖，洋紅底 3×3：npm run sheet:gen -- prop 61 scripts/sheets/props-61.txt --ref <拼圖>，附的拼圖是 props-40 的 cow、props-53 的 fish、props-5 的 turtle、props-6 的 bee、props-13 的 swallow、props-36 的 snake-flower 六格並排，動物才跟舊圖是同一隻）：故事屋「小偷要過河」（rivercross）用的——從旁邊看的一段河水（寬扁）、乳牛低頭大口喝水、喝到肚子脹成大水球、往左噴出一大道水柱、銀藍色的魚嘟嘴親親、同一條魚嚇一跳彎成 C 字跳起來、蜜蜂用腳抓東西拚命拍翅膀、燕子用腳抓東西往上飛、花花的蛇把自己打成蝴蝶結頭暈。清單在 scripts/sheets/props-61.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-61.png",
+  "key": "#FF00FF",
+  "props": [
+    "river-side",
+    "cow-drink",
+    "cow-full",
+    "cow-spray",
+    "fish-pucker",
+    "fish-jump",
+    "bee-carry",
+    "swallow-carry",
+    "snake-knot"
+  ],
+  "together": [
+    ["cow-drink", "cow-full", "cow-spray"],
+    ["fish-pucker", "fish-jump"]
+  ]
+}

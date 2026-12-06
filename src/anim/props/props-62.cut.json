@@ -1,0 +1,16 @@
+{
+  "about": "第六十二張道具表（2026-12-06，Codex 生圖，洋紅底 3×3：npm run sheet:gen -- prop 62 scripts/sheets/props-62.txt --magenta）：故事屋「小偷要過河」（rivercross）退修時畫的河邊——從旁邊看的一塊河岸（左岸，右邊是土坡；右岸用 flip）、河底的濕泥巴（河水被喝光時露出來）、蘆葦香蒲、荷葉荷花、水波紋、倒下的木頭長香菇、墊腳的大平石頭、小唇印、急煞車揚起的灰塵雲。清單在 scripts/sheets/props-62.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-62.png",
+  "key": "#FF00FF",
+  "props": [
+    "bank",
+    "riverbed",
+    "reeds",
+    "lotus-pad",
+    "ripple",
+    "log-shroom",
+    "stone-flat",
+    "kiss-lips",
+    "dust-dash"
+  ]
+}
