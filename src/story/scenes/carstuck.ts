@@ -20,7 +20,7 @@ import type { Scenes } from './index'
 //   田：一大塊田字形的菜田；車停在田邊，田裡跳出三隻蛙，一隻跳到爸爸頭上、一隻跳到楊捷睿頭上、一隻跳上車頭，輪流呱呱叫。
 //   山：一座尖尖的雪山；車子變小（開遠了）一路爬上去，停在最尖的山頂上搖搖晃晃，兩個人歡呼；車子往後一倒，
 //     整台車倒著溜下山、衝回路上，兩個人頭暈；楊捷睿跳起來還要再玩。
-//   森：三棵大樹；兩個人下車看樹，猴子從樹上盪下來跳進駕駛座，把車開走；爸爸追出去，車子繞了一圈從左邊開回來，
+//   林：三棵大樹；兩個人下車看樹，猴子從樹上盪下來跳進駕駛座，把車開走；爸爸追出去，車子繞了一圈從左邊開回來，
 //     爸爸跟在車子後面跑；猴子停好車，大笑跳回樹上，爸爸彎腰喘氣，楊捷睿笑到跳。
 // 聲音：車 rumble／whoosh、顛 tap、咚 bonk、噴土 crack、牛 rumble、繩子 boing、蝴蝶 blip、毛毛蟲 slide／boing、噴嚏 achoo、
 //   蛙 plop／blip、山頂 cheer、溜下山 slide、猴子 hic、喇叭 blip。
@@ -196,8 +196,8 @@ const COW_IN = 36
 const COW_END = 24
 
 // —— 目的地
-const FS = 56
-const FIELD: Actor = { id: 'field', emoji: 'prop:field', x: 104, y: gy(FS), size: FS, hidden: true }
+const FS = 50
+const FIELD: Actor = { id: 'field', emoji: 'prop:field', x: 100, y: gy(FS), size: FS, hidden: true }
 const MS = 72
 const MX = 100
 const MY = gy(MS)
@@ -210,9 +210,11 @@ const TREES: Actor[] = [
 ]
 
 /**
- * 開走：先加速、在洞前面一跳飛過洞，開出畫面右邊；舊的路（洞）收掉、新的地方在 0.8 秒冒出來（reveal），
- * 車子再從左邊開進來停在 x
+ * 開走：先加速、在洞前面一跳飛過洞，開出畫面右邊；車子衝出去的同時（REVEAL）洞收掉、新的地方冒出來，
+ * 畫面上一直有東西（不留空的路）；車子再從左邊開進來停在 x
  */
+/** 新的地方冒出來的時間：車子正衝出畫面右邊 */
+const REVEAL = 0.6
 const travel = (b: Bag, cr: Car, x: number, reveal: () => void) => {
   cr.go(b, 0.05, 0.28, { x: 74 }, 'in')
   b.s(0.05, 'rumble')
@@ -221,13 +223,13 @@ const travel = (b: Bag, cr: Car, x: number, reveal: () => void) => {
   b.s(0.33, 'boing')
   cr.go(b, 0.58, 0.17, { x: 200 }, 'linear')
   b.s(0.58, 'whoosh')
-  b.m({ at: 0.77, actor: 'holeB', do: 'vanish', dur: 0.01 }, { at: 0.77, actor: 'holeF', do: 'vanish', dur: 0.01 })
-  cr.vanish(b, 0.76)
+  b.m({ at: REVEAL, actor: 'holeB', do: 'vanish', dur: 0.15 }, { at: REVEAL, actor: 'holeF', do: 'vanish', dur: 0.15 })
   reveal()
-  cr.go(b, 0.8, 0.01, { x: -40 }, 'linear')
-  cr.pop(b, 1.0)
-  cr.go(b, 1.02, 0.55, { x }, 'out')
-  b.s(1.02, 'rumble')
+  cr.vanish(b, 0.76)
+  cr.go(b, 0.77, 0.01, { x: -40 }, 'linear')
+  cr.pop(b, 0.8)
+  cr.go(b, 0.82, 0.7, { x }, 'out')
+  b.s(0.82, 'rumble')
 }
 
 const scenes: Scenes = {
@@ -369,6 +371,7 @@ const scenes: Scenes = {
     b.s(1.3, 'rumble')
     // 拔出來了！
     const POP = 1.6
+    b.c(frame(1.4, 0.2, { z: 1.6, c: { x: 46, y: 56 } }), frame(2.0, 0.3, { z: 1, c: MID }))
     b.m({ at: POP, actor: 'cow', do: 'moveTo', to: { x: COW_END, y: CY }, dur: 0.4, ease: 'out' })
     cr.go(b, POP, 0.4, OUT, 'out', 5)
     b.s(POP, 'boing')
@@ -499,8 +502,10 @@ const scenes: Scenes = {
     b.m({ at: 0.05, actor: 'bug', do: 'enter', from: { x: 6, y: BY }, dur: 0.7, ease: 'linear' })
     for (const at of [0.05, 0.25, 0.45, 0.65]) b.m({ at, actor: 'bug', do: 'squash', amount: -0.18, dur: 0.18 })
     b.s(0.1, 'slide')
-    b.c(frame(0.05, 0.3, { z: 2, c: { x: 48, y: 62 } }))
-    b.m(ds(0.5, 'surprised'), ys(0.55, 'surprised'))
+    b.m(ds(0.25, 'surprised'), ys(0.3, 'surprised'))
+    b.f({ at: 0.3, kind: 'pop', actor: 'yang', emoji: '❗', dur: 0.35 })
+    // 全景裡先看到牠爬進來、他們兩個在旁邊看，再推近
+    b.c(frame(0.6, 0.3, { z: 2, c: { x: 48, y: 62 } }))
     // 咬住繩子、轉身，用力拉：身體越拉越長
     b.m({ at: 0.85, actor: 'knot', do: 'pop', dur: 0.15 }, { at: 0.85, actor: 'bug', do: 'flip' })
     rope(b, 0.85, 1.05, 'bug')
@@ -515,7 +520,6 @@ const scenes: Scenes = {
     }
     b.f({ at: 1.4, kind: 'sweat', actor: 'bug', dur: 0.45 })
     b.m({ at: 1.5, actor: 'car', do: 'shake', amount: 0.3, dur: 0.15 })
-    b.c(frame(1.75, 0.25, { z: 1, c: MID }))
     // 啪！彈回去，整隻飛過車子
     const SNAP = 1.9
     b.m({ at: SNAP, actor: 'bug', do: 'stretchTo', amount: r2(1 / k), dur: 0.1, ease: 'out' })
@@ -527,6 +531,7 @@ const scenes: Scenes = {
     const FLY = r2(SNAP + 0.08)
     b.m({ at: FLY, actor: 'bug', do: 'moveTo', to: ON, dur: 0.5, arc: 26, ease: 'inOut' }, { at: FLY, actor: 'bug', do: 'spin', times: 2, dur: 0.5 })
     b.s(FLY, 'whoosh')
+    b.c(frame(FLY, 0.35, { z: 1, c: MID }))
     const STICK = r2(FLY + 0.5)
     b.m(ds(r2(STICK - 0.05), 'surprised'), { at: STICK, actor: 'bug', do: 'squash', amount: 0.25, dur: 0.2 })
     b.s(STICK, 'plop')
@@ -588,7 +593,13 @@ const scenes: Scenes = {
     b.m(ds(r2(GO + 0.35), 'point'), { at: r2(GO + 0.4), actor: 'dad', do: 'tilt', amount: -6, dur: 0.3 })
     b.m({ at: r2(GO + 0.5), actor: 'yang', do: 'hop', amount: 3, dur: 0.28 })
     cr.hop(b, r2(GO + 0.9), 1.0, 0.18)
-    b.m({ at: r2(GO + 1.1), actor: 'yang', do: 'hop', amount: 3, dur: 0.28 })
+    // 爸爸按喇叭，楊捷睿笑著彈起來，再一起指著前面
+    const HONK = r2(GO + 0.85)
+    b.m(ds(HONK, 'laugh'))
+    b.f({ at: HONK, kind: 'pop', actor: 'dad', emoji: '📯', dur: 0.35 })
+    b.s(HONK, 'blip')
+    b.m(ys(r2(HONK + 0.15), 'laugh'), { at: r2(HONK + 0.15), actor: 'yang', do: 'hop', amount: 5, dur: 0.3 })
+    b.m(ds(r2(HONK + 0.5), 'point'), ys(r2(HONK + 0.55), 'happy'))
     b.say(0.3, '牛走了。大家上車，去玩！')
     return scene({
       duration: 3.85,
@@ -603,11 +614,11 @@ const scenes: Scenes = {
   'where:田': (() => {
     const b = new Bag()
     const cr = new Car(OUT, ['dad', 'yang'])
-    const AX = 50
+    const AX = 46
     travel(b, cr, AX, () => {
-      b.m({ at: 0.8, actor: 'field', do: 'pop', dur: 0.3 })
-      b.f({ at: 0.83, kind: 'burst', x: FIELD.x, y: 60, emoji: '✨', n: 7, scale: 1.1, dur: 0.5 })
-      b.s(0.8, 'poof')
+      b.m({ at: REVEAL, actor: 'field', do: 'pop', dur: 0.3 })
+      b.f({ at: r2(REVEAL + 0.03), kind: 'burst', x: FIELD.x, y: 60, emoji: '✨', n: 7, scale: 1.1, dur: 0.5 })
+      b.s(REVEAL, 'poof')
     })
     const g: G = { ...OUT, x: AX }
     const FR = 12
@@ -621,7 +632,9 @@ const scenes: Scenes = {
       sitOn({ x: yc.x, y: yc.y - 0.44 * eff(YS) }),
       sitOn({ x: g.x + 15, y: g.y + 3.5 }),
     ]
-    const FROM: Vec[] = [{ x: 92, y: 56 }, { x: 106, y: 52 }, { x: 120, y: 58 }]
+    const FROM: Vec[] = [{ x: 88, y: 58 }, { x: 100, y: 52 }, { x: 112, y: 60 }]
+    // 車停好以後鏡頭框住車子和整塊田（田要完整看得到：蛙是從田裡跳上車的）
+    b.c(frame(1.4, 0.4, { z: 1.4, c: { x: 74, y: 46 } }))
     // 田裡的菜在動（裡面有東西）
     for (const at of [1.2, 1.45]) b.m({ at, actor: 'field', do: 'squash', amount: 0.05, dur: 0.2 })
     const JUMP = [1.75, 2.15, 2.55]
@@ -661,9 +674,9 @@ const scenes: Scenes = {
     const b = new Bag()
     const cr = new Car(OUT, ['dad', 'yang'])
     travel(b, cr, 30, () => {
-      b.m({ at: 0.8, actor: 'mount', do: 'pop', dur: 0.3 })
-      b.f({ at: 0.83, kind: 'burst', x: MX, y: 40, emoji: '✨', n: 7, scale: 1.2, dur: 0.5 })
-      b.s(0.8, 'poof')
+      b.m({ at: REVEAL, actor: 'mount', do: 'pop', dur: 0.3 })
+      b.f({ at: r2(REVEAL + 0.03), kind: 'burst', x: MX, y: 40, emoji: '✨', n: 7, scale: 1.2, dur: 0.5 })
+      b.s(REVEAL, 'poof')
     })
     // 左邊的山坡：坡度約 59 度。車子變小貼著坡往上爬（車底離坡面 SINK）
     const SLOPE = -50
@@ -726,19 +739,19 @@ const scenes: Scenes = {
     return scene({ duration: r2(AGAIN + 0.85), bg: BG, actors: stage(OUT, seated(OUT, 'point', 'happy'), [], [MOUNT]), ...b.out() })
   })(),
 
-  // 到森林了！猴子把車開走了！——車開出畫面，三棵大樹冒出來；車子開回來，兩個人下車看樹；猴子從樹上盪下來跳進駕駛座，
+  // 到林子裡了！猴子把車開走了！——車開出畫面，三棵大樹冒出來；車子開回來，兩個人下車看樹；猴子從樹上盪下來跳進駕駛座，
   // 把車開走；爸爸追出去，車子繞一圈從左邊開回來，爸爸跟在後面跑；猴子停好車、大笑跳回樹上，爸爸彎腰喘氣，楊捷睿笑到跳
-  'where:森': (() => {
+  'where:林': (() => {
     const b = new Bag()
     const cr = new Car(OUT, ['dad', 'yang'])
     const AX = 74
     travel(b, cr, AX, () => {
       for (const [i, t] of TREES.entries()) {
-        const at = r2(0.8 + i * 0.08)
+        const at = r2(REVEAL + i * 0.06)
         b.m({ at, actor: t.id, do: 'pop', dur: 0.3 })
         b.f({ at: r2(at + 0.03), kind: 'burst', x: t.x, y: r1(t.y - 6), emoji: '✨', n: 5, scale: 0.8, dur: 0.45 })
       }
-      b.s(0.8, 'poof')
+      b.s(REVEAL, 'poof')
     })
     // 兩個人下車看樹
     const OFF = 1.65
@@ -790,7 +803,7 @@ const scenes: Scenes = {
     b.m(ds(r2(BACK - 0.05), 'tired'))
     b.f({ at: BACK, kind: 'sweat', actor: 'dad', dur: 0.5 })
     b.m({ at: r2(BACK + 0.35), actor: 'yang', do: 'hop', amount: 4, dur: 0.3 }, { at: r2(BACK + 0.65), actor: 'mk', do: 'hop', amount: 2, dur: 0.25 })
-    b.say(1.0, '到森林了！猴子把車開走了！')
+    b.say(1.0, '到林子裡了！猴子把車開走了！')
     const monkey: Actor = { id: 'mk', emoji: 'prop:monkey-hang', ...HANG, size: MK, hidden: true }
     return scene({ duration: r2(BACK + 1.0), bg: BG, actors: stage(OUT, [...seated(OUT, 'point', 'happy'), monkey], [], TREES), ...b.out() })
   })(),
