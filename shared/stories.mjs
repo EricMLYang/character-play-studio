@@ -1504,6 +1504,7 @@ export const STORIES = [
     // 「狗、長、抓、追、騎、骨、吹、哨、住、掉、放、成、被、又」都不在字庫或是多音字：主角叫「警犬」（不說狗狗警長），
     //   「他偷了肉」（不說抓走；第一輪退修拿掉連著的兩個「偷」）、「叫鹿來」（不說騎鹿）、「小偷不跑了」（不說被抓到）、「小偷在冰裡」（不說變成冰塊；第二輪退修：他在冰裡還會敲回來）、「屁好大」（不說放屁）。
     // 第二輪退修：蝶說清楚是「警犬飛不高」（蝶自己會飛）；豆說「是紅豆」（孩子熟的詞），「飛上天了」等屁噴起來才唸。
+    // 第三輪退修：蝶改「是蝶！好小！」（不重複「蝶」）；豆改「好大的屁！小偷飛上天了！」，最後一句對到他往上衝的那一拍。
     // 這本只用現有的圖（狗狗警長 A～F、小偷 A～C 與 H，props 的肉、骨頭、布袋、鹿、龜、蝴蝶、冰塊、紅豆、白飯、屁）
     id: 'chasethief', title: '警犬和小偷', hero: 'sheriff', emoji: 'prop:meat',
     pages: [
@@ -1513,12 +1514,12 @@ export const STORIES = [
       { id: 'ride', ask: '叫＿來！', options: [
         { char: '鹿', emoji: 'prop:deer-happy', text: '是鹿！鹿跑好快！小偷不跑了！', ok: true },
         { char: '龜', emoji: 'prop:turtle-shell', text: '是龜！好慢！小偷回來笑他！' },
-        { char: '蝶', emoji: 'prop:butterfly', text: '是蝶！蝶好小！警犬飛不高！' },
+        { char: '蝶', emoji: 'prop:butterfly', text: '是蝶！好小！警犬飛不高！' },
       ] },
       { id: 'cry', text: '警犬吃了肉。小偷哭了，他也好餓！' },
       { id: 'give', ask: '給他吃＿！', options: [
         { char: '冰', emoji: 'prop:ice', text: '是冰！好冷！小偷在冰裡！', ok: true },
-        { char: '豆', emoji: 'prop:bean-sack', text: '是紅豆！小偷的屁好大，他飛上天了！', ok: true },
+        { char: '豆', emoji: 'prop:bean-sack', text: '是紅豆！好大的屁！小偷飛上天了！', ok: true },
         { char: '飯', emoji: 'prop:rice-pot', text: '是飯！好多飯！小偷的肚子好大！', ok: true },
       ] },
     ],
