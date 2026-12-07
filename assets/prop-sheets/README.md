@@ -62,6 +62,7 @@
 | props-58 | `monster-wake` 同一隻坐著醒來嚇一跳、捧臉 | `monster-stand` 站起來雙手高舉大叫 | `monster-peer` 站著彎腰好奇往左下看、手托下巴 | `monster-full` 坐著喝到肚子像水球 | `monster-burp` 圓肚子打一個往左上噴的大嗝 | `monster-happy` 開心跳起來雙手舉高（手上空的） | `monster-grab` 坐著往左前方伸手要撈（手上空的） | `monster-sleepy` 坐著快睡著流口水 | `monster-laugh` 坐著捧肚子大笑、笑出眼淚 |
 | props-59 | `dk-boot` 海龍王的黑色圓頭短靴（一隻、鞋頭朝左、裡面沒有腳） | `th-claw` 雷公的橘黃色大鳥爪（腳踝一圈金環，只畫腳踝以下） | `th-claw-zap` 同一隻充滿電、脹得鼓鼓的、周圍黃色閃電 | `fight-cloud` 一團打架的煙（伸出黑靴、鳥爪、金鼓槌、紅袖子，旁邊星星、閃電、水滴） | `fight-cloud-2` 同一團、伸出來的東西換了位置（多一條白龍鬚） | `fight-cloud-3` 同一團「碰！」炸開成好幾小團、中間黃色爆炸光 | `crab-guard-proud` 照 props-55 的蟹兵戴著海龍王的金冠、兩螯高舉、閉眼得意大笑（沒拿長槍） | `shrimp-guard-wet` 照 props-55 的蝦兵被大水沖過：濕答答、眼睛轉圈、頭盔歪 | `crab-guard-wet` 同樣的蟹兵濕答答、眼睛轉圈、頭盔上頂一片綠海草 |
 | props-60 | `puppy-sleep` 照 props-45 的奶油白小狗寶寶趴著睡（尾巴捲著、閉眼） | `puppy-yawn` 同一隻坐著打大哈欠 | `puppy-grumpy` 同一隻被吵醒、皺眉生氣 | `spider` 咖啡色毛毛的圓蜘蛛（正面、八隻腳、大眼睛） | `spider-tickle` 同一隻舉兩隻前腳搔東西、壞壞地笑 | `trex` 橘咖啡色的 Q 版暴龍朝左站 | `trex-sniff` 同一隻低頭用鼻子聞 | `trex-gape` 同一隻張大嘴、流口水 | `trex-yuck` 同一隻吐舌皺臉、嫌臭 |
+| props-64 | `bear-hungry` 照 props-4 第 1 格的棕熊站著按肚子、八字眉、嘴角一滴口水（好餓） | `bear-gape` 同一隻仰頭張大嘴要接東西 | `bear-chew` 同一隻臉頰塞得鼓鼓地嚼、捧著臉頰 | `bear-full` 同一隻坐著、肚子撐成一顆大球、閉眼笑 | `bear-shock` 同一隻雙手舉高嚇一跳 | `bear-give` 同一隻雙手往左前方捧著（手上空的） | `bear-wave` 同一隻舉手揮手、張嘴笑 | `bear-laugh` 同一隻捧腹大笑、眼角一滴淚 | `rice-grain` 一粒白飯 |
 
 props-2 要注意：
 - 檸檬三張是「同一顆被咬」的三個階段，切出來比例差不到 2%、右緣與底部對得齊，同一個 `size` 直接 `swap` 就接得上（`lemon-half` 的葉子會往右下偏一點，swap 彈一下時看不出來）。缺口在圖的**左上**：咬的人要從左邊撲過來，從右邊咬就 `flip`。
@@ -592,3 +593,8 @@ props-60 要注意（九格清單在 `scripts/sheets/props-60.txt`，2026-12-05 
 - `puppy-sleep`、`puppy-yawn`、`puppy-grumpy` 一組 `together`，但畫得比 props-45、56 的小狗大一點：同一支戲換來換去時，換到這三張要 `scaleTo` 約 0.86、換回去要乘回 1/0.86（`src/story/scenes/holdstill.ts` 的 `Dog` 會自己補）。
 - `spider`、`spider-tickle` 一組；要從天上吊下來就配一條 `line` fx 當蜘蛛絲。放在臉上會整張臉蓋住：size 10 左右、吊在鼻尖前面（臉的外面）才看得到他的表情。
 - 暴龍四張一組，朝左；size 62 已經比人大很多，放太右邊張嘴、嫌臭那幾張會被畫面切掉，x 放在 126 左右。
+
+props-64 要注意（九格清單在 `scripts/sheets/props-64.txt`，2026-12-08 給故事屋「飛龍和大熊」；`--ref assets/prop-sheets/props-4.png`，清單寫「照第一張附圖第 1 格的棕熊」，一次就過）：
+- 八張熊一組 `together`（同一個 size 直接 `swap`），都朝左。手心、嘴的位置（圖上 u, v）：`bear-give` 手心約 (0.2, 0.57)；`bear-gape` 嘴 (0.45, 0.33)；`bear-chew` 嘴 (0.42, 0.36)；`bear-hungry` 嘴 (0.40, 0.40)；`bear-full` 是坐著的，肚子 (0.5, 0.7)。
+- 這幾張不在 `clip.ts` 的 PROP_ANIMALS 裡，引擎不會自己幫他點頭、晃：每一拍的動作要自己寫。
+- `rice-grain` 只有一粒、原圖很小（放大 1.7 倍切出來有點軟），只適合畫得很小：fx `rain` 的 emoji 寫 `prop:rice-grain` 就是飯雨。

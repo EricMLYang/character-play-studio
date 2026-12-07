@@ -1,0 +1,17 @@
+{
+  "about": "第六十四張道具表（2026-12-08，Codex 生圖，洋紅底 3×3：npm run sheet:gen -- prop 64 scripts/sheets/props-64.txt --ref assets/prop-sheets/props-4.png）：故事屋「飛龍和大熊」（flydeliver）用的——照 props-4 bear 的棕熊（朝左）：好餓按著肚子流口水、仰頭張大嘴要接東西、臉頰塞滿在嚼、吃好飽坐著摸大肚子、嚇一跳雙手舉高、雙手往左捧著送東西（手上空的）、揮手、捧腹大笑，加上一粒白飯。八隻熊同一個比例可以 swap。清單在 scripts/sheets/props-64.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-64.png",
+  "key": "#FF00FF",
+  "props": [
+    "bear-hungry",
+    "bear-gape",
+    "bear-chew",
+    "bear-full",
+    "bear-shock",
+    "bear-give",
+    "bear-wave",
+    "bear-laugh",
+    "rice-grain"
+  ],
+  "together": [["bear-hungry", "bear-gape", "bear-chew", "bear-full", "bear-shock", "bear-give", "bear-wave", "bear-laugh"]]
+}
