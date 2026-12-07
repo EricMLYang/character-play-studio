@@ -42,6 +42,11 @@ const BUILT_IN: Record<string, string[]> = {
   // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（dragonking.cut.json 的 fallback；jump 借 C 表的 leap，其他都借 A、B 表）
   dragonking: ['angry', 'back', 'bald', 'bighead', 'blow', 'bow', 'catch', 'charred', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'fangs', 'flat', 'flee', 'frizz', 'full', 'gape', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'leap', 'lift', 'listen', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'rolllaugh', 'scared', 'show', 'sitdaze', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'strain', 'stroke', 'surprised', 'think', 'throw', 'thud', 'tired', 'tumble', 'wail', 'wait', 'walk', 'wave', 'windup', 'yawn'],
   firefighter: ['dizzy', 'happy', 'hose', 'idle', 'ladder', 'surprised'],
+  // 飛龍（2026-12-08，主角館的通用詞）：Q 版圓滾滾的向日葵黃小飛龍，奶油白橫紋肚子、珊瑚紅的大翅膀與心形尾巴尖，戴咖啡色皮革飛行員帽、額頭推著銀框淺藍鏡片的圓護目鏡、圍白色短絲巾。
+  // A、B 表跟大家同一套（翅膀半收在背後），C 表九格全是他的招牌（fly 全速平飛、climb 拚命拍翅膀往上爬、brake 半空急煞（翅膀往前兜風、腳往前伸）、
+  // splat 撞扁貼在看不見的牆上（正面、大字形）、plunge 頭下腳上往下栽、carry 腳往下伸抓東西飛（腳下空的）、ride 趴低讓人騎（背平平的）、roll 翅膀包住全身縮成球翻滾、show 張開翅膀比讚亮相）；
+  // D、E、F 表還沒生，那些共用姿勢先借 A、B 表最接近的一張（flydragon.cut.json 的 fallback）。不噴火；跟 flyking（人馬機器人）、rex、dragonking 是不同角色
+  flydragon: ['angry', 'back', 'blow', 'bow', 'brake', 'carry', 'climb', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'fly', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'peek', 'plunge', 'point', 'ponder', 'pull', 'push', 'reach', 'ride', 'roll', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'splat', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
   // 石頭人（2026-11-30，主角館的通用詞）：A、B 表跟大家同一套，C 表九格全是他的招牌（itch 鼻子癢、sneeze 打噴嚏（同共用的 sneeze）、pile 散成一堆、
   // upside 組錯上下顛倒、ears 手長在頭頂、ball 縮成大圓石、cradle 捧著東西、freeze 不敢動、show 得意亮相）；
   // 另有 G 表「沒有頭」（2026-12-01，故事屋「頭飛走了」）：headless 站好、grope 伸手亂摸著走、nohead-shock 嚇一跳、shrug 攤手、pat 摸脖子找頭、nohead-cradle 雙手捧在胸前、
