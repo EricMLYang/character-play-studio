@@ -98,6 +98,12 @@ const BUILT_IN: Record<string, string[]> = {
   // pounce 聞到竹子眼睛變星星往前撲（手裡空的）、munch 坐著兩手一上一下抱著啃（手裡空的，竹子另外放）、topple 往後翻倒四腳朝天、show 比讚扶睡帽眨眼亮相）；
   // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（sleepanda.cut.json 的 fallback：eat 借 munch、drool 借 pounce、tired 借 wake、slip 借 topple，其他借 A、B 表）。
   // 跟道具圖 prop:panda／panda-daze／panda-wave（沒穿衣服的熊貓）是不同隻
+  // 山羊（2026-12-11，主角館的通用詞；id 是 climbgoat，因為 public/props 已經有 goat／goat-butt／goat-rear 那隻四腳道具山羊）：Q 版兩腳站的小山羊寶寶，奶油白、往後彎的淺褐小角、長垂耳、山羊鬍，
+  // 戴紅色毛線帽（白毛球，角從帽子兩旁穿出來）、黃色三角領巾掛小銅鈴、背藍色登山小背包。A、B 表跟大家同一套（空手），C 表九格全是他的招牌（climb 四腳斜斜往上爬（身下空的）、
+  // perch 單腳踮在尖頂上叉腰得意（腳下空的）、bleat 仰頭大叫咩（白色聲波）、charge 低頭扒地準備衝、headbutt 打平往前一頂（額頭前空的）、
+  // tug 純側面咬住東西往後拉（嘴前空的）、chew 鼓著臉頰嚼、slide 一屁股往下滑四腳亂踢、show 單腳踮著比讚眨眼亮相）；
+  // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（climbgoat.cut.json 的 fallback：eat／blow／full 借 chew、pull 借 tug、push 借 charge、yawn 借 bleat、slip 借 slide，其他借 A、B 表）
+  climbgoat: ['angry', 'back', 'bleat', 'blow', 'bow', 'charge', 'chew', 'climb', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'headbutt', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'peek', 'perch', 'point', 'ponder', 'pull', 'push', 'reach', 'scared', 'show', 'sleep', 'slide', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'tug', 'wait', 'walk', 'wave', 'yawn'],
   sleepanda: ['angry', 'back', 'ball', 'blow', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'munch', 'peek', 'point', 'ponder', 'pounce', 'pull', 'push', 'reach', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'topple', 'wait', 'wake', 'walk', 'wave', 'yawn'],
   // 雪人（2026-12-04，主角館的通用詞）：兩顆雪球疊成的 Q 版雪人，紅色小鐵桶當帽子、天藍白條紋圍巾、樹枝手戴橘紅連指手套、紅蘿蔔鼻子，沒有腳。
   // A、B 表跟大家同一套（清單改寫成沒有腳的版本：walk 是底下的雪球往前蹭、flat 是兩顆雪球壓成扁餅），C 表九格全是他的招牌（hot 熱到冒汗搧風（同共用的 hot）、

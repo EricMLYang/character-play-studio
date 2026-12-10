@@ -66,6 +66,7 @@ G 表（2026-11-15 補，**只有狗狗警長有**，給「老」用；用 `npm 
 | 飛龍 | `flydragon-*.png`（只有 A～C） | 見下面「飛龍」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 河馬 | `hippo-*.png`（A～C，加 G 表「大嘴巴」、H 表「坐著玩」） | 見下面「河馬」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 熊貓 | `sleepanda-*.png`（只有 A～C） | 見下面「熊貓」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
+| 山羊 | `climbgoat-*.png`（只有 A～C） | 見下面「山羊」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 
 - **小老鼠換了造型**：舊貼紙是沒穿衣服的調皮小老鼠；新表照爸爸影片裡的紅頭巾忍者小老鼠畫，畫風統一成跟豬探長一樣。
   劇本裡的「小老鼠」從此是忍者打扮（跟 `hero:ninja` 是不同角色；2026-12-04 起還有主角館的小男生忍者 `hero:shinobi`，三個都不一樣）。
@@ -399,6 +400,26 @@ C 表第一次 `doze`、`munch` 兩格閉著眼睛時把黑眼圈畫沒了（縮
 - **D、E、F 表還沒生**：共用的姿勢裡缺的 31 個在 `.cut.json` 的 `fallback` 先借最接近的一張（eat 借 `munch`、drool 借 `pounce`、tired 借 `wake`、slip 借 `topple`，其他借 A、B 表：fall／full 借 dizzy、dash／kick 借 walk、giggle 借 laugh、flee／cold／duck／hold／sour 借 scared、peek／bow 借 sneak、jump／lift／hug／wave 借 happy⋯），劇本指到不會壞，但那幾個姿勢演不出來。
 - 名字動畫（`src/names/scenes/sleepanda.ts`）的對手是道具圖的大熊（`prop:bear*`，props-4／props-64）和灰虎斑小貓（`prop:cat`／`cat-push`／`cat-sit`），竹子是 `prop:bamboo-clump`＋`prop:bamboo`。
   鼻涕泡泡越吹越大：另外疊一顆 `🔵`（`tint: 'saturate(.55) brightness(1.75) opacity(.6)'`、`float`）在 `doze` 圖自帶的泡泡上，每點一下頭 `scaleTo` 大一圈、往鼻子外面挪，破掉時 `vanish`＋💦（`nodOff()` 的 `BUB`）。
+
+### 山羊（2026-12-11 加，主角館的通用詞）
+
+`climbgoat-A.png`～`climbgoat-C.png`，綠底（身上是奶油白帶淺灰陰影、深咖啡描邊、往後彎的淺褐色小角、粉紅鼻子與腮紅、深咖啡色蹄子、紅色毛線帽（白色反摺、大白毛球）、黃色三角領巾掛小銅鈴、天藍色登山小背包，沒有綠色）。演字面意思「住在山上的羊」的原創造型，之後要在故事屋主演（招牌是**什麼都爬得上去、最愛站在最高最尖的地方「咩——」**，一頭頂過去試試看東西牢不牢、什麼都想咬一口）：
+Q 版兩腳站的小山羊寶寶，大頭、短手短腳；**往後彎的兩支淺褐色小角從紅色毛線帽兩邊的洞穿出來**、長長垂下來的耳朵（內側粉紅）、**又大又圓的眼睛（圓瞳孔，不畫山羊那種橫的瞳孔，才不兇）**、下巴一小撮白色山羊鬍、白色短尾巴；
+**紅毛線帽＋大白毛球、黃領巾小銅鈴、藍背包**是他的記號，縮小也看得出來。白色的地方有淺灰陰影和深色描邊，藍天白雲、雪山前輪廓也清楚（切完拿深藍、磚紅、天藍三種底看過）。
+id 是 `climbgoat`——**不要用 `goat`**：`public/props/` 已經有四腳的白山羊道具圖 `goat`、`goat-butt`、`goat-rear`，撞名會混，同一支戲也不要一起出現。
+刻意避開有名的羊：不是草原羊村那群捲毛小羊（頸上紅繩金鈴）、不是童話過橋的三隻山羊、不是阿爾卑斯山少女的小羊、不是任何遊戲的羊、吉祥物，也不是四腳光溜溜的普通山羊。
+`look` 在 `src/anim/heroes/climbgoat.cut.json`（`sheet:gen --new` 生 A，A、B 各一次就過，A 過了才跑 B、B 過了才跑 C）。
+C 表第一次 `tug` 畫成正面、兩手拉繩子（看不出是「用牙齒咬著拉」）；那一行改成「純側面、身體往後仰、頭往前伸、牙齒咬住最左邊的空氣、兩手往後甩」`--force` 重生一次就好（其他八格兩次都對）。
+
+- A、B 表用共用的 `hero-A.txt`、`hero-B.txt`（臉大多偏正面；`dizzy` 坐地、`flat` 趴扁、`back` 是正背面回頭看）。**C 表九格全是他的招牌**（`scripts/sheets/climbgoat-C.txt`，照名字動畫與之後故事要的「爬、站在尖頂上、咩、頂」訂的）：
+  `climb` 四腳並用往左上爬（側面、身體斜 45 度、身下空的：朝左時後蹄在圖的 u 0.66～0.79、v 0.96，前蹄約 u 0.17、v 0.5；翻面朝右爬坡就 `rotateTo` −16 左右貼著坡）、`perch` 單腳蹄尖站在一個點上（腳在 u 0.41～0.49、正好在身體底下，另一腳往後抬、雙手叉腰眨眼；腳下空的，擺在尖頂、殼頂、頭頂上）、
+  `bleat` 仰頭張大嘴「咩——」（雙腳併攏踮腳、頭往左上仰，嘴約在 u 0.42、v 0.47，嘴前自帶白色聲波；要更大聲就在嘴前疊 `prop:shout-wave` 翻面）、`charge` 壓低身體扒地、身後揚塵、`headbutt` 往左水平猛衝、角在最前面（額頭約 u 0.2、v 0.6，前面空的）、
+  `tug` 純側面往後仰、牙齒咬住最左邊（咬的東西擺在 u 0.1 左右）、`chew` 鼓著腮幫子嚼、`slide` 一屁股往左下滑、手腳亂揮、帽子歪、`show` 單腳蹄尖站（跟 `perch` 同一個腳的位置，u 0.42～0.50）比讚眨眼、頭旁自帶星星。
+  `climb`、`perch`、`bleat`、`charge`、`headbutt`、`tug`、`chew`、`slide` 是他自己的新姿勢名。
+- **`refFill` 0.98**：`idle`、`cry`、`scared`、`smug` 照身高撐滿會被另外縮成 0.98～1.0 倍，改成 27 張全用同一個係數。size 34 時站姿高約 30.5，腳底在圖的 v 0.957（腳踩在 y＝Ys 時他的 y 是 Ys − 0.457 × size）。切完拿深藍、磚紅、天藍三種底看過，白毛的邊、`bleat` 的白聲波都完整，沒有綠邊（綠色像素 0）。
+- **D、E、F 表還沒生**：共用的姿勢裡缺的在 `.cut.json` 的 `fallback` 先借最接近的一張（eat／blow／full 借 `chew`、pull 借 `tug`、push 借 `charge`、yawn 借 `bleat`、slip 借 `slide`，其他借 A、B 表：sleep／fall／tired 借 dizzy、dash／kick 借 walk、giggle 借 laugh、cold／flee／hold／duck／sour 借 scared、peek／bow 借 sneak、jump／lift／hug／wave 借 happy⋯；think 是 `alias` 到 ponder），劇本指到不會壞，但那幾個姿勢演不出來。
+- 名字動畫（`src/names/scenes/climbgoat.ts`）的「石頭」是 `prop:turtle-shell`（醒來換 `prop:turtle`，x 往左 0.074 × size）、「小山」是 props-52 的 `prop:elephant-sleep`（醒來換 props-13 的 `elephant-spray`／`elephant`，要 `scaleTo` 1／0.93 才一樣大），大山是 `prop:mountain`（size 96、山尖在圖的 u 0.511、v 0.156，左坡每個高度的邊緣量在 `SLOPE` 裡，`climbAt()` 讓爬坡的後蹄貼著坡）。
+  **推近的鏡頭右邊最多看到 x 150、上面最多到 y 3**：山尖放在 x 125、y 36，亮相時連帽子的毛球都框得住。坐著的大象頭頂量出來比圖上的 v 0.154 再低 1.5（描邊與呼吸），單腳站上去要補。
 
 對應寫在 `src/anim/heroes/<主角>.cut.json`。（還沒生出來的表可以設 `optional`，再用 `fallback` 先借別的姿勢頂著，劇本才不會指到不存在的圖。）
 
