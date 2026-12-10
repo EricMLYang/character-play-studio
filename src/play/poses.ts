@@ -92,6 +92,13 @@ const BUILT_IN: Record<string, string[]> = {
   // G 表「忍住」（2026-12-05，故事屋「忍者最會忍」）：still 石像站好、itchy 鼻子癢鬥雞眼、strain 憋到臉紅發抖、frozen 嚇僵瀏海豎起來、achoo 大噴嚏、
   // sitstill 坐著不敢動（腿上空的）、leopard／star／black 變成戴頭巾的小豹／星星／只剩眼睛和黃圍巾的黑影。跟舊主角 ninja、小老鼠 mouse 是不同角色
   shinobi: ['achoo', 'angry', 'back', 'ball', 'black', 'blow', 'bone', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'frozen', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'itchy', 'jump', 'kick', 'know', 'land', 'laugh', 'leopard', 'lift', 'listen', 'log', 'peek', 'point', 'ponder', 'power', 'pull', 'push', 'reach', 'scared', 'show', 'sign', 'sitstill', 'sleep', 'slip', 'slobber', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'star', 'still', 'stinky', 'stomp', 'strain', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
+  // 熊貓（2026-12-11，主角館的通用詞；id 是 sleepanda，因為 public/props 已經有 panda）：Q 版圓滾滾的熊貓寶寶，白毛黑耳朵、黑色八字眼圈、黑手黑腳、ω 嘴，
+  // 頭戴淺藍睡帽（帽尖垂一顆黃星星小球）、穿橘色短袖連身睡衣褲（胸口一彎白月亮）。A、B 表跟大家同一套（空手），C 表九格全是他的招牌（doze 站著睡著吹大鼻涕泡泡（同共用的 doze）、
+  // ball 睡著縮成一顆黑白球（可以滾）、sleep 仰躺打呼（白色 zzz；同共用的 sleep）、yawn 往後仰打超大哈欠（同共用的 yawn）、wake 坐著揉眼睛一眼開一眼閉、
+  // pounce 聞到竹子眼睛變星星往前撲（手裡空的）、munch 坐著兩手一上一下抱著啃（手裡空的，竹子另外放）、topple 往後翻倒四腳朝天、show 比讚扶睡帽眨眼亮相）；
+  // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（sleepanda.cut.json 的 fallback：eat 借 munch、drool 借 pounce、tired 借 wake、slip 借 topple，其他借 A、B 表）。
+  // 跟道具圖 prop:panda／panda-daze／panda-wave（沒穿衣服的熊貓）是不同隻
+  sleepanda: ['angry', 'back', 'ball', 'blow', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'munch', 'peek', 'point', 'ponder', 'pounce', 'pull', 'push', 'reach', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'topple', 'wait', 'wake', 'walk', 'wave', 'yawn'],
   // 雪人（2026-12-04，主角館的通用詞）：兩顆雪球疊成的 Q 版雪人，紅色小鐵桶當帽子、天藍白條紋圍巾、樹枝手戴橘紅連指手套、紅蘿蔔鼻子，沒有腳。
   // A、B 表跟大家同一套（清單改寫成沒有腳的版本：walk 是底下的雪球往前蹭、flat 是兩顆雪球壓成扁餅），C 表九格全是他的招牌（hot 熱到冒汗搧風（同共用的 hot）、
   // inhale 深吸一大口氣脹一圈、blow 往左吹出一道白色冷風（同共用的 blow，冷風畫在圖上）、chill 閉眼張手享受冷風、panic 抱著桶子尖叫、
