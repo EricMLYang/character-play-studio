@@ -46,6 +46,20 @@
         "doze",
         "show"
       ]
+    },
+    "G": {
+      "file": "hippo-G.png",
+      "poses": [
+        "cave",
+        "cave-giggle",
+        "cave-cross",
+        "cave-max",
+        "cave-itch",
+        "cave-inhale",
+        "achoo",
+        "sniff",
+        "balance"
+      ]
     }
   },
   "alias": {
@@ -72,7 +86,7 @@
     "spicy": "cry",
     "stinky": "wait",
     "full": "dizzy",
-    "sneeze": "surprised",
+    "sneeze": "achoo",
     "drool": "happy",
     "giggle": "laugh",
     "tired": "dizzy",
