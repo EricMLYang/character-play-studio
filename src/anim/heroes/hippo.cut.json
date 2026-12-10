@@ -60,6 +60,20 @@
         "sniff",
         "balance"
       ]
+    },
+    "H": {
+      "file": "hippo-H.png",
+      "poses": [
+        "ride",
+        "ride-up",
+        "sit-look",
+        "sit-bounce",
+        "sit-sulk",
+        "sit-yell",
+        "fly",
+        "drop",
+        "sit-tired"
+      ]
     }
   },
   "alias": {
