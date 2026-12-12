@@ -16,6 +16,8 @@ export default function LearningSummary({ progress, characters, onPick }: {
   onPick: (char: string) => void
 }) {
   const s = summarize(progress, characters)
+  const answers = progress.storyRecall ?? []
+  const misses = answers.filter(a => a.char !== a.picked)
   /** 魔法筆預覽（SpellGallery）開著沒 */
   const [gallery, setGallery] = useState(false)
   // 孩子端首頁的「今天的路」：家長看得到他走到哪一站，才接得上話
@@ -88,8 +90,13 @@ export default function LearningSummary({ progress, characters, onPick }: {
           <p className="st-dim">
             他讀的字會決定故事怎麼演：走到一半停下來，選項<b>只有字</b>（沒有圖、不唸），選了哪個字，那個字的意思就演出來。
             每一種結果一張貼紙，好笑的那幾種也算，所以他會回頭把每個字都選一遍。讀完過的故事再讀，會換他先讀、讀好了才演。
-            {s.storyFirstTry !== null && <> 第一次就選到幫得上忙的字：<b>{Math.round(s.storyFirstTry * 100)}%</b>。</>}
+            {s.storyFirstTry !== null && <> 故事選字首次通過率 <b>{Math.round(s.storyFirstTry * 100)}%</b>，含每個都要選與自由結局。</>}
           </p>
+          {answers.length > 0 && <p>
+            讀完聽音找字，第一下找對 <b>{answers.length - misses.length}／{answers.length}</b> 題。
+            {misses.length > 0 && <> 最近聽到的字 → 點到的字　{misses.slice().sort((a, b) => b.at.localeCompare(a.at))
+              .slice(0, 5).map(a => a.char + ' → ' + a.picked).join('、')}</>}
+          </p>}
           <ul className="st-story-list">
             {s.stories.map((b) => (
               <li key={b.title}>

@@ -168,6 +168,11 @@ export function spellName(progress, id, at = new Date().toISOString()) {
   return { ...progress, names: { ...progress.names, [id]: entry } }
 }
 
+/** 剛讀完的辨識另記，避免影響隔幾天再考的排程。 */
+export function recordStoryRecall(progress, { story, char, picked, at }) {
+  return { ...progress, storyRecall: [...(progress.storyRecall ?? []), { story, char, picked, at }] }
+}
+
 /** 指讀小書：text 是整句（含標點），char 是他要指出來的那個字（要在句子裡），ok 是第一下就指對 */
 export const validBook = (event) => typeof event.text === 'string' && [...event.text].length >= 3 && [...event.text].length <= 16 &&
   typeof event.char === 'string' && [...event.text].includes(event.char) && typeof event.ok === 'boolean' &&

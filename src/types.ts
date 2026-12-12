@@ -75,6 +75,8 @@ export type Progress = {
   books?: Record<string, BookLine>
   /** 故事屋：哪一本（shared/stories.mjs 的 id）→ 讀完幾遍、看過哪幾種結果 */
   stories?: Record<string, StoryLog>
+  /** 故事後聽音找字，每題只留第一下，保留時間供跨日比較。 */
+  storyRecall?: { story: string; char: string; picked: string; at: string }[]
   /** 主角館：哪一個名字（shared/names.mjs 的 id）→ 第一次與最後一次拼好的時間、拼了幾次 */
   names?: Record<string, NameLog>
   /** 部首家族：哪一家（shared/radicals.mjs 的 id）→ 他自己找到的家人 → 第一次找到的時間 */

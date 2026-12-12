@@ -2066,6 +2066,9 @@ export const storiesNeeding = (char) => STORIES.filter((s) => choiceChars(s).inc
  * 畫面上要他讀的只有故事本身；這幾句是旁邊帶路的人講的話，不受「只用字庫的字」限制。
  */
 export const STORY_FIXED = {
+  storyListen: '聽一聽，找出這個字！',
+  storyFound: '找到了！',
+  storySkip: '想跳過就按箭頭，看貼紙！',
   storyHello: '歡迎來到故事屋！挑一本來讀！',
   storyChoose: '換你決定！讀讀看，選一個字！',
   storyChooseShort: '你來選！',

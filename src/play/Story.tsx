@@ -4,10 +4,11 @@ import AnimPlayer from '../anim/AnimPlayer'
 import { PROP_PREFIX, propSrc, type Clip } from '../anim/clip'
 import { hasScenes, loadScenes, type Scenes } from '../story/scenes'
 import { lineOf } from '../story/scene'
-import { preloadVoice, say, stopSpeech, voiceDuration } from '../lib/audio'
-import { blip, cheer, magic, tap, whoosh } from '../lib/sfx'
+import { preloadVoice, say, sayAll, stopSpeech, voiceDuration } from '../lib/audio'
+import { blip, boing, cheer, magic, tap, whoosh } from '../lib/sfx'
+import { LINES } from '../../shared/voice-lines.mjs'
 import { BLANK, STORY_FIXED, advances, askLead, beatOf, coverOf, filled, isChoice, type ChoicePage, type Story as Tale, type StoryOption } from '../../shared/stories.mjs'
-import { litIndex, missing, nextBook, shelfOf, yourTurn, type Book } from './stories'
+import { litIndex, missing, nextBook, shelfOf, storyQuestion, yourTurn, type Book } from './stories'
 import { Confetti, SubBar, emojiArt } from './ui'
 import { stopAfter, type Stop, type StopGo } from './today'
 import { holdCelebrations } from './hold'
@@ -28,14 +29,14 @@ import { BREAKFAST, BREAKFAST_STORY } from '../../shared/breakfast.mjs'
  * 舞台是識字動畫同一個播放器（AnimPlayer），每一段戲是一份沒有國字的劇本（src/story/scenes/）。
  * 紀錄：每看到一種結果記一筆 story（貼紙）、讀完記一筆 story done；自己選對字記一筆 book（算「在詞裡讀到」那顆星）。
  */
-type Step = 'cover' | 'wait' | 'play' | 'held' | 'choose' | 'filled' | 'done'
+type Step = 'cover' | 'wait' | 'play' | 'held' | 'choose' | 'filled' | 'listen' | 'done'
 type Reading = { book: Book; scenes: Scenes; turn: boolean; had: Set<string> }
 
 const RATE = 0.85
 const lasts = (text: string) => (voiceDuration(text) ?? 0.28 * [...text].length + 0.5) * 1000
 const PUNCT = /[。！？，]/
 
-export default function Story({ library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onRead }: {
+export default function Story({ library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onAnswer, onRead }: {
   library: CharEntry[]
   progress: Progress
   /** 今天的路：讀完一本就給「下一站」按鈕 */
@@ -49,6 +50,7 @@ export default function Story({ library, progress, path, onWalk, onPick, onBack,
   onSticker: (story: string, beat: string) => void
   /** 讀完一遍 */
   onDone: (story: string) => void
+  onAnswer: (story: string, char: string, picked: string) => void
   /** 他自己選了讓故事往下走的字：text 是填好的整句，ok 是第一次就選到 */
   onRead: (text: string, char: string, ok: boolean) => void
 }) {
@@ -58,6 +60,7 @@ export default function Story({ library, progress, path, onWalk, onPick, onBack,
   const [reading, setReading] = useState<Reading | null>(null)
   const [at, setAt] = useState(0)
   const [step, setStep] = useState<Step>('cover')
+  const [question, setQuestion] = useState<ReturnType<typeof storyQuestion>>()
   /** 舞台上現在是哪一段戲；run 每加一就從頭演一次 */
   const [beat, setBeat] = useState('')
   const [run, setRun] = useState(0)
@@ -184,7 +187,9 @@ export default function Story({ library, progress, path, onWalk, onPick, onBack,
   const reveal = () => { tap(); setStep('play') }
 
   const finish = (r: Reading) => {
-    setStep('done')
+    const quiz = storyQuestion(library, progress, Object.values(tried).flat())
+    setQuestion(quiz)
+    setStep(quiz ? 'listen' : 'done')
     cheer()
     onDone(r.book.story.id)
   }
@@ -251,6 +256,10 @@ export default function Story({ library, progress, path, onWalk, onPick, onBack,
         </div>
       </div>
     )
+  }
+
+  if (step === 'listen' && question) {
+    return <StoryListen tale={tale} question={question} onAnswer={onAnswer} onAlbum={() => setStep('done')} />
   }
 
   // ---------- 讀完：貼紙簿 ----------
@@ -377,6 +386,68 @@ function StoryStage({ clip, run, playing, onTime, onEnd }: { clip: Clip; run: nu
   return (
     <AnimPlayer key={run} clip={clip} playing={playing && !over} t={t}
       onTime={(v) => { setT(v); onTime(v) }} onEnd={() => { setOver(true); onEnd() }} />
+  )
+}
+
+/** 題目跟著這一遍，重聽與重試都用同一組字。 */
+function StoryListen({ tale, question, onAnswer, onAlbum }: {
+  tale: Tale
+  question: NonNullable<ReturnType<typeof storyQuestion>>
+  onAnswer: (story: string, char: string, picked: string) => void
+  onAlbum: () => void
+}) {
+  const { cards, target } = question
+  const [wrong, setWrong] = useState<string[]>([])
+  const [found, setFound] = useState(false)
+  const [ready, setReady] = useState(false)
+  const cancel = useRef<() => void>(() => {})
+  useEffect(() => {
+    cancel.current = sayAll([STORY_FIXED.storyListen, target], RATE, 150)
+    const enable = window.setTimeout(() => setReady(true), lasts(STORY_FIXED.storyListen) + 150 + lasts(target))
+    return () => { clearTimeout(enable); cancel.current() }
+  }, [target])
+  useEffect(() => {
+    if (!ready || found || wrong.length) return
+    const hint = window.setTimeout(() => say(STORY_FIXED.storySkip, RATE), 8000)
+    return () => clearTimeout(hint)
+  }, [ready, found, wrong])
+  useEffect(() => {
+    if (!found) return
+    const timer = window.setTimeout(onAlbum, lasts(STORY_FIXED.storyFound) + 400)
+    return () => clearTimeout(timer)
+  }, [found, onAlbum])
+
+  const pick = (char: string) => {
+    cancel.current()
+    if (!wrong.length) onAnswer(tale.id, target, char)
+    if (char !== target) {
+      boing()
+      setWrong([...wrong, char])
+      cancel.current = sayAll([LINES.feedNotThis(char), target], RATE, 150)
+      return
+    }
+    setFound(true)
+    cheer()
+    say(STORY_FIXED.storyFound, RATE)
+  }
+  return (
+    <div className="story">
+      <SubBar title="📚 故事屋" onBack={onAlbum} backLabel="看貼紙 →" />
+      <div className="story-done story-listen">
+        {found && <Confetti />}
+        <b className="story-done-title" key={found ? 'found' : wrong.length}>
+          <img src={coverSrc(tale, found)} alt="" draggable={false} />
+          {found ? '找到了！' : '聽音找字'}
+        </b>
+        <div className="story-options">
+          {cards.map(char => (
+            <button key={char} className={'story-option' + (wrong.includes(char) ? ' used' : found && char === target ? ' mine' : '')}
+              disabled={!ready || found || wrong.includes(char)} onClick={() => pick(char)}><b>{char}</b></button>
+          ))}
+        </div>
+        <button className="story-btn" disabled={!ready || found} onClick={() => { cancel.current(); say(target, RATE) }}>🔊 再聽一次</button>
+      </div>
+    </div>
   )
 }
 

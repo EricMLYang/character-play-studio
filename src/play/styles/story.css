@@ -117,6 +117,9 @@
 .story-sticker b { min-height: 1.2em; font-family: var(--kai); font-size: clamp(22px, 3.8vh, 32px); line-height: 1.2; }
 @keyframes storyStick { 0% { transform: scale(2.4) rotate(18deg); opacity: 0; } 60% { transform: scale(.9) rotate(-8deg); opacity: 1; } 100% { transform: rotate(-4deg); } }
 .story-done-note { margin: 0; font-size: clamp(16px, 2.6vh, 21px); font-weight: 800; text-align: center; }
+.story-done.story-listen { justify-content: safe center; gap: clamp(18px, 4vh, 36px); }
+.story-listen .story-option { max-width: 26vw; max-height: 26vw; }
+.story-listen .story-option:disabled:not(.mine, .used) { opacity: .7; }
 
 /* 手機直放：字小一點，選項不擠出去 */
 @media (max-width: 700px) {

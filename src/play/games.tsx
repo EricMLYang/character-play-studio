@@ -95,6 +95,7 @@ export const GAMES: Game[] = [
         onBreakfast={() => ctx.go('breakfast')}
         onSticker={(story, beat) => ctx.record({ kind: 'story', char: story, beat })}
         onDone={(story) => ctx.record({ kind: 'story', char: story, done: true })}
+        onAnswer={(story, char, picked) => ctx.record({ kind: 'storyRecall', story, char, picked })}
         onRead={(text, char, ok) => ctx.record({ kind: 'book', char, text, ok })} />
     ),
   },

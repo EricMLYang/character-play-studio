@@ -1,5 +1,6 @@
 import type { CharEntry, Progress } from '../types'
 import { taiwanDay } from '../../shared/domain.mjs'
+import { pickDecoys } from './puzzles'
 import { STORIES, choiceChars, stickersOf, storyChars, type Story } from '../../shared/stories.mjs'
 
 /**
@@ -36,6 +37,30 @@ export function shelfOf(library: CharEntry[], progress: Progress): Book[] {
       stickers: stickersOf(story).map((s) => ({ ...s, got: Boolean(log?.seen?.[s.beat]) })),
     }
   }).reverse()
+}
+
+/** 完讀事件尚未送出，這一遍也要算進去。只考這一遍自己點過的字。 */
+export function storyQuestion(library: CharEntry[], progress: Progress, tried: string[], today = taiwanDay(), random = Math.random) {
+  const finished = Object.values(progress.stories ?? {}).reduce((n, story) => n + story.count, 0)
+  if ((finished + 1) % 3 !== 0) return
+
+  const recent = new Set<string>()
+  const misses = new Set<string>()
+  for (const answer of progress.storyRecall ?? []) {
+    if (taiwanDay(answer.at) === today) recent.add(answer.char)
+    if (answer.char !== answer.picked) misses.add(answer.char)
+  }
+  const known = library.filter(c => !c.hidden && c.zhuyin && progress.watched[c.char]?.count)
+  const candidates = known.filter(c => tried.includes(c.char) && !recent.has(c.char))
+  const weak = candidates.filter(c => misses.has(c.char) || progress.recall?.[c.char]?.wrong)
+  const pool = weak.length ? weak : candidates
+  const target = pool[Math.floor(random() * pool.length)]
+  if (!target) return
+  const others = known.filter(c => c.zhuyin !== target.zhuyin).map(c => c.char)
+  const cards = pickDecoys(target.char, '', others.filter(c => tried.includes(c)), others, 2, random)
+  if (cards.length < 2) return
+  cards.splice(Math.floor(random() * 3), 0, target.char)
+  return { target: target.char, cards }
 }
 
 /** 還有幾張貼紙沒拿到 */

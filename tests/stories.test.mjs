@@ -18,8 +18,9 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const { STORIES, BLANK, STORY_FIXED, STORY_NAMES, coverOf, storyById, isChoice, beatOf, filled, askLead, advances, beatsOf, stickersOf, choiceChars, storyChars, storiesNeeding, storyLines, validStory } = await import('../shared/stories.mjs')
 const { readStory, validBook, charStars } = await import('../shared/domain.mjs')
 const { recordEvent } = await import('../shared/play-events.mjs')
+const { mergeExport } = await import('../shared/progress-export.mjs')
 const { FIXED_LINES } = await import('../shared/voice-lines.mjs')
-const { shelfOf, nextBook, yourTurn, storyToday, opensWith, litIndex, missing } = await import('../src/play/stories.ts')
+const { shelfOf, nextBook, yourTurn, storyToday, opensWith, litIndex, missing, storyQuestion } = await import('../src/play/stories.ts')
 const { todayPath } = await import('../src/play/today.ts')
 const { POSES } = await import('../src/play/poses.ts')
 const { lineOf } = await import('../src/story/scene.ts')
@@ -31,6 +32,35 @@ const known = new Set(library.map((c) => c.char))
 const at = '2026-11-12T02:00:00Z'
 const today = '2026-11-12'
 const watched = (chars, when = at) => Object.fromEntries([...chars].map((c) => [c, { count: 1, last: when }]))
+
+test('故事後每三遍聽一題，只考這次選過的字，排除同音、未看和今天已答的字', () => {
+  const cards = [...'火伙水口山'].map((char, i) => ({ char, zhuyin: ['ㄏㄨㄛˇ', 'ㄏㄨㄛˇ', 'ㄕㄨㄟˇ', 'ㄎㄡˇ', 'ㄕㄢ'][i] }))
+  const progress = { watched: watched('火伙水口'), recall: { 火: { wrong: 2 } } }
+  assert.equal(storyQuestion(cards, progress, ['火'], today), undefined)
+  progress.stories = { cold: { count: 2 } }
+  const q = storyQuestion(cards, progress, ['火', '水'], today)
+  assert.equal(q.target, '火')
+  assert.deepEqual(q.cards.sort(), [...'火水口'].sort())
+  assert.equal(storyQuestion(cards.slice(0, 3), progress, ['火'], today), undefined)
+  progress.storyRecall = [{ char: '火', picked: '水', at }]
+  assert.equal(storyQuestion(cards, progress, ['火'], today), undefined)
+  assert.equal(storyQuestion(cards, progress, ['火'], '2026-11-13').target, '火')
+})
+
+test('故事聽音以第一下獨立記錄，重送只收一次，拒收非本書的目標和未知字', () => {
+  const event = { id: 'story-listen-01', at, story: 'cold', char: '火', picked: '水' }
+  const save = (p, e) => recordEvent(p, 'storyRecall', e, c => known.has(c), today, Date.parse(at))
+  const { progress } = save({ watched: {} }, event)
+  assert.deepEqual(progress.storyRecall, [{ at, story: 'cold', char: '火', picked: '水' }])
+  assert.equal(progress.recall, undefined)
+  assert.equal(save(progress, event).added, false)
+  assert.ok(save(progress, { ...event, char: '爸' }).error)
+  assert.ok(save(progress, { ...event, picked: '?' }).error)
+  const data = { events: [{ ...event, kind: 'storyRecall', seq: 1, picked: '火' }] }
+  const merged = mergeExport({ watched: {} }, data, 0, c => known.has(c), today, Date.parse(at))
+  assert.deepEqual(merged.progress.storyRecall, [{ at, story: 'cold', char: '火', picked: '火' }])
+  assert.equal(mergeExport(merged.progress, data, 1, c => known.has(c)).added, 0)
+})
 
 test('故事裡每一個字都在孩子端的字庫裡：他點任何一個字都有字卡、有音檔', () => {
   for (const story of STORIES) {
