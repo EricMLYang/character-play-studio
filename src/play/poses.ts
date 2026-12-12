@@ -13,6 +13,8 @@ import CUSTOM_HEROES from './custom-heroes.json' with { type: 'json' }
 /** public/hero/<id>/ 底下有哪些姿勢（tests/stage.test.mjs 會跟資料夾對一次，不會寫錯）。
  *  Studio「角色九宮格 → 上傳圖片做新角色」做出來的明星由伺服器寫進 custom-heroes.json，不用手改這裡。 */
 const BUILT_IN: Record<string, string[]> = {
+  boomfrog: ['angry', 'back', 'blow', 'bow', 'cold', 'croak', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'know', 'kick', 'laugh', 'lift', 'listen', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'ready', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sniff', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
+  ironturtle: ['angry', 'back', 'balance', 'blow', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'know', 'kick', 'laugh', 'lift', 'listen', 'lookup', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'ready', 'scared', 'shell', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
   alien: ['beam', 'dizzy', 'happy', 'idle', 'saucer', 'surprised'],
   astronaut: ['dizzy', 'float', 'happy', 'idle', 'salute', 'surprised'],
   // 大腳怪（2026-11-30，主角館的通用詞）：A、B 表跟大家同一套，C 表九格全是他的招牌（tiptoe 踮大腳偷溜、hide 蹲著遮眼「你看不到我」、sole 抬腳看腳底、

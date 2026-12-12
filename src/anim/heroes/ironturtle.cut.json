@@ -1,0 +1,85 @@
+{
+  "name": "鐵甲龜",
+  "look": "鐵甲龜——兩腳站立的橘色小龜，乳黃色肚皮，紅條紋銀頭盔，鉚釘鋼藍龜甲。",
+  "ref": "idle",
+  "refFill": 0.91,
+  "sheets": {
+    "A": {
+      "file": "ironturtle-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "ready",
+        "walk",
+        "shell",
+        "show"
+      ]
+    },
+    "B": {
+      "file": "ironturtle-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "sneak",
+        "flat",
+        "wait",
+        "back",
+        "sleep"
+      ]
+    },
+    "C": {
+      "file": "ironturtle-C.png",
+      "poses": [
+        "lookup",
+        "eat",
+        "balance",
+        "slip",
+        "peek",
+        "smug",
+        "scared",
+        "lift",
+        "dash"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder",
+    "know": "point"
+  },
+  "fallback": {
+    "angry": "ready",
+    "push": "ready",
+    "kick": "ready",
+    "stomp": "ready",
+    "yawn": "surprised",
+    "hungry": "surprised",
+    "sneeze": "surprised",
+    "hot": "surprised",
+    "tired": "dizzy",
+    "cold": "scared",
+    "cry": "scared",
+    "flee": "walk",
+    "wave": "happy",
+    "jump": "happy",
+    "hug": "happy",
+    "pull": "reach",
+    "hold": "reach",
+    "throw": "reach",
+    "duck": "sneak",
+    "bow": "sneak",
+    "giggle": "laugh",
+    "full": "smug",
+    "doze": "sleep",
+    "drool": "idle",
+    "fall": "flat",
+    "blow": "eat",
+    "spicy": "eat",
+    "stinky": "wait",
+    "sour": "wait"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "name": "雷蛙",
+  "look": "雷蛙——藍紫色小樹蛙，金黃閃電眉毛、黃色下巴、橘色臉頰、紅領巾，鼓起金黃色喉囊打雷。",
+  "ref": "idle",
+  "refFill": 0.91,
+  "sheets": {
+    "A": {
+      "file": "boomfrog-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "ready",
+        "walk",
+        "croak",
+        "show"
+      ]
+    },
+    "B": {
+      "file": "boomfrog-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "sneak",
+        "flat",
+        "wait",
+        "back",
+        "sleep"
+      ]
+    },
+    "C": {
+      "file": "boomfrog-C.png",
+      "poses": [
+        "sour",
+        "spicy",
+        "stinky",
+        "scared",
+        "cry",
+        "smug",
+        "blow",
+        "sniff",
+        "fall"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder",
+    "know": "point"
+  },
+  "fallback": {
+    "angry": "ready",
+    "push": "ready",
+    "kick": "ready",
+    "stomp": "ready",
+    "yawn": "surprised",
+    "hungry": "surprised",
+    "sneeze": "surprised",
+    "hot": "surprised",
+    "tired": "dizzy",
+    "cold": "scared",
+    "dash": "walk",
+    "flee": "walk",
+    "wave": "happy",
+    "jump": "happy",
+    "hug": "happy",
+    "pull": "reach",
+    "hold": "reach",
+    "lift": "reach",
+    "throw": "reach",
+    "duck": "sneak",
+    "bow": "sneak",
+    "peek": "sneak",
+    "giggle": "laugh",
+    "full": "smug",
+    "doze": "sleep",
+    "drool": "idle",
+    "slip": "flat",
+    "eat": "sniff"
+  }
+}

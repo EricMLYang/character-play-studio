@@ -1942,6 +1942,78 @@ export const STORIES = [
       { id: 'end', text: '熊貓起來了，不知道大家笑什麼！' },
     ],
   },
+  {
+    id: 'frogwake', title: '雷蛙叫早', hero: 'boomfrog', emoji: '⏰',
+    pages: [
+      { id: 'morning', text: '早上了，熊貓在睡。' },
+      { id: 'call', text: '雷蛙大叫，打雷了！' },
+      { id: 'try', ask: '用＿叫他！', all: true, options: [
+        { char: '球', emoji: '⚽', text: '球跳三下，他也跳三下！' },
+        { char: '蜂', emoji: '🐝', text: '蜂飛到頭上，也睡了！' },
+        { char: '冰', emoji: '🧊', text: '冰冰的！他抱起來睡！' },
+      ] },
+      { id: 'nose', text: '熊貓沒起來，鼻子起來了！' },
+      { id: 'food', ask: '他聞到＿了！', options: [
+        { char: '竹', emoji: '🎋', text: '竹子！熊貓跳起來吃！', ok: true },
+        { char: '茶', emoji: '🍵', text: '是茶！他坐起來喝，再睡！', ok: true },
+        { char: '屁', emoji: '💨', text: '是屁！熊貓跑了，雷蛙也跑了！', ok: true },
+      ] },
+    ],
+  },
+  {
+    id: 'frograin', title: '雷蛙下什麼雨', hero: 'boomfrog', emoji: '🌧️',
+    pages: [
+      { id: 'dry', text: '小花好熱，想喝水。' },
+      { id: 'cloud', text: '雷蛙叫來小雲。' },
+      { id: 'taste', ask: '給雲吃＿的！', options: [
+        { char: '酸', emoji: '🍋', text: '太酸了，雲變好小！' },
+        { char: '辣', emoji: '🌶️', text: '太辣了，下火雨了！' },
+        { char: '苦', emoji: '🥬', text: '好苦！雲哭了，下雨了！', ok: true },
+      ] },
+      { id: 'grow', text: '小花喝了水，變大花了！' },
+      { id: 'gift', ask: '花裡有小＿！', options: [
+        { char: '蛙', emoji: '🐸', text: '小蛙一叫，雷蛙跳上天！', ok: true },
+        { char: '魚', emoji: '🐟', text: '小魚在天上游！', ok: true },
+        { char: '豬', emoji: '🐖', text: '小豬一坐，花變小了！', ok: true },
+      ] },
+    ],
+  },
+  {
+    id: 'shellstar', title: '鐵甲龜接星星', hero: 'ironturtle', emoji: '⭐',
+    pages: [
+      { id: 'sky', text: '星星好高，誰能摸到？' },
+      { id: 'hide', text: '鐵甲龜說，跳到我的甲上！' },
+      { id: 'jump', ask: '小＿來跳！', options: [
+        { char: '象', emoji: '🐘', text: '小象沒飛，鐵甲龜飛了！' },
+        { char: '蛇', emoji: '🐍', text: '小蛇變一個球！' },
+        { char: '兔', emoji: '🐇', text: '小兔跳上去，拍到星星了！', ok: true },
+      ] },
+      { id: 'fall', text: '星星落下來了！' },
+      { id: 'catch', ask: '用＿來接！', options: [
+        { char: '頭', emoji: '🪖', text: '頭上一個星星，眼前三個！', ok: true },
+        { char: '傘', emoji: '☂️', text: '傘一開，星星飛回天上了！', ok: true },
+        { char: '嘴', emoji: '👄', text: '一口吃下去，肚子有光了！', ok: true },
+      ] },
+    ],
+  },
+  {
+    id: 'shellrace', title: '鐵甲龜跑最前面', hero: 'ironturtle', emoji: '🏁',
+    pages: [
+      { id: 'race', text: '豹跑好快，鐵甲龜好慢！' },
+      { id: 'ride', ask: '鐵甲龜腳下有＿！', options: [
+        { char: '瓜', emoji: '🍉', text: '瓜跑了，鐵甲龜在後面跑！' },
+        { char: '蛋', emoji: '🥚', text: '蛋開了，小鳥跑最前面！' },
+        { char: '球', emoji: '⚽', text: '腳一推，球和龜一起飛！', ok: true },
+      ] },
+      { id: 'win', text: '鐵甲龜在最前面！太快了！' },
+      { id: 'stop', text: '誰能拉他？' },
+      { id: 'help', ask: '＿來了！', options: [
+        { char: '蟹', emoji: '🦀', text: '蟹一拉球，龜飛走了！', ok: true },
+        { char: '豹', emoji: '🐆', text: '豹跳上來，一起跑到最前面！', ok: true },
+        { char: '蛙', emoji: '⚡', text: '雷蛙一叫，龜就回頭跑！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
