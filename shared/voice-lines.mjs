@@ -20,6 +20,16 @@ export const LINES = {
 
 /** 跟字無關、每次都一樣的句子 */
 export const FIXED_LINES = {
+  eggStart: '雷蛙撿到一顆會打嗝的蛋！白的左邊，放哪一塊？',
+  eggNext: '小恐龍叫雷蛙媽媽！包的左邊，換你選！',
+  eggPat: '提手旁加白，拍！雷蛙用手拍一拍，蛋裂開了！',
+  eggFear: '豎心旁加白，怕！雷蛙心裡好怕，蛋還追著他跑！',
+  eggHug: '提手旁加包，抱！雷蛙用手抱寶寶，寶寶也抱住了他的臉！',
+  eggRun: '足字旁加包，跑！雷蛙拔腿就跑，寶寶搭便車！',
+  eggAgain: '換一塊，看看會發生什麼事！',
+  eggHatch: '蛋裡是誰？',
+  eggReplay: '再玩一次',
+
   feedHungry: '我肚子好餓喔！',
   feedFull: '我吃飽了！謝謝你！',
   feedRecap: '我吃到了這些字！',

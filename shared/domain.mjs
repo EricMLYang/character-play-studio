@@ -320,3 +320,9 @@ export function publishMedia(entry, file, audioMode, volume, checks) {
     .some((f) => f.tags.some((t) => negativeTags.includes(t)))) entry.needsRedo = false
   return media
 }
+
+/** 自由選部首，只收集看過的戲，不影響認字、找家人或複習。 */
+export function seePartScene(progress, char, at) {
+  if (progress.partScenes?.[char]) return progress
+  return { ...progress, partScenes: { ...progress.partScenes, [char]: at } }
+}

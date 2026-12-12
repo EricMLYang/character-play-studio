@@ -91,7 +91,7 @@ export const GAMES: Game[] = [
     id: 'story', icon: '📚', title: '故事屋', fresh: true,
     subtitle: (p) => { const n = Object.values(p.stories || {}).reduce((sum, s) => sum + Object.keys(s.seen || {}).length, 0); return n ? `${n} 張貼紙` : '你讀的字會演出來' },
     render: (ctx) => (
-      <Story library={ctx.library} progress={ctx.progress} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
+      <Story onScene={char => ctx.record({ kind: 'partScene', char })} library={ctx.library} progress={ctx.progress} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
         onBreakfast={() => ctx.go('breakfast')}
         onSticker={(story, beat) => ctx.record({ kind: 'story', char: story, beat })}
         onDone={(story) => ctx.record({ kind: 'story', char: story, done: true })}
@@ -167,7 +167,7 @@ export const GAMES: Game[] = [
     id: 'roots', icon: '🏠', title: '字的家族', fresh: true,
     subtitle: (p) => { const n = Object.values(p.radicals || {}).reduce((sum, f) => sum + Object.keys(f).length, 0); return n ? `找到 ${n} 個家人` : '部首會變身' },
     render: (ctx) => (
-      <Roots library={ctx.library} progress={ctx.progress} want={ctx.want} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
+      <Roots onScene={char => ctx.record({ kind: 'partScene', char })} library={ctx.library} progress={ctx.progress} want={ctx.want} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
         onFind={(family, char, ok, word) => ctx.record({ kind: 'radical', char, family, ok, ...(word ? { word } : {}) })} />
     ),
   },

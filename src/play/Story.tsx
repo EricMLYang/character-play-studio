@@ -1,3 +1,4 @@
+import PartTale, { PartDoor } from './PartTale'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CharEntry, Progress, StoryAnswer } from '../types'
 import AnimPlayer from '../anim/AnimPlayer'
@@ -36,7 +37,8 @@ const RATE = 0.85
 const lasts = (text: string) => (voiceDuration(text) ?? 0.28 * [...text].length + 0.5) * 1000
 const PUNCT = /[。！？，]/
 
-export default function Story({ library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onAnswer, onRead }: {
+export default function Story({ onScene, library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onAnswer, onRead }: {
+  onScene: (char: string) => void
   library: CharEntry[]
   progress: Progress
   /** 今天的路：讀完一本就給「下一站」按鈕 */
@@ -57,6 +59,7 @@ export default function Story({ library, progress, path, onWalk, onPick, onBack,
   // 只放有戲可以演的故事（文字寫好、場景還沒寫的先不上架）
   const shelf = useMemo(() => shelfOf(library, progress).filter((b) => hasScenes(b.story.id)), [library, progress])
   const suggested = useMemo(() => nextBook(shelf), [shelf])
+  const [egg, setEgg] = useState(false)
   const [reading, setReading] = useState<Reading | null>(null)
   const [at, setAt] = useState(0)
   const [step, setStep] = useState<Step>('cover')
@@ -256,6 +259,8 @@ export default function Story({ library, progress, path, onWalk, onPick, onBack,
       onExit={() => setReview(undefined)} />
   }
 
+  if (egg) return <PartTale progress={progress} onScene={onScene} back={() => setEgg(false)} />
+
   // ---------- 書架 ----------
   if (!reading || !tale || !book) {
     return (
@@ -263,6 +268,7 @@ export default function Story({ library, progress, path, onWalk, onPick, onBack,
         <SubBar title="📚 故事屋" stat={shelf.length ? `${shelf.filter((b) => b.count > 0).length} / ${shelf.length} 本` : undefined} onBack={onBack} />
         {!shelf.length && <p className="story-empty">故事還在路上！</p>}
         <div className="story-shelf">
+          <PartDoor library={library} progress={progress} open={() => { clear(); setEgg(true) }} />
           {shelf.map((b) => (
             <article key={b.story.id} className={'story-book' + (b.open ? '' : ' locked') + (suggested === b ? ' next' : '')}>
               <button className="story-cover" onClick={() => (b.open ? begin(b) : locked(b))} aria-label={b.open ? `讀「${b.story.title}」` : `「${b.story.title}」還沒打開`}>

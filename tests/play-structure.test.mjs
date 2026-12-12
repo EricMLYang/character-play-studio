@@ -95,3 +95,15 @@ test('the viewer flow keeps the writing panel when the demo finishes, and replay
   const again = flow(s, { type: 'replay' })
   assert.deepEqual(again, { ...initialFlow, round: 1 })
 })
+
+test('部首小劇場只收集四種結果，重玩不改第一次時間，也不算答對', () => {
+  const event = { kind: 'partScene', id: 'event-0001', at, char: '拍' }
+  const valid = char => acceptEvent(event.kind, { ...event, char }, () => true, Date.parse(at))
+  assert.equal(valid('白'), false)
+  for (const char of '拍怕跑抱') {
+    assert.equal(valid(char), true)
+    const p = applyEvent({}, { ...event, char })
+    assert.deepEqual(p, { partScenes: { [char]: at } })
+    assert.deepEqual(applyEvent(p, { ...event, char, at: '2026-10-02T10:00:00Z' }), p)
+  }
+})
