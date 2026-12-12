@@ -13,6 +13,24 @@ registerHooks({
 })
 
 const { summarize } = await import('../src/studio/summary.ts')
+const { completeWatch } = await import('../shared/domain.mjs')
+
+test('家長分開看新字、三階段第一下、混淆與晚做，舊字重看不冒充新字', () => {
+  const at = '2026-10-20T03:00:00Z'
+  let p = completeWatch({ watched: { 水: { count: 1, last: '2026-09-01T03:00:00Z' } } }, '水', at)
+  p = completeWatch(completeWatch(p, '火', at), '火', '2026-10-19T03:00:00Z')
+  assert.equal(p.watched.火.first, '2026-10-19T03:00:00Z')
+  const origin = '2026-10-12T03:00:00Z'
+  p.storyRecall = [
+    { char: '火', picked: '水', at: origin },
+    { char: '火', picked: '水', after: 1, origin, at: '2026-10-13T03:00:00Z' },
+    { char: '火', picked: '火', after: 7, origin, at },
+  ]
+  const report = summarize(p, characters, now).reading
+  assert.deepEqual(report.fresh, ['火'])
+  assert.deepEqual(report.stages.map(g => [g.correct, g.total, g.late]), [[0, 1, 0], [0, 1, 0], [1, 1, 1]])
+  assert.deepEqual(report.mixups, [['火 → 水', 2]])
+})
 
 // 2026-10-20 晚上 9 點台灣時間
 const now = new Date('2026-10-20T13:00:00Z')

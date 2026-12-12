@@ -60,9 +60,9 @@ export const WRITE_PER_DAY = 3
 /** 看過的字不到這個數就先不開遊戲那幾站 */
 const ENOUGH = 4
 
-/** 今天第一次看的字：看過、最後一次是今天、次數還很少（重看一次也算） */
+/** 新紀錄以首次觀看日為準，舊紀錄沿用次數推估。 */
 const newToday = (w: Progress['watched'][string] | undefined, today: string) =>
-  Boolean(w) && taiwanDay(w!.last) === today && w!.count <= 2
+  w?.first ? taiwanDay(w.first) === today : !!w && taiwanDay(w.last) === today && w.count <= 2
 
 export function todayPath(library: CharEntry[], progress: Progress, today = taiwanDay()): Stop[] {
   const watched = progress.watched || {}

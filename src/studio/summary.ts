@@ -5,7 +5,8 @@ import { nextPartner, partnerCount } from '../play/partners'
 import { deedsFor } from '../play/stars'
 import { browseCharacters } from '../../shared/selection.mjs'
 import { writeLevel, type WriteLevel } from '../play/wishes'
-import { shelfOf } from '../play/stories'
+import { STORIES, beatOf } from '../../shared/stories.mjs'
+import { freeChoice, shelfOf, type Book } from '../play/stories'
 
 /**
  * 家長看的學習小結：孩子端各個遊戲記下的東西，整理成大人一眼看得懂的幾個數字與清單。
@@ -63,12 +64,63 @@ export type Summary = {
    */
   stories: { title: string; count: number; got: number; total: number; need: string[] }[]
   storyFirstTry: number | null
+  reading: ReturnType<typeof readingReport>
   /**
    * 只差一顆就集滿的字，跟缺的是哪一顆。
    * 家長最用得上的一條：孩子端那隻角色也會講這個，但這裡一次看得到全部，
    * 可以挑一個跟他說「我們去把『田』補完吧」。
    */
   nearly: { char: string; deed: string; where: string | null }[]
+}
+
+/** 台灣日曆日計算，晚回來的題目另外標出，保留實際間隔。 */
+export function readingReport(progress: Progress, shelf: Book[], today: string) {
+  const answers = progress.storyRecall ?? []
+  const mixups = new Map<string, number>()
+  for (const a of answers) {
+    if (a.char === a.picked) continue
+    const pair = a.char + ' → ' + a.picked
+    mixups.set(pair, (mixups.get(pair) ?? 0) + 1)
+  }
+  const stages = ([undefined, 1, 7] as const).map(after => {
+    const group = answers.filter(a => a.after === after)
+    const right = group.filter(a => a.char === a.picked)
+    const late = group.filter(a => a.origin && after &&
+      Date.parse(taiwanDay(a.at)) - Date.parse(taiwanDay(a.origin)) > after * 86400000)
+    return {
+      label: after === 7 ? '一週後' : after ? '隔日' : '讀完當下',
+      total: group.length, correct: right.length, late: late.length,
+      chars: [...new Set(right.map(a => a.char))],
+    }
+  })
+  const revisited = shelf.filter(b => {
+    const log = progress.stories?.[b.story.id]
+    if (!log?.count || !b.stickers.length) return false
+    const last = taiwanDay(log.last)
+    return b.stickers.every(s => s.got && taiwanDay(log.seen[s.beat]) < last)
+  }).map(b => b.story.title)
+  const fresh = Object.entries(progress.watched).filter(([, w]) => {
+    const first = w.first ?? (w.count === 1 ? w.last : undefined)
+    if (!first) return false
+    const age = Date.parse(today) - Date.parse(taiwanDay(first))
+    return age >= 0 && age < 7 * 86400000
+  }).map(([char]) => char)
+  // 檢討當時的前 67 本固定成一組，避免新上架的書改變比較基準。
+  const original = new Set(STORIES.slice(0, 67).map(s => s.id))
+  const pages = shelf.flatMap(b => b.story.pages.filter(freeChoice).map(p => ({
+    original: original.has(b.story.id),
+    seen: p.options.map(o => Boolean(progress.stories?.[b.story.id]?.seen[beatOf(p, o)])),
+  })))
+  const baseline = pages.filter(p => p.original)
+  const branches = pages.flatMap(p => p.seen)
+  return {
+    stages, revisited, fresh, branches: branches.length, explored: branches.filter(Boolean).length,
+    baseline: {
+      pages: baseline.length, full: baseline.filter(p => p.seen.every(Boolean)).length,
+      branches: baseline.flatMap(p => p.seen).length, explored: baseline.flatMap(p => p.seen).filter(Boolean).length,
+    },
+    mixups: [...mixups].sort((a, b) => b[1] - a[1]).slice(0, 5),
+  }
 }
 
 export function summarize(progress: Progress, characters: CharEntry[], now = new Date()): Summary {
@@ -94,6 +146,7 @@ export function summarize(progress: Progress, characters: CharEntry[], now = new
     .filter((line): line is NonNullable<typeof line> => Boolean(line))
   const picked = picks.reduce((n, line) => n + line.count, 0)
   return {
+    reading: readingReport(progress, shelf, today),
     stories: shelf.map((b) => ({ title: b.story.title, count: b.count, got: b.stickers.filter((x) => x.got).length, total: b.stickers.length, need: b.need })),
     storyFirstTry: picked ? picks.reduce((n, line) => n + line.right, 0) / picked : null,
     watched: watched.length,

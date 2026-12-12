@@ -58,10 +58,21 @@ export type StoryLog = { first: string; last: string; count: number; seen: Recor
 /** 主角館一個名字的紀錄 */
 export type NameLog = { first: string; last: string; count: number }
 
+/** after 為原題之後的複習階段，origin 是原題時間。舊版立即題沒有選項。 */
+export type StoryAnswer = {
+  story: string
+  char: string
+  picked: string
+  at: string
+  cards?: string[]
+  after?: 1 | 7
+  origin?: string
+}
+
 export type Progress = {
   /** 檔案格式版本，伺服器載入時自動升級（server/progress.mjs） */
   version?: number
-  watched: Record<string, { count: number; last: string }>
+  watched: Record<string, { count: number; first?: string; last: string }>
   town?: Record<string, Resident>
   /** 魔法鍋變出來過的字 → 第一次發現的時間 */
   lab?: Record<string, string>
@@ -76,7 +87,7 @@ export type Progress = {
   /** 故事屋：哪一本（shared/stories.mjs 的 id）→ 讀完幾遍、看過哪幾種結果 */
   stories?: Record<string, StoryLog>
   /** 故事後聽音找字，每題只留第一下，保留時間供跨日比較。 */
-  storyRecall?: { story: string; char: string; picked: string; at: string }[]
+  storyRecall?: StoryAnswer[]
   /** 主角館：哪一個名字（shared/names.mjs 的 id）→ 第一次與最後一次拼好的時間、拼了幾次 */
   names?: Record<string, NameLog>
   /** 部首家族：哪一家（shared/radicals.mjs 的 id）→ 他自己找到的家人 → 第一次找到的時間 */

@@ -22,6 +22,7 @@ export function choiceChars(story: Story): string[]
 export function storyChars(story: Story): string[]
 export function storiesNeeding(char: string): Story[]
 export const STORY_FIXED: {
+  storyEncore: string; storyAlbum: string; storyReview: string; storyShelf: string
   storyListen: string; storyFound: string; storySkip: string
   storyHello: string; storyChoose: string; storyChooseShort: string; storyAgain: string; storyMore: string; storyDone: string
   storyNewSticker: string; storyUnseen: string; storyAll: string; storyYourTurn: string; storyLocked: string; storyTapChar: string

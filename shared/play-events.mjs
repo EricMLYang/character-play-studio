@@ -37,9 +37,15 @@ export const PLAY_EVENTS = {
     error: '故事聽音找字紀錄不正確',
     valid: (e) => {
       const story = storyById(e.story)
-      return Boolean(story && choiceChars(story).includes(e.char) && typeof e.picked === 'string' && [...e.picked].length === 1)
+      if (!story || !choiceChars(story).includes(e.char) || typeof e.picked !== 'string' || [...e.picked].length !== 1) return false
+      if (e.cards !== undefined && (!Array.isArray(e.cards) || e.cards.length !== 3 || new Set(e.cards).size !== 3 ||
+        !e.cards.includes(e.char) || !e.cards.includes(e.picked))) return false
+      if (e.after === undefined) return e.origin === undefined
+      if (![1, 7].includes(e.after) || typeof e.origin !== 'string' || !e.cards) return false
+      const days = (Date.parse(taiwanDay(e.at)) - Date.parse(taiwanDay(e.origin))) / 86400000
+      return e.after === 1 ? days >= 1 && days < 7 : days >= 7
     },
-    chars: (e) => [e.char, e.picked],
+    chars: (e) => e.cards ?? [e.char, e.picked],
     apply: recordStoryRecall,
   },
   // 主角館：char 是哪一個名字（shared/names.mjs 的 id，不是字，所以不查字庫）；done 是拼完、看完那一段

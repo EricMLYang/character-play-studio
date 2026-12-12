@@ -20,7 +20,7 @@ const { readStory, validBook, charStars } = await import('../shared/domain.mjs')
 const { recordEvent } = await import('../shared/play-events.mjs')
 const { mergeExport } = await import('../shared/progress-export.mjs')
 const { FIXED_LINES } = await import('../shared/voice-lines.mjs')
-const { shelfOf, nextBook, yourTurn, storyToday, opensWith, litIndex, missing, storyQuestion } = await import('../src/play/stories.ts')
+const { shelfOf, nextBook, yourTurn, storyToday, opensWith, litIndex, missing, storyQuestion, dueStoryQuestion, freeChoice } = await import('../src/play/stories.ts')
 const { todayPath } = await import('../src/play/today.ts')
 const { POSES } = await import('../src/play/poses.ts')
 const { lineOf } = await import('../src/story/scene.ts')
@@ -42,9 +42,44 @@ test('故事後每三遍聽一題，只考這次選過的字，排除同音、�
   assert.equal(q.target, '火')
   assert.deepEqual(q.cards.sort(), [...'火水口'].sort())
   assert.equal(storyQuestion(cards.slice(0, 3), progress, ['火'], today), undefined)
-  progress.storyRecall = [{ char: '火', picked: '水', at }]
+  progress.storyRecall = [{ story: 'cold', char: '火', picked: '水', at }]
   assert.equal(storyQuestion(cards, progress, ['火'], today), undefined)
-  assert.equal(storyQuestion(cards, progress, ['火'], '2026-11-13').target, '火')
+  assert.equal(dueStoryQuestion(cards, progress, '2026-11-13').target, '火')
+})
+
+test('隔日和一週從原題按台灣日期起算，晚回來不連考，舊資料也能接續', () => {
+  const origin = '2026-11-12T15:59:59Z'
+  const first = { story: 'cold', char: '火', picked: '水', at: origin }
+  const p = { watched: watched('火山水口日月'), stories: { cold: { count: 2 } }, storyRecall: [first] }
+  assert.equal(dueStoryQuestion(library, p, today), undefined)
+  const next = dueStoryQuestion(library, p, '2026-11-13')
+  assert.equal(next.after, 1)
+  assert.equal(next.origin, origin)
+  assert.equal(dueStoryQuestion(library, p, '2026-11-19').after, 7)
+  const event = { ...first, id: 'review-12345', at: '2026-11-12T16:01:00Z', picked: '火', after: 1, origin, cards: next.cards }
+  const save = e => recordEvent(p, 'storyRecall', e, c => known.has(c), '2026-11-13', Date.parse(e.at))
+  assert.ok(save({ ...event, after: 7 }).error)
+  assert.ok(save({ ...event, cards: ['火', '火', '山'] }).error)
+  const { progress } = save(event)
+  assert.deepEqual(progress.storyRecall[1].cards, next.cards)
+  assert.equal(dueStoryQuestion(library, progress, '2026-11-18'), undefined)
+  assert.equal(storyQuestion(library, progress, ['火'], '2026-11-18'), undefined)
+  assert.equal(dueStoryQuestion(library, progress, '2026-11-19').after, 7)
+  progress.storyRecall.unshift({ ...event, after: 7, at: '2026-11-19T03:00:00Z' })
+  assert.equal(dueStoryQuestion(library, progress, '2026-11-20'), undefined)
+  assert.equal(storyQuestion(library, progress, ['火'], '2026-11-20').target, '火')
+})
+
+test('只讓自由頁換結局，兩本新故事各差一個新字，學過後打開', () => {
+  const books = ['dadnap', 'goatride'].map(storyById)
+  const seen = watched('吃跑笑叫跳快慢高爬丟', '2026-11-01T04:00:00Z')
+  for (const [i, story] of books.entries()) {
+    const char = '睡飛'[i]
+    assert.deepEqual(story.pages.filter(freeChoice).map(p => p.id), [i ? 'show' : 'turn'])
+    assert.deepEqual(shelfOf(library, { watched: seen }).find(b => b.story === story).need, [char])
+    assert.ok(shelfOf(library, { watched: { ...seen, ...watched(char) } }).find(b => b.story === story).open)
+  }
+  assert.equal(storyById('cold').pages.some(freeChoice), false)
 })
 
 test('故事聽音以第一下獨立記錄，重送只收一次，拒收非本書的目標和未知字', () => {

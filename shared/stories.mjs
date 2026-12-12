@@ -2014,6 +2014,42 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    id: 'dadnap', title: '雷蛙叫爸爸起來', hero: 'boomfrog', emoji: '💤',
+    pages: [
+      { id: 'nap', text: '太陽起來了，爸爸沒起來。' },
+      { id: 'call', text: '雷蛙一叫，爸爸跳起來！' },
+      { id: 'trick', ask: '爸爸一面睡，一面＿！', all: true, options: [
+        { char: '吃', emoji: '🥟', text: '爸爸吃一個餃子，再睡！' },
+        { char: '跑', emoji: '👟', text: '爸爸跑了，夢也跑了！' },
+        { char: '笑', emoji: '😂', text: '爸爸一笑，雷蛙也笑了！' },
+      ] },
+      { id: 'tired', text: '雷蛙好累，爸爸起來了！' },
+      { id: 'turn', ask: '雷蛙也想＿！', options: [
+        { char: '睡', emoji: '💤', text: '雷蛙睡了，夢裡在打雷！', ok: true },
+        { char: '叫', emoji: '⚡', text: '雷蛙一叫，爸爸飛上天！', ok: true },
+        { char: '跳', emoji: '🐸', text: '雷蛙跳到爸爸頭上睡！', ok: true },
+      ] },
+    ],
+  },
+  {
+    id: 'goatride', title: '山羊爬上鐵甲龜', hero: 'climbgoat', emoji: '🐢',
+    pages: [
+      { id: 'hill', text: '山羊想爬小山。' },
+      { id: 'up', text: '小山有頭！是鐵甲龜！' },
+      { id: 'ride', ask: '鐵甲龜，好＿！', all: true, options: [
+        { char: '快', emoji: '💨', text: '太快了，山羊在後面！' },
+        { char: '慢', emoji: '🐌', text: '好慢，蟲都爬到前面了！' },
+        { char: '高', emoji: '☁️', text: '好高，山羊頭上有雲！' },
+      ] },
+      { id: 'ready', text: '山羊說，我也會！' },
+      { id: 'show', ask: '山羊會＿！', options: [
+        { char: '飛', emoji: '🚀', text: '山羊飛上天，鐵甲龜也飛了！', ok: true },
+        { char: '爬', emoji: '🐐', text: '山羊爬上去，頭下腳上！', ok: true },
+        { char: '丟', emoji: '⚽', text: '山羊丟球，球把山羊打飛了！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
@@ -2066,6 +2102,10 @@ export const storiesNeeding = (char) => STORIES.filter((s) => choiceChars(s).inc
  * 畫面上要他讀的只有故事本身；這幾句是旁邊帶路的人講的話，不受「只用字庫的字」限制。
  */
 export const STORY_FIXED = {
+  storyEncore: '想換個結局嗎？按彩虹，再選一個字！',
+  storyAlbum: '按箭頭回到貼紙簿。',
+  storyReview: '還記得嗎？聽一聽，找出這個字！',
+  storyShelf: '按箭頭就可以去選故事！',
   storyListen: '聽一聽，找出這個字！',
   storyFound: '找到了！',
   storySkip: '想跳過就按箭頭，看貼紙！',

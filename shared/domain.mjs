@@ -27,9 +27,13 @@ export const publishedMedia = (entry) => (entry.media || []).filter(isPublished)
 
 export function completeWatch(progress, char, at = new Date().toISOString()) {
   const previous = progress.watched?.[char]
+  // 舊紀錄只看過一次時，最後一次就是第一次。看過多次則保留未知。
+  const earliest = previous?.first ?? (previous?.count === 1 ? previous.last : undefined)
+  let first = previous ? earliest : at
+  if (first && Date.parse(at) < Date.parse(first)) first = at
   return {
     ...progress,
-    watched: { ...progress.watched, [char]: { count: (previous?.count || 0) + 1,
+    watched: { ...progress.watched, [char]: { count: (previous?.count || 0) + 1, ...(first ? { first } : {}),
       last: previous?.last && Date.parse(previous.last) > Date.parse(at) ? previous.last : at } },
   }
 }
@@ -169,8 +173,9 @@ export function spellName(progress, id, at = new Date().toISOString()) {
 }
 
 /** 剛讀完的辨識另記，避免影響隔幾天再考的排程。 */
-export function recordStoryRecall(progress, { story, char, picked, at }) {
-  return { ...progress, storyRecall: [...(progress.storyRecall ?? []), { story, char, picked, at }] }
+export function recordStoryRecall(progress, { story, char, picked, at, cards, after, origin }) {
+  const answer = { story, char, picked, at, ...(cards && { cards }), ...(after && { after, origin }) }
+  return { ...progress, storyRecall: [...(progress.storyRecall ?? []), answer] }
 }
 
 /** 指讀小書：text 是整句（含標點），char 是他要指出來的那個字（要在句子裡），ok 是第一下就指對 */

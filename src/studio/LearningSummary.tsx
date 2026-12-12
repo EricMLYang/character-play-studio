@@ -16,8 +16,7 @@ export default function LearningSummary({ progress, characters, onPick }: {
   onPick: (char: string) => void
 }) {
   const s = summarize(progress, characters)
-  const answers = progress.storyRecall ?? []
-  const misses = answers.filter(a => a.char !== a.picked)
+  const { reading } = s
   /** 魔法筆預覽（SpellGallery）開著沒 */
   const [gallery, setGallery] = useState(false)
   // 孩子端首頁的「今天的路」：家長看得到他走到哪一站，才接得上話
@@ -92,11 +91,29 @@ export default function LearningSummary({ progress, characters, onPick }: {
             每一種結果一張貼紙，好笑的那幾種也算，所以他會回頭把每個字都選一遍。讀完過的故事再讀，會換他先讀、讀好了才演。
             {s.storyFirstTry !== null && <> 故事選字首次通過率 <b>{Math.round(s.storyFirstTry * 100)}%</b>，含每個都要選與自由結局。</>}
           </p>
-          {answers.length > 0 && <p>
-            讀完聽音找字，第一下找對 <b>{answers.length - misses.length}／{answers.length}</b> 題。
-            {misses.length > 0 && <> 最近聽到的字 → 點到的字　{misses.slice().sort((a, b) => b.at.localeCompare(a.at))
-              .slice(0, 5).map(a => a.char + ' → ' + a.picked).join('、')}</>}
+          <h4>聽音找字</h4>
+          <p className="st-dim">每題只計第一次點選。隔日和一週從讀完當天起算，晚做的題目也列入該組。</p>
+          <div className="st-tiles">
+            {reading.stages.map(stage => (
+              <div className="st-tile" key={stage.label}>
+                <span className="st-tile-label">{stage.label}</span>
+                <b className="st-tile-value">{stage.total ? stage.correct + '／' + stage.total : '尚無作答'}</b>
+                <small className="st-tile-note">{stage.total > 0 && '首次找對 ' + stage.chars.length + ' 個字'}
+                  {stage.late > 0 && '，含延後作答 ' + stage.late + ' 題'}</small>
+              </div>
+            ))}
+          </div>
+          {reading.stages.map(stage => stage.chars.length > 0 && (
+            <p key={stage.label}>{stage.label}找對過　{stage.chars.join('、')}</p>
+          ))}
+          {reading.mixups.length > 0 && <p>常混淆（聽到 → 點到）　{reading.mixups.map(([pair, n]) => pair + '（' + n + ' 次）').join('、')}</p>}
+          <p>近七天首次看過 <b>{reading.fresh.length}</b> 字　{reading.fresh.join('、')}</p>
+          <p>自由結局已選過 <b>{reading.explored}／{reading.branches}</b> 種　集滿後跨日回訪 <b>{reading.revisited.length}</b> 本</p>
+          {reading.baseline.pages === 30 && <p className="st-dim">
+            12/11 的 30 個自由選字頁，已探索 {reading.baseline.explored}／{reading.baseline.branches} 種（原有 44），
+            全部選過 {reading.baseline.full}／30 頁（原有 4）。
           </p>}
+          {reading.revisited.length > 0 && <details><summary>看回訪書名</summary><p>{reading.revisited.join('、')}</p></details>}
           <ul className="st-story-list">
             {s.stories.map((b) => (
               <li key={b.title}>
