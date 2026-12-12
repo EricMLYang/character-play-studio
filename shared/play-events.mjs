@@ -1,3 +1,4 @@
+import { PART_CHARS } from './part-tales.mjs'
 import { seePartScene, taiwanDay, completeWatch, addTrace, discover, fuseWord, validStrokes, saveWord, validWord, recall, validPuzzle, solvePuzzle, validRadical, findFamily, validBook, readBook, readStory, recordStoryRecall, spellName } from './domain.mjs'
 import { choiceChars, storyById, validStory } from './stories.mjs'
 import { validName } from './names.mjs'
@@ -14,7 +15,7 @@ import { COMBOS } from './spells.mjs'
  * - apply：(progress, event) → 新的 progress，不能改到傳進來的物件
  */
 export const PLAY_EVENTS = {
-  partScene: { error: '部首小劇場紀錄不正確', valid: (e) => ['拍', '怕', '抱', '跑'].includes(e.char),
+  partScene: { error: '部首小劇場紀錄不正確', valid: (e) => PART_CHARS.includes(e.char),
     apply: (p, e) => seePartScene(p, e.char, e.at) },
   watch: { error: '觀看紀錄不正確', apply: (p, e) => completeWatch(p, e.char, e.at) },
   // blind＝遮起來憑記憶寫的（沒有這個欄位就是照著描）

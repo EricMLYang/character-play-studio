@@ -51,7 +51,7 @@ export default function Roots({ onScene, library, progress, want, path, onWalk, 
 }) {
   const families = useMemo(() => familiesIn(library), [library])
   // want 可以是「字」（今天的路：開它的部首家）或「家族id:字」（字卡上點的那一家）
-  const [egg, setEgg] = useState(false)
+  const [film, setFilm] = useState<number>()
   const [wantFamily, wantChar] = want?.includes(':') ? want.split(':') : [undefined, want]
   const [screen, setScreen] = useState<Screen>(() => {
     const family = wantFamily ? families.find((f) => f.id === wantFamily) : wantChar ? familyFor(wantChar, families) : undefined
@@ -64,13 +64,13 @@ export default function Roots({ onScene, library, progress, want, path, onWalk, 
   /** 做完牠的家這一站：大合照、蓋字做完的畫面都多一顆「下一站」 */
   const next = stopDone && nextStop ? { label: `下一站：${nextStop.icon} ${nextStop.title} →`, say: nextStop.say, go: () => { stopSpeech(); onWalk(nextStop.go) } } : undefined
 
-  if (egg) return <PartTale progress={progress} onScene={onScene} back={() => setEgg(false)} />
+  if (film !== undefined) return <PartTale index={film} progress={progress} onScene={onScene} back={() => setFilm(undefined)} />
 
   return (
     <div className="roots">
       <SubBar title="🏠 字的家族" stat={`找到 ${total} 個家人`}
         onBack={screen.kind === 'hall' ? onBack : toHall} backLabel={screen.kind === 'hall' ? '← 回首頁' : '← 回字的家族'} />
-      {screen.kind === 'hall' && <PartDoor library={library} progress={progress} open={() => setEgg(true)} />}
+      {screen.kind === 'hall' && <PartDoor library={library} progress={progress} open={setFilm} />}
       {screen.kind === 'hall' && <Hall families={families} progress={progress} hue={hue} onOpen={(family) => setScreen({ kind: 'story', family })} />}
       {screen.kind === 'story' && (
         <Story key={screen.family.id} family={screen.family} lead={wantChar} progress={progress} hue={hue(screen.family)}

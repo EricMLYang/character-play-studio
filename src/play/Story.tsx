@@ -59,7 +59,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
   // 只放有戲可以演的故事（文字寫好、場景還沒寫的先不上架）
   const shelf = useMemo(() => shelfOf(library, progress).filter((b) => hasScenes(b.story.id)), [library, progress])
   const suggested = useMemo(() => nextBook(shelf), [shelf])
-  const [egg, setEgg] = useState(false)
+  const [film, setFilm] = useState<number>()
   const [reading, setReading] = useState<Reading | null>(null)
   const [at, setAt] = useState(0)
   const [step, setStep] = useState<Step>('cover')
@@ -259,7 +259,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
       onExit={() => setReview(undefined)} />
   }
 
-  if (egg) return <PartTale progress={progress} onScene={onScene} back={() => setEgg(false)} />
+  if (film !== undefined) return <PartTale index={film} progress={progress} onScene={onScene} back={() => setFilm(undefined)} />
 
   // ---------- 書架 ----------
   if (!reading || !tale || !book) {
@@ -268,7 +268,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
         <SubBar title="📚 故事屋" stat={shelf.length ? `${shelf.filter((b) => b.count > 0).length} / ${shelf.length} 本` : undefined} onBack={onBack} />
         {!shelf.length && <p className="story-empty">故事還在路上！</p>}
         <div className="story-shelf">
-          <PartDoor library={library} progress={progress} open={() => { clear(); setEgg(true) }} />
+          <PartDoor library={library} progress={progress} open={index => { clear(); setFilm(index) }} />
           {shelf.map((b) => (
             <article key={b.story.id} className={'story-book' + (b.open ? '' : ' locked') + (suggested === b ? ' next' : '')}>
               <button className="story-cover" onClick={() => (b.open ? begin(b) : locked(b))} aria-label={b.open ? `讀「${b.story.title}」` : `「${b.story.title}」還沒打開`}>

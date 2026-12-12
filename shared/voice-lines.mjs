@@ -28,7 +28,7 @@ export const FIXED_LINES = {
   eggRun: '足字旁加包，跑！雷蛙拔腿就跑，寶寶搭便車！',
   eggAgain: '再點同一隻，牠還會搗蛋喔！',
   eggHatch: '蛋裡是誰？',
-  eggGuide: '按住小怪獸，看看雷蛙怎麼了！拖到空格，或點一下！',
+  eggGuide: '按住小怪獸，看看會發生什麼事！拖到空格，或點一下！',
   eggPatMore: '拍！用手再拍一下，蛋噗的一聲，把雷蛙噴上天！',
   eggFearMore: '怕！雷蛙心裡怕怕的，嚇得放了一個超大的屁！',
   eggRunMore: '跑！兩隻腳跑太快，臭襪子飛到寶寶頭上啦！',

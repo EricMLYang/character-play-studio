@@ -1,3 +1,4 @@
+import { PART_LINES } from '../shared/part-tales.mjs'
 // 唸字音檔：孩子端會唸的每一句（字、語詞、小故事、小鎮自我介紹、動畫劇本的 cue）
 // 預先用這台 Mac 的 `say` 做成 m4a，放在 public/voice/，前端照 index.json 播音檔。
 // 好處：唸字時機是固定的（可以用音檔長度驗證）、手機上也出聲、每台裝置聲音一樣。
@@ -99,7 +100,7 @@ export function syncVoice({ texts, onProgress } = {}) {
     fs.mkdirSync(VOICE, { recursive: true })
     const full = !texts
     const wanted = full ? voiceTexts(loadCharacters(), [
-      ...clipSayTexts(), ...Object.values(FIXED_LINES), ...PARTNER_SERVES, ...radicalLines(), ...bookLines(), ...soundLines(),
+      ...clipSayTexts(), ...Object.values(FIXED_LINES), ...PART_LINES, ...PARTNER_SERVES, ...radicalLines(), ...bookLines(), ...soundLines(),
       ...spellLines(), ...storyLines(), ...nameLines(), ...zhuyinLines(), ...breakfastLines(),
       ...Object.values(SUN_SPELL_LINES), ...Object.values(TOWN_ACTIVITY_LINES),
     ]) : [...new Set(texts.filter(Boolean))]

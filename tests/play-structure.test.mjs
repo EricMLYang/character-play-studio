@@ -1,5 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+import { PART_CHARS, PART_FILMS, PART_LINES, PART_HINTS } from '../shared/part-tales.mjs'
 import { registerHooks } from 'node:module'
 
 // 前端模組用不帶副檔名的相對路徑（給 Vite 用），Node 找不到時補上 .ts 再試
@@ -96,14 +98,49 @@ test('the viewer flow keeps the writing panel when the demo finishes, and replay
   assert.deepEqual(again, { ...initialFlow, round: 1 })
 })
 
-test('部首小劇場只收集四種結果，重玩不改第一次時間，也不算答對', () => {
+test('部首小劇場只收集演過的字，重玩不改第一次時間，也不算答對', () => {
   const event = { kind: 'partScene', id: 'event-0001', at, char: '拍' }
   const valid = char => acceptEvent(event.kind, { ...event, char }, () => true, Date.parse(at))
   assert.equal(valid('白'), false)
-  for (const char of '拍怕跑抱') {
+  for (const char of PART_CHARS) {
     assert.equal(valid(char), true)
     const p = applyEvent({}, { ...event, char })
     assert.deepEqual(p, { partScenes: { [char]: at } })
     assert.deepEqual(applyEvent(p, { ...event, char, at: '2026-10-02T10:00:00Z' }), p)
+  }
+})
+
+test('部首短劇每幕兩種不同部首，保留相同筆數的右半邊，台詞與彩蛋都有動畫', async () => {
+  const { partMovie } = await import('../src/play/partMovies.ts')
+  assert.equal(new Set(PART_CHARS).size, PART_CHARS.length, '一個字只收一顆星')
+  for (const film of PART_FILMS) {
+    assert.equal(film.acts.length, 2)
+    for (const act of film.acts) {
+      const counts = new Set()
+      assert.equal(new Set(act.options.map(o => o.part)).size, 2)
+      for (const o of act.options) {
+        const strokes = JSON.parse(readFileSync(new URL('../public/strokes/' + o.char + '.json', import.meta.url)))
+        assert.ok(strokes.radStrokes.length > 0)
+        counts.add(strokes.strokes.length - strokes.radStrokes.length)
+        assert.ok(PART_HINTS[o.part])
+        for (const line of [o.line, o.extra]) assert.ok(line.includes(o.char) && PART_LINES.includes(line))
+        const clips = [false, true].map(again => partMovie(film.hero, act.base, o.char, again))
+        assert.notDeepEqual(clips[0], clips[1])
+        for (const clip of clips) {
+          assert.ok(clip.moves.length && clip.cues.length, o.char)
+          const ids = new Set(clip.actors.map(a => a.id))
+          for (const move of clip.moves) {
+            assert.ok(ids.has(move.actor), move.actor)
+            assert.ok(move.at + (move.dur ?? 0) <= clip.duration)
+          }
+          for (const { emoji } of [...clip.actors, ...clip.moves]) {
+            if (!emoji || !/^(prop|hero):/.test(emoji)) continue
+            const file = emoji.replace('hero:', 'hero/').replace('prop:', 'props/')
+            assert.ok(existsSync(new URL('../public/' + file + '.png', import.meta.url)), file)
+          }
+        }
+      }
+      assert.equal(counts.size, 1, act.base)
+    }
   }
 })
