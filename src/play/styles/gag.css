@@ -107,11 +107,31 @@
 }
 /* 手機直放分兩排，保留手指可點的大小。 */
 @media (max-width:700px) and (min-height:740px) {
-  .gag-shortcuts { display:grid; grid-template-columns:repeat(5,1fr); gap:7px 12px; padding:9px 18px 13px; }
+  .gag-shortcuts { display:grid; grid-auto-flow:column; grid-template-rows:repeat(2,auto); grid-auto-columns:max-content; gap:7px 12px; padding:9px 18px 13px; }
   .gag-shortcuts button:not(:first-child) { width:clamp(44px,13vw,62px); }
   .home:has(.gag-shortcuts) .path-made { bottom:calc(172px + env(safe-area-inset-bottom)); }
 }
-@media (min-width:701px) and (min-height:640px) and (orientation:landscape) {
-  .gag-cover { height:clamp(85px,calc(33vh - 144px),222px); }
-  .gag-grid { gap:14px; }
+
+/* 選字頁二十張封面，平板橫放五欄、直放四欄。 */
+.gag-lab .gag-grid { gap:14px 10px; }
+.gag-grid .gag-card { padding:6px; gap:2px; border-radius:19px; font-size:clamp(15px,1.6vw,20px); }
+.gag-grid .gag-cover { height:clamp(77px,10vh,116px); }
+.gag-grid .gag-cover b { font-size:clamp(46px,6vw,76px); }
+@media (min-width:701px) and (min-height:501px) {
+  .gag-lab .gag-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .gag-grid .gag-cover { height:clamp(80px,calc(20vh - 103px),155px); }
+}
+@media (min-width:940px) {
+  .gag-lab .gag-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .gag-grid .gag-cover { height:clamp(75px,calc(25vh - 119px),155px); }
+}
+@media (min-width:701px) and (min-height:740px) {
+  .gag-shortcuts { display:grid; grid-auto-flow:column; grid-template-rows:repeat(2,auto); grid-auto-columns:max-content; gap:7px 10px; }
+  .gag-shortcuts button:first-child { grid-row:span 2; width:72px; padding:0; }
+  .gag-shortcuts b { display:block; font-size:17px; }
+  .gag-shortcuts button:not(:first-child) { width:clamp(44px,4.3vw,62px); font-size:clamp(27px,3vw,37px); }
+  .home:has(.gag-shortcuts) .path-made { bottom:calc(173px + env(safe-area-inset-bottom)); }
+}
+@media (min-width:891px) and (min-height:740px) {
+  .home:has(.gag-shortcuts) .path-made { bottom:3%; }
 }

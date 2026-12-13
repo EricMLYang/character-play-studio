@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { GAGS, GAG_LINES } from '../shared/gags.mjs'
 import { acceptEvent, recordEvent } from '../shared/play-events.mjs'
@@ -6,8 +7,8 @@ import { release } from '../src/play/gag/gesture.ts'
 
 const drag = (x, distance = 0) => ({ id:1, start:{x:120,y:100}, pos:{x,y:260}, since:0, distance })
 
-test('九個實驗各有三種手勢結果、圖示與語音', () => {
-  assert.equal(new Set(GAGS.map(g => g.char)).size, 9)
+test('二十個實驗各有三種手勢結果、圖示與語音', () => {
+  assert.equal(new Set(GAGS.map(g => g.char)).size, 20)
   for (const g of GAGS) {
     for (const lines of [g.results, g.hints, g.icons]) assert.equal(new Set(lines).size, 3)
     for (const line of [g.guide,...g.results,...g.hints]) assert.ok(GAG_LINES.includes(line))
@@ -23,6 +24,19 @@ test('九個實驗各有三種手勢結果、圖示與語音', () => {
   }
   for (const mode of ['cloud','plant','stretch','rub']) assert.equal(release(mode,drag(120),0,0),0)
   assert.deepEqual([1,2,3,4,5].map(n => release('tap',drag(120),n,0)),[1,1,2,2,3])
+})
+
+test('研究所的字都能描，拖動和拉伸的部件有實際筆畫', () => {
+  const {characters} = JSON.parse(readFileSync(new URL('../data/characters.json', import.meta.url)))
+  for (const g of GAGS) {
+    assert.ok(characters.some(c => c.char === g.char), g.char)
+    const data = JSON.parse(readFileSync(new URL('../public/strokes/'+g.char+'.json', import.meta.url)))
+    assert.ok(data.strokes.length > 0, g.char)
+    if (['cloud','stretch'].includes(g.mode)) {
+      assert.ok(data.radStrokes?.length && data.radStrokes.length < data.strokes.length, g.char)
+      assert.ok(data.radStrokes.every(i => data.strokes[i]), g.char)
+    }
+  }
 })
 
 test('打開不送收藏，跨台灣午夜、離線補送與重送都不影響認字', () => {

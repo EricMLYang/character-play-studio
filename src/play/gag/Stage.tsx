@@ -1,10 +1,8 @@
 import { useEffect, useId, useState } from 'react'
 import type { Experiment } from '../../../shared/gags.mjs'
 import { achoo, boing, bonk, crack, drum, hic, plop, poof, rumble, slide, splash, toot, whoosh } from '../../lib/sfx'
-import { Baby, Thunder } from '../EggStage'
-import { eggPose } from '../eggMotion'
-import { Mouse } from '../bonus/shows/cake'
-import { Pig } from '../bonus/Pig'
+import { Actor } from './Actor'
+import { sketches } from './Sketches'
 import { loadChar } from '../Strokes'
 import type { StrokeData } from '../building'
 import { clamp, tier, type Mode, type Touch } from './gesture'
@@ -16,6 +14,7 @@ const palette = {
   stretch:['#4aaac9','#e4fcf6'],plant:['#59cbb0','#eaffac'],rub:['#5396d8','#d7ffff'],
 }
 export function sound({char,mode}: Experiment, result: number) {
+  if (sketches[char]) return sketches[char].sounds[result-1]()
   if (char==='問') return [hic,slide,toot][result-1]()
   if (char==='蛋') return [plop,crack,boing][result-1]()
   if (char==='雪') return [plop,bonk,whoosh][result-1]()
@@ -24,21 +23,11 @@ export function sound({char,mode}: Experiment, result: number) {
   sounds[mode][result-1]()
 }
 
-function Actor({name,t,energy=0}: {name:'mouse'|'pig'|'frog'|'rex'; t:number; energy?:number}) {
-  const age = energy ? .42 * energy : 10
-  if (name==='mouse') return <Mouse t={t} crawl={0} run={0} nibble={energy} contact={0}/>
-  if (name==='pig') return <Pig t={t} char="" tapAge={10} hits={0} acting={{gasp:energy>.5,look:-4,stride:0,lift:energy}}/>
-  return <g stroke={ink} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
-    {name==='rex' ? <g transform={`scale(${1.17+energy*.16} 1.17)`}><Baby t={t} join={0}/></g> :
-      <Thunder t={t} p={{...eggPose('',false,0),x:0,y:0,leap:energy,tilt:sin(t*6)*4}} fear={age < 1}/>}
-  </g>
-}
-
 export function Cover({game:{mode,char}}: {game:Experiment}) {
-  const prop = char==='問'?'🚪':char==='蛋'?'🥚':char==='雪'?'⛄':null
+  const prop = sketches[char]?.icon ?? (char==='問'?'🚪':char==='蛋'?'🥚':char==='雪'?'⛄':null)
   return <svg viewBox="-135 -145 270 270" aria-hidden="true">
     {mode==='plant' ? <g transform="translate(0 91) scale(.9)"><Tree t={0} banana/></g> :
-      <Actor name={char==='問'?'mouse':char==='蛋'?'rex':char==='雪'?'pig':mode==='tap'?'pig':mode==='cloud'?'frog':mode==='stretch'?'mouse':'rex'} t={1.3}/>}
+      <Actor name={sketches[char]?.actor ?? (char==='問'?'mouse':char==='蛋'?'rex':char==='雪'?'pig':mode==='tap'?'pig':mode==='cloud'?'frog':mode==='stretch'?'mouse':'rex')} t={1.3}/>}
     {char==='冰' && <rect x="-103" y="-101" width="206" height="208" rx="32" stroke="#4c9ded" fill="#90e8ff66" strokeWidth="9"/>}
     <text x="46" y="-53" fontSize="76">{prop ?? ({hold:'💨',tap:'🍿',cloud:'⚡',stretch:'📣',plant:'🐵',rub:'❄️'})[mode]}</text>
   </svg>
@@ -54,7 +43,15 @@ function Tree({ t,banana }: { t:number;banana:boolean }) {
   </g>
 }
 
-type Props = { game:Experiment; t:number; age:number; f:number; touch?:Touch; n:number; result:number }
+export type Props = { game:Experiment; t:number; age:number; f:number; touch?:Touch; n:number; result:number }
+
+// 把部件中心移到指尖，雷的雨字頭則固定在角色上方。
+const dragTransform:Record<string,string>={
+  吃:'translate(65 0) scale(.24 -.24) translate(-512 -385)',
+  聞:'translate(0 -20) scale(.185 -.185) translate(-512 -385)',
+  問:'translate(0 -32) scale(.29 -.29) translate(-512 -385)',
+  雷:'translate(0 36) scale(.17 -.17) translate(-512 -385)',
+}
 
 function Glyph({game, t, touch, result, f, n}:Props) {
   const {mode,char}=game
@@ -68,14 +65,14 @@ function Glyph({game, t, touch, result, f, n}:Props) {
   },[letter])
   const dragging = touch && (mode==='cloud' || mode==='plant') && touch.start.x < 310
   const dx = dragging ? touch.pos.x-152 : 0
-  const dy = dragging ? (char==='問'?Math.max(60,Math.min(325,touch.pos.y)):mode==='cloud'?92:touch.pos.y)-181 : 0
+  const dy = dragging ? (mode==='cloud' && char!=='雷'?Math.max(60,Math.min(325,touch.pos.y)):mode==='cloud'?92:touch.pos.y)-181 : 0
   return <>
     <rect x="31" y="67" width="242" height="242" rx="33" fill="#53367966"/>
     <rect x="31" y="59" width="242" height="242" rx="33" fill="#fffcef" stroke="white" strokeWidth="7"/>
     <path d="M36 180H268 M152 65V295" stroke="#e6cfb5" strokeDasharray="7 7" strokeWidth="2"/>
     <g transform="translate(152 181)">
       {data ? data.strokes.map((d,i)=>{
-        const part = data.radStrokes?.includes(i) ?? true
+        const part = char==='哭' ? i<6 : data.radStrokes?.includes(i) ?? true
         const k = mode==='stretch' && part ? 1+2*f : 1
         return <g key={i} transform={`translate(${mode==='stretch' && part ? f*169 : 0} 0) scale(${k} 1)`}>
           <path transform="scale(.204 -.204) translate(-512 -385)" d={d} fill={part ? mode==='tap'?'#e34024':'#066b92':ink}
@@ -85,7 +82,7 @@ function Glyph({game, t, touch, result, f, n}:Props) {
     </g>
     {dragging && <g transform={`translate(${152+dx} ${181+dy})`}>
       {mode==='plant' ? <text y="42" textAnchor="middle" fontSize="130" fill="#256943" stroke="white" strokeWidth="4" paintOrder="stroke">木</text> :
-        data?.radStrokes?.map(i=><path key={i} d={data.strokes[i]} transform={char==='問'?'translate(0 -32) scale(.29 -.29) translate(-512 -385)':'translate(0 36) scale(.17 -.17) translate(-512 -385)'}
+        data?.radStrokes?.map(i=><path key={i} d={data.strokes[i]} transform={dragTransform[char]}
           stroke="white" strokeWidth="32" paintOrder="stroke" fill="#185098"/>)}
     </g>}
     {mode!=='cloud' && [0,1,2].map(i=><rect key={i} x={42+i*76} y="338" width="66" height="25" rx="12"
@@ -96,6 +93,8 @@ function Glyph({game, t, touch, result, f, n}:Props) {
 }
 
 function Experiment(props: Props) {
+  const Scene = sketches[props.game.char]?.scene
+  if (Scene) return <Scene {...props}/>
   if (props.game.char==='問') return <Doors {...props}/>
   if (props.game.char==='蛋') return <Hatch {...props}/>
   if (props.game.char==='雪') return <Snow {...props}/>
@@ -201,7 +200,7 @@ function Experiment(props: Props) {
 
 export function Stage(props:Props) {
   const id=useId()
-  const colors=props.game.char==='蛋'?['#ffb83e','#fff5bb']:props.game.char==='問'?['#45a398','#d8f8cf']:palette[props.game.mode]
+  const colors=sketches[props.game.char]?.colors ?? (props.game.char==='蛋'?['#ffb83e','#fff5bb']:props.game.char==='問'?['#45a398','#d8f8cf']:palette[props.game.mode])
   return <svg className="bonus-film" viewBox="0 0 800 420" aria-hidden>
     <defs><linearGradient id={id} x2="0" y2="1"><stop stopColor={colors[0]}/><stop offset="1" stopColor={colors[1]}/></linearGradient></defs>
     <rect width="800" height="420" fill={`url(#${id})`}/>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useLayoutEffect, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { GAGS, GAG_LINES, GAG_WELCOME, type Experiment } from '../../shared/gags.mjs'
 import { preloadVoice, say, stopSpeech } from '../lib/audio'
 import { boing, tap, twinkle } from '../lib/sfx'
@@ -19,6 +19,12 @@ export default function GagLab({ progress, record, library, back, want }: Props)
   const counts = (g: Experiment) => progress.gags?.[g.char]?.counts ?? []
   const found = games.reduce((sum,g) => sum + counts(g).filter(Boolean).length,0)
   const opened = useRef('')
+  const shelf = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (!game && opened.current) {
+      shelf.current?.querySelector('[data-char="'+opened.current+'"]')?.scrollIntoView({block:'nearest'})
+    }
+  }, [game])
   useEffect(() => {
     preloadVoice(GAG_LINES)
     return () => stopSpeech()
@@ -32,7 +38,7 @@ export default function GagLab({ progress, record, library, back, want }: Props)
   }, [game, writing, record])
   if (!game) return <div className="gag-lab">
     <SubBar title="🧪 搞怪字研究所" stat={`⭐ ${found} / ${games.length*3}`} onBack={back}/>
-    <div className="gag-grid">{games.map(g => <button key={g.char} className="gag-card" data-char={g.char}
+    <div className="gag-grid" ref={shelf}>{games.map(g => <button key={g.char} className="gag-card" data-char={g.char}
       aria-label={`玩「${g.char}」${g.title}`} onClick={() => { tap(); setGame(g) }}>
       <span className="gag-cover"><b>{g.char}</b><Cover game={g}/></span>
       <strong>{g.title}</strong>
