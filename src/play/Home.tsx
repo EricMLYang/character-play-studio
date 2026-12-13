@@ -1,3 +1,5 @@
+import {dailyGags} from './storyShelf'
+import {taiwanDay} from '../../shared/domain.mjs'
 import { Launch } from './adventure/Adventure'
 import { GAGS } from '../../shared/gags.mjs'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -176,7 +178,7 @@ export default function Home({
 
   // 他自己接的詞：每節車廂保留那個字在原本的詞裡的顏色（跟字火車貨架一樣），原本的詞照舊依序配色
   // 釘在最前面的詞（名字）排在他接的詞前面，配色要扣掉中間那幾組
-  const experiments = GAGS.filter(g => items.some(c => c.char === g.char))
+  const experiments = dailyGags(GAGS.filter(g => items.some(c => c.char === g.char)),progress,taiwanDay())
   const mineCount = groups?.filter((g) => g.mine).length || 0
   const pinCount = groups?.filter((g) => g.pin).length || 0
   const hueOf = hueMap(groups || [])

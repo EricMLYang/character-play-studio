@@ -1,3 +1,4 @@
+import { EXTRAS, SHELF_VOICE } from './story-extras.mjs'
 import { BONUSES, bonusLines } from './bonuses.mjs'
 /**
  * 故事屋：他讀的字，決定故事怎麼演。
@@ -2259,7 +2260,7 @@ export const STORY_FIXED = {
 
 /** 要先做成音檔的句子：固定句、書名、每一句故事、填好的整句、空格前那一段 */
 export function storyLines() {
-  const out = new Set([...Object.values(STORY_FIXED), ...Object.values(BONUSES).flatMap(bonusLines)])
+  const out = new Set([...Object.values(SHELF_VOICE), ...Object.values(EXTRAS).flat(), ...Object.values(STORY_FIXED), ...Object.values(BONUSES).flatMap(bonusLines)])
   for (const story of STORIES) {
     out.add(story.title)
     for (const page of story.pages) {

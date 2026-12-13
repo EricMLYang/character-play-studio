@@ -1,3 +1,9 @@
+import {EXTRAS,SHELF_VOICE as V} from '../../shared/story-extras.mjs'
+import {taiwanDay} from '../../shared/domain.mjs'
+import {readItem,writeItem} from '../lib/deviceStore'
+import {bookmark,emptyShelf,reviewBook,tabs,unlocked,visibleBooks,type ShelfState,type Tab} from './storyShelf'
+import SecretShow from './bonus/SecretShow'
+import './styles/shelf.css'
 import { questForStory } from '../../shared/adventures.mjs'
 import BonusShow from './bonus/BonusShow'
 import { editions } from './bonus/registry'
@@ -64,6 +70,26 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
 }) {
   // 只放有戲可以演的故事（文字寫好、場景還沒寫的先不上架）
   const shelf = useMemo(() => shelfOf(library, progress).filter((b) => hasScenes(b.story.id)), [library, progress])
+  const [tab,setTab]=useState<Tab>('all')
+  const [secret,setSecret]=useState('')
+  const [local,setLocal]=useState<ShelfState>(emptyShelf)
+  const [loaded,setLoaded]=useState(false)
+  const [saveFailed,setSaveFailed]=useState(false)
+  const key='story-shelf-v1'
+  useEffect(()=>{
+    let live=true
+    void readItem<ShelfState>(key).then(state=>{
+      if(!live)return
+      if(state && Array.isArray(state.recent)&&Array.isArray(state.hearts)&&state.marks)setLocal(state)
+      setLoaded(true)
+    })
+    return ()=>{live=false}
+  },[])
+  useEffect(()=>{
+    if(loaded)void writeItem(key,local).catch(()=>setSaveFailed(true))
+  },[local,loaded])
+  const day=taiwanDay()
+  const recommend=useMemo(()=>reviewBook(shelf,progress,day),[shelf,progress,day])
   const [section, setSection] = useState<'books' | 'bonus' | 'parts'>('books')
   const [special, setSpecial] = useState<Edition>()
   const suggested = useMemo(() => nextBook(shelf), [shelf])
@@ -140,7 +166,21 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
     later(() => say(STORY_FIXED.storyChooseShort, RATE), w + 9000)
   }
 
-  const begin = (b: Book, bonus?: Edition) => {
+  // 保留完整的本頁選字，續讀時不再送出同一筆作答。捷徑與重播不能蓋掉原書籤。
+  useEffect(()=>{
+    if(!tale||!page||encore||step==='done'||step==='listen'||step==='cover')return
+    const mark={page:page.id,bonus:!!special,tried,picked:picked?.char}
+    setLocal(prev=>({...prev,marks:{...prev.marks,[tale.id]:mark}}))
+  },[tale,page,special,tried,picked,encore,step])
+
+  const showSecret=(b:Book)=>{
+    if(!unlocked(b))return
+    clear();stopSpeech();setSecret(b.story.id)
+  }
+  const begin = (b: Book, bonus?: Edition, mode:'start'|'resume'|'album'|'last'|'review'='start') => {
+    const saved=mode==='resume'?bookmark(b,local):undefined
+    if(saved?.mark.bonus)bonus=editions.find(e=>e.id===b.story.id)
+    const shortcut=mode==='album'||mode==='last'||mode==='review'
     setSpecial(bonus)
     if (bonus) preloadVoice(bonusLines(bonus))
     tap()
@@ -148,16 +188,18 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
     stopSpeech()
     const turn = yourTurn(b)
     setStep('cover')
-    setEncore(false)
-    setTried({})
+    setEncore(shortcut)
+    setTried(saved?.mark.tried??{})
+    setPicked(null)
     asked.current = false
     setBeat('')
     const tale = b.story
     preloadVoice(tale.pages.flatMap((p) => (isChoice(p) ? [askLead(p), ...p.options.flatMap((o) => [o.char, filled(p, o), o.text])] : [p.text, ...p.text])))
-    say(tale.title, RATE)
-    const opening = lasts(tale.title) + 350
-    if (turn) later(() => say(STORY_FIXED.storyYourTurn, RATE), opening)
-    const wait = opening + (turn ? lasts(STORY_FIXED.storyYourTurn) + 200 : 0)
+    const intro=saved?V.resume:bookmark(b,local)?V.restart:tale.title
+    if(!shortcut)say(intro,RATE)
+    const opening=lasts(intro)+350
+    if (turn && !saved && !shortcut) later(() => say(STORY_FIXED.storyYourTurn, RATE), opening)
+    const wait = opening + (turn && !saved && !shortcut ? lasts(STORY_FIXED.storyYourTurn) + 200 : 0)
     const started = performance.now()
     const id = ++openingId.current
     void loadScenes(tale.id).catch(() => undefined).then((scenes) => {
@@ -168,7 +210,29 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
       const r: Reading = { book: b, scenes, turn, had: new Set(b.stickers.filter((s) => s.got).map((s) => s.beat)) }
       setReading(r)
       setAt(-1)
-      later(() => { whoosh(); enter(r, 0) }, Math.max(0, wait - (performance.now() - started)))
+      later(() => {
+        whoosh()
+        if(shortcut){
+          const target=mode==='last'?b.stickers.find(s=>!s.got)?.beat:undefined
+          const i=tale.pages.findIndex(p=>isChoice(p)&&p.options.some(o=>
+            mode==='review'?o.char===recommend?.char:beatOf(p,o)===target))
+          if(i<0){album();say(V.collection,RATE)}
+          else {
+            setAt(i)
+            if(mode==='review'&&recommend){
+              say(V.review,RATE)
+              ask(tale.pages[i] as ChoicePage,lasts(V.review)+200,recommend.char)
+            }else ask(tale.pages[i] as ChoicePage,250,V.missing)
+          }
+          return
+        }
+        setLocal(prev=>({...prev,recent:[tale.id,...prev.recent.filter(id=>id!==tale.id)].slice(0,12)}))
+        if(saved?.option){
+          setAt(saved.index);setPicked(saved.option)
+          if(bonus?.shots[saved.option.char])setStep('bonus')
+          else playOption(tale.pages[saved.index] as ChoicePage,saved.option)
+        }else enter(r,saved?.index??0)
+      }, shortcut?0:Math.max(0, wait - (performance.now() - started)))
     })
     // 封面先出來（scenes 還沒到之前也有東西看）
     setReading({ book: b, scenes: {}, turn, had: new Set() })
@@ -183,7 +247,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
     const p = r?.book.story.pages[i]
     if (!r || !p) return
     if (!isChoice(p) || !opt) { setStep('held'); return }
-    const through = p.all ? p.options.every((o) => (done[p.id] ?? []).includes(o.char)) : Boolean(opt.ok)
+    const through = encore || (p.all ? p.options.every((o) => (done[p.id] ?? []).includes(o.char)) : Boolean(opt.ok))
     if (through) {
       setStep('held')
       if (encore) later(() => say(STORY_FIXED.storyAlbum, RATE), 300)
@@ -250,6 +314,11 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
   const reveal = () => { tap(); setStep('play') }
 
   const finish = (r: Reading) => {
+    setLocal(prev=>{
+      const marks={...prev.marks}
+      delete marks[r.book.story.id]
+      return {...prev,marks}
+    })
     const quiz = storyQuestion(library, progress, Object.values(tried).flat())
     setQuestion(quiz)
     setStep(quiz ? 'listen' : 'done')
@@ -265,10 +334,14 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
     if (step !== 'done' || !book) return
     let w = 500
     const line = (text: string) => { later(() => say(text, RATE), w); w += lasts(text) + 300 }
-    if (encore) return
+    if (encore) {
+      if(unlocked(book)&&fresh.length)line(V.ready)
+      return
+    }
     line(STORY_FIXED.storyDone)
     if (fresh.length) line(STORY_FIXED.storyNewSticker)
     line(missing(book) ? STORY_FIXED.storyUnseen : STORY_FIXED.storyAll)
+    if(unlocked(book)){line(V.ready);return}
     if (book.story.pages.some(freeChoice)) line(STORY_FIXED.storyEncore)
     if (book.story.id === BREAKFAST_STORY) line(BREAKFAST.invite)
     const { stopDone: done, nextStop: next } = walk.current
@@ -293,6 +366,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
     for (const text of [STORY_FIXED.storyLocked, ...b.need]) { later(() => say(text, RATE), w); w += lasts(text) + 250 }
   }
 
+  if(secret)return <SecretShow id={secret} back={()=>setSecret('')}/>
   if (review) {
     return <StoryListen question={review} story={review.story} onAnswer={onAnswer}
       onExit={() => setReview(undefined)} />
@@ -314,6 +388,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
     ] as const
     const active = sections.find(([id, , , count]) => id === section && count) ?? sections.find(s => s[3]) ?? sections[0]
     const category = active[0]
+    const shown=visibleBooks(shelf,local,tab)
     const stat = category === 'books' ? `${shelf.filter(b => b.count > 0).length} / ${shelf.length} 本` : `${active[3]} 部`
     return (
       <div className="story">
@@ -325,17 +400,26 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
             }}><span aria-hidden>{icon}</span>{label}</button>
           ))}
         </nav>}
+        {category==='books'&&<nav className="shelf-tools" aria-label="挑故事">
+          {(Object.keys(tabs) as Tab[]).map(id=><button key={id} aria-pressed={tab===id}
+            onClick={()=>{clear();setTab(id);say(visibleBooks(shelf,local,id).length?V[id]:id==='hearts'?V.empty:V.none,RATE)}}><span>{tabs[id].split(' ')[0]}</span> {tabs[id].split(' ')[1]}</button>)}
+          {recommend&&<button className="shelf-review" aria-label={'複習「'+recommend.char+'」'} onClick={()=>begin(recommend.book,undefined,'review')}><img src={coverSrc(recommend.book.story)} alt=""/>{recommend.char}</button>}
+        </nav>}
+        {saveFailed&&<span role="status">{V.failed}</span>}
         {!active[3] && <p className="story-empty">故事還在路上！</p>}
-        <div key={category} className={'story-shelf' + (category === 'books' ? '' : ' story-shows')}>
-          {category === 'bonus' && bonuses.map(({ edition, book }) => (
+        <div key={category+tab} className={'story-shelf' + (category === 'books' ? '' : ' story-shows')}>
+          {category === 'bonus' && bonuses.map(({ edition, book }) => {
+            const resume=bookmark(book,local)?.mark.bonus
+            return (
             <article className="story-book" key={edition.id}>
-              <button className="story-cover bonus-door" data-story={edition.id} onClick={() => begin(book, edition)}>
+              <button className="story-cover bonus-door" data-story={edition.id} onClick={() => begin(book, edition,resume?'resume':'start')}>
                 <span className="story-cover-art" aria-hidden><svg viewBox="-130 -130 260 260"><edition.Cover/></svg></span>
                 <b className="story-cover-title">{book.story.title}</b>
-                <span className="story-cover-tag">▶ 加演版</span>
+                <span className="story-cover-tag">{resume?'▶ 接著讀':'▶ 加演版'}</span>
               </button>
+              {resume&&<button className="shelf-link" onClick={()=>begin(book,edition)}>↻ 從頭讀</button>}
             </article>
-          ))}
+          )})}
           {category === 'parts' && films.map(({ film, index, score }) => (
             <article className="story-book" key={film.hero}>
               <button className="story-cover" onClick={() => { clear(); stopSpeech(); setFilm(index) }}>
@@ -347,26 +431,49 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
               </button>
             </article>
           ))}
-          {category === 'books' && shelf.map((b) => (
+          {category==='books'&&!shown.length&&<p className="shelf-empty">{tab==='hearts'?V.empty:V.none}</p>}
+          {category === 'books' && loaded && shown.map((b) => {
+            const id=b.story.id
+            const saved=bookmark(b,local)
+            const liked=local.hearts.includes(id)
+            const gift=unlocked(b)
+            const last=b.count>0&&missing(b)===1
+            const open=()=>{
+              if(!b.open)return locked(b)
+              if(tab==='gifts'&&gift)return showSecret(b)
+              if(tab==='last'&&last)return begin(b,undefined,'last')
+              begin(b,undefined,saved?'resume':'start')
+            }
+            return (
             <article key={b.story.id} className={'story-book' + (b.open ? '' : ' locked') + (suggested === b ? ' next' : '')}>
-              <button className="story-cover" onClick={() => (b.open ? begin(b) : locked(b))} aria-label={b.open ? `讀「${b.story.title}」` : `「${b.story.title}」還沒打開`}>
+              <div className="shelf-card">
+              <button className="story-cover" onClick={open} aria-label={b.open ? `讀「${b.story.title}」` : `「${b.story.title}」還沒打開`}>
                 <span className="story-cover-art" aria-hidden>
                   <img src={coverSrc(b.story, b.open)} alt="" draggable={false} />
                   <Emoji emoji={b.story.emoji} className="story-cover-emoji" />
                 </span>
                 <b className="story-cover-title">{b.story.title}</b>
-                <span className="story-cover-tag">{!b.open ? '🔒' : b.count === 0 ? '🆕 新故事' : missing(b) ? `讀過 ${b.count} 次` : '👑 全部找到'}</span>
+                <span className="story-cover-tag">{!b.open ? '🔒' : tab==='gifts'&&gift?'🎁 看彩蛋':tab==='last'&&last?'⭐ 補貼紙':saved?'▶ 接著讀 '+(saved.index+1)+'/'+b.story.pages.length : b.count === 0 ? '🆕 新故事' : missing(b) ? `讀過 ${b.count} 次` : '👑 全部找到'}</span>
               </button>
+              <button className="shelf-star" aria-pressed={liked} aria-label={'最愛「'+b.story.title+'」'}
+                onClick={()=>{
+                  setLocal(prev=>({...prev,hearts:liked?prev.hearts.filter(k=>k!==id):[id,...prev.hearts]}))
+                  say(liked?V.unlike:V.like,RATE)
+                }}>{liked?'♥':'♡'}</button>
+              </div>
+              {saved&&<button className="shelf-link" onClick={()=>begin(b,saved.mark.bonus?editions.find(e=>e.id===id):undefined)}>↻ 從頭讀</button>}
+              {tab==='gifts'&&!gift&&<button className="shelf-link" onClick={()=>say(V.locked,RATE)}>🔒 {missing(b)} 張</button>}
+              {gift&&tab!=='gifts'&&<button className="shelf-link gift" onClick={()=>showSecret(b)}>🎁 {EXTRAS[id][0]}</button>}
               {b.open
-                ? <div className="story-stickers" aria-label={`貼紙 ${b.stickers.filter((s) => s.got).length} / ${b.stickers.length}`}>
+                ? <button disabled={!b.count} onClick={()=>begin(b,undefined,last?'last':'album')} className="story-stickers" aria-label={`貼紙 ${b.stickers.filter((s) => s.got).length} / ${b.stickers.length}`}>
                     {b.stickers.map((s) => <span key={s.beat} className={'story-dot' + (s.got ? ' got' : '')} aria-hidden>{s.got ? <Emoji emoji={s.emoji} /> : '?'}</span>)}
-                  </div>
+                  </button>
                 : <div className="story-need">
                     <span>先認識</span>
                     {b.need.map((c) => <button key={c} className="story-need-char" onClick={() => { tap(); onPick(c) }} aria-label={`看「${c}」的字卡`}>{c}</button>)}
                   </div>}
             </article>
-          ))}
+          )})}
         </div>
       </div>
     )
@@ -389,7 +496,16 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
           <div className="story-album">
             {book.stickers.map((s, i) => (
               <button key={s.beat} className={'story-sticker' + (s.got ? ' got' : '') + (fresh.includes(s.beat) ? ' fresh' : '')} style={{ ['--i' as any]: i }}
-                disabled={!s.got} onClick={() => { clear(); stopSpeech(); say(s.char, RATE) }} aria-label={s.got ? s.char : '還沒找到的貼紙'}>
+                onClick={()=>{
+                  const i=tale.pages.findIndex(p=>isChoice(p)&&p.options.some(o=>beatOf(p,o)===s.beat))
+                  const p=tale.pages[i]
+                  if(!p||!isChoice(p))return
+                  if(!s.got){changeEnding(p);return}
+                  const option=p.options.find(o=>beatOf(p,o)===s.beat)!
+                  clear();stopSpeech();setEncore(true);setAt(i);setPicked(option)
+                  if(special?.shots[s.char])setStep('bonus')
+                  else playOption(p,option)
+                }} aria-label={s.got ? s.char : '還沒找到的貼紙'}>
                 <span className="story-sticker-art" aria-hidden>{s.got ? <Emoji emoji={s.emoji} /> : '?'}</span>
                 <b>{s.got ? s.char : ''}</b>
               </button>
@@ -397,6 +513,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
           </div>
           <p className="story-done-note">{left ? `還有 ${left} 張貼紙沒找到，試試別的字！` : '這本的貼紙全部找到了！'}</p>
           <div className="story-actions">
+            {unlocked(book)&&<button className="story-btn go" onClick={()=>showSecret(book)}>🎁 {EXTRAS[tale.id][0]}</button>}
             {adventure && <button className="story-btn go story-adventure" onClick={()=>{tap();clear();stopSpeech();onAdventure(adventure.id)}}>
               {adventure.icon} {adventure.title} →
             </button>}
@@ -481,7 +598,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
           {step === 'held' && (
             <div className="story-actions">
               <button className="story-btn" onClick={replay} aria-label="再看一次">🔁 再看一次</button>
-              {encore && choice && <button className="story-btn" onClick={() => changeEnding(choice)}>🌈 換結局</button>}
+              {encore && choice && freeChoice(choice) && <button className="story-btn" onClick={() => changeEnding(choice)}>🌈 換結局</button>}
               {encore
                 ? <button className="story-btn go" onClick={album}>看貼紙 →</button>
                 : <button className="story-btn go pulse" onClick={turnPage}>{last ? '讀完了 ✓' : '下一頁 →'}</button>}

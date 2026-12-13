@@ -1,0 +1,38 @@
+.shelf-tools { display:flex; flex:none; align-self:center; max-width:100%; overflow-x:auto; gap:6px; padding:3px 9px 6px; }
+.shelf-tools button,.shelf-link,.shelf-star { background:#ffffffdc; color:#49365b; font-weight:800; border-radius:24px; padding:7px 14px; min-height:44px; box-shadow:0 3px #45276022; white-space:nowrap; font-size:17px; }
+.shelf-tools button[aria-pressed=true] { background:#613989; color:white; }
+.shelf-tools .shelf-review { background:#fff2ad; color:#73451f; }
+.shelf-card { position:relative; width:min(100%,240px); }
+.shelf-star { position:absolute; left:4px; top:5px; width:44px; padding:0; font-size:26px; color:#ae315a; }
+.shelf-star[aria-pressed=true] { background:#ffdae3; }
+.shelf-link { font-size:15px; padding:6px 12px; }
+.shelf-link.gift { background:#ffe686; }
+.shelf-card .story-cover-art>img:first-child { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.shelf-card .story-cover-title { font-size:clamp(18px,3vw,27px); }
+.shelf-card .story-cover-emoji { font-size:clamp(26px,4vw,42px); }
+.shelf-tools button { min-width:44px; }
+.shelf-tools button span { display:inline-block; }
+.shelf-tools .shelf-review img { width:29px; height:29px; object-fit:contain; vertical-align:middle; }
+.quest-home .gag-shortcuts button:first-child { grid-row:span 2; }
+.story-book button.story-stickers { background:#ffffff63; padding:5px; border-radius:20px; min-height:44px; }
+.story-shelf .shelf-empty { grid-column:1/-1; justify-self:center; text-align:center; font-weight:750; }
+.secret-show main { flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:safe center; gap:12px; padding:12px; overflow:auto; }
+.secret-show main>button:first-child { width:min(920px,100%,max(300px,calc((100dvh - 220px)*1.777))); border-radius:26px; overflow:hidden; padding:0; flex:none; box-shadow:0 8px #31295924; }
+.secret-show svg { display:block; width:100%; height:auto; }
+.secret-show p { font:bold clamp(21px,3vw,36px)/1.4 var(--kai); border-radius:20px; padding:10px 16px; background:white; margin:0; text-align:center; }
+@media (max-width:700px) {
+  .shelf-tools { gap:4px; padding-inline:4px; }
+  .shelf-tools button { font-size:13px; padding:4px 6px; display:grid; justify-items:center; gap:1px; }
+  .shelf-tools button span { font-size:17px; }
+  .shelf-tools .shelf-review { display:flex; align-items:center; font-size:20px; }
+  .shelf-tools .shelf-review img { width:24px; height:24px; }
+  .shelf-card .story-cover-title { font-size:clamp(18px,5.2vw,24px); }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .shelf-tools { padding-block:0; gap:5px; }
+  .shelf-tools button { font-size:14px; padding:4px 10px; }
+  .secret-show main { display:grid; grid-template-columns:1.7fr 1fr; grid-template-rows:1fr 1fr; justify-items:center; }
+  .secret-show main>button:first-child { grid-row:span 2; width:min(100%,calc((100dvh - 105px)*1.77)); }
+  .secret-show p { align-self:end; }
+  .secret-show .story-btn { align-self:start; }
+}

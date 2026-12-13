@@ -1,0 +1,66 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createServer} from 'vite'
+import {createElement} from 'react'
+import {renderToStaticMarkup} from 'react-dom/server'
+import {EXTRAS,SHELF_VOICE} from '../shared/story-extras.mjs'
+import {storyById,storyLines,stickersOf,isChoice} from '../shared/stories.mjs'
+import {bookmark,visibleBooks,unlocked,emptyShelf,dailyGags,reviewBook} from '../src/play/storyShelf.ts'
+
+function make(id,left=0){
+  const story=storyById(id)
+  return {story,count:1,open:true,need:[],stickers:stickersOf(story).map((s,i)=>({...s,got:i>=left}))}
+}
+test('書籤找回加演版原頁和原選字，失效的頁或鎖書不續讀',()=>{
+  const b=make('cold')
+  const p=b.story.pages.find(isChoice),picked=p.options[0].char
+  const mark={page:p.id,picked,tried:{[p.id]:[picked]},bonus:true}
+  const state={...emptyShelf,marks:{cold:mark}}
+  const saved=bookmark(b,state)
+  assert.equal(saved.option,p.options[0])
+  assert.equal(b.story.pages[saved.index],p)
+  assert.equal(saved.mark.bonus,true)
+  assert.equal(bookmark({...b,open:false},state),undefined)
+  assert.equal(bookmark(b,{...state,marks:{cold:{...mark,page:'gone'}}}),undefined)
+})
+test('最近優先本機續讀，最愛、差一張與五本彩蛋獨立過濾，不解鎖未完讀的書',()=>{
+  const books=[make('cold'),make('cake',1),make('dark'),{...make('thief'),count:0}]
+  const s={...emptyShelf,hearts:['cake'],recent:['dark','cold','dark','gone']}
+  const list=tab=>visibleBooks(books,s,tab).map(b=>b.story.id)
+  assert.deepEqual(list('recent'),['dark','cold'])
+  assert.deepEqual(list('last'),['cake'])
+  assert.deepEqual(list('hearts'),['cake'])
+  assert.deepEqual(list('gifts'),['cold','cake','thief'])
+  assert.deepEqual(books.map(unlocked),[true,false,false,false])
+  assert.equal(unlocked({...books[0],open:false}),false)
+})
+test('精選保留常玩字和待複習字，其餘每日輪替，複習不跳進未讀的書',()=>{
+  const day='2026-12-13'
+  const games=[...'火水風花草鳥蟲魚手頭腳耳'].map(char=>({char}))
+  const p={gags:{耳:{opens:3}},recall:{火:{due:day,wrong:1}}}
+  const chars=d=>dailyGags(games,p,d).map(g=>g.char)
+  assert.deepEqual(chars(day).slice(0,2),['火','耳'])
+  assert.equal(new Set(chars(day)).size,6)
+  assert.notDeepEqual(chars(day),chars('2026-12-14'))
+  assert.equal(reviewBook([make('cold')],p,day).char,'火')
+  assert.equal(reviewBook([{...make('cold'),count:0}],p,day),undefined)
+})
+test('五部番外篇的提示和旁白都有收錄，每一幕可獨立畫出與點擊',async()=>{
+  const lines=new Set(storyLines())
+  assert.equal(Object.keys(EXTRAS).length,5)
+  for(const line of Object.values(SHELF_VOICE))assert.ok(lines.has(line))
+  const vite=await createServer({configFile:false,server:{middlewareMode:true,ws:false,hmr:false,watch:null},
+    esbuild:{jsx:'automatic'},optimizeDeps:{noDiscovery:true}})
+  try{
+    const {SecretFrame}=await vite.ssrLoadModule('/src/play/bonus/SecretShow.tsx')
+    for(const [id,script] of Object.entries(EXTRAS)){
+      assert.ok(unlocked(make(id)))
+      assert.ok(script.length===4&&script.every(l=>lines.has(l)))
+      for(const u of [0,.5,1.2,1.8,2.25,2.7,3]){
+        const svg=renderToStaticMarkup(createElement(SecretFrame,{id,t:u*3.5,u,bump:.72}))
+        assert.doesNotMatch(svg,/NaN|undefined|Infinity/)
+        assert.ok(svg.includes('data-secret="'+id+'"'))
+      }
+    }
+  }finally{await vite.close()}
+})
