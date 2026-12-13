@@ -1,3 +1,4 @@
+import { GAGS } from '../../shared/gags.mjs'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CharEntry, Progress } from '../types'
 import { hasMovie } from '../anim/clips'
@@ -154,7 +155,9 @@ export default function Home({
         <span className="card-emoji" aria-hidden="true">{c.emoji || '✨'}</span>
         <span className="card-char">{c.char}</span>
         <span className="card-zhuyin">{marked ? <ZhuyinMarked zhuyin={c.zhuyin} pick={zhuyin!} /> : c.zhuyin}</span>
-        {video && <span className="card-badge" aria-hidden="true">▶ 影片</span>}
+        {(video || GAGS.some(g => g.char === c.char)) && <span className="card-badge" aria-hidden="true">
+          {GAGS.some(g => g.char === c.char) && '🧪'}{video && '▶ 影片'}
+        </span>}
         {count > 0 && <span className="card-count">看過 {count} 次</span>}
         {/* 集滿了就只戴皇冠：五顆星加皇冠會跟「看過 N 次」擠在一起 */}
         {got > 0 && (
@@ -170,6 +173,7 @@ export default function Home({
 
   // 他自己接的詞：每節車廂保留那個字在原本的詞裡的顏色（跟字火車貨架一樣），原本的詞照舊依序配色
   // 釘在最前面的詞（名字）排在他接的詞前面，配色要扣掉中間那幾組
+  const experiments = GAGS.filter(g => items.some(c => c.char === g.char))
   const mineCount = groups?.filter((g) => g.mine).length || 0
   const pinCount = groups?.filter((g) => g.pin).length || 0
   const hueOf = hueMap(groups || [])
@@ -186,7 +190,7 @@ export default function Home({
       )}
       {/*
         自己逛逛由上到下四層，每一層是什麼要一眼分得出來（爸爸 2026-11-24：原本一整片差不多大的東西，太滿、不好挑）：
-        頂列（標題、星星、回今天的路、家長）→ 遊戲架（九個大方塊）→ 找字工具列（左邊給孩子、右邊給家長）→ 字卡牆。
+        頂列（標題、星星、回今天的路、家長）→ 遊戲架（遊戲方塊）→ 找字工具列（左邊給孩子、右邊給家長）→ 字卡牆。
       */}
       <header className="home-bar">
         <h1 className="home-title">字字樂園</h1>
@@ -203,8 +207,19 @@ export default function Home({
           onGo={onGo} onMine={() => { tap(); setMine(true) }} onExplore={() => { tap(); onExplore(true) }} />
       )}
 
+      {!explore && experiments.length > 0 && <nav className="gag-shortcuts" aria-label="搞怪字研究所">
+        <button onClick={() => onScreen('gag')} aria-label="搞怪字研究所">🧪<b>搞怪字</b></button>
+        {experiments.map(g => {
+          const left = 3 - (progress.gags?.[g.char]?.counts.filter(Boolean).length ?? 0)
+          return <button key={g.char} aria-label={`玩「${g.char}」，還差 ${left} 個發現`}
+            onClick={() => { tap(); onGo({ kind: 'game', id: 'gag', want: g.char }) }}>
+            {g.char}<small>{left || '✓'}</small>
+          </button>
+        })}
+      </nav>}
+
       {/*
-        遊戲架：九個一排的大方塊，圖示加名字就好（副標他讀不到，留在 aria-label 與 title 給大人）。
+        遊戲架：一排的大方塊，圖示加名字就好（副標他讀不到，留在 aria-label 與 title 給大人）。
         順序就是 games.tsx 的 GAMES（他最常玩的在前面）。鍵盤開著時收起來，找到的字卡才緊接在鍵盤下面
       */}
       {explore && !pad && (

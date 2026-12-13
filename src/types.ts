@@ -88,6 +88,8 @@ export type Progress = {
   stories?: Record<string, StoryLog>
   /** 部首小劇場：演過的字與第一次看到的時間，不算答對 */
   partScenes?: Record<string, string>
+  /** 搞怪字研究所，first 是第一次完成操作的時間。 */
+  gags?: Record<string, { opens: number; days: string[]; counts: number[]; first?: string }>
   /** 故事後聽音找字，每題只留第一下，保留時間供跨日比較。 */
   storyRecall?: StoryAnswer[]
   /** 主角館：哪一個名字（shared/names.mjs 的 id）→ 第一次與最後一次拼好的時間、拼了幾次 */

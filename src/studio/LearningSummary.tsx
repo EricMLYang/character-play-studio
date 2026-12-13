@@ -1,3 +1,4 @@
+import GagSummary from './GagSummary'
 import { useState } from 'react'
 import { inkPath } from '../play/conjuring'
 import type { CharEntry, Progress } from '../types'
@@ -82,6 +83,8 @@ export default function LearningSummary({ progress, characters, onPick }: {
           <p className="st-dim">這些是他最近在詞語拼圖收集的詞。讓他用手指、說一說或畫出來，字和生活連起來才記得牢。</p>
         </section>
       )}
+
+      <GagSummary progress={progress}/>
 
       {s.stories.length > 0 && (
         <section className="st-card st-stories">

@@ -12,7 +12,7 @@ const sides = [-1, 1]
 const ink = '#252350'
 type Pose = ReturnType<typeof eggPose>
 
-function Thunder({ p, t, fear }: { p: Pose; t: number; fear: boolean }) {
+export function Thunder({ p, t, fear }: { p: Pose; t: number; fear: boolean }) {
   const id = useId()
   return <g transform={`translate(${p.x} ${p.y}) rotate(${p.tilt})`}>
     <defs><radialGradient id={id} cx=".34" cy=".21" r=".84">
@@ -45,7 +45,7 @@ function Thunder({ p, t, fear }: { p: Pose; t: number; fear: boolean }) {
   </g>
 }
 
-function Baby({ t, join }: { t: number; join: number }) {
+export function Baby({ t, join }: { t: number; join: number }) {
   return <g transform={`scale(${.82 - .13*join})`}>
     <path d="M22 40Q85 59 97 0Q117 85 32 80Z" fill="#67bf46"/>
     <path d="M0 -65L26 -100L49 -66L78 -76L70 -42L96 -31L68 -7Z" fill="#ff9f28"/>

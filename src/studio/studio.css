@@ -284,3 +284,7 @@
   .st-hero-upload { grid-template-columns: 1fr; }
   .st-hero-drop { max-width: 220px; }
 }
+
+.st-gags > div { overflow-x: auto; }
+.st-gags table { width: 100%; border-collapse: collapse; white-space: nowrap; text-align: center; }
+.st-gags th, .st-gags td { padding: 8px 7px; border-bottom: 1px solid #8883; }

@@ -326,3 +326,14 @@ export function seePartScene(progress, char, at) {
   if (progress.partScenes?.[char]) return progress
   return { ...progress, partScenes: { ...progress.partScenes, [char]: at } }
 }
+
+// 0 只記開啟，1～3 才是孩子操作得到的結果。保留台灣日期以便辨識隔天回訪。
+// 不更新 watched 或星星，收藏重播也不送事件。
+export function recordGag(progress, { char, result, at }) {
+  const old = progress.gags?.[char] ?? { opens: 0, days: [], counts: [0, 0, 0] }
+  const days = [...new Set([...old.days, taiwanDay(at)])].sort()
+  const counts = old.counts.map((n, i) => n + Number(result === i + 1))
+  const first = result && (!old.first || Date.parse(at) < Date.parse(old.first)) ? at : old.first
+  const entry = { ...old, opens: old.opens + Number(result === 0), days, counts, ...(first && { first }) }
+  return { ...progress, gags: { ...progress.gags, [char]: entry } }
+}

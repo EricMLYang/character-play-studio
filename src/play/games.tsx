@@ -1,3 +1,4 @@
+import GagLab from './GagLab'
 import type { ReactNode } from 'react'
 import type { CharEntry, Progress } from '../types'
 import type { PlayEvent } from '../../shared/play-events.mjs'
@@ -20,7 +21,7 @@ import type { Stop, StopGo } from './today'
  * 首頁「自己逛逛」裡可以去的地方（今天的路那五站也是從這裡挑，today.ts）。一個遊戲一筆：入口按鈕、網址（#/<id>）、
  * 返回鍵都從這張表來，PlayApp 不用知道有哪些遊戲。
  *
- * **這張表的順序就是自己逛逛那一排遊戲架的順序**：他最常玩的排前面（2026-11-24 爸爸排的：故事屋、魔法筆、主角館、
+ * **這張表的順序就是自己逛逛那一排遊戲架的順序**：他最常玩的排前面（2026-11-24 爸爸排的：故事屋、搞怪字、魔法筆、主角館、
  * 餵大怪獸、小鎮、字火車、詞語拼圖、指讀小書、字的家族）。別的地方都是用 id 找（gameById、today.ts 自己寫死每一站），
  * 不靠這個順序。tests/explore-shelf.test.mjs 擋著順序與每一格的底色。
  *
@@ -98,6 +99,11 @@ export const GAMES: Game[] = [
         onAnswer={answer => ctx.record({ kind: 'storyRecall', ...answer })}
         onRead={(text, char, ok) => ctx.record({ kind: 'book', char, text, ok })} />
     ),
+  },
+  {
+    id: 'gag', icon: '🧪', title: '搞怪字', fresh: true,
+    subtitle: p => `搞怪字研究所，發現 ${Object.values(p.gags ?? {}).reduce((n,g) => n + g.counts.filter(Boolean).length, 0)} 種變化`,
+    render: ctx => <GagLab {...ctx}/>,
   },
   {
     // 2026-11-06 第二夜：寫出來，就變出來（Spell.tsx）。描字有史以來 13 次，這個遊戲是為了讓他想寫

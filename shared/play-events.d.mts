@@ -1,6 +1,7 @@
 import type { Progress, StoryAnswer } from '../src/types'
 
 export type PlayEvent =
+  | { kind: 'gag'; char: string; result: number; id: string; at: string }
   | { kind?: 'watch'; char: string; id: string; at: string }
   /** blind＝遮起來憑記憶寫的 */
   | { kind: 'trace'; char: string; id: string; at: string; strokes: number[][]; blind?: boolean }

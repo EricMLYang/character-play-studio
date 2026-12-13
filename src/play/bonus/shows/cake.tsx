@@ -11,7 +11,7 @@ const sides = [-1, 1]
 type Pose = ReturnType<typeof cakePose>
 const outline = { stroke: ink, strokeWidth: 5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
-function Mouse({ t, run, crawl, nibble, contact }: Pick<Pose, 'run' | 'crawl' | 'nibble' | 'contact'> & { t: number }) {
+export function Mouse({ t, run, crawl, nibble, contact }: Pick<Pose, 'run' | 'crawl' | 'nibble' | 'contact'> & { t: number }) {
   const step = run * sin(t * 29) + crawl * sin(t * 13) * .46
   return <g {...outline} transform={`rotate(${8 * run + 38 * crawl - 14 * nibble})`}>
     <path d={`M-30 51C-102 96 -123 ${12 + sin(t * 8) * 27} -85 9`} fill="none" strokeWidth="11"/>
