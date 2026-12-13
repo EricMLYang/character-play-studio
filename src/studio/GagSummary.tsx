@@ -16,7 +16,7 @@ export default function GagSummary({ progress }: { progress: Progress }) {
     <div><table><thead><tr>
       {['字','操作','打開','玩過','三種結果次數','天數','隔天回訪','之後聽音答對'].map(x => <th key={x}>{x}</th>)}
     </tr></thead><tbody>{rows.map(r => <tr key={r.char}>
-      <th>{r.char}</th><td>{({hold:'蓄力', tap:'連點', cloud:'拖雲', stretch:'拉伸', plant:'種樹', rub:'搓冰'})[r.mode]}</td>
+      <th>{r.char}</th><td>{({hold:'蓄力', tap:'連點', cloud:'拖部件', stretch:'拉伸', plant:'種樹', rub:'搓動'})[r.mode]}</td>
       <td>{r.opens}</td><td>{r.plays}</td><td>{r.icons.map((icon,i) => <span key={i} title={r.results[i]}>{icon} {r.counts[i]}　</span>)}</td>
       <td>{r.days.length}</td><td>{r.nextDay ? '有' : '—'}</td>
       <td>{r.tests.length ? `${r.tests.filter(a => a.picked === r.char).length} / ${r.tests.length}` : '未測'}</td>

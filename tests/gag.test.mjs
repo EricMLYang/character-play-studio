@@ -6,8 +6,8 @@ import { release } from '../src/play/gag/gesture.ts'
 
 const drag = (x, distance = 0) => ({ id:1, start:{x:120,y:100}, pos:{x,y:260}, since:0, distance })
 
-test('六個實驗各有三種手勢結果、圖示與語音', () => {
-  assert.equal(new Set(GAGS.map(g => g.char)).size, 6)
+test('九個實驗各有三種手勢結果、圖示與語音', () => {
+  assert.equal(new Set(GAGS.map(g => g.char)).size, 9)
   for (const g of GAGS) {
     for (const lines of [g.results, g.hints, g.icons]) assert.equal(new Set(lines).size, 3)
     for (const line of [g.guide,...g.results,...g.hints]) assert.ok(GAG_LINES.includes(line))

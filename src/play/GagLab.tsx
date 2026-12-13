@@ -34,7 +34,7 @@ export default function GagLab({ progress, record, library, back, want }: Props)
     <SubBar title="🧪 搞怪字研究所" stat={`⭐ ${found} / ${games.length*3}`} onBack={back}/>
     <div className="gag-grid">{games.map(g => <button key={g.char} className="gag-card" data-char={g.char}
       aria-label={`玩「${g.char}」${g.title}`} onClick={() => { tap(); setGame(g) }}>
-      <span className="gag-cover"><b>{g.char}</b><Cover mode={g.mode}/></span>
+      <span className="gag-cover"><b>{g.char}</b><Cover game={g}/></span>
       <strong>{g.title}</strong>
       <span className="gag-stars" aria-label={`找到 ${counts(g).filter(Boolean).length} 種`}>{stars(counts(g))}</span>
     </button>)}</div>
@@ -83,7 +83,7 @@ function ExperimentRoom({game, counts, onFound, write, next}: {
     reset()
     if (!replay) onFound(level)
     setOutcome({ result:level, at:performance.now() })
-    sound(mode,level)
+    sound(game,level)
     speak(game.results[level-1])
   }
   const point = (e: PointerEvent<HTMLButtonElement>) => {

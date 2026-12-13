@@ -15,7 +15,10 @@ const palette = {
   hold:['#3c3e94','#c2b5fc'],tap:['#ff9170','#ffe7a9'],cloud:['#5460a0','#c7cefb'],
   stretch:['#4aaac9','#e4fcf6'],plant:['#59cbb0','#eaffac'],rub:['#5396d8','#d7ffff'],
 }
-export function sound(mode: Mode, result: number) {
+export function sound({char,mode}: Experiment, result: number) {
+  if (char==='問') return [hic,slide,toot][result-1]()
+  if (char==='蛋') return [plop,crack,boing][result-1]()
+  if (char==='雪') return [plop,bonk,whoosh][result-1]()
   const sounds = {hold:[toot,toot,toot],tap:[plop,boing,poof],cloud:[crack,rumble,bonk],
     stretch:[hic,whoosh,achoo],plant:[plop,slide,boing],rub:[drum,crack,splash]}
   sounds[mode][result-1]()
@@ -31,12 +34,13 @@ function Actor({name,t,energy=0}: {name:'mouse'|'pig'|'frog'|'rex'; t:number; en
   </g>
 }
 
-export function Cover({mode}: {mode:Mode}) {
+export function Cover({game:{mode,char}}: {game:Experiment}) {
+  const prop = char==='問'?'🚪':char==='蛋'?'🥚':char==='雪'?'⛄':null
   return <svg viewBox="-135 -145 270 270" aria-hidden="true">
     {mode==='plant' ? <g transform="translate(0 91) scale(.9)"><Tree t={0} banana/></g> :
-      <Actor name={mode==='tap'?'pig':mode==='cloud'?'frog':mode==='stretch'?'mouse':'rex'} t={1.3}/>}
-    {mode==='rub' && <rect x="-103" y="-101" width="206" height="208" rx="32" stroke="#4c9ded" fill="#90e8ff66" strokeWidth="9"/>}
-    <text x="46" y="-53" fontSize="76">{({hold:'💨',tap:'🍿',cloud:'⚡',stretch:'📣',plant:'🐵',rub:'❄️'})[mode]}</text>
+      <Actor name={char==='問'?'mouse':char==='蛋'?'rex':char==='雪'?'pig':mode==='tap'?'pig':mode==='cloud'?'frog':mode==='stretch'?'mouse':'rex'} t={1.3}/>}
+    {char==='冰' && <rect x="-103" y="-101" width="206" height="208" rx="32" stroke="#4c9ded" fill="#90e8ff66" strokeWidth="9"/>}
+    <text x="46" y="-53" fontSize="76">{prop ?? ({hold:'💨',tap:'🍿',cloud:'⚡',stretch:'📣',plant:'🐵',rub:'❄️'})[mode]}</text>
   </svg>
 }
 
@@ -64,7 +68,7 @@ function Glyph({game, t, touch, result, f, n}:Props) {
   },[letter])
   const dragging = touch && (mode==='cloud' || mode==='plant') && touch.start.x < 310
   const dx = dragging ? touch.pos.x-152 : 0
-  const dy = dragging ? (mode==='cloud'?92:touch.pos.y)-181 : 0
+  const dy = dragging ? (char==='問'?Math.max(60,Math.min(325,touch.pos.y)):mode==='cloud'?92:touch.pos.y)-181 : 0
   return <>
     <rect x="31" y="67" width="242" height="242" rx="33" fill="#53367966"/>
     <rect x="31" y="59" width="242" height="242" rx="33" fill="#fffcef" stroke="white" strokeWidth="7"/>
@@ -81,7 +85,7 @@ function Glyph({game, t, touch, result, f, n}:Props) {
     </g>
     {dragging && <g transform={`translate(${152+dx} ${181+dy})`}>
       {mode==='plant' ? <text y="42" textAnchor="middle" fontSize="130" fill="#256943" stroke="white" strokeWidth="4" paintOrder="stroke">木</text> :
-        data?.radStrokes?.map(i=><path key={i} d={data.strokes[i]} transform="translate(0 36) scale(.17 -.17) translate(-512 -385)"
+        data?.radStrokes?.map(i=><path key={i} d={data.strokes[i]} transform={char==='問'?'translate(0 -32) scale(.29 -.29) translate(-512 -385)':'translate(0 36) scale(.17 -.17) translate(-512 -385)'}
           stroke="white" strokeWidth="32" paintOrder="stroke" fill="#185098"/>)}
     </g>}
     {mode!=='cloud' && [0,1,2].map(i=><rect key={i} x={42+i*76} y="338" width="66" height="25" rx="12"
@@ -92,6 +96,9 @@ function Glyph({game, t, touch, result, f, n}:Props) {
 }
 
 function Experiment(props: Props) {
+  if (props.game.char==='問') return <Doors {...props}/>
+  if (props.game.char==='蛋') return <Hatch {...props}/>
+  if (props.game.char==='雪') return <Snow {...props}/>
   const {game:{mode},t,age,f,result:r,touch,n}=props
   const k = r ? clamp(age/.68) : 0
   const bounce = sin(k*PI)
@@ -194,7 +201,7 @@ function Experiment(props: Props) {
 
 export function Stage(props:Props) {
   const id=useId()
-  const colors=palette[props.game.mode]
+  const colors=props.game.char==='蛋'?['#ffb83e','#fff5bb']:props.game.char==='問'?['#45a398','#d8f8cf']:palette[props.game.mode]
   return <svg className="bonus-film" viewBox="0 0 800 420" aria-hidden>
     <defs><linearGradient id={id} x2="0" y2="1"><stop stopColor={colors[0]}/><stop offset="1" stopColor={colors[1]}/></linearGradient></defs>
     <rect width="800" height="420" fill={`url(#${id})`}/>
@@ -204,4 +211,85 @@ export function Stage(props:Props) {
     <Experiment {...props}/>
     <Glyph {...props}/>
   </svg>
+}
+
+function Doors({result:r,age,t,touch,f}:Props) {
+  const open=clamp(age/.32)
+  const pop=clamp((age-.16)/.42)
+  return <>{(['mouse','frog','pig'] as const).map((name,i)=>{
+    const hit=i+1===r
+    const color=['#f45563','#ffd447','#399aed'][i]
+    const lit=touch && touch.pos.x>305 && tier(f)===i+1
+    return <g key={name} transform={`translate(${387+i*155} 247)`}>
+      <rect x="-69" y="-123" width="138" height="221" rx="19" fill="#352846" stroke={lit?'#ffff68':'#fff7dd'} strokeWidth={lit?12:7}/>
+      <g transform={`translate(-63 0) scale(${hit?1-.96*open:1} 1)`}>
+        <rect y="-116" width="126" height="208" rx="13" fill={color}/>
+        <path d="M13 73V-99H113V73Z" stroke="white" strokeOpacity=".5" strokeWidth="5" fill="none"/>
+        <circle cx="98" cy="17" r="10" fill="#fffad5" stroke={ink} strokeWidth="4"/>
+        <text x="62" y="-17" fill={ink} textAnchor="middle" fontWeight="bold" fontSize="68">?</text>
+      </g>
+      {hit && <>
+        <g transform={`translate(0 ${15-20*Math.sin(pop*PI)+5*sin(9*t)}) rotate(${i===1?180*pop:i===2?28*pop:0}) scale(${.71*pop})`}>
+          <Actor name={name} t={t} energy={.7}/>
+          {i===2 && <g stroke={ink} strokeWidth="6" fill="#ffb9ad">
+            <path d="M0 97C-134 124 -111 -35 0 6C111 -35 134 124 0 97Z"/>
+            <path d="M0 20q26 -41 33 -9t-19 2q-6 -20 30 -35" strokeLinecap="round" fill="none"/>
+          </g>}
+        </g>
+        {[0,1,2].map(j=>{
+          const u=Math.max(0,age-.45-j*.28)%1.45/1.45
+          return <text key={j} fontSize="53" opacity={u?1-u:0} textAnchor="middle"
+            transform={`translate(${32*sin(u*8+j)} ${-35-u*156}) scale(${.7+u})`}>{['🫧','🎵','💨'][i]}</text>
+        })}
+      </>}
+    </g>
+  })}</>
+}
+
+function Hatch({result:r,age,t,n}:Props) {
+  const p=r?clamp(age/.55):0
+  const jump=sin(PI*p)
+  const crackLine='M-122 0l44 24 38 -43 46 36 37 -40 38 43 41 -20'
+  return <g transform={`translate(540 228) rotate(${n?sin(t*46)*n*2:0})`}>
+    <ellipse cy="121" rx="180" ry="42" fill="#bd7843" stroke="#7c4226" strokeWidth="8"/>
+    {r===1 && <g transform={`translate(0 ${37-141*p}) scale(${p})`}>
+      {[-1,1].map(i=><path key={i} d={`M0 0l${i*36} -62`} stroke={ink} strokeWidth="7" strokeLinecap="round"/>)}
+      {[3,2,1,0].map(i=><circle key={i} cy={i*40} cx={i*9*sin(t*6+i)} r={i?39:53} fill={i%2?'#cede53':'#8ad75b'} stroke={ink} strokeWidth="6"/>)}
+      <path d="M-20 -13v8M20 -13v8M-15 12q15 23 30 0" stroke={ink} strokeWidth="8" fill="none" strokeLinecap="round"/>
+    </g>}
+    {r>=2 && <g transform={`translate(0 ${39-56*p-jump*64}) scale(${p})`}><Actor name={r===2?'rex':'pig'} t={t} energy={jump}/></g>}
+    <g fill="#fffcdf" stroke={ink} strokeWidth="7" strokeLinejoin="round">
+      <g transform={`translate(${r===2?0:161*p} ${r===2?-85*p-49*jump:90*p-143*jump}) rotate(${r===2?-9*p:111*p}) scale(${1-.48*p})`}>
+        <path d={crackLine+'C114 -208 -114 -208 -122 0Z'}/>
+        <ellipse cx="-44" cy="-66" rx="21" ry="29" fill="#ff9d73" stroke="none"/>
+        <circle cx="43" cy="-89" r="18" fill="#5acaba" stroke="none"/>
+      </g>
+      <g transform={`translate(0 ${(r===3?38:72)*p}) scale(${1-.34*p} ${1-.57*p})`}>
+        <path d={crackLine+'C143 158 -143 158 -122 0Z'}/>
+        <path d="M-85 47Q0 99 85 47" fill="none" stroke="#5acaba" strokeWidth="18"/>
+      </g>
+      {!r && <path d={crackLine} stroke="#fffcdf" strokeWidth={n?0:10} fill="none" opacity={n?0:1}/>}
+    </g>
+  </g>
+}
+
+function Snow({result:r,age,t,f,touch}:Props) {
+  const p=r?clamp(age/.83):0
+  const x=touch?Math.max(391,Math.min(687,touch.pos.x)):391
+  const roll=r===3?p:0
+  return <>
+    <path d="M284 357Q432 307 800 338V420H284Z" fill="#fcffff"/>
+    {Array.from({length:23},(_,i)=><circle key={i} cx={311+i*161%470} cy={(i*71+t*56)%365} r={3+i%6} fill="white"/>)}
+    <g transform={`translate(${577+roll*15} ${233-93*roll+(r===2?41*p:0)}) rotate(${r===2?87*p:roll*360})`}>
+      <Actor name="pig" t={t} energy={p}/>
+    </g>
+    <g transform={`translate(${r?391+p*(r===1?186:r===2?62:201)+roll*12*sin(t*11):x} ${r?301-p*(r===1?71:r===2?19:28)-104*sin(p*PI):307-46*f}) scale(${r?1+p*(r===1?0:r===2?1:2.45):1+2*f})`}>
+      <circle r="32" fill="#d5efff" stroke="#689cca" strokeWidth="2"/>
+      <circle cx="-3" cy="-4" r="28" fill="white"/>
+      {r===3 && p>.8 && <>
+        <path d="M-22 -23Q0 -16 22 -23" stroke="#e94857" strokeWidth="7" strokeLinecap="round" fill="none"/>
+        {[-10,3,16].map(y=><circle key={y} cy={y} r="3" fill={ink}/>)}
+      </>}
+    </g>
+  </>
 }

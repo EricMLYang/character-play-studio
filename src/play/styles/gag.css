@@ -27,11 +27,11 @@
   --bg:#d6d5ff; --base:#9380d3; display:grid; gap:4px; padding:9px; font-size:clamp(19px,2.5vw,27px);
   border-radius:28px; background:white; box-shadow:0 7px var(--base), 0 12px 22px #19366622;
 }
-.gag-card:nth-child(2) { --bg:#ffe2a5; --base:#e59c33; }
-.gag-card:nth-child(3) { --bg:#b7e8ff; --base:#569acb; }
-.gag-card:nth-child(4) { --bg:#ffd3e0; --base:#e98899; }
-.gag-card:nth-child(5) { --bg:#d1f7c4; --base:#5fb780; }
-.gag-card:nth-child(6) { --bg:#bdffff; --base:#4dbbc3; }
+.gag-card:nth-child(6n+2) { --bg:#ffe2a5; --base:#e59c33; }
+.gag-card:nth-child(6n+3) { --bg:#b7e8ff; --base:#569acb; }
+.gag-card:nth-child(6n+4) { --bg:#ffd3e0; --base:#e98899; }
+.gag-card:nth-child(6n+5) { --bg:#d1f7c4; --base:#5fb780; }
+.gag-card:nth-child(6n+6) { --bg:#bdffff; --base:#4dbbc3; }
 .gag-cover { background:linear-gradient(135deg,#fff7,var(--bg)),var(--bg); border-radius:21px; display:flex; align-items:center; justify-content:center; height:clamp(100px,23vh,222px); }
 .gag-cover b { font:bold clamp(54px,8vw,102px) var(--kai); }
 .gag-cover svg { width:55%; max-height:98%; transform-origin:bottom; animation:storyBob 2.3s ease-in-out infinite; }
@@ -99,4 +99,19 @@
 @media (min-width:740px) and (max-height:500px) {
   .gag-shortcuts { position:absolute; top:6px; left:48%; transform:translateX(-50%); max-width:54%; gap:5px; }
   .gag-shortcuts button:first-child { font-size:16px; }
+}
+@media (min-width:891px) {
+  .gag-shortcuts { max-width:65%; }
+  .gag-shortcuts button:not(:first-child) { width:clamp(44px,4.7vw,70px); }
+  .gag-shortcuts { gap:clamp(6px,.8vw,14px); }
+}
+/* 手機直放分兩排，保留手指可點的大小。 */
+@media (max-width:700px) and (min-height:740px) {
+  .gag-shortcuts { display:grid; grid-template-columns:repeat(5,1fr); gap:7px 12px; padding:9px 18px 13px; }
+  .gag-shortcuts button:not(:first-child) { width:clamp(44px,13vw,62px); }
+  .home:has(.gag-shortcuts) .path-made { bottom:calc(172px + env(safe-area-inset-bottom)); }
+}
+@media (min-width:701px) and (min-height:640px) and (orientation:landscape) {
+  .gag-cover { height:clamp(85px,calc(33vh - 144px),222px); }
+  .gag-grid { gap:14px; }
 }
