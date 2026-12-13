@@ -9,10 +9,10 @@ import { power, release, tier, type Touch } from './gag/gesture'
 import { Cover, Stage, sound } from './gag/Stage'
 import './styles/gag.css'
 
-type Props = Pick<GameContext, 'progress' | 'record' | 'library' | 'back' | 'want'>
+type Props = Pick<GameContext, 'progress' | 'record' | 'library' | 'back' | 'want' | 'go'>
 const stars = (counts: number[]) => [0,1,2].map(i => counts[i] ? '★' : '☆').join('')
 
-export default function GagLab({ progress, record, library, back, want }: Props) {
+export default function GagLab({ progress, record, library, back, want, go }: Props) {
   const games = GAGS.filter(g => library.some(c => c.char === g.char))
   const [game, setGame] = useState(() => games.find(g => g.char === want))
   const [writing, setWriting] = useState(false)
@@ -50,15 +50,16 @@ export default function GagLab({ progress, record, library, back, want }: Props)
     <SubBar title={`${char}・${game.title}`} stat={stars(counts(game))} onBack={() => writing ? setWriting(false) : setGame(undefined)}
       backLabel={writing ? '← 回實驗' : '← 選字'}/>
     {writing ? <div className="gag-writing"><Strokes char={char} radical onTraced={(strokes,blind) => record({kind:'trace',char,strokes,blind})}/></div> :
-      <ExperimentRoom key={char} game={game} counts={counts(game)} onFound={result => record({kind:'gag',char,result})}
+      <ExperimentRoom go={go} key={char} game={game} counts={counts(game)} onFound={result => record({kind:'gag',char,result})}
         write={() => setWriting(true)} next={games.length > 1 ? () => setGame(games[(games.indexOf(game)+1)%games.length]) : undefined}/>}
   </div>
 }
 
-function ExperimentRoom({game, counts, onFound, write, next}: {
-  game: Experiment; counts: number[]; onFound: (level:number) => void; write: () => void; next?: () => void
+function ExperimentRoom({go, game, counts, onFound, write, next}: {
+  go: GameContext["go"]; game: Experiment; counts: number[]; onFound: (level:number) => void; write: () => void; next?: () => void
 }) {
   const { mode, char } = game
+  const quest = [['火雪水車','frost'],['蛋吃餓','breakfast'],['唱叫口','concert'],['找睡','laundry'],['屁跑跳','express'],['洗海','ocean'],['飛月','moontrip']].find(([chars])=>chars.includes(char))?.[1]
   const touch = useRef<Touch | undefined>(undefined)
   const n = useRef(0)
   const timer = useRef<number | undefined>(undefined)
@@ -153,6 +154,7 @@ function ExperimentRoom({game, counts, onFound, write, next}: {
         <button onClick={write}>✍️ 描字</button>
         {mode==='plant' && n.current ? <button className="grow" onClick={()=>show(n.current)}>🌱 長大</button> :
           <button onClick={()=>{reset(); speak(game.guide)}}>↻ 再玩</button>}
+        {!!result && quest && <button aria-label="去冒險" onClick={()=>go('adventure','gag.'+quest)}>🚀</button>}
         {next && <button onClick={next}>下一字 →</button>}
       </div>
     </div>

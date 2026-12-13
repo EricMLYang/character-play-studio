@@ -1,6 +1,9 @@
+import type { QuestAction, QuestSource } from './adventures.mjs'
 import type { Progress, StoryAnswer } from '../src/types'
 
 export type PlayEvent =
+  | {kind:'quest';char:string;action:QuestAction;source?:QuestSource;index?:number;id:string;at:string}
+  | {kind:'townVisit';char:'town';id:string;at:string}
   | { kind:'factory'; char:string; mode:'free'|'pen'|'mission'|'retry'; target?:string; id:string; at:string }
   | { kind: 'gag'; char: string; result: number; id: string; at: string }
   | { kind?: 'watch'; char: string; id: string; at: string }

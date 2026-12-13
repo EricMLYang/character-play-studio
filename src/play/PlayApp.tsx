@@ -47,6 +47,7 @@ export default function PlayApp() {
    * 狀態放在 Home 裡的話，從自己逛逛點了故事屋、按返回，就被丟回今天的路（爸爸 2026-11-24 回報的）。
    * 從哪裡出發就回哪裡：自己逛逛出發的回自己逛逛，今天的路出發的回今天的路。重新整理就回今天的路，不存起來。
    */
+  const [road,setRoad]=useState(false)
   const [explore, setExplore] = useState(false)
   /** 自己逛逛捲到哪、剛剛點了哪一格遊戲：Home 卸載又掛回來時照這個還原（Home.tsx 的 ExploreMemo） */
   const exploreMemo = useRef<ExploreMemo>({ top: 0, shelf: 0, place: '' })
@@ -234,18 +235,28 @@ export default function PlayApp() {
     sync()
   }, [sync])
 
+  const townOpen = useRef(false)
+  useEffect(()=>{
+    if (lib && screen==='town' && !townOpen.current) record({kind:'townVisit',char:'town'})
+    townOpen.current=!!lib && screen==='town'
+  },[lib,screen,record])
+
   if (!lib) return <div className="boot">{error || '載入中…'}</div>
 
   const entry = all.find((c) => c.char === active)
   const index = items.findIndex((c) => c.char === active)
   const ctx: GameContext = {
     library: all, groups, hues, stars: starTotal, savedWords: mine.map((g) => g.key), progress, focus: path.flatMap((s) => s.chars), record, open, ride: startRide,
-    back: () => back({ screen: 'home' }), go: toScreen, want: route.want, path,
+    back: () => back({ screen: 'home' }), go: enter, want: route.want, path,
     // 從遊戲走到下一站：換掉這個遊戲（返回鍵回首頁，不是回剛剛玩完的遊戲）；開字就開在首頁上面
     walk: (next) => {
       if (!next) back({ screen: 'home' })
       else if (next.kind === 'char') go({ screen: 'home', char: next.char }, { replace: true })
-      else enter(next.id, next.want, true)
+      else if(next.id==='home'){
+        setRoad(false)
+        showExplore(false)
+        go({screen:'home'},{replace:true})
+      } else enter(next.id, next.want, true)
     },
   }
 
@@ -278,6 +289,7 @@ export default function PlayApp() {
             onPick={open}
             onSurprise={surprise}
             onReset={reset}
+            road={road} setRoad={setRoad}
             explore={explore}
             onExplore={showExplore}
             exploreMemo={exploreMemo}

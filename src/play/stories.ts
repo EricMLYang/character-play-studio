@@ -126,7 +126,7 @@ export const yourTurn = (book: Pick<Book, 'count'>) => book.count >= 1
 
 /** 今天讀完過故事了沒（今天的路「讀一讀」那一站用） */
 export const storyToday = (progress: Progress, today = taiwanDay()) =>
-  Object.values(progress.stories || {}).some((log) => log.count > 0 && taiwanDay(log.last) === today)
+  Object.values(progress.stories || {}).some((log) => log.count > 0 && taiwanDay(log.completed ?? log.last) === today)
 
 /** 看了這個字會多打開哪幾本（只差這一個字的）：今天的新字優先挑這種 */
 export function opensWith(char: string, shelf: Book[]) {

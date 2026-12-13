@@ -93,6 +93,7 @@ export default function Factory({ctx,pen=false}:{ctx:GameContext;pen?:boolean}){
       <div className="wf-controls">
         <div className="wf-word" aria-label={word||theme.title}>
           {(word||(theme.base==='球'?'？球':theme.base+'？')).split('').map((c,i)=><b key={i} className={c!==theme.base?'wf-fill':''}>{c}</b>)}
+          {word && <button className="wf-next" aria-label="去冒險" onClick={()=>ctx.go('adventure','factory.'+(theme.base==='蛋'?'breakfast':theme.base==='球'?'moontrip':'frost'))}>🚀</button>}
         </div>
         <div className="wf-options">{theme.choices.map(([c,icon],i)=>
           <button key={c} data-char={c} aria-label={c} disabled={won||failed.includes(i)} aria-pressed={pick===i} onClick={()=>{

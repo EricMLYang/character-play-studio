@@ -1,3 +1,4 @@
+import { questForStory } from '../../shared/adventures.mjs'
 import BonusShow from './bonus/BonusShow'
 import { editions } from './bonus/registry'
 import type { Edition } from './bonus/types'
@@ -41,7 +42,8 @@ const RATE = 0.85
 const lasts = (text: string) => (voiceDuration(text) ?? 0.28 * [...text].length + 0.5) * 1000
 const PUNCT = /[。！？，]/
 
-export default function Story({ onScene, library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onAnswer, onRead }: {
+export default function Story({ onAdventure, onScene, library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onAnswer, onRead }: {
+  onAdventure: (id:string)=>void
   onScene: (char: string) => void
   library: CharEntry[]
   progress: Progress
@@ -270,7 +272,9 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
     if (book.story.pages.some(freeChoice)) line(STORY_FIXED.storyEncore)
     if (book.story.id === BREAKFAST_STORY) line(BREAKFAST.invite)
     const { stopDone: done, nextStop: next } = walk.current
-    if (done && next) line(next.say)
+    const adventure=questForStory(book.story.id)
+    if(adventure)line(adventure.ask)
+    else if (done && next) line(next.say)
   }, [step])
 
   const leave = () => { openingId.current++; clear(); stopSpeech(); setReading(null); setStep('cover'); setBeat('') }
@@ -374,6 +378,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
 
   // ---------- 讀完：貼紙簿 ----------
   if (step === 'done') {
+    const adventure=questForStory(tale.id)
     const left = missing(book)
     return (
       <div className="story">
@@ -392,6 +397,9 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
           </div>
           <p className="story-done-note">{left ? `還有 ${left} 張貼紙沒找到，試試別的字！` : '這本的貼紙全部找到了！'}</p>
           <div className="story-actions">
+            {adventure && <button className="story-btn go story-adventure" onClick={()=>{tap();clear();stopSpeech();onAdventure(adventure.id)}}>
+              {adventure.icon} {adventure.title} →
+            </button>}
             {tale.pages.filter(freeChoice).map(p => (
               <button key={p.id} className="story-btn" onClick={() => changeEnding(p)}>🌈 換結局</button>
             ))}

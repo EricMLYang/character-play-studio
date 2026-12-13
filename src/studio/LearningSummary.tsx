@@ -1,3 +1,4 @@
+import { QUESTS } from '../../shared/adventures.mjs'
 import { FACTORY_WORDS } from '../../shared/factory.mjs'
 import GagSummary from './GagSummary'
 import { useState } from 'react'
@@ -85,6 +86,22 @@ export default function LearningSummary({ progress, characters, onPick }: {
         </section>
       )}
 
+      {progress.quests && <section className="st-card st-gags st-adventures">
+        <h4>🚀 今日大冒險</h4>
+        <p>進入含續玩，不含小鎮看收藏。首答有圖示提示。離開只計按「回去」時尚待完成的幕次。</p>
+        <div><table><thead><tr>
+          {['冒險','首頁','故事','搞怪字','工廠','進入','續玩','完成','隔日再玩','首答答對','離開 ①②③','換選項','重播結局','收藏'].map(k=><th key={k}>{k}</th>)}
+        </tr></thead><tbody>{QUESTS.map(q=>{
+          const row=progress.quests?.[q.id]
+          if(!row)return null
+          const returns=row.days.filter((d,i)=>i>0 && Date.parse(d)-Date.parse(row.days[i-1])===86400000).length
+          return <tr key={q.id}><th>{q.title}</th>
+            {['home','story','gag','factory'].map(k=><td key={k}>{row.sources[k]??0}</td>)}
+            <td>{row.starts}</td><td>{row.resumes??0}</td><td>{row.finishes}</td><td>{returns}</td>
+            <td>{row.right}/{row.attempts}</td><td>{row.leaves.join(' / ')}</td><td>{row.changes}</td>
+            <td>{row.replays}</td><td>{row.badges.length}/3</td></tr>
+        })}</tbody></table></div>
+      </section>}
       <GagSummary progress={progress}/>
       {progress.factory && <section className="st-card st-gags st-factory">
         <h4>🏭 造詞工廠</h4>

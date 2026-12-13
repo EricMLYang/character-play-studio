@@ -1,3 +1,4 @@
+import { Launch } from './adventure/Adventure'
 import { GAGS } from '../../shared/gags.mjs'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CharEntry, Progress } from '../types'
@@ -35,11 +36,13 @@ export type ExploreMemo = { top: number; shelf: number; place: string }
 export default function Home({
   items, groups, total, watched, progress, stars, starCaps, allHaveMovies, starTotal, fullCount, todayCount, query, onQuery, filter, onFilter, onPick, onSurprise, onReset, places, onScreen, onRide, path, walked, onGo, made = [],
   zhuyin = null, zhuyinPool = [], onZhuyinToggle, onZhuyinPick, onZhuyinClear,
-  explore, onExplore, exploreMemo,
+  explore, onExplore, exploreMemo, road, setRoad,
 }: {
   /** 在自己逛逛（true）還是今天的路（false）。狀態在 PlayApp：進遊戲再回來要留著 */
   explore: boolean
   /** 打開／收起自己逛逛（收起來時 PlayApp 會把搜尋、篩選、注音清掉） */
+  road: boolean
+  setRoad: (open:boolean)=>void
   onExplore: (open: boolean) => void
   exploreMemo: { current: ExploreMemo }
   /** 他最近在魔法筆變出來的東西（magicWorld.ts 的 recentMade）：站在今天的路兩旁，點了去魔法筆 */
@@ -181,7 +184,7 @@ export default function Home({
     g.key === 'more' ? c.priority % 8 : g.mine ? hueOf.get(c.char) ?? 0 : (gi < pinCount ? gi : gi - mineCount) % 8
 
   return (
-    <div className={'home' + (explore ? ' exploring' : '') + (pad ? ' zy-on' : '')}>
+    <div className={'home' + (!explore && !road ? ' quest-home':'') + (explore ? ' exploring' : '') + (pad ? ' zy-on' : '')}>
       {mine && (
         <Mine progress={progress} stars={starTotal} fullCount={fullCount}
           onClose={() => { tap(); setMine(false) }}
@@ -195,14 +198,17 @@ export default function Home({
       <header className="home-bar">
         <h1 className="home-title">字字樂園</h1>
         {/* 星星存摺縮成頂列一顆：點了一樣打開「我的東西」 */}
-        {explore && <StarBank total={starTotal} onOpen={() => { tap(); setMine(true) }} />}
-        <button className="chip explore-toggle" aria-pressed={explore} onClick={() => { tap(); onExplore(!explore) }}>
-          {explore ? '🛤️ 回今天的路' : '🎲 自己逛逛'}
+        {(explore || !road) && <StarBank total={starTotal} onOpen={() => { tap(); setMine(true) }} />}
+        <button className="chip explore-toggle" aria-pressed={explore} onClick={() => { tap(); setRoad(false);onExplore(!explore) }}>
+          {explore ? '🌈 回首頁' : '🎲 自己逛逛'}
         </button>
+        {!explore && road && <button className="chip" onClick={()=>setRoad(false)}>🌈 大冒險</button>}
         <ParentGate />
       </header>
 
-      {!explore && (
+      {!explore && !road && <Launch progress={progress} quiet={mine} onRoad={()=>setRoad(true)} onScreen={onScreen}
+        onStart={id=>onGo({kind:'game',id:'adventure',want:'home.'+id})}/>}
+      {!explore && road && (
         <PathBoard stops={path} walked={walked} starTotal={starTotal} todayCount={todayCount} made={made}
           onGo={onGo} onMine={() => { tap(); setMine(true) }} onExplore={() => { tap(); onExplore(true) }} />
       )}

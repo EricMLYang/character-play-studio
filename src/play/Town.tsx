@@ -1,3 +1,4 @@
+import { Collection } from './adventure/Adventure'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CharEntry, Progress, Resident } from '../types'
 import { say, sayAll, stopSpeech } from '../lib/audio'
@@ -34,7 +35,7 @@ export default function Town({ residents, progress, library, hues, stars, onPick
   stars: number
   onPick: (char: string) => void
   onBack: () => void
-  onGame: (id: string) => void
+  onGame: (id: string,want?:string) => void
 }) {
   const [talking, setTalking] = useState<string | null>(null)
   const [hop, setHop] = useState(0)
@@ -86,6 +87,7 @@ export default function Town({ residents, progress, library, hues, stars, onPick
 
       <div className="town-land">
         <div className="town-sky" aria-hidden><span className="town-sun">☀️</span><span className="town-cloud c1">☁️</span><span className="town-cloud c2">☁️</span></div>
+        <Collection progress={progress} go={onGame}/>
         {people.length > 0 && <TownActivities people={people} watched={progress.watched} library={library}>
           <button className="town-place town-alarm" onClick={() => start((sleepers[0] ?? people[0]).entry, !asleep)}>
             <span aria-hidden>{asleep ? '⏰' : '🎉'}</span>{asleep ? '起床啦' : '搞怪派對'}
@@ -153,7 +155,7 @@ export default function Town({ residents, progress, library, hues, stars, onPick
  * 住在小鎮裡的夥伴：星星集滿一段就會來一位（partners.ts）。
  * 他們不是只放在這裡好看——點一下就去餵大怪獸，那一位就來端菜。
  */
-function Crew({ stars, onGame }: { stars: number; onGame: (id: string) => void }) {
+function Crew({ stars, onGame }: { stars: number; onGame: (id: string,want?:string) => void }) {
   const crew = partnersAt(stars)
   const next = nextPartner(stars)
   return (

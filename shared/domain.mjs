@@ -1,3 +1,4 @@
+import { questById } from './adventures.mjs'
 import { radicalById } from './radicals.mjs'
 import { soundById } from './phonetics.mjs'
 /**
@@ -152,6 +153,9 @@ export function readStory(progress, id, beat, done, at = new Date().toISOString(
     first: previous && Date.parse(previous.first) < time ? previous.first : at,
     last: !previous || Date.parse(previous.last) <= time ? at : previous.last,
     count: (previous?.count || 0) + (done ? 1 : 0),
+    // 舊紀錄只有 last。收到新貼紙之前先保留已知的讀完日。
+    completed: done && time >= Date.parse(previous?.completed ?? '1970-01-01') ? at :
+      previous?.completed ?? (previous?.count ? previous.last : undefined),
     seen: { ...previous?.seen, ...(beat && !previous?.seen?.[beat] ? { [beat]: at } : {}) },
   }
   return { ...progress, stories: { ...progress.stories, [id]: entry } }
@@ -215,6 +219,7 @@ export const validRadical = (event) => {
 /** 記下他在哪一家找到了哪個字；第一次找到的時間留著（離線補送的舊紀錄比較早就換成它） */
 export function findFamily(progress, family, char, at = new Date().toISOString(), word) {
   const key = word || char
+  if (!progress.familyLast || Date.parse(at)>Date.parse(progress.familyLast)) progress={...progress,familyLast:at}
   const found = progress.radicals?.[family] || {}
   if (found[key] && Date.parse(found[key]) <= Date.parse(at)) return progress
   return { ...progress, radicals: { ...progress.radicals, [family]: { ...found, [key]: at } } }
@@ -351,4 +356,53 @@ export function recordFactory(progress, {char, mode, target, at}) {
     next[target] = { ...row, attempts:row.attempts+1, right:row.right+Number(char===target) }
   }
   return { ...progress, factory:next }
+}
+
+// 冒險按劇情保存，不以日期重設。錯誤選項也保存，隔天接續不重算第一次作答。
+export function recordQuest(progress,e){
+  const q=questById(e.char)
+  const old=progress.quests?.[e.char]
+  const log=old?{...old}:{stage:0,branch:-1,missed:[],badges:[],starts:0,resumes:0,days:[],sources:{},finishes:0,replays:0,
+    changes:0,attempts:0,right:0,leaves:[0,0,0]}
+  const i=e.index
+  switch(e.action){
+    case 'start':
+      if(e.source==='town')break
+      log.starts++
+      if(old && old.stage<3)log.resumes=(log.resumes??0)+1
+      log.sources={...log.sources,[e.source]:(log.sources[e.source]??0)+1}
+      if(log.stage===3 && e.source!=='town'){ log.stage=0;log.branch=-1;log.missed=[] }
+      break
+    case 'pick':{
+      if(log.stage!==0 || log.missed.includes(i))break
+      const ok=q.picks[i][0]===q.answer
+      if(!log.missed.length){log.attempts++;log.right+=Number(ok)}
+      if(ok)log.stage=1
+      else log.missed=[...log.missed,i]
+      break
+    }
+    case 'branch':
+      if(log.stage===1){log.stage=2;log.branch=i}
+      break
+    case 'finish':
+      if(log.stage===2 && i===log.branch){
+        log.stage=3
+        log.finishes++
+        log.badges=[...new Set([...log.badges,i])]
+      }
+      break
+    case 'change':
+      if(log.stage>=2){log.stage=1;log.changes++}
+      break
+    case 'restart':
+      log.stage=0;log.branch=-1;log.missed=[]
+      break
+    case 'leave':
+      if(log.stage<3)log.leaves=log.leaves.map((n,j)=>n+Number(j===log.stage))
+      break
+    case 'replay':log.replays++;break
+  }
+  log.days=[...new Set([...log.days,taiwanDay(e.at)])].sort()
+  if(!log.last || Date.parse(log.last)<Date.parse(e.at))log.last=e.at
+  return {...progress,quests:{...progress.quests,[q.id]:log}}
 }

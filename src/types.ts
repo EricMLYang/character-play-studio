@@ -54,7 +54,7 @@ export type Puzzle = { char: string; first: string; last: string; count: number;
 export type BookLine = { char: string; first: string; last: string; count: number; right: number; mine?: boolean }
 
 /** 故事屋：一本故事讀完幾遍、看過哪幾種結果（頁 id:字 → 第一次看到的時間） */
-export type StoryLog = { first: string; last: string; count: number; seen: Record<string, string> }
+export type StoryLog = { completed?: string; first: string; last: string; count: number; seen: Record<string, string> }
 /** 主角館一個名字的紀錄 */
 export type NameLog = { first: string; last: string; count: number }
 
@@ -89,6 +89,9 @@ export type Progress = {
   /** 部首小劇場：演過的字與第一次看到的時間，不算答對 */
   partScenes?: Record<string, string>
   /** 搞怪字研究所，first 是第一次完成操作的時間。 */
+  quests?: Record<string,import('../shared/adventures.mjs').QuestLog>
+  familyLast?: string
+  townLast?: string
   factory?: Record<string,{seen:number; free:number; writes:number; attempts:number; right:number; days:string[]}>
   gags?: Record<string, { opens: number; days: string[]; counts: number[]; first?: string }>
   /** 故事後聽音找字，每題只留第一下，保留時間供跨日比較。 */

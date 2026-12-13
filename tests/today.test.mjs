@@ -96,8 +96,9 @@ test('讀一讀：翻開小書，一句算一句，一天三句', () => {
   assert.equal(read.done, 1)
 })
 
-test('回家那一站要前面都做完才算，全部做完整條路就走完了', () => {
+test('到過小鎮就算回家，全部做完整條路才走完', () => {
   const progress = {
+    townLast: now,
     watched: { ...watched('河海火山口木', before), 早: { count: 1, last: now }, 晚: { count: 1, last: now } },
     recall: { 河: { box: 1, due: '2026-10-30', last: now, right: 1, wrong: 0 }, 海: { box: 1, due: '2026-10-30', last: now, right: 1, wrong: 0 },
       火: { box: 1, due: '2026-10-30', last: now, right: 1, wrong: 0 } },
@@ -110,9 +111,10 @@ test('回家那一站要前面都做完才算，全部做完整條路就走完�
   assert.equal(stops.at(-1).done, 1)
   assert.equal(pathDone(stops), true)
   assert.equal(currentStop(stops), null)
-  // 少做一件，回家就還沒到
+  assert.equal(todayPath(library,{...progress,townLast:before},today).at(-1).done,0)
+  // 少做一件，仍然到過小鎮
   const notYet = todayPath(library, { ...progress, radicals: {} }, today)
-  assert.equal(notYet.at(-1).done, 0)
+  assert.equal(notYet.at(-1).done, 1)
   assert.equal(currentStop(notYet).id, 'family')
 })
 

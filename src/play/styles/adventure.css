@@ -1,0 +1,89 @@
+.quest-home { background:linear-gradient(#a4e3ff,#fff6cf 73%,#d8f4b6); overflow:auto; }
+.quest-home .home-bar { flex-wrap:nowrap; gap:10px; }
+.quest-home .home-title { margin-right:auto; }
+.quest-home .explore-toggle { margin-left:0; }
+.quest-home .home-bar .bank { flex:none; }
+.adv-launch { flex:1; width:min(94%,1160px); align-self:center; display:flex; flex-direction:column; justify-content:safe center; gap:clamp(12px,3vh,30px); padding:12px 0 20px; color:#323055; }
+.adv-poster,.adv-game { display:grid; grid-template-columns:1.85fr 1fr; align-items:center; gap:3vw; }
+.adv-caption,.adv-action,.adv-screen { display:grid; justify-items:center; align-content:center; gap:clamp(10px,2vh,21px); min-width:0; }
+.adv-preview { width:100%; display:block; border:6px solid #fff; border-radius:clamp(21px,3.6vw,44px); overflow:hidden; padding:0; background:#e5f7ff; box-shadow:0 7px #5678aa31,0 15px 34px #2c668b25; }
+.adv-film { width:100%; display:block; }
+.adv-title { background:transparent; font-size:clamp(22px,2.5vw,37px); font-weight:900; padding:4px 0; color:#273661; text-shadow:0 3px white; }
+.adv-start,.adv-switch,.adv-line,.adv-links button,.adv-menu button,.adv-prizes button,.adv-cross { font-size:clamp(17px,1.9vw,24px); font-weight:800; padding:10px 17px; border-radius:24px; background:white; min-height:46px; box-shadow:0 4px #42304b23; }
+.adv-start { padding:13px 29px; background:#fb673e; color:white; font-size:clamp(22px,2.4vw,31px); box-shadow:0 6px #c94533,0 10px 16px #cd481e30; }
+.adv-switch { font-size:clamp(16px,1.6vw,21px); }
+.adv-steps { font-size:clamp(23px,2.4vw,36px); font-weight:900; color:#6085b2; }
+.adv-links,.adv-cards,.adv-prizes { display:flex; gap:clamp(9px,1.5vw,20px); justify-content:center; }
+.adv-links button { background:#fffdf8; }
+.adv-links button:last-child { background:#ddf5ed; }
+.adv-menu { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; }
+.adv-menu button { display:grid; place-items:center; padding:8px 4px; font-size:clamp(15px,1.8vw,24px); }
+.adv-menu svg { height:clamp(62px,12vh,155px); max-width:95%; }
+.adv-menu small { color:#665188; }
+.adv-prizes { position:relative; justify-content:safe center; overflow-x:auto; padding:9px 12px; }
+.adv-prizes:empty { display:none; }
+.adv-prizes button { flex:none; font-size:15px; display:grid; place-items:center; background:#fff7ce; padding:6px 12px; }
+.adv-prizes svg { height:69px; animation:advFloat 2s ease-in-out infinite; }
+@keyframes advFloat { 50% { transform:translateY(-4px) rotate(6deg); } }
+.adventure { height:100%; overflow:auto; display:flex; flex-direction:column; background:linear-gradient(155deg,#a4e5ff,#fff4d1 68%,#ffcda3); color:#32254d; }
+.adv-game { width:min(94%,1310px); margin:auto; padding:14px 0 30px; align-self:center; }
+.adv-line { font-size:clamp(17px,1.85vw,24px); }
+.adv-cards { width:100%; gap:10px; }
+.adv-action strong { font:bold clamp(53px,6vw,91px)/1.1 var(--kai); }
+.adv-cards button { flex:1; position:relative; display:grid; gap:7px; justify-items:center; max-width:121px; background:white; font:bold clamp(46px,5.6vw,84px)/1.06 var(--kai); padding:9px 0; border-radius:22px; box-shadow:0 5px #58334b28; }
+.adv-cards button[aria-pressed=true] { background:#ffdf64; }
+.adv-cards button:disabled:not([aria-pressed=true]) { opacity:.55; }
+.adv-cards small { font-size:clamp(24px,3.3vw,51px); }
+.adv-cards i { position:absolute; top:2px; right:7px; font-size:19px; color:#cc8210; }
+.adv-action>svg { width:clamp(110px,15vw,183px); }
+.adv-action>b { font-size:clamp(21px,2.1vw,32px); }
+.adventure[data-step="2"] .adv-game { grid-template-columns:1fr 1fr; }
+.adv-action .stroke-canvas { width:min(39vw,43dvh); height:min(39vw,43dvh); }
+.adv-cross { background:#fff3a8; font-size:17px; }
+@media (orientation:portrait), (max-width:700px) {
+  .adv-poster,.adventure .adv-game,.adventure[data-step="2"] .adv-game { grid-template-columns:1fr; gap:18px; }
+  .adv-caption { gap:14px; }
+  .adv-action .stroke-canvas { width:min(62vw,34dvh); height:min(62vw,34dvh); }
+  .adv-action strong { font-size:clamp(51px,10vw,84px); }
+  .adv-cards button { font-size:clamp(52px,10vw,81px); }
+  .adv-action>svg { width:min(31vw,172px); }
+}
+@media (max-width:700px) {
+  .quest-home .home-bar { gap:6px; padding:12px 9px 5px; }
+  .quest-home .home-title { font-size:18px; white-space:nowrap; }
+  .quest-home .chip { padding:5px 8px; }
+  .quest-home .home-bar .bank { padding:0 6px; font-size:16px; }
+  .adv-links { gap:6px; }
+  .adv-links button { font-size:14px; padding:6px 8px; }
+  .adv-launch { padding:6px 0 15px; gap:15px; }
+  .adv-menu { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .adv-menu svg { height:65px; }
+  .adventure .sub-title { font-size:19px; }
+  .adventure .sub-bar { gap:4px; }
+  .adv-action { gap:12px; }
+  .adv-start { padding:10px 22px; }
+  .adv-switch { padding:7px 12px; }
+  .adv-caption { gap:9px; }
+  .adv-steps { font-size:21px; }
+}
+@media (orientation:landscape) and (max-height:550px) {
+  .adv-launch { padding:2px 0 10px; gap:9px; }
+  .adv-preview { max-width:calc((100dvh - 160px)*2); margin:auto; border-width:4px; }
+  .adv-caption,.adv-action,.adv-screen { gap:8px; }
+  .adv-steps { display:none; }
+  .adv-menu svg { height:47px; }
+  .adv-menu button { font-size:14px; padding:3px; }
+  .adv-game { padding:2px 0 9px; }
+  .adv-cards button { font-size:42px; padding:6px; }
+  .adv-action strong { font-size:41px; }
+  .adv-start,.adv-switch,.adv-line,.adv-links button { padding:6px 14px; font-size:16px; min-height:43px; }
+  .adv-action>svg { width:88px; }
+  .adv-action .stroke-canvas { width: min(24vw,49dvh);height:min(24vw,49dvh); }
+  .adventure[data-step="2"] .adv-game { grid-template-columns:1fr 1.3fr; }
+  .quest-home .gag-shortcuts { position:static; transform:none; max-width:93%; }
+  .quest-home .home-bar { padding:6px 14px; }
+  .quest-home .adv-preview { max-width:calc((100dvh - 205px)*2); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .adv-prizes svg { animation:none; }
+}

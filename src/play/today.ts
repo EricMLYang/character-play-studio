@@ -123,7 +123,7 @@ export function todayPath(library: CharEntry[], progress: Progress, today = taiw
   const foundToday = Object.values(progress.radicals || {}).reduce((n, f) => n + Object.values(f).filter((at) => taiwanDay(at) === today).length, 0)
   if (enough && family && want) {
     stops.push({ id: 'family', icon: '🏠', title: '牠的家', hint: `「${want}」住在哪一家？`, hero: 'dino', cta: '去看看 →',
-      say: FIXED_LINES.pathFamily, chars: [want], label: `${family.emoji} ${family.name}的家`, done: Math.min(foundToday, 1), need: 1,
+      say: FIXED_LINES.pathFamily, chars: [want], label: `${family.emoji} ${family.name}的家`, done: progress.familyLast && taiwanDay(progress.familyLast) === today ? 1 : Math.min(foundToday, 1), need: 1,
       go: { kind: 'game', id: 'roots', want } })
   }
 
@@ -142,8 +142,8 @@ export function todayPath(library: CharEntry[], progress: Progress, today = taiw
       go: { kind: 'game', id: 'book' } })
   }
 
-  // ⑤ 回家：前面都做完了才算到家
-  const rest = stops.every((s) => s.done >= s.need)
+  // ⑤ 回家：到過小鎮就算回家，各站可分開走
+  const rest = progress.townLast && taiwanDay(progress.townLast) === today
   // 小鎮裡有字睡著了（今天該複習的字，naps.ts）：回家那一站改說去叫醒他們。不列出是哪幾個字——到了小鎮要自己想起來
   const sleepers = sleepersIn(progress, today)
   stops.push({ id: 'home', icon: '🏡', title: '回家', hero: 'sheriff', cta: '去小鎮 →',

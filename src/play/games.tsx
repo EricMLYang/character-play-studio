@@ -1,3 +1,4 @@
+import Adventure from './adventure/Adventure'
 import GagLab from './GagLab'
 import type { ReactNode } from 'react'
 import type { CharEntry, Progress } from '../types'
@@ -64,7 +65,7 @@ export type GameContext = {
   /** 走到今天的路上的某一站（換掉目前這個遊戲，返回鍵回首頁） */
   walk: (go: StopGo) => void
   /** 去另一個遊戲（小鎮的夥伴那一排會用） */
-  go: (id: string) => void
+  go: (id: string, want?:string) => void
   /**
    * 他為了哪個字來的：字卡上點「還差這顆星星 → 去」進來時是那個字（#/<id>?w=<字>）。
    * 有接的遊戲要讓**進來的第一題**出這個字——他要的是那一顆星星，進來卻考別的字就等於白跑一趟。
@@ -92,7 +93,7 @@ export const GAMES: Game[] = [
     id: 'story', icon: '📚', title: '故事屋', fresh: true,
     subtitle: (p) => { const n = Object.values(p.stories || {}).reduce((sum, s) => sum + Object.keys(s.seen || {}).length, 0); return n ? `${n} 張貼紙` : '你讀的字會演出來' },
     render: (ctx) => (
-      <Story onScene={char => ctx.record({ kind: 'partScene', char })} library={ctx.library} progress={ctx.progress} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
+      <Story onAdventure={id=>ctx.go('adventure','story.'+id)} onScene={char => ctx.record({ kind: 'partScene', char })} library={ctx.library} progress={ctx.progress} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
         onBreakfast={() => ctx.go('breakfast')}
         onSticker={(story, beat) => ctx.record({ kind: 'story', char: story, beat })}
         onDone={(story) => ctx.record({ kind: 'story', char: story, done: true })}
@@ -179,5 +180,6 @@ export const GAMES: Game[] = [
 /** 早餐店從餵大怪獸和故事結尾進去，不另佔遊戲架一格。 */
 const breakfast = { render: (ctx: GameContext) => <Breakfast onBack={ctx.back} /> }
 
+const questGame = { render: (ctx: GameContext) => <Adventure ctx={ctx}/> }
 const penFactory = { render: (ctx: GameContext) => <Factory ctx={ctx} pen/> }
-export const gameById = (id: string) => id === 'factorypen' ? penFactory : id === 'breakfast' ? breakfast : GAMES.find((g) => g.id === id)
+export const gameById = (id: string) => id === 'adventure' ? questGame : id === 'factorypen' ? penFactory : id === 'breakfast' ? breakfast : GAMES.find((g) => g.id === id)
