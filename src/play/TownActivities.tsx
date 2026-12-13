@@ -23,7 +23,8 @@ const stageActions: Record<string, string> = {
   '🍽️': 'eat', '🥯': 'eat', '🍞': 'eat', '🍦': 'eat', '🎂': 'eat', '🥛': 'drink',
 }
 
-export default function TownActivities({ people, watched, library }: {
+export default function TownActivities({ people, watched, library, children }: {
+  children?: React.ReactNode
   people: Person[]
   watched: Progress['watched']
   library: CharEntry[]
@@ -37,6 +38,7 @@ export default function TownActivities({ people, watched, library }: {
   return (
     <>
       <div className="town-activities">
+        {children}
         <button className="town-place town-mail" onClick={() => { tap(); setActivity('mail') }}><span aria-hidden>📬</span>送信</button>
         {cast.length > 0 && <button className="town-place town-stage" onClick={() => { tap(); setActivity('stage') }}><span aria-hidden>🎭</span>小舞台</button>}
       </div>

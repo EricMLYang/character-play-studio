@@ -267,3 +267,70 @@
 @media (prefers-reduced-motion: reduce) {
   .town-performance-emoji { animation: none; }
 }
+
+/* 小鎮起床秀。卡片揭曉後，讓孩子自己的字當主角。 */
+.town-alarm { background:#ffdb60; box-shadow:0 4px #da9237; }
+.town-alarm span { animation:wobble 1.8s infinite; }
+.resident-blanket b { display:grid; place-items:center; height:100%; font-size:36px; }
+.resident-cell:nth-child(3n+2) .resident-blanket { background:repeating-linear-gradient(-45deg,#63cecb 0 14px,#99e9e0 14px 28px); }
+.resident-cell:nth-child(3n) .resident-blanket { background:repeating-linear-gradient(45deg,#f9a0a6 0 14px,#ffd2ac 14px 28px); }
+dialog.wake { margin:auto; width:100%; max-width:none; height:100%; max-height:none; border:none; color:var(--ink); }
+dialog.wake:not([open]) { display:none; }
+.wake .wake-x { z-index:1; width:44px; height:44px; }
+.wake-card.up { width:min(92vw,545px); padding:12px 15px 16px; gap:12px; }
+.alarm-name { background:transparent; min-height:44px; font:bold 30px var(--kai); }
+.alarm-scene { position:relative; width:100%; height:clamp(210px,34dvh,330px); overflow:hidden; border-radius:24px;
+  background:linear-gradient(#75c5ff,#f6f5cc 79%,#97db81 79%); container-type:size; }
+.alarm-scene.rocket { background:linear-gradient(#37358c,#926ec2); }
+.alarm-cloud,.alarm-moon { position:absolute; top:7%; left:7%; font-size:22cqh; }
+.alarm-moon { left:73%; opacity:0; }
+.rocket .alarm-moon { opacity:1; animation:alarmMoon 1.6s both; }
+.alarm-star { position:absolute; left:50%; top:68%; transform:translate(-50%,-50%); --hue:#ffda75; --lv:1; --walk:4s; --delay:0s; }
+.alarm-star .resident-body { width:48cqh; height:48cqh; }
+.alarm-star .hand-fallback { font-size:32cqh; }
+.rocket .alarm-star { animation:alarmLaunch 1.5s both; }
+.alarm-gas,.alarm-cake { position:absolute; font-size:33cqh; left:50%; top:90%; transform:translateX(-50%) rotate(90deg); }
+.alarm-gas { animation:alarmPuff .6s .3s both 2; }
+.alarm-cake { top:-77%; transform:translateX(-50%); animation:alarmDrop .95s both; }
+.cake .alarm-star { animation:alarmSquash 1s both; }
+.alarm-tub { position:absolute; width:71%; left:14%; height:27%; bottom:0; background:#fff8ea; border:5px solid #3965a6;
+  border-radius:12px 12px 60px 60px; box-shadow:inset 0 10px #6ecfff; animation:alarmRise .55s both; }
+.alarm-tub span { position:absolute; right:-3%; top:-78%; font-size:24cqh; animation:wobble 1.6s infinite; }
+.bath .alarm-star { animation:alarmFloat 1.65s ease-in-out infinite; }
+.bath>i { position:absolute; bottom:18%; width:10cqh; aspect-ratio:1; border-radius:50%; background:#d9faff99;
+  border:3px solid white; animation:alarmBubble 1.9s infinite both; }
+.alarm-buttons,.alarm-exit { display:flex; gap:10px; width:100%; }
+.alarm-buttons button,.alarm-exit button { flex:1; padding:6px 2px; background:#e5f0ff; font-weight:800; font-size:16px; border-radius:18px; min-height:45px; }
+.alarm-buttons button:nth-child(2) { background:#c4f4ef; }
+.alarm-buttons button:nth-child(3) { background:#ffe1e7; }
+.alarm-buttons button[aria-pressed=true] { box-shadow:0 0 0 4px #ffb42e; }
+.alarm-buttons span { display:block; font-size:36px; }
+.alarm-exit button:last-child { background:#275998; color:white; }
+@keyframes alarmLaunch {
+  20% { transform:translate(-50%,-35%) scale(1.14,.72); }
+  60% { transform:translate(-50%,-118%) rotate(-14deg); }
+  100% { transform:translate(-50%,-91%) rotate(9deg); }
+}
+@keyframes alarmMoon { 0%,45% { transform:translateX(-40%); } 100% { transform:rotate(385deg); } }
+@keyframes alarmPuff { from { opacity:0; } 35% { opacity:1; } to { opacity:0; transform:translate(-50%,86%) rotate(90deg) scale(1.6); } }
+@keyframes alarmDrop { from { translate:0 -76cqh; } 55% { translate:0 0; } 75% { translate:0 -12cqh; } }
+@keyframes alarmSquash { 55% { transform:translate(-50%,-34%) scale(1.22,.68); } 75% { transform:translate(-50%,-65%); } }
+@keyframes alarmRise { from { translate:0 130%; } }
+@keyframes alarmFloat { 50% { transform:translate(-50%,-79%) rotate(-11deg); } }
+@keyframes alarmBubble { from { opacity:0; } 20% { opacity:1; } to { translate:0 -74cqh; opacity:0; scale:1.6; } }
+@media (max-width:600px) {
+  .town .town-activities { gap:7px; padding:10px 4px 0; }
+  .town .town-place { font-size:15px; padding:6px; gap:3px; }
+  .town .town-place span { font-size:23px; }
+  .alarm-buttons button { font-size:14px; }
+}
+@media (max-height:510px) and (orientation:landscape) {
+  .wake .wake-card { padding:8px 14px; gap:9px; }
+  .wake .wake-card.up { display:grid; width:min(94vw,770px); grid-template-columns:1fr 46%; grid-template-rows:auto 1fr auto; }
+  .wake-card .alarm-scene { grid-row:1/4; height:73dvh; }
+  .wake .wake-sleeper { font-size:50px; }
+  .alarm-name { margin-right:40px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .alarm-scene *, .town-alarm span { animation:none !important; }
+}
