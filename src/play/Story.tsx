@@ -2,7 +2,7 @@ import BonusShow from './bonus/BonusShow'
 import { editions } from './bonus/registry'
 import type { Edition } from './bonus/types'
 import { bonusLines } from '../../shared/bonuses.mjs'
-import PartTale, { PartDoor } from './PartTale'
+import PartTale, { availableFilms } from './PartTale'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CharEntry, Progress, StoryAnswer } from '../types'
 import AnimPlayer from '../anim/AnimPlayer'
@@ -62,6 +62,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
 }) {
   // 只放有戲可以演的故事（文字寫好、場景還沒寫的先不上架）
   const shelf = useMemo(() => shelfOf(library, progress).filter((b) => hasScenes(b.story.id)), [library, progress])
+  const [section, setSection] = useState<'books' | 'bonus' | 'parts'>('books')
   const [special, setSpecial] = useState<Edition>()
   const suggested = useMemo(() => nextBook(shelf), [shelf])
   const [film, setFilm] = useState<number>()
@@ -80,6 +81,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
   const [tried, setTried] = useState<Record<string, string[]>>({})
   /** 剛剛點的那個字（跳一下） */
   const [poked, setPoked] = useState(-1)
+  const openingId = useRef(0)
   const timers = useRef<number[]>([])
   const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)) }
   const clear = () => { timers.current.forEach(clearTimeout); timers.current = [] }
@@ -94,7 +96,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
   useEffect(() => {
     preloadVoice([...Object.values(STORY_FIXED), ...shelf.map((b) => b.story.title)])
     if (!review) say(STORY_FIXED.storyHello, RATE)
-    return () => { clear(); stopSpeech(); holdCelebrations(false) }
+    return () => { openingId.current++; clear(); stopSpeech(); holdCelebrations(false) }
   }, [])
   // 故事還在演的時候，加冕、寶箱先等（跟魔法筆一樣）；讀完或回書架就放行
   useEffect(() => { holdCelebrations(Boolean(review) || (Boolean(reading) && step !== 'done')) }, [review, reading, step])
@@ -155,7 +157,10 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
     if (turn) later(() => say(STORY_FIXED.storyYourTurn, RATE), opening)
     const wait = opening + (turn ? lasts(STORY_FIXED.storyYourTurn) + 200 : 0)
     const started = performance.now()
+    const id = ++openingId.current
     void loadScenes(tale.id).catch(() => undefined).then((scenes) => {
+      // 已返回分類或改選另一本時，舊的載入結果不能再把書打開。
+      if (id !== openingId.current) return
       // 戲載不進來（檔案壞了、離線時還沒快取到）：回書架，不要卡在封面
       if (!scenes) { clear(); stopSpeech(); setReading(null); return }
       const r: Reading = { book: b, scenes, turn, had: new Set(b.stickers.filter((s) => s.got).map((s) => s.beat)) }
@@ -268,7 +273,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
     if (done && next) line(next.say)
   }, [step])
 
-  const leave = () => { clear(); stopSpeech(); setReading(null); setStep('cover'); setBeat('') }
+  const leave = () => { openingId.current++; clear(); stopSpeech(); setReading(null); setStep('cover'); setBeat('') }
   /** 點句子裡的一個字：唸那個字（正在演的時候不搶話） */
   const poke = (c: string, i: number) => {
     if (step === 'play' || step === 'filled' || PUNCT.test(c) || c === BLANK) return
@@ -293,20 +298,52 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
 
   // ---------- 書架 ----------
   if (!reading || !tale || !book) {
+    const bonuses = editions.flatMap(edition => {
+      const book = shelf.find(b => b.story.id === edition.id && b.open)
+      return book ? [{ edition, book }] : []
+    })
+    const films = availableFilms(library, progress)
+    const sections = [
+      ['books', '📚', STORY_FIXED.shelfBooks, shelf.length],
+      ['bonus', '🎬', STORY_FIXED.shelfBonus, bonuses.length],
+      ['parts', '🧩', STORY_FIXED.shelfParts, films.length],
+    ] as const
+    const active = sections.find(([id, , , count]) => id === section && count) ?? sections.find(s => s[3]) ?? sections[0]
+    const category = active[0]
+    const stat = category === 'books' ? `${shelf.filter(b => b.count > 0).length} / ${shelf.length} 本` : `${active[3]} 部`
     return (
       <div className="story">
-        <SubBar title="📚 故事屋" stat={shelf.length ? `${shelf.filter((b) => b.count > 0).length} / ${shelf.length} 本` : undefined} onBack={onBack} />
-        {!shelf.length && <p className="story-empty">故事還在路上！</p>}
-        <div className="story-shelf">
-          {editions.map(edition => {
-            const title = shelf.find(b => b.story.id === edition.id && b.open)
-            return title && <button key={edition.id} className="bonus-door" data-story={edition.id} onClick={() => begin(title, edition)}>
-              <svg viewBox="-130 -130 260 260" aria-hidden><edition.Cover/></svg>
-              {title.story.title} <small>加演版 ▶</small>
-            </button>
-          })}
-          <PartDoor library={library} progress={progress} open={index => { clear(); setFilm(index) }} />
-          {shelf.map((b) => (
+        <SubBar title="📚 故事屋" stat={active[3] ? stat : undefined} onBack={onBack} />
+        {sections.filter(s => s[3]).length > 1 && <nav className="story-sections" aria-label="故事分類">
+          {sections.map(([id, icon, label, count]) => count > 0 && (
+            <button key={id} aria-pressed={category === id} onClick={() => {
+              clear(); stopSpeech(); setSection(id); say(label, RATE)
+            }}><span aria-hidden>{icon}</span>{label}</button>
+          ))}
+        </nav>}
+        {!active[3] && <p className="story-empty">故事還在路上！</p>}
+        <div key={category} className={'story-shelf' + (category === 'books' ? '' : ' story-shows')}>
+          {category === 'bonus' && bonuses.map(({ edition, book }) => (
+            <article className="story-book" key={edition.id}>
+              <button className="story-cover bonus-door" data-story={edition.id} onClick={() => begin(book, edition)}>
+                <span className="story-cover-art" aria-hidden><svg viewBox="-130 -130 260 260"><edition.Cover/></svg></span>
+                <b className="story-cover-title">{book.story.title}</b>
+                <span className="story-cover-tag">▶ 加演版</span>
+              </button>
+            </article>
+          ))}
+          {category === 'parts' && films.map(({ film, index, score }) => (
+            <article className="story-book" key={film.hero}>
+              <button className="story-cover" onClick={() => { clear(); stopSpeech(); setFilm(index) }}>
+                <span className="story-cover-art" aria-hidden>
+                  <img src={'/hero/' + film.hero + '/' + film.cover + '.png'} alt="" draggable={false}/>
+                </span>
+                <b className="story-cover-title">{film.title}</b>
+                <span className="story-cover-tag">⭐ {score}　▶</span>
+              </button>
+            </article>
+          ))}
+          {category === 'books' && shelf.map((b) => (
             <article key={b.story.id} className={'story-book' + (b.open ? '' : ' locked') + (suggested === b ? ' next' : '')}>
               <button className="story-cover" onClick={() => (b.open ? begin(b) : locked(b))} aria-label={b.open ? `讀「${b.story.title}」` : `「${b.story.title}」還沒打開`}>
                 <span className="story-cover-art" aria-hidden>

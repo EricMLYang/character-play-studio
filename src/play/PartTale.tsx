@@ -45,13 +45,22 @@ const monsters: Record<string, { pose: string; hint: string; icon: string; sound
 const choices = [...acts[0].options, ...acts[1].options]
 
 const shelf = [...PART_FILMS, { title: '雷蛙的神祕蛋', hero: 'boomfrog', cover: 'peek', acts }]
-export function PartDoor({ library, progress, open }: { library: CharEntry[]; progress: Progress; open: (index: number) => void }) {
-  return <div className="egg-shelf">{shelf.map((film, index) => {
+// 保留原索引，部分影片還缺字卡時也能開到選中的那一部。
+export function availableFilms(library: CharEntry[], progress: Progress) {
+  const chars = new Set(library.map(e => e.char))
+  return shelf.flatMap((film, index) => {
     const cards = film.acts.flatMap(a => [...a.options])
-    if (!cards.every(o => library.some(e => e.char === o.char))) return null
+    if (!cards.every(o => chars.has(o.char))) return []
+    const stars = cards.filter(o => progress.partScenes?.[o.char]).length
+    return [{ film, index, score: `${stars}/${cards.length}` }]
+  })
+}
+
+export function PartDoor({ library, progress, open }: { library: CharEntry[]; progress: Progress; open: (index: number) => void }) {
+  return <div className="egg-shelf">{availableFilms(library, progress).map(({ film, index, score }) => {
     return <button className="egg-door" key={film.hero} onClick={() => open(index)}>
       <img src={'/hero/' + film.hero + '/' + film.cover + '.png'} alt="" />
-      <span>{film.title}<small>⭐ {cards.filter(o => progress.partScenes?.[o.char]).length}/4 ▶</small></span>
+      <span>{film.title}<small>⭐ {score} ▶</small></span>
     </button>
   })}</div>
 }

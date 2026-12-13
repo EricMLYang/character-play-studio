@@ -1,14 +1,3 @@
-.bonus-door { grid-column: span 2; display: flex; align-items: center; justify-content: center; justify-self: stretch;
-  background: #fff3cd; color: #512a34; border-radius: 26px; padding: 4px 10px; gap: 7px;
-  box-shadow: 0 5px #e69a5e; font-weight: 800; font-size: clamp(17px, 2.6vw, 26px); }
-.bonus-door svg { width: 2.6em; height: 2.6em; }
-.bonus-door small { border-radius: 20px; padding: 5px 10px; background: #bb4338; color: white; font-size: .72em; }
 .bonus-tap { padding: 0; touch-action: manipulation; }
 .bonus-film { display: block; width: 100%; height: 100%; }
 .bonus-film text { font-family: "Apple Color Emoji", "Segoe UI Emoji", var(--kai); }
-@media (max-width: 365px) {
-  .bonus-door { grid-column: 1 / -1; }
-}
-@media (max-width: 420px) {
-  .bonus-door { padding: 4px 9px; gap: 7px; }
-}

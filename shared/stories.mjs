@@ -2110,6 +2110,7 @@ export const STORY_FIXED = {
   storyListen: '聽一聽，找出這個字！',
   storyFound: '找到了！',
   storySkip: '想跳過就按箭頭，看貼紙！',
+  shelfBooks: '故事書', shelfBonus: '加演版', shelfParts: '部首劇場',
   storyHello: '歡迎來到故事屋！挑一本來讀！',
   storyChoose: '換你決定！讀讀看，選一個字！',
   storyChooseShort: '你來選！',

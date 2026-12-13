@@ -163,3 +163,35 @@
 @media (prefers-reduced-motion: reduce) {
   .story-stage, .story-book.next .story-cover, .story-option, .story-sticker.fresh .story-sticker-art { animation-duration: .01ms; }
 }
+
+/* 分類只占一行。加演和部首影片共用故事封面，數量少時整排置中。 */
+.story-sections {
+  display: flex; align-self: center; flex: none; gap: 3px; margin: 0 0 8px; padding: 4px;
+  border-radius: 32px; background: #ffffffc9; box-shadow: 0 3px 0 #4183ad33;
+}
+.story-sections button {
+  display: flex; align-items: center; justify-content: center; gap: .35em;
+  min-height: 44px; padding: 4px clamp(9px, 3vw, 34px); border-radius: 26px;
+  font-size: clamp(15px, 2.4vw, 21px); font-weight: 800; color: #345572; background: transparent;
+}
+.story-sections button span { font-size: 1.25em; }
+.story-sections button[aria-pressed="true"] { background: #285781; color: white; }
+.story-shows {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  padding-top: clamp(16px, 4vh, 48px);
+}
+.story-shows .story-book { width: min(calc(50% - 9px), 21vw, 240px); }
+.story-shows .story-cover-art > :first-child { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.story-shows .story-cover-title { font-size: clamp(19px, 3vw, 29px); }
+@media (max-width: 700px) {
+  .story-shows .story-book { width: min(calc(50% - 9px), 220px); }
+}
+@media (max-width: 370px) {
+  .story-sections button { padding-inline: 5px; gap: 3px; font-size: 14px; }
+}
+@media (max-height: 480px) {
+  .story-sections { margin-bottom: 0; padding: 2px; }
+  .story-shows { padding-top: 10px; }
+  .story-shows .story-book { width: min(21vw, 40vh); }
+  .story-shows .story-cover-title { font-size: 18px; }
+}
