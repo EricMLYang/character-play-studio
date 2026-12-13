@@ -48,3 +48,23 @@ test('青蛙跟著五個鼓點跳、慢字懸空，第三下才翻跟斗', async
     assert.equal(dance('慢', 2, .42, hits).roll, hits % 3 === 0)
   }
 })
+
+test('小老鼠踩到貓頭才回彈，六個選字都能在第三口把蛋糕扣上去', async () => {
+  const { cakePose, landing } = await import('../src/play/bonus/cakeMotion.ts')
+  const at = t => cakePose('跳', t, 0, 10)
+  const impact = at(landing)
+  assert.equal(impact.contact, 1)
+  assert.equal(impact.mouseX, impact.catX)
+  assert.ok(at(landing - .23).mouseY < impact.mouseY)
+  assert.ok(at(landing + .23).mouseY < impact.mouseY)
+  for (const c of '跑跳爬酸苦甜') {
+    const pose = (hits, age) => cakePose(c, 2.1, hits, age)
+    for (const hits of [0, 1, 2, 4, 5]) assert.equal(pose(hits, .6).hat, false)
+    assert.equal(pose(3, .23).hat, false)
+    const hat = pose(3, .6)
+    assert.equal(hat.hat, true)
+    assert.equal(hat.catX, hat.cakeX)
+    assert.ok(hat.cakeY < hat.catY - 90)
+    assert.ok(pose(3, .23).cakeY < hat.cakeY)
+  }
+})
