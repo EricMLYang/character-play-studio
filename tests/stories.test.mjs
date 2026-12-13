@@ -288,3 +288,37 @@ test('字跟著聲音亮：標點不亮、停在前一個字，唸完就不亮',
   assert.deepEqual(order, [0, 1, 3, 4], '依序亮 有、火、不、冷，逗號與驚嘆號不亮')
   assert.equal(litIndex(text, 1.3, 1.3), -1)
 })
+
+test('爸爸包餃子加演：六個選項都有旁白，拆開再合起來不漏筆', async () => {
+  const { DUMPLING_LINES, storyLines } = await import('../shared/stories.mjs')
+  const { strokeGroup, bounceAt, lengthOfAct } = await import('../src/play/dumplingMotion.ts')
+  const chars = choiceChars(storyById('dumpling'))
+  assert.deepEqual(new Set(Object.keys(DUMPLING_LINES)), new Set(chars))
+  const lines = new Set(storyLines())
+  assert.ok(lines.has(STORY_FIXED.dumplingInvite))
+  for (const char of chars) {
+    assert.ok(lines.has(DUMPLING_LINES[char]))
+    const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/strokes', char + '.json'), 'utf8'))
+    const groups = data.strokes.map((_, i) => strokeGroup(char, i, data.radStrokes ?? []))
+    const moving = groups.filter(n => n >= 0)
+    assert.equal(moving.length, '心蟲'.includes(char) ? data.strokes.length : data.radStrokes.length)
+    assert.equal(new Set(moving).size, char === '蟲' ? 3 : char === '冰' ? 2 : 1)
+    if (char === '蟲') assert.deepEqual([0, 1, 2].map(n => moving.filter(v => v === n).length), [6, 6, 6])
+  }
+  assert.deepEqual(bounceAt(-1), bounceAt(2))
+  assert.ok(bounceAt(.32).width > 1 && bounceAt(.54).height > 60)
+  assert.ok(lengthOfAct(1) > 3.5 && lengthOfAct(4) > 4)
+})
+
+test('餃子演出的重心和部件同步，戳肚子可以掙脫冰塊再跳一次', async () => {
+  const { actingAt } = await import('../src/play/dumplingMotion.ts')
+  const at = (c, t, tap = 10) => actingAt(c, t, tap)
+  assert.ok(at('冰', 2.07).height < 5)
+  assert.ok(at('冰', 2.07, .42).height > 70)
+  assert.ok(at('果', 2.15).width > 1.4)
+  assert.ok(at('心', 2.43).kiss > .9)
+  for (const c of '糖果蟲冰茶心') {
+    assert.equal(at(c, 3.6).height, 0)
+    assert.equal(at(c, 3.6).width, 1)
+  }
+})

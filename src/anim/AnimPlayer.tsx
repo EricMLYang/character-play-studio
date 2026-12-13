@@ -13,12 +13,14 @@ import './anim.css'
  * 播放一份劇本。畫面只看 t：播放時用 rAF 推進 t，拖曳或 frozenAt 時直接指定 t。
  * 唸字與音效只在「正常往前播」跨過時間點時觸發，拖曳不會出聲。
  */
-export default function AnimPlayer({ clip, playing, t, onTime, onEnd, art = '3d' }: {
+export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, art = '3d' }: {
   clip: Clip
   playing: boolean
   t: number
   onTime: (t: number) => void
   onEnd?: () => void
+  /** 特寫版可在角色原來的位置畫關節動畫，沿用劇本的對位、遮擋和運鏡。 */
+  actorArt?: (emoji: string, size: number, time: number) => React.ReactNode
   /** 3d（預設）：public/emoji3d 的 3D 渲染圖（沒有圖的照樣用 emoji 字）；emoji：系統 emoji 字 */
   art?: Art
 }) {
@@ -155,7 +157,7 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, art = '3d'
               </clipPath>
               <g clipPath={`url(#half${uid}-${a.id})`}><Emoji char={a.emoji} size={a.size} art={art} /></g>
             </>
-          : <Emoji char={a.emoji} size={a.size} art={art} />}
+          : actorArt?.(a.emoji, a.size, t) ?? <Emoji char={a.emoji} size={a.size} art={art} />}
       </g>
     )
   }
