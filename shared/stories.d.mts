@@ -1,4 +1,4 @@
-export type StoryOption = { char: string; emoji: string; text: string; ok?: boolean }
+export type StoryOption = { char: string; emoji: string; text: string; ok?: boolean; hint?: string }
 export type ReadPage = { id: string; text: string }
 export type ChoicePage = { id: string; ask: string; options: StoryOption[]; all?: boolean }
 export type StoryPage = ReadPage | ChoicePage

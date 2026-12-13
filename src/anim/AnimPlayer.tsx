@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { loadChar, type CharData } from '../play/Strokes'
 import { preloadVoice, say } from '../lib/audio'
 import * as sfx from '../lib/sfx'
@@ -8,6 +8,8 @@ import { PROP_BOX } from './props'
 import { FLIP_3D } from './flip3d'
 import { actorsAt, askAt, askFxAt, cameraAt, emptyFrameAt, fxAt, glyphAt, glyphDoneAt, hasGlyph, isV2, lightAt, landings, strokesAt, toStage, FLOOR, PROP_PREFIX, propSrc, GLYPH_MID, GLYPH_TRANSFORM, type Clip, type Vec } from './clip'
 import './anim.css'
+
+const Mooncake = lazy(() => import('../story/films/Mooncake'))
 
 /**
  * 播放一份劇本。畫面只看 t：播放時用 rAF 推進 t，拖曳或 frozenAt 時直接指定 t。
@@ -33,7 +35,7 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
     // 故事屋的場景沒有國字，不用抓筆順
     if (hasGlyph(clip)) loadChar(clip.char).then((d) => alive && setData(d)).catch(() => {})
     // 唸字音檔先抓好，cue 到的那一刻才不會慢半拍
-    preloadVoice(clip.cues.map((c) => ('say' in c ? c.say : undefined)))
+    preloadVoice([clip.film?.hint, ...clip.cues.map((c) => ('say' in c ? c.say : undefined))])
     return () => { alive = false }
   }, [clip])
 
@@ -73,6 +75,7 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
     last.current = t
     if (!playing || t <= prev || t - prev > 0.5) return
     const crossed = (at: number) => at > prev && at <= t
+    if (clip.film?.hint && crossed(.25)) say(clip.film.hint, .8)
     for (const c of clip.cues) {
       if (!crossed(c.at)) continue
       if ('say' in c) say(c.say, 0.8)
@@ -115,6 +118,9 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
   const onGlyph = (c: Vec) => (v2 ? { x: g.x + (c.x - GLYPH_MID.x) * g.k, y: g.y + (c.y - GLYPH_MID.y) * g.k } : c)
   // 同一頁可能有兩個播放器（Studio 預覽），漸層 id 不能撞
   const uid = useId().replace(/:/g, '')
+  if (clip.film?.id === 'mooncake') return <Suspense fallback={null}>
+    <Mooncake beat={clip.film.beat} time={t} duration={clip.duration}/>
+  </Suspense>
   const warm = `warm${uid}`
   const sky = `sky${uid}`, gloss = `gloss${uid}`, vignette = `vig${uid}`, shine = `shine${uid}`, glyphClip = `gclip${uid}`
 

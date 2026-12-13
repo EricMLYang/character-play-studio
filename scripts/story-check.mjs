@@ -59,6 +59,10 @@ export async function sceneProblems(story, scenes) {
     if (says.length !== 1) errors.push(`${where}：要剛好一句 say，現在 ${says.length} 句`)
     else {
       if (says[0].say !== lines.get(beat)) errors.push(`${where}：唸的是「${says[0].say}」，要跟故事那一句「${lines.get(beat)}」一字不差`)
+      if (clip.film?.hint) {
+        const hint = voice[clip.film.hint]?.dur
+        if (hint && .25 + hint > says[0].at) errors.push(`${where}：部件提示還沒唸完就開始唸正文`)
+      }
       const dur = voice[says[0].say]?.dur ?? 0.28 * [...says[0].say].length + 0.5
       if (says[0].at < 0.2) errors.push(`${where}：那句話 ${says[0].at}s 就唸，太早（一換頁他還沒看到畫面）`)
       if (clip.duration < says[0].at + dur + 0.5) errors.push(`${where}：太短。句子 ${says[0].at}s 開始、要唸 ${dur.toFixed(2)}s，劇本只有 ${clip.duration}s（唸完至少再留 0.5 秒）`)

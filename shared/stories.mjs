@@ -2051,6 +2051,45 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    id: 'mooncake', title: '小豬的月餅跑了', hero: 'pig', emoji: '🥮',
+    pages: [
+      { id: 'moon', text: '月上山頭，小豬餓了。' },
+      { id: 'plate', text: '桌上有一個大月餅。' },
+      { id: 'toes', text: '小豬一開口，月餅就有了腳！' },
+      { id: 'chase', ask: '小豬也會＿！', all: true, options: [
+        { char: '跑', emoji: '👟', hint: '跑，足字旁！', text: '月餅跑，小豬跑，桌子也跑了！' },
+        { char: '跳', emoji: '🦘', hint: '跳，也有足字旁！', text: '月餅跳，小豬跳，頭上多了個包！' },
+      ] },
+      { id: 'bank', text: '到了河口，月餅不走了。' },
+      { id: 'eyes', text: '月餅在哭！誰在裡面？' },
+      { id: 'hello', text: '我不是月餅！我是小龜！' },
+      { id: 'home', text: '媽媽在那頭，河裡沒有水了。' },
+      { id: 'bed', ask: '河裡有了＿！', options: [
+        { char: '沙', emoji: '🏖️', hint: '沙，左邊三點水！', text: '沙子太多了，只看見小豬的鼻子！' },
+        { char: '冰', emoji: '🧊', hint: '冰，左邊兩點水！', text: '冰上好玩，回不了家啦！' },
+        { char: '水', emoji: '💧', hint: '水，整個字一起來！', text: '有水了！小龜游好快！', ok: true },
+      ] },
+      { id: 'spout', text: '水一噴，小龜飛上天了！' },
+      { id: 'bean', text: '小豬不會飛。他吃了一大口豆子。' },
+      { id: 'rocket', text: '好大一個屁！小豬也上天了！' },
+      { id: 'fall', text: '小龜叫了，小豬快接我！' },
+      { id: 'sky', ask: '天上來了＿！', options: [
+        { char: '雷', emoji: '⚡', hint: '雷，雨字頭，下面田！', text: '一打雷，小豬的頭髮都起來了！' },
+        { char: '雪', emoji: '⛄', hint: '雪，也有雨字頭！', text: '小豬變雪人，小龜也變雪人！' },
+        { char: '雲', emoji: '☁️', hint: '雲，雨字頭來幫忙！', text: '雲來了！小豬接到小龜了！', ok: true },
+      ] },
+      { id: 'down', text: '他們坐在雲上，慢慢下來。' },
+      { id: 'together', text: '媽媽抱小龜，小龜抱小豬。' },
+      { id: 'gift', text: '龜媽媽給小豬一個大月餅。' },
+      { id: 'listen', text: '小豬聽了聽。裡面是誰？' },
+      { id: 'inside', ask: '月餅裡有＿！', options: [
+        { char: '豆', emoji: '🫘', hint: '豆，整個字跳出來！', text: '是豆子！一個屁，月餅上天了！', ok: true },
+        { char: '糖', emoji: '🍬', hint: '糖，左邊米字旁！', text: '糖在鼻子上！小豬變糖人了！', ok: true },
+        { char: '蛋', emoji: '🥚', hint: '蛋，下面藏著虫！', text: '蛋開了！小龜寶寶叫小豬媽媽！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
@@ -2133,7 +2172,7 @@ export function storyLines() {
     for (const page of story.pages) {
       if (!isChoice(page)) { out.add(page.text); continue }
       if (askLead(page)) out.add(askLead(page))
-      for (const o of page.options) { out.add(filled(page, o)); out.add(o.text) }
+      for (const o of page.options) { out.add(filled(page, o)); out.add(o.text); if (o.hint) out.add(o.hint) }
     }
   }
   return [...out]

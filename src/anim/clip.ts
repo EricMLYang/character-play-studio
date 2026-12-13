@@ -102,7 +102,7 @@ export type Build = {
 export type Cue =
   | { at: number; say: string }
   | { at: number; sfx: 'crack' | 'boing' | 'clink' | 'gulp' | 'rumble' | 'bubble' | 'poof' | 'plop' | 'cheer' | 'tap'
-      | 'bonk' | 'whoosh' | 'slide' | 'deflate' | 'splash' | 'hic' | 'blip' | 'laser' | 'achoo' }
+      | 'bonk' | 'whoosh' | 'slide' | 'deflate' | 'toot' | 'splash' | 'hic' | 'blip' | 'laser' | 'achoo' }
 
 /**
  * 國字的效果。wobble／pulse／shake 做完就回原狀。
@@ -184,6 +184,8 @@ export type Camera =
 export type Light = { at: number; dur: number; level: number }
 
 export type Clip = {
+  /** 整頁以關節動畫演出，仍沿用播放器的時鐘與音效。 */
+  film?: { id: 'mooncake'; beat: string; hint?: string }
   /**
    * 片型。沒寫是 v1（國字在後半段才在正中央拼起來）。2 是 v2「字是主角」（docs/clip-v2-plan.md）：
    * 國字從第一格就以「空的字框」（淡淡的輪廓）停在畫面上方（等同 park），筆畫飛上去填進字框；
