@@ -8,7 +8,7 @@ const sides = [-1, 1]
 const cocoa = '#612d40'
 
 export function Pig({ t, char, hits, tapAge, acting }: StageProps & {
-  acting?: { lift: number; stride: number; look: number; gasp: boolean }
+  acting?: { lift: number; stride: number; look: number; gasp: boolean; noNose?: boolean }
 }) {
   const id = useId()
   const tap = clamp01(tapAge / .78)
@@ -50,7 +50,7 @@ export function Pig({ t, char, hits, tapAge, acting }: StageProps & {
         <g transform="translate(0 -24)"><Eyes look={acting?.look ?? -7 * cos(t * 3)} lift={lift} blink={t % 2.4 > 2.28 || frozen > .8 || poke > .8}/></g>
         {puff > 0 && sides.map(s => <circle key={s} cx={s * 68} cy="17" r={14 + puff * 21} fill="#ff9298"/>)}
         {puff > .3 || acting?.gasp ? <circle cy="42" r={acting?.gasp ? 11 : 5} fill={cocoa}/> : <path d={`M-20 37Q0 44 20 37 Q0 ${60 + 12 * lift} -20 37Z`} fill="#ce365d"/>}
-        <g transform={`translate(0 ${12 + 12 * (nose - 1)}) scale(${nose}) rotate(${poke * 25 + cookie * 19 * sin(t * 7)})`}>
+        <g opacity={acting?.noNose ? 0 : 1} transform={`translate(0 ${12 + 12 * (nose - 1)}) scale(${nose}) rotate(${poke * 25 + cookie * 19 * sin(t * 7)})`}>
           <rect x="-35" y="-21" width="70" height="46" rx={21 - 14 * frozen} fill={cookie ? '#ffc469' : frozen ? '#91edff' : '#ff7287'}/>
           {sides.map(s => <ellipse key={s} cx={s * 13} rx="6" ry="10" fill={cocoa} stroke="none"/>)}
           {cookie > 0 && [-24,-5,22,4].map((x,i) => <circle key={x} cx={x} cy={i%2 ? 14 : -11} r="4" fill="#84372c" stroke="none"/>)}

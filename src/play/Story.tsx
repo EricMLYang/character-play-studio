@@ -583,6 +583,8 @@ function StoryListen({ tale, story, question, onAnswer, onExit }: {
 
 /** 封面那張圖的網址：一般是主角的 idle／happy；主演是公版人物（只有道具圖）的書用 cover 寫的那兩張 */
 function coverSrc(story: Tale, open = true) {
+  // 全程動畫直接用劇中角色合成封面，不走場景道具的切圖流程。
+  if (story.reelCover) return '/story-covers/' + story.id + '.png'
   const art = coverOf(story, open)
   return art.startsWith(PROP_PREFIX) ? propSrc(art) : `/hero/${art.slice('hero:'.length)}.png`
 }

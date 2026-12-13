@@ -1,7 +1,7 @@
 // 第一幕聽音找字，第二幕自由改變劇情，第三幕把最後一個字寫出來。
 // 選項依序是字、圖示、角色反應。第二幕的選擇決定紀念造型和結局。
 export const QUESTS = [
-  {id:'frost',title:'冰凍小豬',hero:'pig',icon:'🧊',stories:['cold','mooncake'],colors:['#66b9f5','#e4faff'],
+  {id:'frost',title:'冰凍小豬',hero:'pig',icon:'🧊',stories:['cold','mooncake','noserun'],colors:['#66b9f5','#e4faff'],
     ask:'小豬凍住啦！找出火，幫小豬解凍！', answer:'火',
     picks:[['雪','❄️','雪！冷到變成雪人啦！'],['火','🔥','火！冰塊融化了，屁股好暖和！'],['水','💧','水！糟了，冰塊又大了一圈！']],
     choose:'咕嚕嚕！小豬餓了，蛋的後面接什麼？',stem:'蛋',
@@ -13,13 +13,13 @@ export const QUESTS = [
     choose:'恐龍要開早餐店，今天做什麼餅？',stem:'餅',prefix:true,
     paths:[['蛋','🌯','蛋餅！把恐龍包成一大捲！','蛋餅龍'],['月','🥮','月餅！圓滾滾，滾到頭頂去！','月餅龍'],['蝦','🦐','蝦餅！蝦子夾住我的尾巴啦！','蝦餅龍']],
     write:'吃',pen:'把口字旁寫出來，寫完吃，就開動！',finish:'吃！啊嗚！吃得太快，打了一個大嗝！'},
-  {id:'concert',title:'雷蛙演唱會',hero:'frog',icon:'🎤',stories:['drum','thunderdance','frogwake','dadnap'],colors:['#a483ee','#ffe9cd'],
+  {id:'concert',title:'雷蛙演唱會',hero:'frog',icon:'🎤',stories:['drum','thunderdance','frogwake','dadnap','eggsong'],colors:['#a483ee','#ffe9cd'],
     ask:'雷蛙唱不出聲！找出一個口，幫牠開嗓！',answer:'口',
     picks:[['日','☀️','日！燈太亮，睜不開眼啦！'],['目','👀','目！怎麼多了一雙眼睛？'],['口','👄','口！哇，嘴巴張得好大！']],
     choose:'叫和唱都有口字旁。幫雷蛙挑一種叫聲！',stem:'叫',prefix:true,
     paths:[['大','📣','大叫！連假牙都飛出來了！','大嗓門雷蛙'],['尖','🎵','尖叫！音符把耳朵拉長啦！','長耳雷蛙'],['怪','🌀','怪叫！頭上的毛捲起來了！','捲毛雷蛙']],
     write:'口',pen:'寫一個口，讓全場一起唱！',finish:'口！雷蛙一開口，台下的星星全都跳起來啦！'},
-  {id:'laundry',title:'老鼠內褲大盜',hero:'mouse',icon:'🩳',stories:['nightgrab','rivercross','chasethief','cake'],colors:['#868fee','#ffe4dc'],
+  {id:'laundry',title:'老鼠內褲大盜',hero:'mouse',icon:'🩳',stories:['nightgrab','rivercross','chasethief','cake','bunthief'],colors:['#868fee','#ffe4dc'],
     ask:'誰偷走全鎮的內褲？找出衣，抓住衣服小偷！',answer:'衣',
     picks:[['毛','🪶','毛！哈哈哈，腳底好癢！'],['衣','👕','衣！抓到了，老鼠把衣服穿反了！'],['雨','🌧️','雨！衣服全都濕了！']],
     choose:'老鼠想把衣服還回去。先還哪一件？',stem:'衣',prefix:true,

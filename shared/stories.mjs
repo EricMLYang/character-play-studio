@@ -2090,6 +2090,99 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    id: 'bunthief', reelCover: true, title: '餃子裡的小偷', hero: 'mouse', emoji: '🥟',
+    pages: [
+      { id: 'table', text: '桌上一個餃子，桌下一隻小老鼠。' },
+      { id: 'peek', text: '貓來了！大大的眼在看我！' },
+      { id: 'wrap', ask: '小老鼠用什麼包？用＿！', all: true, options: [
+        { char: '葉', emoji: '🍃', hint: '葉，草字頭！', text: '葉子包好，耳在外面！' },
+        { char: '菜', emoji: '🥬', hint: '菜，也有草字頭！', text: '菜包好，屁屁在外面！' },
+      ] },
+      { id: 'dough', text: '有了！白白的麵皮，包好！' },
+      { id: 'count', text: '貓看了看，一，二。多了一個餃子？' },
+      { id: 'sniff', ask: '貓用＿來探一探。', options: [
+        { char: '腳', emoji: '🦶', hint: '腳，左邊月！', text: '腳一摸，餃子也有腳！' },
+        { char: '鼻', emoji: '🐽', hint: '鼻，上面自！', text: '鼻子一聞，好大一個屁！', ok: true },
+      ] },
+      { id: 'blast', text: '貓飛上天，桌上只有一個餃子。' },
+      { id: 'bite', text: '小老鼠吃了一口。我的牙！' },
+      { id: 'crack', ask: '餃子裡有＿！', options: [
+        { char: '石', emoji: '🪨', hint: '石，下面口！', text: '石頭？小老鼠的牙在跳！' },
+        { char: '牙', emoji: '🦷', hint: '牙，一起跳！', text: '牙！餃子也想吃小老鼠！', ok: true },
+      ] },
+      { id: 'reveal', text: '尖尖的耳，一個大嘴。是小貓！' },
+      { id: 'hungry', text: '我也好餓！我也來偷吃！' },
+      { id: 'share', text: '大貓回來了。小偷們，一起包！' },
+      { id: 'filling', ask: '今天包＿！', options: [
+        { char: '蝦', emoji: '🦐', hint: '蝦，左邊虫！', text: '蝦餃一跳，三個嘴都沒接到！', ok: true },
+        { char: '糖', emoji: '🍬', hint: '糖，米字旁！', text: '糖餃好甜！三個嘴都打不開！', ok: true },
+        { char: '豆', emoji: '🫘', hint: '豆，一起飛！', text: '豆餃一個屁！大家都上天了！', ok: true },
+      ] },
+    ],
+  },
+  {
+    id: 'eggsong', reelCover: true, title: '雷蛙不要叫', hero: 'thunder', emoji: '🪺',
+    pages: [
+      { id: 'pond', text: '晚上，河口有一個小小的蛋。' },
+      { id: 'hush', text: '蛋在睡。雷蛙，今天不要叫！' },
+      { id: 'quiet', ask: '雷蛙想偷偷＿。', all: true, options: [
+        { char: '笑', emoji: '😆', hint: '笑，竹字頭！', text: '嘴沒有笑，肚子在笑！' },
+        { char: '叫', emoji: '📣', hint: '叫，口字旁！', text: '叫了一下，星星都跳起來！' },
+      ] },
+      { id: 'shake', text: '蛋跳一下，雷蛙跳一下。再來！' },
+      { id: 'storm', text: '天上也想打雷了！' },
+      { id: 'pillow', ask: '給蛋一個＿。', options: [
+        { char: '冰', emoji: '🧊', hint: '冰，兩點水！', text: '冰好冷！蛋有了小冰腳！' },
+        { char: '雲', emoji: '☁️', hint: '雲，雨字頭！', text: '雲白白，蛋在雲上睡。', ok: true },
+      ] },
+      { id: 'swallow', text: '雷蛙一大口，把雷吃了！' },
+      { id: 'belly', text: '肚子一閃，屁屁也一閃。' },
+      { id: 'hold', ask: '快用手＿一下！', options: [
+        { char: '打', emoji: '🥁', hint: '打，提手旁！', text: '打一下，肚子叫三下！' },
+        { char: '抱', emoji: '🤗', hint: '抱，提手旁！', text: '抱好肚子，雷不叫了。', ok: true },
+      ] },
+      { id: 'loud', text: '好大一個屁！不是我！' },
+      { id: 'open', text: '蛋開了。小小的雷蛙說，是我啦！' },
+      { id: 'sleep', text: '大雷蛙睡了。小雷蛙，不要叫！' },
+      { id: 'lullaby', ask: '小雷蛙叫來了＿！', options: [
+        { char: '雨', emoji: '🌧️', hint: '雨，四個點！', text: '雨下在嘴裡，大雷蛙睡了也會喝！', ok: true },
+        { char: '雪', emoji: '❄️', hint: '雪，雨字頭！', text: '雪白白，爸爸的頭髮也白了！', ok: true },
+        { char: '星', emoji: '⭐', hint: '星，上面日！', text: '星星來了，也在爸爸嘴裡睡！', ok: true },
+      ] },
+    ],
+  },
+  {
+    id: 'noserun', reelCover: true, title: '小豬的鼻子有腳', hero: 'pig', emoji: '🐽',
+    pages: [
+      { id: 'garden', text: '早上，小豬想聞花。' },
+      { id: 'sneeze', text: '鼻子一噴！小豬的鼻子飛了！' },
+      { id: 'feet', text: '鼻子，不要走！你有腳？' },
+      { id: 'race', ask: '鼻子會＿！', all: true, options: [
+        { char: '跑', emoji: '👟', hint: '跑，足字旁！', text: '鼻子跑好快，小豬吃了一口土！' },
+        { char: '跳', emoji: '🦘', hint: '跳，足字旁！', text: '鼻子跳上頭，小豬變牛！' },
+      ] },
+      { id: 'stop', text: '到了河口，鼻子不走了。' },
+      { id: 'bait', ask: '給鼻子聞＿！', options: [
+        { char: '辣', emoji: '🌶️', hint: '辣，右邊束！', text: '好辣！鼻子噴火了！' },
+        { char: '花', emoji: '🌸', hint: '花，草字頭！', text: '鼻子對花說，你也想回家？', ok: true },
+      ] },
+      { id: 'lost', text: '小花在水上，媽媽在那頭。' },
+      { id: 'boat', text: '鼻子跳下水，小花坐上去。' },
+      { id: 'paddle', ask: '小豬快來＿！', options: [
+        { char: '喝', emoji: '🥤', hint: '喝，口字旁！', text: '小豬喝了水，肚子變球！' },
+        { char: '接', emoji: '👐', hint: '接，提手旁！', text: '接到了！小花回家了！', ok: true },
+      ] },
+      { id: 'kiss', text: '花媽媽親小花，小花親鼻子。' },
+      { id: 'home', text: '鼻子，回到我的臉上來！' },
+      { id: 'wrong', text: '不是那裡！那是我的屁屁！' },
+      { id: 'new', ask: '鼻子在＿上！', options: [
+        { char: '耳', emoji: '👂', hint: '耳，一起聽！', text: '耳上有鼻子，聽到花了！', ok: true },
+        { char: '腳', emoji: '🦶', hint: '腳，左邊月！', text: '腳上有鼻子！誰的腳好酸？', ok: true },
+        { char: '頭', emoji: '🐷', hint: '頭，右邊頁！', text: '頭上有鼻子，鼻子上有小豬！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)

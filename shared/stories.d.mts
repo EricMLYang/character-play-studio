@@ -3,7 +3,7 @@ export type ReadPage = { id: string; text: string }
 export type ChoicePage = { id: string; ask: string; options: StoryOption[]; all?: boolean }
 export type StoryPage = ReadPage | ChoicePage
 /** hero：public/hero/ 的主角（封面、今天的路）；cover：主演只有道具圖時封面改用這兩張（'prop:<名字>'） */
-export type Story = { id: string; title: string; hero: string; cover?: { idle: string; happy: string }; emoji: string; pages: StoryPage[] }
+export type Story = { id: string; title: string; hero: string; reelCover?: boolean; cover?: { idle: string; happy: string }; emoji: string; pages: StoryPage[] }
 export type Sticker = { beat: string; char: string; emoji: string }
 
 export const BLANK: string

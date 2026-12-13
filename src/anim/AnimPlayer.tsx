@@ -9,6 +9,7 @@ import { FLIP_3D } from './flip3d'
 import { actorsAt, askAt, askFxAt, cameraAt, emptyFrameAt, fxAt, glyphAt, glyphDoneAt, hasGlyph, isV2, lightAt, landings, strokesAt, toStage, FLOOR, PROP_PREFIX, propSrc, GLYPH_MID, GLYPH_TRANSFORM, type Clip, type Vec } from './clip'
 import './anim.css'
 
+const StoryReel = lazy(() => import('../story/films/StoryReel'))
 const Mooncake = lazy(() => import('../story/films/Mooncake'))
 
 /**
@@ -118,6 +119,9 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
   const onGlyph = (c: Vec) => (v2 ? { x: g.x + (c.x - GLYPH_MID.x) * g.k, y: g.y + (c.y - GLYPH_MID.y) * g.k } : c)
   // 同一頁可能有兩個播放器（Studio 預覽），漸層 id 不能撞
   const uid = useId().replace(/:/g, '')
+  if (clip.film && clip.film.id !== 'mooncake') return <Suspense fallback={null}>
+    <StoryReel key={clip.film.id+clip.film.beat} book={clip.film.id} beat={clip.film.beat} time={t}/>
+  </Suspense>
   if (clip.film?.id === 'mooncake') return <Suspense fallback={null}>
     <Mooncake beat={clip.film.beat} time={t} duration={clip.duration}/>
   </Suspense>

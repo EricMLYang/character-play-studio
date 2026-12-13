@@ -1,0 +1,45 @@
+import {useId, type ReactNode} from 'react'
+
+export const ink='#442544'
+export const {sin,cos,PI,abs}=Math
+export const sides=[-1,1]
+export const seq=(n:number)=>Array.from({length:n},(_,i)=>i)
+export function timing(t:number){
+  const k=(at:number,d=1)=>Math.max(0,Math.min(1,(t-at)/d))
+  const ease=(a:number,d=1)=>{const f=k(a,d);return f*f*(3-2*f)}
+  const arc=(a:number,d=1)=>sin(PI*k(a,d))
+  const span=(a:number,b:number,d=.35)=>ease(a,d)-ease(b,d)
+  return {k,ease,arc,span}
+}
+export type Shot={page:string;c:string;t:number;pulse:number;hits:number}
+export function At({x,y,s=1,r=0,w=1,h=1,children}:{x:number;y:number;s?:number;r?:number;w?:number;h?:number;children:ReactNode}){
+  return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s*w} ${s*h})`}>{children}</g>
+}
+export function Icon({x,y,s,r=0,children}:{x:number;y:number;s:number;r?:number;children:string}){
+  return <At x={x} y={y} r={r}><text textAnchor="middle" y={s*.33} fontSize={s}>{children}</text></At>
+}
+export function Pop({x,y,k,color='#ffe64a'}:{x:number;y:number;k:number;color?:string}){
+  if(k<=0||k>=1)return null
+  return <At x={x} y={y} r={k*34}>{seq(12).map(i=><At key={i} x={0} y={0} r={30*i}>
+    <path d={`M0 ${45+105*k}v${(1-k)*48}`} stroke={i%2?'white':color} strokeWidth={12*(1-k)} strokeLinecap="round"/>
+  </At>)}</At>
+}
+export function World({night,t,water}:{night:boolean;t:number;water:boolean}){
+  const id=useId()
+  return <>
+    <defs><linearGradient id={id} x2="0" y2="1">
+      <stop stopColor={night?'#251350':'#62ccf9'}/><stop offset="1" stopColor={night?'#ea89b4':'#fffbc0'}/>
+    </linearGradient></defs>
+    <rect width="800" height="450" fill={`url(#${id})`}/>
+    <circle cx="699" cy="81" r="49" fill="#fff1a2" stroke="#fffbe455" strokeWidth="19"/>
+    {night?seq(43).map(i=><circle key={i} cx={i*183%800} cy={i*101%255} r={2+1.7*sin(i+t*3)} fill="#fffbd4"/>)
+      :[65,420,714].map((x,i)=><At key={i} x={x+33*sin(t*.42+i)} y={64+i*33} s={.82}><path d="M-84 0Q-85 -34 -50 -28C-40 -77 32 -74 39 -29Q90 -41 89 0Z" fill="#fff9"/></At>)}
+    {[0,1].map(i=><At key={i} x={i*15*sin(t*.45)} y={60*i}><path d="M-50 299Q90 119 254 231T580 217T870 224V450H-50Z" fill={(night?['#6e4b94','#423477']:['#76bcb7','#5dba88'])[i]}/></At>)}
+    <path d="M0 331Q190 287 410 327T800 307V450H0Z" fill={water?night?'#3055a2':'#3cbad5':'#a4df6a'}/>
+    {water?seq(19).map(i=><path key={i} d={`M${i*117%812-32+sin(t*2+i)*19} ${350+i*43%93}q15 5 54 0`} stroke="#ffffff77" strokeWidth="4" fill="none"/>)
+      :seq(17).map(i=><Icon key={i} x={i*143%799} y={384+i*29%64} s={20+i%4*5} r={sin(t+i)*13}>{i%3?'🌱':'🌼'}</Icon>)}
+    {sides.map(s=><At key={s} x={400+s*388} y={466} w={s}>
+      {seq(5).map(i=><ellipse key={i} cy={-69} rx="21" ry={90-i*7} fill={(night?['#134867','#177077']:['#3b9169','#238568'])[i%2]} transform={`rotate(${-19*i+4*sin(t+i)})`}/>)}
+    </At>)}
+  </>
+}
