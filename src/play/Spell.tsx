@@ -60,7 +60,8 @@ type Phase = 'choose' | 'ask' | 'write' | 'conjure' | 'thanks' | 'fuse' | 'fused
 /** 變出來的東西；blind＝那個字是沒偷看寫出來的（架子上戴一顆星） */
 type Made = { char: string; emoji: string; blind?: boolean }
 
-export default function Spell({ library, progress, stars, want, focus, path, onWalk, onTraced, onFused, onBack, onTown }: {
+export default function Spell({ onFactory, library, progress, stars, want, focus, path, onWalk, onTraced, onFused, onBack, onTown }: {
+  onFactory: () => void
   library: CharEntry[]
   progress: Progress
   stars: number
@@ -380,7 +381,7 @@ export default function Spell({ library, progress, stars, want, focus, path, onW
       {/* 背景就是他的魔法世界：每變出一個東西，演完就掉進它住的地方（done 的時候換成正中間那一個大的） */}
       {phase !== 'done' && <World dwellers={world} fresh={made.map((m) => m.char)} hide={hidden} backdrop />}
       <SubBar title="🪄 魔法筆" onBack={onBack}
-        stat={<span className="spell-steps" aria-label={`變出 ${made.length} 個了，一共 ${wishes.length} 個`}>
+        stat={phase==='choose' ? <button className="spell-factory" onClick={onFactory}>🏭 寫詞</button> : <span className="spell-steps" aria-label={`變出 ${made.length} 個了，一共 ${wishes.length} 個`}>
           {wishes.map((w, i) => <span key={w.char} className={i < made.length ? 'spell-on' : i === made.length && phase !== 'done' ? 'spell-now' : ''} />)}
         </span>} />
 

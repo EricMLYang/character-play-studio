@@ -1,3 +1,4 @@
+import { FACTORY_LINES } from '../shared/factory.mjs'
 import { GAG_LINES } from '../shared/gags.mjs'
 import { PART_LINES } from '../shared/part-tales.mjs'
 // 唸字音檔：孩子端會唸的每一句（字、語詞、小故事、小鎮自我介紹、動畫劇本的 cue）
@@ -101,7 +102,7 @@ export function syncVoice({ texts, onProgress } = {}) {
     fs.mkdirSync(VOICE, { recursive: true })
     const full = !texts
     const wanted = full ? voiceTexts(loadCharacters(), [
-      ...clipSayTexts(), ...Object.values(FIXED_LINES), ...PART_LINES, ...GAG_LINES, ...PARTNER_SERVES, ...radicalLines(), ...bookLines(), ...soundLines(),
+      ...clipSayTexts(), ...Object.values(FIXED_LINES), ...PART_LINES, ...GAG_LINES, ...FACTORY_LINES, ...PARTNER_SERVES, ...radicalLines(), ...bookLines(), ...soundLines(),
       ...spellLines(), ...storyLines(), ...nameLines(), ...zhuyinLines(), ...breakfastLines(),
       ...Object.values(SUN_SPELL_LINES), ...Object.values(TOWN_ACTIVITY_LINES),
     ]) : [...new Set(texts.filter(Boolean))]

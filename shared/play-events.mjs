@@ -1,6 +1,7 @@
+import { THEMES, joinWord } from './factory.mjs'
 import { GAGS } from './gags.mjs'
 import { PART_CHARS } from './part-tales.mjs'
-import { recordGag, seePartScene, taiwanDay, completeWatch, addTrace, discover, fuseWord, validStrokes, saveWord, validWord, recall, validPuzzle, solvePuzzle, validRadical, findFamily, validBook, readBook, readStory, recordStoryRecall, spellName } from './domain.mjs'
+import { recordFactory, recordGag, seePartScene, taiwanDay, completeWatch, addTrace, discover, fuseWord, validStrokes, saveWord, validWord, recall, validPuzzle, solvePuzzle, validRadical, findFamily, validBook, readBook, readStory, recordStoryRecall, spellName } from './domain.mjs'
 import { choiceChars, storyById, validStory } from './stories.mjs'
 import { validName } from './names.mjs'
 import { COMBOS } from './spells.mjs'
@@ -16,6 +17,13 @@ import { COMBOS } from './spells.mjs'
  * - apply：(progress, event) → 新的 progress，不能改到傳進來的物件
  */
 export const PLAY_EVENTS = {
+  factory: { error:'造詞工廠紀錄不正確', apply:recordFactory, chars:()=>[],
+    valid: e=>THEMES.some(t=>{
+      const words=t.choices.map(([c])=>joinWord(t.base,c))
+      if (!words.includes(e.char)) return false
+      if (e.mode==='mission') return words.includes(e.target)
+      return ['free','pen','retry'].includes(e.mode) && e.target===undefined
+    }) },
   gag: { error: '搞怪字紀錄不正確', apply: recordGag,
     valid: e => GAGS.some(g => g.char === e.char) && [0, 1, 2, 3].includes(e.result) },
   partScene: { error: '部首小劇場紀錄不正確', valid: (e) => PART_CHARS.includes(e.char),

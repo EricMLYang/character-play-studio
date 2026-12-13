@@ -109,3 +109,23 @@
 .shelf-item.glow { box-shadow: 0 0 0 4px var(--c2), 0 5px 0 rgba(0,0,0,.13), 0 0 22px rgba(255,197,61,.75); animation: breathe 1.2s ease-in-out infinite; }
 .ride-real { display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: min(22vh, 160px); line-height: 1; animation: popUp .5s cubic-bezier(.2,1.6,.4,1) .3s both; }
 .ride-real span { padding: 4px 14px; border-radius: 999px; background: #FFF6C8; font-size: 20px; font-weight: 800; box-shadow: 0 0 0 3px var(--c2); }
+
+.rail-picks,.rail-tabs { display:flex; flex:none; align-items:center; gap:8px; }
+.rail-picks { overflow-x:auto; justify-content:safe center; padding:3px 12px 9px; }
+.rail-picks button,.rail-tabs button { white-space:nowrap; background:white; padding:6px 11px; border-radius:17px; font-size:17px; font-weight:800; min-height:44px; box-shadow:0 3px #4b75962e; }
+.rail-tabs button[aria-pressed=true] { background:#ffe58d; }
+.rail-content { display:grid; justify-items:center; gap:20px; margin:auto; width:min(92%,1050px,calc((100dvh - 188px)*2.22)); }
+@media (max-height:540px) and (orientation:landscape) {
+  .train .train-yard { gap:4px; overflow-y:auto; justify-content:safe center; }
+  .train .train-track { padding:8px 0 24px; }
+  .train .train-car { width:53px; height:57px; font-size:32px; }
+  .train .train-engine { font-size:42px; }
+  .train .train-say,.train .train-real,.train .game-hint { display:none; }
+  .train .game-tray { padding:4px 16px; }
+  .rail-content .wf-nav { margin:0; }
+  .rail-content { gap:8px; width:min(93%,calc((100dvh - 149px)*2.22)); }
+}
+@media (max-width:700px) {
+  .rail-tabs { gap:3px; }
+  .rail-tabs button { font-size:14px; padding:5px; }
+}

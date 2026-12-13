@@ -337,3 +337,18 @@ export function recordGag(progress, { char, result, at }) {
   const entry = { ...old, opens: old.opens + Number(result === 0), days, counts, ...(first && { first }) }
   return { ...progress, gags: { ...progress.gags, [char]: entry } }
 }
+
+// 造詞工廠的發現、筆順完成與詞義首答分開計，不改拼圖、複習或星星。
+export function recordFactory(progress, {char, mode, target, at}) {
+  const factory = progress.factory ?? {}
+  const empty = () => ({ seen:0, free:0, writes:0, right:0, attempts:0, days:[] })
+  const found = factory[char] ?? empty()
+  const days = [...new Set([...found.days, taiwanDay(at)])].sort()
+  const next = { ...factory, [char]: { ...found, days, seen:found.seen+1,
+    free:found.free+Number(mode==='free'), writes:found.writes+Number(mode==='pen') } }
+  if (mode==='mission') {
+    const row = next[target] ?? empty()
+    next[target] = { ...row, attempts:row.attempts+1, right:row.right+Number(char===target) }
+  }
+  return { ...progress, factory:next }
+}

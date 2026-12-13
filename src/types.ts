@@ -89,6 +89,7 @@ export type Progress = {
   /** 部首小劇場：演過的字與第一次看到的時間，不算答對 */
   partScenes?: Record<string, string>
   /** 搞怪字研究所，first 是第一次完成操作的時間。 */
+  factory?: Record<string,{seen:number; free:number; writes:number; attempts:number; right:number; days:string[]}>
   gags?: Record<string, { opens: number; days: string[]; counts: number[]; first?: string }>
   /** 故事後聽音找字，每題只留第一下，保留時間供跨日比較。 */
   storyRecall?: StoryAnswer[]

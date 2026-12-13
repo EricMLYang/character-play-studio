@@ -1,3 +1,4 @@
+import { FACTORY_WORDS } from '../shared/factory.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -37,10 +38,10 @@ test('prompt files belong to cards, and each active prompt points at a saved ver
   }
 })
 
-test('stroke files match the library (plus the radical shapes) exactly, so the child can trace every card offline', () => {
+test('離線筆順檔恰好包含字庫、家族門牌與造詞工廠的字', () => {
   const files = fs.readdirSync(path.join(ROOT, 'public/strokes')).filter((n) => n.endsWith('.json')).map((n) => n.slice(0, -5))
   // 部首家族、聲音家族的門牌（氵、扌、包、工…）也要畫得出來：shared/radicals.mjs、shared/phonetics.mjs
-  assert.deepEqual(files.sort(), [...new Set([...chars, ...radicalGlyphs(), ...soundGlyphs()])].sort())
+  assert.deepEqual(files.sort(), [...new Set([...chars, ...FACTORY_WORDS.join(''), ...radicalGlyphs(), ...soundGlyphs()])].sort())
 })
 
 test('the family table only links library characters, and each part lights up exactly its own strokes', () => {

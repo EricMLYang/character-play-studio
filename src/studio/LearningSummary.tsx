@@ -1,3 +1,4 @@
+import { FACTORY_WORDS } from '../../shared/factory.mjs'
 import GagSummary from './GagSummary'
 import { useState } from 'react'
 import { inkPath } from '../play/conjuring'
@@ -85,6 +86,18 @@ export default function LearningSummary({ progress, characters, onPick }: {
       )}
 
       <GagSummary progress={progress}/>
+      {progress.factory && <section className="st-card st-gags st-factory">
+        <h4>🏭 造詞工廠</h4>
+        <p>已發現 {FACTORY_WORDS.filter(w=>progress.factory?.[w]?.seen).length} / 12 個詞</p>
+        <div><table><thead><tr>
+          {['詞語','自由選字','寫完','遊玩天數','任務首答正確'].map(label=><th key={label}>{label}</th>)}
+        </tr></thead><tbody>{FACTORY_WORDS.map(word=>{
+          const row=progress.factory?.[word]
+          return <tr key={word}><th>{word}</th><td>{row?.free??0}</td><td>{row?.writes??0}</td>
+            <td>{row?.days.length??0}</td><td>{row?.attempts ? row.right+' / '+row.attempts : '未測'}</td></tr>
+        })}</tbody></table></div>
+        <p className="st-dim">天數按選到這個詞的日期計算。任務依題目要找的詞記第一次選擇，重試、重播與自由玩都不加分。</p>
+      </section>}
 
       {s.stories.length > 0 && (
         <section className="st-card st-stories">

@@ -1,0 +1,54 @@
+.wf { height:100%; display:flex; flex-direction:column; color:#352957; background:linear-gradient(158deg,#d3f1ff,#fff2cf 66%,#ffdebd); overflow:auto; }
+.wf-nav,.wf-topics,.wf-options,.wf-word { display:flex; justify-content:center; gap:clamp(6px,1vw,14px); }
+.wf-nav button,.wf-topics button,.wf-next,.wf-line,.wf-options button,.wf-word b,.spell-factory { font-weight:800; background:white; border-radius:20px; padding:9px 17px; font-size:clamp(16px,2vw,23px); min-height:46px; box-shadow:0 4px #55416529; }
+.wf button[aria-pressed=true] { background:#ffe37d; box-shadow:0 4px #dc943b; }
+.wf-main { width:min(96%,1260px); margin:auto; padding:20px 0; display:grid; align-items:center; grid-template-columns:1.9fr 1fr; gap:2vw; }
+.wf-screen,.wf-controls { display:grid; justify-items:center; gap:clamp(14px,2vh,26px); min-width:0; width:100%; }
+.wf-topics { width:100%; }
+.wf-topics button { flex:1; max-width:150px; padding:6px 3px; }
+.wf-topics small { display:block; font: bold 14px system-ui; letter-spacing:1px; color:#9d5117; }
+.wf-movie { width:100%; overflow:hidden; border-radius:28px; border:6px solid white; box-shadow:0 9px 22px #513e6730; padding:0; position:relative; }
+.wf-film { width:100%; display:block; }
+.wf-movie b { position:absolute; left:3%; bottom:7%; padding:5px 12px; background:#fff9eaeb; border-radius:20px; font-size:clamp(17px,2vw,27px); }
+.wf-line { line-height:1.4; font-size:clamp(16px,1.7vw,21px); }
+.wf-controls { gap:clamp(20px,4vh,42px); }
+.wf-word b { display:grid; place-items:center; font: bold clamp(56px,8vw,109px)/1.1 var(--kai); padding:9px; aspect-ratio:1; }
+.wf-word .wf-fill { background:#fff8d2; color:#a54529; border:3px dashed #faab41; }
+.wf-options { width:100%; }
+.wf-options button { display:grid; position:relative; justify-items:center; flex:1; padding:7px 0; max-width:126px; font:bold clamp(45px,6vw,83px)/1.07 var(--kai); }
+.wf-options small { font-size:clamp(28px,3.6vw,54px); }
+.wf-options i { position:absolute; right:5px; top:2px; color:#c57e14; font:18px system-ui; }
+.wf-options button:disabled:not([aria-pressed=true]) { opacity:.52; }
+.wf-next { color:white; background:#334e8d; }
+.wf-pad { display:grid; place-items:center; flex:1; }
+.spell-factory { font-size:16px; padding:4px 10px; background:#ffe681; }
+@media (orientation:portrait), (max-width:680px) {
+  .wf-main { grid-template-columns:1fr; gap:22px; width:93%; }
+  .wf-options button { font-size:clamp(47px,10vw,82px); }
+  .wf-word b { font-size:clamp(54px,10vw,98px); }
+  .wf-controls { gap:18px; }
+  .wf-screen { gap:13px; }
+}
+@media (max-width:680px) {
+  .wf-nav button { padding:5px 7px; font-size:14px; }
+  .wf .sub-title { font-size:19px; }
+  .wf .sub-bar { gap:6px; }
+  .wf .sub-stat { font-size:14px; }
+  .wf-main { padding:15px 0; }
+  .wf-line { padding:6px 9px; }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .wf:not(.rail-show):has(.wf-nav) .sub-bar { position:absolute; width:100%; pointer-events:none; }
+  .wf .sub-bar button { pointer-events:auto; }
+  .wf:not(.rail-show):has(.wf-nav) .sub-title,.wf:not(.rail-show):has(.wf-nav) .sub-stat { display:none; }
+  .wf-nav { margin:8px 0 0 82px; }
+  .wf-nav button { font-size:15px; padding:5px 10px; }
+  .wf-main { grid-template-columns:1.7fr 1fr; padding:12px 0; }
+  .wf-topics small { display:none; }
+  .wf-screen { gap:10px; }
+  .wf-topics button { min-height:40px; }
+  .wf-movie { max-width:calc((100dvh - 199px)*2.22); border-width:3px; }
+  .wf-controls { gap:16px; }
+  .wf-line { font-size:15px; padding:4px 10px; min-height:39px; }
+  .wf-word b { font-size:47px; }
+}

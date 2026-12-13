@@ -1,7 +1,8 @@
+import Rail from './factory/Rail'
+import { TRAINS, FACTORY_SAY } from '../../shared/factory.mjs'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CharEntry } from '../types'
 import { preloadVoice, say, stopSpeech } from '../lib/audio'
-import { FIXED_LINES } from '../../shared/voice-lines.mjs'
 import { cheer, plop, stash, tap, toot, whoosh } from '../lib/sfx'
 import { ClipMedia } from '../anim/AnimMedia'
 import { hueMap, nextChars, realWords, type WordGroup } from './words'
@@ -17,22 +18,28 @@ const CARS = 4
  * 接出字卡語詞裡真的有的詞（火車、機器人）會跳出那個詞的圖；接到一半，能接成真詞的字在貨架上發亮——
  * 是提示不是規定，他照樣可以接豬飛走。
  */
-export default function Train({ groups, saved, onRide, onRemove, onBack }: {
+export default function Train({ groups, saved, onSave, onRide, onRemove, onBack }: {
   /** 首頁的詞組（不含他自己組的），貨架照這個順序與顏色排，跟首頁一樣好找 */
   groups: WordGroup[]
   /** 他組過的詞，新的在前 */
   saved: string[]
+  onSave: (text:string)=>void
   onRide: (text: string) => void
   onRemove: (text: string) => void
   onBack: () => void
 }) {
+  const [trip,setTrip]=useState('')
+  const [take,setTake]=useState(0)
+  const [creative,setCreative]=useState(false)
+  const intro=useRef<number | undefined>(undefined)
   const [cars, setCars] = useState<string[]>([])
   // 一進來先說這裡要做什麼（他讀不到畫面上那行字）
   useEffect(() => {
-    preloadVoice([FIXED_LINES.trainHello])
-    const t = window.setTimeout(() => say(FIXED_LINES.trainHello, 0.8), 400)
-    return () => { clearTimeout(t); stopSpeech() }
-  }, [])
+    if(trip)return
+    preloadVoice([FACTORY_SAY.train])
+    intro.current = window.setTimeout(() => say(FACTORY_SAY.train, 0.8), 400)
+    return () => { clearTimeout(intro.current); stopSpeech() }
+  }, [trip])
   const hues = useMemo(() => hueMap(groups), [groups])
   const shelf = useMemo(() => {
     const seen = new Map<string, { entry: CharEntry; hue: number }>()
@@ -44,7 +51,10 @@ export default function Train({ groups, saved, onRide, onRemove, onBack }: {
   /** 字卡語詞裡、每個字都在貨架上的詞 → 圖 */
   const real = useMemo(() => realWords([...shelf.values()].map((s) => s.entry), new Set(shelf.keys()), CARS), [shelf])
   const text = cars.join('')
-  const picture = real.get(text)
+  const known=(w:string)=>real.has(w) || (w!=='屁車' && !!TRAINS[w])
+  const picture = real.get(text) || (known(text)?TRAINS[text]?.[0]:undefined)
+  const specials=Object.keys(TRAINS).filter(w=>[...w].every(c=>shelf.has(c)))
+  const parking=saved.filter(w=>known(w)!==creative)
   const glow = useMemo(() => nextChars(text, real), [text, real])
 
   // 連點兩下時畫面還沒更新，用 ref 接著排，第二個字才不會蓋掉第一個
@@ -52,6 +62,7 @@ export default function Train({ groups, saved, onRide, onRemove, onBack }: {
   latest.current = cars
   const add = (char: string) => {
     if (latest.current.length >= CARS) return
+    clearTimeout(intro.current)
     plop()
     const next = [...latest.current, char]
     latest.current = next
@@ -68,10 +79,15 @@ export default function Train({ groups, saved, onRide, onRemove, onBack }: {
   }
   const go = () => {
     if (cars.length < 2) return
-    onRide(cars.join(''))
+    onSave(text)
+    setCreative(!known(text))
+    setTrip(text)
     setCars([])
   }
 
+  if(trip)return <Rail key={take} text={trip} known={known(trip)}
+    icon={real.get(trip)||shelf.get([...trip][0])?.entry.emoji||'✨'}
+    onBack={()=>setTrip('')} replay={()=>setTake(n=>n+1)} onRide={()=>onRide(trip)}/>
   const hint = cars.length === 0 ? '點下面的字，當火車頭！'
     : cars.length === 1 && glow.size ? '再接一個字！亮亮的字可以接成真的詞'
     : cars.length === 1 ? '再接一個字！'
@@ -82,6 +98,9 @@ export default function Train({ groups, saved, onRide, onRemove, onBack }: {
     <div className="train">
       <SubBar title="🚂 字火車" stat="自己接一個詞" onBack={onBack} />
 
+      <div className="rail-picks">{specials.map(w=><button key={w} data-train={w} onClick={()=>{
+        clearTimeout(intro.current); latest.current=[...w]; setCars([...w]); say(w)
+      }}>{TRAINS[w][0]} {w}</button>)}</div>
       <div className="train-main">
         <section className="train-yard" aria-label="火車">
           {/* 遠方的山、樹跟一路延伸出去的鐵軌：空地變成一個車站，接車廂才像在做一件事 */}
@@ -128,14 +147,17 @@ export default function Train({ groups, saved, onRide, onRemove, onBack }: {
       </div>
 
       <section className="game-tray" aria-label="我的火車">
-        <span className="game-tray-title">🚃 我的火車</span>
+        <div className="rail-tabs">
+          <button aria-pressed={!creative} onClick={()=>setCreative(false)}>📖 詞語</button>
+          <button aria-pressed={creative} onClick={()=>setCreative(true)}>💡 創作</button>
+        </div>
         <div className="game-tray-row">
-          {saved.length ? saved.map((text) => (
+          {parking.length ? parking.map((text) => (
             <span key={text} className="train-saved">
-              <button className="train-saved-go" onClick={() => onRide(text)} aria-label={`再坐一次「${text}」`}>▶ {text}</button>
+              <button className="train-saved-go" onClick={() => setTrip(text)} aria-label={`再坐一次「${text}」`}>▶ {text}</button>
               <button className="train-saved-x" onClick={() => { tap(); onRemove(text) }} aria-label={`把「${text}」拿掉`}>✕</button>
             </span>
-          )) : <span className="train-saved-empty">開過的火車會停在這裡，首頁也看得到</span>}
+          )) : <span className="train-saved-empty">{creative ? "自由接字，發明一台車" : "開過的詞語火車停在這裡"}</span>}
         </div>
       </section>
     </div>

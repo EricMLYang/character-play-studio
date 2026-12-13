@@ -7,7 +7,7 @@ import Town from './Town'
 import Train from './Train'
 import Feed from './Feed'
 import Breakfast from './Breakfast'
-import Puzzle from './Puzzle'
+import Factory from './Factory'
 import Roots from './Roots'
 import Book from './Book'
 import Spell from './Spell'
@@ -21,8 +21,8 @@ import type { Stop, StopGo } from './today'
  * 首頁「自己逛逛」裡可以去的地方（今天的路那五站也是從這裡挑，today.ts）。一個遊戲一筆：入口按鈕、網址（#/<id>）、
  * 返回鍵都從這張表來，PlayApp 不用知道有哪些遊戲。
  *
- * **這張表的順序就是自己逛逛那一排遊戲架的順序**：他最常玩的排前面（2026-11-24 爸爸排的：故事屋、搞怪字、魔法筆、主角館、
- * 餵大怪獸、小鎮、字火車、詞語拼圖、指讀小書、字的家族）。別的地方都是用 id 找（gameById、today.ts 自己寫死每一站），
+ * **這張表的順序就是自己逛逛那一排遊戲架的順序**：他最常玩的排前面（2026-11-24 爸爸排的：故事屋、搞怪字、造詞工廠、魔法筆、主角館、
+ * 餵大怪獸、小鎮、字火車、指讀小書、字的家族）。別的地方都是用 id 找（gameById、today.ts 自己寫死每一站），
  * 不靠這個順序。tests/explore-shelf.test.mjs 擋著順序與每一格的底色。
  *
  * 加一個新遊戲：
@@ -106,11 +106,16 @@ export const GAMES: Game[] = [
     render: ctx => <GagLab {...ctx}/>,
   },
   {
+    id: 'puzzle', icon: '🏭', title: '造詞工廠', fresh: true,
+    subtitle: p => `換一個字，發現 ${Object.values(p.factory??{}).filter(r=>r.seen).length} / 12 種故事`,
+    render: ctx => <Factory ctx={ctx}/>,
+  },
+  {
     // 2026-11-06 第二夜：寫出來，就變出來（Spell.tsx）。描字有史以來 13 次，這個遊戲是為了讓他想寫
     id: 'spell', icon: '🪄', title: '魔法筆', fresh: true,
     subtitle: (p) => { const n = Object.keys(p.town || {}).length; return n ? `寫過 ${n} 個字` : '寫什麼就變什麼' },
     render: (ctx) => (
-      <Spell library={ctx.library} progress={ctx.progress} stars={ctx.stars} want={ctx.want} focus={ctx.focus} path={ctx.path} onWalk={ctx.walk} onBack={ctx.back} onTown={() => ctx.go('town')}
+      <Spell onFactory={()=>ctx.go('factorypen')} library={ctx.library} progress={ctx.progress} stars={ctx.stars} want={ctx.want} focus={ctx.focus} path={ctx.path} onWalk={ctx.walk} onBack={ctx.back} onTown={() => ctx.go('town')}
         onTraced={(char, strokes, blind) => ctx.record({ kind: 'trace', char, strokes, ...(blind ? { blind: true } : {}) })}
         onFused={(word) => ctx.record({ kind: 'fuse', char: word })} />
     ),
@@ -145,20 +150,12 @@ export const GAMES: Game[] = [
   },
   {
     // 2026-10-24 併進小書後拿掉入口，10/28 他說還是喜歡，放回「自己逛逛」（不在今天的路上）
-    id: 'train', icon: '🚂', title: '字火車',
+    id: 'train', icon: '🚂', title: '字火車', fresh:true,
     subtitle: () => '自己接一個詞',
     render: (ctx) => (
       <Train groups={ctx.groups} saved={ctx.savedWords} onBack={ctx.back}
-        onRide={(text) => { ctx.record({ kind: 'word', char: text }); ctx.ride(text) }}
+        onSave={text => ctx.record({kind:'word',char:text})} onRide={ctx.ride}
         onRemove={(text) => ctx.record({ kind: 'word', char: text, remove: true })} />
-    ),
-  },
-  {
-    id: 'puzzle', icon: '🧩', title: '詞語拼圖',
-    subtitle: (p) => { const n = Object.keys(p.puzzles || {}).length; return n ? `收集了 ${n} 個詞` : '把詞拼起來' },
-    render: (ctx) => (
-      <Puzzle library={ctx.library} hues={ctx.hues} progress={ctx.progress} onPick={ctx.open} onBack={ctx.back} want={ctx.want}
-        onSolve={(word, char, ok) => ctx.record({ kind: 'puzzle', char, word, ok })} />
     ),
   },
   {
@@ -182,4 +179,5 @@ export const GAMES: Game[] = [
 /** 早餐店從餵大怪獸和故事結尾進去，不另佔遊戲架一格。 */
 const breakfast = { render: (ctx: GameContext) => <Breakfast onBack={ctx.back} /> }
 
-export const gameById = (id: string) => id === 'breakfast' ? breakfast : GAMES.find((g) => g.id === id)
+const penFactory = { render: (ctx: GameContext) => <Factory ctx={ctx} pen/> }
+export const gameById = (id: string) => id === 'factorypen' ? penFactory : id === 'breakfast' ? breakfast : GAMES.find((g) => g.id === id)
