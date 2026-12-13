@@ -1,4 +1,7 @@
-import DumplingShow, { Dumpling } from './DumplingShow'
+import BonusShow from './bonus/BonusShow'
+import { editions } from './bonus/registry'
+import type { Edition } from './bonus/types'
+import { bonusLines } from '../../shared/bonuses.mjs'
 import PartTale, { PartDoor } from './PartTale'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CharEntry, Progress, StoryAnswer } from '../types'
@@ -9,7 +12,7 @@ import { lineOf } from '../story/scene'
 import { preloadVoice, say, sayAll, stopSpeech, voiceDuration } from '../lib/audio'
 import { blip, boing, cheer, magic, tap, whoosh } from '../lib/sfx'
 import { LINES } from '../../shared/voice-lines.mjs'
-import { BLANK, DUMPLING_LINES, STORY_FIXED, advances, askLead, beatOf, coverOf, filled, isChoice, type ChoicePage, type Story as Tale, type StoryOption } from '../../shared/stories.mjs'
+import { BLANK, STORY_FIXED, advances, askLead, beatOf, coverOf, filled, isChoice, type ChoicePage, type Story as Tale, type StoryOption } from '../../shared/stories.mjs'
 import { dueStoryQuestion, freeChoice, litIndex, missing, nextBook, shelfOf, storyQuestion, yourTurn, type Book, type StoryQuestion } from './stories'
 import { Confetti, SubBar, emojiArt } from './ui'
 import { stopAfter, type Stop, type StopGo } from './today'
@@ -59,8 +62,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
 }) {
   // 只放有戲可以演的故事（文字寫好、場景還沒寫的先不上架）
   const shelf = useMemo(() => shelfOf(library, progress).filter((b) => hasScenes(b.story.id)), [library, progress])
-  const dumpling = shelf.find(b => b.story.id === 'dumpling' && b.open)
-  const [special, setSpecial] = useState(false)
+  const [special, setSpecial] = useState<Edition>()
   const suggested = useMemo(() => nextBook(shelf), [shelf])
   const [film, setFilm] = useState<number>()
   const [reading, setReading] = useState<Reading | null>(null)
@@ -121,8 +123,8 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
     const lead = askLead(p)
     if (lead) { later(() => say(lead, RATE), w); w += lasts(lead) + 250 }
     if (!line && special && !asked.current) {
-      later(() => say(STORY_FIXED.dumplingInvite, RATE), w)
-      w += lasts(STORY_FIXED.dumplingInvite) + 250
+      later(() => say(special.invite, RATE), w)
+      w += lasts(special.invite) + 250
     }
     if (!line) {
       const prompt = asked.current ? STORY_FIXED.storyChooseShort : STORY_FIXED.storyChoose
@@ -134,9 +136,9 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
     later(() => say(STORY_FIXED.storyChooseShort, RATE), w + 9000)
   }
 
-  const begin = (b: Book, bonus = false) => {
+  const begin = (b: Book, bonus?: Edition) => {
     setSpecial(bonus)
-    if (bonus) preloadVoice([STORY_FIXED.dumplingInvite, ...Object.values(DUMPLING_LINES)])
+    if (bonus) preloadVoice(bonusLines(bonus))
     tap()
     clear()
     stopSpeech()
@@ -207,7 +209,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
     const text = filled(p, opt)
     later(() => say(text, RATE), 200)
     later(() => {
-      if (special && DUMPLING_LINES[opt.char]) setStep('bonus')
+      if (special && special.shots[opt.char]) setStep('bonus')
       else playOption(p, opt)
     }, 200 + lasts(text) + 300)
   }
@@ -233,7 +235,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
     tap()
     clear()
     stopSpeech()
-    if (special && picked && DUMPLING_LINES[picked.char]) { setStep('bonus'); return }
+    if (special && picked && special.shots[picked.char]) { setStep('bonus'); return }
     setRun(n => n + 1)
     setT(0)
     setStep('play')
@@ -296,10 +298,13 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
         <SubBar title="📚 故事屋" stat={shelf.length ? `${shelf.filter((b) => b.count > 0).length} / ${shelf.length} 本` : undefined} onBack={onBack} />
         {!shelf.length && <p className="story-empty">故事還在路上！</p>}
         <div className="story-shelf">
-          {dumpling && <button className="dumpling-door" onClick={() => begin(dumpling, true)}>
-            <svg viewBox="-130 -130 260 260" aria-hidden><Dumpling size={220} t={0}/></svg>
-            爸爸包餃子 <small>加演版 ▶</small>
-          </button>}
+          {editions.map(edition => {
+            const title = shelf.find(b => b.story.id === edition.id && b.open)
+            return title && <button key={edition.id} className="bonus-door" data-story={edition.id} onClick={() => begin(title, edition)}>
+              <svg viewBox="-130 -130 260 260" aria-hidden><edition.Cover/></svg>
+              {title.story.title} <small>加演版 ▶</small>
+            </button>
+          })}
           <PartDoor library={library} progress={progress} open={index => { clear(); setFilm(index) }} />
           {shelf.map((b) => (
             <article key={b.story.id} className={'story-book' + (b.open ? '' : ' locked') + (suggested === b ? ' next' : '')}>
@@ -377,8 +382,8 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
   return (
     <div className={`story step-${step}`}>
       <SubBar title={`📚 ${tale.title}`} stat={at >= 0 ? `${at + 1} / ${tale.pages.length}` : undefined} onBack={encore ? album : leave} backLabel={encore ? "看貼紙 →" : "← 故事屋"} />
-      {step === 'bonus' && picked && choice
-        ? <DumplingShow char={picked.char} onFinish={() => playOption(choice, picked)} />
+      {step === 'bonus' && special && picked && choice
+        ? <BonusShow edition={special} char={picked.char} onFinish={() => playOption(choice, picked)} />
         : <div className="story-page">
         <div className="story-frame">
           <div className="story-stage" key={beat}>
@@ -448,7 +453,7 @@ export default function Story({ onScene, library, progress, path, onWalk, onPick
  * 舞台：把一段戲演完，然後時間繼續走（角色繼續呼吸、雪繼續下），停在最後的樣子等他按下一頁或選字。
  * playing 是 false 時停在第一格（換他先讀的時候）。
  */
-function StoryStage({ special, clip, run, playing, onTime, onEnd }: { special: boolean; clip: Clip; run: number; playing: boolean; onTime: (t: number) => void; onEnd: () => void }) {
+function StoryStage({ special, clip, run, playing, onTime, onEnd }: { special?: Edition; clip: Clip; run: number; playing: boolean; onTime: (t: number) => void; onEnd: () => void }) {
   const [t, setT] = useState(0)
   const [over, setOver] = useState(false)
   useEffect(() => { setT(0); setOver(false) }, [clip, run])
@@ -462,7 +467,7 @@ function StoryStage({ special, clip, run, playing, onTime, onEnd }: { special: b
   }, [over])
   return (
     <AnimPlayer key={run} clip={clip} playing={playing && !over} t={t}
-      actorArt={special ? (art, size, time) => art === 'prop:dumpling' ? <Dumpling size={size} t={time} small/> : null : undefined}
+      actorArt={special?.actorArt}
       onTime={(v) => { setT(v); onTime(v) }} onEnd={() => { setOver(true); onEnd() }} />
   )
 }

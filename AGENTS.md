@@ -25,3 +25,6 @@
 
 ## 留痕
 用 repo-context（MCP）：開工 `context_for`，做了判斷 `log_decision`，發現待辦 `add_todo`，收尾一定 `handoff`。
+
+## 故事屋加演版
+製作「選字後的互動部件特寫」先讀 [製作手冊](docs/story-bonus.md)，內有共用模組、派工單與逐格驗收。原故事的每頁分鏡仍照既有故事屋流程。

@@ -24,10 +24,8 @@ export function storiesNeeding(char: string): Story[]
 export const STORY_FIXED: {
   storyEncore: string; storyAlbum: string; storyReview: string; storyShelf: string
   storyListen: string; storyFound: string; storySkip: string
-  dumplingInvite: string; storyHello: string; storyChoose: string; storyChooseShort: string; storyAgain: string; storyMore: string; storyDone: string
+  storyHello: string; storyChoose: string; storyChooseShort: string; storyAgain: string; storyMore: string; storyDone: string
   storyNewSticker: string; storyUnseen: string; storyAll: string; storyYourTurn: string; storyLocked: string; storyTapChar: string
 }
 export function storyLines(): string[]
 export function validStory(event: { char?: unknown; beat?: unknown; done?: unknown }): boolean
-
-export const DUMPLING_LINES: Record<string, string>

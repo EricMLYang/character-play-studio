@@ -290,16 +290,17 @@ test('字跟著聲音亮：標點不亮、停在前一個字，唸完就不亮',
 })
 
 test('爸爸包餃子加演：六個選項都有旁白，拆開再合起來不漏筆', async () => {
-  const { DUMPLING_LINES, storyLines } = await import('../shared/stories.mjs')
-  const { strokeGroup, bounceAt, lengthOfAct } = await import('../src/play/dumplingMotion.ts')
+  const { storyLines } = await import('../shared/stories.mjs')
+  const { BONUSES: { dumpling } } = await import('../shared/bonuses.mjs')
+  const { strokeGroup, bounceAt, lengthOfAct } = await import('../src/play/bonus/motion.ts')
   const chars = choiceChars(storyById('dumpling'))
-  assert.deepEqual(new Set(Object.keys(DUMPLING_LINES)), new Set(chars))
+  assert.deepEqual(new Set(Object.keys(dumpling.shots)), new Set(chars))
   const lines = new Set(storyLines())
-  assert.ok(lines.has(STORY_FIXED.dumplingInvite))
+  assert.ok(lines.has(dumpling.invite))
   for (const char of chars) {
-    assert.ok(lines.has(DUMPLING_LINES[char]))
+    assert.ok(lines.has(dumpling.shots[char].line))
     const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/strokes', char + '.json'), 'utf8'))
-    const groups = data.strokes.map((_, i) => strokeGroup(char, i, data.radStrokes ?? []))
+    const groups = data.strokes.map((_, i) => strokeGroup(dumpling.shots[char], i, data.radStrokes ?? []))
     const moving = groups.filter(n => n >= 0)
     assert.equal(moving.length, '心蟲'.includes(char) ? data.strokes.length : data.radStrokes.length)
     assert.equal(new Set(moving).size, char === '蟲' ? 3 : char === '冰' ? 2 : 1)

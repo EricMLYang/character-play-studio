@@ -1,3 +1,4 @@
+import { BONUSES, bonusLines } from './bonuses.mjs'
 /**
  * 故事屋：他讀的字，決定故事怎麼演。
  *
@@ -2101,18 +2102,7 @@ export const storiesNeeding = (char) => STORIES.filter((s) => choiceChars(s).inc
  * 只唸不顯示的固定句子（他讀不到畫面上的說明，要唸出來）。
  * 畫面上要他讀的只有故事本身；這幾句是旁邊帶路的人講的話，不受「只用字庫的字」限制。
  */
-// 爸爸包餃子的加演版，字卡先演一段，再接回原故事。
-export const DUMPLING_LINES = {
-  糖: '糖的米字旁，爆成米花啦！',
-  果: '果的木，頭上長蘋果！',
-  蟲: '三隻小蟲，別搔我的腳！',
-  冰: '冰的兩點水，凍住屁股啦！',
-  茶: '茶的草字頭，變成綠頭髮！',
-  心: '心，撲通撲通，親一下！',
-}
-
 export const STORY_FIXED = {
-  dumplingInvite: '餃子會跳舞！選好字，點點餃子的小肚子！',
   storyEncore: '想換個結局嗎？按彩虹，再選一個字！',
   storyAlbum: '按箭頭回到貼紙簿。',
   storyReview: '還記得嗎？聽一聽，找出這個字！',
@@ -2136,7 +2126,7 @@ export const STORY_FIXED = {
 
 /** 要先做成音檔的句子：固定句、書名、每一句故事、填好的整句、空格前那一段 */
 export function storyLines() {
-  const out = new Set([...Object.values(STORY_FIXED), ...Object.values(DUMPLING_LINES)])
+  const out = new Set([...Object.values(STORY_FIXED), ...Object.values(BONUSES).flatMap(bonusLines)])
   for (const story of STORIES) {
     out.add(story.title)
     for (const page of story.pages) {

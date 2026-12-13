@@ -18,6 +18,7 @@
     "anim": "node scripts/anim-candidates.mjs",
     "anim:check": "node scripts/anim-check.mjs",
     "anim:shot": "node scripts/anim-shot.mjs",
+    "bonus:check": "node scripts/bonus-check.mjs",
     "story:check": "node scripts/story-check.mjs",
     "names:check": "node scripts/names-check.mjs",
     "emoji3d": "node scripts/emoji3d.mjs",
