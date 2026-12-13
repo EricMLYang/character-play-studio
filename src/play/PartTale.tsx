@@ -1,4 +1,6 @@
 import { PART_FILMS, PART_HINTS, type PartOption } from '../../shared/part-tales.mjs'
+import EggStage from './EggStage'
+import { eggImpact } from './eggMotion'
 import AnimPlayer from '../anim/AnimPlayer'
 import { partMovie } from './partMovies'
 import { litIndex } from './stories'
@@ -16,16 +18,16 @@ import './styles/part-tale.css'
 
 const acts = [
   { prompt: lines.eggStart, base: '白', next: lines.eggHatch, options: [
-    { char: '拍', part: '扌', pose: 'push', line: lines.eggPat,
-      extra: lines.eggPatMore, gag: 'surprised', sound: liftoff, prop: '💨' },
-    { char: '怕', part: '忄', pose: 'scared', line: lines.eggFear,
-      extra: lines.eggFearMore, gag: 'stinky', sound: toot, prop: '💨' },
+    { char: '拍', part: '扌', line: lines.eggPat,
+      extra: lines.eggPatMore, sound: liftoff },
+    { char: '怕', part: '忄', line: lines.eggFear,
+      extra: lines.eggFearMore, sound: toot },
   ] },
   { prompt: lines.eggNext, base: '包', next: lines.eggReplay, options: [
-    { char: '跑', part: '足', pose: 'dash', line: lines.eggRun,
-      extra: lines.eggRunMore, gag: 'dash', sound: whoosh, prop: '🧦' },
-    { char: '抱', part: '扌', pose: 'hug', line: lines.eggHug,
-      extra: lines.eggHugMore, gag: 'dizzy', sound: burp, prop: '🌀' },
+    { char: '跑', part: '足', line: lines.eggRun,
+      extra: lines.eggRunMore, sound: whoosh },
+    { char: '抱', part: '扌', line: lines.eggHug,
+      extra: lines.eggHugMore, sound: burp },
   ] },
 ] as const
 const monsters: Record<string, { pose: string; hint: string; icon: string; sound: () => void }> = {
@@ -149,26 +151,20 @@ export default function PartTale({ index, progress, onScene, back }: {
   useEffect(() => {
     if (pick) snap()
     const sound = !frog ? hic : extra ? frog.sound : frog.char === '跑' ? whoosh : frog.char === '拍' ? crack : boing
-    const timer = original ? window.setTimeout(sound, extra ? 2450 : 1550) : undefined
+    const timer = original ? window.setTimeout(sound, eggImpact(extra) * 1000) : undefined
     const stop = sayAll(!pick ? (page ? [line] : [line, lines.eggGuide]) : extra ? [line, act.next] : [line, lines.eggAgain, act.next])
     cancel.current = () => { clearTimeout(timer); stop() }
     return cancel.current
   }, [line, run, pick, act, extra, page, original, frog])
 
-  const pose = held ? monsters[held.part].pose : frog ? (extra ? frog.gag : frog.pose) : page ? 'surprised' : 'ponder'
-  return <div className={original ? "egg-play" : "egg-play part-film"}>
+  const movieLine = held ? monsters[held.part].hint : line
+  const replay = () => setRun(run + 1)
+  return <div className={original ? "egg-play part-film egg-theatre" : "egg-play part-film"}>
     <SubBar title={film.title} onBack={back} backLabel="← 返回" stat={page ? '②' : '①'} />
-    {original ? <>
-      <div className="egg-stage" key={run} data-scene={held ? undefined : pick?.char} data-hold={held?.part} data-gag={!held && extra ? pick?.char : undefined}>
-        <img className="egg-frog" src={'/hero/boomfrog/' + pose + '.png'} alt="雷蛙" />
-        {page ? <img className="egg-baby" src={'/hero/rex/' + (held ? 'peek' : extra ? pick?.char === '跑' ? 'stinky' : 'blow' : pick ? 'hug' : 'happy') + '.png'} alt="小恐龍" />
-          : <div className="egg-shell">🥚{!held && pick?.char === '拍' && <b>ϟ</b>}</div>}
-        {held && <div className="egg-tease" aria-hidden>{monsters[held.part].icon}</div>}
-        {!held && extra && pick && <div className="egg-prop" aria-hidden>{frog?.prop}</div>}
-      </div>
-      <button className="egg-line" onClick={() => setRun(run + 1)}>🔊 {held ? monsters[held.part].hint : line}</button>
-    </> : <Movie key={held?.char ?? run} hero={film.hero} base={act.base} char={pick?.char ?? ''} held={held}
-      extra={extra} line={held ? monsters[held.part].hint : line} replay={() => setRun(run + 1)} />}
+    {original ? <EggStage key={held?.char ?? run} char={held ? '' : pick?.char ?? ''} baby={page === 1}
+      extra={!held && extra} hint={held && monsters[held.part].icon} line={movieLine} replay={replay}/> :
+      <Movie key={held?.char ?? run} hero={film.hero} base={act.base} char={pick?.char ?? ''} held={held}
+        extra={extra} line={movieLine} replay={replay} />}
     <div className="egg-controls">
       {act.options.map(o => {
         const handlers = drag(o.char)

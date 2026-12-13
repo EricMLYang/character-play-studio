@@ -4,26 +4,6 @@
 .egg-door img { width: 2.4em; height: 2.4em; object-fit: contain; }
 .egg-play { height: 100%; display: flex; flex-direction: column; align-items: center; gap: 1.4vh; padding-bottom: max(14px, env(safe-area-inset-bottom)); overflow: auto; }
 .egg-play > :first-child { width: 100%; }
-.egg-stage { position: relative; overflow: hidden; isolation: isolate; width: min(94%, 860px); flex: 1; min-height: 96px;
-  border-radius: 30px; background: radial-gradient(circle at 84% 20%, #fff8b9 0 5%, transparent 5.3%),
-  radial-gradient(ellipse 75% 37% at 27% 100%, #b3e183 99%, transparent 100%),
-  radial-gradient(ellipse 63% 52% at 85% 100%, #7cc398 99%, transparent 100%), linear-gradient(#92dafb,#fffdd8);
-  container-type: size; }
-.egg-stage img, .egg-shell { position: absolute; bottom: 14%; object-fit: contain; object-position: center bottom; }
-.egg-frog { width: 46%; height: 79%; left: 8%; z-index: 1; }
-.egg-baby { width: 32%; height: 53%; left: 57%; transform: scaleX(-1); }
-.egg-shell { left: 58%; font-size: min(33cqh,19cqw); line-height: 1.2; animation: eggHic 1.5s infinite; }
-.egg-shell b { position: absolute; inset: 0; text-align: center; color: #703e25; animation: eggCrack 1.8s both; }
-.egg-stage[data-scene="拍"] .egg-frog { animation: eggPat 2.5s both; }
-.egg-stage[data-scene="怕"] .egg-frog, .egg-stage[data-scene="跑"] .egg-frog { animation: eggFlee 3s .65s both; }
-.egg-stage[data-scene="怕"] .egg-shell { animation: eggFlee 3s 1s both; }
-.egg-stage[data-scene="跑"] .egg-baby { left: 35%; bottom: min(51cqh, 33cqw); height: 38%; animation: eggFlee 3s .65s both; }
-.egg-stage[data-scene="抱"] .egg-baby { z-index: 2; animation: eggLeap 2.4s both; }
-@keyframes eggCrack { 0%,85% { opacity: 0; } }
-@keyframes eggHic { 70%,100% { transform: none; } 82% { transform: translateY(-35%) rotate(14deg); } }
-@keyframes eggPat { 25%,80% { transform: translateX(14cqw); } 42%,66% { transform: translateX(21cqw) rotate(12deg); } }
-@keyframes eggFlee { 0% { transform: translateX(12cqw); } 40% { transform: translate(-90cqw,-8cqh); } 41% { transform: translateX(100cqw); } 75% { transform: translate(18cqw,-13cqh); } 100% { transform: none; } }
-@keyframes eggLeap { 0%,30% { transform: scaleX(-1); } 60% { transform: translate(-21cqw,max(-39cqh,-32cqw)) scaleX(-1); } 100% { transform: translate(-37cqw,max(-22cqh,-14cqw)) scaleX(-1); } }
 .egg-line { width: min(94%,860px); font-size: clamp(18px,2.7vw,27px); font-weight: bold; color: #422e45; background: #fffdf3; padding: 9px; border-radius: 18px; }
 .egg-controls { display: flex; align-items: center; gap: min(3vw,24px); font-size: min(10vw,7vh); }
 .egg-piece, .egg-joined { display: grid; justify-items: center; align-content: center; width: min(21vw,16vh,152px); height: min(28vw,19vh,180px); background: white; border-radius: 20px; }
@@ -39,7 +19,6 @@
 .egg-next:disabled { visibility: hidden; }
 @media (max-height: 500px) {
   .egg-play { gap: 5px; padding-bottom: 6px; }
-  .egg-stage { width: min(94%, 480px); }
   .egg-line { font-size: 16px; padding: 4px; }
   .egg-next { font-size: 16px; padding: 6px 20px; }
 }
@@ -63,34 +42,7 @@
 .egg-piece:active, .egg-piece.dragging { z-index: 5; filter: drop-shadow(0 7px 6px #43284355); }
 .egg-piece:active .egg-eyes { animation: eggWiggle .23s infinite alternate; }
 .egg-joined.drop-ready { outline: 5px dashed #009880; background: #c4ffe3; transform: scale(1.06); }
-.egg-stage[data-hold] .egg-frog { animation: eggWiggle .14s infinite alternate; }
-.egg-tease, .egg-prop { position: absolute; z-index: 3; left: 40%; bottom: 28%; font-size: min(18cqh,15cqw); line-height: 1;
-  animation: eggTickle .32s infinite alternate; }
-.egg-stage[data-hold="忄"] .egg-tease { left: 27%; animation: eggPulse .45s infinite alternate; }
-.egg-stage[data-hold="足"] .egg-tease { bottom: 42%; animation: eggWiggle .25s infinite alternate; }
-@keyframes eggTickle { to { transform: translate(-48%,-42%) rotate(-35deg); } }
 @keyframes eggWiggle { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
-@keyframes eggPulse { to { transform: scale(1.65); } }
-
-/* 再點一次才演的四個包袱。音效落在第二拍。 */
-.egg-stage[data-gag="拍"] .egg-frog { animation: eggLaunch 4.4s both; }
-.egg-stage[data-gag="拍"] .egg-prop { left: 52%; animation: eggPuff 1.2s 2.4s both; }
-.egg-stage[data-gag="怕"] .egg-frog { animation: eggWiggle .12s 18 alternate, eggJump 1.1s 2.45s; }
-.egg-stage[data-gag="怕"] .egg-prop { filter: hue-rotate(245deg) saturate(3); animation: eggPuff 1.8s 2.45s both; }
-.egg-stage[data-gag="怕"] .egg-shell { animation: eggHic 1s 2, eggRoll 1.6s 2.55s; }
-.egg-stage[data-gag="跑"] .egg-baby { left: 57%; bottom: 14%; height: 53%; animation: eggJump .7s 3.4s; }
-.egg-stage[data-gag="跑"] .egg-frog { animation: eggFlee 2.2s both; }
-.egg-stage[data-gag="跑"] .egg-prop { animation: eggSock 1.8s 2.25s both; }
-.egg-stage[data-gag="抱"] .egg-frog { animation: eggSpin 1.85s 2.45s both; }
-.egg-stage[data-gag="抱"] .egg-baby { animation: eggLeap 2s both, eggPopOff 1.2s 2.45s forwards; }
-.egg-stage[data-gag="抱"] .egg-prop { animation: eggPuff 1s 2.45s both; }
-@keyframes eggLaunch { 45%,55% { transform: translateX(17cqw) rotate(15deg); } 72% { transform: translateY(-112cqh) rotate(-210deg); } 100% { transform: rotate(-360deg); } }
-@keyframes eggPuff { from { opacity: 0; transform: scale(.1); } 25% { opacity: 1; } to { opacity: 0; transform: translate(24cqw,-12cqh) scale(3); } }
-@keyframes eggJump { 45% { transform: translateY(-18cqh) rotate(-18deg); } }
-@keyframes eggRoll { 52% { transform: translate(24cqw,-22cqh) rotate(300deg); } }
-@keyframes eggSock { from { opacity: 0; transform: translate(-13cqw,10cqh); } 15% { opacity: 1; } 55% { transform: translate(14cqw,-45cqh) rotate(300deg); } to { transform: translate(26cqw,max(-33cqh,-20cqw)) rotate(520deg); } }
-@keyframes eggSpin { to { transform: rotate(1080deg); } }
-@keyframes eggPopOff { from { transform: translate(-37cqw,max(-22cqh,-14cqw)) scaleX(-1); } to { transform: scaleX(-1); } }
 @media (max-height: 500px) {
   .egg-controls { margin-top: 9px; }
   .egg-piece { border-width: 3px; }
@@ -109,7 +61,7 @@
 .part-film { justify-content: center; }
 .part-film .story-frame { width: 94%; max-height: 52.8vw; }
 .part-film .story-stage { animation: none; }
-.part-film .egg-piece:nth-child(2) { --fur: #9bd775; --paw: #52854a; }
+.part-film .egg-piece:nth-child(2):not([data-part="忄"]):not([data-part="扌"]) { --fur: #9bd775; --paw: #52854a; }
 .part-lit { background: #ffe066; color: #972e09; border-radius: 5px; }
 .part-word { color: #08759b; }
 @media (max-width: 750px) {
@@ -120,4 +72,17 @@
 @media (max-height: 500px) {
   .part-film .story-frame { min-height: 95px; }
   .egg-shelf .egg-door { font-size: 14px; }
+}
+
+/* 橫放時讓字幕與操作共用右欄，左邊留給部件和角色。 */
+@media (max-height: 500px) and (min-width: 610px) and (orientation: landscape) {
+  .egg-theatre {
+    display: grid; grid-template-columns: minmax(0, 1fr) 38%; grid-template-rows: auto 1fr auto auto;
+    justify-items: center; padding: 0 10px 10px; column-gap: 10px; row-gap: 8px;
+  }
+  .egg-theatre .sub-bar { grid-column: 1 / -1; }
+  .egg-theatre .story-frame { grid-row: 2 / 5; width: 100%; height: 100%; }
+  .egg-theatre .egg-line { width: 100%; }
+  .egg-theatre .egg-controls { gap: 2vw; }
+  .egg-theatre .egg-next { margin-top: 6px; }
 }
