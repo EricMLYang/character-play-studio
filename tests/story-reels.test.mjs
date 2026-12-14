@@ -7,9 +7,9 @@ import {createServer} from 'vite'
 import {storyById, storyLines, beatsOf, isChoice, beatOf, stickersOf} from '../shared/stories.mjs'
 import {loadStoryScenes} from '../scripts/story-check.mjs'
 
-const books=['bunthief','eggsong','noserun'].map(storyById)
+const books=['bunthief','eggsong','noserun','lionhair'].map(storyById)
 
-test('三本新故事各有四次選字、九張貼紙、三個可更換的結局',async()=>{
+test('四本新故事各有四次選字、九張貼紙、三個可更換的結局',async()=>{
   const lines=new Set(storyLines())
   for(const book of books){
     const scenes=await loadStoryScenes(book.id)
@@ -32,7 +32,7 @@ test('三本新故事各有四次選字、九張貼紙、三個可更換的結�
   }
 })
 
-test('全部 54 段可獨立畫出開頭、連點反應、選字結果及收尾',async()=>{
+test('全部 72 段可獨立畫出開頭、連點反應、選字結果及收尾',async()=>{
   const vite=await createServer({configFile:false,server:{middlewareMode:true,ws:false,hmr:false,watch:null},
     esbuild:{jsx:'automatic'},optimizeDeps:{noDiscovery:true}})
   try{

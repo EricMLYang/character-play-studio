@@ -2184,6 +2184,37 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    id: 'lionhair', reelCover: true, title: '獅子的頭髮飛了', hero: 'bigfoot', emoji: '🦁',
+    pages: [
+      { id: 'proud', text: '獅子最愛他的頭髮，好大好美！' },
+      { id: 'sneeze', text: '鼻子一噴，頭髮飛到天上去了！' },
+      { id: 'cat', text: '沒有頭髮，老鼠笑他是大貓！' },
+      { id: 'fake', ask: '＿爬上獅子的頭！', all: true, options: [
+        { char: '蛇', emoji: '🐍', hint: '蛇，虫字旁！', text: '蛇頭髮打他的臉，好怕！' },
+        { char: '蜂', emoji: '🐝', hint: '蜂，虫字旁！', text: '蜂頭髮！他的頭變大，飛起來了！' },
+      ] },
+      { id: 'spot', text: '看！頭髮在樹上，好高！' },
+      { id: 'lift', ask: '＿拉他飛上去！', options: [
+        { char: '雲', emoji: '☁️', hint: '雲，雨字頭！', text: '雲變雨了，獅子也下來了！' },
+        { char: '燕', emoji: '🐦', hint: '燕，下面四點！', text: '燕子拉一拉，他飛上去了！', ok: true },
+      ] },
+      { id: 'nest', text: '頭髮裡有什麼？小燕子！' },
+      { id: 'give', text: '獅子說，頭髮給你們！' },
+      { id: 'fall', ask: '獅子坐到＿裡！', options: [
+        { char: '茶', emoji: '🍵', hint: '茶，草字頭！', text: '好熱！屁屁紅紅，跳上天！' },
+        { char: '河', emoji: '🌊', hint: '河，三點水！', text: '河水好冷，魚坐在他頭上！', ok: true },
+      ] },
+      { id: 'shake', text: '獅子一跳，水都噴到老鼠臉上！' },
+      { id: 'help', text: '老鼠說，我們給你新頭髮！' },
+      { id: 'wait', text: '坐好，不要看！一，二，三！' },
+      { id: 'new', ask: '獅子的新頭髮是＿！', options: [
+        { char: '花', emoji: '🌻', hint: '花，草字頭！', text: '大花頭！蜂也來親他！', ok: true },
+        { char: '糖', emoji: '🍭', hint: '糖，米字旁！', text: '糖頭髮！老鼠都來吃一口！', ok: true },
+        { char: '雪', emoji: '❄️', hint: '雪，雨字頭！', text: '雪頭髮，他變老公公了！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
