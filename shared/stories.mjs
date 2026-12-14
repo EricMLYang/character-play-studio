@@ -2239,6 +2239,43 @@ export const STORIES = [
       { id: 'toot', text: '肚子不叫了，屁屁叫了！' },
     ],
   },
+  {
+    // 2026-12-15：新方法第二本，整本用程式畫的關節動畫（src/story/films/GoatEat.tsx）。主角是爬山的山羊（戴紅毛帽、黃領巾和鈴）。
+    // 困境：山羊把老鼠的帽子吞下去了。帽子在肚子裡 → 飛機翻過來到了喉嚨 → 笑到了嘴裡 → 最後吃一口把它推回老鼠頭上。
+    // 吃了什麼，身體就變成什麼：苦（臉變綠、噴回花草）、辣（頭像水壺在叫）、飛機（變飛機翻一圈）、飛蟲（變蒼蠅撞樹）、
+    //   蝶（肚子裡飛，笑到打滾）、球（整隻變球彈）、星（肚子發光飄起來）、冰（變冰塊）、電（看到骨頭、毛炸成一大團）。
+    // 「出、吐、進、掉、停、站、巴、成、又、像」都不在字庫：說「帽子回來」不說吐出來、「到了嘴裡」不說嘴巴。
+    // 辣的部件沿用別本已指定的筆畫（StoryReel 的 pieces）：右邊束。蟲是三個虫一起飛。
+    id: 'goateat', reelCover: true, title: '山羊什麼都吃', hero: 'climbgoat', emoji: '🐐',
+    pages: [
+      { id: 'eat', text: '山羊什麼都吃，花也吃！' },
+      { id: 'hat', text: '老鼠的帽子，他也一口吃了！' },
+      { id: 'cry', text: '帽子在肚子裡！老鼠哭了。' },
+      { id: 'taste', ask: '山羊吃到＿的！', all: true, options: [
+        { char: '苦', emoji: '🥒', hint: '苦，草字頭！', text: '好苦！他噴了花和草，沒有帽子！' },
+        { char: '辣', emoji: '🌶️', hint: '辣，右邊束！', text: '好辣！山羊的頭在叫！' },
+      ] },
+      { id: 'idea', text: '頭在下面，帽子就回來了！' },
+      { id: 'toss', text: '老鼠說，吃了這個，你就會飛！' },
+      { id: 'fly', ask: '山羊吃了飛＿！', options: [
+        { char: '機', emoji: '✈️', hint: '機，木字旁！', text: '他變飛機，頭在下面，帽子上來了！', ok: true },
+        { char: '蟲', emoji: '🪰', hint: '蟲，三個虫！', text: '飛蟲在肚子裡，山羊打到樹了！' },
+      ] },
+      { id: 'throat', text: '帽子卡在這裡，上不來！' },
+      { id: 'tickle', text: '老鼠說，笑一笑，帽子就上來！' },
+      { id: 'laugh', ask: '山羊一口吃了＿！', options: [
+        { char: '蝶', emoji: '🦋', hint: '蝶，虫字旁！', text: '蝶在肚子裡飛，山羊笑了！', ok: true },
+        { char: '球', emoji: '⚽', hint: '球，左邊王！', text: '球在肚子裡，山羊跳跳跳！' },
+      ] },
+      { id: 'mouth', text: '帽子到了嘴裡，可是太大了！' },
+      { id: 'pull', text: '拉不回來！老鼠說，再吃一口！' },
+      { id: 'push', ask: '＿把帽子推上來！', options: [
+        { char: '星', emoji: '⭐', hint: '星，上面日！', text: '帽子飛回來，上面都是星星！', ok: true },
+        { char: '冰', emoji: '🧊', hint: '冰，兩點水！', text: '山羊變冰了！帽子回來，好冷！', ok: true },
+        { char: '電', emoji: '⚡', hint: '電，雨字頭！', text: '山羊的毛變好大，帽子飛回來了！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
