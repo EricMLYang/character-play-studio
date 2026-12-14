@@ -150,7 +150,7 @@ test('選的頁：一個空格、至少兩個選項、選得到往下走的那�
   }
   assert.equal(filled(STORIES[0].pages[1], STORIES[0].pages[1].options[0]), '給他火！')
   assert.equal(askLead(STORIES[0].pages[1]), '給他')
-  assert.deepEqual(storiesNeeding('雷').map((s) => s.id), ['dark', 'kingbday', 'mooncake'])
+  assert.deepEqual(storiesNeeding('雷').map((s) => s.id), ['dark', 'kingbday', 'mooncake', 'dadbelly'])
 })
 
 test('每一段戲都有劇本，而且剛好唸那一句（規則在 scripts/story-check.mjs，npm run story:check 會多列出接不起來的地方）', async () => {

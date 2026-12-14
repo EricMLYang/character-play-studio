@@ -2215,6 +2215,30 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    // 2026-12-15：楊捷睿和爸爸（hero:eric）的第三本，跟《爸爸包餃子》同一種味道：爸爸的身體不聽話，楊捷睿越幫越糟。
+    // 肚子裡有＿（全部都要）：蛙、豹是他答錯過的字；雷是一拍肚子就打雷。第二題「爸爸，吃＿！」：蛋是他聽音題聽錯的字。
+    //   蛋（在自己頭上敲蛋，敲第三下才開，蛋汁流下來）與瓜（大西瓜舉不動，倒下來把爸爸蓋在下面）下場完全不一樣。
+    // 「飽、換、舌、追、自、己、被、壓、扁、嗝、拿、亮、停、倒、舉、雞」都不在字庫：說「不餓了」不說吃飽、「在瓜下面」不說被壓扁。
+    // 這本只用現有的圖（爸爸、楊捷睿 A～F；props 的繪本、聲波、青蛙、小豹、烏雲、閃電、雞蛋、蛋汁、腫包、西瓜、一鍋飯、屁雲）
+    id: 'dadbelly', title: '爸爸的肚子在叫', hero: 'yang', emoji: 'hero:eric/hungry',
+    pages: [
+      { id: 'read', text: '爸爸和楊捷睿在看書。' },
+      { id: 'growl', text: '爸爸的肚子在叫！楊捷睿聽一聽。' },
+      { id: 'who', ask: '肚子裡有＿！', all: true, options: [
+        { char: '蛙', emoji: 'prop:frog-jump', text: '是蛙！爸爸跳跳跳，吃了一隻蟲！' },
+        { char: '豹', emoji: 'prop:leopard-dizzy', text: '是豹！爸爸跑好快，豹累到坐下了！' },
+        { char: '雷', emoji: 'prop:bolt', text: '爸爸一拍肚子，雷打到屁屁！' },
+      ] },
+      { id: 'hungry', text: '都不是！爸爸是餓了。' },
+      { id: 'feed', ask: '爸爸，吃＿！', options: [
+        { char: '蛋', emoji: 'prop:egg-splat', text: '蛋在爸爸的頭上開了！' },
+        { char: '瓜', emoji: 'prop:watermelon', text: '瓜太大了！爸爸在瓜下面！' },
+        { char: '飯', emoji: 'prop:rice-pot', text: '好多飯！爸爸一口吃光了！', ok: true },
+      ] },
+      { id: 'toot', text: '肚子不叫了，屁屁叫了！' },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
