@@ -8,10 +8,11 @@ import {EggSong} from './EggSong'
 import {BunThief} from './BunThief'
 import {LionHair} from './LionHair'
 import {GoatEat} from './GoatEat'
+import {SunAwake} from './SunAwake'
 import {timing} from './ReelKit'
 
-const films={noserun:NoseRun,eggsong:EggSong,bunthief:BunThief,lionhair:LionHair,goateat:GoatEat}
-const names={noserun:'小豬',eggsong:'雷蛙',bunthief:'小老鼠',lionhair:'獅子',goateat:'山羊'}
+const films={noserun:NoseRun,eggsong:EggSong,bunthief:BunThief,lionhair:LionHair,goateat:GoatEat,sunawake:SunAwake}
+const names={noserun:'小豬',eggsong:'雷蛙',bunthief:'小老鼠',lionhair:'獅子',goateat:'山羊',sunawake:'太陽'}
 type Frame={book:keyof typeof films;beat:string;time:number}
 // 筆畫順序取自 public/strokes。提示和部首不同時，依實際說出的部件取筆畫。
 const pieces:Record<string,number[][]|'whole'>={
@@ -30,6 +31,11 @@ const goatSpots:Record<string,[number,number][]>={
 }
 // 《山羊什麼都吃》自己的拆法（只在這本用；別本的同一個字照舊）
 const goatPieces:Record<string,number[][]>={蟲:[[0,1,2,3,4,5],[6,7,8,9,10,11],[12,13,14,15,16,17]]}
+// 《太陽不想睡》：部件落在那樣東西上（牛、龜整個字落在牠身上，火字旁落在燈芯，雨字頭落在雲上，木字旁落在棕熊、四點落在黑熊，
+// 夢裡的餅、球、蟹）。座標照逐格截圖量過，部件會落在這附近
+const sunSpots:Record<string,[number,number]>={牛:[330,300],龜:[430,320],燈:[462,342],雷:[640,150],棕:[410,250],黑:[385,262],餅:[405,135],球:[372,100],蟹:[405,95]}
+// 《太陽不想睡》自己的拆法：牛、龜沒有部首資料整個字飛；黑說的是「下面四點」
+const sunPieces:Record<string,number[][]|'whole'>={牛:'whole',龜:'whole',黑:[[8,9,10,11]]}
 // 這本的東西一吃下去就不見了：部件碰到以後不多停，2.05～2.2 秒把卡片的時間往前撥，部件直接飛回字裡
 const cardTime=(book:string,t:number)=>book==='goateat'?t*.78+1.07*Math.max(0,Math.min(1,(t-2.05)/.15)):t*.78
 function Word({c,t,book}:{c:string;t:number;book:string}){
@@ -39,8 +45,8 @@ function Word({c,t,book}:{c:string;t:number;book:string}){
     loadChar(c).then(d=>{if(active)set(d)}).catch(()=>{})
     return ()=>{active=false}
   },[c])
-  const groups=book==='goateat'&&goatPieces[c]?goatPieces[c]:pieces[c]
-  const [x,y]=book==='lionhair'?lionSpots[c]??[431,194]:'跑跳腳'.includes(c)?[415,346]:'花菜葉笑雲雪星'.includes(c)?[453,110]:[431,194]
+  const groups=book==='goateat'&&goatPieces[c]?goatPieces[c]:book==='sunawake'&&sunPieces[c]?sunPieces[c]:pieces[c]
+  const [x,y]=book==='lionhair'?lionSpots[c]??[431,194]:book==='sunawake'?sunSpots[c]??[431,194]:'跑跳腳'.includes(c)?[415,346]:'花菜葉笑雲雪星'.includes(c)?[453,110]:[431,194]
   const spots=book==='goateat'?goatSpots[c]:undefined
   const targets:[number,number][]=spots?spots.map(([sx,sy])=>[sx/.61,(sy+24)/.61]):c==='雨'?[[548,214],[597,320],[696,232],[755,331]]:[[x/.61,(y+24)/.61]]
   return <g transform="translate(0 -24) scale(.61)" opacity={1-timing(t).ease(5,.65)}>
@@ -67,7 +73,7 @@ export default function StoryReel(props:Frame){
     if(age<.22 && age>=0)return
     const hits=tap.hits+1
     set({at:props.time,hits})
-    if(hits%3===0)({noserun:achoo,eggsong:toot,bunthief:crack,lionhair:rumble,goateat:burp})[props.book]()
+    if(hits%3===0)({noserun:achoo,eggsong:toot,bunthief:crack,lionhair:rumble,goateat:burp,sunawake:achoo})[props.book]()
     else if(hits%2)boing()
     else clink()
   }

@@ -7,9 +7,9 @@ import {createServer} from 'vite'
 import {storyById, storyLines, beatsOf, isChoice, beatOf, stickersOf} from '../shared/stories.mjs'
 import {loadStoryScenes} from '../scripts/story-check.mjs'
 
-const books=['bunthief','eggsong','noserun','lionhair','goateat'].map(storyById)
+const books=['bunthief','eggsong','noserun','lionhair','goateat','sunawake'].map(storyById)
 
-test('五本新故事各有四次選字、九張貼紙、三個可更換的結局',async()=>{
+test('六本新故事各有四次選字、九張貼紙、三個可更換的結局',async()=>{
   const lines=new Set(storyLines())
   for(const book of books){
     const scenes=await loadStoryScenes(book.id)
@@ -27,12 +27,12 @@ test('五本新故事各有四次選字、九張貼紙、三個可更換的結�
       assert.ok(clip.cues.find(c=>c.say).at>2)
       const data=JSON.parse(fs.readFileSync('public/strokes/'+o.char+'.json'))
       assert.ok(data.strokes.length)
-      if(!'鼻石雨豆耳牙'.includes(o.char))assert.ok(data.radStrokes?.length)
+      if(!'鼻石雨豆耳牙牛龜黑'.includes(o.char))assert.ok(data.radStrokes?.length)
     }
   }
 })
 
-test('全部 90 段可獨立畫出開頭、連點反應、選字結果及收尾',async()=>{
+test('全部 108 段可獨立畫出開頭、連點反應、選字結果及收尾',async()=>{
   const vite=await createServer({configFile:false,server:{middlewareMode:true,ws:false,hmr:false,watch:null},
     esbuild:{jsx:'automatic'},optimizeDeps:{noDiscovery:true}})
   try{
