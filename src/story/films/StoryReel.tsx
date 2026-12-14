@@ -35,7 +35,8 @@ export function ReelFrame({book,beat,time:t,hits=0,age=10}:Frame&{hits?:number;a
   const Film=films[book]
   const pulse=timing(age).arc(0,.77)
   const z=1+.045*pulse+(c ? 0 : .045*timing(t).ease(.5,4))
-  return <svg className="anim-stage" viewBox="0 0 800 450" aria-hidden="true" data-ready="" data-reel={book} data-beat={beat}>
+  // aria-label 給 npm run anim:shot 認這一段載好了沒（跟 Mooncake 一樣）
+  return <svg className="anim-stage" viewBox="0 0 800 450" aria-hidden="true" aria-label={`${beat} 的動畫`} data-ready="" data-reel={book} data-beat={beat}>
     <g transform={`translate(400 225) scale(${z}) translate(-400 -225)`}>
       <Film page={page} t={t} c={c} hits={hits} pulse={pulse}/>
     </g>
