@@ -2363,6 +2363,45 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    // 2026-12-17：新方法第七本，整本用程式畫的關節動畫（src/story/films/ThreeBelly.tsx）。主角是主角館的三頭犬（hero:cerberus）：
+    // 紫藍色的小狗寶寶、金項圈掛圓牌，一個身體三顆頭——中間愛叫（尖耳、濃眉、虎牙，自稱老大）、左邊愛睡（垂耳、半閉眼）、右邊愛吃（一耳折、吐舌）。
+    // 笑點都從「三個頭、一個肚子」來：一顆頭吞下去的東西，順著脖子滑進肚子、再從另一條脖子跑出來（蛙→愛叫、小鳥→愛睡、象→愛吃）；
+    //   老大吃了大餅，三顆頭一起要喝水；愛睡的頭喝光整條河，餅在肚子裡吸水脹大，大到看不見腳。
+    // 開場搶包子撞成一團，包子飛到老鼠頭上，老鼠一路頂著自己不知道，到第 12 頁才被發現，讓他選哪顆頭吃——三顆頭三個結局。
+    // 三顆頭從頭到尾只用一組叫法：愛吃的頭、愛叫的頭（第 5 頁起自稱老大）、愛睡的頭。
+    // 「先、出、吞、咬、搶、嗝、渴、臭、成、又、像」都不在字庫，「長」是多音字：說「走了」不說吐出來，「要喝水」不說口渴。
+    // 象的部首是小孩不認得的豕，提示改成整個字一起飛（StoryReel 的 bellyPieces）。
+    id: 'threebelly', reelCover: true, title: '三個頭，一個肚子', hero: 'cerberus', emoji: '🐶',
+    pages: [
+      { id: 'growl', text: '三頭犬好餓，三個頭都在叫！' },
+      { id: 'bun', text: '一個包子，三個頭都要吃！' },
+      { id: 'bonk', text: '頭打到頭，包子飛了！' },
+      { id: 'sneak', ask: '愛吃的頭偷吃了＿！', all: true, options: [
+        { char: '蛙', emoji: '🐸', hint: '蛙，虫字旁！', text: '蛙跳到愛叫的頭嘴裡了！' },
+        { char: '蛋', emoji: '🐣', hint: '蛋，下面虫！', text: '蛋開了，小鳥在愛睡的頭嘴裡！' },
+      ] },
+      { id: 'boss', text: '愛叫的頭說，我是老大！' },
+      { id: 'big', text: '老大說，我要吃最大的！' },
+      { id: 'biggest', ask: '最大的是＿！', options: [
+        { char: '象', emoji: '🐘', hint: '象，整個字一起來！', text: '象太大了，從愛吃的頭嘴裡走了！' },
+        { char: '餅', emoji: '🍪', hint: '餅，食字旁！', text: '好大的餅，老大一口吃了！', ok: true },
+      ] },
+      { id: 'thirsty', text: '吃了餅，三個頭都要喝水！' },
+      { id: 'drink', text: '愛睡的頭也起來了！' },
+      { id: 'water', ask: '愛睡的頭喝了＿水！', options: [
+        { char: '茶', emoji: '🫖', hint: '茶，草字頭！', text: '好熱！三個頭都噴到老鼠了！' },
+        { char: '河', emoji: '🌊', hint: '河，三點水！', text: '河水都不見了，肚子好大！', ok: true },
+      ] },
+      { id: 'fat', text: '三頭犬好胖，腳都不見了！' },
+      { id: 'found', text: '看！包子在老鼠的頭上！' },
+      { id: 'who', ask: '愛＿的頭吃了包子！', options: [
+        { char: '叫', emoji: '🌈', hint: '叫，口字旁！', text: '老大一叫，河水都回去了！', ok: true },
+        { char: '睡', emoji: '💤', hint: '睡，目字旁！', text: '他睡了，老鼠在肚子上跳！', ok: true },
+        { char: '吃', emoji: '💨', hint: '吃，口字旁！', text: '一個大屁，三頭犬飛上天了！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
