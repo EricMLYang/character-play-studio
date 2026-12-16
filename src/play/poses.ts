@@ -113,6 +113,13 @@ const BUILT_IN: Record<string, string[]> = {
   // knot 三條脖子打結成麻花頭暈、ball 縮成一顆毛球（可以滾）、chomp 三顆頭一起往左撲咬（嘴前空的）、gnaw 坐著鼓臉頰啃（手和嘴前空的）、sleep 三顆頭一起趴著睡、show 舉前腳大笑亮相）；
   // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（cerberus.cut.json 的 fallback：eat／blow／full 借 gnaw、dash 借 chomp、pull 借 tug、doze 借 guard、slip 借 flat，其他借 A、B 表）
   cerberus: ['angry', 'back', 'ball', 'blow', 'bow', 'chomp', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'gnaw', 'guard', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'knot', 'know', 'laugh', 'lift', 'listen', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'tug', 'wait', 'walk', 'wave', 'yawn'],
+  // 大力神（2026-12-17，主角館的公版人物：希臘神話裡力氣最大的英雄，照神話自己畫）：大約六歲的 Q 版圓滾滾小男孩，金黃色布做的獅子頭帽（臉四周一圈橘咖啡色鬃毛、
+  // 背後短披風垂一條獅子尾巴）、白色短袍、寬金腰帶、綁帶涼鞋。獅子帽的臉跟著他一起做表情。A、B 表跟大家同一套（空手、沒有木棒）；
+  // C 表九格是他的招牌，除了 lift 都扛著比身體還粗的大木棒（club 扛在肩上、flick 另一手食指往前一彈（指尖前面空的）、oops 搔頭吐舌冒汗、
+  // tiptoe 彎腰踮腳伸一根手指往左下方輕輕碰（指尖前面空的）、eek 嚇得跳起來抱住木棒、slam 兩手把木棒往左前方的地上一敲、gape 木棒立在面前下巴掉下來、
+  // lift 兩手空空往上托、show 扛著木棒比讚跟獅子帽一起眨眼）。木棒只在 C 表有，同一段戲別跟 A、B 表混著用。
+  // D、E、F 表還沒生，那些共用姿勢先借 A、B 表最接近的一張（hercules.cut.json 的 fallback：sleep／doze 借 smug、push 借 wait、wave／pull 借 reach、flee／duck 借 scared⋯）
+  hercules: ['angry', 'back', 'blow', 'bow', 'club', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'eek', 'fall', 'flat', 'flee', 'flick', 'full', 'gape', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'oops', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'scared', 'show', 'slam', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tiptoe', 'tired', 'wait', 'walk', 'wave', 'yawn'],
   // 雪人（2026-12-04，主角館的通用詞）：兩顆雪球疊成的 Q 版雪人，紅色小鐵桶當帽子、天藍白條紋圍巾、樹枝手戴橘紅連指手套、紅蘿蔔鼻子，沒有腳。
   // A、B 表跟大家同一套（清單改寫成沒有腳的版本：walk 是底下的雪球往前蹭、flat 是兩顆雪球壓成扁餅），C 表九格全是他的招牌（hot 熱到冒汗搧風（同共用的 hot）、
   // inhale 深吸一大口氣脹一圈、blow 往左吹出一道白色冷風（同共用的 blow，冷風畫在圖上）、chill 閉眼張手享受冷風、panic 抱著桶子尖叫、
