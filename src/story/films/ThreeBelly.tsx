@@ -11,7 +11,7 @@ import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot} from './ReelKit'
 // 動作寫成「關鍵格」，中間用不會衝過頭的平滑曲線補（跟《山羊什麼都吃》《太陽不想睡》同一套）。
 
 // ── 關鍵格 ──────────────────────────────────────────
-type Keys<T>=[number,Partial<T>][]
+export type Keys<T>=[number,Partial<T>][]
 function curve(t:number,ts:number[],vs:number[]){
   const n=ts.length
   if(t<=ts[0])return vs[0]
@@ -25,7 +25,7 @@ function curve(t:number,ts:number[],vs:number[]){
   const m0=m(i)*h, m1=m(i+1)*h, u2=u*u, u3=u2*u
   return (2*u3-3*u2+1)*vs[i]+(u3-2*u2+u)*m0+(-2*u3+3*u2)*vs[i+1]+(u3-u2)*m1
 }
-function track<T extends Record<string,number>>(t:number,base:T,raw:Keys<T>):T{
+export function track<T extends Record<string,number>>(t:number,base:T,raw:Keys<T>):T{
   const keys=[...raw].sort((a,b)=>a[0]-b[0])
   const ts=keys.map(k=>k[0]), states:T[]=[]
   let cur={...base}
@@ -34,25 +34,25 @@ function track<T extends Record<string,number>>(t:number,base:T,raw:Keys<T>):T{
   for(const f in base)(out as Record<string,number>)[f]=curve(t,ts,states.map(s=>s[f]))
   return out
 }
-function mix(a:string,b:string,k:number){
+export function mix(a:string,b:string,k:number){
   const p=(c:string,i:number)=>parseInt(c.slice(1+2*i,3+2*i),16)
   return '#'+[0,1,2].map(i=>Math.round(p(a,i)+(p(b,i)-p(a,i))*Math.max(0,Math.min(1,k))).toString(16).padStart(2,'0')).join('')
 }
-const clamp=(v:number)=>Math.max(0,Math.min(1,v))
-const R=PI/180
-const lerp=(a:number,b:number,k:number)=>a+(b-a)*k
-type P=readonly [number,number]
+export const clamp=(v:number)=>Math.max(0,Math.min(1,v))
+export const R=PI/180
+export const lerp=(a:number,b:number,k:number)=>a+(b-a)*k
+export type P=readonly [number,number]
 // 拋物線：from → to，高 h
-const toss=(k:number,from:P,to:P,h:number)=>[lerp(from[0],to[0],k),lerp(from[1],to[1],k)-h*sin(PI*k)] as const
-const rot=(x:number,y:number,a:number)=>[x*cos(a*R)-y*sin(a*R),x*sin(a*R)+y*cos(a*R)] as const
-const smooth=(v:number)=>{const u=clamp(v);return u*u*(3-2*u)}
+export const toss=(k:number,from:P,to:P,h:number)=>[lerp(from[0],to[0],k),lerp(from[1],to[1],k)-h*sin(PI*k)] as const
+export const rot=(x:number,y:number,a:number)=>[x*cos(a*R)-y*sin(a*R),x*sin(a*R)+y*cos(a*R)] as const
+export const smooth=(v:number)=>{const u=clamp(v);return u*u*(3-2*u)}
 
 // ── 共用小零件 ──────────────────────────────────────
-function limbEnd(x:number,y:number,a:number,e:number,l1:number,l2:number,s:number){
+export function limbEnd(x:number,y:number,a:number,e:number,l1:number,l2:number,s:number){
   const ex=x+s*l1*sin(a*R), ey=y+l1*cos(a*R)
   return {ex,ey,px:ex+s*l2*sin((a+e)*R),py:ey+l2*cos((a+e)*R)}
 }
-function Limb({x,y,a,e,l1,l2,s,w,color,children}:{x:number;y:number;a:number;e:number;l1:number;l2:number;s:number;w:number;color:string;children?:ReactNode}){
+export function Limb({x,y,a,e,l1,l2,s,w,color,children}:{x:number;y:number;a:number;e:number;l1:number;l2:number;s:number;w:number;color:string;children?:ReactNode}){
   const {ex,ey,px,py}=limbEnd(x,y,a,e,l1,l2,s)
   const d=`M${x} ${y}L${ex} ${ey}L${px} ${py}`
   return <g>
@@ -61,23 +61,23 @@ function Limb({x,y,a,e,l1,l2,s,w,color,children}:{x:number;y:number;a:number;e:n
     <At x={px} y={py} r={-s*(a+e)}>{children}</At>
   </g>
 }
-function Puff({x,y,k,s=1,color='#fff',edge='#c9d3ef'}:{x:number;y:number;k:number;s?:number;color?:string;edge?:string}){
+export function Puff({x,y,k,s=1,color='#fff',edge='#c9d3ef'}:{x:number;y:number;k:number;s?:number;color?:string;edge?:string}){
   if(k<=0||k>=1)return null
   return <At x={x} y={y} s={s*(.5+.8*k)}>{seq(7).map(i=><circle key={i} cx={55*cos(i*.9)*(.6+k)} cy={40*sin(i*.9)*(.6+k)} r={30*(1-k*.6)}
     fill={color} stroke={edge} strokeWidth="4" opacity={1-k*.6}/>)}</At>
 }
-function Spark({x,y,s=1,r=0}:{x:number;y:number;s?:number;r?:number}){
+export function Spark({x,y,s=1,r=0}:{x:number;y:number;s?:number;r?:number}){
   return <At x={x} y={y} s={s} r={r}><path d="M0 -22L6 -6L22 0L6 6L0 22L-6 6L-22 0L-6 -6Z" fill="#fff36b" stroke="#e0a400" strokeWidth="3" strokeLinejoin="round"/></At>
 }
 // 頭昏的星星：繞著一點轉
-function Dizzy({x,y,t,s=1}:{x:number;y:number;t:number;s?:number}){
+export function Dizzy({x,y,t,s=1}:{x:number;y:number;t:number;s?:number}){
   return <g>{seq(3).map(i=>{const a=t*6+i*2.1;return <Spark key={i} x={x+44*s*cos(a)} y={y+12*s*sin(a)} s={.5*s} r={t*200}/>})}</g>
 }
-function Drop({x,y,s=1}:{x:number;y:number;s?:number}){
+export function Drop({x,y,s=1}:{x:number;y:number;s?:number}){
   return <At x={x} y={y} s={s}><path d="M0 -12Q8 0 6 6A6 6 0 0 1 -6 6Q-8 0 0 -12Z" fill="#8fdcff" stroke="#3a9fd0" strokeWidth="2.5"/></At>
 }
 // 噴出去的一道水：from → to 的弧，k 是水頭走到哪、tail 是水尾
-function Jet({from,to,h,k,w=14,color='#8fdcff',edge='#2f8fd0',tail=0}:{from:P;to:P;h:number;k:number;w?:number;color?:string;edge?:string;tail?:number}){
+export function Jet({from,to,h,k,w=14,color='#8fdcff',edge='#2f8fd0',tail=0}:{from:P;to:P;h:number;k:number;w?:number;color?:string;edge?:string;tail?:number}){
   const a=clamp(tail), b=clamp(k)
   if(b<=a)return null
   const pts=seq(15).map(i=>toss(a+(b-a)*i/14,from,to,h))
@@ -89,28 +89,28 @@ function Jet({from,to,h,k,w=14,color='#8fdcff',edge='#2f8fd0',tail=0}:{from:P;to
   </g>
 }
 // 問號（「咦？」）
-function Ask({x,y,s=1}:{x:number;y:number;s?:number}){
+export function Ask({x,y,s=1}:{x:number;y:number;s?:number}){
   return <At x={x} y={y} s={s}><g fill="none" strokeLinecap="round" strokeLinejoin="round">
     <path d="M-11 -12Q-11 -28 2 -28Q15 -28 15 -15Q15 -6 5 -2Q0 1 0 8" stroke={ink} strokeWidth="14"/>
     <path d="M-11 -12Q-11 -28 2 -28Q15 -28 15 -15Q15 -6 5 -2Q0 1 0 8" stroke="#fff" strokeWidth="6"/>
     <circle cy="22" r="6" fill="#fff" stroke={ink} strokeWidth="4"/></g></At>
 }
 // 叫的聲音：嘴前面三道弧
-function Bark({x,y,k,dir=-1,s=1}:{x:number;y:number;k:number;dir?:number;s?:number}){
+export function Bark({x,y,k,dir=-1,s=1}:{x:number;y:number;k:number;dir?:number;s?:number}){
   if(k<=0||k>=1)return null
   return <At x={x} y={y} s={s} w={dir}><g fill="none" stroke={ink} strokeWidth="5" strokeLinecap="round" opacity={1-k*.7}>
     {[-1,0,1].map(i=><path key={i} d={`M${18+26*k} ${i*16-6}l${14+10*k} ${i*12-2}`}/>)}
   </g></At>
 }
 // 肚子咕嚕的波浪線
-function Rumble({x,y,k,s=1}:{x:number;y:number;k:number;s?:number}){
+export function Rumble({x,y,k,s=1}:{x:number;y:number;k:number;s?:number}){
   if(k<=0||k>=1)return null
   return <At x={x} y={y} s={s}>{sides.map(d=><g key={d} transform={`scale(${d} 1)`} fill="none" stroke={ink} strokeWidth="5" strokeLinecap="round" opacity={1-k*.6}>
     {[0,1].map(i=><path key={i} d={`M${70+i*18+16*k} ${-16+i*30}q6 -8 0 -14q-6 -8 0 -14`}/>)}
   </g>)}</At>
 }
 // 打瞌睡：鼻涕泡泡和 Z
-function Snore({x,y,t,s=1,big=1}:{x:number;y:number;t:number;s?:number;big?:number}){
+export function Snore({x,y,t,s=1,big=1}:{x:number;y:number;t:number;s?:number;big?:number}){
   const b=.5+.5*sin(t*3)
   return <g>
     <At x={x} y={y} s={s}><circle cx={-6-10*b*big} cy={6} r={(5+13*b)*big} fill="#e6f6ffcc" stroke="#7fb8d8" strokeWidth="3"/><circle cx={-10-10*b*big} cy={0} r={3*big} fill="#fff"/></At>
@@ -125,31 +125,31 @@ function Crumbs({x,y,k,s=1,n=6}:{x:number;y:number;k:number;s?:number;n?:number}
 }
 
 // ── 三頭犬 ──────────────────────────────────────────
-const FUR='#6b63d0', FUR2='#5a51ba', LIGHT='#b2acf2', GOLD='#ffc93c', GOLD2='#e39a12', PINK='#ff8fa8', MOUTH='#8e2646'
-type HK='L'|'M'|'R'
-const HEADS:HK[]=['L','M','R']
-const HS=1.22  // 頭比身體大（照姿勢表）
+export const FUR='#6b63d0', FUR2='#5a51ba', LIGHT='#b2acf2', GOLD='#ffc93c', GOLD2='#e39a12', PINK='#ff8fa8', MOUTH='#8e2646'
+export type HK='L'|'M'|'R'
+export const HEADS:HK[]=['L','M','R']
+export const HS=1.22  // 頭比身體大（照姿勢表）
 // 每顆頭的數字：x/y 偏移、r 轉、s 大小、j 嘴張多大（1 大叫、3 吞得下一隻象）、b 脖子彎、red 臉紅、puff 鼓腮、tg 舌頭多長、ear 耳朵（正的豎、負的垂）、look 眼珠左右、up 眼珠上下
 const headKeys=['x','y','r','s','j','b','red','puff','tg','ear','look','up'] as const
-type HKey=typeof headKeys[number]
+export type HKey=typeof headKeys[number]
 type HeadNum=Record<`${HK}${HKey}`,number>
 const headBase=Object.fromEntries(HEADS.flatMap(h=>headKeys.map(k=>[h+k,k==='s'?1:0]))) as HeadNum
-const DOG={x:450,y:405,s:.85,sq:1,r:0,rock:0,hop:0,belly:1,water:0,cookie:0,slosh:0,hot:0,
+export const DOG={x:450,y:405,s:.85,sq:1,r:0,rock:0,hop:0,belly:1,water:0,cookie:0,slosh:0,hot:0,
   fl:0,fr:0,bl:0,br:0,run:0,tail:0,wag:1,brow:.6,fishIn:0,fx:0,fy:0,fw:1,strain:0,...headBase}
-type DP=typeof DOG
-type Eye='open'|'half'|'shut'|'wide'|'happy'|'dizzy'|'cross'|'squeeze'|'mad'
-type Mouth='smile'|'flat'|'frown'|'open'|'o'|'grin'|'tongue'|'chew'|'whistle'|'wavy'
-type HF={e:Eye;m:Mouth}
-type Faces=Record<HK,HF>
-const hf=(e:Eye,m:Mouth):HF=>({e,m})
+export type DP=typeof DOG
+export type Eye='open'|'half'|'shut'|'wide'|'happy'|'dizzy'|'cross'|'squeeze'|'mad'
+export type Mouth='smile'|'flat'|'frown'|'open'|'o'|'grin'|'tongue'|'chew'|'whistle'|'wavy'
+export type HF={e:Eye;m:Mouth}
+export type Faces=Record<HK,HF>
+export const hf=(e:Eye,m:Mouth):HF=>({e,m})
 const FACE0:Faces={L:hf('half','smile'),M:hf('open','flat'),R:hf('open','tongue')}
-const faces=(o:Partial<Faces>={}):Faces=>({...FACE0,...o})
+export const faces=(o:Partial<Faces>={}):Faces=>({...FACE0,...o})
 // 吞下去的一團：k 是哪條脖子（B 是肚子），u 沿著脖子（0 肩膀、1 頭）；肚子裡的用 bx/by（以肚子半徑為單位）
 type Kind='round'|'frog'|'egg'|'ele'|'cookie'|'water'|'tea'|'fish'
-type Lump={k:HK|'B';u?:number;bx?:number;by?:number;r:number;kind?:Kind;crack?:number}
-const hk=(h:HK,k:HKey)=>`${h}${k}` as const
+export type Lump={k:HK|'B';u?:number;bx?:number;by?:number;r:number;kind?:Kind;crack?:number}
+export const hk=(h:HK,k:HKey)=>`${h}${k}` as const
 
-function dogGeo(D:DP){
+export function dogGeo(D:DP){
   const g=Math.max(0,D.belly-1)
   const rx=80+92*g, ry=62+72*g
   const big=Math.pow(clamp(g/1.1),1.5)
@@ -167,7 +167,7 @@ function dogXf(D:DP){
   return {sx,sy,pv:cy*sy}
 }
 // 狗身上的一點（狗自己的座標 → 舞台座標）
-function wpt(D:DP,lx:number,ly:number){
+export function wpt(D:DP,lx:number,ly:number){
   const {sx,sy,pv}=dogXf(D)
   let px=lx*sx, py=ly*sy
   ;[px,py]=rot(px,py-pv,D.r);py+=pv
@@ -175,7 +175,7 @@ function wpt(D:DP,lx:number,ly:number){
   return [D.x+px,D.y-D.hop+py] as const
 }
 // 舞台座標 → 狗自己的座標
-function unw(D:DP,X:number,Y:number){
+export function unw(D:DP,X:number,Y:number){
   const {sx,sy,pv}=dogXf(D)
   let px=X-D.x, py=Y-(D.y-D.hop)
   ;[px,py]=rot(px,py,-D.rock)
@@ -183,19 +183,19 @@ function unw(D:DP,X:number,Y:number){
   return [px/sx,py/sy] as const
 }
 // 頭上的一點（頭自己的座標，臉的半徑約 52）
-function hpt(D:DP,h:HK,lx:number,ly:number){
+export function hpt(D:DP,h:HK,lx:number,ly:number){
   const {head}=dogGeo(D)
   const s=D[hk(h,'s')]*HS
   const [x,y]=rot(lx*s,ly*s,D[hk(h,'r')])
   return wpt(D,head[h][0]+x,head[h][1]+y)
 }
-const mouthY=(j:number)=>26+12*Math.min(j,3)
-const mouthOf=(D:DP,h:HK)=>hpt(D,h,0,mouthY(D[hk(h,'j')]))
-const headOf=(D:DP,h:HK)=>hpt(D,h,0,0)
-const noseOf=(D:DP,h:HK)=>hpt(D,h,0,4)
-const buttOf=(D:DP)=>{const {cy,rx,ry}=dogGeo(D);return wpt(D,rx*.85,cy+ry*.3)}
+export const mouthY=(j:number)=>26+12*Math.min(j,3)
+export const mouthOf=(D:DP,h:HK)=>hpt(D,h,0,mouthY(D[hk(h,'j')]))
+export const headOf=(D:DP,h:HK)=>hpt(D,h,0,0)
+export const noseOf=(D:DP,h:HK)=>hpt(D,h,0,4)
+export const buttOf=(D:DP)=>{const {cy,rx,ry}=dogGeo(D);return wpt(D,rx*.85,cy+ry*.3)}
 // 把一顆頭的嘴（mouth）或頭的中心（head）移到舞台上的某一點，k 是移過去多少
-function aim(D:DP,h:HK,[X,Y]:P,k=1,at:'mouth'|'head'='mouth'){
+export function aim(D:DP,h:HK,[X,Y]:P,k=1,at:'mouth'|'head'='mouth'){
   if(k<=0)return
   const rest=dogGeo({...D,[hk(h,'x')]:0,[hk(h,'y')]:0})
   const [lx,ly]=unw(D,X,Y)
@@ -205,14 +205,14 @@ function aim(D:DP,h:HK,[X,Y]:P,k=1,at:'mouth'|'head'='mouth'){
   D[hk(h,'y')]=lerp(D[hk(h,'y')],ly-my-rest.head[h][1],k)
 }
 // 脖子：肩膀 → 頭，二次曲線；b 讓它彎
-function neckCurve(D:DP,h:HK){
+export function neckCurve(D:DP,h:HK){
   const {base,head}=dogGeo(D)
   const [bx,by]=base[h], [hx,hy]=head[h]
   const dx=hx-bx, dy=hy-by, len=Math.hypot(dx,dy)||1
   const bend=(h==='L'?12:h==='R'?-12:0)+D[hk(h,'b')]
   return {bx,by,cx:(bx+hx)/2-dy/len*bend,cy:(by+hy)/2+dx/len*bend,hx,hy}
 }
-function neckAt(D:DP,h:HK,u:number){
+export function neckAt(D:DP,h:HK,u:number){
   const {bx,by,cx,cy,hx,hy}=neckCurve(D,h)
   const v=1-u
   return [v*v*bx+2*v*u*cx+u*u*hx,v*v*by+2*v*u*cy+u*u*hy] as const
@@ -333,7 +333,7 @@ function LumpShape({l,t}:{l:Lump;t:number}){
     {(l.crack??0)>0&&<path d={`M${-r*.6} ${-r*.05}l${r*.25} ${r*.22}l${r*.22} ${-r*.28}l${r*.22} ${r*.28}l${r*.25} ${-r*.22}`} fill="none" stroke={ink} strokeWidth="4" opacity={l.crack}/>}
   </g>
 }
-function Dog({D,f,t,lumps=[]}:{D:DP;f:Faces;t:number;lumps?:Lump[]}){
+export function Dog({D,f,t,lumps=[]}:{D:DP;f:Faces;t:number;lumps?:Lump[]}){
   const {rx,ry,cy,base,head,hip,big}=dogGeo(D)
   const {sx,sy,pv}=dogXf(D)
   const g=Math.max(0,D.belly-1)
@@ -654,13 +654,13 @@ function Stage({t,lv,nest,hatch,wob=0,shake=0}:{t:number;lv:number;nest:NestKind
 // ── 每一段戲 ───────────────────────────────────────
 type Out={D:DP;F:Faces;M:MP;MF:MF;lumps?:Lump[];lv?:number;nest?:NestKind;hatch?:Hatch;nestWob?:number;treeShake?:number;fish?:P|null
   behind?:ReactNode;onDog?:ReactNode;front?:ReactNode;mouseBack?:boolean;held?:ReactNode}
-const D0:DP={...DOG}
+export const D0:DP={...DOG}
 const MF0=mf('smile','open')
 // 頭的關鍵格好寫一點：H('M',{y:-20,j:1}) → {My:-20,Mj:1}
-function H(h:HK,o:Partial<Record<HKey,number>>){
+export function H(h:HK,o:Partial<Record<HKey,number>>){
   return Object.fromEntries(Object.entries(o).map(([k,v])=>[h+k,v])) as Partial<DP>
 }
-const H3=(o:Partial<Record<HKey,number>>)=>({...H('L',o),...H('M',o),...H('R',o)})
+export const H3=(o:Partial<Record<HKey,number>>)=>({...H('L',o),...H('M',o),...H('R',o)})
 // 一團沿著脖子走：down＝從頭往肩膀（吞下去），否則從肩膀往頭（跑上來）
 function along(t:number,t0:number,t1:number,h:HK,down:boolean,r:number,kind?:Kind,crack=0):Lump[]{
   if(t<t0||t>t1)return []
@@ -1433,9 +1433,9 @@ function scene(page:string,c:string,t:number):Out{
   }
 }
 // 肚子中心（舞台座標）
-function bellyAt(D:DP){const {cy}=dogGeo(D);return wpt(D,0,cy)}
+export function bellyAt(D:DP){const {cy}=dogGeo(D);return wpt(D,0,cy)}
 // 喘氣：三張嘴一開一合、頭上下晃
-function pant(D:DP,t:number,k:number){
+export function pant(D:DP,t:number,k:number){
   if(k<=0)return
   HEADS.forEach((h,i)=>{D[hk(h,'j')]+=k*(.25+.25*abs(sin(t*9+i*.9)));D[hk(h,'y')]+=k*5*sin(t*18+i);D[hk(h,'tg')]=Math.max(D[hk(h,'tg')],1.3*k)})
 }

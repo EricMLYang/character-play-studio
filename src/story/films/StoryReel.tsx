@@ -10,10 +10,11 @@ import {LionHair} from './LionHair'
 import {GoatEat} from './GoatEat'
 import {SunAwake} from './SunAwake'
 import {ThreeBelly} from './ThreeBelly'
+import {ThreeGate} from './ThreeGate'
 import {timing} from './ReelKit'
 
-const films={noserun:NoseRun,eggsong:EggSong,bunthief:BunThief,lionhair:LionHair,goateat:GoatEat,sunawake:SunAwake,threebelly:ThreeBelly}
-const names={noserun:'小豬',eggsong:'雷蛙',bunthief:'小老鼠',lionhair:'獅子',goateat:'山羊',sunawake:'太陽',threebelly:'三頭犬'}
+const films={noserun:NoseRun,eggsong:EggSong,bunthief:BunThief,lionhair:LionHair,goateat:GoatEat,sunawake:SunAwake,threebelly:ThreeBelly,threegate:ThreeGate}
+const names={noserun:'小豬',eggsong:'雷蛙',bunthief:'小老鼠',lionhair:'獅子',goateat:'山羊',sunawake:'太陽',threebelly:'三頭犬',threegate:'三頭犬'}
 type Frame={book:keyof typeof films;beat:string;time:number}
 // 筆畫順序取自 public/strokes。提示和部首不同時，依實際說出的部件取筆畫。
 const pieces:Record<string,number[][]|'whole'>={
@@ -42,6 +43,11 @@ const sunPieces:Record<string,number[][]|'whole'>={牛:'whole',龜:'whole',黑:[
 const bellySpots:Record<string,[number,number]>={蛙:[645,370],蛋:[672,118],象:[194,285],餅:[323,355],茶:[96,270],河:[188,335],叫:[244,295],睡:[235,240],吃:[252,288]}
 // 《三個頭，一個肚子》自己的拆法：象的部首是小孩不認得的豕，整個字一起飛
 const bellyPieces:Record<string,number[][]|'whole'>={象:'whole'}
+// 《門後有寶》：部件落在那樣東西上（飛來的燕子、擺姿勢的豹子、撐開的黑傘、雪雲、舔棒棒糖的舌頭、苦瓜，結局落在變成馬、縮成球、包成糖的小偷）。
+// 座標是整張字框的中心，照逐格截圖量過（部件偏在原字的哪一側，字框就往反方向偏）
+const gateSpots:Record<string,[number,number]>={燕:[230,80],豹:[505,330],黑:[330,80],冷:[360,80],甜:[497,203],苦:[500,330],馬:[420,354],球:[441,379],糖:[445,353]}
+// 《門後有寶》自己的拆法：豹的部首是小孩不認得的豸、馬沒有部首資料，整個字一起飛；黑說的是「下面四點」；甜說的是「左邊舌」
+const gatePieces:Record<string,number[][]|'whole'>={豹:'whole',馬:'whole',黑:[[8,9,10,11]],甜:[[0,1,2,3,4,5]]}
 // 這兩本的東西一吃下去就不見了（山羊、三頭犬）：部件碰到以後不多停，2.05～2.2 秒把卡片的時間往前撥，部件直接飛回字裡
 const cardTime=(book:string,t:number)=>book==='goateat'||book==='threebelly'?t*.78+1.07*Math.max(0,Math.min(1,(t-2.05)/.15)):t*.78
 function Word({c,t,book}:{c:string;t:number;book:string}){
@@ -51,8 +57,8 @@ function Word({c,t,book}:{c:string;t:number;book:string}){
     loadChar(c).then(d=>{if(active)set(d)}).catch(()=>{})
     return ()=>{active=false}
   },[c])
-  const groups=book==='goateat'&&goatPieces[c]?goatPieces[c]:book==='sunawake'&&sunPieces[c]?sunPieces[c]:book==='threebelly'&&bellyPieces[c]?bellyPieces[c]:pieces[c]
-  const [x,y]=book==='lionhair'?lionSpots[c]??[431,194]:book==='sunawake'?sunSpots[c]??[431,194]:book==='threebelly'?bellySpots[c]??[431,194]:'跑跳腳'.includes(c)?[415,346]:'花菜葉笑雲雪星'.includes(c)?[453,110]:[431,194]
+  const groups=book==='goateat'&&goatPieces[c]?goatPieces[c]:book==='sunawake'&&sunPieces[c]?sunPieces[c]:book==='threebelly'&&bellyPieces[c]?bellyPieces[c]:book==='threegate'&&gatePieces[c]?gatePieces[c]:pieces[c]
+  const [x,y]=book==='lionhair'?lionSpots[c]??[431,194]:book==='sunawake'?sunSpots[c]??[431,194]:book==='threebelly'?bellySpots[c]??[431,194]:book==='threegate'?gateSpots[c]??[431,194]:'跑跳腳'.includes(c)?[415,346]:'花菜葉笑雲雪星'.includes(c)?[453,110]:[431,194]
   const spots=book==='goateat'?goatSpots[c]:undefined
   const targets:[number,number][]=spots?spots.map(([sx,sy])=>[sx/.61,(sy+24)/.61]):c==='雨'?[[548,214],[597,320],[696,232],[755,331]]:[[x/.61,(y+24)/.61]]
   return <g transform="translate(0 -24) scale(.61)" opacity={1-timing(t).ease(5,.65)}>
@@ -79,7 +85,7 @@ export default function StoryReel(props:Frame){
     if(age<.22 && age>=0)return
     const hits=tap.hits+1
     set({at:props.time,hits})
-    if(hits%3===0)({noserun:achoo,eggsong:toot,bunthief:crack,lionhair:rumble,goateat:burp,sunawake:achoo,threebelly:toot})[props.book]()
+    if(hits%3===0)({noserun:achoo,eggsong:toot,bunthief:crack,lionhair:rumble,goateat:burp,sunawake:achoo,threebelly:toot,threegate:achoo})[props.book]()
     else if(hits%2)boing()
     else clink()
   }
