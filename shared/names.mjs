@@ -29,7 +29,7 @@ import { LINES } from './voice-lines.mjs'
  *   text   名字本身（畫面上、唸的都是它，動畫裡那一句 say 要一字不差）
  *   emoji  貼紙。兩種寫法：有 3D 圖的 emoji（public/emoji3d/），或專門畫的圖 'prop:<名字>'（public/props/<名字>.png，
  *          跟劇本裡的 prop: 是同一批圖）。公版人物用專門畫的圖比較精緻，emoji 湊不出孫悟空。
- *          也可以是自家固定明星的一個姿勢 'hero:<主角>/<姿勢>'（public/hero/，雷公用 hero:thunder/show、石頭人用 hero:golem/show、大腳怪用 hero:bigfoot/show、天馬用 hero:pegasus/show、大力士用 hero:strongman/show、小偷用 hero:burglar/show、雪人用 hero:snowy/show、海龍王用 hero:dragonking/show、忍者用 hero:shinobi/show、飛龍用 hero:flydragon/show、河馬用 hero:hippo/show、熊貓用 hero:sleepanda/show、山羊用 hero:climbgoat/show）。
+ *          也可以是自家固定明星的一個姿勢 'hero:<主角>/<姿勢>'（public/hero/，雷公用 hero:thunder/show、石頭人用 hero:golem/show、大腳怪用 hero:bigfoot/show、天馬用 hero:pegasus/show、大力士用 hero:strongman/show、小偷用 hero:burglar/show、雪人用 hero:snowy/show、海龍王用 hero:dragonking/show、忍者用 hero:shinobi/show、飛龍用 hero:flydragon/show、河馬用 hero:hippo/show、熊貓用 hero:sleepanda/show、山羊用 hero:climbgoat/show、三頭犬用 hero:cerberus/show）。
  *   parts  名字照「動畫裡演的東西」切成幾段，每段一個圖：{ chars, word?, emoji }。
  *          為什麼要有：動畫整支只唸名字，「花朵＋生出來＝花生」這個梗沒有人講，六歲看不出這段戲跟名字有什麼關係
  *          （2026-11-23 看紀錄：當時 44 個只拼過 10 個、沒有一支重看）。拼對一段，那一段的東西就跳出來、唸出來；牆上的卡片也先排出來預告。
@@ -84,6 +84,9 @@ export const NAMES = [
   { id: 'ironturtle', text: '鐵甲龜', emoji: 'hero:ironturtle/show', parts: [
     { chars: '鐵甲', emoji: '🛡️' }, { chars: '龜', word: '烏龜', emoji: 'hero:ironturtle/idle' },
   ], note: '自家主角。鐵甲龜縮進甲裡，把落下的球彈上天。探頭找球，球剛好掉在頭盔上！' },
+  { id: 'cerberus', text: '三頭犬', emoji: 'hero:cerberus/show', parts: [
+    { chars: '三', word: '三個', emoji: 'hero:cerberus/drool' }, { chars: '頭', word: '大頭', emoji: 'hero:cerberus/tug' }, { chars: '犬', word: '小犬', emoji: 'hero:cerberus/idle' },
+  ], note: '公版人物（希臘神話，守大門的三頭犬），演本尊：一個身體、三顆頭，三顆頭各想各的。神殿大門前，三頭犬坐著守門——中間那顆愛裝兇、左邊那顆在打瞌睡、右邊那顆吐著舌頭看蝴蝶；背著布袋的貓小偷踮腳溜過來。中間那顆頭一瞪、撲過去要咬，可是左邊那顆還在睡、右邊那顆想追蝴蝶，身體被扯回來，一屁股坐在地上頭昏；小偷摀嘴偷笑，再靠近一步。第二次撲得更遠，被扯得飛起來在半空轉兩圈，啪地趴扁，蝴蝶也嚇飛了；小偷笑得跳起來，又靠近一步。第三次三頭犬跳起來擋在門前、三顆頭一起瞪他，小偷僵住……偷笑，從布袋裡掏出一根綁紅緞帶的大骨頭舉高高——三顆頭第一次意見一致，眼睛全變成星星！小偷把骨頭往後一丟，三頭犬咻地貼地衝過去，把擋路的小偷撞得從牠頭上翻過去、跌坐在門邊；三張嘴一起咬住骨頭，往左扯、往右扯、坐下來啃，搶成一團，砰！三條脖子打結成麻花，骨頭飛走了。小偷吹著口哨大搖大擺走向大門，打結的三頭犬晃一晃、倒下來縮成一顆大毛球，一路滾過去把小偷撞上天，小偷轉一圈剛好掉進自己的布袋；毛球啵地彈開，三顆頭一起大笑、舉前腳亮相。造型是自家畫的 hero:cerberus（四隻腳站的 Q 版三頭小狗寶寶，紫藍色毛茸茸、肚子與口鼻淺一階、寬寬的金項圈掛圓牌；中間尖耳濃眉小虎牙、左邊垂耳半閉眼、右邊一耳豎一耳折吐舌頭），照神話的文字自己畫，不照任何改編作品（不是黑色紅眼的地獄犬、不是守活板門的大狗，沒有火焰、骷髏、鎖鏈、尖刺）。小偷是自家的 hero:burglar，神殿大門、圓柱、大骨頭是 props-65 的 prop:temple-gate／column／big-bone，蝴蝶是 prop:butterfly。' },
 ]
 
 export const nameById = (id) => NAMES.find((n) => n.id === id)

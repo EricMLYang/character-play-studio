@@ -1,0 +1,16 @@
+{
+  "about": "第六十五張道具表（2026-12-17，Codex 生圖，洋紅底 3×3：npm run sheet:gen -- prop 65 scripts/sheets/props-65.txt，一次就過）：主角館希臘神話那一批（三頭犬 cerberus、大力神 hercules、神箭手 archer、飛毛腿 wingshoe）共用的道具——古希臘白色大理石圓柱、神殿大門（兩根圓柱撐三角形山牆，中間是暗暗的門口）、水平朝左的金色箭、架在木頭三腳架上的紅白箭靶、被金色小箭從右到左穿過的紅蘋果、長一對白翅膀的信、一顆淺灰色大石頭、綁紅緞帶蝴蝶結的大狗骨頭、兩端坐著白雲的彩虹橋。清單在 scripts/sheets/props-65.txt；來源、版面規則見 assets/prop-sheets/README.md。",
+  "file": "props-65.png",
+  "key": "#FF00FF",
+  "props": [
+    "column",
+    "temple-gate",
+    "gold-arrow",
+    "target",
+    "apple-arrow",
+    "winged-letter",
+    "boulder",
+    "big-bone",
+    "rainbow-bridge"
+  ]
+}

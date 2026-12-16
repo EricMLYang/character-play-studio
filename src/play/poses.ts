@@ -107,6 +107,12 @@ const BUILT_IN: Record<string, string[]> = {
   // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（climbgoat.cut.json 的 fallback：eat／blow／full 借 chew、pull 借 tug、push 借 charge、yawn 借 bleat、slip 借 slide，其他借 A、B 表）
   climbgoat: ['angry', 'back', 'bleat', 'blow', 'bow', 'charge', 'chew', 'climb', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'headbutt', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'peek', 'perch', 'point', 'ponder', 'pull', 'push', 'reach', 'scared', 'show', 'sleep', 'slide', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'tug', 'wait', 'walk', 'wave', 'yawn'],
   sleepanda: ['angry', 'back', 'ball', 'blow', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'munch', 'peek', 'point', 'ponder', 'pounce', 'pull', 'push', 'reach', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'topple', 'wait', 'wake', 'walk', 'wave', 'yawn'],
+  // 三頭犬（2026-12-17，主角館的公版人物：希臘神話守大門的三頭犬，照神話自己畫）：四隻腳站的 Q 版三頭小狗寶寶，紫藍色毛茸茸、肚子與口鼻淺一階、寬寬的金項圈。
+  // 三顆頭個性不同、從耳朵就分得出來：中間尖耳濃眉小虎牙愛裝兇、左邊垂耳半閉眼愛睡、右邊一耳豎一耳折吐舌頭傻笑貪吃。A、B 表的姿勢名跟大家同一套（四腳演）；
+  // C 表九格全是牠的招牌（guard 坐著守門（三種個性：兇、睡、傻）、drool 三顆頭眼睛變星星流口水、tug 三顆頭往三個方向扯（中間咬、左邊睡、右邊玩）、
+  // knot 三條脖子打結成麻花頭暈、ball 縮成一顆毛球（可以滾）、chomp 三顆頭一起往左撲咬（嘴前空的）、gnaw 坐著鼓臉頰啃（手和嘴前空的）、sleep 三顆頭一起趴著睡、show 舉前腳大笑亮相）；
+  // D、E、F 表還沒生，那些共用姿勢先借最接近的一張（cerberus.cut.json 的 fallback：eat／blow／full 借 gnaw、dash 借 chomp、pull 借 tug、doze 借 guard、slip 借 flat，其他借 A、B 表）
+  cerberus: ['angry', 'back', 'ball', 'blow', 'bow', 'chomp', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'gnaw', 'guard', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'knot', 'know', 'laugh', 'lift', 'listen', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'tug', 'wait', 'walk', 'wave', 'yawn'],
   // 雪人（2026-12-04，主角館的通用詞）：兩顆雪球疊成的 Q 版雪人，紅色小鐵桶當帽子、天藍白條紋圍巾、樹枝手戴橘紅連指手套、紅蘿蔔鼻子，沒有腳。
   // A、B 表跟大家同一套（清單改寫成沒有腳的版本：walk 是底下的雪球往前蹭、flat 是兩顆雪球壓成扁餅），C 表九格全是他的招牌（hot 熱到冒汗搧風（同共用的 hot）、
   // inhale 深吸一大口氣脹一圈、blow 往左吹出一道白色冷風（同共用的 blow，冷風畫在圖上）、chill 閉眼張手享受冷風、panic 抱著桶子尖叫、

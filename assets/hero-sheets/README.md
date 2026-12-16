@@ -67,6 +67,7 @@ G 表（2026-11-15 補，**只有狗狗警長有**，給「老」用；用 `npm 
 | 河馬 | `hippo-*.png`（A～C，加 G 表「大嘴巴」、H 表「坐著玩」） | 見下面「河馬」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 熊貓 | `sleepanda-*.png`（只有 A～C） | 見下面「熊貓」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 | 山羊 | `climbgoat-*.png`（只有 A～C） | 見下面「山羊」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
+| 三頭犬 | `cerberus-*.png`（只有 A～C，**四隻腳、三顆頭**） | 見下面「三頭犬」一節（`.cut.json` 的 `look`） | C 表九格都是招牌（見下面） | |
 
 - **小老鼠換了造型**：舊貼紙是沒穿衣服的調皮小老鼠；新表照爸爸影片裡的紅頭巾忍者小老鼠畫，畫風統一成跟豬探長一樣。
   劇本裡的「小老鼠」從此是忍者打扮（跟 `hero:ninja` 是不同角色；2026-12-04 起還有主角館的小男生忍者 `hero:shinobi`，三個都不一樣）。
@@ -420,6 +421,26 @@ C 表第一次 `tug` 畫成正面、兩手拉繩子（看不出是「用牙齒�
 - **D、E、F 表還沒生**：共用的姿勢裡缺的在 `.cut.json` 的 `fallback` 先借最接近的一張（eat／blow／full 借 `chew`、pull 借 `tug`、push 借 `charge`、yawn 借 `bleat`、slip 借 `slide`，其他借 A、B 表：sleep／fall／tired 借 dizzy、dash／kick 借 walk、giggle 借 laugh、cold／flee／hold／duck／sour 借 scared、peek／bow 借 sneak、jump／lift／hug／wave 借 happy⋯；think 是 `alias` 到 ponder），劇本指到不會壞，但那幾個姿勢演不出來。
 - 名字動畫（`src/names/scenes/climbgoat.ts`）的「石頭」是 `prop:turtle-shell`（醒來換 `prop:turtle`，x 往左 0.074 × size）、「小山」是 props-52 的 `prop:elephant-sleep`（醒來換 props-13 的 `elephant-spray`／`elephant`，要 `scaleTo` 1／0.93 才一樣大），大山是 `prop:mountain`（size 96、山尖在圖的 u 0.511、v 0.156，左坡每個高度的邊緣量在 `SLOPE` 裡，`climbAt()` 讓爬坡的後蹄貼著坡）。
   **推近的鏡頭右邊最多看到 x 150、上面最多到 y 3**：山尖放在 x 125、y 36，亮相時連帽子的毛球都框得住。坐著的大象頭頂量出來比圖上的 v 0.154 再低 1.5（描邊與呼吸），單腳站上去要補。
+
+### 三頭犬（2026-12-17 加，主角館的公版人物）
+
+`cerberus-A.png`～`cerberus-C.png`，綠底（紫藍色的毛（靛藍帶一點紫，不偏桃紅）、肚子口鼻腳掌淺一階的淡紫藍、深靛藍描邊、圓圓的黑眼睛、寬寬的金項圈掛空白圓牌，沒有綠色、沒有洋紅）。演本尊「希臘神話裡守大門的三頭犬」，照神話的文字自己畫，之後要在故事屋主演（神話裡的招牌：**三顆頭、守著一扇大門不讓人過、被好聽的音樂哄到睡著、被一塊甜甜的餅引開**）：
+四隻腳站的 Q 版三頭小狗寶寶，一個圓滾滾像毛球的身體、三條短短粗粗的脖子、三顆大頭（頭比身體大）、四條粗短小腿、一截短短捲起的蓬尾巴。
+**三顆頭個性不同、從耳朵和臉就分得出來**（之後所有笑點的來源）：中間那顆尖耳朵、粗眉毛、一顆小虎牙，愛裝兇；左邊那顆長長的垂耳、半閉的愛睏眼，愛睡；右邊那顆一隻耳朵豎、一隻往下折，吐舌頭傻笑，貪吃。
+`idle` 和 C 表的 `guard` 是三種個性一起出現；A 表其他八格三顆頭一起做同一個表情（還是看得出耳朵不一樣）。**金項圈**是牠的記號，縮小也看得出來。
+刻意避開有名的三頭犬：不是動畫電影裡那隻黑色紅眼的地獄三頭犬、不是魔法學校故事裡守活板門的三頭大狗、不是任何電玩的地獄犬，也不是寶可夢式的多頭生物；**不要火焰、骷髏、鎖鏈、尖刺項圈、紅眼睛、地獄場景**。跟 `hero:monster`（紫色毛怪）比起來牠偏藍、是狗，放在一起看得出不同。
+`look` 在 `src/anim/heroes/cerberus.cut.json`（`sheet:gen --new` 生 A，A、B、C 各一次就過）。四隻腳的 A、B 表參考天馬，清單另外寫在 `scripts/sheets/cerberus-A.txt`、`cerberus-B.txt`（四腳版本：`happy` 四腳騰空、`laugh`／`dizzy`／`cry`／`smug` 坐著、`angry` 前腳扒地、`reach` 前腳往左伸、`point` 舉前腳往左上、`ponder` 坐著前腳托中間那顆的下巴、`walk` 抬一隻前腳、`sneak` 壓低、`flat` 趴扁、`wait` 坐著前腳往前伸、`back` 背面三顆頭回頭看）。
+
+- **C 表九格全是牠的招牌**（`scripts/sheets/cerberus-C.txt`）：
+  `guard` 坐著守門（中間皺眉露虎牙、左邊打瞌睡吹鼻涕泡泡、右邊吐舌頭）、`drool` 三顆頭眼睛變星星流口水、身體往左傾（嘴前空的）、
+  `tug` 三顆頭往三個方向扯：中間往左上咬（嘴約在圖的 u 0.33、v 0.5）、左邊垂到地上睡著流口水、右邊往右上看吐舌頭想玩，身邊自帶黃色動作線、
+  `knot` 三條脖子打結成麻花、三顆頭都是漩渦眼、頭上一圈星星（坐著）、`ball` 縮成一顆毛球、三張臉擠在前面（球心在 u 0.494、v 0.603，直徑約 0.73 × size）、
+  `chomp` 三顆頭一起往左撲咬、身後速度線（三張嘴排在 u 0.17～0.58、v 0.64 左右）、`gnaw` 坐著兩隻前腳捧著空氣、三顆頭鼓臉頰啃（手和嘴前空的）、`sleep` 三顆頭一起趴著睡、頭上 z、`show` 坐挺、舉前腳、三顆頭一起大笑、項圈閃亮、頭旁自帶星星。
+  草稿原本第 8 格是「搖尾巴」，改成 `sleep`：神話裡「被音樂哄到睡著」之後故事一定用得到，搖尾巴用 `happy` 加 `tilt` 就演得出來。
+- **`refFill` 0.82**：四隻腳又三顆頭，圖很寬，idle 照身高撐滿就會超出畫布、每張被另外縮成 0.83～0.99 倍，改成 27 張全用同一個係數。size 46 時站姿高約 34.7、寬約 36，腳底在圖的 v 0.961（腳踩在 y＝Ys 時牠的 y 是 Ys − 0.461 × size）。切完拿深藍、沙色底看過，沒有綠邊（綠色像素 0）。
+- **D、E、F 表還沒生**：共用的姿勢裡缺的在 `.cut.json` 的 `fallback` 先借最接近的一張（eat／blow／full 借 `gnaw`、dash 借 `chomp`、pull 借 `tug`、doze 借 `guard`、slip 借 `flat`、wave 借 `show`，其他借 A、B 表：fall／tired 借 dizzy、kick 借 walk、giggle／yawn 借 laugh、cold／flee／hold／duck／sour 借 scared、peek／bow 借 sneak、jump／lift／hug 借 happy⋯；think 是 `alias` 到 ponder），劇本指到不會壞，但那幾個姿勢演不出來。
+- 名字動畫（`src/names/scenes/cerberus.ts`）：神殿大門是 props-65 的 `prop:temple-gate`（size 76、x 118，門口在圖的 u 0.365～0.635、v 0.36～0.815，三頭犬 size 46 坐在門口正前方剛好擋住門），左邊配一根 `prop:column`；大骨頭 `prop:big-bone` 的桿子在圖的 v 0.62～0.80，疊在 `chomp` 的三張嘴上就是三顆頭一起咬住（`inMouths()`）。
+  **`ball` 滾的時候**：引擎的 `pivot: 'center'` 是繞圖的中心轉，球心比圖的中心低 0.103 × size，轉半圈球會浮起來 0.2 × size——滾的路線切成短短的幾段 `moveTo`、一路往下抵掉（`path()`）。一段超過 6 格引擎會自動加「身體往前歪」，配上旋轉會把球斜拉成橢圓；速度太快播放器也會順著方向把球拉長，滾 40 格左右給 0.6 秒。
 
 對應寫在 `src/anim/heroes/<主角>.cut.json`。（還沒生出來的表可以設 `optional`，再用 `fallback` 先借別的姿勢頂著，劇本才不會指到不存在的圖。）
 
