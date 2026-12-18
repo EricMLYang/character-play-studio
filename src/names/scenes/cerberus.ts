@@ -5,7 +5,7 @@ import { scene } from '../../story/scene'
 // 主軸笑點（一句話）：三頭犬守著神殿大門，貓小偷想溜進去——三頭犬一撲過去要咬，三顆頭卻各想各的（中間要咬、左邊在睡、右邊想追蝴蝶），身體被扯來扯去，怎麼咬都咬不到。
 // 同一個「中間那顆頭一瞪 → 撲過去咬（咻——喀！）」做三次，只有結果越來越慘：
 // 第一次：撲出去一點點就被另外兩顆頭扯回來，一屁股坐地頭昏、左右晃；小偷摀嘴偷笑，踮腳再靠近一步。
-// 第二次：撲得更遠，被扯得飛起來在半空轉兩圈，啪地趴扁，蝴蝶也嚇飛了；小偷笑得跳起來，又靠近一步。
+// 第二次：撲得更遠，被扯得飛起來在半空翻一圈，啪地趴扁，蝴蝶也嚇飛了；小偷笑得跳起來，又靠近一步。
 // 第三次前停一拍：三頭犬跳起來，三顆頭一起瞪著小偷、一步一步壓低逼過去，小偷一步一步往後退……偷笑，從布袋裡掏出一根綁紅緞帶的大骨頭。
 // 三顆頭第一次意見一致：眼睛全變成星星！小偷把骨頭往後一丟，三頭犬咻地衝過去，正面把擋路的小偷撞上天（他從牠頭上翻過去，跌坐在門那一邊）；
 // 三張嘴一起咬住骨頭——然後三顆頭搶起來：中間那顆往左扯、身體被拉回去往右扯、三顆一起坐下來啃……砰！三條脖子打結成麻花，骨頭飛走了。小偷在旁邊搓手偷笑。
@@ -95,7 +95,6 @@ function path(actor: string, t0: number, t1: number, n: number, fn: (p: number) 
   return Array.from({ length: n }, (_, i) => ({ at: t0 + i * d, actor, do: 'moveTo' as const, to: fn((i + 1) / n), dur: d, ease: 'linear' as const }))
 }
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p
-const easeOut = (p: number) => 1 - (1 - p) * (1 - p)
 
 /** 蝴蝶拍翅膀：一下一下變窄（squash 負的是拉高變窄） */
 function flutter(from: number, to: number): Move[] {
@@ -114,7 +113,7 @@ const STEP1 = SIT1 + 0.42
 const UP2 = STEP1 + 0.36
 const l2 = lunge(UP2, 1, DX + 6, DX - 26, 0.3)
 const SPIN2 = l2.bite + 0.02
-const FLAT2 = SPIN2 + 0.5
+const FLAT2 = SPIN2 + 0.62
 const STEP2 = FLAT2 + 0.36
 const DX2 = DX + 4 // 轉完停的位置
 // ④ 停一拍：跳起來、三顆頭一起瞪，一步一步壓低逼過去，小偷一步一步往後退 → 掏出骨頭 → 三顆頭一起眼睛變星星 → 往後一丟
@@ -185,7 +184,7 @@ export default scene({
     { at: l1.go - 0.18, actor: 'thief', do: 'shake', amount: 0.5, dur: 0.5 },
     ...l1.moves,
     { at: l1.go, actor: 'bf', do: 'moveTo', to: { x: 122, y: 38 }, dur: 0.2 }, // 右邊那顆頭往右上看的就是牠
-    { at: YANK1, actor: 'dog', do: 'moveTo', to: { x: DX + 6, y: G }, dur: 0.24, ease: 'back' },
+    { at: YANK1, actor: 'dog', do: 'moveTo', to: { x: DX + 6, y: G }, dur: 0.24, ease: 'out' },
     { at: YANK1, actor: 'dog', do: 'shake', amount: 0.8, dur: 0.3 },
     { at: YANK1, actor: 'bf', do: 'moveTo', to: { x: BF_AT.x + 6, y: BF_AT.y - 6 }, dur: 0.3 },
     { at: SIT1, actor: 'dog', do: 'swap', emoji: H('dizzy') },
@@ -200,18 +199,20 @@ export default scene({
     { at: STEP1, actor: 'thief', do: 'moveTo', to: { x: 63, y: GB }, dur: 0.34 },
     { at: STEP1, actor: 'bf', do: 'moveTo', to: BF_AT, dur: 0.55, arc: 4 },
 
-    // ③ 第二次：撲得更遠——被扯得飛起來在半空轉兩圈，啪地趴扁，蝴蝶嚇飛了
+    // ③ 第二次：撲得更遠——被扯得飛起來在半空翻一圈，啪地趴扁，蝴蝶嚇飛了
     { at: UP2, actor: 'thief', do: 'swap', emoji: T('whistle') },
     ...l2.moves,
     { at: l2.go, actor: 'bf', do: 'moveTo', to: { x: 118, y: 36 }, dur: 0.2 },
     { at: l2.go, actor: 'thief', do: 'swap', emoji: T('freeze') },
     { at: l2.go, actor: 'thief', do: 'hop', amount: 2.5, dur: 0.2 },
-    { at: SPIN2, actor: 'dog', do: 'rotateTo', amount: 720, dur: FLAT2 - SPIN2, ease: 'out', pivot: 'center' },
+    { at: SPIN2, actor: 'dog', do: 'rotateTo', amount: 360, dur: FLAT2 - SPIN2, ease: 'linear', pivot: 'center' },
     // 跳的高度寫在路線裡：hop 會被後面才開始的 moveTo 蓋掉
-    ...path('dog', SPIN2, FLAT2, 10, (p) => ({ x: lerp(DX - 26, DX2, easeOut(p)), y: G - 9 * Math.sin(Math.PI * p) })),
+    ...path('dog', SPIN2, FLAT2, 16, (p) => ({ x: lerp(DX - 26, DX2, p), y: G - 44 * p * (1 - p) })),
     { at: SPIN2, actor: 'bf', do: 'moveTo', to: { x: 175, y: -12 }, dur: 0.6, ease: 'in' },
     { at: FLAT2, actor: 'dog', do: 'swap', emoji: H('flat') },
-    { at: FLAT2 + 0.4, actor: 'dog', do: 'squash', amount: 0.08, dur: 0.25 }, // 趴扁了還在抖
+    { at: FLAT2, actor: 'dog', do: 'squash', amount: 0.17, dur: 0.16 },
+    { at: FLAT2 + 0.16, actor: 'dog', do: 'hop', amount: 1.8, dur: 0.22 },
+    { at: FLAT2 + 0.38, actor: 'dog', do: 'squash', amount: 0.07, dur: 0.2 },
     { at: FLAT2 + 0.1, actor: 'thief', do: 'swap', emoji: T('snicker') },
     { at: FLAT2 + 0.1, actor: 'thief', do: 'hop', amount: 3, dur: 0.2 },
     { at: FLAT2 + 0.3, actor: 'thief', do: 'hop', amount: 2, dur: 0.16 },
@@ -360,11 +361,11 @@ export default scene({
     // ① 神殿大門、守門的三頭犬、溜進來的小偷
     { at: -0.3, dur: 0, do: 'zoom', amount: 1.18, to: aim({ x: 80, y: 47 }, 1.18) },
     // ②③ 推近：小偷和三頭犬
-    { at: 0.85, dur: 0.35, do: 'zoom', amount: 1.5, to: aim({ x: 90, y: 55 }, 1.5) },
+    { at: 0.85, dur: 0.35, do: 'zoom', amount: 1.39, to: aim({ x: 94, y: 52 }, 1.39) },
     { at: l1.bite, dur: 0.25, do: 'punch', amount: 0.05, to: { x: DX - 16, y: 56 } },
     { at: SIT1, dur: 0.25, do: 'shake', amount: 0.5 },
-    { at: l2.bite, dur: 0.25, do: 'punch', amount: 0.06, to: { x: DX - 28, y: 56 } },
-    { at: FLAT2, dur: 0.35, do: 'shake', amount: 1.1 },
+    { at: l2.go, dur: 0.32, do: 'zoom', amount: 1.33, to: aim({ x: 89, y: 49 }, 1.33) },
+    { at: FLAT2, dur: 0.18, do: 'shake', amount: 0.65 },
     // ④ 停一拍：一步一步逼過去，推近一點
     { at: UP3, dur: 0.35, do: 'zoom', amount: 1.6, to: aim({ x: 90, y: 55 }, 1.6) },
     // 丟骨頭、衝過去撞飛小偷：退開，整段都在畫面裡
@@ -400,6 +401,7 @@ export default scene({
     ...l2.cues,
     { at: SPIN2, sfx: 'boing' },
     { at: FLAT2, sfx: 'bonk' },
+    { at: FLAT2 + 0.38, sfx: 'tap' },
     { at: STEP2, sfx: 'tap' },
     { at: UP3, sfx: 'boing' },
     { at: ADV1, sfx: 'tap' },

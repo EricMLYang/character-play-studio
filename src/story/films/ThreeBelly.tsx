@@ -125,7 +125,7 @@ function Crumbs({x,y,k,s=1,n=6}:{x:number;y:number;k:number;s?:number;n?:number}
 }
 
 // ── 三頭犬 ──────────────────────────────────────────
-export const FUR='#6b63d0', FUR2='#5a51ba', LIGHT='#b2acf2', GOLD='#ffc93c', GOLD2='#e39a12', PINK='#ff8fa8', MOUTH='#8e2646'
+export const FUR='#6b63d0', FUR2='#5a51ba', LIGHT='#c4b8ff', GOLD='#ffc93c', GOLD2='#e39a12', PINK='#ff8fa8', MOUTH='#8e2646'
 export type HK='L'|'M'|'R'
 export const HEADS:HK[]=['L','M','R']
 export const HS=1.22  // 頭比身體大（照姿勢表）
@@ -219,12 +219,12 @@ export function neckAt(D:DP,h:HK,u:number){
 }
 
 function Ear({h,s,ear,t}:{h:HK;s:number;ear:number;t:number}){
-  const sw=4*sin(t*3+s)
+  const sw=5*sin(t*3+s+(h==='R'?2:0))
   const up=Math.max(0,ear), down=Math.max(0,-ear)
   if(h==='M'){
     // 老大：尖尖豎起來的三角耳
     return <At x={s*28} y={-34} r={s*(10+50*down-6*up)+sw*.5}>
-      <path d={`M${-s*18} 6L${s*2} ${-50-12*up}L${s*20} 4Z`} fill={FUR} stroke={ink} strokeWidth="6" strokeLinejoin="round"/>
+      <path d={`M${-s*18} 6Q${s*2} ${-88-20*up} ${s*14} -35L${s*20} 4Z`} fill={FUR} stroke={ink} strokeWidth="6" strokeLinejoin="round"/>
       <path d={`M${-s*9} 2L${s*2} ${-34-10*up}L${s*11} 2Z`} fill={LIGHT} stroke="none"/>
     </At>
   }
@@ -236,12 +236,12 @@ function Ear({h,s,ear,t}:{h:HK;s:number;ear:number;t:number}){
   }
   // 愛吃：靠中間那隻豎起來、外面那隻折下來
   if(s<0)return <At x={-30} y={-34} r={-10+sw*.5+30*down}>
-    <path d="M-16 6L-4 -46L18 2Z" fill={FUR} stroke={ink} strokeWidth="6" strokeLinejoin="round"/>
+    <path d="M-17 6Q-9 -70 5 -35L18 2Z" fill={FUR} stroke={ink} strokeWidth="6" strokeLinejoin="round"/>
     <path d="M-9 2L-4 -31L10 0Z" fill={LIGHT} stroke="none"/>
   </At>
   return <At x={34} y={-34} r={8+sw*.6-50*up+20*down}>
-    <path d="M-12 6L4 -30L22 -8Z" fill={FUR} stroke={ink} strokeWidth="6" strokeLinejoin="round"/>
-    <path d="M4 -30L32 -18L26 6Q20 -6 22 -8Z" fill={FUR2} stroke={ink} strokeWidth="6" strokeLinejoin="round"/>
+    <path d="M-17 6Q-4 -44 20 -17L23 8Z" fill={FUR} stroke={ink} strokeWidth="6" strokeLinejoin="round"/>
+    <path d="M-3 -19C13 -35 44 -13 40 13C37 36 13 34 12 11Q11 -5 -3 -19Z" fill={FUR2} stroke={ink} strokeWidth="6" strokeLinejoin="round"/>
   </At>
 }
 function DogEye({k,look,up,t,h,lid}:{k:Eye;look:number;up:number;t:number;h:HK;lid:string}){
@@ -251,14 +251,25 @@ function DogEye({k,look,up,t,h,lid}:{k:Eye;look:number;up:number;t:number;h:HK;l
   if(k==='dizzy')return <g transform={`rotate(${t*520})`}><path d="M0 0m-10 0a10 10 0 1 0 10 -10a6 6 0 1 0 -4 8" fill="none" strokeWidth="3.5"/></g>
   if(k==='cross')return <g><circle r="13" fill="#fff" strokeWidth="4.5"/><circle cx={-6} cy={2} r="6.5" fill={ink} stroke="none"/></g>
   if(k==='mad')return <g><circle r="11" fill="#fff" strokeWidth="4.5"/><circle cx={look*.5} cy={2-up*.4} r="6" fill={ink} stroke="none"/>
-    <path d="M-15 -14L13 -3V-18H-15Z" fill={lid} stroke="none"/><path d="M-14 -12L13 -2" strokeWidth="5"/></g>
-  if(k==='wide'||(k==='open'&&h==='R'))return <g><circle r={k==='wide'?15:13} fill="#fff" strokeWidth="4.5"/>
-    <circle cx={look*.55} cy={-up*.55} r={k==='wide'?6:7.5} fill={ink} stroke="none"/><circle cx={look*.55-2.5} cy={-up*.55-3} r="2.4" fill="#fff" stroke="none"/></g>
+    <path d="M-15 -12L14 -2Q14 -17 0 -17Q-9 -17 -15 -12Z" fill={lid} stroke="none"/><path d="M-14 -12L13 -2" strokeWidth="5"/></g>
+  if(k==='open'){
+    const blink=Math.max(0,1-abs(((t+{L:0,M:.85,R:1.6}[h])%3.7)-2.1)*13)
+    return <g transform={`scale(${h==='R'?1.09:1} ${1-.94*blink})`}>
+      <ellipse rx="13" ry="15" fill="white" strokeWidth="3.5"/>
+      <g transform={`translate(${look*.48-1} ${1-up*.48})`} stroke="none">
+        <ellipse rx="9.6" ry="11.6" fill="#231437"/>
+        <path d="M-7 5Q0 10 7 5Q0 15 -7 5" fill="#9466bc"/>
+        <circle cx="-3" cy="-5" r="4" fill="white"/><circle cx="4" cy="3" r="1.8" fill="white"/>
+      </g>
+    </g>
+  }
+  if(k==='wide')return <g><circle r="15" fill="#fff" strokeWidth="4.5"/>
+    <circle cx={look*.55} cy={-up*.55} r="7.5" fill={ink} stroke="none"/><circle cx={look*.55-2.5} cy={-up*.55-3} r="2.4" fill="#fff" stroke="none"/></g>
   if(k==='half')return <g transform={`translate(${look*.4} 0)`}>
     <circle r="12" cy="1" fill="#fff" strokeWidth="4.5"/><circle cy="4" r="6.5" fill={ink} stroke="none"/>
-    <path d="M-15 1H15V-16H-15Z" fill={lid} stroke="none"/><path d="M-13 1Q0 -4 13 1" strokeWidth="5" fill="none"/>
+    <path d="M-15 1A15 16 0 0 1 15 1Z" fill={lid} stroke="none"/><path d="M-13 1Q0 -4 13 1" strokeWidth="5" fill="none"/>
   </g>
-  return <g transform={`translate(${look*.5} ${-up*.5})`}><ellipse rx="8" ry="10.5" fill={ink} stroke="none"/><circle cx="-2.5" cy="-4" r="3" fill="#fff" stroke="none"/></g>
+  return null
 }
 function DogMouth({m,j,tg,h,t}:{m:Mouth;j:number;tg:number;h:HK;t:number}){
   const fang=h==='M'
@@ -294,17 +305,28 @@ function DogHead({D,h,f,t}:{D:DP;h:HK;f:HF;t:number}){
   const red=Math.max(D[hk(h,'red')],D.hot*.9), puff=D[hk(h,'puff')], ear=D[hk(h,'ear')]
   const face=mix(FUR,'#ef4a6a',red*.75)
   // 頭：毛茸茸的圓臉；嘴張很大的時候下巴往下撐
-  const top=seq(9).map(i=>{const a=(200+i*17.5)*R;const rr=i%2?50:55;return `${(rr*cos(a)).toFixed(1)} ${(rr*sin(a)-2).toFixed(1)}`}).join('L')
+  const shade=useId()
+  const tuft=h==='L'?'Q-32 -55 -14 -50Q-18 -57 -25 -59Q-8 -63 6 -51Q30 -53 42 -29'
+    :h==='R'?'Q-31 -56 -12 -49Q-6 -61 10 -61L4 -54Q31 -56 42 -29'
+    :'Q-28 -50 -10 -48L-17 -56Q-2 -57 9 -48L16 -55L16 -47Q32 -46 42 -29'
   const chin=48+22*big, wide=1+.12*big
-  const head=`M${-52*wide} 2L${top}L${52*wide} 2C${56*wide} ${chin*.7} ${30*wide} ${chin} 0 ${chin}C${-30*wide} ${chin} ${-56*wide} ${chin*.7} ${-52*wide} 2Z`
+  const head=`M-42 -29${tuft}Q52 -17 52 -3L57 -7L53 5L59 4Q54 ${chin} 0 ${chin}Q-54 ${chin} -59 4L-53 5L-57 -7L-52 -3Q-52 -17 -42 -29Z`
   const ears=sides.map(s=><Ear key={s} h={h} s={s} ear={ear} t={t}/>)
   return <g stroke={ink} strokeLinecap="round" strokeLinejoin="round">
     {h!=='L'&&ears}
     {h==='L'&&<g>{ears[0]}</g>}
-    <path d={head} fill={face} strokeWidth="6"/>
+    <defs>
+      <radialGradient id={shade} cx=".37" cy=".25" r=".78">
+        <stop stopColor={mix(face,'#d9ceff',.38)}/>
+        <stop offset=".6" stopColor={face}/>
+        <stop offset="1" stopColor={mix(face,'#241051',.46)}/>
+      </radialGradient>
+    </defs>
+    <path d={head} transform={`scale(${wide} 1)`} fill={`url(#${shade})`} strokeWidth="4.5"/>
+    <path d="M-38 -26Q-32 -39 -18 -40M-12 -42l3 1" fill="none" stroke="#fff" opacity=".4" strokeWidth="4"/>
     {puff>0&&sides.map(s=><circle key={s} cx={s*(34+12*puff)} cy={20} r={8+18*puff} fill={face} strokeWidth="5"/>)}
-    <ellipse cy={18+6*big} rx={30*wide} ry={20+8*big} fill={mix(LIGHT,'#ffb0c0',red*.6)} stroke="none"/>
-    {sides.map(s=><ellipse key={s} cx={s*37} cy={14} rx="8" ry="5" fill="#ff9ab8" stroke="none" opacity={.45+.4*red}/>)}
+    <ellipse cy={18+6*big} rx={35*wide} ry={24+8*big} fill={mix(LIGHT,'#ffb0c0',red*.6)} stroke="none"/>
+    {sides.map(s=><ellipse key={s} cx={s*40} cy={12} rx="9" ry="5" fill="#ff9ab8" stroke="none" opacity={.45+.4*red}/>)}
     {sides.map(s=><g key={s} transform={`translate(${s*20} -10) scale(${s} 1)`} strokeWidth="4.5">
       <DogEye k={f.e} look={D[hk(h,'look')]*s} up={D[hk(h,'up')]} t={t} h={h} lid={face}/></g>)}
     {h==='M'&&sides.map(s=><path key={s} d={`M${s*8} ${-26+5*D.brow}L${s*32} ${-31-7*D.brow}`} strokeWidth="9"/>)}
@@ -334,7 +356,7 @@ function LumpShape({l,t}:{l:Lump;t:number}){
   </g>
 }
 export function Dog({D,f,t,lumps=[]}:{D:DP;f:Faces;t:number;lumps?:Lump[]}){
-  const {rx,ry,cy,base,head,hip,big}=dogGeo(D)
+  const {rx,ry,cy,base,head,hip}=dogGeo(D)
   const {sx,sy,pv}=dogXf(D)
   const g=Math.max(0,D.belly-1)
   const bodyC=mix(FUR,'#ef4a6a',D.hot*.5)
@@ -344,7 +366,7 @@ export function Dog({D,f,t,lumps=[]}:{D:DP;f:Faces;t:number;lumps?:Lump[]}){
     // 肚子大到坐在地上時，腳縮到肚子後面（「腳都不見了」）
     const legK=1-.8*smooth((g-.6)/.5)
     return <Limb key={i} x={x} y={hip} a={s*3+a+step} e={-s*3-abs(step)*.6} l1={36*legK} l2={34*legK} s={1} w={32} color={i<2?FUR2:FUR}>
-      <g stroke={ink} strokeWidth="5"><ellipse cy="3" rx="21" ry="13" fill={LIGHT}/><path d="M-6 -1V9M6 -1V9" strokeWidth="3"/></g>
+      <g stroke={ink} strokeWidth="5"><ellipse cy="3" rx="21" ry="13" fill={LIGHT}/><path d="M-9 13Q-11 6 -6 4M5 13Q3 6 8 4" strokeWidth="3"/></g>
     </Limb>
   })
   const fluffy='M'+seq(44).map(i=>{const a=i/44*2*PI;const k=1+.03*(i%2?1:-.5);return `${(rx*k*cos(a)).toFixed(1)} ${(cy+ry*k*sin(a)).toFixed(1)}`}).join('L')+'Z'
@@ -375,7 +397,11 @@ export function Dog({D,f,t,lumps=[]}:{D:DP;f:Faces;t:number;lumps?:Lump[]}){
     {/* 象在肚子裡：兩隻大耳朵從身體兩邊撐出來 */}
     {bl.filter(l=>l.kind==='ele').map((l,i)=>sides.map(s=><ellipse key={i+'e'+s} cx={s*rx*.95} cy={cy+(l.by??0)*ry} rx={l.r*.55} ry={l.r*.85} fill={FUR} stroke={ink} strokeWidth="6"
       transform={`rotate(${s*18+10*sin(t*12)} ${s*rx*.95} ${cy+(l.by??0)*ry})`}/>))}
-    <path d={fluffy} fill={bodyC} stroke={ink} strokeWidth="6"/>
+    <defs><radialGradient id={clip+'fur'} cx=".35" cy=".28" r=".74">
+      <stop stopColor={mix(bodyC,'#bcaaff',.55)}/><stop offset=".62" stopColor={bodyC}/>
+      <stop offset="1" stopColor={mix(bodyC,'#28105c',.55)}/>
+    </radialGradient></defs>
+    <path d={fluffy} fill={`url(#${clip}fur)`} stroke={ink} strokeWidth="5"/>
     <ellipse cx={-rx*.06} cy={cy+ry*.3} rx={rx*.58} ry={ry*.56} fill={mix(LIGHT,'#ffb0c0',D.hot*.5)} stroke="none"/>
     {/* 肚子裡的水和泡脹的餅：一扇看得見的大窗 */}
     {water>0&&<g opacity={clamp(water/.3)}>
@@ -405,7 +431,7 @@ export function Dog({D,f,t,lumps=[]}:{D:DP;f:Faces;t:number;lumps?:Lump[]}){
     </At>
     {order.map(h=><g key={'h'+h} transform={`translate(${head[h][0]} ${head[h][1]}) rotate(${D[hk(h,'r')]}) scale(${D[hk(h,'s')]*HS})`}>
       <DogHead D={D} h={h} f={f[h]} t={t}/></g>)}
-    {big<0&&null}
+
   </g></At>
 }
 
@@ -978,7 +1004,7 @@ function scene(page:string,c:string,t:number):Out{
       [1.5,{...H('M',{s:1})}],[1.85,{...H('M',{s:1.6})}],[2.1,{...H('M',{s:1.6,puff:1})}],[2.3,{...H('M',{s:1.1,puff:.3,r:-10})}],[2.5,{...H('M',{s:1,puff:0,r:0,y:0})}],
       [2.45,{...H('L',{x:56,y:44,r:30})}],[2.65,{...H('L',{x:0,r:0,y:0})}],
       // 2.62～3.0 肚子撐到最大，整隻被推得往右滑，頂到樹
-      [2.62,{belly:1,sq:1,x:450,strain:0}],[2.82,{belly:2.35,sq:.9,x:505,strain:1}],[2.95,{sq:1.04}],[3.05,{belly:2.3,sq:1,x:505,strain:1}],[3.25,{belly:1.2,x:470,strain:.2}],[3.45,{belly:1,x:450,strain:0}],
+      [2.62,{belly:1,sq:1,x:450,strain:0}],[2.82,{belly:2.24,sq:.9,x:505,strain:1}],[2.95,{sq:.99}],[3.05,{belly:2.2,sq:.97,x:505,strain:1}],[3.25,{belly:1.2,x:470,strain:.2}],[3.45,{belly:1,x:450,strain:0}],
       [2.62,{...H3({ear:0})}],[2.82,{...H3({ear:1.2})}],[3.2,{...H3({ear:0})}],
       // 象從愛吃的頭嘴裡出來：頭先往上撐開，出來以後趕快抬高、往右閃開
       [3.05,{...H('R',{up:-8,r:0})}],[3.35,{...H('R',{puff:.9})}],[3.48,{...H('R',{puff:0,j:3,s:1.2,r:16})}],
@@ -1609,6 +1635,12 @@ function ending(page:string,c:string,t:number):Out{
   }
 }
 
+// 腳離地時影子留在地面，跳得越高，影子越小。
+export function GroundShadow({x,y,hop,r}:{x:number;y:number;hop:number;r:number}){
+  const k=1-clamp(hop/300)*.64
+  return <ellipse cx={x} cy={y} rx={r*k} ry={r*.14*k} fill="#314757" opacity={.23*k}/>
+}
+
 export function ThreeBelly({page,c,t,pulse,hits}:Shot){
   const s=scene(page,c,t)
   s.M={...s.M,w:s.M.w<0?-1:1}
@@ -1624,6 +1656,8 @@ export function ThreeBelly({page,c,t,pulse,hits}:Shot){
     <rect width="800" height="450" fill="#7fd3fb"/>
     <Stage t={t} lv={s.lv??1} nest={s.nest??'egg'} hatch={s.hatch} wob={s.nestWob} shake={s.treeShake}/>
     {s.fish&&<At x={s.fish[0]} y={s.fish[1]}><Fish t={t} flop={(s.lv??1)>.5?0:1}/></At>}
+    <GroundShadow x={D.x} y={406} hop={D.hop+jump+405-D.y} r={D.s*dogGeo(D).rx*1.3}/>
+    <GroundShadow x={s.M.x} y={409} hop={s.M.hop+405-s.M.y} r={48*s.M.s}/>
     {s.behind}
     {s.mouseBack&&<Mouse m={s.M} f={s.MF} t={t}/>}
     <g transform={`translate(0 ${-jump})`}>

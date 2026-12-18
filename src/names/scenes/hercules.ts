@@ -7,7 +7,7 @@ import { scene } from '../../story/scene'
 // 第一次：擋路的大石頭一彈就飛上天，變成天邊一顆星星；他得意得很，沒看到獨角仙被風吹得翻滾。
 // 第二次：歪掉的圓柱快倒在獨角仙頭上，他一戳想扶正——柱子往另一邊倒，撞倒旁邊那根，兩根一起砸在神殿前，神殿晃了晃；
 //         獨角仙被震得翻肚、六腳朝天，他自己也嚇得抱著木棒跳起來。
-// 第三次前停一拍：最怕小蟲的他搔頭冒汗，鏡頭慢慢推近——他憋住氣（臉漲紅）、踮起腳、伸一根手指頭慢慢靠過去，全身發抖……
+// 第三次前停一拍：最怕小蟲的他搔頭冒汗，鏡頭慢慢推近——他憋住氣、踮起腳、伸一根手指頭慢慢靠過去，全身發抖……
 // 叮！輕輕一碰，獨角仙翻回來了。小力成功了！
 // 反轉：他高興得跳起來，把大木棒往地上一敲——轟！地裂開，整座神殿垮了。他和獨角仙一起傻眼；
 // 獨角仙飛上獅子帽，他扛著木棒比讚眨眼亮相，站定了才唸「大力神」。
@@ -116,14 +116,14 @@ const LAND = EEK + 0.45
 const OOPS = LAND + 0.05
 const GULP = OOPS + 0.4
 const TIP = GULP + 0.2
-const TAP = TIP + 1.05
+const TAP = TIP + 1.54
 // ⑤ 反轉：高興得跳起來 → 舉木棒敲地 → 神殿垮了 → 一起傻眼 → 獨角仙飛上帽子、亮相
-const YAY = TAP + 0.25
+const YAY = TAP + 0.49
 const WIND = YAY + 0.62
 const SLAM = WIND + 0.28
-const COLLAPSE = SLAM + 0.35
-const ROOF_T = 0.3
-const GAPE = COLLAPSE + 0.45
+const COLLAPSE = SLAM + 0.51
+const ROOF_T = 0.38
+const GAPE = COLLAPSE + 0.54
 const FLY = GAPE + 0.42
 const SHOW = GAPE + 0.65
 const SHOW_K = 1.1
@@ -151,7 +151,7 @@ const together = (at: number, amount: number, dur: number): Move[] => [
 
 export default scene({
   duration: Math.round((SAY + VOICE + 0.85) * 100) / 100,
-  bg: { top: '#5468C9', bottom: '#FFD3A1', floor: '#E6C691', scenery: 'hills' },
+  bg: { top: '#3654A3', bottom: '#FFCC94', floor: '#E6C691', scenery: 'hills' },
   actors: [
     { id: 'temple', emoji: 'prop:temple-gate', x: TX, y: TY, size: TS },
     { id: 'roof', emoji: 'prop:temple-gate', x: TX, y: TY, size: TS, half: 'top', cut: ROOF, hidden: true, pivot: 'center' },
@@ -222,19 +222,21 @@ export default scene({
     { at: OOPS + 0.05, actor: 'h', do: 'tilt', amount: 4, dur: 0.3 },
     { at: GULP, actor: 'h', do: 'hop', amount: 1.5, dur: 0.18 },
     { at: GULP + 0.05, actor: 'bug', do: 'shake', amount: 0.6, dur: 0.3 },
-    // 憋氣（臉漲紅）、踮腳、伸一根手指頭慢慢靠過去，全身發抖
+    // 手快碰到牠了，牠一掙扎，他也嚇得縮回去。等牠安靜才再伸手。
     { at: TIP, actor: 'h', do: 'swap', emoji: H('tiptoe') },
-    { at: TIP, actor: 'h', do: 'tint', filter: 'sepia(0.3) saturate(1.9) hue-rotate(-22deg) brightness(1.02)' },
-    { at: TIP + 0.05, actor: 'h', do: 'moveTo', to: { x: HX3, y: G }, dur: TAP - TIP - 0.08, ease: 'inOut' },
-    { at: TIP + 0.1, actor: 'h', do: 'shake', amount: 0.35, dur: TAP - TIP - 0.12 },
-    { at: TIP + 0.5, actor: 'bug', do: 'shake', amount: 0.5, dur: 0.3 },
+    { at: TIP, actor: 'h', do: 'moveTo', to: { x: HX3 + 1.5, y: G }, dur: 0.42, ease: 'inOut' },
+    { at: TIP + 0.4, actor: 'bug', do: 'shake', amount: 0.65, dur: 0.25 },
+    { at: TIP + 0.45, actor: 'h', do: 'swap', emoji: H('eek') },
+    { at: TIP + 0.45, actor: 'h', do: 'moveTo', to: { x: HXB + 1, y: G }, dur: 0.26, arc: 2.6 },
+    { at: TIP + 0.83, actor: 'h', do: 'swap', emoji: H('tiptoe') },
+    { at: TIP + 0.83, actor: 'h', do: 'moveTo', to: { x: HX3, y: G }, dur: TAP - TIP - 0.83, ease: 'inOut' },
     // 叮！輕輕一碰——獨角仙翻回來了
     ...path('bug', TAP, TAP + 0.26, 5, (p) => ({ x: BUG2, y: BUGY + BELLY * (1 - p) - 4 * Math.sin(Math.PI * p) })),
     { at: TAP, actor: 'bug', do: 'rotateTo', amount: -180, dur: 0.26, pivot: 'center' },
-    { at: TAP + 0.02, actor: 'h', do: 'tint', filter: '' }, // 呼——終於吐氣
-    { at: TAP + 0.4, actor: 'bug', do: 'hop', amount: 3, dur: 0.24 },
-    { at: TAP + 0.7, actor: 'bug', do: 'hop', amount: 3, dur: 0.24 },
-    { at: TAP + 1.0, actor: 'bug', do: 'moveTo', to: { x: BUG3, y: BUGY }, dur: 0.3, arc: 3 },
+    { at: TAP + 0.26, actor: 'h', do: 'tilt', amount: -4, dur: 0.22 },
+    { at: TAP + 0.49, actor: 'bug', do: 'hop', amount: 3, dur: 0.24 },
+    { at: TAP + 0.85, actor: 'bug', do: 'hop', amount: 3, dur: 0.24 },
+    { at: TAP + 1.12, actor: 'bug', do: 'moveTo', to: { x: BUG3, y: BUGY }, dur: 0.3, arc: 3 },
 
     // ⑤ 反轉：小力成功了！高興得跳起來，再把大木棒舉高往地上一敲
     { at: YAY, actor: 'h', do: 'swap', emoji: H('club') },
@@ -288,8 +290,8 @@ export default scene({
     { at: CRASH, kind: 'puff', x: C1 - 18, y: 76, n: 8, dur: 0.5 },
     { at: CRASH, kind: 'puff', x: TX + 12, y: 74, n: 5, dur: 0.45 },
     { at: OOPS + 0.1, kind: 'sweat', actor: 'h', dur: 0.5 },
-    { at: TIP + 0.25, kind: 'sweat', actor: 'h', dur: 0.4 },
-    { at: TIP + 0.7, kind: 'sweat', actor: 'h', dur: 0.4 },
+    { at: TIP + 0.45, kind: 'sweat', actor: 'h', dur: 0.4 },
+    { at: TIP + 0.94, kind: 'sweat', actor: 'h', dur: 0.4 },
     { at: TAP, kind: 'burst', x: BUG2 + 6, y: 70, emoji: '✨', n: 3, dur: 0.45, scale: 0.8 },
     { at: SLAM, kind: 'burst', x: 99, y: 73, emoji: '💥', n: 1, dur: 0.25, scale: 1.5 },
     { at: SLAM, kind: 'puff', x: 99, y: 76, n: 8, dur: 0.45 },
@@ -319,7 +321,7 @@ export default scene({
     { at: CRASH, dur: 0.4, do: 'shake', amount: 1.1 },
     // ④ 停一拍：推近大力神和翻肚的獨角仙，踮腳那一段再慢慢推得更近
     { at: OOPS, dur: 0.4, do: 'zoom', amount: 1.6, to: aim({ x: 102, y: 59 }, 1.6) },
-    { at: TIP, dur: TAP - TIP, do: 'zoom', amount: 1.85, to: aim({ x: 101, y: 63 }, 1.85) },
+    { at: TIP, dur: TAP - TIP, do: 'zoom', amount: 1.94, to: aim({ x: 103, y: 59 }, 1.94) },
     { at: TAP, dur: 0.2, do: 'punch', amount: 0.03, to: { x: BUG2 + 4, y: 71 } },
     // ⑤ 高興得跳起來：退開；敲下去那一下 punch＋shake，神殿垮下來時整座都在畫面裡
     { at: YAY, dur: 0.35, do: 'zoom', amount: 1.5, to: aim({ x: 96, y: 56 }, 1.5) },
@@ -330,7 +332,7 @@ export default scene({
     // 一起傻眼：推近一點
     { at: GAPE, dur: 0.4, do: 'zoom', amount: 1.3, to: aim({ x: 82, y: 53 }, 1.3) },
     // 亮相：推到大力神（旁邊看得到倒下的柱子和裂開的地），推完才唸名字
-    { at: SHOW, dur: 0.4, do: 'zoom', amount: 1.6, to: aim({ x: 98, y: 55 }, 1.6) },
+    { at: SHOW, dur: 0.4, do: 'zoom', amount: 1.52, to: aim({ x: 106, y: 53 }, 1.52) },
   ],
   lights: [
     { at: SLAM, dur: 0.05, level: -0.25 },
@@ -349,6 +351,7 @@ export default scene({
     { at: CRASH, sfx: 'rumble' },
     { at: EEK, sfx: 'slide' },
     { at: GULP, sfx: 'gulp' },
+    { at: TIP + 0.45, sfx: 'slide' },
     { at: TAP, sfx: 'blip' },
     { at: YAY, sfx: 'boing' },
     { at: SLAM, sfx: 'bonk' },

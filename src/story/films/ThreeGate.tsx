@@ -1,19 +1,19 @@
 import {useId,type ReactNode} from 'react'
 import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot} from './ReelKit'
 import {track,mix,clamp,R,lerp,toss,rot,smooth,limbEnd,Limb,Puff,Spark,Dizzy,Drop,Ask,Bark,Rumble,Snore,
-  Dog,DOG,HEADS,HS,hk,hf,faces,H,H3,aim,hpt,headOf,noseOf,mouthOf,mouthY,bellyAt,pant,neckCurve,wpt,FUR,FUR2,PINK,
+  Dog,GroundShadow,DOG,HEADS,HS,hk,hf,faces,H,H3,aim,hpt,headOf,noseOf,mouthOf,mouthY,bellyAt,pant,neckCurve,wpt,FUR,FUR2,PINK,
   type DP,type HK,type Faces,type P} from './ThreeBelly'
 
 // 《門後有寶》整本用程式畫的關節動畫。三頭犬直接用《三個頭，一個肚子》的那一隻（同一個元件，長相一模一樣）。
 // 三頭犬：左＝愛睡的頭、中＝愛叫的頭（老大）、右＝愛吃的頭；坐在大門左前方看門。
-// 小偷：橘色的貓，深藍眼罩、藍白條紋衣服、背一個布袋。被整的都是他：被打、被坐扁、被噴飛、被口水舔、吃到苦瓜臉變綠。
+// 小偷：灰紫色的貓，紅眼罩、藍白條紋衣服、背一個布袋。被整的都是他：被打、被坐扁、被噴飛、被口水舔、吃到苦瓜臉變綠。
 //   最後三個結局各有一個樣子：四腳著地的馬（背上有馬鞍、頭上戴馬耳朵）、縮成條紋球（臉和眼罩一直露在前面）、包成一顆糖（頭露在上面）。
 // 大門：白色大理石的門（兩根柱子、三角形屋頂、兩扇木門）；門後的「寶」是籃子裡的三頭犬寶寶。
 // 黑傘：night:黑 撐開以後一直插在三頭犬後面，到結局都在同一個位置（傘面底下是深藍的夜空，掛著星星）。
 // 動作寫成「關鍵格」，中間用不會衝過頭的平滑曲線補（跟《三個頭，一個肚子》同一套）。
 
 // ── 小偷（橘貓） ─────────────────────────────────────
-const COAT='#f18645', COAT2='#cf6128', CREAM='#fff3dc', NAVY='#34407e', MASK='#2b2452', CPINK='#ff8a9c', MOUTH='#8e2646'
+const COAT='#756183', COAT2='#534468', CREAM='#fff3dc', NAVY='#34407e', MASK='#c33246', CPINK='#ff8a9c', MOUTH='#8e2646'
 const SACK='#c99b5c', SACK2='#9a7038'
 // 貓自己的座標：腳底 0、屁股 -34、身體中心 -62、脖子 -92、頭的中心 -122。w 是面向（1 朝右）
 export const CAT={x:120,y:410,s:.88,w:1,r:0,hop:0,sq:1,flat:0,run:0,tip:0,crouch:0,sit:0,
@@ -109,7 +109,7 @@ function CatHead({C,f,t,horse=0}:{C:CP;f:CF;t:number;horse?:number}){
     {sides.map(s=><ellipse key={'b'+s} cx={fx+s*30} cy={12} rx="8" ry="5" fill="#ff7d8f" stroke="none" opacity={.4+.5*C.cheek}/>)}
     <g transform={`rotate(${C.maskR} 0 -12)`}>
       {seq(2).map(i=><path key={i} d={`M-46 ${-16+i*6}Q-62 ${-20+i*10} ${-72+4*sin(t*9+i)} ${-12+i*14+6*sin(t*7+i)}`} fill="none" stroke={MASK} strokeWidth="6"/>)}
-      <path d="M-49 -25Q0 -33 49 -25L49 -2Q0 -9 -49 -2Z" fill={MASK} strokeWidth="4"/>
+      <path d="M-49 -26Q-21 -37 0 -25Q22 -37 49 -26L47 -4Q26 7 0 -3Q-26 7 -47 -4Z" fill={MASK} strokeWidth="4"/>
       {sides.map(s=><g key={s} transform={`translate(${fx+s*17} ${-13-6*C.pop})${C.pop>0?` scale(${1+.45*C.pop})`:''}`}><CatEye e={f.e} s={s} look={C.look} up={C.up} t={t}/></g>)}
     </g>
     <path d={`M${fx-6} 1H${fx+7}L${fx+1} 8Z`} fill={CPINK} strokeWidth="3"/>
@@ -452,6 +452,14 @@ function BabyGlow({B}:{B:DP}){
 function Baby({B,f,t,paci=0}:{B:DP;f:Faces;t:number;paci?:number}){
   return <g>
     <Dog D={B} f={f} t={t}/>
+    {/* 寶寶的蝴蝶結縫在胸前，跟著身體轉，頭伸出去也不會飄走。 */}
+    <At x={wpt(B,0,-106)[0]} y={wpt(B,0,-106)[1]} s={B.s} r={B.rock+B.r}>
+      {sides.map(side=><At key={side} x={0} y={0} w={side} r={side*6*sin(t*6)}>
+        <path d="M0 0Q55 -49 41 21Q34 36 0 0Z" stroke={ink} strokeWidth="5" fill="#ff6686"/>
+        <path d="M8 1L27 -4" stroke="#c52759" strokeWidth="5"/>
+      </At>)}
+      <circle r="14" fill="#ffb1bf" stroke={ink} strokeWidth="5"/>
+    </At>
     {HEADS.map(h=>{const [x,y]=hpt(B,h,4,-50);const sc=B.s*HS*B[hk(h,'s')];return <At key={'c'+h} x={x} y={y} s={sc} r={B[hk(h,'r')]}>
       <path d="M-4 4Q-14 -14 2 -18Q16 -18 12 -6Q8 2 0 -4" fill="none" stroke={ink} strokeWidth="11" strokeLinecap="round"/>
       <path d="M-4 4Q-14 -14 2 -18Q16 -18 12 -6Q8 2 0 -4" fill="none" stroke="#7d74e0" strokeWidth="5" strokeLinecap="round"/></At>})}
@@ -465,7 +473,7 @@ function Baby({B,f,t,paci=0}:{B:DP;f:Faces;t:number;paci?:number}){
 type Cam={z:number;x:number;y:number}
 const CAM0:Cam={z:1,x:400,y:225}
 // 寶寶那一頁推近以後、三個結局一開始的鏡頭（主戲在畫面中間）
-const CAMB:Cam={z:1.3,x:490,y:266}
+const CAMB:Cam={z:1.08,x:420,y:236}
 const LX=520  // 小偷被寶寶撲倒、躺著的地方
 type Out={cam?:Cam;D:DP;F:Faces;C:CP;CF:CF;umb?:number;swing?:number;doors?:number;glow?:number;crack?:number;
   B?:DP;BF?:Faces;paci?:number;inBasket?:boolean;blanket?:number;wig?:number;basket?:boolean;
@@ -1366,7 +1374,7 @@ function scene0(page:string,c:string,t:number):Out{
     const bt=k(.2,.75)
     const bpos=toss(smooth(bt),[GX,GB],BLK,120) as P
     // 鏡頭：推近 → 寶寶跳的時候退一點、往上一點（頭才不會出框）→ 6.2 回到三個結局的開頭
-    const cam=track(t,{...CAM0},[[.15,{}],[1.0,{...CAMB}],[3.8,{}],[4.05,{z:1.22,x:500,y:234}],[5.85,{}],[6.2,{...CAMB}]])
+    const cam=track(t,{...CAM0},[[.15,{}],[1.0,{...CAMB}],[3.8,{}],[4.05,{z:1.04,x:410,y:230}],[5.85,{}],[6.2,{...CAMB}]])
     // 寶寶跳四下（起跳、落下）
     const J:[number,number,number][]=[[3.95,4.42,118],[4.47,4.94,122],[4.99,5.46,126],[5.51,5.95,104]]
     const bump=(tl:number,w=.09)=>Math.max(0,1-abs(t-tl-.03)/w)
@@ -1491,7 +1499,7 @@ function scene0(page:string,c:string,t:number):Out{
     const bh=HEADS.map(h=>headOf(B,h))
     // 撞完柱子鏡頭往右帶一點，趴著的馬在畫面中間
     // 跑起來鏡頭退一點，看得到馬從右跑到左再跑回來；撞完柱子鏡頭推回來、往右帶一點，趴著的馬在畫面中間
-    const cam=track(t,{...CAMB},[[0,{}],[3.5,{}],[3.9,{z:1.08,x:450,y:248}],[5.9,{}],[6.6,{z:1.3,x:536,y:270}],[8,{}]])
+    const cam=track(t,{...CAMB},[[0,{}],[3.5,{}],[3.9,{z:1.08,x:450,y:248}],[5.9,{}],[6.6,{z:1.13,x:442,y:244}],[8,{}]])
     return {cam,D,F,C,CF,doors:1,glow:.35,umb:1,basket:true,blanket:1,B,BF,inBasket:false,front:<>
       {blanketAt(BLK,-12,.75,.5,t)}
       <Puff x={HX} y={370} k={k(.34,.5)} s={.8}/>
@@ -1520,7 +1528,7 @@ function scene0(page:string,c:string,t:number):Out{
     const BR=58*CAT.s  // 球的半徑
     const BX=LX, BY=410-BR, BBX=660
     const bh=headOf({...BABY,x:BBX,y:410},'M')
-    const cam=track(t,{...CAMB},[[0,{}],[3.3,{}],[3.8,{z:1.12,x:440,y:238}],[6.1,{}],[6.65,{z:1.28,x:440,y:258}],[8,{}]])
+    const cam=track(t,{...CAMB},[[0,{}],[3.3,{}],[3.8,{z:1.12,x:440,y:238}],[6.1,{}],[6.65,{z:1.1,x:430,y:240}],[8,{}]])
     const ballAt=(x:number,cy:number):Partial<CP>=>({x,y:cy+BR,hop:0})
     type K=[number,P,number]  // 時間、球心、這一段飛多高
     const BHR=52*HS*1.2*BABY.s  // 寶寶頭的半徑
@@ -1720,6 +1728,8 @@ export function ThreeGate({page,c,t,pulse,hits}:Shot){
     <g transform={xf}>
     <Stage t={t} doors={s.doors??0} glow={s.glow??0} crack={s.crack??0} inside={inside}/>
     {s.umb!=null&&<Umbrella o={s.umb} t={t} swing={s.swing??0}/>}
+    <GroundShadow x={D.x} y={410} hop={D.hop+jump+410-D.y} r={D.s*110}/>
+    <GroundShadow x={C.x} y={413} hop={C.hop+410-C.y} r={C.s*65}/>
     {s.behind}
     {s.catBack&&<Cat C={C} f={s.CF} t={t}/>}
     <g transform={`translate(0 ${-jump})`}>

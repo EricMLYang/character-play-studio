@@ -2374,37 +2374,37 @@ export const STORIES = [
     // 象的部首是小孩不認得的豕，提示改成整個字一起飛（StoryReel 的 bellyPieces）。
     id: 'threebelly', reelCover: true, title: '三個頭，一個肚子', hero: 'cerberus', emoji: '🐶',
     pages: [
-      { id: 'growl', text: '三頭犬好餓，三個頭都在叫！' },
-      { id: 'bun', text: '一個包子，三個頭都要吃！' },
-      { id: 'bonk', text: '頭打到頭，包子飛了！' },
-      { id: 'sneak', ask: '愛吃的頭偷吃了＿！', all: true, options: [
-        { char: '蛙', emoji: '🐸', hint: '蛙，虫字旁！', text: '蛙跳到愛叫的頭嘴裡了！' },
-        { char: '蛋', emoji: '🐣', hint: '蛋，下面虫！', text: '蛋開了，小鳥在愛睡的頭嘴裡！' },
+      { id: 'growl', text: '三頭犬肚子餓，三個頭一起叫！' },
+      { id: 'bun', text: '一個包子！我的！我的！我的！' },
+      { id: 'bonk', text: '頭打到頭！誰看見包子了？' },
+      { id: 'sneak', ask: '愛吃的頭一口吃了＿！', all: true, options: [
+        { char: '蛙', emoji: '🐸', hint: '蛙，虫字旁！', text: '愛叫的頭一開口，蛙就跳了！' },
+        { char: '蛋', emoji: '🐣', hint: '蛋，下面虫！', text: '蛋開了！愛睡的頭嘴裡有鳥！' },
       ] },
-      { id: 'boss', text: '愛叫的頭說，我是老大！' },
-      { id: 'big', text: '老大說，我要吃最大的！' },
-      { id: 'biggest', ask: '最大的是＿！', options: [
-        { char: '象', emoji: '🐘', hint: '象，整個字一起來！', text: '象太大了，從愛吃的頭嘴裡走了！' },
-        { char: '餅', emoji: '🍪', hint: '餅，食字旁！', text: '好大的餅，老大一口吃了！', ok: true },
+      { id: 'boss', text: '愛叫的頭說，聽我的！' },
+      { id: 'big', text: '我是老大，我的嘴最大！' },
+      { id: 'biggest', ask: '老大說，我要吃不會走的＿！', options: [
+        { char: '象', emoji: '🐘', hint: '象，整個字一起來！', text: '不好！肚子裡的大象要走了！' },
+        { char: '餅', emoji: '🍪', hint: '餅，食字旁！', text: '一口！好大的餅不見了！', ok: true },
       ] },
-      { id: 'thirsty', text: '吃了餅，三個頭都要喝水！' },
-      { id: 'drink', text: '愛睡的頭也起來了！' },
+      { id: 'thirsty', text: '一個頭吃餅，三個頭要水！' },
+      { id: 'drink', text: '愛睡的頭說，我來喝！' },
       { id: 'water', ask: '愛睡的頭喝了＿水！', options: [
-        { char: '茶', emoji: '🫖', hint: '茶，草字頭！', text: '好熱！三個頭都噴到老鼠了！' },
-        { char: '河', emoji: '🌊', hint: '河，三點水！', text: '河水都不見了，肚子好大！', ok: true },
+        { char: '茶', emoji: '🫖', hint: '茶，草字頭！', text: '好熱！三個頭給老鼠洗了臉！' },
+        { char: '河', emoji: '🌊', hint: '河，三點水！', text: '河不見了！在肚子裡！', ok: true },
       ] },
-      { id: 'fat', text: '三頭犬好胖，腳都不見了！' },
-      { id: 'found', text: '看！包子在老鼠的頭上！' },
+      { id: 'fat', text: '肚子好大！誰看見我的腳了？' },
+      { id: 'found', text: '那個包子，在老鼠頭上！' },
       { id: 'who', ask: '愛＿的頭吃了包子！', options: [
         { char: '叫', emoji: '🌈', hint: '叫，口字旁！', text: '老大一叫，河水都回去了！', ok: true },
-        { char: '睡', emoji: '💤', hint: '睡，目字旁！', text: '他睡了，老鼠在肚子上跳！', ok: true },
-        { char: '吃', emoji: '💨', hint: '吃，口字旁！', text: '一個大屁，三頭犬飛上天了！', ok: true },
+        { char: '睡', emoji: '💤', hint: '睡，目字旁！', text: '他睡了，老鼠在他肚子上跳！', ok: true },
+        { char: '吃', emoji: '💨', hint: '吃，口字旁！', text: '一個屁，三個頭飛上天！', ok: true },
       ] },
     ],
   },
   {
     // 2026-12-17：新方法第八本，整本用程式畫的關節動畫（src/story/films/ThreeGate.tsx）。主角館的三頭犬第二本，狗直接用《三個頭，一個肚子》的同一個元件。
-    // 三頭犬坐在白色大理石的大門前看門，門縫一直在發光；小偷（橘貓、深藍眼罩、條紋衣服、背布袋）想進去偷寶。
+    // 三頭犬坐在白色大理石的大門前看門，門縫一直在發光；小偷（灰紫貓、紅眼罩、條紋衣服、背布袋）想進去偷寶。
     // 三顆頭各有弱點（愛睡的頭想睡、愛吃的頭看到吃的就忘了一切、愛叫的頭什麼都叫），小偷一招一招騙，每一招都因為「三個頭、一個身體」整到他自己：
     //   看燕子三條脖子打結再彈開打到他、豹子繞圈三頭犬轉昏了一屁股坐扁他；撐一把黑傘「天黑了」騙三個頭睡著（選冷的話三個頭一起打噴嚏把他噴進雪堆）；
     //   給愛吃的頭棒棒糖（選苦的話苦瓜彈過兩顆頭飛回他嘴裡、臉變綠）。
@@ -2414,31 +2414,31 @@ export const STORIES = [
     // 豹、馬沒有部首資料（或部首是小孩不認得的豸），整個字一起飛；黑飛下面四點；甜說的是「左邊舌」（筆畫 0～5）（StoryReel 的 gatePieces）。
     id: 'threegate', reelCover: true, title: '門後有寶', hero: 'cerberus', emoji: '🚪',
     pages: [
-      { id: 'gate', text: '大門前有三頭犬，門後有寶！' },
-      { id: 'brag', text: '小偷來了，他說，我最會偷！' },
-      { id: 'spot', text: '三個頭都在看，小偷過不去！' },
+      { id: 'gate', text: '門前有三頭犬。門後有什麼？' },
+      { id: 'brag', text: '小偷說，有寶！我最會偷！' },
+      { id: 'spot', text: '三個頭，六隻眼，都在看我！' },
       { id: 'look', ask: '小偷說，看！＿子！', all: true, options: [
         { char: '燕', emoji: '🐦', hint: '燕，下面四點！', text: '三個頭看燕子，一起打到小偷了！' },
         { char: '豹', emoji: '🐆', hint: '豹，整個字一起來！', text: '豹子好快！三頭犬一坐，小偷不見了！' },
       ] },
       { id: 'tired', text: '三頭犬好累，愛睡的頭想睡了。' },
-      { id: 'plan', text: '小偷笑了，他要叫三個頭都睡！' },
+      { id: 'plan', text: '小偷想，叫他們一起睡！' },
       { id: 'night', ask: '小偷說，天＿了，快睡！', options: [
-        { char: '黑', emoji: '🌙', hint: '黑，下面四點！', text: '天黑了，三個頭都睡了。', ok: true },
-        { char: '冷', emoji: '🤧', hint: '冷，兩點水！', text: '好冷！三個頭一起噴，小偷飛了！' },
+        { char: '黑', emoji: '🌙', hint: '黑，下面四點！', text: '天黑了。六隻眼都睡了。', ok: true },
+        { char: '冷', emoji: '🤧', hint: '冷，兩點水！', text: '三個頭一起噴！小偷飛了！' },
       ] },
-      { id: 'tiptoe', text: '小偷慢慢走，快到門口了！' },
-      { id: 'hungry', text: '愛吃的頭餓了，起來了！' },
+      { id: 'tiptoe', text: '慢慢走，慢慢走，快到門口了！' },
+      { id: 'hungry', text: '愛吃的頭叫了，我好餓！' },
       { id: 'feed', ask: '小偷給愛吃的頭吃＿的！', options: [
         { char: '甜', emoji: '🍭', hint: '甜，左邊舌！', text: '好甜！愛吃的頭笑了，也睡了。', ok: true },
         { char: '苦', emoji: '🤢', hint: '苦，草字頭！', text: '好苦！苦瓜飛到小偷的嘴裡了！' },
       ] },
-      { id: 'open', text: '小偷開了門，寶在裡面！' },
-      { id: 'baby', text: '寶是三頭犬寶寶，他要玩！' },
+      { id: 'open', text: '門開了！誰在裡面睡？' },
+      { id: 'baby', text: '三頭犬寶寶！他要和誰玩？' },
       { id: 'play', ask: '小偷是寶寶的＿！', options: [
-        { char: '馬', emoji: '🐎', hint: '馬，整個字一起來！', text: '小偷跑跑跑，寶寶好開心！', ok: true },
-        { char: '球', emoji: '⚽', hint: '球，左邊王！', text: '三頭犬和寶寶，把小偷丟來丟去！', ok: true },
-        { char: '糖', emoji: '🍬', hint: '糖，米字旁！', text: '小偷好甜，寶寶親了好多口！', ok: true },
+        { char: '馬', emoji: '🐎', hint: '馬，整個字一起來！', text: '小偷跑，寶寶叫，再來！', ok: true },
+        { char: '球', emoji: '⚽', hint: '球，左邊王！', text: '大的丟，小的接！球在叫！', ok: true },
+        { char: '糖', emoji: '🍬', hint: '糖，米字旁！', text: '一口，二口，三個頭一起親！', ok: true },
       ] },
     ],
   },
