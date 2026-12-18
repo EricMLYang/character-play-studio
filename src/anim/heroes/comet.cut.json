@@ -1,0 +1,80 @@
+{
+  "name": "電光豹",
+  "look": "電光豹——白毛雪豹，深藍圈斑，冰藍眼睛、電藍色髮冠、金邊藍色輕甲、胸前三道金色箭頭，橘圍巾和金色渦輪跑鞋，朝左。",
+  "about": "自家英雄。蹲踞起跑 ready、跨步 dash、提膝 stride、煞車 brake。踢球和接球用空手姿勢，球在舞台獨立飛行。",
+  "ref": "idle",
+  "refFill": 0.88,
+  "sheets": {
+    "A": {
+      "file": "comet-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "surprised",
+        "ready",
+        "dash",
+        "stride",
+        "brake",
+        "dizzy",
+        "show"
+      ]
+    },
+    "B": {
+      "file": "comet-B.png",
+      "poses": [
+        "kick",
+        "trap",
+        "catch",
+        "jump",
+        "angry",
+        "think",
+        "laugh",
+        "sleep",
+        "wave"
+      ]
+    }
+  },
+  "fallback": {
+    "cry": "dizzy",
+    "scared": "brake",
+    "smug": "idle",
+    "reach": "catch",
+    "point": "wave",
+    "listen": "think",
+    "ponder": "think",
+    "walk": "stride",
+    "sneak": "ready",
+    "flat": "dizzy",
+    "wait": "think",
+    "back": "idle",
+    "throw": "angry",
+    "pull": "catch",
+    "lift": "catch",
+    "hug": "catch",
+    "blow": "surprised",
+    "peek": "surprised",
+    "flee": "dash",
+    "sour": "surprised",
+    "spicy": "surprised",
+    "stinky": "dizzy",
+    "full": "happy",
+    "yawn": "sleep",
+    "sneeze": "surprised",
+    "drool": "surprised",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "catch",
+    "hungry": "surprised",
+    "hot": "surprised",
+    "doze": "sleep",
+    "know": "happy",
+    "stomp": "angry",
+    "bow": "ready",
+    "duck": "ready",
+    "slip": "brake",
+    "eat": "laugh",
+    "fall": "dizzy",
+    "push": "catch",
+    "cold": "brake"
+  }
+}

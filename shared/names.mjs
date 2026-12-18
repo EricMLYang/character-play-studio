@@ -93,6 +93,9 @@ export const NAMES = [
   { id: 'boltking', text: '雷弓王', emoji: 'hero:boltking/show', parts: [
     { chars: '雷', word: '打雷', emoji: '⚡' }, { chars: '弓', word: '彈弓', emoji: 'hero:boltking/draw' }, { chars: '王', word: '大王', emoji: 'prop:crown' },
   ], note: '自家主角。金彈弓拉得越開，雷光越大。小老虎想敲鐘，第一次沒聲音，第二次震得自己坐下，第三次輕輕一敲，鐘裡掉下一頂王冠。' },
+  { id: 'comet', text: '電光豹', emoji: 'hero:comet/show', parts: [
+    { chars: '電', word: '閃電', emoji: '⚡' }, { chars: '光', word: '星光', emoji: '✨' }, { chars: '豹', word: '雪豹', emoji: 'hero:comet/dash' },
+  ], note: '自家主角。電光豹一個人就能玩傳球！踢球後飛跑到另一頭接，第二次煞車太慢，第三次在半空超過球，回頭接住。' },
 ]
 
 export const nameById = (id) => NAMES.find((n) => n.id === id)
