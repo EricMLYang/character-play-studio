@@ -1,0 +1,75 @@
+// 演的是本尊：雷弓王。拉太少打不到鐘、拉太開把自己震倒，最後抓到訣竅才拿到王冠。
+import type {Move} from '../../anim/clip'
+import {scene} from '../../story/scene'
+
+const pose=(at:number,name:string):Move=>({at,actor:'king',do:'swap',emoji:'hero:boltking/'+name})
+const shoot=(at:number,id:string,fly:number,x:number,y:number):Move[]=>[
+  pose(at-.65,id==='huge'?'power':id==='tiny'?'gentle':'draw'),
+  {at:at-.6,actor:'king',do:'tilt',amount:6,dur:.56},
+  {at:at-.28,actor:id,do:'pop',dur:.25},
+  pose(at,'fire'),
+  {at,actor:id,do:'moveTo',to:{x,y},dur:fly,ease:'linear',arc:id==='tiny'?5:1},
+  {at:at+fly,actor:id,do:'vanish',dur:.1},
+  {at,actor:'king',do:'tilt',amount:7,dur:.28},
+]
+export default scene({
+  duration:11.2,
+  bg:{top:'#33307b',bottom:'#ffb664',floor:'#e7b477',scenery:'hills'},
+  actors:[
+    {id:'bell',emoji:'prop:bell',float:true,x:40,y:46,size:43},
+    {id:'king',emoji:'hero:boltking/dash',x:187,y:56,size:50},
+    ...['tiny','huge','just'].map((id,i)=>({id,emoji:'⚡',x:101,y:i===2?50:52,size:[7,22,12][i],float:true,hidden:true})),
+    {id:'crown',emoji:'prop:crown',float:true,x:40,y:54,size:21,hidden:true},
+  ],
+  moves:[
+    {at:0,actor:'king',do:'moveTo',to:{x:117,y:56},dur:.85,ease:'out'},
+    pose(.88,'idle'),
+    ...shoot(1.8,'tiny',.64,74,74),
+    pose(2.45,'surprised'),
+    {at:2.5,actor:'king',do:'hop',amount:3,dur:.28},
+    ...shoot(3.7,'huge',.32,54,48),
+    {at:4.02,actor:'bell',do:'tilt',amount:-32,dur:.48},
+    {at:4.5,actor:'bell',do:'tilt',amount:22,dur:.4},
+    {at:4.9,actor:'bell',do:'tilt',amount:-10,dur:.32},
+    pose(4.15,'scared'),
+    {at:4.15,actor:'king',do:'hop',amount:12,dur:.56},
+    pose(4.71,'dizzy'),
+    {at:4.75,actor:'king',do:'squash',amount:.17,dur:.24},
+    pose(5.42,'think'),
+    ...shoot(6.72,'just',.45,54,49),
+    {at:7.17,actor:'bell',do:'tilt',amount:12,dur:.52},
+    pose(7.3,'surprised'),
+    {at:7.52,actor:'crown',do:'pop',dur:.18},
+    {at:7.7,actor:'crown',do:'moveTo',to:{x:40,y:69},dur:.26,ease:'in'},
+    {at:7.96,actor:'crown',do:'moveTo',to:{x:99,y:29.5},dur:.88,arc:23},
+    {at:7.96,actor:'crown',do:'spin',dur:.88,pivot:'center'},
+    {at:8,actor:'king',do:'moveTo',to:{x:102,y:56},dur:.55},
+    pose(8.55,'show'),
+    {at:8.84,actor:'crown',do:'tilt',amount:-12,dur:.32},
+    {at:9.89,actor:'crown',do:'tilt',amount:9,dur:.32},
+  ],
+  fx:[
+    {at:.72,kind:'puff',x:129,y:76,n:5,dur:.45},
+    {at:2.44,kind:'puff',x:74,y:75,n:3,dur:.34},
+    {at:2.62,kind:'sweat',actor:'king',dur:.4},
+    {at:4.02,kind:'burst',x:50,y:46,emoji:'⚡',n:9,dur:.7,scale:1.3},
+    {at:4.71,kind:'dizzy',actor:'king',dur:.88},
+    {at:7.17,kind:'burst',x:52,y:48,emoji:'✨',n:5,dur:.5,scale:.8},
+    {at:7.96,kind:'puff',x:40,y:76,n:4,dur:.35},
+    {at:8.84,kind:'burst',x:98,y:26,emoji:'✨',n:9,dur:.85,scale:1.1},
+    {at:9.65,kind:'burst',x:85,y:56,emoji:'🎉',n:6,dur:1,scale:1.2},
+  ],
+  lights:[{at:3.45,dur:.25,level:-.21},{at:4.02,dur:.24,level:0}],
+  camera:[
+    {at:-.3,dur:0,do:'zoom',amount:1.04,to:{x:80,y:45}},
+    {at:4.02,dur:.3,do:'shake',amount:1.3},
+    {at:7.17,dur:.22,do:'punch',amount:.07,to:{x:42,y:46}},
+    {at:8.25,dur:.85,do:'zoom',amount:1.33,to:{x:149,y:53}},
+  ],
+  cues:[
+    {at:.4,sfx:'tap'},{at:1.8,sfx:'boing'},{at:2.44,sfx:'plop'},
+    {at:3.7,sfx:'whoosh'},{at:4.02,sfx:'rumble'},{at:4.71,sfx:'bonk'},
+    {at:6.72,sfx:'blip'},{at:7.17,sfx:'clink'},{at:7.96,sfx:'boing'},
+    {at:8.84,sfx:'cheer'},{at:9.34,say:'雷弓王'},
+  ],
+})

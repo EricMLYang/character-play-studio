@@ -2442,6 +2442,68 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    id: 'skypig', reelCover: true, title: '小豬飛上天', hero: 'boltking', emoji: '🎈',
+    pages: [
+      { id: 'gift', text: '小豬有一個大紅球。' },
+      { id: 'rise', text: '小豬沒丟球，球把小豬拉上天了！' },
+      { id: 'help', text: '小豬叫，誰能拉我下來？' },
+      { id: 'leap', ask: '小＿跳起來了！', all: true, options: [
+        { char: '蛙', emoji: '🐸', hint: '蛙，虫字旁！', text: '小蛙一跳，親到小豬的腳！' },
+        { char: '兔', emoji: '🐰', hint: '兔，整個字一起來！', text: '小兔沒拉到小豬，大耳打到臉！' },
+      ] },
+      { id: 'rush', text: '雷弓王來了！他有一把金弓！' },
+      { id: 'aim', text: '一拉，弓上有了雷光！' },
+      { id: 'target', ask: '雷光打中紅＿！', options: [
+        { char: '星', emoji: '⭐', hint: '星，上面日！', text: '紅星變小星星！小豬飛高了！' },
+        { char: '球', emoji: '🎈', hint: '球，左邊王！', text: '紅球不見了！小豬要下來了！', ok: true },
+      ] },
+      { id: 'fall', text: '小豬在天上跑起來了！' },
+      { id: 'idea', text: '雷弓王再拉弓！' },
+      { id: 'slow', ask: '快給小豬一把＿！', options: [
+        { char: '米', emoji: '🍚', hint: '米，整個字一起來！', text: '小豬吃了米，肚子大了！' },
+        { char: '傘', emoji: '☂️', hint: '傘，上面人！', text: '傘開了，小豬慢慢飛下來。', ok: true },
+      ] },
+      { id: 'sail', text: '大風來了！小豬飛走了！' },
+      { id: 'catch', text: '小豬叫，快接我！' },
+      { id: 'land', ask: '小豬落在＿上！', options: [
+        { char: '花', emoji: '🌸', hint: '花，草字頭！', text: '花一開，小豬在花心笑！', ok: true },
+        { char: '雲', emoji: '☁️', hint: '雲，雨字頭！', text: '雲好白，小豬在雲上睡了。', ok: true },
+        { char: '頭', emoji: '🐯', hint: '頭，左邊豆！', text: '小豬坐在雷弓王的頭上！', ok: true },
+      ] },
+    ],
+  },
+  {
+    id: 'tinyspark', reelCover: true, title: '小兔的生日', hero: 'boltking', emoji: '🎂',
+    pages: [
+      { id: 'party', text: '今天是小兔的生日！' },
+      { id: 'cake', text: '雷弓王有一個大蛋糕。' },
+      { id: 'bare', text: '小兔說，上面什麼都沒有！' },
+      { id: 'top', ask: '金弓把＿丟上去！', all: true, options: [
+        { char: '糖', emoji: '🍬', hint: '糖，米字旁！', text: '糖跳了三下，跳到小兔嘴裡！' },
+        { char: '花', emoji: '🌸', hint: '花，草字頭！', text: '花飛上去，小兔頭上開了花！' },
+      ] },
+      { id: 'wish', text: '小兔說，我要小小的火！' },
+      { id: 'ready', text: '雷弓王拉開金弓。' },
+      { id: 'light', ask: '蛋糕上要有＿！', options: [
+        { char: '冰', emoji: '🧊', hint: '冰，兩點水！', text: '好冷！小兔變冰兔了！' },
+        { char: '火', emoji: '🔥', hint: '火，整個字一起來！', text: '火來了！好大好大的火！', ok: true },
+      ] },
+      { id: 'blow', text: '小兔一開口，大風把他推走了！' },
+      { id: 'again', text: '雷弓王說，再來！' },
+      { id: 'pull', ask: '拉弓要用＿力！', options: [
+        { char: '大', emoji: '💪', hint: '大，整個字一起來！', text: '蛋糕飛上天，小兔在下面接！' },
+        { char: '小', emoji: '✨', hint: '小，整個字一起來！', text: '小小的火，小兔一口，火就沒了！', ok: true },
+      ] },
+      { id: 'dark', text: '天黑了！誰在吃蛋糕？' },
+      { id: 'flash', text: '雷光一閃，蛋糕不見了！' },
+      { id: 'where', ask: '蛋糕在小兔的＿上！', options: [
+        { char: '嘴', emoji: '😋', hint: '嘴，口字旁！', text: '小兔說，我沒吃！嘴上都是蛋糕！', ok: true },
+        { char: '腳', emoji: '🦶', hint: '腳，左邊月！', text: '小兔穿了蛋糕鞋，一跳一口！', ok: true },
+        { char: '頭', emoji: '🎩', hint: '頭，左邊豆！', text: '蛋糕帽子上，兔耳在跳！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)

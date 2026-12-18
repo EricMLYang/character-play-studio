@@ -1,0 +1,81 @@
+{
+  "name": "雷弓王",
+  "look": "雷弓王——橘毛小老虎，深藍虎紋、紅圍巾、雷電金甲，手持閃電叉頭與藍色弓帶的金彈弓。",
+  "about": "自家英雄，面朝左。draw 平拉、aim 朝上、fire 放手。彈弓跟著每個姿勢。",
+  "ref": "idle",
+  "refFill": 0.85,
+  "sheets": {
+    "A": {
+      "file": "boltking-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "surprised",
+        "draw",
+        "fire",
+        "aim",
+        "dash",
+        "dizzy",
+        "show"
+      ]
+    },
+    "B": {
+      "file": "boltking-B.png",
+      "poses": [
+        "think",
+        "scared",
+        "laugh",
+        "release",
+        "gentle",
+        "power",
+        "wave",
+        "sleep",
+        "smug"
+      ]
+    }
+  },
+  "fallback": {
+    "angry": "draw",
+    "cry": "scared",
+    "reach": "wave",
+    "point": "wave",
+    "listen": "think",
+    "ponder": "think",
+    "walk": "dash",
+    "sneak": "idle",
+    "flat": "dizzy",
+    "wait": "think",
+    "back": "idle",
+    "kick": "dash",
+    "throw": "fire",
+    "pull": "draw",
+    "lift": "wave",
+    "jump": "happy",
+    "hug": "happy",
+    "blow": "surprised",
+    "peek": "idle",
+    "flee": "dash",
+    "sour": "scared",
+    "spicy": "surprised",
+    "stinky": "scared",
+    "full": "happy",
+    "yawn": "sleep",
+    "sneeze": "surprised",
+    "drool": "surprised",
+    "giggle": "happy",
+    "tired": "sleep",
+    "hold": "idle",
+    "hungry": "scared",
+    "hot": "surprised",
+    "doze": "sleep",
+    "know": "happy",
+    "stomp": "idle",
+    "bow": "idle",
+    "duck": "idle",
+    "slip": "dizzy",
+    "eat": "idle",
+    "fall": "dizzy",
+    "push": "fire",
+    "cold": "scared"
+  }
+}

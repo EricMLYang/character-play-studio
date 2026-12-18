@@ -11,10 +11,11 @@ import {GoatEat} from './GoatEat'
 import {SunAwake} from './SunAwake'
 import {ThreeBelly} from './ThreeBelly'
 import {ThreeGate} from './ThreeGate'
+import {SkyPig,TinySpark,boltPieces,boltSpot} from './BoltKing'
 import {timing} from './ReelKit'
 
-const films={noserun:NoseRun,eggsong:EggSong,bunthief:BunThief,lionhair:LionHair,goateat:GoatEat,sunawake:SunAwake,threebelly:ThreeBelly,threegate:ThreeGate}
-const names={noserun:'小豬',eggsong:'雷蛙',bunthief:'小老鼠',lionhair:'獅子',goateat:'山羊',sunawake:'太陽',threebelly:'三頭犬',threegate:'三頭犬'}
+const films={noserun:NoseRun,eggsong:EggSong,bunthief:BunThief,lionhair:LionHair,goateat:GoatEat,sunawake:SunAwake,threebelly:ThreeBelly,threegate:ThreeGate,skypig:SkyPig,tinyspark:TinySpark}
+const names={noserun:'小豬',eggsong:'雷蛙',bunthief:'小老鼠',lionhair:'獅子',goateat:'山羊',sunawake:'太陽',threebelly:'三頭犬',threegate:'三頭犬',skypig:'雷弓王',tinyspark:'雷弓王'}
 type Frame={book:keyof typeof films;beat:string;time:number}
 // 筆畫順序取自 public/strokes。提示和部首不同時，依實際說出的部件取筆畫。
 const pieces:Record<string,number[][]|'whole'>={
@@ -57,8 +58,9 @@ function Word({c,t,book}:{c:string;t:number;book:string}){
     loadChar(c).then(d=>{if(active)set(d)}).catch(()=>{})
     return ()=>{active=false}
   },[c])
-  const groups=book==='goateat'&&goatPieces[c]?goatPieces[c]:book==='sunawake'&&sunPieces[c]?sunPieces[c]:book==='threebelly'&&bellyPieces[c]?bellyPieces[c]:book==='threegate'&&gatePieces[c]?gatePieces[c]:pieces[c]
-  const [x,y]=book==='lionhair'?lionSpots[c]??[431,194]:book==='sunawake'?sunSpots[c]??[431,194]:book==='threebelly'?bellySpots[c]??[431,194]:book==='threegate'?gateSpots[c]??[431,194]:'跑跳腳'.includes(c)?[415,346]:'花菜葉笑雲雪星'.includes(c)?[453,110]:[431,194]
+  const bolt=book==='skypig'||book==='tinyspark'
+  const groups=bolt?boltPieces[c]:book==='goateat'&&goatPieces[c]?goatPieces[c]:book==='sunawake'&&sunPieces[c]?sunPieces[c]:book==='threebelly'&&bellyPieces[c]?bellyPieces[c]:book==='threegate'&&gatePieces[c]?gatePieces[c]:pieces[c]
+  const [x,y]=bolt?boltSpot(book,c):book==='lionhair'?lionSpots[c]??[431,194]:book==='sunawake'?sunSpots[c]??[431,194]:book==='threebelly'?bellySpots[c]??[431,194]:book==='threegate'?gateSpots[c]??[431,194]:'跑跳腳'.includes(c)?[415,346]:'花菜葉笑雲雪星'.includes(c)?[453,110]:[431,194]
   const spots=book==='goateat'?goatSpots[c]:undefined
   const targets:[number,number][]=spots?spots.map(([sx,sy])=>[sx/.61,(sy+24)/.61]):c==='雨'?[[548,214],[597,320],[696,232],[755,331]]:[[x/.61,(y+24)/.61]]
   return <g transform="translate(0 -24) scale(.61)" opacity={1-timing(t).ease(5,.65)}>
@@ -85,7 +87,7 @@ export default function StoryReel(props:Frame){
     if(age<.22 && age>=0)return
     const hits=tap.hits+1
     set({at:props.time,hits})
-    if(hits%3===0)({noserun:achoo,eggsong:toot,bunthief:crack,lionhair:rumble,goateat:burp,sunawake:achoo,threebelly:toot,threegate:achoo})[props.book]()
+    if(hits%3===0)({noserun:achoo,eggsong:toot,bunthief:crack,lionhair:rumble,goateat:burp,sunawake:achoo,threebelly:toot,threegate:achoo,skypig:rumble,tinyspark:clink})[props.book]()
     else if(hits%2)boing()
     else clink()
   }
