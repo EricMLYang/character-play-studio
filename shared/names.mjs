@@ -96,6 +96,9 @@ export const NAMES = [
   { id: 'comet', text: '電光豹', emoji: 'hero:comet/show', parts: [
     { chars: '電', word: '閃電', emoji: '⚡' }, { chars: '光', word: '星光', emoji: '✨' }, { chars: '豹', word: '雪豹', emoji: 'hero:comet/dash' },
   ], note: '自家主角。電光豹一個人就能玩傳球！踢球後飛跑到另一頭接，第二次煞車太慢，第三次在半空超過球，回頭接住。' },
+  { id: 'skyshot', text: '星弓龍', emoji: 'hero:skyshot/show', parts: [
+    { chars: '星', word: '星星', emoji: '⭐' }, { chars: '弓', word: '弓箭', emoji: 'hero:skyshot/draw' }, { chars: '龍', word: '小龍', emoji: 'hero:skyshot/jump' },
+  ], note: '自家主角。星弓龍在半空拉開鳳翼弓，趁三個金環排成一線，一箭穿過去！金環變成三顆星，飛回來點亮手裡的箭。' },
 ]
 
 export const nameById = (id) => NAMES.find((n) => n.id === id)
