@@ -1,10 +1,9 @@
 export type Question={word:string;sentence:string;index:number;char:string;other:string}
-export type Fighter={id:string;name:string;school:string;icon:string;pose:string;base:string;hit:string;win:string;moves:string[];element:string;questions:Question[]}
-export type Score={hp:number;rival:number;energy:number;turn:number}
-export const HP:number
+export type Card=Question&{cards:string[]}
+export type Fighter={id:string;name:string;school:string;icon:string;pose:string;base:string;ready:string;charge:string;hit:string;land:string;win:string;move:string;element:string;questions:Question[]}
 export const BATTLE:Record<string,string>
-export function skill(school:string,move:number):{power:number;heal:number;pierce:number;tag:string}
 export function fighter(id:string,name:string,poses:string[]):Fighter
-export function enemyMove(turn:number):number
-export function resolveTurn(state:Score,move:number,school:string,opponent:string):(Score&{afterHit:number;healed:number})|null
-export function deckFor(hero:Fighter,known:Set<string>,watched:Record<string,unknown>,history?:Record<string,{picked:string}>):(Question&{cards:string[]})[]
+export function duelResult(hero:string,rival:string,q:Card,picked:string):{kind:'battle';mode:'quick';hero:string;rival:string;word:string;char:string;picked:string;move:2;result:'won'|'lost'}|null
+export function deckFor(hero:Fighter,known:Set<string>,watched:Record<string,unknown>,history?:Record<string,{picked:string}>):Card[]
+export type Beat='ready'|'charge'|'pose'|'hit'|'land'|'win'
+export function poseAt(hero:Fighter,winning:boolean,beat:Beat|null):string

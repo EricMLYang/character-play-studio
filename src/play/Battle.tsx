@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { BATTLE as L, HP, deckFor, enemyMove, fighter, skill, resolveTurn, type Fighter } from '../../shared/battle.mjs'
+import { BATTLE as L, deckFor, fighter, duelResult, poseAt, type Beat, type Card, type Fighter } from '../../shared/battle.mjs'
 import { sayAll, stopSpeech } from '../lib/audio'
-import { boing, cheer, clink, plop, tap, whoosh } from '../lib/sfx'
+import { boing, blossom, clink, flame, splash, tap, whoosh, zap } from '../lib/sfx'
 import { POSES } from './poses'
 import type { GameContext } from './games'
 
@@ -12,9 +12,6 @@ const roster=Object.entries(POSES).filter(([,poses])=>poses.includes('idle')).ma
 const featured=['skyshot','comet','boltking','boomfrog','ironturtle','cerberus','hercules','flyking','trainmachine']
 roster.sort((a,b)=>(featured.indexOf(a.id)+1||100)-(featured.indexOf(b.id)+1||100))
 const art=(f:Fighter,pose:string)=>'/hero/'+f.id+'/'+pose+'.png'
-const initial={hp:HP,rival:HP,turn:0,energy:0}
-type Phase='pick'|'move'|'word'|'cast'|'reply'|'end'
-type Deck=ReturnType<typeof deckFor>
 type Pair=[Fighter|null,Fighter|null]
 function Arena(){
   return <svg className="duel-sky" viewBox="0 0 960 400" preserveAspectRatio="none" aria-hidden="true">
@@ -34,23 +31,32 @@ function Arena(){
     <path d="M480 284V400M0 359H960" stroke="#7365b7" strokeWidth="5"/>
   </svg>
 }
-function Hero({f,side,hp,casting,hit,win,move}:{f:Fighter;side:number;hp:number;casting:boolean;hit:boolean;win:boolean;move:number}){
-  const pose=win?f.win:hit||!hp?f.hit:casting?move===1?'idle':f.pose:'idle'
-  return <div className={'duel-side side'+side+(casting?' casting':'')+(hit?' impacted':'')+(win?' winner':'')}>
-    <div className="duel-status"><strong>{f.name}</strong><span>♥ {hp}</span><meter min={0} max={HP} value={hp} aria-label={f.name}/>
-      <i><b style={{width:hp/HP*100+'%',background:hp<=3?'#ff755d':'#49e6a3'}}/></i>
-    </div>
+type Verdict={card:Card;pick:string;winner:0|1}
+function Hero({f,side,winner,beat}:{f:Fighter;side:0|1;winner?:number;beat:Beat|null}){
+  const wins=winner===side
+  const pose=poseAt(f,wins,beat)
+  return <div className={`duel-side side${side} ${beat?wins?'striker':'receiver':''}`}>
+    <div className="duel-status">{wins?'🏆 ':''}{f.name}<small>{f.icon} {f.move}</small></div>
     <div className="duel-base"/>
     <div className="duel-actor"><img src={art(f,pose)} alt={f.name}/></div>
   </div>
 }
-function Effect({hero,move,word,reverse,loss}:{hero:Fighter;move:number;word:string;reverse:boolean;loss:number}){
-  const type=move===1?'guard':move===2?hero.id:'strike'
-  return <div className={'duel-fx fx-'+type+(move===2?' school-'+hero.school:'')+(reverse?' reverse':'')} aria-hidden="true">
-    {move===1&&<div className="duel-shield">🛡️</div>}
-    <div className="duel-shot"><span>{move===2?hero.icon:hero.element}</span><b>{word}</b></div>
-    {move===2&&[0,1,2].map(i=><i key={i}>{hero.id==='skyshot'?'⭐':hero.element}</i>)}
-    <em>{loss?'−'+loss:'🛡️'}</em>
+
+// 所有姿勢包共用同一組發射、命中位置。只翻轉舞台，答案永遠正向。
+function Effect({hero,reverse}:{hero:Fighter;reverse:boolean}){
+  const arrow=hero.id==='skyshot'
+  return <div className={`duel-fx fx-${hero.school} hero-${hero.id} ${reverse?'reverse':''}`} aria-hidden="true">
+    <svg viewBox="0 0 800 400" preserveAspectRatio="none">
+      {hero.school==='bolt'?<path className="duel-zap" d="M210 241L322 197L302 243L428 170L397 242L543 212L516 245L610 234" />:
+        hero.school==='water'?<path className="duel-wave" d="M190 290 Q280 345 380 238T528 200Q608 85 652 199Q591 168 626 289Q420 383 190 290"/>:
+        <path className="duel-trail" d={hero.school==='wind'?'M200 242Q418 30 603 242':hero.school==='leaf'?'M200 242Q399 -60 603 242':'M200 242H603'} pathLength="1"/>}
+    </svg>
+    {arrow&&[0,1,2].map(i=><div key={i} className={'duel-ring ring'+i}>⭐</div>)}
+    <div className="duel-shot">{arrow?<svg viewBox="0 0 160 50"><path d="M5 24L0 6L29 15H112L105 4L156 25L105 46L112 35H29L0 44Z" fill="#ff9e25" stroke="#861745" strokeWidth="4"/><path d="M9 25H144" stroke="#fffda6" strokeWidth="7"/></svg>:hero.icon}</div>
+    {hero.school==='fire'&&<><div className="duel-shot high">🔥</div><div className="duel-shot low">🔥</div></>}
+    <div className="duel-impact">
+      {Array.from({length:8},(_,i)=><i key={i} style={{rotate:i*45+'deg'}}><b>{hero.element}</b></i>)}
+    </div>
   </div>
 }
 
@@ -58,93 +64,114 @@ export default function Battle({progress,library,record,back}:GameContext){
   const [pair,setPair]=useState<Pair>([null,null])
   const [slot,setSlot]=useState(0)
   const [me,foe]=pair
-  const [phase,setPhase]=useState<Phase>('pick')
-  const [score,setScore]=useState(initial)
-  const [deck,setDeck]=useState<Deck>([])
-  const [move,setMove]=useState(0)
-  const [wrong,setWrong]=useState<string[]>([])
-  const [misses,setMisses]=useState<string[]>([])
+  const [deck,setDeck]=useState<Card[]>([])
+  const [last,setLast]=useState<Verdict>()
+  const [beat,setBeat]=useState<Beat|null>(null)
+  const [score,setScore]=useState([0,0])
   const cancel=useRef<()=>void>(stopSpeech)
   const timers=useRef<number[]>([])
   const locked=useRef(false)
-  function speak(...lines:string[]){cancel.current();cancel.current=sayAll(lines,.75,110)}
+  function speak(...lines:string[]){cancel.current();cancel.current=sayAll(lines,.75,80)}
   function later(ms:number,fn:()=>void){timers.current.push(window.setTimeout(fn,ms))}
   function clear(){
     timers.current.forEach(id=>clearTimeout(id));timers.current=[]
     cancel.current();locked.current=false
   }
   useEffect(()=>{speak(L.choose);return clear},[])
-  const q=deck[score.turn%(deck.length||1)]
-  const enemy=enemyMove(score.turn)
-  const next=me&&foe?resolveTurn(score,move,me.school,foe.school):null
-  const incoming=foe&&skill(foe.school,enemy)
-  const ultimate=me&&skill(me.school,2)
-  const action=phase==='cast'||phase==='reply'
-  const done=phase==='end'
-  const won=done&&!score.rival
+  // 只預載這一組的出招姿勢，第一局也能在放箭的瞬間換圖。
+  useEffect(()=>{
+    for(const f of pair)if(f)for(const pose of new Set([f.ready,f.charge,f.pose,f.win,f.hit,f.land,'idle'])){
+      const img=new Image();img.src=art(f,pose)
+    }
+  },[me,foe])
   function choose(f:Fighter){
     tap()
     const next:Pair=[...pair]
     if(pair[1-slot]===f)next[1-slot]=pair[slot]
     next[slot]=f;setPair(next);setSlot(1-slot)
-    speak(f.name,f.moves[2],...(!next[1]?[L.rival]:[]))
+    speak(f.name,f.move,...(!next[1]?[L.rival]:[]))
   }
   function shuffle(){
     const a=Math.floor(Math.random()*roster.length)
     const b=(a+1+Math.floor(Math.random()*(roster.length-1)))%roster.length
     setPair([roster[a],roster[b]]);setSlot(0);speak(roster[a].name,roster[b].name);boing()
   }
+  function cards(){
+    return deckFor(me!,new Set(library.map(c=>c.char)),progress.watched,progress.battle?.words)
+  }
   function start(){
     if(!me||!foe)return
-    clear()
-    const cards=deckFor(me,new Set(library.map(c=>c.char)),progress.watched,progress.battle?.words)
-    if(cards.length<5){speak(L.short);return}
-    setScore(initial);setWrong([]);setMisses([]);setDeck(cards);setPhase('move');setMove(0)
-    speak(L.ready);clink()
+    const fresh=cards()
+    if(!fresh.length){speak(L.short);return}
+    clear();setDeck(fresh);setScore([0,0]);clink()
+    speak(fresh[0].word,fresh[0].sentence)
   }
   function change(){
-    clear();setPhase('pick');setPair([null,null]);setSlot(0);speak(L.choose)
+    clear();setDeck([]);setBeat(null);setLast(undefined)
+    setPair([null,null]);setSlot(0);speak(L.choose)
   }
-  function answer(c:string){
-    if(!q||!me||!foe||!next||locked.current||phase!=='word')return
-    if(c!==q.char){
-      plop();setWrong(prev=>prev.includes(c)?prev:[...prev,c])
-      speak(c,L.retry,q.word);return
-    }
+  const q=deck[0]
+  function perform(v:Verdict,replay=false){
+    if(locked.current)return
     locked.current=true
-    if(wrong.length)setMisses(prev=>[...prev,q.word])
-    const result=!next.rival?'won':!next.hp?'lost':'playing'
-    record({kind:'battle',char:q.char,word:q.word,picked:wrong[0]??c,hero:me.id,rival:foe.id,move,result})
-    setPhase('cast');speak(me.moves[move]);whoosh()
-    later(870,clink)
-    if(next.rival)later(2320,()=>{
-      setPhase('reply');speak(foe.moves[enemy]);whoosh();later(830,next.hp===score.hp?clink:boing)
-    })
-    later(next.rival?4150:2400,()=>{
-      setScore(next);setWrong([]);locked.current=false
-      if(result!=='playing'){
-        setPhase('end');if(!next.rival)cheer();speak(next.rival?L.lose:L.win)
-      }else{
-        setPhase('move')
-        speak(enemyMove(next.turn)===2?L.warn:next.energy===2?L.charged:L.next)
+    const hero=pair[v.winner]!
+    setBeat('ready')
+    speak(v.winner===0?hero.move:v.card.word)
+    later(155,()=>setBeat('charge'))
+    later(330,()=>{setBeat('pose');whoosh()})
+    later(680,()=>{
+      setBeat('hit')
+      switch(hero.school){
+        case 'bolt': zap(1,2);break
+        case 'leaf': blossom(1,2);break
+        case 'water': splash();break
+        case 'fire': flame(1,2);break
+        case 'wind': boing();break
+        default: clink()
       }
     })
+    later(920,()=>setBeat('land'))
+    later(1110,()=>setBeat('win'))
+    later(1620,()=>{
+      // 同一對直接接下一題。看重播時保留目前的題目和選項順序。
+      let next=deck
+      if(!replay){
+        next=deck.slice(1)
+        if(!next.length){
+          next=cards()
+          if(next.length>1&&next[0].word===v.card.word)next.push(next.shift()!)
+        }
+        setDeck(next)
+      }
+      setBeat(null);locked.current=false
+      speak(next[0].word,next[0].sentence)
+    })
   }
-  const backToPick=phase!=='pick'
-  const message=phase==='pick'?L.choose:done?won?L.win:L.lose:phase==='word'?q.word:L.help
+  function answer(c:string){
+    if(!q||!me||!foe||locked.current)return
+    const event=duelResult(me.id,foe.id,q,c)
+    if(!event)return
+    const v:Verdict={card:q,pick:c,winner:event.result==='won'?0:1}
+    setScore(s=>[s[0]+Number(!v.winner),s[1]+v.winner])
+    setLast(v);perform(v);record(event)
+  }
+  const shown=beat&&last?last.card:q
+  const winning=last&&pair[last.winner]
+  const message=q?L.review:L.choose
+  function listen(){if(shown)speak(shown.word,shown.sentence);else speak(L.choose)}
   return <section className="duel">
     <header className="duel-top">
-      <button onClick={backToPick?change:back}>‹ {backToPick?L.change:L.home}</button>
+      <button onClick={q?change:back}>‹ {q?L.change:L.home}</button>
       <h2>⚔️ {L.title}</h2>
-      <button aria-label={message} onClick={()=>phase==='word'?speak(q.word,q.sentence):speak(message)}>🔊</button>
+      <button aria-label={message} onClick={listen}>🔊</button>
     </header>
-    {phase==='pick'?<div className="duel-pick">
+    {!q?<div className="duel-pick">
       <div className="duel-pair">
         <Arena/>
         {pair.map((f,i)=><button className={'duel-slot side'+i} key={i} aria-pressed={slot===i}
           onClick={()=>{setSlot(i);speak(f?.name??(i?L.rival:L.choose))}}>
           <small>{i?L.foe:L.you}</small>
-          {f?<><img src={art(f,f.base)} alt=""/><strong>{f.name}</strong><span>{f.icon} {f.moves[2]}</span></>:<b>?</b>}
+          {f?<><img src={art(f,f.base)} alt=""/><strong>{f.name}</strong><span>{f.icon} {f.move}</span></>:<b>?</b>}
         </button>)}
         <button aria-label={L.swap} className="duel-vs" disabled={!me||!foe} onClick={()=>{setPair([foe,me]);boing()}}>VS{me&&foe&&<small>⇄</small>}</button>
       </div>
@@ -157,41 +184,24 @@ export default function Battle({progress,library,record,back}:GameContext){
       <footer className="duel-actions"><button onClick={shuffle}>🎲 {L.shuffle}</button>
         <button className="primary" disabled={!me||!foe} onClick={start}>{!me?L.pickMe:!foe?L.rival:L.go} {me&&foe?'▶':''}</button>
       </footer>
-    </div>:me&&foe&&incoming&&ultimate&&<>
+    </div>:me&&foe&&<>
       <div className="duel-field">
         <Arena/>
-        <Hero f={me} side={0} hp={phase==='reply'?next!.hp:phase==='cast'?next!.healed:score.hp} casting={phase==='cast'} hit={phase==='reply'&&next!.hp<score.hp} win={won} move={move}/>
-        <Hero f={foe} side={1} hp={phase==='cast'?next!.afterHit:phase==='reply'?next!.rival:score.rival} casting={phase==='reply'} hit={phase==='cast'&&next!.rival<score.rival} win={done&&!won} move={enemy}/>
-        {action&&<Effect key={phase} hero={phase==='cast'?me:foe} move={phase==='cast'?move:enemy} word={phase==='cast'?q.word:''} reverse={phase==='reply'} loss={phase==='cast'?score.rival-next!.afterHit:next!.healed-next!.hp}/>}
-        {!done&&!action&&<div className="duel-turn">{score.turn+1}</div>}
+        <Hero f={me} side={0} winner={last?.winner} beat={beat}/>
+        <Hero f={foe} side={1} winner={last?.winner} beat={beat}/>
+        <div className="duel-score">{score[0]} ∶ {score[1]}</div>
+        {last&&winning&&beat&&<Effect hero={winning} reverse={!!last.winner}/>}
+        {last&&winning?<button className="duel-verdict" disabled={!!beat} onClick={()=>perform(last,true)} aria-label={L.replay}>
+          {beat?winning.move:<>{'↻ '}{last.card.word} · {last.winner?L.lose:L.win}</>}
+        </button>:<button className="duel-verdict" onClick={()=>speak(L.hint,q.word)}>{L.hint}</button>}
       </div>
       <div className="duel-console">
-        {phase==='move'?<>
-          <button className={'duel-intent'+(enemy===2?' danger':'')} onClick={()=>speak(L.foe,foe.moves[enemy],enemy===2?L.warn:L.next)}>
-            {L.foe}　{enemy===2?'⚠️':enemy===1?'🛡️':foe.element} {foe.moves[enemy]}　{'−'+incoming.power+(incoming.heal?' ♥+1':incoming.pierce?' '+L.pierce:'')}</button>
-          <div className="duel-moves">
-            {me.moves.map((name,i)=><button key={i} aria-label={name} aria-disabled={i===2&&score.energy<2} onClick={()=>{
-              if(i===2&&score.energy<2){speak(L.locked);return}
-              setMove(i);setPhase('word');tap();speak(q.word,q.sentence)
-            }}><span>{[me.element,'🛡️',me.icon][i]}</span><strong>{name}</strong>
-              <small>{[L.attack+' 2',L.guard+' 3 · '+L.attack+' 1',score.energy===2?L[ultimate.tag]+' '+ultimate.power+(ultimate.heal?' ♥+1':''):'⚡ '+score.energy+' / 2'][i]}</small>
-            </button>)}
-          </div>
-        </>:phase==='word'?<>
-          <div className="duel-prompt">
-            <button onClick={()=>{setPhase('move');speak(L.next)}}>‹ {L.cancel}</button>
-            <button className="duel-word" onClick={()=>speak(q.word,q.sentence)} aria-label={L.review}>🔊 {[...q.word].map((c,i)=>i===q.index?<b key={i}>{wrong.length?q.char:'?'}</b>:c)}</button>
-            <span>{[me.element,'🛡️',me.icon][move]}</span>
-          </div>
-          <div className="duel-cards">{q.cards.map(c=><button disabled={wrong.includes(c)} key={c} onClick={()=>answer(c)}>{c}</button>)}</div>
-        </>:action?<div className="duel-cast" aria-live="polite">
-          <strong>{q.sentence.split(q.word)[0]}<mark>{q.word}</mark>{q.sentence.split(q.word)[1]}</strong><b>{phase==='cast'?me.moves[move]:foe.moves[enemy]}</b>
-        </div>:<>
-          <h3>{won?'🏆':'🌟'} {won?L.win:L.lose}</h3>
-          <div className="duel-recap" aria-label={L.result}>{deck.slice(0,Math.min(score.turn,deck.length)).map(card=>
-            <button className={misses.includes(card.word)?'retry':''} key={card.word} onClick={()=>speak(card.word,card.sentence)}>{card.word}</button>)}</div>
-          <footer className="duel-actions"><button onClick={change}>{L.change}</button><button className="primary" onClick={start}>{L.again} ↻</button></footer>
-        </>}
+        <div className="duel-prompt">
+          {beat&&last?<strong aria-live="polite">{last.winner?L.lose:L.win} <mark>{shown.word}</mark></strong>:
+            <button className="duel-word" onClick={listen} aria-label={L.review}>🔊 {[...q.word].map((c,i)=>i===q.index?<b key={i}>?</b>:c)}</button>}
+        </div>
+        <div className="duel-cards">{shown.cards.map(c=><button disabled={!!beat} key={c} onClick={()=>answer(c)}
+          className={!beat?'':c===shown.char?'right':c===last?.pick?'miss':'dim'}>{c}</button>)}</div>
       </div>
     </>}
   </section>

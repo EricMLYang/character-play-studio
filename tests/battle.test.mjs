@@ -2,30 +2,27 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { POSES } from '../src/play/poses.ts'
-import { fighter, signatures, BATTLE_LINES, prompts, resolveTurn, HP, deckFor } from '../shared/battle.mjs'
+import { fighter, signatures, BATTLE_LINES, prompts, duelResult, poseAt, deckFor } from '../shared/battle.mjs'
 import { recordEvent, acceptEvent } from '../shared/play-events.mjs'
 
 const known=new Set(JSON.parse(fs.readFileSync('data/characters.json')).characters.map(x=>x.char))
 const roster=Object.keys(POSES)
 const lines=new Set(BATTLE_LINES)
-const turn=(s,m)=>resolveTurn(s,m,'wind','wind')
-const start={hp:HP,rival:HP,turn:0,energy:0}
-
 test('英雄對戰：登記角色有可用圖、招式與配音；新來的只要站姿也可以上場',()=>{
   for(const id of roster){
     const hero=fighter(id,id,POSES[id])
     assert.ok(POSES[id].includes('idle'))
-    for(const pose of ['idle',hero.pose,hero.base,hero.win,hero.hit]){
+    for(const pose of ['idle',hero.pose,hero.ready,hero.charge,hero.base,hero.win,hero.hit,hero.land]){
       assert.ok(fs.existsSync('public/hero/'+id+'/'+pose+'.png'),id+'/'+pose)
     }
-    for(const move of hero.moves)assert.ok(lines.has(move),move)
+    assert.ok(lines.has(hero.move),hero.move)
     assert.equal(new Set(hero.questions.map(q=>q.word)).size,6)
     if(signatures[id])assert.equal(hero.pose,signatures[id][3])
   }
   for(const id of Object.keys(signatures))assert.ok(roster.includes(id))
   const future=fighter('future','新朋友',['idle'])
   assert.equal(future.pose,'idle')
-  assert.ok(lines.has(future.moves[2]))
+  assert.ok(lines.has(future.move))
   assert.deepEqual(future,fighter('future','新朋友',['idle']))
 })
 
@@ -46,29 +43,6 @@ test('每張題卡有一個答案和兩個不同的干擾字。例句、名稱�
   assert.ok(deckFor(hero,limited,{}).every(q=>!q.word.includes('火')&&!q.cards.includes('火')))
 })
 
-test('回合：不能偷放大招，防守能擋傷害，擊倒時不再反擊，能輸也能贏',()=>{
-  assert.equal(turn(start,2),null)
-  const first=turn(start,0)
-  assert.deepEqual(first,{hp:7,rival:7,healed:9,afterHit:7,turn:1,energy:1})
-  const guard=turn(first,1)
-  assert.deepEqual(guard,{hp:5,rival:6,healed:7,afterHit:6,turn:2,energy:2})
-  assert.equal(turn(guard,2).energy,0)
-  const run=moves=>moves.reduce(turn,start)
-  const win=run([0,1,2,0,0])
-  assert.equal(win.rival,0)
-  assert.equal(win.hp,2)
-  assert.equal(turn(win,0),null)
-  assert.equal(run([0,0,0,0]).hp,0)
-  assert.equal(resolveTurn(guard,2,'water','star').healed,6)
-  assert.equal(resolveTurn(guard,2,'star','leaf').rival,1)
-  assert.equal(resolveTurn({...guard,turn:3},2,'bolt','water').rival,4)
-  let states=[start]
-  for(let t=0;t<12;t++){
-    states=states.flatMap(s=>[0,1,2].map(m=>turn(s,m))).filter(s=>s?.hp&&s.rival)
-  }
-  assert.equal(states.length,0)
-})
-
 test('紀錄保留第一次選字，離線重送不重算；不接受不在選項內的字或同一位對手',()=>{
   const event={id:'duel-1234',at:new Date().toISOString(),hero:'comet',rival:'skyshot',word:'月光',char:'月',picked:'魚',move:0,result:'won'}
   const save=(p,e)=>recordEvent(p,'battle',e,c=>known.has(c))
@@ -87,21 +61,43 @@ test('紀錄保留第一次選字，離線重送不重算；不接受不在選�
   }
 })
 
-test('不同家族互相對戰都有贏法，持續防守也能分出勝負',()=>{
-  const families=new Set(roster.map(id=>fighter(id,id,POSES[id]).school))
-  for(const a of families)for(const b of families){
-    let states=[start],canWin=false
-    for(let t=0;t<30&&states.length;t++){
-      const unique=new Map()
-      for(const s of states)for(const move of [0,1,2]){
-        const n=resolveTurn(s,move,a,b)
-        if(!n)continue
-        if(!n.rival)canWin=true
-        if(n.hp&&n.rival)unique.set([n.hp,n.rival,n.energy].join(','),n)
-      }
-      states=[...unique.values()]
+test('一次選字即結算，答錯對手贏，錯誤結果和無效選項不收',()=>{
+  const hero=fighter('skyshot','星弓龍',POSES.skyshot)
+  for(const q of deckFor(hero,known,{})){
+    assert.equal(duelResult('skyshot','skyshot',q,q.char),null)
+    assert.equal(duelResult('skyshot','comet',q,'錯'),null)
+    for(const c of q.cards){
+      const event=duelResult('skyshot','comet',q,c)
+      const e={...event,id:'battle-123',at:new Date().toISOString()}
+      assert.equal(event.result,c===q.char?'won':'lost')
+      assert.equal(acceptEvent('battle',{...e,result:'playing'},()=>true),false)
+      assert.equal(acceptEvent('battle',{...e,result:c===q.char?'lost':'won'},()=>true),false)
+      const {progress}=recordEvent({watched:{}},'battle',e,c=>known.has(c))
+      assert.equal(progress.battle.games,1)
+      assert.equal(progress.battle.wins,Number(c===q.char))
+      assert.equal(progress.battle.words[q.word].picked,c)
     }
-    assert.ok(canWin,a+' 對 '+b)
-    assert.equal(states.length,0,a+' 對 '+b+' 有可能僵持不下')
+  }
+})
+
+test('招牌姿勢照順序上場，只有一張圖的新角色每個階段都有畫面',()=>{
+  const poses=['ready','charge','pose','win','hit','land']
+  const stages=id=>{
+    const actor=fighter(id,id,POSES[id]??['idle'])
+    return poses.map(key=>actor[key])
+  }
+  assert.deepEqual(stages('skyshot').slice(0,3),['nock','draw','release'])
+  assert.deepEqual(stages('comet').slice(0,3),['dash','stride','kick'])
+  assert.deepEqual(stages('future'),poses.map(()=>'idle'))
+})
+
+test('勝負兩邊每格都落在角色自己的姿勢表，受擊和落地不用階段名稱當檔名',()=>{
+  for(const id of roster){
+    const f=fighter(id,id,POSES[id])
+    for(const win of [true,false])for(const beat of [null,'ready','charge','pose','hit','land','win']){
+      assert.ok(POSES[id].includes(poseAt(f,win,beat)),id+' '+beat)
+    }
+    assert.equal(poseAt(f,false,'hit'),f.hit)
+    assert.equal(poseAt(f,false,'land'),f.land)
   }
 })

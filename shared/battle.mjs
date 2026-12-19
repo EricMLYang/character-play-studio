@@ -50,12 +50,12 @@ export const signatures = {
 
 // 每個詞固定一個空格（第一個字或第二個字），另外兩張卡是干擾字。語音唸完整詞。
 export const schools = {
-  star:['星光彈','星星盾','⭐',['星光1手木','月光0魚草','天空0火耳','太陽1手車','金星1足鳥','小星星2水馬']],
-  wind:['旋風球','雲朵盾','🌪️',['大風1米足','白雲1牛牙','飛鳥0石耳','快跑1花瓜','風車0嘴草','飛天1米牙']],
-  bolt:['閃電球','雷電盾','⚡',['打雷1花腳','閃電0草羊','電車0口羊','雷雨1耳魚','電光1日馬','電燈1羊耳']],
-  leaf:['飛葉球','大樹盾','🍃',['樹葉1腳牛','森林0牙米','小草1聞足','石頭1雨鳥','花生0雲耳','竹子0月雷']],
-  water:['泡泡球','冰山盾','💧',['河水0牙火','大海1書嘴','雨水1馬力','冰山0耳雲','雪人0米口','水球1鳥足']],
-  fire:['火焰球','火山盾','🔥',['火山0魚米','火車0口羊','火花1耳魚','紅花0門耳','火光1腳米','火球1耳手']],
+  star:['⭐',['星光1手木','月光0魚草','天空0火耳','太陽1手車','金星1足鳥','小星星2水馬']],
+  wind:['🌪️',['大風1米足','白雲1牛牙','飛鳥0石耳','快跑1花瓜','風車0嘴草','飛天1米牙']],
+  bolt:['⚡',['打雷1花腳','閃電0草羊','電車0口羊','雷雨1耳魚','電光1日馬','電燈1羊耳']],
+  leaf:['🍃',['樹葉1腳牛','森林0牙米','小草1聞足','石頭1雨鳥','花生0雲耳','竹子0月雷']],
+  water:['💧',['河水0牙火','大海1書嘴','雨水1馬力','冰山0耳雲','雪人0米口','水球1鳥足']],
+  fire:['🔥',['火山0魚米','火車0口羊','火花1耳魚','紅花0門耳','火光1腳米','火球1耳手']],
 }
 // 聽到詞也聽到它怎麼用。答對後，同一句話補上剛選的字。
 const examples={
@@ -66,61 +66,58 @@ const examples={
   河水:'河水跑得快。',大海:'大海有浪花。',雨水:'雨水滴在傘上。',冰山:'海上有冰山。',雪人:'一起堆雪人！',水球:'水球破了！',
   火山:'火山冒煙了！',火車:'火車過山洞。',火花:'火花飛上天。',紅花:'小蝶停在紅花上。',火光:'火光照亮山洞。',火球:'火球飛過來了！',
 }
-export const prompts=Object.values(schools).flatMap(([, , , entries])=>entries.map(entry=>{
+export const prompts=Object.values(schools).flatMap(([,entries])=>entries.map(entry=>{
   const [,word,index,other]=entry.match(/^(.+)([012])(..)$/u)
   return {word,index:+index,char:word[index],other,sentence:examples[word]}
 }))
 export const BATTLE={
   title:'英雄對戰', pickMe:'選你的英雄', choose:'選你的英雄，再選一位對手。', rival:'換你選對手！', go:'開始對戰', shuffle:'隨機配對',
-  ready:'選一招，再聽聲音，把詞補好！', warn:'大招來了！用盾擋住！', charged:'能量滿了，可以放大招！',
-  retry:'再聽一次，少了哪個字？', win:'你贏了！', lose:'這次對手贏了，再來一場！', again:'再戰一場', change:'換英雄',
-  next:'輪到你出招！', pick:'聽一聽，選出少的字！', locked:'出招兩次，就能放大招！', review:'聽聽看', cancel:'換招', home:'回首頁',
-  attack:'攻擊', guard:'防守', burst:'大招', you:'我方', foe:'對手', power:'強攻',pierce:'穿盾',heal:'回復', result:'本場詞卡',short:'字卡不夠，請先回首頁。', swap:'對調',
-  help:'先選一招，聽詞找字。選對才出招。盾能擋三點，出招兩次就能放大招！',
+  win:'你贏了！', lose:'對手贏了！', change:'換英雄', review:'再聽一次', replay:'重播上一場', home:'回首頁',
+  you:'我方', foe:'對手',short:'字卡不夠，請先回首頁。',swap:'對調',
+  hint:'聽詞選字。答對你出招，答錯對手出招！',
 }
 export const BATTLE_LINES=['彩虹流星',...Object.values(BATTLE),...Object.values(signatures).map(s=>s[1]),
-  ...Object.values(schools).flatMap(s=>s.slice(0,2)),...prompts.flatMap(q=>[q.word,q.sentence,q.char,...q.other])]
+  ...prompts.flatMap(q=>[q.word,q.sentence,q.char,...q.other])]
 
+// 可選的兩格前置動作。沒有專用設定時，依照姿勢包裡實際有的動作選圖。
+const lead={
+  skyshot:['nock','draw'],comet:['dash','stride'],boltking:['aim','power'],
+  boomfrog:['ready','jump'],ironturtle:['shell','peek'],hercules:['club','lift'],
+  cerberus:['guard','drool'],dragonking:['windup','leap'],hippo:['gape','cannonball'],
+  bigfoot:['tiptoe','sole'],shinobi:['sign','power'],thunder:['windup','frenzy'],
+  bunny:['ready','dash'],snowy:['inhale','chill'],climbgoat:['climb','charge'],
+}
 export function fighter(id,name,poses){
   const keys=Object.keys(schools)
   const fallback=keys[[...id].reduce((v,c)=>v+c.charCodeAt(0),0)%keys.length]
   const special=Object.hasOwn(signatures,id)?signatures[id]:null
-  const [school,ultimate,icon,pose]=special??[fallback,'彩虹流星',schools[fallback][2],'jump']
-  const [strike,guard,element,entries]=schools[school]
+  const [school,move,icon,pose]=special??[fallback,'彩虹流星',schools[fallback][0],'jump']
+  const [element,entries]=schools[school]
   const art=(...list)=>list.find(p=>poses.includes(p))??'idle'
-  return {id,name,school,icon,pose:art(pose,'throw','jump','happy'),base:art('show','idle'),hit:art('surprised','dizzy'),win:art('happy','show'),
-    moves:[strike,guard,ultimate],element,questions:entries.map(v=>prompts.find(q=>v.startsWith(q.word+q.index)))}
+  const [first,second]=lead[id]??[]
+  return {id,name,school,icon,move,element,base:art('show','idle'),
+    ready:art(first,'ready','think','angry','idle'),
+    charge:art(second,'dash','jump','reach','show','happy'),
+    pose:art(pose,'throw','jump','happy'),win:art('happy','show'),
+    hit:art('surprised','scared','dizzy'),land:art('dizzy','slip','oops','surprised'),
+    questions:entries.map(v=>prompts.find(q=>v.startsWith(q.word+q.index)))}
 }
 
-export const HP=9
-// 對手每三回合蓄力一次。防守也反彈一點，避免兩邊一直擋下去。
-export const enemyMove=turn=>[0,2,0,1,2,0][turn%6]
-// 我方和對手共用同一種大招規則，預告與實際扣血都讀這裡。
-export function skill(school,move){
-  if(move!==2)return {power:move===1?1:2,heal:0,pierce:0,tag:move===1?'guard':'attack'}
-  if(school==='star'||school==='fire')return {power:5,heal:0,pierce:0,tag:'power'}
-  if(school==='bolt'||school==='wind')return {power:4,heal:0,pierce:1,tag:'pierce'}
-  return {power:4,heal:1,pierce:0,tag:'heal'}
+// 一題只結算一次。重播只讀取這份結果，不會再寫進度。
+export function duelResult(hero,rival,q,picked){
+  if(hero===rival||!q.cards.includes(picked))return null
+  return {kind:'battle',hero,rival,word:q.word,char:q.char,picked,move:2,result:pickResult(q,picked),mode:'quick'}
 }
-export function resolveTurn(state,move,school,opponent){
-  if(state.hp<=0||state.rival<=0||![0,1,2].includes(move)||move===2&&state.energy<2)return null
-  const foe=enemyMove(state.turn)
-  const mine=skill(school,move),theirs=skill(opponent,foe)
-  const hit=(skill,block)=>Math.max(0,skill.power-(block===1?3-skill.pierce:0))
-  const afterHit=Math.max(0,state.rival-hit(mine,foe))
-  const healed=Math.min(HP,state.hp+mine.heal)
-  const hp=afterHit?Math.max(0,healed-hit(theirs,move)):healed
-  const rival=afterHit?Math.min(HP,afterHit+theirs.heal):0
-  return {hp,rival,afterHit,healed,energy:move===2?0:Math.min(2,state.energy+1),turn:state.turn+1}
-}
+const pickResult=(q,c)=>q.char===c?'won':'lost'
 export function validBattle(e){
   const q=prompts.find(p=>p.word===e.word&&p.char===e.char)
-  return !!q&&[q.char,...q.other].includes(e.picked)&&[0,1,2].includes(e.move)&&
+  // 舊版排隊中的回合沒有 mode，仍照原規則接收。
+  return !!q&&(e.mode===undefined||e.mode==='quick'&&e.move===2&&e.result===pickResult(q,e.picked))&&[q.char,...q.other].includes(e.picked)&&[0,1,2].includes(e.move)&&
     [e.hero,e.rival].every(id=>typeof id==='string'&&/^[a-z][a-z0-9_-]{0,63}$/.test(id))&&e.hero!==e.rival&&
     ['playing','won','lost'].includes(e.result)
 }
 
-// 先複習上次首答選錯的詞，再挑看過的字。同一局不重出，重新選招也不換題。
+// 先複習上次首答選錯的詞，再挑看過的字。每批不重出；換批或答錯重練時重新洗牌。
 export function deckFor(hero,known,watched,history,random=Math.random){
   const available=q=>[...q.word,...q.other].every(c=>known.has(c))
   const own=hero.questions.filter(available)
@@ -131,4 +128,12 @@ export function deckFor(hero,known,watched,history,random=Math.random){
     const cards=[q.char,...q.other].map(char=>({char,key:random()})).sort((a,b)=>a.key-b.key).map(o=>o.char)
     return {...q,rank,cards}
   }).sort((a,b)=>a.rank-b.rank)
+}
+
+// 動作階段不是圖片檔名。受擊時要讀角色自己的 surprised、dizzy 等姿勢。
+export function poseAt(hero,winning,beat){
+  if(!beat)return 'idle'
+  if(!winning)return beat==='hit'?hero.hit:beat==='land'||beat==='win'?hero.land:'idle'
+  if(beat==='hit')return hero.pose
+  return beat==='land'?hero.win:hero[beat]
 }

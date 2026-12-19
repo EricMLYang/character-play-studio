@@ -407,7 +407,7 @@ export function recordQuest(progress,e){
   return {...progress,quests:{...progress.quests,[q.id]:log}}
 }
 
-// 一次成功出招記一筆，picked 留第一次選的字。重選、聽提示不會多算練習次數。
+// 一場記一次，picked 是選的字。重播不計次，舊版的未完回合不算場數。
 export function recordBattle(progress,{word,char,picked,result,at}){
   const b=progress.battle??{games:0,wins:0,words:{}}
   const prev=b.words[word]??{tries:0,first:0}
