@@ -2504,6 +2504,69 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    // 小黑是跟著電光豹的影子。先看動作猜，再用雲遮太陽、開燈驗證。
+    id: 'blackpaw', reelCover: true, title: '電光豹和小黑', hero: 'comet', emoji: '⚡',
+    pages: [
+      { id: 'dawn', text: '早上，電光豹在太陽下跑。' },
+      { id: 'spot', text: '腳下黑黑的，是誰？' },
+      { id: 'name', text: '你也有一對耳！就叫你小黑！' },
+      { id: 'copy', ask: '我會＿，你會不會？', all: true, options: [
+        { char: '跳', emoji: '🦘', hint: '跳，足字旁！', text: '我跳多高，小黑就跳多高！' },
+        { char: '跑', emoji: '🏃', hint: '跑，足字旁！', text: '我跑，小黑也跑！他在我前面！' },
+      ] },
+      { id: 'race', text: '電光豹跑到山上，小黑也到了！' },
+      { id: 'plan', text: '電光豹想，我要偷偷跑走！' },
+      { id: 'hide', ask: '叫＿飛到太陽前面！', options: [
+        { char: '蝶', emoji: '🦋', hint: '蝶，虫字旁！', text: '蝶太小了！太陽的鼻子不見了！' },
+        { char: '雲', emoji: '☁️', hint: '雲，雨字頭！', text: '大雲來了，小黑不見了！', ok: true },
+      ] },
+      { id: 'alone', text: '跑，跑，跑，沒有人和他玩了。' },
+      { id: 'night', text: '天黑了。小黑，你回來好不好？' },
+      { id: 'find', ask: '小黑，＿光來了！', options: [
+        { char: '星', emoji: '⭐', hint: '星，上面日！', text: '星星一閃一閃，太小了！' },
+        { char: '燈', emoji: '💡', hint: '燈，火字旁！', text: '燈一開，小黑就從腳下跑回來了！', ok: true },
+      ] },
+      { id: 'switch', text: '燈在前，小黑就在後！' },
+      { id: 'double', text: '再開一個燈。多了一個小黑！' },
+      { id: 'friends', ask: '我們三個一起＿！', options: [
+        { char: '笑', emoji: '😂', hint: '笑，竹字頭！', text: '我一笑，三個嘴一起開！', ok: true },
+        { char: '睡', emoji: '💤', hint: '睡，目字旁！', text: '他一睡，小黑也不跑了。', ok: true },
+        { char: '飛', emoji: '💨', hint: '飛，整個字一起來！', text: '電光豹一跳，三個都飛上天！', ok: true },
+      ] },
+    ],
+  },
+  {
+    id: 'fastbun', reelCover: true, title: '包子快跑', hero: 'comet', emoji: '🥟',
+    pages: [
+      { id: 'morning', text: '小兔一早就叫，肚子好餓！' },
+      { id: 'serve', text: '電光豹說，熱包子來了！' },
+      { id: 'brake', text: '腳不跑了，包子在跑！' },
+      { id: 'reach', ask: '快用＿接包子！', all: true, options: [
+        { char: '手', emoji: '✋', hint: '手，整個字一起來！', text: '手一接，好熱！包子跳上天！' },
+        { char: '腳', emoji: '👟', hint: '腳，左邊月！', text: '腳一接，包子變足球了！' },
+      ] },
+      { id: 'river', text: '包子飛到河上！' },
+      { id: 'drop', text: '不好！小兔要吃包子，不要喝湯！' },
+      { id: 'save', ask: '快把＿丟到包子下面！', options: [
+        { char: '石', emoji: '🪨', hint: '石，下面口！', text: '石頭一下水，電光豹洗了臉！' },
+        { char: '葉', emoji: '🍃', hint: '葉，草字頭！', text: '葉子在水上，包子坐上去了！', ok: true },
+      ] },
+      { id: 'boat', text: '包子在水上，電光豹在草上跑。' },
+      { id: 'bank', text: '小兔在前面！用風推葉子！' },
+      { id: 'pace', ask: '電光豹說，我要＿跑！', options: [
+        { char: '快', emoji: '⚡', hint: '快，豎心旁！', text: '跑太快，大風把葉子推回來了！' },
+        { char: '慢', emoji: '🐢', hint: '慢，豎心旁！', text: '慢慢跑，葉子也慢慢到家了。', ok: true },
+      ] },
+      { id: 'finish', text: '包子到了！電光豹在後面！' },
+      { id: 'missing', text: '小兔一看，葉子上什麼都沒有！' },
+      { id: 'snack', ask: '包子在電光豹的＿上！', options: [
+        { char: '頭', emoji: '🎩', hint: '頭，左邊豆！', text: '他一跳，包子就到小兔嘴裡了！', ok: true },
+        { char: '鼻', emoji: '🤧', hint: '鼻，上面自！', text: '鼻子一噴！包子飛到小兔嘴裡！', ok: true },
+        { char: '嘴', emoji: '😋', hint: '嘴，口字旁！', text: '一人一口，包子不見了！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)

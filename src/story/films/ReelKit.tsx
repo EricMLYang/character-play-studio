@@ -15,6 +15,12 @@ export type Shot={page:string;c:string;t:number;pulse:number;hits:number}
 export function At({x,y,s=1,r=0,w=1,h=1,children}:{x:number;y:number;s?:number;r?:number;w?:number;h?:number;children:ReactNode}){
   return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s*w} ${s*h})`}>{children}</g>
 }
+export function Art({name,x,y,size,r=0,flip=false}:{name:string;x:number;y:number;size:number;r?:number;flip?:boolean}){
+  const href=name.includes('/')?'/hero/'+name+'.png':'/emoji3d/'+name.codePointAt(0)!.toString(16)+'.png'
+  return <At x={x} y={y} r={r} w={flip?-1:1}>
+    <image href={href} x={-size/2} y={-size/2} width={size} height={size}/>
+  </At>
+}
 export function Icon({x,y,s,r=0,children}:{x:number;y:number;s:number;r?:number;children:string}){
   return <At x={x} y={y} r={r}><text textAnchor="middle" y={s*.33} fontSize={s}>{children}</text></At>
 }

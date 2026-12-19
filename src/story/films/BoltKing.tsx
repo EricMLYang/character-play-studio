@@ -1,5 +1,5 @@
 import {useId} from 'react'
-import {At,Pop,seq,sin,cos,PI,abs,timing,ink,type Shot} from './ReelKit'
+import {Art,At,Pop,seq,sin,cos,PI,abs,timing,ink,type Shot} from './ReelKit'
 
 type Point=[number,number]
 const mix=(a:number,b:number,u:number)=>a+(b-a)*u
@@ -12,12 +12,6 @@ export function boltSpot(book:string,c:string):Point{
 }
 export const boltPieces:Record<string,number[][]|'whole'>={
   兔:'whole',星:[[0,1,2,3]],米:'whole',傘:[[0,1]],頭:[[0,1,2,3,4,5,6]],火:'whole',大:'whole',小:'whole',
-}
-function Art({name,x,y,size,r=0,flip=false}:{name:string;x:number;y:number;size:number;r?:number;flip?:boolean}){
-  const href=name.includes('/')?'/hero/'+name+'.png':'/emoji3d/'+name.codePointAt(0)!.toString(16)+'.png'
-  return <At x={x} y={y} r={r} w={flip?-1:1}>
-    <image href={href} x={-size/2} y={-size/2} width={size} height={size}/>
-  </At>
 }
 function Yard({t,party=false}:{t:number;party?:boolean}){
   const id=useId()
