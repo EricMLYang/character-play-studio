@@ -70,6 +70,7 @@ export type StoryAnswer = {
 }
 
 export type Progress = {
+  battle?: { games:number; wins:number; words:Record<string,{ tries:number; first:number; last:string; picked:string }> }
   /** 檔案格式版本，伺服器載入時自動升級（server/progress.mjs） */
   version?: number
   watched: Record<string, { count: number; first?: string; last: string }>

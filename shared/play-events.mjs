@@ -1,8 +1,9 @@
+import { validBattle } from './battle.mjs'
 import { validQuest } from './adventures.mjs'
 import { THEMES, joinWord } from './factory.mjs'
 import { GAGS } from './gags.mjs'
 import { PART_CHARS } from './part-tales.mjs'
-import { recordQuest, recordFactory, recordGag, seePartScene, taiwanDay, completeWatch, addTrace, discover, fuseWord, validStrokes, saveWord, validWord, recall, validPuzzle, solvePuzzle, validRadical, findFamily, validBook, readBook, readStory, recordStoryRecall, spellName } from './domain.mjs'
+import { recordBattle, recordQuest, recordFactory, recordGag, seePartScene, taiwanDay, completeWatch, addTrace, discover, fuseWord, validStrokes, saveWord, validWord, recall, validPuzzle, solvePuzzle, validRadical, findFamily, validBook, readBook, readStory, recordStoryRecall, spellName } from './domain.mjs'
 import { choiceChars, storyById, validStory } from './stories.mjs'
 import { validName } from './names.mjs'
 import { COMBOS } from './spells.mjs'
@@ -18,6 +19,7 @@ import { COMBOS } from './spells.mjs'
  * - apply：(progress, event) → 新的 progress，不能改到傳進來的物件
  */
 export const PLAY_EVENTS = {
+  battle: {error:'對戰紀錄不正確', valid:validBattle, chars:e=>[...e.word,e.picked], apply:recordBattle},
   quest: {error:'冒險紀錄不正確', chars:()=>[], valid:validQuest, apply:recordQuest},
   townVisit: {error:'小鎮紀錄不正確', chars:()=>[], valid:e=>e.char==='town',
     apply:(p,e)=>p.townLast && Date.parse(p.townLast)>=Date.parse(e.at)?p:{...p,townLast:e.at}},

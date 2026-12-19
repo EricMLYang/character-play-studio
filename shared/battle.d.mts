@@ -1,0 +1,10 @@
+export type Question={word:string;sentence:string;index:number;char:string;other:string}
+export type Fighter={id:string;name:string;school:string;icon:string;pose:string;base:string;hit:string;win:string;moves:string[];element:string;questions:Question[]}
+export type Score={hp:number;rival:number;energy:number;turn:number}
+export const HP:number
+export const BATTLE:Record<string,string>
+export function skill(school:string,move:number):{power:number;heal:number;pierce:number;tag:string}
+export function fighter(id:string,name:string,poses:string[]):Fighter
+export function enemyMove(turn:number):number
+export function resolveTurn(state:Score,move:number,school:string,opponent:string):(Score&{afterHit:number;healed:number})|null
+export function deckFor(hero:Fighter,known:Set<string>,watched:Record<string,unknown>,history?:Record<string,{picked:string}>):(Question&{cards:string[]})[]

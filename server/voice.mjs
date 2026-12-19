@@ -1,3 +1,4 @@
+import { BATTLE_LINES } from '../shared/battle.mjs'
 import { QUEST_LINES } from '../shared/adventures.mjs'
 import { FACTORY_LINES } from '../shared/factory.mjs'
 import { GAG_LINES } from '../shared/gags.mjs'
@@ -32,6 +33,12 @@ const enabled = () => process.platform === 'darwin' && process.env.CPS_VOICE !==
 const INDEX = () => path.join(VOICE, 'index.json')
 const CLIPS = path.join(ROOT, 'src/anim/clips')
 const PARALLEL = 4
+
+// 與對戰選單一樣，直接讀取新登記角色的名稱。
+function battleNames(){
+  const dir=path.join(ROOT,'src/anim/heroes')
+  return fs.readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8')).name).filter(Boolean)
+}
 
 /** 音檔檔名：聲音＋句子的雜湊。換聲音就是另一組檔，舊的會在整批同步時清掉。 */
 export const voiceFile = (text) => createHash('sha1').update(`${VOICE_NAME}\n${text}`).digest('hex').slice(0, 16) + '.m4a'
@@ -103,7 +110,7 @@ export function syncVoice({ texts, onProgress } = {}) {
     fs.mkdirSync(VOICE, { recursive: true })
     const full = !texts
     const wanted = full ? voiceTexts(loadCharacters(), [
-      ...clipSayTexts(), ...Object.values(FIXED_LINES), ...PART_LINES, ...GAG_LINES, ...FACTORY_LINES, ...QUEST_LINES, ...PARTNER_SERVES, ...radicalLines(), ...bookLines(), ...soundLines(),
+      ...clipSayTexts(), ...BATTLE_LINES, ...battleNames(), ...Object.values(FIXED_LINES), ...PART_LINES, ...GAG_LINES, ...FACTORY_LINES, ...QUEST_LINES, ...PARTNER_SERVES, ...radicalLines(), ...bookLines(), ...soundLines(),
       ...spellLines(), ...storyLines(), ...nameLines(), ...zhuyinLines(), ...breakfastLines(),
       ...Object.values(SUN_SPELL_LINES), ...Object.values(TOWN_ACTIVITY_LINES),
     ]) : [...new Set(texts.filter(Boolean))]

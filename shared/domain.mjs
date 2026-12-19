@@ -406,3 +406,12 @@ export function recordQuest(progress,e){
   if(!log.last || Date.parse(log.last)<Date.parse(e.at))log.last=e.at
   return {...progress,quests:{...progress.quests,[q.id]:log}}
 }
+
+// 一次成功出招記一筆，picked 留第一次選的字。重選、聽提示不會多算練習次數。
+export function recordBattle(progress,{word,char,picked,result,at}){
+  const b=progress.battle??{games:0,wins:0,words:{}}
+  const prev=b.words[word]??{tries:0,first:0}
+  const recent=Date.parse(prev.last)>Date.parse(at)?{last:prev.last,picked:prev.picked}:{last:at,picked}
+  const entry={tries:prev.tries+1,first:prev.first+Number(char===picked),...recent}
+  return {...progress,battle:{games:b.games+Number(result!=='playing'),wins:b.wins+Number(result==='won'),words:{...b.words,[word]:entry}}}
+}

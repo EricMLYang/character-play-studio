@@ -2,6 +2,7 @@ import type { QuestAction, QuestSource } from './adventures.mjs'
 import type { Progress, StoryAnswer } from '../src/types'
 
 export type PlayEvent =
+  | {kind:'battle';char:string;word:string;picked:string;hero:string;rival:string;move:number;result:'playing'|'won'|'lost';id:string;at:string}
   | {kind:'quest';char:string;action:QuestAction;source?:QuestSource;index?:number;id:string;at:string}
   | {kind:'townVisit';char:'town';id:string;at:string}
   | { kind:'factory'; char:string; mode:'free'|'pen'|'mission'|'retry'; target?:string; id:string; at:string }

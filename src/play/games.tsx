@@ -1,3 +1,4 @@
+import Battle from './Battle'
 import Adventure from './adventure/Adventure'
 import GagLab from './GagLab'
 import type { ReactNode } from 'react'
@@ -130,6 +131,11 @@ export const GAMES: Game[] = [
       <Names library={ctx.library} progress={ctx.progress} onBack={ctx.back}
         onDone={(id) => ctx.record({ kind: 'name', char: id, done: true })} />
     ),
+  },
+  {
+    id: 'battle', icon: '⚔️', title: '英雄對戰', fresh: true,
+    subtitle: p => p.battle?.games ? `完成 ${p.battle.games} 場，練過 ${Object.keys(p.battle.words).length} 個詞` : '選兩位英雄，聽詞出招！',
+    render: ctx => <Battle {...ctx}/>,
   },
   {
     id: 'feed', icon: '🍽️', title: '餵大怪獸',

@@ -16,7 +16,7 @@ function gameIds() {
 }
 
 test('遊戲架的順序：他最常玩的在前面（爸爸 2026-11-24 排的）', () => {
-  assert.deepEqual(gameIds(), ['story', 'gag', 'puzzle', 'spell', 'names', 'feed', 'town', 'train', 'book', 'roots'])
+  assert.deepEqual(gameIds(), ['story', 'gag', 'puzzle', 'spell', 'names', 'battle', 'feed', 'town', 'train', 'book', 'roots'])
 })
 
 test('遊戲架每一格都有自己的底色（.place-<id>）：沒有的話那一格是白的，跟旁邊分不出是哪一種', () => {
