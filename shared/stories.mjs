@@ -2567,6 +2567,68 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    id: 'shystar', reelCover: true, title: '小星星怕高', hero: 'skyshot', emoji: '⭐',
+    pages: [
+      { id: 'hoops', text: '天黑了。天上開了三個金門！' },
+      { id: 'aim', text: '星弓龍拉開弓。一，二，三！' },
+      { id: 'count', text: '一，二。三？少了一個星星！' },
+      { id: 'seek', ask: '看看星弓龍的＿！', all: true, options: [
+        { char: '腳', emoji: '👟', hint: '腳，左邊月！', text: '腳下一閃！小星星跑了！' },
+        { char: '頭', emoji: '🎩', hint: '頭，左邊豆！', text: '頭上一閃！小星星跳下來了！' },
+      ] },
+      { id: 'shy', text: '小星星說，天太高，我怕！' },
+      { id: 'step', text: '星弓龍說，飛到我的膝頭就好。' },
+      { id: 'ride', ask: '小星星坐上＿。', options: [
+        { char: '石', emoji: '🪨', hint: '石，下面口！', text: '石頭不會飛。小草不見了！' },
+        { char: '雲', emoji: '☁️', hint: '雲，雨字頭！', text: '小雲飛到他的膝頭！', ok: true },
+      ] },
+      { id: 'look', text: '再高！再高！我看見你的鼻子了！' },
+      { id: 'stuck', text: '小雲不走了。上面好黑！' },
+      { id: 'guide', ask: '小星星要＿！', options: [
+        { char: '傘', emoji: '☂️', hint: '傘，上面人！', text: '傘一開，星星都看不見了！' },
+        { char: '燈', emoji: '💡', hint: '燈，火字旁！', text: '燈光在前，小雲在後！', ok: true },
+      ] },
+      { id: 'home', text: '三個星星手拉手，一起閃！' },
+      { id: 'call', text: '小星星叫，星弓龍也上來玩！' },
+      { id: 'visit', ask: '星弓龍說，我要＿！', options: [
+        { char: '跳', emoji: '🦘', hint: '跳，足字旁！', text: '他一跳，三個星星一起接！', ok: true },
+        { char: '飛', emoji: '💨', hint: '飛，整個字一起來！', text: '飛太高了！星星在他腳下！', ok: true },
+        { char: '睡', emoji: '💤', hint: '睡，目字旁！', text: '他在草上睡，三個星星下來了。', ok: true },
+      ] },
+    ],
+  },
+  {
+    id: 'fishball', reelCover: true, title: '誰在拉我的球', hero: 'skyshot', emoji: '🐟',
+    pages: [
+      { id: 'bounce', text: '小兔的紅球跳到河裡了！' },
+      { id: 'thread', text: '星弓龍的弓上有個小紅手。' },
+      { id: 'stick', text: '小紅手，飛過去接球！' },
+      { id: 'tug', ask: '用＿拉拉看！', all: true, options: [
+        { char: '手', emoji: '✋', hint: '手，整個字一起來！', text: '手一拉，球也拉他！' },
+        { char: '腿', emoji: '🦵', hint: '腿，左邊月！', text: '腿一拉，他用一隻腳跳了三下！' },
+      ] },
+      { id: 'who', text: '水下有一對大眼在看他！' },
+      { id: 'catch', text: '大魚不開口，球回不來！' },
+      { id: 'trade', ask: '給大魚吃＿！', options: [
+        { char: '冰', emoji: '🧊', hint: '冰，左邊兩點！', text: '好冷！大魚和球一起跳！' },
+        { char: '蝦', emoji: '🦐', hint: '蝦，虫字旁！', text: '大魚一開口，紅球回來了！', ok: true },
+      ] },
+      { id: 'cry', text: '大魚不吃蝦。大魚哭了。' },
+      { id: 'guess', text: '小兔說，你也想玩球？' },
+      { id: 'pass', ask: '把球丟到大魚的＿上！', options: [
+        { char: '嘴', emoji: '😋', hint: '嘴，口字旁！', text: '球也不見了！大魚，開口！' },
+        { char: '頭', emoji: '🐟', hint: '頭，左邊豆！', text: '大魚用頭把球打回去！', ok: true },
+      ] },
+      { id: 'net', text: '弓也會打球！一下就打上天！' },
+      { id: 'where', text: '小兔叫，球要下來了！' },
+      { id: 'return', ask: '小兔用什麼接？用＿！', options: [
+        { char: '鼻', emoji: '🤧', hint: '鼻，上面自！', text: '小兔有個大紅鼻子了！', ok: true },
+        { char: '耳', emoji: '🐰', hint: '耳，整個字一起來！', text: '大耳一開，紅球花開了！', ok: true },
+        { char: '腳', emoji: '👟', hint: '腳，左邊月！', text: '小腳一跳，球飛回去！再來！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)

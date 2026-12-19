@@ -7,9 +7,9 @@ import {createServer} from 'vite'
 import {storyById, storyLines, beatsOf, isChoice, beatOf, stickersOf} from '../shared/stories.mjs'
 import {loadStoryScenes} from '../scripts/story-check.mjs'
 
-const books=['bunthief','eggsong','noserun','lionhair','goateat','sunawake','threebelly','threegate','skypig','tinyspark','blackpaw','fastbun'].map(storyById)
+const books=['bunthief','eggsong','noserun','lionhair','goateat','sunawake','threebelly','threegate','skypig','tinyspark','blackpaw','fastbun','shystar','fishball'].map(storyById)
 
-test('十二本新故事各有四次選字、九張貼紙、三個可更換的結局',async()=>{
+test('十四本新故事各有四次選字、九張貼紙、三個可更換的結局',async()=>{
   const lines=new Set(storyLines())
   for(const book of books){
     const scenes=await loadStoryScenes(book.id)
@@ -32,7 +32,7 @@ test('十二本新故事各有四次選字、九張貼紙、三個可更換的�
   }
 })
 
-test('全部 216 段可獨立畫出開頭、連點反應、選字結果及收尾',async()=>{
+test('全部 252 段可獨立畫出開頭、連點反應、選字結果及收尾',async()=>{
   const vite=await createServer({configFile:false,server:{middlewareMode:true,ws:false,hmr:false,watch:null},
     esbuild:{jsx:'automatic'},optimizeDeps:{noDiscovery:true}})
   try{
@@ -48,6 +48,9 @@ test('全部 216 段可獨立畫出開頭、連點反應、選字結果及收尾
           const render=extra=>renderToStaticMarkup(createElement(ReelFrame,{book:book.id,beat,time,...extra}))
           const svg=render({})
           assert.doesNotMatch(svg,/NaN|Infinity|undefined/,book.id+'/'+beat)
+          for(const [,src] of svg.matchAll(/<image [^>]*href="(\/(?:hero|emoji3d)\/[^"]+\.png)"/g)){
+            assert.ok(fs.existsSync('public'+src),book.id+'/'+beat+' 找不到 '+src)
+          }
           assert.ok(svg.includes('data-beat="'+beat+'"'))
           if(time===2.2)assert.notEqual(svg,render({age:.38,hits:3}))
         }

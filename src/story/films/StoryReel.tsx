@@ -12,11 +12,12 @@ import {SunAwake} from './SunAwake'
 import {ThreeBelly} from './ThreeBelly'
 import {ThreeGate} from './ThreeGate'
 import {SkyPig,TinySpark,boltPieces,boltSpot} from './BoltKing'
+import {ShyStar,FishBall,skyPieces,skySpot} from './Skyshot'
 import {BlackPaw,FastBun,cometPieces,cometSpots} from './Comet'
 import {timing} from './ReelKit'
 
-const films={noserun:NoseRun,eggsong:EggSong,bunthief:BunThief,lionhair:LionHair,goateat:GoatEat,sunawake:SunAwake,threebelly:ThreeBelly,threegate:ThreeGate,skypig:SkyPig,tinyspark:TinySpark,blackpaw:BlackPaw,fastbun:FastBun}
-const names={noserun:'小豬',eggsong:'雷蛙',bunthief:'小老鼠',lionhair:'獅子',goateat:'山羊',sunawake:'太陽',threebelly:'三頭犬',threegate:'三頭犬',skypig:'雷弓王',tinyspark:'雷弓王',blackpaw:'電光豹',fastbun:'電光豹'}
+const films={noserun:NoseRun,eggsong:EggSong,bunthief:BunThief,lionhair:LionHair,goateat:GoatEat,sunawake:SunAwake,threebelly:ThreeBelly,threegate:ThreeGate,skypig:SkyPig,tinyspark:TinySpark,blackpaw:BlackPaw,fastbun:FastBun,shystar:ShyStar,fishball:FishBall}
+const names={noserun:'小豬',eggsong:'雷蛙',bunthief:'小老鼠',lionhair:'獅子',goateat:'山羊',sunawake:'太陽',threebelly:'三頭犬',threegate:'三頭犬',skypig:'雷弓王',tinyspark:'雷弓王',blackpaw:'電光豹',fastbun:'電光豹',shystar:'星弓龍',fishball:'星弓龍'}
 type Frame={book:keyof typeof films;beat:string;time:number}
 // 筆畫順序取自 public/strokes。提示和部首不同時，依實際說出的部件取筆畫。
 const pieces:Record<string,number[][]|'whole'>={
@@ -51,7 +52,7 @@ const gateSpots:Record<string,[number,number]>={燕:[230,80],豹:[505,330],黑:[
 // 《門後有寶》自己的拆法：豹的部首是小孩不認得的豸、馬沒有部首資料，整個字一起飛；黑說的是「下面四點」；甜說的是「左邊舌」
 const gatePieces:Record<string,number[][]|'whole'>={豹:'whole',馬:'whole',黑:[[8,9,10,11]],甜:[[0,1,2,3,4,5]]}
 // 山羊、三頭犬吃掉道具，電光豹跑離落點：部件碰到以後不多停，2.05～2.2 秒把卡片的時間往前撥，部件直接飛回字裡
-const cardTime=(book:string,t:number)=>book==='goateat'||book==='threebelly'||book==='blackpaw'||book==='fastbun'?t*.78+1.07*Math.max(0,Math.min(1,(t-2.05)/.15)):t*.78
+const cardTime=(book:string,t:number)=>book==='goateat'||book==='threebelly'||book==='blackpaw'||book==='fastbun'||book==='shystar'||book==='fishball'?t*.78+1.07*Math.max(0,Math.min(1,(t-2.05)/.15)):t*.78
 function Word({c,t,book}:{c:string;t:number;book:string}){
   const [data,set]=useState<StrokeData>()
   useEffect(()=>{
@@ -61,8 +62,9 @@ function Word({c,t,book}:{c:string;t:number;book:string}){
   },[c])
   const comet=book==='blackpaw'||book==='fastbun'
   const bolt=book==='skypig'||book==='tinyspark'
-  const groups=comet?cometPieces[c]:bolt?boltPieces[c]:book==='goateat'&&goatPieces[c]?goatPieces[c]:book==='sunawake'&&sunPieces[c]?sunPieces[c]:book==='threebelly'&&bellyPieces[c]?bellyPieces[c]:book==='threegate'&&gatePieces[c]?gatePieces[c]:pieces[c]
-  const [x,y]=comet?cometSpots[c]:bolt?boltSpot(book,c):book==='lionhair'?lionSpots[c]??[431,194]:book==='sunawake'?sunSpots[c]??[431,194]:book==='threebelly'?bellySpots[c]??[431,194]:book==='threegate'?gateSpots[c]??[431,194]:'跑跳腳'.includes(c)?[415,346]:'花菜葉笑雲雪星'.includes(c)?[453,110]:[431,194]
+  const sky=book==='shystar'||book==='fishball'
+  const groups=sky?skyPieces[c]:comet?cometPieces[c]:bolt?boltPieces[c]:book==='goateat'&&goatPieces[c]?goatPieces[c]:book==='sunawake'&&sunPieces[c]?sunPieces[c]:book==='threebelly'&&bellyPieces[c]?bellyPieces[c]:book==='threegate'&&gatePieces[c]?gatePieces[c]:pieces[c]
+  const [x,y]=sky?skySpot(book,c):comet?cometSpots[c]:bolt?boltSpot(book,c):book==='lionhair'?lionSpots[c]??[431,194]:book==='sunawake'?sunSpots[c]??[431,194]:book==='threebelly'?bellySpots[c]??[431,194]:book==='threegate'?gateSpots[c]??[431,194]:'跑跳腳'.includes(c)?[415,346]:'花菜葉笑雲雪星'.includes(c)?[453,110]:[431,194]
   const spots=book==='goateat'?goatSpots[c]:undefined
   const targets:[number,number][]=spots?spots.map(([sx,sy])=>[sx/.61,(sy+24)/.61]):c==='雨'?[[548,214],[597,320],[696,232],[755,331]]:[[x/.61,(y+24)/.61]]
   return <g transform="translate(0 -24) scale(.61)" opacity={1-timing(t).ease(5,.65)}>
@@ -89,7 +91,7 @@ export default function StoryReel(props:Frame){
     if(age<.22 && age>=0)return
     const hits=tap.hits+1
     set({at:props.time,hits})
-    if(hits%3===0)({noserun:achoo,eggsong:toot,bunthief:crack,lionhair:rumble,goateat:burp,sunawake:achoo,threebelly:toot,threegate:achoo,skypig:rumble,tinyspark:clink,blackpaw:boing,fastbun:burp})[props.book]()
+    if(hits%3===0)({noserun:achoo,eggsong:toot,bunthief:crack,lionhair:rumble,goateat:burp,sunawake:achoo,threebelly:toot,threegate:achoo,skypig:rumble,tinyspark:clink,blackpaw:boing,fastbun:burp,shystar:clink,fishball:boing})[props.book]()
     else if(hits%2)boing()
     else clink()
   }
