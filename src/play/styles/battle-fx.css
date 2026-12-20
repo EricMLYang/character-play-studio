@@ -7,7 +7,7 @@
  *
  *   舞台反應     每一招都有：蓄力聚光、命中震動與受擊閃爍、收尾歡呼與獎盃、比分跳一下、題目區亮出答案
  *   外框與家族   .duel-fx、.school-<家族> 的光色、家族的軌跡、家族的命中（星芒、落雷、水柱、爆炸、旋渦、葉片旋轉）
- *   共用零件     飛行物 .duel-shot 與殘影、命中點 .duel-impact（衝擊波、閃光、元素火花）
+ *   共用零件     招式 icon 的亮邊 .duel-icon、塵土 .duel-dust、飛行物 .duel-shot 與殘影、命中點 .duel-impact（衝擊波、閃光、元素火花）
  *   各特效       一種一段，都掛在 .fx-<名稱> 底下（shot 沒有自己的樣式）
  */
 
@@ -27,7 +27,7 @@
 .striker .duel-base::after { animation: duel-gather calc((var(--t-pose) - var(--t-charge)) / 2) var(--t-charge) 2 both; }
 @keyframes duel-charge { 35% { opacity: .95 } 60% { opacity: .55 } }
 @keyframes duel-gather { from { transform: scale(1.7); opacity: 0 } 60% { opacity: 1 } to { transform: scale(1); opacity: 0 } }
-/* 命中：舞台（背景、角色、特效）震一下，挨打的一方閃兩下 */
+/* 命中：舞台（背景、角色、特效）震一下，挨打的一方閃兩下（最淡到一半，不會整個不見） */
 .acting .duel-world { animation: duel-shake .42s var(--t-hit); }
 .receiver .duel-actor img { animation: duel-blink .36s var(--t-hit) both; }
 @keyframes duel-shake {
@@ -36,21 +36,31 @@
   55% { transform: translate(-.7cqw, .4cqh) scale(1.02); }
   75% { transform: translate(.3cqw, 0) scale(1.01); }
 }
-@keyframes duel-blink { 20%, 60% { opacity: .25 } 40%, 80% { opacity: 1 } }
+@keyframes duel-blink { 20%, 60% { opacity: .5 } 40%, 80% { opacity: 1 } }
 /* 收尾：贏的一方腳下噴出元素、頭上彈出獎盃（fx/parts.tsx 的 Cheer），比分加上的那一位跳一下 */
 /* 註：掛著等的動畫（fill both）在開始前停在第一格，所以第一格一律縮到 0 或透明，不然會先冒出一個小點 */
 .duel-cheer { position: absolute; inset: 0; pointer-events: none; }
 .duel-cheer i { position: absolute; left: 50%; bottom: 10%; translate: -50% 0; rotate: calc((var(--k) - 2.5) * 24deg); transform-origin: 50% 100%; font-style: normal; line-height: 1; font-size: calc(var(--u) * 11);
   animation: duel-cheer .6s calc(var(--t-win) + var(--k) * 25ms) both; }
-.duel-cheer b { position: absolute; left: 50%; top: 20%; translate: -50% 0; line-height: 1; font-size: calc(var(--u) * 16); animation: duel-trophy .5s var(--t-win) both; }
+/* 獎盃在頭上：橫放時角色幾乎頂到舞台上緣，22% 剛好；直放時角色的圖被寬度限制、站得比較低（頭頂約在 92cqh − 41cqw），獎盃跟著放低 */
+.duel-cheer b { position: absolute; left: 50%; top: max(22%, calc(92cqh - 41cqw - var(--u) * 17)); translate: -50% 0; line-height: 1; font-size: calc(var(--u) * 16); animation: duel-trophy .5s var(--t-win) both; }
 .acting .duel-score .won { animation: duel-bump .5s var(--t-win) both; }
 @keyframes duel-cheer { from { transform: scale(0) } 20% { transform: translateY(-8cqh) scale(1.3); opacity: 1 } to { transform: translateY(-46cqh) scale(.9); opacity: 0 } }
-@keyframes duel-trophy { from { transform: scale(0) rotate(-40deg) } 60% { transform: scale(1.3) rotate(10deg) } to { transform: none } }
+@keyframes duel-trophy { from { transform: scale(0) rotate(-40deg) } 60% { transform: scale(1.15) rotate(10deg) } to { transform: none } }
 @keyframes duel-bump { 40% { transform: translateY(-25%) scale(1.8) } }
-/* 題目區：出招一開始整個詞亮出來，蓄力那一格答案彈進空格，命中那一格亮一下（答對答錯都一樣，他看到正確的字） */
-.duel-reveal b { position: relative; isolation: isolate; animation: duel-fill .4s var(--t-charge) both; }
-.duel-reveal b::after { content: ''; position: absolute; inset: -30%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, #fff3a6, #fff3a600); opacity: 0; animation: duel-shine .7s var(--t-hit) both; }
-@keyframes duel-fill { from { transform: scale(0) } 55% { transform: scale(1.35) } }
+/*
+ * 題目區：出招一開始整個詞放大，空格還是他剛剛看的「?」虛線框（Stage 的 <b><i>?</i><span>答案</span></b>）。
+ * 蓄力那一格 ? 讓位、答案從上面落進同一個框、框變成亮的實線，命中那一格再亮一下（答對答錯都一樣，他看到正確的字）
+ */
+.duel-reveal b { position: relative; isolation: isolate; }
+.duel-reveal b i { position: absolute; inset: 0; font-style: normal; animation: duel-gone .15s var(--t-charge) both; }
+.duel-reveal b span { display: block; animation: duel-drop .4s var(--t-charge) both; }
+.duel-reveal b::before, .duel-reveal b::after { content: ''; position: absolute; z-index: -1; }
+.duel-reveal b::before { inset: -2px; border: 2px solid; border-radius: inherit; background: #ffdf7224; animation: duel-lit .2s var(--t-charge) both; }
+.duel-reveal b::after { inset: -30%; border-radius: 50%; background: radial-gradient(closest-side, #fff3a6, #fff3a600); opacity: 0; animation: duel-shine .7s var(--t-hit) both; }
+@keyframes duel-gone { to { transform: scale(.4); opacity: 0 } }
+@keyframes duel-drop { from { transform: translateY(-80%) scale(1.5); opacity: 0 } 55% { transform: translateY(4%) scale(1.12); opacity: 1 } }
+@keyframes duel-lit { from { opacity: 0 } }
 @keyframes duel-shine { from { transform: scale(.4); opacity: 0 } 30% { opacity: 1 } to { transform: scale(1.15); opacity: .4 } }
 
 /* ---------- 外框與家族 ---------- */
@@ -88,13 +98,19 @@
 @keyframes duel-whirl { to { transform: rotate(220deg) } }
 
 /* ---------- 共用零件 ---------- */
-.duel-shot, .duel-impact { position: absolute; top: 60%; left: 25%; translate: -50% -50%; font-size: min(10cqw, 19cqh); line-height: 1; }
+/* 招式的 icon（飛行物、滾的球、掉下來的、腳印…）：描一圈家族光色的亮邊再暈開，🪨、🎩 這種深色的在夜空舞台上也分得出來 */
+.duel-icon { filter: drop-shadow(0 0 1.5px var(--glow)) drop-shadow(0 0 1.5px var(--glow)) drop-shadow(0 0 10px var(--glow)); }
+/* 塵土：滾地、衝刺、地震共用的一團灰，揚起來往後飄、散掉（大小、位置、時間各特效自己排） */
+.duel-dust { position: absolute; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #fffdf4 25%, #e9ddffd9 55%, #e9ddff00); }
+@keyframes duel-puff { from { transform: scale(.2); opacity: 0 } 25% { opacity: 1 } to { transform: translate(-3cqw, -5cqh) scale(1.7); opacity: 0 } }
+/* 飛行物約角色的四成高 */
+.duel-shot, .duel-impact { position: absolute; top: 60%; left: 25%; translate: -50% -50%; font-size: min(19cqw, 26cqh); line-height: 1; }
 .duel-shot span { display: block; }
 /* 飛行物：發招那一格出發，動畫的 70% 飛到對手（命中那一格），所以長度是 --fly / .7 */
-.duel-shot { animation: duel-flight calc(var(--fly) / .7) var(--t-pose) both; filter: drop-shadow(0 0 8px var(--glow)); }
-/* 殘影（fx/parts.tsx 的 Projectile）：同一條路晚一點點出發，越後面越淡 */
-.duel-ghost { filter: none; animation-delay: calc(var(--t-pose) + var(--k) * 45ms); }
-.duel-ghost span { opacity: calc(.6 - var(--k) * .2); }
+.duel-shot { animation: duel-flight calc(var(--fly) / .7) var(--t-pose) both; }
+/* 殘影（fx/parts.tsx 的 Projectile）：同一條路晚一點出發，越後面越小、越淡 */
+.duel-ghost { scale: calc(1 - var(--k) * .14); animation-delay: calc(var(--t-pose) + var(--k) * 70ms); }
+.duel-ghost span { opacity: calc(.9 - var(--k) * .25); }
 @keyframes duel-flight {
   0% { transform: scale(0); }
   34% { transform: translate(22cqw, var(--rise, 0px)); }
@@ -123,14 +139,15 @@
 }
 /* 不要動畫：全部停住，只留一個靜止的畫面（飛行物停在正中間、獎盃在頭上），軌跡、殘影、命中、歡呼的元素收掉 */
 @media (prefers-reduced-motion:reduce) {
-  .duel-fx *, .duel-world, .duel-side *, .duel-side *::before, .duel-side *::after, .duel-score span, .duel-reveal b, .duel-reveal b::after { animation: none !important; }
-  .duel-fx .duel-impact, .duel-fx .duel-trace, .duel-fx .duel-ghost, .duel-cheer i { display: none; }
+  .duel-fx *, .duel-world, .duel-side *, .duel-side *::before, .duel-side *::after, .duel-score span, .duel-reveal b *, .duel-reveal b::before, .duel-reveal b::after { animation: none !important; }
+  .duel-fx .duel-impact, .duel-fx .duel-trace, .duel-fx .duel-ghost, .duel-fx .duel-dust, .duel-cheer i, .duel-reveal b i { display: none; }
   .duel-fx .duel-shot { left: 50%; }
 }
 
-/* ---------- volley：一次三顆（火系的預設），飛行物再帶兩顆元素，一高一低 ---------- */
-.fx-volley .duel-shot.high { --rise: -15cqh; }
-.fx-volley .duel-shot.low { --rise: 14cqh; }
+/* ---------- volley：一次三顆（火系的預設），飛行物再帶兩顆小一點的元素，一高一低 ---------- */
+.fx-volley .duel-shot.high, .fx-volley .duel-shot.low { font-size: min(12cqw, 16cqh); }
+.fx-volley .duel-shot.high { --rise: -20cqh; }
+.fx-volley .duel-shot.low { --rise: 17cqh; }
 @media (prefers-reduced-motion:reduce) {
   .fx-volley .duel-shot.high, .fx-volley .duel-shot.low { display: none; }
 }
@@ -165,26 +182,28 @@
   animation: duel-ice calc(var(--step) * 5) calc(var(--t-pose) + var(--k) * var(--step)) both; }
 @keyframes duel-ice { from { transform: scaleY(0) } 20%, 53% { transform: scaleY(1); opacity: 1 } to { transform: scaleY(.35); opacity: 0 } }
 
-/* ---------- quake：地震。地上一路裂過去（命中那一刻裂到對手腳下），三個腳印在 1/3、2/3、命中那一刻依序踩下，揚起一圈塵土 ---------- */
-.fx-quake .quake-crack { position: absolute; left: 27%; width: 50%; top: 82%; height: 5%; overflow: visible; transform-origin: left;
+/* ---------- quake：地震。地上一路裂過去（命中那一刻裂到對手腳下），三個腳印在 1/3、2/3、命中那一刻依序踩下，每一腳揚起塵土、碎石往兩邊彈 ---------- */
+/* 裂縫：深色的縫，兩邊描一圈家族光色的亮邊 */
+.fx-quake .quake-crack { position: absolute; left: 27%; width: 50%; top: 82%; height: 6%; overflow: visible; transform-origin: left;
   animation: duel-crack calc(var(--fly) * 2) var(--t-pose) both; }
-.fx-quake .quake-crack path { fill: none; stroke: #2b1d4f; stroke-width: 7px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.fx-quake .quake-crack .halo { stroke: var(--glow); stroke-width: 16px; opacity: .8; }
-.fx-quake .quake-step { position: absolute; top: 82%; left: calc(25% + var(--k) * 16.67%); translate: -50% -60%; line-height: 1; font-size: min(9.5cqw, 18cqh); }
-/* 腳印在動畫的 30%（.15 秒）落地，所以提早 .15 秒開始 */
+.fx-quake .quake-crack path { fill: none; stroke: #241640; stroke-width: max(6px, calc(var(--u) * 2.4)); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.fx-quake .quake-crack .halo { stroke: var(--glow); stroke-width: max(15px, calc(var(--u) * 6)); }
+.fx-quake .quake-step { position: absolute; top: 82%; left: calc(25% + var(--k) * 16.67%); translate: -50% -60%; line-height: 1; font-size: min(13cqw, 24cqh); }
+/* 腳印在動畫的 30%（.15 秒）落地，所以提早 .15 秒開始；塵土和碎石在落地那一刻揚起（碎石的方向 --dx 在 Quake.tsx） */
 .fx-quake .quake-step span { display: block; animation: duel-stamp .5s calc(var(--t-pose) + var(--k) * var(--fly) / 3 - 150ms) both; }
-.fx-quake .quake-step i { position: absolute; left: 50%; top: 75%; width: 220%; height: 70%; translate: -50% -50%; border-radius: 50%; border: calc(var(--u) * 1.8) solid #fff5d6;
-  animation: duel-dust .55s calc(var(--t-pose) + var(--k) * var(--fly) / 3) both; }
+.fx-quake .duel-dust { left: 50%; top: 88%; width: 2.6em; height: 1.1em; animation: duel-puff .6s calc(var(--t-pose) + var(--k) * var(--fly) / 3) both; }
+.fx-quake .quake-step b { position: absolute; left: 50%; top: 85%; width: .3em; height: .24em; border-radius: 35%; background: #f4e7c6; box-shadow: 0 0 0 2px #3b2a5e;
+  animation: duel-debris .6s calc(var(--t-pose) + var(--k) * var(--fly) / 3) both; }
 @keyframes duel-crack { from { transform: scaleX(0) } 50% { transform: none } 80% { opacity: 1 } to { opacity: 0 } }
 @keyframes duel-stamp { from { transform: translateY(-120%) scale(1.6); opacity: 0 } 30% { transform: none; opacity: 1 } 40% { transform: scale(1.2, .8) } 55% { transform: none } 80% { opacity: 1 } to { opacity: 0 } }
-@keyframes duel-dust { from { transform: scale(0) } to { transform: scale(1.4); opacity: 0 } }
+@keyframes duel-debris { from { transform: scale(0) } 10% { transform: none } 45% { transform: translate(calc(var(--dx) * 1em), -1.5em) rotate(180deg) } to { transform: translate(calc(var(--dx) * 1.6em), -.1em) rotate(360deg); opacity: 0 } }
 @media (prefers-reduced-motion:reduce) {
-  .fx-quake .quake-step i { display: none; }
+  .fx-quake .quake-step b { display: none; }
 }
 
 /* ---------- rain：從天而降。五顆從舞台上面掉下來（落點在 Rain.tsx），第 k 顆在發招後 (k+1)/5 的 --fly 落地，最後一顆剛好命中；倒地那一格收掉 ---------- */
 .fx-rain { --fall: calc(var(--fly) * .6); }
-.fx-rain .rain-drop { position: absolute; translate: -50% -50%; line-height: 1; font-size: min(9.5cqw, 18cqh); filter: drop-shadow(0 0 6px var(--glow));
+.fx-rain .rain-drop { position: absolute; translate: -50% -50%; line-height: 1; font-size: min(11cqw, 21cqh);
   animation: duel-fall var(--fall) calc(var(--t-pose) + (var(--k) + 1) * var(--fly) / 5 - var(--fall)) ease-in both, duel-fade .25s var(--t-land) forwards; }
 @keyframes duel-fall { from { transform: translateY(-95cqh) rotate(-25deg) } to { transform: none } }
 @keyframes duel-fade { to { transform: scale(.6); opacity: 0 } }
@@ -196,7 +215,7 @@
 /* 光點沿著光束跑：第一顆就是光的最前端，後面兩顆跟著 */
 .fx-beam .beam-pulse { position: absolute; left: 34%; top: 58%; width: calc(var(--u) * 10); height: calc(var(--u) * 10); translate: -50% -50%; border-radius: 50%;
   background: #fff; box-shadow: 0 0 0 calc(var(--u) * 2) var(--glow); animation: duel-pulse var(--fly) calc(var(--t-pose) + var(--k) * var(--fly) / 3) linear both; }
-.fx-beam .beam-muzzle { position: absolute; left: 34%; top: 58%; translate: -50% -50%; line-height: 1; font-size: min(11cqw, 21cqh); filter: drop-shadow(0 0 8px var(--glow)); animation: duel-muzzle .95s var(--t-charge) both; }
+.fx-beam .beam-muzzle { position: absolute; left: 34%; top: 58%; translate: -50% -50%; line-height: 1; font-size: min(11cqw, 21cqh); animation: duel-muzzle .95s var(--t-charge) both; }
 @keyframes duel-beam { from { transform: scaleX(0) } 50% { transform: scaleX(1) } 62% { transform: scaleY(1.35) } 74% { transform: scaleY(.9) } 85% { transform: none; opacity: 1 } to { transform: scaleY(0); opacity: 0 } }
 @keyframes duel-pulse { from { opacity: 0 } 15%, 90% { opacity: 1 } to { transform: translateX(41cqw); opacity: 0 } }
 @keyframes duel-muzzle { from { transform: scale(0) } 18% { transform: scale(1.3) } 28%, 85% { transform: none; opacity: 1 } to { transform: scale(.6); opacity: 0 } }
@@ -204,44 +223,48 @@
   .fx-beam .beam-pulse { display: none; }
 }
 
-/* ---------- roll：滾地。icon 變大貼著地面滾過去，動畫的 80% 撞到對手腳下（命中那一格）再彈開；滾過 1/4、2/4、3/4 的地方揚起塵土 ---------- */
-/* 位置與塵土的時間 dash 也用 */
-.fx-roll .roll-ball, .fx-dash .roll-ball { position: absolute; left: 25%; top: 72%; translate: -50% -50%; line-height: 1; font-size: min(15cqw, 28cqh); filter: drop-shadow(0 0 8px var(--glow)); }
+/* ---------- roll：滾地。icon 變成大球（約角色一半高）貼著地面滾過去，動畫的 80% 撞到對手腳下（命中那一格）再彈開；滾過的地方揚起塵土 ---------- */
+/* 大小、塵土 dash 也用 */
+.fx-roll .roll-ball, .fx-dash .roll-ball { position: absolute; left: 25%; top: 71%; translate: -50% -50%; line-height: 1; font-size: min(24cqw, 34cqh); }
+.fx-roll .roll-ball span, .fx-dash .roll-ball span { display: block; }
 .fx-roll .roll-ball { animation: duel-roll calc(var(--fly) / .8) var(--t-pose) linear both; }
-.fx-roll .roll-dust { position: absolute; top: 82%; left: calc(25% + var(--k) * 12.5%); width: calc(var(--u) * 26); height: calc(var(--u) * 15); translate: -50% -50%; border-radius: 50%;
-  background: radial-gradient(closest-side, #fff, #f4e6ffcc 45%, #f4e6ff00); animation: duel-puff .5s calc(var(--t-pose) + var(--k) * var(--fly) / 4) both; }
+/* 塵土在 35%、45%、55%、65% 的地上，球滾過那裡的時候揚起來（第 k 團在 k/5 的 --fly） */
+.fx-roll .roll-dust, .fx-dash .roll-dust { top: 85%; left: calc(25% + var(--k) * 10%); width: calc(var(--u) * 34); height: calc(var(--u) * 17);
+  animation: duel-puff .55s calc(var(--t-pose) + var(--k) * var(--fly) / 5) both; }
 @keyframes duel-roll {
   from { transform: translate(0, 0) rotate(0) scale(.3); }
   12% { transform: translate(6cqw, 0) rotate(110deg) scale(1); }
   80% { transform: translate(50cqw, 0) rotate(720deg) scale(1); opacity: 1; }
   to { transform: translate(43cqw, -16cqh) rotate(820deg) scale(1); opacity: 0; }
 }
-@keyframes duel-puff { from { transform: scale(.2); opacity: 0 } 25% { opacity: 1 } to { transform: translate(-3cqw, -4cqh) scale(1.6); opacity: 0 } }
 @media (prefers-reduced-motion:reduce) {
-  .fx-roll .roll-ball, .fx-dash .roll-ball { left: 55%; }
-  .fx-roll .roll-dust { display: none; }
+  .fx-roll .roll-ball { left: 55%; }
 }
 
-/* ---------- dash：衝刺（借 roll 的元件）。不轉、車頭朝前（emoji 的車子朝左，翻過來），塵土換成三條速度線 ---------- */
-.fx-dash .roll-ball { animation: duel-dash calc(var(--fly) / .8) var(--t-pose) both; }
-.fx-dash .roll-ball span { display: block; transform: scaleX(-1); }
-.fx-dash .roll-dust { position: absolute; left: calc(18% + var(--k) * 10%); top: calc(62% + var(--k) * 5%); width: 20cqw; height: calc(var(--u) * 3); border-radius: 99px;
-  background: linear-gradient(90deg, transparent, var(--glow) 60%, #fff); transform-origin: right; animation: duel-streak .45s calc(var(--t-pose) + var(--k) * var(--fly) / 4) both; }
-@keyframes duel-dash { from { transform: translateX(-4cqw) scale(.4); opacity: 0 } 15% { transform: translateX(4cqw) scale(1); opacity: 1 } 80% { transform: translateX(50cqw) scale(1); opacity: 1 } 88% { transform: translateX(46cqw) rotate(-10deg) } to { transform: translateX(44cqw); opacity: 0 } }
-@keyframes duel-streak { from { transform: scaleX(0); opacity: 0 } 30% { transform: none; opacity: 1 } to { transform: translateX(4cqw) scaleX(.2); opacity: 0 } }
+/* ---------- dash：衝刺（借 roll 的元件）。不轉、車頭朝前（emoji 的車子朝左，翻過來），從出招的人身前出發，拖著速度線，地上一樣揚起塵土 ---------- */
+/* 從 42% 出發，動畫的 80% 衝到對手（命中那一格）再被彈回來一點 */
+.fx-dash .roll-ball { left: 42%; animation: duel-dash calc(var(--fly) / .8) var(--t-pose) both; }
+.fx-dash .roll-ball span { transform: scaleX(-1); }
+/* 速度線掛在車子上跟著跑、墊在車子後面：白的一組四條長的、家族光色的一組兩條短的，尾巴淡掉 */
+.fx-dash .roll-ball::before, .fx-dash .roll-ball::after { content: ''; position: absolute; z-index: -1; right: 72%; translate: 0 -50%; mask-image: linear-gradient(90deg, transparent, #000 70%); }
+.fx-dash .roll-ball::before { top: 48%; width: 1.9em; height: .62em; background: repeating-linear-gradient(transparent 0 9%, #fff 9% 17%, transparent 17% 25%); }
+.fx-dash .roll-ball::after { top: 56%; width: 1.3em; height: .5em; background: repeating-linear-gradient(transparent 0 20%, var(--glow) 20% 32%, transparent 32% 50%); }
+@keyframes duel-dash { from { transform: translateX(-4cqw) scale(.5); opacity: 0 } 12% { transform: translateX(0) scale(1); opacity: 1 } 80% { transform: translateX(33cqw); opacity: 1 } 88% { transform: translateX(29cqw) rotate(-10deg) } to { transform: translateX(27cqw); opacity: 0 } }
 @media (prefers-reduced-motion:reduce) {
-  .fx-dash .roll-dust { left: calc(28% + var(--k) * 6%); }
+  .fx-dash .roll-ball { left: 58%; }
 }
 
-/* ---------- sonic：音波。icon 在出招的人身前一震一震；四圈聲波每圈走 --trip，間隔 --gap 排好，讓最後一圈剛好在命中那一刻打到 ---------- */
-.fx-sonic { --trip: calc(var(--fly) * .45); --gap: calc((var(--fly) - var(--trip)) / 3); }
-.fx-sonic .sonic-source { position: absolute; left: 36%; top: 52%; translate: -50% -50%; line-height: 1; font-size: min(11cqw, 21cqh); filter: drop-shadow(0 0 8px var(--glow));
-  animation: duel-pop-in .3s var(--t-charge) both, duel-throb var(--gap) var(--t-pose) 4; }
-/* 聲波在動畫的 85% 打到對手 */
-.fx-sonic .sonic-ring { position: absolute; left: 38%; top: 58%; width: calc(var(--u) * 12); height: calc(var(--u) * 40); translate: -50% -50%; border-radius: 50%;
-  border: solid var(--glow); border-width: 0 calc(var(--u) * 3.5) 0 0; box-shadow: inset calc(var(--u) * -1.5) 0 0 #fff; opacity: 0; animation: duel-sonic calc(var(--trip) / .85) calc(var(--t-pose) + var(--k) * var(--gap)) linear both; }
-@keyframes duel-throb { 40% { transform: scale(1.3) rotate(-8deg) } }
-@keyframes duel-sonic { from { transform: scale(.35); opacity: 0 } 15% { opacity: 1 } 85% { transform: translateX(37cqw) scale(1.15); opacity: 1 } to { transform: translateX(42cqw) scale(1.3); opacity: 0 } }
+/* ---------- sonic：音波。icon 在出招的人身前，每送出一圈就用力震一下；四圈聲波每圈走 --trip，間隔 --gap 排好，讓最後一圈剛好在命中那一刻打到 ---------- */
+/* 一圈走得比間隔久很多，所以畫面上同時有三圈 */
+.fx-sonic { --trip: calc(var(--fly) * .6); --gap: calc((var(--fly) - var(--trip)) / 3); }
+.fx-sonic .sonic-source { position: absolute; left: 36%; top: 54%; translate: -50% -50%; line-height: 1; font-size: min(14cqw, 26cqh);
+  animation: duel-pop-in .3s var(--t-charge) both, duel-drum var(--gap) var(--t-pose) 4; }
+/* 聲波：粗的弧，越往前越大，在動畫的 85% 打到對手，那時約跟角色一樣高（--h 放大 1.25 倍） */
+.fx-sonic .sonic-ring { --h: min(46cqh, 42cqw); position: absolute; left: 40%; top: 58%; width: calc(var(--h) * .3); height: var(--h); translate: -50% -50%; border-radius: 50%;
+  border: solid var(--glow); border-width: 0 calc(var(--h) * .14) 0 0; box-shadow: inset calc(var(--h) * -.06) 0 0 #fff; opacity: 0;
+  animation: duel-sonic calc(var(--trip) / .85) calc(var(--t-pose) + var(--k) * var(--gap)) linear both; }
+@keyframes duel-drum { from { transform: scale(1.6) rotate(-18deg) } 35% { transform: scale(.85) rotate(12deg) } 70% { transform: scale(1.12) rotate(-5deg) } }
+@keyframes duel-sonic { from { transform: scale(.3); opacity: 0 } 12% { opacity: 1 } 85% { transform: translateX(35cqw) scale(1.25); opacity: 1 } to { transform: translateX(40cqw) scale(1.35); opacity: 0 } }
 @media (prefers-reduced-motion:reduce) {
   .fx-sonic .sonic-ring { opacity: 1; translate: calc(-50% + var(--k) * 10cqw) -50%; }
 }

@@ -6,7 +6,7 @@ export default function Arrow({ hero }: FxProps) {
     <Trail school={hero.school} />
     {[1, 2, 3].map((k) => <div key={k} className="arrow-star" style={nth(k)}>⭐</div>)}
     <div className="duel-shot">
-      <svg viewBox="0 0 160 50">
+      <svg className="duel-icon" viewBox="0 0 160 50">
         <path d="M5 24L0 6L29 15H112L105 4L156 25L105 46L112 35H29L0 44Z" fill="#ff9e25" stroke="#861745" strokeWidth="4" />
         <path d="M9 25H144" stroke="#fffda6" strokeWidth="7" />
       </svg>

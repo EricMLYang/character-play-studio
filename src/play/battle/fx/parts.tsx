@@ -26,11 +26,14 @@ export function Trail({ school }: { school: School }) {
   return <svg className="duel-trace" viewBox="0 0 800 400" preserveAspectRatio="none">{TRAILS[school]}</svg>
 }
 
-/** 飛行物：前面一顆，後面跟兩個越來越淡的殘影（殘影晚一點點出發，跟著同一條路） */
+/**
+ * 飛行物：前面一顆，後面跟兩個越來越小、越來越淡的殘影（殘影晚一點出發，跟著同一條路）。
+ * 招式的 icon 一律掛 duel-icon：描一圈家族光色的亮邊，深色的 icon 在夜空舞台上才看得見（battle-fx.css）。
+ */
 export function Projectile({ icon }: { icon: ReactNode }) {
   return <>
-    {[2, 1].map((k) => <div key={k} className="duel-shot duel-ghost" style={nth(k)}><span>{icon}</span></div>)}
-    <div className="duel-shot"><span>{icon}</span></div>
+    {[2, 1].map((k) => <div key={k} className="duel-shot duel-ghost" style={nth(k)}><span className="duel-icon">{icon}</span></div>)}
+    <div className="duel-shot"><span className="duel-icon">{icon}</span></div>
   </>
 }
 

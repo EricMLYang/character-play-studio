@@ -8,7 +8,7 @@ const DROPS = [[66, 70], [84, 64], [70, 50], [81, 80], [75, 60]]
 export default function Rain({ hero }: FxProps) {
   return <>
     {DROPS.map(([x, y], k) => (
-      <div key={k} className="rain-drop" style={{ '--k': k, left: `${x}%`, top: `${y}%` } as CSSProperties}>{hero.icon}</div>
+      <div key={k} className="rain-drop duel-icon" style={{ '--k': k, left: `${x}%`, top: `${y}%` } as CSSProperties}>{hero.icon}</div>
     ))}
   </>
 }

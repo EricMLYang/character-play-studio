@@ -14,8 +14,9 @@
 //   npm run anim:shot -- --name dino         主角館的一個名字（src/names/scenes/dino.ts）；--name dino,wolf 一次好幾個、--name all 全部
 //   npm run anim:shot -- --battle frostlion:skyshot   英雄對戰的一招（我方:對手，我方出招）：整場 0～ROUND_MS 每 0.1 秒一格
 //   npm run anim:shot -- --battle frostlion:skyshot,golem:bot --rival   對手出招（特效鏡像）；逗號隔開一次好幾組
-//   npm run anim:shot -- --battle golem:bot --phone   手機直放（390 寬）；--from/--to/--step 一樣可以用（秒）
-//   npm run anim:shot -- --battle golem:bot --still   系統設定「減少動態效果」時的靜態樣子
+//   npm run anim:shot -- --battle golem:bot --viewport 768x1024   指定視窗大小（預設 iPad 橫放 1024x768）；--phone 是 390x844 的簡寫
+//     每一格順便量獎盃、名牌、比分、按鈕、題目、字卡有沒有疊在一起或超出畫面，有就列出來（四種尺寸掃一遍用）
+//   npm run anim:shot -- --battle golem:bot --still   系統設定「減少動態效果」時的靜態樣子；對戰一樣可以用 --from/--to/--step（秒）
 //
 // 其他參數：--out <資料夾>（預設 .anim-shots/，已 .gitignore）、--width <每格寬，預設 640>、
 // --cols <每列幾格，預設 3>、--rows <每張幾列，預設 5>、--fps <mp4 的格數，預設 30>、--mp4-width <預設 960>
@@ -38,7 +39,7 @@ const STAGE_W = 960
 
 // ── 參數 ──────────────────────────────────────────────
 const argv = process.argv.slice(2)
-const opts = { step: 0.25, from: 0, to: null, mp4: false, old: false, story: '', name: '', battle: '', rival: false, phone: false, still: false, out: path.join(ROOT, '.anim-shots'), tag: '', width: 640, cols: 3, rows: 5, fps: 30, mp4Width: 960 }
+const opts = { step: 0.25, from: 0, to: null, mp4: false, old: false, story: '', name: '', battle: '', rival: false, viewport: '', still: false, out: path.join(ROOT, '.anim-shots'), tag: '', width: 640, cols: 3, rows: 5, fps: 30, mp4Width: 960 }
 const chars = []
 /** 有自己給的參數（對戰的預設格數、寬度跟動畫不一樣，自己給的才蓋過去） */
 const given = new Set()
@@ -50,7 +51,8 @@ for (let i = 0; i < argv.length; i++) {
   if (a === '--mp4') opts.mp4 = true
   else if (a === '--battle') opts.battle = val()
   else if (a === '--rival') opts.rival = true
-  else if (a === '--phone') opts.phone = true
+  else if (a === '--phone') opts.viewport = '390x844'
+  else if (a === '--viewport') opts.viewport = val()
   else if (a === '--still') opts.still = true
   else if (a === '--old') opts.old = true
   else if (a === '--story') opts.story = val()
@@ -93,9 +95,12 @@ if (opts.battle) {
   chars.length = 0
   chars.push(...opts.battle.split(','))
   for (const pair of chars) if (!/^[a-z][\w-]*:[a-z][\w-]*$/.test(pair)) fail(`--battle 要寫成 我方:對手，例如 frostlion:skyshot（收到 ${pair}）`)
+  if (opts.viewport && !/^\d+x\d+$/.test(opts.viewport)) fail(`--viewport 要寫成 寬x高，例如 768x1024（收到 ${opts.viewport}）`)
+  // 直放的畫面窄，一列多放幾格
+  const [w, h] = (opts.viewport || '1024x768').split('x').map(Number)
   if (!given.has('--step')) opts.step = 0.1
-  if (!given.has('--cols')) opts.cols = opts.phone ? 6 : 4
-  if (!given.has('--width')) opts.width = opts.phone ? 300 : 480
+  if (!given.has('--cols')) opts.cols = h > w ? 6 : 4
+  if (!given.has('--width')) opts.width = h > w ? 300 : 480
   if (opts.mp4) fail('對戰還不支援 --mp4')
 }
 if (!chars.length) fail('要給字，例如：npm run anim:shot -- 哭')
@@ -103,6 +108,10 @@ if (!(opts.step > 0)) fail('--step 要大於 0')
 if (!fs.existsSync(CHROME)) fail(`找不到 Chrome：${CHROME}`)
 
 function fail(msg) { console.error(`anim:shot：${msg}`); process.exit(1) }
+
+/** 對戰畫面上不能疊在一起、不能超出畫面的東西（名稱、選擇器）。截每一格時順便量，結果收在 crowded（哪兩個 → 哪幾秒） */
+const CROWD = [['獎盃', '.duel-cheer b'], ['名牌', '.duel-status'], ['比分', '.duel-score'], ['按鈕', '.duel-verdict'], ['題目', '.duel-word'], ['字卡', '.duel-cards']]
+const crowded = new Map()
 
 // ── 隔離的儲存根目錄（同 scripts/play.mjs）──────────────────
 const storage = fs.mkdtempSync(path.join(os.tmpdir(), 'cps-shot-'))
@@ -176,8 +185,9 @@ async function main() {
   // 拼圖用一頁空白頁（canvas 拼縮圖、寫秒數）
   const sheetPage = await cdp.page('about:blank')
   const page = await cdp.page('about:blank')
-  // 對戰拍整個畫面：iPad 橫放（1024×768）或手機直放（390×844）
-  const viewport = !opts.battle ? { width: STAGE_W + 40, height: 1400 } : opts.phone ? { width: 390, height: 844 } : { width: 1024, height: 768 }
+  // 對戰拍整個畫面，預設 iPad 橫放（1024×768）
+  const [vw, vh] = (opts.viewport || '1024x768').split('x').map(Number)
+  const viewport = opts.battle ? { width: vw, height: vh } : { width: STAGE_W + 40, height: 1400 }
   await page.send('Emulation.setDeviceMetricsOverride', { ...viewport, deviceScaleFactor: 1, mobile: false })
   if (opts.still) await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
 
@@ -192,7 +202,8 @@ async function main() {
     const to = Math.min(duration, opts.to ?? duration)
     if (!(to >= from)) throw new Error(`${char}：--from/--to 範圍不對（劇本長 ${duration} 秒）`)
     const custom = opts.from !== 0 || opts.to !== null || given.has('--step')
-    const battleTag = opts.battle ? `${opts.rival ? '-rival' : ''}${opts.phone ? '-phone' : ''}${opts.still ? '-still' : ''}` : ''
+    const size = opts.viewport === '390x844' ? ['-phone', '（手機）'] : opts.viewport && opts.viewport !== '1024x768' ? [`-${opts.viewport}`, `（${opts.viewport}）`] : ['', '']
+    const battleTag = opts.battle ? `${opts.rival ? '-rival' : ''}${size[0]}${opts.still ? '-still' : ''}` : ''
     const name = `${opts.name ? 'name-' : ''}${opts.battle ? 'battle-' : ''}${storyId ? `${storyId}-` : ''}${char.replace(':', '-')}${battleTag}${opts.tag ? `-${opts.tag}` : ''}${custom ? `-${fmt(from)}-${fmt(to)}s@${opts.step}` : ''}`
 
     // 縮圖總覽
@@ -203,6 +214,7 @@ async function main() {
       times.push(tt)
     }
     const shots = []
+    crowded.clear()
     for (const tt of times) shots.push({ t: tt, data: await (opts.battle ? shootBattle : shoot)(page, tt, opts.width, 'png') })
     const per = opts.cols * opts.rows
     const nSheets = Math.ceil(shots.length / per)
@@ -211,7 +223,7 @@ async function main() {
     }
     for (let k = 0; k < nSheets; k++) {
       const part = shots.slice(k * per, (k + 1) * per)
-      const title = `${opts.battle ? `${char.replace(':', ' vs ')}${opts.rival ? '（對手出招）' : ''}${opts.phone ? '（手機）' : ''}${opts.still ? '（減少動態）' : ''}` : char}${opts.tag ? `（${opts.tag}）` : ''}　${fmt(part[0].t)}–${fmt(part.at(-1).t)} 秒　每 ${opts.step} 秒一格　共 ${duration} 秒${nSheets > 1 ? `　第 ${k + 1}/${nSheets} 張` : ''}`
+      const title = `${opts.battle ? `${char.replace(':', ' vs ')}${opts.rival ? '（對手出招）' : ''}${size[1]}${opts.still ? '（減少動態）' : ''}` : char}${opts.tag ? `（${opts.tag}）` : ''}　${fmt(part[0].t)}–${fmt(part.at(-1).t)} 秒　每 ${opts.step} 秒一格　共 ${duration} 秒${nSheets > 1 ? `　第 ${k + 1}/${nSheets} 張` : ''}`
       const png = await stitch(sheetPage, part, title)
       const file = path.join(opts.out, nSheets > 1 ? `${name}-${k + 1}of${nSheets}.png` : `${name}.png`)
       fs.writeFileSync(file, png)
@@ -229,6 +241,7 @@ async function main() {
       mp4Sec = (Date.now() - t0) / 1000
     }
     for (const e of [...new Set(pageErrors)]) console.log(`  注意：${char} 的頁面有錯誤：${e}`)
+    for (const [what, ts] of crowded) console.log(`  擠到：${what}（${fmt(ts[0])}–${fmt(ts.at(-1))} 秒，${ts.length} 格）`)
     console.log(`${char}：${shots.length} 格、${nSheets} 張總覽 ${sheetSec.toFixed(1)} 秒${opts.mp4 ? `；mp4 ${mp4Sec.toFixed(1)} 秒` : ''}`)
   }
   cdp.close()
@@ -320,9 +333,9 @@ async function openBattle(page, base, pair) {
   throw new Error(`${pair}：對戰試播頁 20 秒內沒有載好`)
 }
 
-/** 對戰定格在 t 秒，等這一格的姿勢圖都解碼好，回傳整個畫面的截圖（Buffer）。 */
+/** 對戰定格在 t 秒，等這一格的姿勢圖都解碼好，量有沒有擠到，回傳整個畫面的截圖（Buffer）。 */
 async function shootBattle(page, t, width, format) {
-  const rect = await page.eval(`(async () => {
+  const { rect, clash } = await page.eval(`(async () => {
     window.__battleSeek(${t})
     const root = document.querySelector('.duel')
     await Promise.all([...root.querySelectorAll('img')].map((img) => img.decode().catch(() => null)))
@@ -330,8 +343,18 @@ async function shootBattle(page, t, width, format) {
     const frame = () => new Promise((r) => requestAnimationFrame(() => r()))
     await frame(); await frame()
     const b = root.getBoundingClientRect()
-    return { x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height }
+    // 縮到 0 還沒出場的（獎盃彈出來之前）不算；差 1px 以內不算
+    const boxes = ${JSON.stringify(CROWD)}.flatMap(([name, sel]) => [...root.querySelectorAll(sel)].map((el) => ({ name, r: el.getBoundingClientRect() })))
+      .filter(({ r }) => r.width > 1 && r.height > 1)
+    const clash = []
+    for (const { name, r } of boxes) if (r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || r.bottom > b.bottom + 1) clash.push(name + ' 超出畫面')
+    boxes.forEach((p, i) => boxes.slice(i + 1).forEach((q) => {
+      const hit = p.name !== q.name && p.r.left < q.r.right - 1 && q.r.left < p.r.right - 1 && p.r.top < q.r.bottom - 1 && q.r.top < p.r.bottom - 1
+      if (hit) clash.push(p.name + ' 碰到 ' + q.name)
+    }))
+    return { rect: { x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height }, clash: [...new Set(clash)] }
   })()`)
+  for (const what of clash) crowded.set(what, [...(crowded.get(what) ?? []), t])
   const res = await page.send('Page.captureScreenshot', {
     format, clip: { x: rect.x, y: rect.y, width: rect.w, height: rect.h, scale: width / rect.w },
   })

@@ -53,8 +53,11 @@
 .duel-side { position: absolute; inset: 0 52% 0 0; }
 /* --dir：對手那一邊動作左右相反 */
 .duel-side.side1 { inset: 0 0 0 52%; --dir: -1; }
-.duel-status { position: absolute; top: 5%; width: 80%; left: 7%; padding: 7px 12px 9px; border-radius: 17px; display: grid; grid-template-columns: 1fr auto; gap: 3px 6px; align-items: center; border: 2px solid var(--team); background: #181942dc; text-align: left; font-size: clamp(15px, 4.8cqh, 26px); }
+/* 名牌疊在特效層上面（z-index），從天上掉下來的東西、落雷才不會蓋住名字 */
+.duel-status { position: absolute; z-index: 1; top: 5%; width: 80%; left: 7%; padding: 7px 12px 9px; border-radius: 17px; display: grid; grid-template-columns: 1fr auto; gap: 3px 6px; align-items: center; border: 2px solid var(--team); background: #181942dc; text-align: left; font-size: clamp(15px, 4.8cqh, 26px); }
 .duel-status small { color: var(--team); font-size: .72em; }
+/* 對手的名牌靠右邊放（跟我方左右對稱），中間留給比分 */
+.duel-side.side1 .duel-status { left: auto; right: 7%; }
 .duel-base { position: absolute; width: 84%; height: 15%; left: 8%; bottom: 3%; border-radius: 50%; background: #453d91; border: 4px solid var(--team); box-shadow: 0 7px 0 #19183c, inset 0 0 22px var(--team); }
 .duel-actor { position: absolute; inset: 26% 1% 8%; animation: duel-rest 2.5s ease-in-out infinite; }
 .duel-actor img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 5px 1px #140c3d55); }
@@ -77,14 +80,14 @@
   60% { transform: scale(1.04, .93); }
 }
 
-/* ---------- 題目區：聽詞（空格是問號）、三張字卡；出招中換成整個詞，答案填進空格（.duel-reveal） ---------- */
+/* ---------- 題目區：聽詞（空格是問號）、三張字卡；出招中換成整個詞，答案落進空格（.duel-reveal，動畫在 battle-fx.css） ---------- */
 .duel-console { flex: none; height: clamp(202px, 32vh, 302px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding-top: 9px; }
-.duel-prompt { height: clamp(54px, 9vh, 92px); display: grid; align-items: center; }
+/* 題目這一列的高度是照出招中放大的詞留的，平常的題目在裡面置中 */
+.duel-prompt { height: clamp(56px, 11.5vh, 116px); display: grid; align-items: center; }
 .duel-word { font: bold clamp(36px, 6vh, 68px)/1.3 var(--kai); }
 .duel-word b { display: inline-block; vertical-align: bottom; width: 1.2em; margin: 0 4px; color: #ffdf72; border: 2px dashed; border-radius: 13px; }
-.duel-reveal { margin: 0; font-size: clamp(44px, 8vh, 84px); line-height: 1.1; }
-.duel-reveal small { font: 800 .45em var(--ui); vertical-align: middle; }
-.duel-reveal b { border-style: solid; background: #ffdf7224; }
+.duel-reveal { margin: 0; font-size: clamp(48px, 10.5vh, 106px); line-height: 1.05; }
+.duel-reveal small { font: 800 clamp(17px, 3vh, 28px) var(--ui); vertical-align: middle; }
 .duel-cards { max-width: 730px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(7px, 1.7vw, 19px); min-height: 0; width: 100%; flex: 1; padding: 0 0 7px; }
 .duel-cards button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; color: #14234e; background: #fffbeb; box-shadow: 0 6px #d7a667; font: bold clamp(48px, 9vh, 95px)/1.3 var(--kai); }
 /* 出招中：答案亮綠色，他選錯的那張粉紅，另一張淡掉 */
@@ -102,7 +105,7 @@
   .duel-slot small { top: 0; left: 0; padding: 2px 5px; font-size: 12px; }
   .duel-top button { padding: 0 8px; font-size: 14px; }
   .duel-word { font-size: clamp(28px, 9vw, 44px); }
-  .duel-reveal { font-size: clamp(34px, 12vw, 56px); }
+  .duel-reveal { font-size: clamp(40px, 16vw, 68px); }
   .duel-console { height: clamp(192px, 30vh, 250px); }
   .duel-actor { inset: 28% -4% 11%; }
   .duel .duel-verdict { top: 25%; font-size: 14px; padding: 8px 10px; }
@@ -119,11 +122,11 @@
   .duel-actions { gap: 6px; }
   .duel-actions button { min-height: 42px; font-size: 15px; padding: 5px 10px; }
   .duel-console { height: 132px; gap: 6px; padding-top: 4px; }
-  .duel-prompt { height: 38px; }
+  .duel-prompt { height: 44px; }
   .duel-status { top: 2%; padding: 4px; font-size: 14px; display: flex; flex-direction: row; justify-content: space-around; }
   .duel-status small { font-size: 11px; }
   .duel-word { font-size: 26px; }
-  .duel-reveal { font-size: 34px; }
+  .duel-reveal { font-size: 40px; }
   .duel .duel-verdict { top: 19%; font-size: 13px; padding: 4px 9px; }
 }
 @media (prefers-reduced-motion:reduce) {

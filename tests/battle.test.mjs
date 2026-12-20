@@ -5,11 +5,14 @@ import { POSES } from '../src/play/poses.ts'
 import { fighter, MOVES, SCHOOLS, BEATS, ROUND_MS, BATTLE_LINES, QUESTIONS, duelResult, poseAt, deckFor } from '../shared/battle.mjs'
 import { recordEvent, acceptEvent } from '../shared/play-events.mjs'
 
+/** 字庫裡的字、選單上的角色、會預先做成音檔的句子 */
 const known = new Set(JSON.parse(fs.readFileSync('data/characters.json')).characters.map((x) => x.char))
 const roster = Object.keys(POSES)
 const lines = new Set(BATTLE_LINES)
 
-test('英雄對戰：登記角色有可用圖、招式與配音；新來的只要站姿也可以上場', () => {
+// ---------- 規則：角色、題卡、紀錄、勝負、每一格的姿勢 ----------
+
+test('選單上的角色都有可用的圖、招式和配音；新來的只要有站姿也能上場', () => {
   for (const id of roster) {
     const hero = fighter(id, id, POSES[id])
     assert.ok(POSES[id].includes('idle'))
@@ -27,7 +30,7 @@ test('英雄對戰：登記角色有可用圖、招式與配音；新來的只�
   assert.deepEqual(future, fighter('future', '新朋友', ['idle']))
 })
 
-test('每張題卡有一個答案和兩個不同的干擾字。例句、名稱和字音完整，錯過的詞優先', () => {
+test('題卡：一個答案和兩個不同的干擾字，詞、例句和字都有配音；錯過的詞排前面，字庫沒有的字不出題', () => {
   for (const q of QUESTIONS) {
     assert.equal(q.word[q.blank], q.char)
     assert.equal(new Set([q.char, ...q.decoys]).size, 3)
@@ -150,9 +153,9 @@ test('特效是資料：招式表與家族用到的特效都有登記，角色�
 test('特效登記表：登記的都有人用（沒有死掉的特效），都有自己的一段樣式；借別人元件的、沒有樣式的都要註明', () => {
   const used = new Set([...Object.values(SCHOOLS).map((s) => s.fx), ...Object.values(MOVES).map((m) => m.fx).filter(Boolean)])
   const css = read('src/play/styles/battle-fx.css')
-  const lines = fxLines()
-  assert.ok(lines.length >= 11, '登記表讀不到（格式變了要跟著改這個測試）')
-  for (const { name, view, line } of lines) {
+  const entries = fxLines()
+  assert.ok(entries.length >= 11, '登記表讀不到（格式變了要跟著改這個測試）')
+  for (const { name, view, line } of entries) {
     assert.ok(used.has(name), `${name} 登記了但沒有任何家族或角色用`)
     if (!line.includes('沒有自己的樣式')) assert.match(css, new RegExp(`\\.fx-${name}\\b`), `battle-fx.css 沒有 .fx-${name} 的樣式`)
     // 元件名稱跟特效名稱不一樣（Shot ≠ rebound）就是借來的

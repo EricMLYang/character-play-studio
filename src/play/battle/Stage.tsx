@@ -11,7 +11,8 @@ export type Verdict = { card: Card; pick: string; winner: 0 | 1 }
 /**
  * 對戰畫面：上面是舞台（兩位角色、比分、特效、上一場的結果），下面是題目區（聽詞、三張字卡）。
  * 出招中（beat 不是 null）：舞台掛上 acting 和出招那一家的 school-<家族>（光色），震動、聚光、歡呼都掛在這上面；
- * 題目區把整個詞放大、答案填進空格亮起來（答對答錯都一樣，他看到正確的字），字卡鎖住，舞台上的按鈕顯示招式名稱。
+ * 題目區把整個詞放大，空格先留著他剛剛看的「?」框，蓄力那一格答案落進框裡亮起來（答對答錯都一樣，他看到正確的字），
+ * 字卡鎖住，舞台上的按鈕顯示招式名稱。
  * 演完：舞台上的按鈕變成「↻ 上一場」，點了重播。舞台和題目區都掛著 BEAT_VARS，CSS 的動畫時間從這裡讀。
  */
 export default function Stage({ me, foe, card, last, beat, score, onReplay, onHint, onListen, onAnswer }: {
@@ -55,7 +56,7 @@ export default function Stage({ me, foe, card, last, beat, score, onReplay, onHi
       <div className="duel-prompt">
         {beat && last
           ? <p className="duel-word duel-reveal" aria-live="polite">
-            <small>{last.winner ? L.lose : L.win}</small> {[...card.word].map((c, i) => i === card.blank ? <b key={i}>{c}</b> : c)}
+            <small>{last.winner ? L.lose : L.win}</small> {[...card.word].map((c, i) => i === card.blank ? <b key={i}><i aria-hidden="true">?</i><span>{c}</span></b> : c)}
           </p>
           : <button className="duel-word" onClick={onListen} aria-label={L.review}>🔊 {[...card.word].map((c, i) => i === card.blank ? <b key={i}>?</b> : c)}</button>}
       </div>

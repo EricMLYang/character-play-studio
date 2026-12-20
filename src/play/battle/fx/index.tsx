@@ -21,7 +21,7 @@ export type FxEntry = { view: ComponentType<FxProps>; launch?: () => void; hit?:
  *
  * 加一種特效：
  *   1. 在這個資料夾寫一個小元件（收 FxProps）。共用的零件在 parts.tsx：家族軌跡 Trail、帶殘影的飛行物 Projectile、
- *      錯開用的 nth(k)。命中點（衝擊波、家族的命中、元素火花）外框會自己加
+ *      錯開用的 nth(k)；招式的 icon 掛 duel-icon（家族光色的亮邊），地上的塵土用 duel-dust。命中點（衝擊波、家族的命中、元素火花）外框會自己加
  *   2. 樣式寫在 src/play/styles/battle-fx.css，一律掛在 .fx-<名稱> 底下；動畫延遲從節拍推（var(--t-pose)…），
  *      要剛好在命中那一刻到的，長度也從 --fly 推，不寫死秒數（測試擋著）
  *   3. 在下面登記一行，MOVES 那一列填 fx: '<名稱>'（測試擋著：用到的都有登記、登記的都有人用、都有自己的樣式）

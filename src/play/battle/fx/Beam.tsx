@@ -5,6 +5,6 @@ export default function Beam({ hero }: FxProps) {
   return <>
     <div className="beam-ray" />
     {[0, 1, 2].map((k) => <i key={k} className="beam-pulse" style={nth(k)} />)}
-    <div className="beam-muzzle">{hero.icon}</div>
+    <div className="beam-muzzle duel-icon">{hero.icon}</div>
   </>
 }

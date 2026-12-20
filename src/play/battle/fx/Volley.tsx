@@ -5,7 +5,7 @@ export default function Volley({ hero }: FxProps) {
   return <>
     <Trail school={hero.school} />
     <Projectile icon={hero.icon} />
-    <div className="duel-shot high"><span>{hero.element}</span></div>
-    <div className="duel-shot low"><span>{hero.element}</span></div>
+    <div className="duel-shot high"><span className="duel-icon">{hero.element}</span></div>
+    <div className="duel-shot low"><span className="duel-icon">{hero.element}</span></div>
   </>
 }
