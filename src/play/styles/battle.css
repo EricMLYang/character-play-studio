@@ -1,3 +1,4 @@
+/* ---------- 英雄對戰：選角色、舞台、題目區（src/play/battle/）。出招的特效在 battle-fx.css ---------- */
 .place-battle { background: #aabaff; }
 .duel {
   --night:#222758; --lemon:#ffdd63; --blue:#61e0ff; --pink:#ff998e;
@@ -63,8 +64,9 @@
 .duel-cards button.miss { background:#ffc3bd; box-shadow:0 6px #e58088; }
 .duel-cards button.dim { opacity:.45; }
 .duel-side.side1 { --dir:-1; }
-.duel-side.striker .duel-actor { animation:duel-strike 1.55s both; }
-.duel-side.receiver .duel-actor { animation:duel-recoil .7s .68s both; }
+/* 出招的一邊從預備那一格就衝出去，挨打的一邊在命中那一格被打退。延遲讀舞台上的節拍（shared/battle.mjs 的 BEATS），不寫死 */
+.duel-side.striker .duel-actor { animation:duel-strike 1.55s var(--t-ready) both; }
+.duel-side.receiver .duel-actor { animation:duel-recoil .7s var(--t-hit) both; }
 @keyframes duel-rest { 50% { transform:translateY(-2%); } }
 @keyframes duel-strike {
   12% { transform:translateX(calc(-4% * var(--dir,1))) scale(.94); }
@@ -76,50 +78,6 @@
   25% { transform:translate(calc(-8% * var(--dir,1)),-12%) rotate(calc(-14deg * var(--dir,1))); }
   60% { transform:scale(1.04,.93); }
 }
-.duel-fx { position:absolute; inset:0; pointer-events:none; --glow:#ffdd68; }
-.duel-fx.reverse { transform:scaleX(-1); }
-.duel-fx>svg { position:absolute; width:100%; height:100%; inset:0; fill:none; stroke:var(--glow); stroke-width:10px; stroke-linecap:round; filter:drop-shadow(0 0 7px var(--glow)); }
-.duel-trail { stroke-dasharray:1; animation:duel-line .61s .33s both; }
-.duel-zap { stroke:#fffac2; stroke-linejoin:round; animation:duel-flash .38s .49s both; }
-.duel-wave { fill:#40bfffcc; stroke:#d7ffff; transform-origin:25% 70%; animation:duel-surge .77s .29s both; }
-.duel-shot,.duel-ring,.duel-impact { position:absolute; top:60%; left:25%; translate:-50% -50%; font-size:min(10cqw,19cqh); line-height:1; }
-.duel-shot { animation:duel-flight .56s .31s both; filter:drop-shadow(0 0 8px var(--glow)); }
-.duel-shot svg { width:21cqw; display:block; }
-.duel-ring { font-size:min(5cqw,10cqh); animation:duel-star .65s .4s both; }
-.duel-ring.ring0 { left:38%; }
-.duel-ring.ring1 { left:51%; animation-delay:.5s; }
-.duel-ring.ring2 { left:64%; animation-delay:.6s; }
-.duel-impact { top:60%; left:75%; font-size:min(5cqw,9cqh); }
-.duel-impact i { position:absolute; inset:0; }
-.duel-impact b { display:block; position:absolute; translate:-50% -50%; animation:duel-spark .58s .66s both; }
-.fx-bolt { --glow:#97e9ff; }
-.fx-fire { --glow:#ff7f39; }
-.fx-water { --glow:#59dfff; }
-.fx-leaf { --glow:#abff62; }
-.fx-wind { --glow:#b7fffb; }
-.duel-shot.high { --rise:-15cqh; }
-.duel-shot.low { --rise:14cqh; }
-.fx-wind .duel-shot,.fx-leaf .duel-shot { --rise:-19cqh; }
-.hero-comet .duel-shot { animation:duel-rebound .87s .31s both; }
-@keyframes duel-flight {
-  0% { transform:scale(0); }
-  34% { transform:translate(22cqw,var(--rise,0px)); }
-  70% { transform:translateX(50cqw); opacity:1; }
-  100% { transform:translateX(50cqw) scale(1.35); opacity:0; }
-}
-@keyframes duel-rebound {
-  0% { transform:scale(0); }
-  22% { transform:translate(24cqw,-16cqh) rotate(180deg); }
-  43% { transform:translateX(50cqw) rotate(360deg); }
-  70% { transform:translate(26cqw,9cqh) rotate(160deg); }
-  100% { transform:scale(0); }
-}
-@keyframes duel-line { from{stroke-dashoffset:1} 58%{stroke-dashoffset:0} to{stroke-dashoffset:-1} }
-@keyframes duel-flash { from,to{opacity:0} 25%,70%{opacity:1} }
-@keyframes duel-surge { from{transform:scale(0)} 55%{transform:scale(1);opacity:1} to{transform:translateY(22%);opacity:0} }
-@keyframes duel-star { from{transform:scale(0)} 30%{transform:scale(1.35)} to{transform:translateY(-16cqh) rotate(100deg);opacity:0} }
-@keyframes duel-compact { from{transform:scale(0)} 45%{transform:translateY(-12cqw)} to{transform:translateY(-20cqw);opacity:0} }
-@keyframes duel-spark { from{transform:scale(0)} 44%{transform:translateY(-13cqh);opacity:1} to{transform:translateY(-21cqh) scale(.5);opacity:0} }
 @media (max-width:830px) {
   .duel-status { font-size:15px; display:flex; flex-direction:column; align-items:center; padding:5px 2px; }
   .duel-status small { font-size:12px; }
@@ -134,8 +92,6 @@
   .duel .duel-verdict { top:25%; font-size:14px; padding:8px 10px; }
   .duel-score { font-size:17px; }
   .duel-status { width:76%; left:8%; }
-  .duel-fx { top:20%; }
-  .duel-fx .duel-impact b { animation-name:duel-compact; }
 }
 @media (max-height:530px) and (orientation:landscape) {
   .duel { padding-block:2px 6px; }
@@ -155,15 +111,4 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .duel .duel-side .duel-actor { animation:none; }
-  .duel-fx * { animation:none!important; }
-  .duel-fx .duel-impact,.duel-fx .high,.duel-fx .low,.duel-fx>svg,.duel-fx .duel-ring { display:none; }
-  .duel-fx .duel-shot { left:50%; }
 }
-
-/* 巨槌敲下去，冰柱沿地面依序升起。 */
-.hero-frostlion .duel-wave,.hero-frostlion .duel-shot { display:none; }
-.ice-crest { position:absolute; bottom:12%; width:14%; height:41%; background:linear-gradient(115deg,#efffff 22%,#66e9ff 23% 39%,#238dff 40% 67%,#90ffff 68%); clip-path:polygon(5% 100%,0 40%,48% 0,93% 24%,100% 100%); font-size:min(8cqw,15cqh); display:grid; align-items:center; text-shadow:0 2px 7px #1668bf; transform-origin:bottom; animation:duel-ice .72s .33s both; }
-.crest0 { left:31%; }
-.crest1 { left:45%; height:54%; animation-delay:.47s; }
-.crest2 { left:59%; height:69%; animation-delay:.61s; }
-@keyframes duel-ice { from{transform:scaleY(0)} 20%,53%{transform:scaleY(1)} to{transform:scaleY(.35);opacity:0} }

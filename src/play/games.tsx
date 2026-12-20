@@ -1,4 +1,4 @@
-import Battle from './Battle'
+import Battle from './battle/Battle'
 import Adventure from './adventure/Adventure'
 import GagLab from './GagLab'
 import type { ReactNode } from 'react'

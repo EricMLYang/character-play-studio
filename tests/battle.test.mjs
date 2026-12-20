@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { POSES } from '../src/play/poses.ts'
-import { fighter, signatures, BATTLE_LINES, prompts, duelResult, poseAt, deckFor } from '../shared/battle.mjs'
+import { fighter, MOVES, SCHOOLS, BEATS, ROUND_MS, BATTLE_LINES, QUESTIONS, duelResult, poseAt, deckFor } from '../shared/battle.mjs'
 import { recordEvent, acceptEvent } from '../shared/play-events.mjs'
 
 const known=new Set(JSON.parse(fs.readFileSync('data/characters.json')).characters.map(x=>x.char))
@@ -17,9 +17,9 @@ test('英雄對戰：登記角色有可用圖、招式與配音；新來的只�
     }
     assert.ok(lines.has(hero.move),hero.move)
     assert.equal(new Set(hero.questions.map(q=>q.word)).size,6)
-    if(signatures[id])assert.equal(hero.pose,signatures[id][3])
+    if(MOVES[id])assert.equal(hero.pose,MOVES[id].pose)
   }
-  for(const id of Object.keys(signatures))assert.ok(roster.includes(id))
+  for(const id of Object.keys(MOVES))assert.ok(roster.includes(id))
   const future=fighter('future','新朋友',['idle'])
   assert.equal(future.pose,'idle')
   assert.ok(lines.has(future.move))
@@ -27,12 +27,12 @@ test('英雄對戰：登記角色有可用圖、招式與配音；新來的只�
 })
 
 test('每張題卡有一個答案和兩個不同的干擾字。例句、名稱和字音完整，錯過的詞優先',()=>{
-  for(const q of prompts){
-    assert.equal(q.word[q.index],q.char)
-    assert.equal(new Set([q.char,...q.other]).size,3)
+  for(const q of QUESTIONS){
+    assert.equal(q.word[q.blank],q.char)
+    assert.equal(new Set([q.char,...q.decoys]).size,3)
     assert.ok(q.sentence.includes(q.word))
-    for(const text of [q.word,q.sentence,q.char,...q.other])assert.ok(lines.has(text),text)
-    for(const c of [...q.word,...q.other])assert.ok(known.has(c),c)
+    for(const text of [q.word,q.sentence,q.char,...q.decoys])assert.ok(lines.has(text),text)
+    for(const c of [...q.word,...q.decoys])assert.ok(known.has(c),c)
   }
   const hero=fighter('skyshot','星弓龍',POSES.skyshot)
   const deck=deckFor(hero,known,{}, {'火車':{picked:'口'}},()=>.3)
@@ -99,5 +99,74 @@ test('勝負兩邊每格都落在角色自己的姿勢表，受擊和落地不�
     }
     assert.equal(poseAt(f,false,'hit'),f.hit)
     assert.equal(poseAt(f,false,'land'),f.land)
+  }
+})
+
+// ---------- 架構的把關：誰用哪種特效是資料、畫面不認角色、節拍只有一個出處 ----------
+
+/** 對戰的畫面程式與樣式 */
+const SCREEN = fs.readdirSync('src/play/battle', { recursive: true }).filter((f) => /\.tsx?$/.test(f)).map((f) => `src/play/battle/${f}`)
+const STYLES = ['src/play/styles/battle.css', 'src/play/styles/battle-fx.css']
+const read = (file) => fs.readFileSync(file, 'utf8')
+
+/** 特效登記表寫在 TSX 裡，node 載不進來：照字面把登記的名稱抓出來 */
+function registeredFx() {
+  const body = read('src/play/battle/fx/index.tsx').match(/export const FX\b[^=]*=\s*\{([\s\S]*?)\n\}/)
+  assert.ok(body, '找不到 fx/index.tsx 的 FX 登記表')
+  return [...body[1].matchAll(/^\s*(\w+)\s*:/gm)].map((m) => m[1])
+}
+
+test('招式表每一列：家族存在，出招與前置姿勢都在角色自己的姿勢包裡（打錯字不會默默換成別張）', () => {
+  for (const [id, move] of Object.entries(MOVES)) {
+    assert.ok(Object.hasOwn(SCHOOLS, move.school), `${id}：${move.school}`)
+    for (const pose of [move.pose, ...(move.lead ?? [])]) assert.ok(POSES[id].includes(pose), `${id}/${pose}`)
+    if (move.lead) assert.equal(move.lead.length, 2, id)
+  }
+})
+
+test('特效是資料：招式表與家族用到的特效都有登記，角色拿到的就是那一列寫的（沒寫用家族預設）', () => {
+  const names = registeredFx()
+  for (const [school, { fx }] of Object.entries(SCHOOLS)) assert.ok(names.includes(fx), `${school} 的預設特效 ${fx} 沒有登記`)
+  for (const [id, move] of Object.entries(MOVES)) {
+    if (move.fx) assert.ok(names.includes(move.fx), `${id} 的特效 ${move.fx} 沒有登記`)
+    assert.equal(fighter(id, id, POSES[id]).fx, move.fx ?? SCHOOLS[move.school].fx, id)
+  }
+  const future = fighter('future', '新朋友', ['idle'])
+  assert.equal(future.fx, SCHOOLS[future.school].fx)
+})
+
+test('畫面不認角色：對戰的畫面程式和樣式裡沒有任何角色 id', () => {
+  assert.ok(SCREEN.length >= 5, '找不到 src/play/battle 的畫面程式')
+  for (const file of SCREEN) {
+    const src = read(file)
+    assert.doesNotMatch(src, /\.id\s*[!=]==?\s*['"`]|['"`]\s*[!=]==?\s*[\w.]*\.id\b/, `${file} 拿角色 id 跟字串比`)
+    for (const id of roster) assert.doesNotMatch(src, new RegExp(`['"\`]${id}['"\`]`), `${file} 寫了角色 id '${id}'`)
+  }
+  for (const file of STYLES) {
+    const classes = [...read(file).matchAll(/\.([a-z][\w-]*)/gi)].map((m) => m[1])
+    for (const id of roster) assert.ok(!classes.some((c) => c === id || c.endsWith(`-${id}`)), `${file} 有角色 ${id} 專用的樣式`)
+  }
+})
+
+test('節拍只有一個出處：畫面照 BEATS 排程，CSS 的延遲都從節拍變數推，不寫死秒數', () => {
+  // ready 是 0：特效層在這一格掛上去，CSS 的延遲從這一刻算起
+  const times = Object.values(BEATS)
+  assert.equal(BEATS.ready, 0)
+  assert.ok(times.every((ms, i) => i === 0 || ms > times[i - 1]), '節拍要照順序')
+  assert.ok(ROUND_MS > times.at(-1))
+  for (const file of SCREEN) {
+    assert.doesNotMatch(read(file), /\b(later|setTimeout)\(\s*\d|setTimeout\([^)]*,\s*\d/, `${file} 用寫死的毫秒數排事情`)
+  }
+  for (const file of STYLES) {
+    const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '')
+    // 用到的節拍變數都要在 BEATS 裡：沒有的話整條 animation 會失效
+    for (const [, name] of css.matchAll(/var\(--t-([\w-]+)\)/g)) assert.ok(Object.hasOwn(BEATS, name), `${file}：--t-${name} 不在 BEATS`)
+    for (const [, prop, value] of css.matchAll(/(animation|animation-delay)\s*:\s*([^;}]+)/g)) {
+      if (/^none\b/.test(value.trim()) || /\binfinite\b/.test(value)) continue
+      // calc(...)、var(...) 先收起來，剩下的秒數：簡寫只能有一個（長度），第二個就是寫死的延遲
+      const left = value.replace(/(calc|var)\([^()]*(\([^()]*\)[^()]*)*\)/g, 'X').split(/\s+/).filter((t) => /^-?[\d.]+m?s$/.test(t))
+      assert.ok(left.length <= (prop === 'animation' ? 1 : 0), `${file}：「${prop}: ${value.trim()}」寫死了延遲`)
+      if (prop === 'animation-delay' || file.endsWith('battle-fx.css')) assert.match(value, /var\(--t-/, `${file}：「${prop}: ${value.trim()}」沒有掛在節拍上`)
+    }
   }
 })

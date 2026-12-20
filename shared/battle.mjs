@@ -1,140 +1,292 @@
-// 角色只要有站姿就能出賽。這張表選配專屬大招，依序是招式家族、名稱、飛行物、出招姿勢。
-export const signatures = {
-  frostlion:['water','冰山三連擊','🧊','slam'],
-  skyshot:['star','一箭穿三星','🏹','release'],
-  comet:['wind','閃電回力球','⚽','kick'],
-  boltking:['bolt','雷鳴彈弓','⚡','fire'],
-  boomfrog:['bolt','肚皮響雷鼓','🥁','croak'],
-  ironturtle:['water','鐵甲大浪','🌊','balance'],
-  hercules:['fire','大力流星拳','👊','slam'],
-  cerberus:['fire','三頭火球','🔥','chomp'],
-  flyking:['star','天馬光炮','☄️','jump'],
-  trainmachine:['bolt','火車衝鋒','🚂','dash'],
-  bigfoot:['leaf','腳印地震','🐾','stomp'],
-  bot:['bolt','伸縮電拳','🥊','extend'],
-  bunny:['leaf','紅蘿蔔雨','🥕','leap'],
-  burglar:['wind','布袋旋風','💰','sack'],
-  climbgoat:['leaf','山頂飛石','🪨','headbutt'],
-  dragonking:['water','龍王大海嘯','🌊','stomp'],
-  eric:['fire','火輪衝刺','🛞','dash'],
-  flydragon:['wind','飛龍捲風','🌪️','fly'],
-  golem:['leaf','石頭保齡球','🪨','ball'],
-  hippo:['water','河馬噴泉','💦','spout'],
-  jerry:['star','月光骨頭','🦴','throw'],
-  mouse:['bolt','起司電光輪','🧀','cheese'],
-  pegasus:['wind','飛馬流雲','☁️','fly'],
-  pig:['star','放大鏡光束','🔎','point'],
-  raccoon:['leaf','花生連發','🥜','throw'],
-  rex:['fire','恐龍大腳印','🦖','bigStomp'],
-  sheriff:['bolt','閃電警笛','🚨','whistle'],
-  shinobi:['wind','忍法木頭陣','🪵','sign'],
-  sleepanda:['leaf','竹葉大翻滾','🎋','ball'],
-  snowy:['water','冰雪大雪球','❄️','blow'],
-  strongman:['fire','大力飛啞鈴','🏋️','press'],
-  three:['star','三倍幸運星','🌟','jump'],
-  thunder:['bolt','連環落雷','⚡','bang'],
-  yang:['wind','賽車衝刺','🏎️','dash'],
-  alien:['star','飛碟光波','🛸','beam'],
-  astronaut:['star','月球彈跳','🌕','float'],
-  brick:['leaf','積木大山','🧱','stack'],
-  cape:['wind','披風旋風','🌀','fly'],
-  car:['bolt','閃電車輪','🏎️','fast'],
-  dino:['leaf','恐龍吼叫','🦕','roar'],
-  firefighter:['water','消防水柱','💦','hose'],
-  monster:['fire','大嘴辣椒','🌶️','roar'],
-  ninja:['wind','旋轉飛星','💫','throw'],
-  pirate:['water','海盜水炮','💣','treasure'],
-  robot:['bolt','機器雷射','🔋','fly'],
-  shark:['water','鯊魚浪花','🫧','chomp'],
-  warrior:['fire','火花飛盾','🛡️','swing'],
+/**
+ * 英雄對戰：一個字決勝負（畫面在 src/play/battle/，玩法在 README 的「⚔️ 英雄對戰」）。
+ *
+ * 他挑自己的英雄和電腦對手，聽一個詞、從三張字卡補上空格裡的字：答對我方出招，答錯對手出招。
+ * 這個檔是規則與資料，Mac 與 iPad 單機版共用：
+ *   SCHOOLS   招式家族：命中噴出的元素、預設特效、這一家的題目
+ *   MOVES     角色的專屬大招（選配）。沒有這一列的角色也能上場，用家族的「彩虹流星」
+ *   BEATS     出招節拍：換姿勢、放音效、CSS 動畫的延遲都讀這一張
+ *   fighter   把一位角色的姿勢包變成上場的樣子（每一格用哪張圖、哪種特效、出哪些題目）
+ *   deckFor   題目怎麼排；duelResult、validBattle 一題的紀錄怎麼記、怎麼驗
+ * 會唸到的句子（BATTLE_LINES）伺服器會預先做成音檔（server/voice.mjs）。
+ */
+
+/**
+ * 招式家族。**順序不要改**：沒有專屬大招的角色是用 id 算出家族的（defaultMove），換了順序他們就換家族。
+ *   element    命中時噴出來的東西；沒有專屬大招時飛出去的也是它
+ *   fx         家族的預設特效（src/play/battle/fx/ 的登記表）。
+ *              shot：飛行物沿著家族的軌跡飛過去；volley：再多兩顆元素，上下各一
+ *   questions  這一家的題目：詞（word）挖掉第 blank 個字（從 0 算），跟兩個干擾字（decoys）一起給他選。
+ *              出題時唸詞和例句（sentence），他聽得到這個詞怎麼用。題目只用字庫裡的字（測試擋著）
+ */
+export const SCHOOLS = {
+  star: {
+    element: '⭐', fx: 'shot',
+    questions: [
+      { word: '星光', blank: 1, decoys: ['手', '木'], sentence: '星光一閃一閃。' },
+      { word: '月光', blank: 0, decoys: ['魚', '草'], sentence: '月光照在河上。' },
+      { word: '天空', blank: 0, decoys: ['火', '耳'], sentence: '天空好藍。' },
+      { word: '太陽', blank: 1, decoys: ['手', '車'], sentence: '太陽出來了！' },
+      { word: '金星', blank: 1, decoys: ['足', '鳥'], sentence: '天上有金星。' },
+      { word: '小星星', blank: 2, decoys: ['水', '馬'], sentence: '小星星在眨眼。' },
+    ],
+  },
+  wind: {
+    element: '🌪️', fx: 'shot',
+    questions: [
+      { word: '大風', blank: 1, decoys: ['米', '足'], sentence: '大風把帽子吹跑了！' },
+      { word: '白雲', blank: 1, decoys: ['牛', '牙'], sentence: '白雲像小羊。' },
+      { word: '飛鳥', blank: 0, decoys: ['石', '耳'], sentence: '飛鳥回家了。' },
+      { word: '快跑', blank: 1, decoys: ['花', '瓜'], sentence: '小兔，快跑！' },
+      { word: '風車', blank: 0, decoys: ['嘴', '草'], sentence: '風車轉呀轉。' },
+      { word: '飛天', blank: 1, decoys: ['米', '牙'], sentence: '小龍飛天了！' },
+    ],
+  },
+  bolt: {
+    element: '⚡', fx: 'shot',
+    questions: [
+      { word: '打雷', blank: 1, decoys: ['花', '腳'], sentence: '轟隆，打雷了！' },
+      { word: '閃電', blank: 0, decoys: ['草', '羊'], sentence: '閃電照亮天空。' },
+      { word: '電車', blank: 0, decoys: ['口', '羊'], sentence: '我坐電車回家。' },
+      { word: '雷雨', blank: 1, decoys: ['耳', '魚'], sentence: '雷雨過後有彩虹。' },
+      { word: '電光', blank: 1, decoys: ['日', '馬'], sentence: '一道電光劃過。' },
+      { word: '電燈', blank: 1, decoys: ['羊', '耳'], sentence: '我打開電燈。' },
+    ],
+  },
+  leaf: {
+    element: '🍃', fx: 'shot',
+    questions: [
+      { word: '樹葉', blank: 1, decoys: ['腳', '牛'], sentence: '樹葉落下來。' },
+      { word: '森林', blank: 0, decoys: ['牙', '米'], sentence: '森林裡有小鹿。' },
+      { word: '小草', blank: 1, decoys: ['聞', '足'], sentence: '小草冒出頭。' },
+      { word: '石頭', blank: 1, decoys: ['雨', '鳥'], sentence: '石頭沉下去了。' },
+      { word: '花生', blank: 0, decoys: ['雲', '耳'], sentence: '我愛吃花生。' },
+      { word: '竹子', blank: 0, decoys: ['月', '雷'], sentence: '熊貓吃竹子。' },
+    ],
+  },
+  water: {
+    element: '💧', fx: 'shot',
+    questions: [
+      { word: '河水', blank: 0, decoys: ['牙', '火'], sentence: '河水跑得快。' },
+      { word: '大海', blank: 1, decoys: ['書', '嘴'], sentence: '大海有浪花。' },
+      { word: '雨水', blank: 1, decoys: ['馬', '力'], sentence: '雨水滴在傘上。' },
+      { word: '冰山', blank: 0, decoys: ['耳', '雲'], sentence: '海上有冰山。' },
+      { word: '雪人', blank: 0, decoys: ['米', '口'], sentence: '一起堆雪人！' },
+      { word: '水球', blank: 1, decoys: ['鳥', '足'], sentence: '水球破了！' },
+    ],
+  },
+  fire: {
+    element: '🔥', fx: 'volley',
+    questions: [
+      { word: '火山', blank: 0, decoys: ['魚', '米'], sentence: '火山冒煙了！' },
+      { word: '火車', blank: 0, decoys: ['口', '羊'], sentence: '火車過山洞。' },
+      { word: '火花', blank: 1, decoys: ['耳', '魚'], sentence: '火花飛上天。' },
+      { word: '紅花', blank: 0, decoys: ['門', '耳'], sentence: '小蝶停在紅花上。' },
+      { word: '火光', blank: 1, decoys: ['腳', '米'], sentence: '火光照亮山洞。' },
+      { word: '火球', blank: 1, decoys: ['耳', '手'], sentence: '火球飛過來了！' },
+    ],
+  },
 }
 
-// 每個詞固定一個空格（第一個字或第二個字），另外兩張卡是干擾字。語音唸完整詞。
-export const schools = {
-  star:['⭐',['星光1手木','月光0魚草','天空0火耳','太陽1手車','金星1足鳥','小星星2水馬']],
-  wind:['🌪️',['大風1米足','白雲1牛牙','飛鳥0石耳','快跑1花瓜','風車0嘴草','飛天1米牙']],
-  bolt:['⚡',['打雷1花腳','閃電0草羊','電車0口羊','雷雨1耳魚','電光1日馬','電燈1羊耳']],
-  leaf:['🍃',['樹葉1腳牛','森林0牙米','小草1聞足','石頭1雨鳥','花生0雲耳','竹子0月雷']],
-  water:['💧',['河水0牙火','大海1書嘴','雨水1馬力','冰山0耳雲','雪人0米口','水球1鳥足']],
-  fire:['🔥',['火山0魚米','火車0口羊','火花1耳魚','紅花0門耳','火光1腳米','火球1耳手']],
-}
-// 聽到詞也聽到它怎麼用。答對後，同一句話補上剛選的字。
-const examples={
-  星光:'星光一閃一閃。',月光:'月光照在河上。',天空:'天空好藍。',太陽:'太陽出來了！',金星:'天上有金星。',小星星:'小星星在眨眼。',
-  大風:'大風把帽子吹跑了！',白雲:'白雲像小羊。',飛鳥:'飛鳥回家了。',快跑:'小兔，快跑！',風車:'風車轉呀轉。',飛天:'小龍飛天了！',
-  打雷:'轟隆，打雷了！',閃電:'閃電照亮天空。',電車:'我坐電車回家。',雷雨:'雷雨過後有彩虹。',電光:'一道電光劃過。',電燈:'我打開電燈。',
-  樹葉:'樹葉落下來。',森林:'森林裡有小鹿。',小草:'小草冒出頭。',石頭:'石頭沉下去了。',花生:'我愛吃花生。',竹子:'熊貓吃竹子。',
-  河水:'河水跑得快。',大海:'大海有浪花。',雨水:'雨水滴在傘上。',冰山:'海上有冰山。',雪人:'一起堆雪人！',水球:'水球破了！',
-  火山:'火山冒煙了！',火車:'火車過山洞。',火花:'火花飛上天。',紅花:'小蝶停在紅花上。',火光:'火光照亮山洞。',火球:'火球飛過來了！',
-}
-export const prompts=Object.values(schools).flatMap(([,entries])=>entries.map(entry=>{
-  const [,word,index,other]=entry.match(/^(.+)([012])(..)$/u)
-  return {word,index:+index,char:word[index],other,sentence:examples[word]}
-}))
-export const BATTLE={
-  title:'英雄對戰', pickMe:'選你的英雄', choose:'選你的英雄，再選一位對手。', rival:'換你選對手！', go:'開始對戰', shuffle:'隨機配對',
-  win:'你贏了！', lose:'對手贏了！', change:'換英雄', review:'再聽一次', replay:'重播上一場', home:'回首頁',
-  you:'我方', foe:'對手',short:'字卡不夠，請先回首頁。',swap:'對調',
-  hint:'聽詞選字。答對你出招，答錯對手出招！',
-}
-export const BATTLE_LINES=['彩虹流星',...Object.values(BATTLE),...Object.values(signatures).map(s=>s[1]),
-  ...prompts.flatMap(q=>[q.word,q.sentence,q.char,...q.other])]
-
-// 可選的兩格前置動作。沒有專用設定時，依照姿勢包裡實際有的動作選圖。
-const lead={
-  frostlion:['ready','lift'],skyshot:['nock','draw'],comet:['dash','stride'],boltking:['aim','power'],
-  boomfrog:['ready','jump'],ironturtle:['shell','peek'],hercules:['club','lift'],
-  cerberus:['guard','drool'],dragonking:['windup','leap'],hippo:['gape','cannonball'],
-  bigfoot:['tiptoe','sole'],shinobi:['sign','power'],thunder:['windup','frenzy'],
-  bunny:['ready','dash'],snowy:['inhale','chill'],climbgoat:['climb','charge'],
-}
-export function fighter(id,name,poses){
-  const keys=Object.keys(schools)
-  const fallback=keys[[...id].reduce((v,c)=>v+c.charCodeAt(0),0)%keys.length]
-  const special=Object.hasOwn(signatures,id)?signatures[id]:null
-  const [school,move,icon,pose]=special??[fallback,'彩虹流星',schools[fallback][0],'jump']
-  const [element,entries]=schools[school]
-  const art=(...list)=>list.find(p=>poses.includes(p))??'idle'
-  const [first,second]=lead[id]??[]
-  return {id,name,school,icon,move,element,base:art('show','idle'),
-    ready:art(first,'ready','think','angry','idle'),
-    charge:art(second,'dash','jump','reach','show','happy'),
-    pose:art(pose,'throw','jump','happy'),win:art('happy','show'),
-    hit:art('surprised','scared','dizzy'),land:art('dizzy','slip','oops','surprised'),
-    questions:entries.map(v=>prompts.find(q=>v.startsWith(q.word+q.index)))}
-}
-
-// 一題只結算一次。重播只讀取這份結果，不會再寫進度。
-export function duelResult(hero,rival,q,picked){
-  if(hero===rival||!q.cards.includes(picked))return null
-  return {kind:'battle',hero,rival,word:q.word,char:q.char,picked,move:2,result:pickResult(q,picked),mode:'quick'}
-}
-const pickResult=(q,c)=>q.char===c?'won':'lost'
-export function validBattle(e){
-  const q=prompts.find(p=>p.word===e.word&&p.char===e.char)
-  // 舊版排隊中的回合沒有 mode，仍照原規則接收。
-  return !!q&&(e.mode===undefined||e.mode==='quick'&&e.move===2&&e.result===pickResult(q,e.picked))&&[q.char,...q.other].includes(e.picked)&&[0,1,2].includes(e.move)&&
-    [e.hero,e.rival].every(id=>typeof id==='string'&&/^[a-z][a-z0-9_-]{0,63}$/.test(id))&&e.hero!==e.rival&&
-    ['playing','won','lost'].includes(e.result)
+/**
+ * 專屬大招（選配）。角色只要有站姿就能上場；想給他自己的招式就加一列：
+ *   school  招式家族（SCHOOLS 的鍵）：決定光色、軌跡、命中的聲音和題目
+ *   name    招式名稱：選角色、出招時唸出來，畫面上也看得到
+ *   icon    飛出去的東西（emoji）
+ *   lead    （可省略）出招前的兩格姿勢：[預備, 蓄力]。沒寫就從姿勢包裡挑（FALLBACK）
+ *   pose    出招那一格的姿勢
+ *   fx      （可省略）具名特效，沒寫就用家族的預設特效。兩個角色可以共用同一種
+ * 姿勢是 public/hero/<id>/ 底下的檔名（不寫副檔名），一定要在角色自己的姿勢包裡：
+ * 打錯字會默默換成別張圖，所以測試會擋。
+ */
+export const MOVES = {
+  frostlion: { school: 'water', name: '冰山三連擊', icon: '🧊', lead: ['ready', 'lift'], pose: 'slam', fx: 'icicles' },
+  skyshot: { school: 'star', name: '一箭穿三星', icon: '🏹', lead: ['nock', 'draw'], pose: 'release', fx: 'arrow' },
+  comet: { school: 'wind', name: '閃電回力球', icon: '⚽', lead: ['dash', 'stride'], pose: 'kick', fx: 'rebound' },
+  boltking: { school: 'bolt', name: '雷鳴彈弓', icon: '⚡', lead: ['aim', 'power'], pose: 'fire' },
+  boomfrog: { school: 'bolt', name: '肚皮響雷鼓', icon: '🥁', lead: ['ready', 'jump'], pose: 'croak' },
+  ironturtle: { school: 'water', name: '鐵甲大浪', icon: '🌊', lead: ['shell', 'peek'], pose: 'balance' },
+  hercules: { school: 'fire', name: '大力流星拳', icon: '👊', lead: ['club', 'lift'], pose: 'slam' },
+  cerberus: { school: 'fire', name: '三頭火球', icon: '🔥', lead: ['guard', 'drool'], pose: 'chomp' },
+  flyking: { school: 'star', name: '天馬光炮', icon: '☄️', pose: 'jump' },
+  trainmachine: { school: 'bolt', name: '火車衝鋒', icon: '🚂', pose: 'dash' },
+  bigfoot: { school: 'leaf', name: '腳印地震', icon: '🐾', lead: ['tiptoe', 'sole'], pose: 'stomp' },
+  bot: { school: 'bolt', name: '伸縮電拳', icon: '🥊', pose: 'extend' },
+  bunny: { school: 'leaf', name: '紅蘿蔔雨', icon: '🥕', lead: ['ready', 'dash'], pose: 'leap' },
+  burglar: { school: 'wind', name: '布袋旋風', icon: '💰', pose: 'sack' },
+  climbgoat: { school: 'leaf', name: '山頂飛石', icon: '🪨', lead: ['climb', 'charge'], pose: 'headbutt' },
+  dragonking: { school: 'water', name: '龍王大海嘯', icon: '🌊', lead: ['windup', 'leap'], pose: 'stomp' },
+  eric: { school: 'fire', name: '火輪衝刺', icon: '🛞', pose: 'dash' },
+  flydragon: { school: 'wind', name: '飛龍捲風', icon: '🌪️', pose: 'fly' },
+  golem: { school: 'leaf', name: '石頭保齡球', icon: '🪨', pose: 'ball' },
+  hippo: { school: 'water', name: '河馬噴泉', icon: '💦', lead: ['gape', 'cannonball'], pose: 'spout' },
+  jerry: { school: 'star', name: '月光骨頭', icon: '🦴', pose: 'throw' },
+  mouse: { school: 'bolt', name: '起司電光輪', icon: '🧀', pose: 'cheese' },
+  pegasus: { school: 'wind', name: '飛馬流雲', icon: '☁️', pose: 'fly' },
+  pig: { school: 'star', name: '放大鏡光束', icon: '🔎', pose: 'point' },
+  raccoon: { school: 'leaf', name: '花生連發', icon: '🥜', pose: 'throw' },
+  rex: { school: 'fire', name: '恐龍大腳印', icon: '🦖', pose: 'bigStomp' },
+  sheriff: { school: 'bolt', name: '閃電警笛', icon: '🚨', pose: 'whistle' },
+  shinobi: { school: 'wind', name: '忍法木頭陣', icon: '🪵', lead: ['sign', 'power'], pose: 'sign' },
+  sleepanda: { school: 'leaf', name: '竹葉大翻滾', icon: '🎋', pose: 'ball' },
+  snowy: { school: 'water', name: '冰雪大雪球', icon: '❄️', lead: ['inhale', 'chill'], pose: 'blow' },
+  strongman: { school: 'fire', name: '大力飛啞鈴', icon: '🏋️', pose: 'press' },
+  three: { school: 'star', name: '三倍幸運星', icon: '🌟', pose: 'jump' },
+  thunder: { school: 'bolt', name: '連環落雷', icon: '⚡', lead: ['windup', 'frenzy'], pose: 'bang' },
+  yang: { school: 'wind', name: '賽車衝刺', icon: '🏎️', pose: 'dash' },
+  alien: { school: 'star', name: '飛碟光波', icon: '🛸', pose: 'beam' },
+  astronaut: { school: 'star', name: '月球彈跳', icon: '🌕', pose: 'float' },
+  brick: { school: 'leaf', name: '積木大山', icon: '🧱', pose: 'stack' },
+  cape: { school: 'wind', name: '披風旋風', icon: '🌀', pose: 'fly' },
+  car: { school: 'bolt', name: '閃電車輪', icon: '🏎️', pose: 'fast' },
+  dino: { school: 'leaf', name: '恐龍吼叫', icon: '🦕', pose: 'roar' },
+  firefighter: { school: 'water', name: '消防水柱', icon: '💦', pose: 'hose' },
+  monster: { school: 'fire', name: '大嘴辣椒', icon: '🌶️', pose: 'roar' },
+  ninja: { school: 'wind', name: '旋轉飛星', icon: '💫', pose: 'throw' },
+  pirate: { school: 'water', name: '海盜水炮', icon: '💣', pose: 'treasure' },
+  robot: { school: 'bolt', name: '機器雷射', icon: '🔋', pose: 'fly' },
+  shark: { school: 'water', name: '鯊魚浪花', icon: '🫧', pose: 'chomp' },
+  warrior: { school: 'fire', name: '火花飛盾', icon: '🛡️', pose: 'swing' },
 }
 
-// 先複習上次首答選錯的詞，再挑看過的字。每批不重出；換批或答錯重練時重新洗牌。
-export function deckFor(hero,known,watched,history,random=Math.random){
-  const available=q=>[...q.word,...q.other].every(c=>known.has(c))
-  const own=hero.questions.filter(available)
-  const pool=prompts.filter(available)
-  return pool.map(q=>{
-    const prev=history?.[q.word]
-    const rank=(prev&&prev.picked!==q.char?0:own.includes(q)?2:5)+(prev?.picked===q.char?5:0)+(watched[q.char]?0:1)+random()
-    const cards=[q.char,...q.other].map(char=>({char,key:random()})).sort((a,b)=>a.key-b.key).map(o=>o.char)
-    return {...q,rank,cards}
-  }).sort((a,b)=>a.rank-b.rank)
+/** 沒有專屬大招的角色都用這一招；飛出去的是家族的元素 */
+const DEFAULT_MOVE = { name: '彩虹流星', pose: 'jump' }
+
+/** 選角色時排最前面的幾位（新來的、招式最精彩的）；其他照 src/play/poses.ts 的順序 */
+export const FEATURED = ['frostlion', 'skyshot', 'comet', 'boltking', 'boomfrog', 'ironturtle', 'cerberus', 'hercules', 'flyking', 'trainmachine']
+
+/**
+ * 出招節拍：從選字那一刻算起，每一格在第幾毫秒換上。**這是唯一的出處**——
+ * 畫面照它換姿勢、放音效（src/play/battle/timeline.ts），CSS 從舞台上的 --t-<格> 讀同一組數字推出動畫的延遲。
+ *   ready   贏的一方擺出第一格前置姿勢
+ *   charge  蓄力
+ *   pose    發招：出招姿勢、飛行物出發（咻一聲）
+ *   hit     命中：輸的一方受擊、命中火花、家族的聲音
+ *   land    輸的一方倒地，贏的一方開心
+ *   win     收尾（目前兩邊的姿勢跟 land 一樣）
+ * 改一格的時間，CSS 裡掛在那一格的動畫會跟著移；動畫本身的長度是固定的，差很多要回頭看 CSS。
+ */
+export const BEATS = { ready: 0, charge: 155, pose: 330, hit: 680, land: 920, win: 1110 }
+/** 一場演完：舞台淨空、接下一題 */
+export const ROUND_MS = 1620
+
+/** 畫面上的字（他讀不到，都要唸得出來，所以也都在 BATTLE_LINES 裡） */
+export const BATTLE = {
+  title: '英雄對戰', pickMe: '選你的英雄', choose: '選你的英雄，再選一位對手。', rival: '換你選對手！', go: '開始對戰', shuffle: '隨機配對',
+  win: '你贏了！', lose: '對手贏了！', change: '換英雄', review: '再聽一次', replay: '重播上一場', home: '回首頁',
+  you: '我方', foe: '對手', short: '字卡不夠，請先回首頁。', swap: '對調',
+  hint: '聽詞選字。答對你出招，答錯對手出招！',
 }
 
-// 動作階段不是圖片檔名。受擊時要讀角色自己的 surprised、dizzy 等姿勢。
-export function poseAt(hero,winning,beat){
-  if(!beat)return 'idle'
-  if(!winning)return beat==='hit'?hero.hit:beat==='land'||beat==='win'?hero.land:'idle'
-  if(beat==='hit')return hero.pose
-  return beat==='land'?hero.win:hero[beat]
+/** 所有題目攤平成一張：每題補上答案（char）和它的家族 */
+export const QUESTIONS = Object.entries(SCHOOLS).flatMap(([school, { questions }]) =>
+  questions.map((q) => ({ ...q, school, char: q.word[q.blank] })))
+
+/** 對戰會唸到的每一句。角色的名字另外從主角設定讀（server/voice.mjs 的 battleNames） */
+export const BATTLE_LINES = [
+  DEFAULT_MOVE.name,
+  ...Object.values(BATTLE),
+  ...Object.values(MOVES).map((m) => m.name),
+  ...QUESTIONS.flatMap((q) => [q.word, q.sentence, q.char, ...q.decoys]),
+]
+
+/**
+ * 每一格沒有指定姿勢時，依序找姿勢包裡有的那一張；都沒有就用站姿
+ * （所以只有一張 idle 的新角色每一格都有畫面）。
+ */
+const FALLBACK = {
+  base: ['show', 'idle'],
+  ready: ['ready', 'think', 'angry', 'idle'],
+  charge: ['dash', 'jump', 'reach', 'show', 'happy'],
+  pose: ['throw', 'jump', 'happy'],
+  win: ['happy', 'show'],
+  hit: ['surprised', 'scared', 'dizzy'],
+  land: ['dizzy', 'slip', 'oops', 'surprised'],
+}
+
+/** 一位角色上場的樣子：名字、招式、每一格用哪張圖、哪種特效、出哪一家的題目。poses 是他姿勢包裡有的圖 */
+export function fighter(id, name, poses) {
+  const move = Object.hasOwn(MOVES, id) ? MOVES[id] : defaultMove(id)
+  const school = SCHOOLS[move.school]
+  const own = (...list) => list.find((p) => poses.includes(p)) ?? 'idle'
+  const [first, second] = move.lead ?? []
+  return {
+    id, name,
+    school: move.school, element: school.element,
+    move: move.name, icon: move.icon, fx: move.fx ?? school.fx,
+    base: own(...FALLBACK.base),
+    ready: own(first, ...FALLBACK.ready),
+    charge: own(second, ...FALLBACK.charge),
+    pose: own(move.pose, ...FALLBACK.pose),
+    win: own(...FALLBACK.win),
+    hit: own(...FALLBACK.hit),
+    land: own(...FALLBACK.land),
+    questions: QUESTIONS.filter((q) => q.school === move.school),
+  }
+}
+
+/** 沒有專屬大招：用 id 算出一個固定的家族（同一位角色每次都一樣） */
+function defaultMove(id) {
+  const keys = Object.keys(SCHOOLS)
+  const school = keys[[...id].reduce((sum, c) => sum + c.charCodeAt(0), 0) % keys.length]
+  return { school, name: DEFAULT_MOVE.name, icon: SCHOOLS[school].element, pose: DEFAULT_MOVE.pose }
+}
+
+/**
+ * 這一場的題目順序，分數小的先出：上次選錯的詞 0、自己家族的 2、其他 5；上次選對的再往後 5，
+ * 還沒看過那個字的影片往後 1，同分的隨機。三張字卡也洗過。
+ * 詞和干擾字都要是他看得到的字（known）才出。
+ */
+export function deckFor(hero, known, watched, history, random = Math.random) {
+  const available = (q) => [...q.word, ...q.decoys].every((c) => known.has(c))
+  const own = hero.questions.filter(available)
+  return QUESTIONS.filter(available).map((q) => {
+    const prev = history?.[q.word]
+    const missed = prev && prev.picked !== q.char
+    const rank = (missed ? 0 : own.includes(q) ? 2 : 5) + (prev?.picked === q.char ? 5 : 0) + (watched[q.char] ? 0 : 1) + random()
+    const cards = [q.char, ...q.decoys].map((char) => ({ char, key: random() })).sort((a, b) => a.key - b.key).map((o) => o.char)
+    return { ...q, rank, cards }
+  }).sort((a, b) => a.rank - b.rank)
+}
+
+const pickResult = (q, picked) => (q.char === picked ? 'won' : 'lost')
+
+/** 選了一張字卡：一題就是一場，馬上結算。重播只讀這份結果，不會再記一次。同一位角色打自己、不在選項裡的字不算 */
+export function duelResult(hero, rival, q, picked) {
+  if (hero === rival || !q.cards.includes(picked)) return null
+  return { kind: 'battle', hero, rival, word: q.word, char: q.char, picked, move: 2, result: pickResult(q, picked), mode: 'quick' }
+}
+
+const RESULTS = ['playing', 'won', 'lost']
+const validId = (id) => typeof id === 'string' && /^[a-z][a-z0-9_-]{0,63}$/.test(id)
+
+/** 收一筆對戰紀錄之前先驗（伺服器和單機版都走 shared/play-events.mjs） */
+export function validBattle(e) {
+  const q = QUESTIONS.find((p) => p.word === e.word && p.char === e.char)
+  if (!q) return false
+  if (![q.char, ...q.decoys].includes(e.picked)) return false
+  if (![0, 1, 2].includes(e.move) || !RESULTS.includes(e.result)) return false
+  if (!validId(e.hero) || !validId(e.rival) || e.hero === e.rival) return false
+  // 舊版（一場打好幾回合）還在排隊沒送出的紀錄沒有 mode，照原本的規則收
+  if (e.mode === undefined) return true
+  // 一字決勝：一題一場，勝負要跟選的字對得上
+  return e.mode === 'quick' && e.move === 2 && e.result === pickResult(q, e.picked)
+}
+
+/**
+ * 某一格這位角色擺哪張圖。beat 是節拍名，不是檔名：受擊要用他自己的 surprised、dizzy 之類。
+ * winning：這一場他是出招的那一邊。
+ */
+export function poseAt(hero, winning, beat) {
+  if (!beat) return 'idle'
+  // 輸的一方：先站著，被打中受擊，之後倒地到收尾
+  if (!winning) {
+    if (beat === 'hit') return hero.hit
+    if (beat === 'land' || beat === 'win') return hero.land
+    return 'idle'
+  }
+  // 出招的一方：預備、蓄力、出招照自己的；命中那一格維持出招姿勢，之後開心
+  if (beat === 'hit') return hero.pose
+  if (beat === 'land') return hero.win
+  return hero[beat]
 }

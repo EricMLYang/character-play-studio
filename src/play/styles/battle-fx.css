@@ -1,0 +1,94 @@
+/*
+ * ---------- 英雄對戰：出招的特效（元件在 src/play/battle/fx/，登記表 fx/index.tsx） ----------
+ * 舞台一律從左打到右：出招的人在 25%、對手在 75%（對手出招時整層翻轉，.reverse）。
+ * 時間：動畫的延遲一律從舞台上的節拍變數推（--t-ready、--t-pose、--t-hit…，數字只在 shared/battle.mjs 的 BEATS），
+ * 不寫死秒數（tests/battle.test.mjs 擋著）。動畫本身的長度寫在這裡。
+ *
+ *   外框與家族   .duel-fx、.school-<家族> 的光色、家族的軌跡（直線、弧線、閃電、水浪）
+ *   共用零件     飛行物 .duel-shot、命中火花 .duel-impact
+ *   各特效       一種一段，都掛在 .fx-<名稱> 底下（shot 沒有自己的樣式）
+ */
+
+/* ---------- 外框與家族 ---------- */
+.duel-fx { position: absolute; inset: 0; pointer-events: none; --glow: #ffdd68; }
+.duel-fx.reverse { transform: scaleX(-1); }
+.duel-fx>svg { position: absolute; width: 100%; height: 100%; inset: 0; fill: none; stroke: var(--glow); stroke-width: 10px; stroke-linecap: round; filter: drop-shadow(0 0 7px var(--glow)); }
+/* 光色：星光用外框預設的黃 */
+.school-bolt { --glow: #97e9ff; }
+.school-fire { --glow: #ff7f39; }
+.school-water { --glow: #59dfff; }
+.school-leaf { --glow: #abff62; }
+.school-wind { --glow: #b7fffb; }
+/* 旋風、葉片的軌跡是弧線，飛行物跟著飛高一點 */
+.school-wind .duel-shot, .school-leaf .duel-shot { --rise: -19cqh; }
+/* 軌跡：發招時畫出去、命中前後收掉；閃電在命中前後閃一下；水浪從腳邊湧到對手面前 */
+.duel-trail { stroke-dasharray: 1; animation: duel-line .61s var(--t-pose) both; }
+.duel-zap { stroke: #fffac2; stroke-linejoin: round; animation: duel-flash .38s calc(var(--t-hit) - 190ms) both; }
+.duel-wave { fill: #40bfffcc; stroke: #d7ffff; transform-origin: 25% 70%; animation: duel-surge .77s calc(var(--t-pose) - 40ms) both; }
+@keyframes duel-line { from { stroke-dashoffset: 1 } 58% { stroke-dashoffset: 0 } to { stroke-dashoffset: -1 } }
+@keyframes duel-flash { from, to { opacity: 0 } 25%, 70% { opacity: 1 } }
+@keyframes duel-surge { from { transform: scale(0) } 55% { transform: scale(1); opacity: 1 } to { transform: translateY(22%); opacity: 0 } }
+
+/* ---------- 共用零件 ---------- */
+.duel-shot, .duel-impact { position: absolute; top: 60%; left: 25%; translate: -50% -50%; font-size: min(10cqw, 19cqh); line-height: 1; }
+/* 飛行物：比出招姿勢早一點點出發，命中那一格剛好飛到 */
+.duel-shot { animation: duel-flight .56s calc(var(--t-pose) - 20ms) both; filter: drop-shadow(0 0 8px var(--glow)); }
+/* 命中火花：八個方向噴出元素，跟命中那一格一起爆開 */
+.duel-impact { left: 75%; font-size: min(5cqw, 9cqh); }
+.duel-impact i { position: absolute; inset: 0; }
+.duel-impact b { display: block; position: absolute; translate: -50% -50%; animation: duel-spark .58s calc(var(--t-hit) - 20ms) both; }
+@keyframes duel-flight {
+  0% { transform: scale(0); }
+  34% { transform: translate(22cqw, var(--rise, 0px)); }
+  70% { transform: translateX(50cqw); opacity: 1; }
+  100% { transform: translateX(50cqw) scale(1.35); opacity: 0; }
+}
+@keyframes duel-spark { from { transform: scale(0) } 44% { transform: translateY(-13cqh); opacity: 1 } to { transform: translateY(-21cqh) scale(.5); opacity: 0 } }
+/* 手機直放：火花噴的距離照寬度算，才不會衝出舞台 */
+@keyframes duel-compact { from { transform: scale(0) } 45% { transform: translateY(-12cqw) } to { transform: translateY(-20cqw); opacity: 0 } }
+@media (max-width:600px) {
+  .duel-fx { top: 20%; }
+  .duel-fx .duel-impact b { animation-name: duel-compact; }
+}
+/* 不要動畫：全部停住，軌跡和火花收掉，飛行物停在正中間 */
+@media (prefers-reduced-motion:reduce) {
+  .duel-fx * { animation: none !important; }
+  .duel-fx .duel-impact, .duel-fx>svg { display: none; }
+  .duel-fx .duel-shot { left: 50%; }
+}
+
+/* ---------- volley：火系預設，飛行物再帶兩顆元素，一高一低 ---------- */
+.fx-volley .duel-shot.high { --rise: -15cqh; }
+.fx-volley .duel-shot.low { --rise: 14cqh; }
+@media (prefers-reduced-motion:reduce) {
+  .fx-volley .duel-shot.high, .fx-volley .duel-shot.low { display: none; }
+}
+
+/* ---------- arrow：一箭穿三星，箭飛過時三顆星一顆接一顆亮 ---------- */
+.fx-arrow .duel-shot svg { width: 21cqw; display: block; }
+.fx-arrow .arrow-star { position: absolute; top: 60%; translate: -50% -50%; line-height: 1; font-size: min(5cqw, 10cqh); animation: duel-star .65s calc(var(--t-pose) + 70ms) both; }
+.fx-arrow .star0 { left: 38%; }
+.fx-arrow .star1 { left: 51%; animation-delay: calc(var(--t-pose) + 170ms); }
+.fx-arrow .star2 { left: 64%; animation-delay: calc(var(--t-pose) + 270ms); }
+@keyframes duel-star { from { transform: scale(0) } 30% { transform: scale(1.35) } to { transform: translateY(-16cqh) rotate(100deg); opacity: 0 } }
+@media (prefers-reduced-motion:reduce) {
+  .fx-arrow .arrow-star { display: none; }
+}
+
+/* ---------- rebound：回力球，轉著飛過去、打中再彈回來（元件借 shot，延遲沿用飛行物的） ---------- */
+.fx-rebound .duel-shot { animation-name: duel-rebound; animation-duration: .87s; }
+@keyframes duel-rebound {
+  0% { transform: scale(0); }
+  22% { transform: translate(24cqw, -16cqh) rotate(180deg); }
+  43% { transform: translateX(50cqw) rotate(360deg); }
+  70% { transform: translate(26cqw, 9cqh) rotate(160deg); }
+  100% { transform: scale(0); }
+}
+
+/* ---------- icicles：巨槌敲下去，冰柱沿著地面一根比一根高、一根比一根晚地升起 ---------- */
+.fx-icicles .icicle { position: absolute; bottom: 12%; width: 14%; height: 41%; background: linear-gradient(115deg, #efffff 22%, #66e9ff 23% 39%, #238dff 40% 67%, #90ffff 68%); clip-path: polygon(5% 100%, 0 40%, 48% 0, 93% 24%, 100% 100%);
+  font-size: min(8cqw, 15cqh); display: grid; align-items: center; text-shadow: 0 2px 7px #1668bf; transform-origin: bottom; animation: duel-ice .72s var(--t-pose) both; }
+.fx-icicles .ice0 { left: 31%; }
+.fx-icicles .ice1 { left: 45%; height: 54%; animation-delay: calc(var(--t-pose) + 140ms); }
+.fx-icicles .ice2 { left: 59%; height: 69%; animation-delay: calc(var(--t-pose) + 280ms); }
+@keyframes duel-ice { from { transform: scaleY(0) } 20%, 53% { transform: scaleY(1) } to { transform: scaleY(.35); opacity: 0 } }
