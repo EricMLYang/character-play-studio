@@ -2629,6 +2629,68 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    id: 'icewalk', reelCover: true, title: '會走的冰山', hero: 'frostlion', emoji: '🧊',
+    pages: [
+      { id: 'hill', text: '冰甲獅家門前，有個小冰山。' },
+      { id: 'move', text: '一，二，三！冰山走到門口了！' },
+      { id: 'listen', text: '冰甲獅一叫，冰山就不走了。' },
+      { id: 'peek', ask: '看冰山下面的＿！', all: true, options: [
+        { char: '腳', emoji: '👣', hint: '腳，左邊月！', text: '一，二，三，四！四隻小腳！' },
+        { char: '鼻', emoji: '👃', hint: '鼻，上面自！', text: '鼻子一噴，冰甲獅一臉雪！' },
+      ] },
+      { id: 'chase', text: '冰山跑了！前面是小河！' },
+      { id: 'track', text: '冰甲獅一打，河上都是冰。' },
+      { id: 'speed', ask: '在冰上＿走！', options: [
+        { char: '快', emoji: '💨', hint: '快，豎心旁！', text: '太快了！腳在天上，頭在冰上！' },
+        { char: '慢', emoji: '🐢', hint: '慢，豎心旁！', text: '慢慢走，就到冰山後面了！', ok: true },
+      ] },
+      { id: 'growl', text: '冰山的肚子在叫！' },
+      { id: 'hungry', text: '冰甲獅問，你餓了是不是？' },
+      { id: 'sniff', ask: '給冰山聞聞＿！', options: [
+        { char: '花', emoji: '🌸', hint: '花，草字頭！', text: '花一來，鼻子就要噴雪了！' },
+        { char: '葉', emoji: '🍃', hint: '葉，草字頭！', text: '一口吃了葉子！我看見你了！', ok: true },
+      ] },
+      { id: 'reveal', text: '是鐵甲龜！冰山是他的帽子！' },
+      { id: 'pals', text: '鐵甲龜說，好冷！帽子給你！' },
+      { id: 'hat', ask: '帽子飛來了！快＿！', options: [
+        { char: '抱', emoji: '🤗', hint: '抱，提手旁！', text: '抱在手裡，手上也有冰了！', ok: true },
+        { char: '打', emoji: '🔨', hint: '打，提手旁！', text: '一下打上天，雪花下來了！', ok: true },
+        { char: '接', emoji: '👐', hint: '接，提手旁！', text: '用頭一接！冰山有大腳了！', ok: true },
+      ] },
+    ],
+  },
+  {
+    id: 'sunice', reelCover: true, title: '太陽也想吃冰', hero: 'frostlion', emoji: '☀️',
+    pages: [
+      { id: 'heat', text: '好熱！太陽的臉都紅了！' },
+      { id: 'crush', text: '冰甲獅一打，冰山開花了！' },
+      { id: 'treat', text: '太陽大叫，我也想吃雪花冰！' },
+      { id: 'flavor', ask: '冰上加＿！', all: true, options: [
+        { char: '糖', emoji: '🍬', hint: '糖，米字旁！', text: '糖一跳，太陽就開口了！' },
+        { char: '豆', emoji: '🫘', hint: '豆，整個字一起來！', text: '紅豆一跳，太陽也跳！' },
+      ] },
+      { id: 'toss', text: '一，二，三！雪花冰飛上天！' },
+      { id: 'drip', text: '冰到嘴裡了。是水！' },
+      { id: 'shade', ask: '用＿把太陽包起來！', options: [
+        { char: '手', emoji: '✋', hint: '手，整個字一起來！', text: '手太小，只能包鼻子！' },
+        { char: '雲', emoji: '☁️', hint: '雲，雨字頭！', text: '大雲來了！下面不熱了。', ok: true },
+      ] },
+      { id: 'dark', text: '太陽問，冰在那裡？我看不見！' },
+      { id: 'idea', text: '雲一走，河裡的光就來了！' },
+      { id: 'mirror', ask: '河裡閃的是＿光！', options: [
+        { char: '星', emoji: '⭐', hint: '星，上面日！', text: '星星說，天黑了我再來！' },
+        { char: '陽', emoji: '☀️', hint: '陽，左耳旁！', text: '河裡的太陽，嘴好大！', ok: true },
+      ] },
+      { id: 'sip', text: '雪花冰在河上，太陽在冰下！' },
+      { id: 'taste', text: '好冰！看看太陽的臉！' },
+      { id: 'face', ask: '太陽＿了！', options: [
+        { char: '笑', emoji: '😄', hint: '笑，竹字頭！', text: '天上笑，河裡也笑，河水都在跳！', ok: true },
+        { char: '睡', emoji: '💤', hint: '睡，目字旁！', text: '天上睡，河裡睡，小魚也睡了。', ok: true },
+        { char: '飛', emoji: '💨', hint: '飛，整個字一起來！', text: '天上飛一個，河裡飛一個！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)

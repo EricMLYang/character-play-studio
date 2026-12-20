@@ -30,14 +30,14 @@ export function Pop({x,y,k,color='#ffe64a'}:{x:number;y:number;k:number;color?:s
     <path d={`M0 ${45+105*k}v${(1-k)*48}`} stroke={i%2?'white':color} strokeWidth={12*(1-k)} strokeLinecap="round"/>
   </At>)}</At>
 }
-export function World({night,t,water}:{night:boolean;t:number;water:boolean}){
+export function World({night,t,water,hideSun=false}:{night:boolean;t:number;water:boolean;hideSun?:boolean}){
   const id=useId()
   return <>
     <defs><linearGradient id={id} x2="0" y2="1">
       <stop stopColor={night?'#251350':'#62ccf9'}/><stop offset="1" stopColor={night?'#ea89b4':'#fffbc0'}/>
     </linearGradient></defs>
     <rect width="800" height="450" fill={`url(#${id})`}/>
-    <circle cx="699" cy="81" r="49" fill="#fff1a2" stroke="#fffbe455" strokeWidth="19"/>
+    {!hideSun&&<circle cx="699" cy="81" r="49" fill="#fff1a2" stroke="#fffbe455" strokeWidth="19"/>}
     {night?seq(43).map(i=><circle key={i} cx={i*183%800} cy={i*101%255} r={2+1.7*sin(i+t*3)} fill="#fffbd4"/>)
       :[65,420,714].map((x,i)=><At key={i} x={x+33*sin(t*.42+i)} y={64+i*33} s={.82}><path d="M-84 0Q-85 -34 -50 -28C-40 -77 32 -74 39 -29Q90 -41 89 0Z" fill="#fff9"/></At>)}
     {[0,1].map(i=><At key={i} x={i*15*sin(t*.45)} y={60*i}><path d="M-50 299Q90 119 254 231T580 217T870 224V450H-50Z" fill={(night?['#6e4b94','#423477']:['#76bcb7','#5dba88'])[i]}/></At>)}

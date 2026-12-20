@@ -159,3 +159,11 @@
   .duel-fx .duel-impact,.duel-fx .high,.duel-fx .low,.duel-fx>svg,.duel-fx .duel-ring { display:none; }
   .duel-fx .duel-shot { left:50%; }
 }
+
+/* 巨槌敲下去，冰柱沿地面依序升起。 */
+.hero-frostlion .duel-wave,.hero-frostlion .duel-shot { display:none; }
+.ice-crest { position:absolute; bottom:12%; width:14%; height:41%; background:linear-gradient(115deg,#efffff 22%,#66e9ff 23% 39%,#238dff 40% 67%,#90ffff 68%); clip-path:polygon(5% 100%,0 40%,48% 0,93% 24%,100% 100%); font-size:min(8cqw,15cqh); display:grid; align-items:center; text-shadow:0 2px 7px #1668bf; transform-origin:bottom; animation:duel-ice .72s .33s both; }
+.crest0 { left:31%; }
+.crest1 { left:45%; height:54%; animation-delay:.47s; }
+.crest2 { left:59%; height:69%; animation-delay:.61s; }
+@keyframes duel-ice { from{transform:scaleY(0)} 20%,53%{transform:scaleY(1)} to{transform:scaleY(.35);opacity:0} }

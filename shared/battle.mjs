@@ -1,5 +1,6 @@
 // 角色只要有站姿就能出賽。這張表選配專屬大招，依序是招式家族、名稱、飛行物、出招姿勢。
 export const signatures = {
+  frostlion:['water','冰山三連擊','🧊','slam'],
   skyshot:['star','一箭穿三星','🏹','release'],
   comet:['wind','閃電回力球','⚽','kick'],
   boltking:['bolt','雷鳴彈弓','⚡','fire'],
@@ -81,7 +82,7 @@ export const BATTLE_LINES=['彩虹流星',...Object.values(BATTLE),...Object.val
 
 // 可選的兩格前置動作。沒有專用設定時，依照姿勢包裡實際有的動作選圖。
 const lead={
-  skyshot:['nock','draw'],comet:['dash','stride'],boltking:['aim','power'],
+  frostlion:['ready','lift'],skyshot:['nock','draw'],comet:['dash','stride'],boltking:['aim','power'],
   boomfrog:['ready','jump'],ironturtle:['shell','peek'],hercules:['club','lift'],
   cerberus:['guard','drool'],dragonking:['windup','leap'],hippo:['gape','cannonball'],
   bigfoot:['tiptoe','sole'],shinobi:['sign','power'],thunder:['windup','frenzy'],

@@ -9,7 +9,7 @@ import type { GameContext } from './games'
 const labels=import.meta.glob<string>('../anim/heroes/*.json',{eager:true,import:'name'})
 const roster=Object.entries(POSES).filter(([,poses])=>poses.includes('idle')).map(([id,poses])=>
   fighter(id,labels['../anim/heroes/'+id+'.cut.json']||labels['../anim/heroes/'+id+'.json']||id,poses))
-const featured=['skyshot','comet','boltking','boomfrog','ironturtle','cerberus','hercules','flyking','trainmachine']
+const featured=['frostlion','skyshot','comet','boltking','boomfrog','ironturtle','cerberus','hercules','flyking','trainmachine']
 roster.sort((a,b)=>(featured.indexOf(a.id)+1||100)-(featured.indexOf(b.id)+1||100))
 const art=(f:Fighter,pose:string)=>'/hero/'+f.id+'/'+pose+'.png'
 type Pair=[Fighter|null,Fighter|null]
@@ -51,6 +51,7 @@ function Effect({hero,reverse}:{hero:Fighter;reverse:boolean}){
         hero.school==='water'?<path className="duel-wave" d="M190 290 Q280 345 380 238T528 200Q608 85 652 199Q591 168 626 289Q420 383 190 290"/>:
         <path className="duel-trail" d={hero.school==='wind'?'M200 242Q418 30 603 242':hero.school==='leaf'?'M200 242Q399 -60 603 242':'M200 242H603'} pathLength="1"/>}
     </svg>
+    {hero.id==='frostlion'&&[0,1,2].map(i=><span key={i} className={'ice-crest crest'+i}>❄</span>)}
     {arrow&&[0,1,2].map(i=><div key={i} className={'duel-ring ring'+i}>⭐</div>)}
     <div className="duel-shot">{arrow?<svg viewBox="0 0 160 50"><path d="M5 24L0 6L29 15H112L105 4L156 25L105 46L112 35H29L0 44Z" fill="#ff9e25" stroke="#861745" strokeWidth="4"/><path d="M9 25H144" stroke="#fffda6" strokeWidth="7"/></svg>:hero.icon}</div>
     {hero.school==='fire'&&<><div className="duel-shot high">🔥</div><div className="duel-shot low">🔥</div></>}
