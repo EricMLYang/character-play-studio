@@ -4,9 +4,9 @@ import AnimPlayer from '../anim/AnimPlayer'
 import type { Clip } from '../anim/clip'
 import { hasNameScene, loadNameScene } from '../names/scenes'
 import { lineOf } from '../story/scene'
-import { preloadVoice, say, stopSpeech, voiceDuration } from '../lib/audio'
+import { preloadVoice, say, stopSpeech, lasts } from '../lib/audio'
 import { blip, cheer, magic, rightNote, tap, whoosh } from '../lib/sfx'
-import { NAMES, NAME_FIXED, askLine, partLine, partSpans } from '../../shared/names.mjs'
+import { NAME_FIXED, askLine, partLine, partSpans } from '../../shared/names.mjs'
 import { fits, litParts, nextSlot, slotsOf, tilesFor, wallOf, type Card, type Slot, type Tile } from './nameplay'
 import { litIndex } from './stories'
 import { Confetti, SubBar, emojiArt } from './ui'
@@ -44,7 +44,6 @@ type Fly = { dx: number; dy: number }
 const RATE = 0.85
 /** 字落進格子時噴出去的小星星：八顆，各往一個方向（角度） */
 const SPARKS = [0, 45, 90, 135, 180, 225, 270, 315]
-const lasts = (text: string) => (voiceDuration(text) ?? 0.28 * [...text].length + 0.5) * 1000
 
 export default function Names({ library, progress, onBack, onDone }: {
   library: CharEntry[]
@@ -374,6 +373,3 @@ function Emoji({ emoji, className = '' }: { emoji: string; className?: string })
   const art = emojiArt(emoji)
   return art ? <img className={`names-emoji ${className}`} src={art} alt="" draggable={false} /> : <span className={`names-emoji ${className}`}>{emoji}</span>
 }
-
-/** 牆上有幾個名字（首頁入口的小字用）：只算有動畫的 */
-export const namesOnWall = () => NAMES.filter((n) => hasNameScene(n.id)).length

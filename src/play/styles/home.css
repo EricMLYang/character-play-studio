@@ -110,25 +110,7 @@
 .bank-bar { position: absolute; left: 10px; right: 10px; bottom: 3px; height: 4px; border-radius: 999px; background: rgba(46,42,38,.16); }
 .bank-bar i { display: block; height: 100%; border-radius: 999px; background: var(--ink); opacity: .55;
   transition: width .5s cubic-bezier(.2,1.5,.4,1); }
-.quests .bank { flex-shrink: 0; }
 
-/* 首頁那隻角色：看他的紀錄挑一件現在可以做的事（nudge.ts），按一下直接過去 */
-.buddy { display: flex; align-items: center; gap: 4px; padding: 6px 12px 6px 6px; border-radius: 28px; text-align: left;
-  background: #fff; box-shadow: 0 6px 0 rgba(0,0,0,.09), 0 14px 26px rgba(0,0,0,.08);
-  transition: transform .15s cubic-bezier(.2,1.7,.4,1);
-  animation: placeIn .38s cubic-bezier(.2,1.6,.4,1) backwards; }
-.buddy:hover { transform: translateY(-3px); }
-.buddy:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.09); }
-.buddy-go { display: flex; align-items: center; gap: 12px; text-align: left; }
-.buddy-img { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; animation: bob 2.4s ease-in-out infinite; }
-.buddy-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.buddy-text b { font-size: 19px; line-height: 1.3; }
-.buddy-text small { align-self: flex-start; padding: 3px 12px; border-radius: 999px; background: var(--c0); color: #fff;
-  font-size: 13px; font-weight: 800; }
-/* 唸出來：他還不會讀字 */
-.buddy-listen { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%;
-  background: var(--paper); font-size: 20px; }
-.buddy-listen:active { transform: translateY(2px); }
 .home :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .viewer-exits { display: flex; flex-wrap: wrap; gap: 8px; }
 .viewer-close { min-height: 46px; }
@@ -236,15 +218,9 @@
   .card-emoji { font-size: 38px; width: 58px; height: 58px; border-radius: 20px; }
   .card-zhuyin { font-size: 22px; }
   .card-badge { top: 8px; right: 6px; font-size: 10px; }
-  .buddy { flex: 1 1 100%; padding: 3px 8px 3px 3px; gap: 2px; border-radius: 20px; }
-  .buddy-go { gap: 8px; }
-  .buddy-img { width: 48px; height: 48px; }
-  .buddy-text b { font-size: 15px; }
-  .buddy-text small { font-size: 12px; padding: 2px 10px; }
-  .buddy-listen { width: 36px; height: 36px; font-size: 17px; }
   .today-stars { font-size: 20px; }
   .today-label { font-size: 12px; }
-  /* 這一條要塞下星星存摺加三件事：存摺只留數字，三件事只留圖示跟進度 */
+  /* 星星存摺縮小、只留數字 */
   .bank { padding: 2px 9px 5px 4px; gap: 2px; }
   .bank-bar { left: 7px; right: 7px; bottom: 2px; height: 3px; }
   .bank-star { font-size: 20px; }
@@ -258,51 +234,12 @@
 
 @media (max-height: 500px) and (orientation: landscape) {
   /* 橫躺只有三百多 px 高：字卡縮一號，不然一張 260px 的字卡在這個高度只看得到上面一截（遊戲架在檔尾） */
-  .quests { padding-bottom: 4px; }
   .word-cards > .card { width: 118px; height: 186px; }
   .card-char { font-size: 54px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card, .card-emoji { transition: none; }
-}
-
-/* ---------- 今天的三件事（today.ts）：看得完、有進度、做完打勾 ---------- */
-.quests { display: flex; align-items: center; gap: 10px; padding: 0 28px 12px; flex-wrap: wrap;
-  animation: placeIn .34s cubic-bezier(.2,1.6,.4,1) .42s backwards; }
-.quests-title { flex-shrink: 0; font-size: 15px; font-weight: 800; color: rgba(46,42,38,.72); }
-.quests.all .quests-title { color: var(--ink); }
-.quest { display: flex; align-items: center; gap: 9px; padding: 7px 14px 7px 9px; border-radius: 999px; background: #fff; text-align: left;
-  box-shadow: 0 4px 0 rgba(0,0,0,.07); transition: transform .15s cubic-bezier(.2,1.7,.4,1); }
-.quest:hover { transform: translateY(-2px); }
-.quest:active { transform: translateY(3px); box-shadow: none; }
-.quest.done { background: linear-gradient(135deg, #FFF3CF, #FFE49A); }
-.quest-icon { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%;
-  background: var(--paper); font-size: 19px; line-height: 1; }
-.quest.done .quest-icon { background: #fff; }
-.quest-text { display: flex; flex-direction: column; gap: 4px; min-width: 104px; }
-.quest-text b { font-size: 14px; line-height: 1.2; }
-.quest-short { display: none; }
-.quest-bar { display: block; height: 6px; border-radius: 999px; background: rgba(46,42,38,.1); overflow: hidden; }
-.quest-bar i { display: block; height: 100%; border-radius: 999px; background: var(--c0); transition: width .45s cubic-bezier(.2,1.5,.4,1); }
-.quest.done .quest-bar i { background: var(--c3); }
-.quest-n { flex-shrink: 0; font-size: 13px; font-weight: 800; color: rgba(46,42,38,.6); }
-
-@media (max-width: 700px) {
-  .quests { gap: 6px; padding: 0 14px 8px; }
-  /* 三件事要排得進一行：標題收起來，只留圖示、名字與進度 */
-  .quests-title { display: none; }
-  .quest { flex: 1 1 0; min-width: 0; gap: 7px; padding: 4px 8px 4px 4px; }
-  .quest-icon { width: 26px; height: 26px; font-size: 15px; }
-  .quest-text { min-width: 0; flex: 0 1 auto; gap: 2px; }
-  /* 名字排不下就換短的（看字、認字、拼詞），不要讓它變成「看 3 …」 */
-  .quest-long { display: none; }
-  .quest-short { display: block; font-size: 12px; white-space: nowrap; }
-  /* 進度條在這個寬度只剩二十幾 px，看不出長短；數字講得更清楚 */
-  .quest-bar { display: none; }
-  .quest-n { font-size: 11px; }
-  /* 「今天看了 N 個字」跟「看 3 個字」講同一件事，手機上留一個就好，空間要留給字卡 */
-  .home-invite:has(+ .quests) .today { display: none; }
 }
 
 /* ---------- 「我的東西」：點星星存摺打開（Mine.tsx） ---------- */
@@ -386,23 +323,6 @@
   .trail-node, .trail-pin { width: 44px; height: 44px; }
   .trail-node img { width: 36px; height: 36px; }
   .trail-road { left: 21px; width: 10px; }
-}
-
-/*
- * 筆電與平板上的「今天的三件事」。這幾條要擺在檔案最後：那一條的基本樣式是後來接在檔尾的，
- * 寫在上面那些 @media 裡會被它蓋回去。
- */
-@media (min-width: 701px) and (max-width: 1400px) {
-  /* 標題拿掉、名字那欄窄一點，星星存摺加三件事才排得進一行 */
-  .quests-title { display: none; }
-  .quest-text { min-width: 76px; }
-}
-/* 直的平板（約 900px 以下）：三件事的全名排不下，換短的（看字、認字、拼詞） */
-@media (min-width: 701px) and (max-width: 900px) {
-  .quest-long { display: none; }
-  .quest-short { display: block; font-size: 13px; white-space: nowrap; }
-  /* 768px 上差最後 2px 就折行 */
-  .quest-text { min-width: 64px; }
 }
 
 /* ---------- 今天的路（today.ts）：打開就在這裡，五站走完就結束。這是主畫面，要撐滿 ---------- */

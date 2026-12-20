@@ -1,6 +1,6 @@
 import { validBattle } from './battle.mjs'
 import { validQuest } from './adventures.mjs'
-import { THEMES, joinWord } from './factory.mjs'
+import { validFactory } from './factory.mjs'
 import { GAGS } from './gags.mjs'
 import { PART_CHARS } from './part-tales.mjs'
 import { recordBattle, recordQuest, recordFactory, recordGag, seePartScene, taiwanDay, completeWatch, addTrace, discover, fuseWord, validStrokes, saveWord, validWord, recall, validPuzzle, solvePuzzle, validRadical, findFamily, validBook, readBook, readStory, recordStoryRecall, spellName } from './domain.mjs'
@@ -9,7 +9,7 @@ import { validName } from './names.mjs'
 import { COMBOS } from './spells.mjs'
 
 /**
- * 孩子端的每一種紀錄：觀看、描字搬進小鎮、魔法鍋發現、字火車組的詞、餵怪獸、詞語拼圖。
+ * 孩子端的每一種紀錄：觀看、描字搬進小鎮、字火車組的詞，以及各個遊戲的結果。
  * 孩子端（離線時畫面先動）跟伺服器（真的存檔）都從這張表套用，規則只寫一次。
  *
  * 新遊戲要記東西：在這裡加一種，規則本身寫在 domain.mjs（純函式、好測）。
@@ -23,13 +23,8 @@ export const PLAY_EVENTS = {
   quest: {error:'冒險紀錄不正確', chars:()=>[], valid:validQuest, apply:recordQuest},
   townVisit: {error:'小鎮紀錄不正確', chars:()=>[], valid:e=>e.char==='town',
     apply:(p,e)=>p.townLast && Date.parse(p.townLast)>=Date.parse(e.at)?p:{...p,townLast:e.at}},
-  factory: { error:'造詞工廠紀錄不正確', apply:recordFactory, chars:()=>[],
-    valid: e=>THEMES.some(t=>{
-      const words=t.choices.map(([c])=>joinWord(t.base,c))
-      if (!words.includes(e.char)) return false
-      if (e.mode==='mission') return words.includes(e.target)
-      return ['free','pen','retry'].includes(e.mode) && e.target===undefined
-    }) },
+  // 造詞工廠：char 是演出來的詞（不是字，所以不查字庫），任務模式的 target 是題目要的那個詞
+  factory: { error: '造詞工廠紀錄不正確', valid: validFactory, chars: () => [], apply: recordFactory },
   gag: { error: '搞怪字紀錄不正確', apply: recordGag,
     valid: e => GAGS.some(g => g.char === e.char) && [0, 1, 2, 3].includes(e.result) },
   partScene: { error: '部首小劇場紀錄不正確', valid: (e) => PART_CHARS.includes(e.char),
@@ -38,6 +33,7 @@ export const PLAY_EVENTS = {
   // blind＝遮起來憑記憶寫的（沒有這個欄位就是照著描）
   trace: { error: '描字紀錄不正確', valid: (e) => validStrokes(e.strokes) && (e.blind === undefined || typeof e.blind === 'boolean'),
     apply: (p, e) => addTrace(p, e.char, e.strokes, e.at, e.blind === true) },
+  // 魔法鍋的發現：遊戲已經拿掉、沒人再送，留著收舊裝置佇列裡的紀錄（仍算部首家族那顆星，見 domain.mjs 的 discover）
   discover: { error: '發現紀錄不正確', apply: (p, e) => discover(p, e.char, e.at) },
   // char 是整個詞，每個字都要在字庫裡
   word: { error: '組詞紀錄不正確', valid: (e) => validWord(e.char), chars: (e) => [...e.char],

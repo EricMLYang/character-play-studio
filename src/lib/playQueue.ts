@@ -1,3 +1,4 @@
+import type { Progress } from '../types'
 import { recordPlay, ApiError } from './api'
 import { applyEvent, eventKind, type PlayEvent } from '../../shared/play-events.mjs'
 
@@ -22,6 +23,22 @@ export function pendingEvents(): PlayEvent[] {
 function save(events: PlayEvent[]) {
   memory = events
   try { localStorage.setItem(KEY, JSON.stringify(events)); memory = undefined } catch { /* Keep in memory and retry the API. */ }
+}
+
+/**
+ * 開機時把伺服器還沒收到的紀錄疊到它給的進度上，剛剛玩的才不會看起來不見了。
+ * 有一筆套不上（例如那個冒險後來改名、拿掉了）就只跳過那一筆：不能讓整個孩子端開不起來，
+ * 也不能擋住後面的補送——那筆送到伺服器會被 422 丟掉，佇列才清得乾淨。
+ */
+export function replayPending(progress: Progress, completed: Progress['completedEvents'] = {}): Progress {
+  return pendingEvents().filter((e) => !completed[e.id]).reduce((p, e) => {
+    try {
+      return applyEvent(p, e)
+    } catch (error) {
+      console.warn('跳過套不上的紀錄', e, error)
+      return p
+    }
+  }, progress)
 }
 export function queueEvent(event: PlayEvent) {
   const events = pendingEvents()

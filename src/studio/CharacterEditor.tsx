@@ -92,7 +92,7 @@ function CharacterForm({ entry, providers, disabled, onSaved, onDeleted, onClose
         <input value={fields.words} onChange={set('words')} placeholder="例：生日🎂、日出🌅" maxLength={200} />
       </label>
       <p className="st-hint">孩子端會把這些詞顯示在字卡旁邊並唸出來，把字放回他已經會說的話裡。每個詞後面接一個圖示（可省略），孩子看圖就知道那是什麼。每個詞都必須含這個字，讀音也要跟上面的注音一致。</p>
-      <label className="st-field">場景（背景小動畫、魔法鍋反應）
+      <label className="st-field">場景（背景小動畫）
         <select value={fields.scene} onChange={set('scene')}>
           <option value="">未分類（閃亮）</option>
           {Object.entries(SCENE_LABELS).filter(([id]) => id !== 'sparkle').map(([id, label]) => <option key={id} value={id}>{label}</option>)}

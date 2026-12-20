@@ -6,7 +6,7 @@ import { PART_LINES } from '../shared/part-tales.mjs'
 // 唸字音檔：孩子端會唸的每一句（字、語詞、小故事、小鎮自我介紹、動畫劇本的 cue）
 // 預先用這台 Mac 的 `say` 做成 m4a，放在 public/voice/，前端照 index.json 播音檔。
 // 好處：唸字時機是固定的（可以用音檔長度驗證）、手機上也出聲、每台裝置聲音一樣。
-// 沒有音檔的句子（字火車臨時接出來的詞、魔法鍋的反應）前端會退回瀏覽器即時朗讀。
+// 沒有音檔的句子（例如字火車臨時接出來的詞）前端會退回瀏覽器即時朗讀。
 //
 // 字庫一變動、動畫劇本一存檔，伺服器就會自動補做缺的句子；手動重做：npm run voice
 // 換聲音：CPS_VOICE=Sandy npm run dev（會整批重做）；CPS_VOICE=off 完全關掉（測試用）。
@@ -54,6 +54,22 @@ export function voiceTexts(db, extra = []) {
   out.delete('')
   return [...out]
 }
+
+/**
+ * 不屬於哪一個字的句子：動畫劇本的 cue、對戰角色的名字，加上 shared 裡每一張語音表。
+ * 新增一張語音表（shared 裡匯出的 XXX_LINES、XXX_FIXED 或 xxxLines()）要加在這裡，不然那些句子不會有音檔，
+ * 孩子聽到的會是系統朗讀；tests/voice.test.mjs 會擋漏掉的。
+ */
+export function sharedVoiceLines() {
+  return [
+    ...clipSayTexts(), ...BATTLE_LINES, ...battleNames(), ...Object.values(FIXED_LINES), ...PART_LINES, ...GAG_LINES, ...FACTORY_LINES, ...QUEST_LINES, ...PARTNER_SERVES,
+    ...radicalLines(), ...bookLines(), ...soundLines(), ...spellLines(), ...storyLines(), ...nameLines(), ...zhuyinLines(), ...breakfastLines(),
+    ...Object.values(SUN_SPELL_LINES), ...Object.values(TOWN_ACTIVITY_LINES),
+  ]
+}
+
+/** 整批同步要有音檔的每一句：字庫的每個字（含隱藏中的）加上上面那些，去重。打包 App 也用它檢查音檔齊不齊。 */
+export const allVoiceTexts = (db = loadCharacters()) => voiceTexts(db, sharedVoiceLines())
 
 /** 動畫劇本裡 cues 的 say 字串（劇本一律寫成 say: '…'）。 */
 export function clipSayTexts(dir = CLIPS) {
@@ -109,11 +125,7 @@ export function syncVoice({ texts, onProgress } = {}) {
   const run = async () => {
     fs.mkdirSync(VOICE, { recursive: true })
     const full = !texts
-    const wanted = full ? voiceTexts(loadCharacters(), [
-      ...clipSayTexts(), ...BATTLE_LINES, ...battleNames(), ...Object.values(FIXED_LINES), ...PART_LINES, ...GAG_LINES, ...FACTORY_LINES, ...QUEST_LINES, ...PARTNER_SERVES, ...radicalLines(), ...bookLines(), ...soundLines(),
-      ...spellLines(), ...storyLines(), ...nameLines(), ...zhuyinLines(), ...breakfastLines(),
-      ...Object.values(SUN_SPELL_LINES), ...Object.values(TOWN_ACTIVITY_LINES),
-    ]) : [...new Set(texts.filter(Boolean))]
+    const wanted = full ? allVoiceTexts() : [...new Set(texts.filter(Boolean))]
     const index = loadVoiceIndex()
     if (index.voice !== VOICE_NAME) index.items = {}
     const items = full ? {} : { ...index.items }

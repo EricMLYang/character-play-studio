@@ -3,6 +3,7 @@ import { TOWN_ACTIVITY_LINES as VOICE } from '../../shared/town-activities.mjs'
 import { LINES } from '../../shared/voice-lines.mjs'
 import { sayAll } from '../lib/audio'
 import { boing, cheer, tap } from '../lib/sfx'
+import { pick } from '../lib/random'
 import type { CharEntry, CharWord, Progress, Resident } from '../types'
 import { pickDecoy } from './dishes'
 import { Handwriting } from './Glyphs'
@@ -87,7 +88,7 @@ function ActivityDialog({ title, onClose, children }: {
 function makeLetter(people: Person[], known: string[], previous?: string) {
   const others = people.filter(({ entry }) => entry.char !== previous)
   const pool = others.length ? others : people
-  const person = pool[Math.floor(Math.random() * pool.length)]
+  const person = pick(pool)
   const char = person.entry.char
   const residents = people.map(({ entry }) => entry.char)
   const decoy = pickDecoy(char, residents, known) ?? residents.find((other) => other !== char) ?? known.find((other) => other !== char)

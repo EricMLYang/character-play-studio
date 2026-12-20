@@ -57,7 +57,7 @@ export default function StudioApp() {
   const generation = useRef<AbortController | null>(null)
   useEffect(() => () => generation.current?.abort(), [])
 
-  // setParts：學習小結要算「每個字做得到幾顆星」，拆字表沒設好的話魔法鍋那顆永遠算不到（孩子端在 PlayApp 設）
+  // setParts：學習小結借用孩子端的模組（今天的路、故事的字卡），挑干擾字要查拆字表，沒設好算出來會跟孩子端不一樣（孩子端在 PlayApp 設）
   const reload = () => getLibrary().then((l) => { setParts(l.parts); setLib(l) })
   /** iPad 單機版匯出的紀錄檔（存在 pCloud 或「檔案」）：只補 Mac 還沒收過的那幾筆 */
   const importFromDevice = async () => {

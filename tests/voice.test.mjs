@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 process.env.CPS_VOICE = 'off'
-const { textsForEntry, voiceTexts, clipSayTexts, syncVoice } = await import('../server/voice.mjs')
+const { textsForEntry, voiceTexts, clipSayTexts, syncVoice, sharedVoiceLines, allVoiceTexts } = await import('../server/voice.mjs')
 
 test('a character\'s spoken lines match what the player and the town actually say', () => {
   const entry = { char: '火', words: [{ text: '火車', emoji: '🚂' }, { text: '火山' }], concept: { hook: '小火苗跳舞。' } }
@@ -30,4 +30,51 @@ test('clip cues are read from the script files', () => {
 
 test('voice generation is skipped quietly when turned off', async () => {
   assert.deepEqual(await syncVoice(), { skipped: 'off' })
+})
+
+test('FIXED_LINES 的每一句都有程式在用：沒人唸的句子不要留著做音檔、打包進 iPad', async () => {
+  const { FIXED_LINES } = await import('../shared/voice-lines.mjs')
+  const ROOT = path.resolve(import.meta.dirname, '..')
+  const files = []
+  const walk = (dir) => {
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, f.name)
+      if (f.isDirectory()) walk(p)
+      else if (/\.(ts|tsx|mjs)$/.test(f.name) && !f.name.startsWith('voice-lines.')) files.push(p)
+    }
+  }
+  for (const dir of ['src', 'shared', 'server']) walk(path.join(ROOT, dir))
+  const code = files.map((f) => fs.readFileSync(f, 'utf8')).join('\n')
+  const unused = Object.keys(FIXED_LINES).filter((key) => !new RegExp(`\\.${key}\\b`).test(code))
+  assert.deepEqual(unused, [])
+})
+
+test('shared 裡每一張語音表都進了整批同步的清單（漏了，那些句子就沒有音檔，iPad 上只能用系統朗讀）', async () => {
+  const ROOT = path.resolve(import.meta.dirname, '..')
+  const { BONUSES, bonusLines } = await import('../shared/bonuses.mjs')
+  // 要帶參數的表沒辦法直接叫，這裡寫怎麼列出它的全部句子；新加一個帶參數的就要在這裡補一行
+  const WITH_ARGS = { bonusLines: () => Object.values(BONUSES).flatMap(bonusLines) }
+  const wanted = new Set(sharedVoiceLines())
+  const tables = []
+  for (const file of fs.readdirSync(path.join(ROOT, 'shared')).filter((f) => f.endsWith('.mjs'))) {
+    const mod = await import(`../shared/${file}`)
+    for (const [name, value] of Object.entries(mod)) {
+      // 語音表的命名：XXX_LINES、XXX_FIXED、XXX_SAY、XXX_VOICE、XXX_SERVES（物件或陣列），或 xxxLines()
+      if (!/(_LINES|Lines|_FIXED|_SAY|_VOICE|_SERVES)$/.test(name)) continue
+      let lines
+      if (typeof value === 'function') {
+        if (value.length && !WITH_ARGS[name]) assert.fail(`${file} 的 ${name} 要帶參數：在這個測試的 WITH_ARGS 寫怎麼列出它的全部句子`)
+        lines = value.length ? WITH_ARGS[name]() : value()
+      } else lines = Array.isArray(value) ? value : Object.values(value).filter((v) => typeof v === 'string')
+      tables.push(name)
+      const missing = lines.filter((line) => line && !wanted.has(line))
+      assert.deepEqual(missing.slice(0, 5), [], `${file} 的 ${name} 有 ${missing.length} 句不在 server/voice.mjs 的 sharedVoiceLines`)
+    }
+  }
+  // 確定真的有掃到東西（命名規則改了這個測試就會變成空轉）
+  for (const name of ['FIXED_LINES', 'BATTLE_LINES', 'storyLines', 'bonusLines', 'SHELF_VOICE']) assert.ok(tables.includes(name), name)
+  // 整批清單＝字庫的每一句＋上面那些
+  const db = { characters: [{ char: '日', words: [{ text: '日出' }] }] }
+  const all = new Set(allVoiceTexts(db))
+  assert.ok(textsForEntry(db.characters[0]).every((t) => all.has(t)) && [...wanted].every((t) => !t || all.has(t)))
 })

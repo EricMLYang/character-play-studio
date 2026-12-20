@@ -26,7 +26,7 @@ export type CharEntry = {
   /** 把字放回孩子已經會說的話裡：日 → 生日🎂、日出🌅。每個詞都含這個字。 */
   words?: CharWord[]
   concept: { object: string; morph: string; hook: string }
-  /** 背景小動畫與魔法鍋反應用的分類；沒填就是 sparkle */
+  /** 字卡背景小動畫用的分類（Viewer 的 Scene）；沒填就是 sparkle */
   scene?: Scene
   status: 'seed' | 'prompted' | 'live'
   priority: number
@@ -75,7 +75,7 @@ export type Progress = {
   version?: number
   watched: Record<string, { count: number; first?: string; last: string }>
   town?: Record<string, Resident>
-  /** 魔法鍋變出來過的字 → 第一次發現的時間 */
+  /** 魔法鍋（2026-10-24 拿掉）變出來過的字 → 第一次發現的時間；舊紀錄照樣算「找到牠的家」那顆星 */
   lab?: Record<string, string>
   /** 字火車：他自己組的詞 → 最後一次組的時間 */
   words?: Record<string, string>
@@ -89,11 +89,12 @@ export type Progress = {
   stories?: Record<string, StoryLog>
   /** 部首小劇場：演過的字與第一次看到的時間，不算答對 */
   partScenes?: Record<string, string>
-  /** 搞怪字研究所，first 是第一次完成操作的時間。 */
+  /** 冒險：哪一個冒險（shared/adventures.mjs 的 id）→ 劇情走到哪、拿過的徽章、從哪裡進來 */
   quests?: Record<string,import('../shared/adventures.mjs').QuestLog>
   familyLast?: string
   townLast?: string
   factory?: Record<string,{seen:number; free:number; writes:number; attempts:number; right:number; days:string[]}>
+  /** 搞怪字研究所：開過幾次、玩過的日子、三種結果各幾次；first 是第一次完成操作的時間 */
   gags?: Record<string, { opens: number; days: string[]; counts: number[]; first?: string }>
   /** 故事後聽音找字，每題只留第一下，保留時間供跨日比較。 */
   storyRecall?: StoryAnswer[]

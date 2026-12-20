@@ -1,5 +1,6 @@
 import { FIXED_LINES } from '../../shared/voice-lines.mjs'
 import { boing, boom, burp, inflate, liftoff, magic, snore, yawn } from '../lib/sfx'
+import { pick } from '../lib/random'
 
 /**
  * 餵大怪獸：肚子撐滿之後會發生什麼事。每次抽一種，四種都輪過一遍才會重複，保持新鮮。
@@ -55,7 +56,7 @@ export const FINALE_IDS = Object.keys(FINALES) as FinaleId[]
 export function pickFinale(bag: FinaleId[], last: FinaleId | null, random = Math.random): { id: FinaleId; bag: FinaleId[] } {
   let pool = bag.length ? bag : FINALE_IDS.filter((id) => id !== last)
   if (!pool.length) pool = FINALE_IDS
-  const id = pool[Math.floor(random() * pool.length)]
+  const id = pick(pool, random)
   const rest = bag.length ? bag.filter((x) => x !== id) : FINALE_IDS.filter((x) => x !== id && x !== last).concat(last && last !== id ? [last] : [])
   return { id, bag: rest }
 }

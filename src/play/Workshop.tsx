@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Progress } from '../types'
-import { preloadVoice, say, sayAll, stopSpeech, voiceDuration } from '../lib/audio'
+import { preloadVoice, say, sayAll, stopSpeech, lasts } from '../lib/audio'
 import { boing, cheer, ladder, snap, tap } from '../lib/sfx'
 import { RADICAL_FIXED, RADICALS } from '../../shared/radicals.mjs'
 import { loadChar } from './Strokes'
@@ -16,7 +16,6 @@ import type { NextStop } from './Roots'
  * 蓋字工坊（building.ts 有為什麼）：格子裡放著字的一半，下面三塊部首積木，哪一塊放上去會變成那個字？
  * 拖上去或點一下都可以；放對了部首從它那一邊滑進來「喀」一聲合體，接著演它的意思（水滴下來）。
  */
-const lasts = (text: string) => (voiceDuration(text) ?? 0.3 * [...text].length + 0.5) * 1000
 const RATE = 0.8
 const BEAT = 360
 const RADICAL_COLOR = '#0F7FA8'

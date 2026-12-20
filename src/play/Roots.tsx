@@ -2,13 +2,13 @@ import PartTale, { PartDoor } from './PartTale'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import HanziWriter from 'hanzi-writer'
 import type { CharEntry, Progress } from '../types'
-import { preloadVoice, say, stopSpeech, voiceDuration } from '../lib/audio'
+import { preloadVoice, say, stopSpeech, lasts } from '../lib/audio'
 import { blip, boing, cheer, ladder, magic, tap, whoosh } from '../lib/sfx'
 import { LINES } from '../../shared/voice-lines.mjs'
 import { RADICAL_FIXED, RADICAL_LINES } from '../../shared/radicals.mjs'
 import { SOUND_LINES } from '../../shared/phonetics.mjs'
 import { loadChar } from './Strokes'
-import { familiesIn, familyFor, foundIn, homesFor, nameFamilies, pickFinds, sizeOf, storyMembers, type Family, type FindRound } from './families'
+import { familiesIn, familyFor, parseFamilyWant, foundIn, homesFor, nameFamilies, pickFinds, sizeOf, storyMembers, type Family, type FindRound } from './families'
 import { PARTNERS } from './partners'
 import { useDrag } from './useDrag'
 import { stopAfter, type Stop, type StopGo } from './today'
@@ -29,8 +29,6 @@ type Screen = { kind: 'hall' } | { kind: 'story'; family: Family } | { kind: 'fi
   | { kind: 'build'; family: Family; round: number }
 type Stage = 'origin' | 'change' | 'members' | 'common' | 'end'
 
-/** 這句話大概要唸多久 */
-const lasts = (text: string) => (voiceDuration(text) ?? 0.3 * [...text].length + 0.5) * 1000
 /** 句子之間的空拍 */
 const BEAT = 360
 const RATE = 0.8
@@ -52,7 +50,7 @@ export default function Roots({ onScene, library, progress, want, path, onWalk, 
   const families = useMemo(() => familiesIn(library), [library])
   // want 可以是「字」（今天的路：開它的部首家）或「家族id:字」（字卡上點的那一家）
   const [film, setFilm] = useState<number>()
-  const [wantFamily, wantChar] = want?.includes(':') ? want.split(':') : [undefined, want]
+  const { family: wantFamily, char: wantChar } = parseFamilyWant(want)
   const [screen, setScreen] = useState<Screen>(() => {
     const family = wantFamily ? families.find((f) => f.id === wantFamily) : wantChar ? familyFor(wantChar, families) : undefined
     return family ? { kind: 'story', family } : { kind: 'hall' }

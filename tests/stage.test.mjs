@@ -16,7 +16,7 @@ registerHooks({
 })
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const { SCENES, sceneFor, skyAt, parallax, emojiCode } = await import('../src/play/stageScenes.ts')
+const { SCENES, skyAt, parallax, emojiCode } = await import('../src/play/stageScenes.ts')
 const { POSES, poseFor, REACT_MS } = await import('../src/play/poses.ts')
 
 test('天色照時間：早上、白天、傍晚、晚上，跨午夜也對', () => {
@@ -42,9 +42,9 @@ test('景的道具都有 3D 圖（沒有新圖檔要畫），而且不擋畫面�
   }
 })
 
-test('每個遊戲畫面都有景，沒列到的退回草地', () => {
-  for (const id of ['home', 'feed', 'roots', 'book', 'puzzle', 'town', 'train']) assert.equal(sceneFor(id).id, id)
-  assert.equal(sceneFor('mine').id, 'meadow')
+test('每個景的 id 跟它在表上的名字一樣；外框退回用的首頁與草地都在（哪個遊戲用哪個景見 explore-shelf.test）', () => {
+  for (const [id, scene] of Object.entries(SCENES)) assert.equal(scene.id, id)
+  assert.ok(SCENES.home && SCENES.meadow)
 })
 
 test('視差：手指在正中間不動，在邊上是 ±1，超出去也不會更多', () => {

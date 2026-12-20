@@ -1,6 +1,7 @@
 import type { CharEntry, Progress, StoryAnswer } from '../types'
 import { taiwanDay } from '../../shared/domain.mjs'
 import { pickDecoys } from './puzzles'
+import { pick } from '../lib/random'
 import { STORIES, choiceChars, stickersOf, storyChars, type Story, type StoryPage, type ChoicePage } from '../../shared/stories.mjs'
 
 /**
@@ -98,7 +99,7 @@ export function storyQuestion(library: CharEntry[], progress: Progress, tried: s
   const candidates = known.filter(c => tried.includes(c.char) && !recent.has(c.char) && !pending.some(a => a.char === c.char))
   const weak = candidates.filter(c => misses.has(c.char) || progress.recall?.[c.char]?.wrong)
   const pool = weak.length ? weak : candidates
-  const target = pool[Math.floor(random() * pool.length)]
+  const target = pick(pool, random)
   if (!target) return
   const cards = makeCards(known, target, tried, random)
   if (cards) return { target: target.char, cards }

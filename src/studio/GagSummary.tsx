@@ -1,11 +1,12 @@
 import { GAGS } from '../../shared/gags.mjs'
+import { nextDayReturns } from '../../shared/domain.mjs'
 import type { Progress } from '../types'
 
 export default function GagSummary({ progress }: { progress: Progress }) {
   const rows = GAGS.map(g => {
     const data = progress.gags?.[g.char]
     const days = data?.days ?? []
-    const nextDay = days.some((day,i) => i > 0 && Date.parse(day) - Date.parse(days[i-1]) === 86400000)
+    const nextDay = nextDayReturns(days) > 0
     const tests = (progress.storyRecall ?? []).filter(a => a.char === g.char && data?.first && Date.parse(a.at) > Date.parse(data.first))
     const counts = data?.counts ?? [0,0,0]
     return { ...g, days, counts, nextDay, tests, opens: data?.opens ?? 0, plays: counts.reduce((a,b) => a+b,0) }

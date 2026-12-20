@@ -1,10 +1,11 @@
 import { QUESTS } from '../../shared/adventures.mjs'
-import { FACTORY_WORDS } from '../../shared/factory.mjs'
+import { FACTORY_WORDS, factoryFound } from '../../shared/factory.mjs'
 import GagSummary from './GagSummary'
 import { useState } from 'react'
 import { inkPath } from '../play/conjuring'
 import type { CharEntry, Progress } from '../types'
 import { summarize } from './summary'
+import { nextDayReturns } from '../../shared/domain.mjs'
 import SpellGallery from './SpellGallery'
 import { pathDone, todayPath } from '../play/today'
 
@@ -94,7 +95,7 @@ export default function LearningSummary({ progress, characters, onPick }: {
         </tr></thead><tbody>{QUESTS.map(q=>{
           const row=progress.quests?.[q.id]
           if(!row)return null
-          const returns=row.days.filter((d,i)=>i>0 && Date.parse(d)-Date.parse(row.days[i-1])===86400000).length
+          const returns=nextDayReturns(row.days)
           return <tr key={q.id}><th>{q.title}</th>
             {['home','story','gag','factory'].map(k=><td key={k}>{row.sources[k]??0}</td>)}
             <td>{row.starts}</td><td>{row.resumes??0}</td><td>{row.finishes}</td><td>{returns}</td>
@@ -105,7 +106,7 @@ export default function LearningSummary({ progress, characters, onPick }: {
       <GagSummary progress={progress}/>
       {progress.factory && <section className="st-card st-gags st-factory">
         <h4>🏭 造詞工廠</h4>
-        <p>已發現 {FACTORY_WORDS.filter(w=>progress.factory?.[w]?.seen).length} / 12 個詞</p>
+        <p>已發現 {factoryFound(progress)} / {FACTORY_WORDS.length} 個詞</p>
         <div><table><thead><tr>
           {['詞語','自由選字','寫完','遊玩天數','任務首答正確'].map(label=><th key={label}>{label}</th>)}
         </tr></thead><tbody>{FACTORY_WORDS.map(word=>{

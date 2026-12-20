@@ -17,7 +17,10 @@ import Story from './Story'
 import Names from './Names'
 import { knownCount } from './dishes'
 import { collectedNames } from '../../shared/names.mjs'
+import { questWant } from '../../shared/adventures.mjs'
+import { FACTORY_WORDS, factoryFound } from '../../shared/factory.mjs'
 import type { Stop, StopGo } from './today'
+import type { SceneId } from './stageScenes'
 
 /**
  * 首頁「自己逛逛」裡可以去的地方（今天的路那五站也是從這裡挑，today.ts）。一個遊戲一筆：入口按鈕、網址（#/<id>）、
@@ -29,13 +32,15 @@ import type { Stop, StopGo } from './today'
  *
  * 加一個新遊戲：
  * 1. 寫畫面元件（src/play/<Game>.tsx），樣式放 src/play/styles/<game>.css 並在 play.css 接上
- * 2. 規則拆成純函式放另一個檔，檔名**不要只有大小寫不同**（River.tsx 配 river.ts 在 macOS 上會
- *    被 TypeScript 當成同一個檔；跳石頭過河用 crossing.ts、小偵探用 guessing.ts）
+ * 2. 規則拆成純函式放另一個檔，檔名**不要只有大小寫不同**（Puzzle.tsx 配 puzzle.ts 在 macOS 上會
+ *    被 TypeScript 當成同一個檔，所以規則檔叫 puzzles.ts、books.ts）
  * 3. 要記進度的話：規則寫在 shared/domain.mjs，在 shared/play-events.mjs 加一種紀錄，Progress 型別加欄位。
- *    考的能力跟既有遊戲一樣就共用那一種紀錄（跳石頭過河與小偵探都記 recall，跟餵大怪獸同一份記住程度）
+ *    考的能力跟既有遊戲一樣就共用那一種紀錄（造詞工廠的經典模式記 puzzle，跟詞語拼圖同一份）
  * 4. 有固定台詞的話：shared/voice-lines.mjs 加句型，音檔就會預先做好。他還不會讀字，畫面上的話要唸得出來
  * 5. 在下面 GAMES 加一筆（排在哪裡就是遊戲架上的位置）；剛做好的加 fresh: true，首頁入口會亮一顆 🆕（他進去過一次就不亮）。
- *    入口那一格的底色寫 .place-<id>（各遊戲自己的樣式檔第一行），tests/explore-shelf.test.mjs 也要加上它
+ *    入口那一格的底色寫 .place-<id>（各遊戲自己的樣式檔第一行），tests/explore-shelf.test.mjs 也要加上它。
+ *    背景寫在同一筆：scene 挑一個景（沒寫是草地），自己畫背景的加 ownStage: true。PlayApp 不認得個別遊戲，不要在那裡加特例。
+ *    不佔遊戲架一格、只從別的畫面走進去的，加在檔尾的 SCREENS
  * 6. 如果這個遊戲是某一顆星星的來源（shared/domain.mjs 的 STAR_DEEDS.where）：接 ctx.want，
  *    讓進來的第一題就出那個字
  */
@@ -68,9 +73,13 @@ export type GameContext = {
   /** 去另一個遊戲（小鎮的夥伴那一排會用） */
   go: (id: string, want?:string) => void
   /**
-   * 他為了哪個字來的：字卡上點「還差這顆星星 → 去」進來時是那個字（#/<id>?w=<字>）。
+   * 他為了什麼來的（網址的 #/<id>?w=…）。大多數遊戲是一個字：字卡上點「還差這顆星星 → 去」進來時是那個字，
    * 有接的遊戲要讓**進來的第一題**出這個字——他要的是那一顆星星，進來卻考別的字就等於白跑一趟。
    * 「再玩一次」就不算了（那時他已經在玩這個遊戲，不是為了那個字來的）。
+   *
+   * 兩個遊戲另有格式，組與拆都用它們自己的函式，不要手拼字串：
+   * - 字的家族：字，或「家族id:字」（families.ts 的 familyWant／parseFamilyWant）
+   * - 冒險：「來源.冒險id」，小鎮的收藏再帶「.造型」（shared/adventures.mjs 的 questWant／parseQuestWant）
    */
   want?: string
 }
@@ -86,6 +95,10 @@ export type Game = {
   /** 入口按鈕上的小字 */
   subtitle: (progress: Progress) => string
   render: (ctx: GameContext) => ReactNode
+  /** 底下那片景（stageScenes.ts 的 SCENES），走進來的小旋律也照它（sfx.ts 的 arrive）；沒寫是草地 */
+  scene?: SceneId
+  /** 自己畫背景（例如餵大怪獸的天色跟著端菜的夥伴）：外框就不放共用的那片景 */
+  ownStage?: true
 }
 
 export const GAMES: Game[] = [
@@ -94,7 +107,7 @@ export const GAMES: Game[] = [
     id: 'story', icon: '📚', title: '故事屋', fresh: true,
     subtitle: (p) => { const n = Object.values(p.stories || {}).reduce((sum, s) => sum + Object.keys(s.seen || {}).length, 0); return n ? `${n} 張貼紙` : '你讀的字會演出來' },
     render: (ctx) => (
-      <Story onAdventure={id=>ctx.go('adventure','story.'+id)} onScene={char => ctx.record({ kind: 'partScene', char })} library={ctx.library} progress={ctx.progress} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
+      <Story onAdventure={id=>ctx.go('adventure',questWant('story',id))} onScene={char => ctx.record({ kind: 'partScene', char })} library={ctx.library} progress={ctx.progress} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
         onBreakfast={() => ctx.go('breakfast')}
         onSticker={(story, beat) => ctx.record({ kind: 'story', char: story, beat })}
         onDone={(story) => ctx.record({ kind: 'story', char: story, done: true })}
@@ -108,13 +121,15 @@ export const GAMES: Game[] = [
     render: ctx => <GagLab {...ctx}/>,
   },
   {
-    id: 'puzzle', icon: '🏭', title: '造詞工廠', fresh: true,
-    subtitle: p => `換一個字，發現 ${Object.values(p.factory??{}).filter(r=>r.seen).length} / 12 種故事`,
+    // id 還是 'puzzle'：這一格原本是詞語拼圖，網址（#/puzzle）和裝置上記的「進去過」都用這個 id，改名會讓 🆕 又亮起來
+    id: 'puzzle', icon: '🏭', title: '造詞工廠', fresh: true, scene: 'puzzle',
+    subtitle: p => `換一個字，發現 ${factoryFound(p)} / ${FACTORY_WORDS.length} 種故事`,
     render: ctx => <Factory ctx={ctx}/>,
   },
   {
     // 2026-11-06 第二夜：寫出來，就變出來（Spell.tsx）。描字有史以來 13 次，這個遊戲是為了讓他想寫
-    id: 'spell', icon: '🪄', title: '魔法筆', fresh: true,
+    // 背景是他的魔法世界（World.tsx），不放共用的景
+    id: 'spell', icon: '🪄', title: '魔法筆', fresh: true, ownStage: true,
     subtitle: (p) => { const n = Object.keys(p.town || {}).length; return n ? `寫過 ${n} 個字` : '寫什麼就變什麼' },
     render: (ctx) => (
       <Spell onFactory={()=>ctx.go('factorypen')} library={ctx.library} progress={ctx.progress} stars={ctx.stars} want={ctx.want} focus={ctx.focus} path={ctx.path} onWalk={ctx.walk} onBack={ctx.back} onTown={() => ctx.go('town')}
@@ -138,7 +153,8 @@ export const GAMES: Game[] = [
     render: ctx => <Battle {...ctx}/>,
   },
   {
-    id: 'feed', icon: '🍽️', title: '餵大怪獸',
+    // 天色跟著端菜的夥伴（partners.ts 的 skyFor），景自己放
+    id: 'feed', icon: '🍽️', title: '餵大怪獸', scene: 'feed', ownStage: true,
     subtitle: (p) => { const n = knownCount(p); return n ? `認得 ${n} 個字` : '牠肚子好餓' },
     // 跳石頭過河與小偵探 2026-10-24 併進來了：夥伴來端菜、第三道是一筆一筆畫的神秘料理
     render: (ctx) => (
@@ -148,16 +164,17 @@ export const GAMES: Game[] = [
     ),
   },
   {
-    id: 'town', icon: '🏡', title: '我的小鎮',
+    id: 'town', icon: '🏡', title: '我的小鎮', scene: 'town',
     subtitle: (p) => { const n = Object.keys(p.town || {}).length; return n ? `住了 ${n} 個字` : '寫一個字搬進來' },
     render: (ctx) => (
       <Town residents={ctx.progress.town || {}} progress={ctx.progress} library={ctx.library} hues={ctx.hues} stars={ctx.stars}
-        onPick={ctx.open} onBack={ctx.back} onGame={ctx.go} onRecall={(char, ok) => ctx.record({ kind: 'recall', char, ok })} />
+        onPick={ctx.open} onBack={ctx.back} onGame={ctx.go} onRecall={(char, ok) => ctx.record({ kind: 'recall', char, ok })}
+        onVisit={() => ctx.record({ kind: 'townVisit', char: 'town' })} />
     ),
   },
   {
     // 2026-10-24 併進小書後拿掉入口，10/28 他說還是喜歡，放回「自己逛逛」（不在今天的路上）
-    id: 'train', icon: '🚂', title: '字火車', fresh:true,
+    id: 'train', icon: '🚂', title: '字火車', fresh: true, scene: 'train',
     subtitle: () => '自己接一個詞',
     render: (ctx) => (
       <Train groups={ctx.groups} saved={ctx.savedWords} onBack={ctx.back}
@@ -166,7 +183,7 @@ export const GAMES: Game[] = [
     ),
   },
   {
-    id: 'book', icon: '📖', title: '指讀小書', fresh: true,
+    id: 'book', icon: '📖', title: '指讀小書', fresh: true, scene: 'book',
     subtitle: (p) => { const n = Object.keys(p.books || {}).length; return n ? `讀過 ${n} 句` : '自己讀一本小書' },
     render: (ctx) => (
       <Book library={ctx.library} progress={ctx.progress} focus={ctx.focus} stars={ctx.stars} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
@@ -174,7 +191,7 @@ export const GAMES: Game[] = [
     ),
   },
   {
-    id: 'roots', icon: '🏠', title: '字的家族', fresh: true,
+    id: 'roots', icon: '🏠', title: '字的家族', fresh: true, scene: 'roots',
     subtitle: (p) => { const n = Object.values(p.radicals || {}).reduce((sum, f) => sum + Object.keys(f).length, 0); return n ? `找到 ${n} 個家人` : '部首會變身' },
     render: (ctx) => (
       <Roots onScene={char => ctx.record({ kind: 'partScene', char })} library={ctx.library} progress={ctx.progress} want={ctx.want} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
@@ -183,9 +200,17 @@ export const GAMES: Game[] = [
   },
 ]
 
-/** 早餐店從餵大怪獸和故事結尾進去，不另佔遊戲架一格。 */
-const breakfast = { render: (ctx: GameContext) => <Breakfast onBack={ctx.back} /> }
+/**
+ * 從別的地方走進去、不佔遊戲架一格的畫面。網址一樣是 #/<id>，欄位跟 GAMES 一樣（不用入口按鈕的那幾個）。
+ */
+export type Screen = Pick<Game, 'id' | 'render' | 'scene' | 'ownStage'>
+const SCREENS: Screen[] = [
+  // 冒險：首頁的冒險入口，故事屋、搞怪字、造詞工廠的「🚀」，小鎮的收藏（want 的格式見 GameContext）
+  { id: 'adventure', render: (ctx) => <Adventure ctx={ctx} /> },
+  // 魔法筆的「去造詞工廠寫詞」：直接開寫字模式
+  { id: 'factorypen', render: (ctx) => <Factory ctx={ctx} pen /> },
+  // 早餐店：從餵大怪獸和故事結尾進去。背景自己畫，到站的小旋律借餵大怪獸的
+  { id: 'breakfast', scene: 'feed', ownStage: true, render: (ctx) => <Breakfast onBack={ctx.back} /> },
+]
 
-const questGame = { render: (ctx: GameContext) => <Adventure ctx={ctx}/> }
-const penFactory = { render: (ctx: GameContext) => <Factory ctx={ctx} pen/> }
-export const gameById = (id: string) => id === 'adventure' ? questGame : id === 'factorypen' ? penFactory : id === 'breakfast' ? breakfast : GAMES.find((g) => g.id === id)
+export const gameById = (id: string): Screen | undefined => GAMES.find((g) => g.id === id) ?? SCREENS.find((s) => s.id === id)

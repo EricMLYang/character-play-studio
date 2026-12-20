@@ -58,6 +58,3 @@ export default function InkReveal({ char, running, onDrawn, onUnavailable }: {
     </div>
   )
 }
-
-/** 畫完全部筆畫了沒（呼叫端用來決定要不要給提示） */
-export const strokesOf = (data: CharData | null) => data?.strokes.length ?? 0

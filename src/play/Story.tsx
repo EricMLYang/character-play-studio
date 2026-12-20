@@ -3,7 +3,6 @@ import {taiwanDay} from '../../shared/domain.mjs'
 import {readItem,writeItem} from '../lib/deviceStore'
 import {bookmark,emptyShelf,reviewBook,tabs,unlocked,visibleBooks,type ShelfState,type Tab} from './storyShelf'
 import SecretShow from './bonus/SecretShow'
-import './styles/shelf.css'
 import { questForStory } from '../../shared/adventures.mjs'
 import BonusShow from './bonus/BonusShow'
 import { editions } from './bonus/registry'
@@ -16,7 +15,7 @@ import AnimPlayer from '../anim/AnimPlayer'
 import { PROP_PREFIX, propSrc, type Clip } from '../anim/clip'
 import { hasScenes, loadScenes, type Scenes } from '../story/scenes'
 import { lineOf } from '../story/scene'
-import { preloadVoice, say, sayAll, stopSpeech, voiceDuration } from '../lib/audio'
+import { preloadVoice, say, sayAll, stopSpeech, lasts } from '../lib/audio'
 import { blip, boing, cheer, magic, tap, whoosh } from '../lib/sfx'
 import { LINES } from '../../shared/voice-lines.mjs'
 import { BLANK, STORY_FIXED, advances, askLead, beatOf, coverOf, filled, isChoice, type ChoicePage, type Story as Tale, type StoryOption } from '../../shared/stories.mjs'
@@ -45,7 +44,6 @@ type Step = 'bonus' | 'cover' | 'wait' | 'play' | 'held' | 'choose' | 'filled' |
 type Reading = { book: Book; scenes: Scenes; turn: boolean; had: Set<string> }
 
 const RATE = 0.85
-const lasts = (text: string) => (voiceDuration(text) ?? 0.28 * [...text].length + 0.5) * 1000
 const PUNCT = /[。！？，]/
 
 export default function Story({ onAdventure, onScene, library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onAnswer, onRead }: {
@@ -463,7 +461,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
               </div>
               {saved&&<button className="shelf-link" onClick={()=>begin(b,saved.mark.bonus?editions.find(e=>e.id===id):undefined)}>↻ 從頭讀</button>}
               {tab==='gifts'&&!gift&&<button className="shelf-link" onClick={()=>say(V.locked,RATE)}>🔒 {missing(b)} 張</button>}
-              {gift&&tab!=='gifts'&&<button className="shelf-link gift" onClick={()=>showSecret(b)}>🎁 {EXTRAS[id][0]}</button>}
+              {gift&&tab!=='gifts'&&<button className="shelf-link gift" onClick={()=>showSecret(b)}>🎁 {EXTRAS[id].title}</button>}
               {b.open
                 ? <button disabled={!b.count} onClick={()=>begin(b,undefined,last?'last':'album')} className="story-stickers" aria-label={`貼紙 ${b.stickers.filter((s) => s.got).length} / ${b.stickers.length}`}>
                     {b.stickers.map((s) => <span key={s.beat} className={'story-dot' + (s.got ? ' got' : '')} aria-hidden>{s.got ? <Emoji emoji={s.emoji} /> : '?'}</span>)}
@@ -513,7 +511,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
           </div>
           <p className="story-done-note">{left ? `還有 ${left} 張貼紙沒找到，試試別的字！` : '這本的貼紙全部找到了！'}</p>
           <div className="story-actions">
-            {unlocked(book)&&<button className="story-btn go" onClick={()=>showSecret(book)}>🎁 {EXTRAS[tale.id][0]}</button>}
+            {unlocked(book)&&<button className="story-btn go" onClick={()=>showSecret(book)}>🎁 {EXTRAS[tale.id].title}</button>}
             {adventure && <button className="story-btn go story-adventure" onClick={()=>{tap();clear();stopSpeech();onAdventure(adventure.id)}}>
               {adventure.icon} {adventure.title} →
             </button>}

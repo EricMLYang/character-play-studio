@@ -14,7 +14,6 @@ import type { StrokeData } from './building'
 import { holdCelebrations } from './hold'
 import { useDrag } from './useDrag'
 import { SubBar } from './ui'
-import './styles/part-tale.css'
 
 const acts = [
   { prompt: lines.eggStart, base: '白', next: lines.eggHatch, options: [

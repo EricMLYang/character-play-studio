@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Combo } from '../../shared/spells.mjs'
 import { SPELL_FIXED } from '../../shared/spells.mjs'
 import { RADICAL_FIXED } from '../../shared/radicals.mjs'
-import { sayAll, voiceDuration } from '../lib/audio'
+import { sayAll, lasts } from '../lib/audio'
 import * as sfx from '../lib/sfx'
 import { ACT_SOUND, CONJURE_MS, MANY, flipFor, inkPath } from './conjuring'
 import { emojiArt } from './ui'
@@ -13,7 +13,6 @@ import { emojiArt } from './ui'
  * 動作跟單字的變身共用 conjure.css 的 .cj-act-*。
  */
 const RATE = 0.85
-const lasts = (t: string) => (voiceDuration(t) ?? 0.28 * [...t].length + 0.5) * 1000
 type Step = 'show' | 'join' | 'pop' | 'act' | 'end'
 export type Written = { char: string; strokes: number[][] }
 

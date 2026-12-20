@@ -3,6 +3,7 @@ import { RADICALS, RADICAL_FIXED, familyOf, type Radical } from '../../shared/ra
 import { SOUNDS } from '../../shared/phonetics.mjs'
 import { LINES } from '../../shared/voice-lines.mjs'
 import { wordsFor } from './puzzles'
+import { shuffle } from '../lib/random'
 
 /**
  * 字的家族（Roots.tsx）的規則：哪幾家要出現、故事裡介紹誰、「找家人」出哪幾題。純函式，好測。
@@ -20,6 +21,17 @@ export type Family = Radical & {
   list: CharEntry[]
   /** 詞家族：家人是這些詞 */
   words?: { text: string; emoji?: string }[]
+}
+
+/**
+ * 進字的家族時帶的 want（games.tsx 的 GameContext.want）：只有字（今天的路：開它住的那一家），
+ * 或「家族id:字」（字卡上點的那一家）。組與拆都走這兩個函式，字串格式只有這裡知道。
+ */
+export const familyWant = (familyId: string, char: string) => `${familyId}:${char}`
+export function parseFamilyWant(want?: string): { family?: string; char?: string } {
+  if (!want?.includes(':')) return { char: want }
+  const [family, char] = want.split(':')
+  return { family, char }
 }
 
 /** 部首家看得到的字少於這個數就先不出現：只有一個字的家講不出「它們有什麼共同點」；聲音家門牌本身就是示範，一個家人就夠 */
@@ -112,13 +124,4 @@ export function pickFinds(family: Family, families: Family[], progress: Progress
 export function nameFamilies(name: string, families: Family[]) {
   const homes = [...name].map((char) => ({ char, family: familyFor(char, families) }))
   return homes.every((h) => h.family) ? homes as { char: string; family: Family }[] : []
-}
-
-function shuffle<T>(list: T[], random: () => number) {
-  const out = [...list]
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]]
-  }
-  return out
 }

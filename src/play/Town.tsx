@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CharEntry, Progress, Resident } from '../types'
 import { say, sayAll, stopSpeech } from '../lib/audio'
 import { boing, cheer, ladder, tap, toot, splash, plop } from '../lib/sfx'
+import { pick, shuffle } from '../lib/random'
 import { FIXED_LINES, LINES } from '../../shared/voice-lines.mjs'
 import { residentLevel, taiwanDay } from '../../shared/domain.mjs'
 import { napOf } from './naps'
@@ -23,7 +24,7 @@ const seed = (char: string) => [...char].reduce((h, c) => (h * 31 + c.codePointA
  * 我的小鎮：他描完的字會搬進來，用他自己的筆跡當身體。
  * 點居民會跳一下、唸出自己和一個語詞；遮起來憑記憶寫一次就長大。
  */
-export default function Town({ residents, progress, library, hues, stars, onPick, onBack, onGame, onRecall }: {
+export default function Town({ residents, progress, library, hues, stars, onPick, onBack, onGame, onRecall, onVisit }: {
   residents: Record<string, Resident>
   /** 記住程度（誰睡著了，naps.ts） */
   progress: Progress
@@ -36,8 +37,17 @@ export default function Town({ residents, progress, library, hues, stars, onPick
   onPick: (char: string) => void
   onBack: () => void
   onGame: (id: string,want?:string) => void
+  /** 走進小鎮（今天的路「回家」那一站看今天來過沒有） */
+  onVisit: () => void
 }) {
   const [talking, setTalking] = useState<string | null>(null)
+  // 每次走進小鎮記一次；ref 擋住開發模式 StrictMode 把 effect 跑兩次
+  const visited = useRef(false)
+  useEffect(() => {
+    if (visited.current) return
+    visited.current = true
+    onVisit()
+  }, [])
   const [hop, setHop] = useState(0)
   // 最新搬來的站最前面，他一進來就看得到剛剛寫的那個字
   const people = useMemo(() => library
@@ -68,7 +78,7 @@ export default function Town({ residents, progress, library, hues, stars, onPick
     tap()
     setTalking(entry.char)
     setHop((h) => h + 1)
-    const word = entry.words?.[Math.floor(Math.random() * entry.words.length)]
+    const word = entry.words && pick(entry.words)
     say(word ? LINES.townWord(entry.char, word.text) : LINES.townHello(entry.char), 0.8)
   }
 
@@ -200,7 +210,7 @@ function Wake({ entry, resident, library, progress, party, onNext, onRecall, onA
   const [cards] = useState(() => {
     const known = Object.keys(progress.watched).filter((c) => library.some((e) => e.char === c))
     const decoy = pickDecoy(entry.char, known, library.map((c) => c.char))
-    return [entry.char, decoy].filter(Boolean).sort(() => Math.random() - 0.5)
+    return shuffle([entry.char, decoy].filter(Boolean))
   })
   const [wrong, setWrong] = useState<string[]>([])
   const [up, setUp] = useState(party)

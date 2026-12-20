@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {QUESTS, QUEST_LINES, recommendQuest, questForStory} from '../shared/adventures.mjs'
+import {QUESTS, QUEST_LINES, recommendQuest, questForStory, questFor, questWant, parseQuestWant, QUEST_SOURCES} from '../shared/adventures.mjs'
+import {GAGS} from '../shared/gags.mjs'
+import {THEMES} from '../shared/factory.mjs'
 import {recordEvent, acceptEvent} from '../shared/play-events.mjs'
 import {findFamily,readStory,taiwanDay} from '../shared/domain.mjs'
 import {storyById} from '../shared/stories.mjs'
@@ -78,4 +80,32 @@ test('只有重玩部首更新今日成績，拿貼紙不更新讀完日',()=>{
   const p=readStory(readStory({},'cold',null,true,night),'cold','page',false,morning)
   assert.equal(p.stories.cold.completed,night)
   assert.equal(p.stories.cold.last,morning)
+})
+
+test('搞怪字、造詞工廠連到冒險的字與主題都真的存在，而且一個只連到一個冒險', () => {
+  const gags = new Set(GAGS.map((g) => g.char))
+  const bases = new Set(THEMES.map((t) => t.base))
+  for (const [from, known] of [['gags', gags], ['factory', bases]]) {
+    const seen = new Set()
+    for (const q of QUESTS) {
+      for (const key of q[from] ?? '') {
+        assert.ok(known.has(key), `${q.id} 的 ${from} 裡的「${key}」不存在`)
+        assert.ok(!seen.has(key), `「${key}」同時連到兩個冒險`)
+        seen.add(key)
+        assert.equal(questFor(from, key), q)
+      }
+    }
+  }
+})
+
+test('進冒險帶的 want：每一種來源組出來再拆回去都一樣；只寫冒險 id 算直接進來', () => {
+  for (const q of QUESTS) {
+    for (const source of QUEST_SOURCES) {
+      assert.deepEqual(parseQuestWant(questWant(source, q.id)), { quest: q, source, badge: undefined })
+    }
+    assert.deepEqual(parseQuestWant(questWant('town', q.id, 2)), { quest: q, source: 'town', badge: 2 })
+    assert.deepEqual(parseQuestWant(q.id), { quest: q, source: 'direct', badge: undefined })
+  }
+  assert.equal(parseQuestWant('home.nothing').quest, undefined)
+  assert.equal(parseQuestWant(undefined).source, 'direct')
 })

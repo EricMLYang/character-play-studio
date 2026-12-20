@@ -5,8 +5,9 @@ import { taiwanDay, starIndex } from '../../shared/domain.mjs'
 import { browseCharacters } from '../../shared/selection.mjs'
 import { hasPick, matchesPick, togglePick, type ZhuyinPick } from '../../shared/zhuyin.mjs'
 import { hasMovie } from '../anim/clips'
-import { applyEvent, pendingEvents, queueEvent, flushEvents, type PlayEvent } from '../lib/playQueue'
+import { applyEvent, replayPending, queueEvent, flushEvents, type PlayEvent } from '../lib/playQueue'
 import { arrive } from '../lib/sfx'
+import { pick } from '../lib/random'
 import { Confetti } from './ui'
 import Home, { type ExploreMemo } from './Home'
 import Viewer from './Viewer'
@@ -22,7 +23,7 @@ import Crown from './Crown'
 import DayCard from './DayCard'
 import { useCelebrationsHeld } from './hold'
 import Stage, { useStagePointer } from './Stage'
-import { sceneFor } from './stageScenes'
+import type { SceneId } from './stageScenes'
 import { recentMade } from './magicWorld'
 import { GAMES, gameById, type GameContext, type NewEvent } from './games'
 import { useRoute, type Route } from './route'
@@ -56,6 +57,8 @@ export default function PlayApp() {
   const { route, go, back } = useRoute()
   const game = gameById(route.screen)
   const screen = game ? route.screen : 'home'
+  // 這個畫面的景（games.tsx 每一筆的 scene），首頁有自己的
+  const scene: SceneId = game ? game.scene ?? 'meadow' : 'home'
   const active = route.char ?? null
   const ride = route.ride ?? null
   const home = useRef<HTMLDivElement>(null)
@@ -63,7 +66,7 @@ export default function PlayApp() {
   // 走進一個地方響那個地方的小旋律（第一次打開不響：還沒有人碰過畫面，瀏覽器也不讓出聲）
   const arrived = useRef(false)
   useEffect(() => {
-    if (arrived.current) arrive(sceneFor(screen === 'breakfast' ? 'feed' : screen).id)
+    if (arrived.current) arrive(scene)
     arrived.current = true
   }, [screen])
   const lastActive = useRef<string | null>(null)
@@ -93,8 +96,7 @@ export default function PlayApp() {
     getLibrary().then((l) => {
       setParts(l.parts)
       setLib(l)
-      const completed = l.progress.completedEvents || {}
-      setProgress(pendingEvents().filter((e) => !completed[e.id]).reduce(applyEvent, { ...EMPTY, ...l.progress }))
+      setProgress(replayPending({ ...EMPTY, ...l.progress }, l.progress.completedEvents))
       sync()
     }).catch(() => setError('暫時開不起來，請確認服務已啟動後重新整理。'))
     window.addEventListener('online', sync)
@@ -143,7 +145,7 @@ export default function PlayApp() {
   const zhuyinOn = Boolean(zhuyin && hasPick(zhuyin))
   const items = useMemo(() => (zhuyin && zhuyinOn ? pool.filter((c) => matchesPick(c.zhuyin, zhuyin)) : pool), [pool, zhuyin, zhuyinOn])
 
-  // 星星可能在任何一個遊戲裡拿到（看完影片、描完字、餵怪獸認出來、拼好詞、魔法鍋變出來），
+  // 星星可能在任何一個遊戲裡拿到（看完影片、憑記憶寫出來、餵怪獸認出來、在詞裡讀到、找到它的家），
   // 所以「拿到了！」這一下放在最外框，一個地方管全部，遊戲本身不用各做一次。
   const [pop, setPop] = useState<{ key: number; icon: string; text: string; big: boolean } | null>(null)
   /** 星星集滿一段，開出一位新夥伴（partners.ts） */
@@ -224,7 +226,7 @@ export default function PlayApp() {
   const surprise = useCallback(() => {
     const pool = items.filter((c) => !progress.watched[c.char])
     const from = pool.length ? pool : items
-    if (from.length) open(from[Math.floor(Math.random() * from.length)].char)
+    if (from.length) open(pick(from).char)
   }, [items, progress, open])
 
   // ---------- 記紀錄 ----------
@@ -234,12 +236,6 @@ export default function PlayApp() {
     setProgress((p) => applyEvent(p, full))
     sync()
   }, [sync])
-
-  const townOpen = useRef(false)
-  useEffect(()=>{
-    if (lib && screen==='town' && !townOpen.current) record({kind:'townVisit',char:'town'})
-    townOpen.current=!!lib && screen==='town'
-  },[lib,screen,record])
 
   if (!lib) return <div className="boot">{error || '載入中…'}</div>
 
@@ -262,8 +258,8 @@ export default function PlayApp() {
 
   return (
     <div className="play">
-      {/* 底下那片景（stageScenes.ts）；餵大怪獸的天色跟著端菜的夥伴，它自己放一片；魔法筆的背景是他的魔法世界 */}
-      {screen !== 'feed' && screen !== 'spell' && screen !== 'breakfast' && <Stage screen={screen} />}
+      {/* 底下那片景（stageScenes.ts）；自己畫背景的遊戲（games.tsx 的 ownStage）不放 */}
+      {!game?.ownStage && <Stage scene={scene} />}
       <div className="screen" ref={home}>
         {/*
           key 帶上 want：他已經站在這個遊戲裡、從字卡點「去 →」進來的時候，

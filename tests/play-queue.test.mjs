@@ -30,7 +30,8 @@ globalThis.fetch = async (url, init) => {
 const accept = async () => [200, { watched: {} }]
 const offline = async () => { throw new TypeError('Failed to fetch') }
 
-const { queueEvent, pendingEvents, flushEvents } = await import('../src/lib/playQueue.ts')
+const { queueEvent, pendingEvents, flushEvents, replayPending } = await import('../src/lib/playQueue.ts')
+const { PLAY_EVENTS } = await import('../shared/play-events.mjs')
 const watch = (char, id) => ({ char, id, at: '2026-09-26T01:00:00Z' })
 const warn = console.warn
 
@@ -89,5 +90,26 @@ test('blocked browser storage keeps the queue in memory and still delivers it', 
   assert.equal(pendingEvents().length, 1)
   await flushEvents()
   assert.equal(sent.length, 1)
+  assert.deepEqual(pendingEvents(), [])
+})
+
+test('開機疊排隊的紀錄：套不上的那一筆跳過，其他照疊，之後照樣補送', async () => {
+  console.warn = () => {}
+  // 規則寫得再小心也可能漏掉一種舊資料：模擬冒險的規則套用時丟例外
+  const { apply } = PLAY_EVENTS.quest
+  PLAY_EVENTS.quest.apply = () => { throw new TypeError('boom') }
+  try {
+    queueEvent({ kind: 'quest', char: 'renamed', action: 'pick', index: 0, id: 'event-1', at: '2026-09-26T01:00:00Z' })
+    queueEvent(watch('山', 'event-2'))
+    queueEvent(watch('水', 'event-3'))
+    const progress = replayPending({ watched: {} }, { 'event-3': { char: '水', day: '2026-09-26' } })
+    assert.equal(progress.watched['山'].count, 1, '壞的那筆後面的紀錄照樣疊上')
+    assert.equal(progress.watched['水'], undefined, '伺服器已經算過的不再疊')
+  } finally {
+    PLAY_EVENTS.quest.apply = apply
+  }
+  server = async (_, body) => (body.char === 'renamed' ? [422, { error: '冒險紀錄不正確' }] : accept())
+  await flushEvents()
+  assert.deepEqual(sent.map((s) => s.id), ['event-1', 'event-2', 'event-3'], '跳過的那筆照樣送出，伺服器回 422 才丟掉')
   assert.deepEqual(pendingEvents(), [])
 })

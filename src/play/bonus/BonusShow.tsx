@@ -7,7 +7,6 @@ import type { StrokeData } from '../building'
 import { Frame } from './Kit'
 import { canTap, endAfterTap, lengthOfAct } from './motion'
 import type { Cue, Edition } from './types'
-import '../styles/bonus.css'
 
 export default function BonusShow({ edition, char, onFinish }: { edition: Edition; char: string; onFinish: () => void }) {
   const { Stage, shots, sounds } = edition

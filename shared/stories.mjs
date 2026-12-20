@@ -2767,7 +2767,7 @@ export const STORY_FIXED = {
 
 /** 要先做成音檔的句子：固定句、書名、每一句故事、填好的整句、空格前那一段 */
 export function storyLines() {
-  const out = new Set([...Object.values(SHELF_VOICE), ...Object.values(EXTRAS).flat(), ...Object.values(STORY_FIXED), ...Object.values(BONUSES).flatMap(bonusLines)])
+  const out = new Set([...Object.values(SHELF_VOICE), ...Object.values(EXTRAS).flatMap((e) => [e.title, ...e.lines]), ...Object.values(STORY_FIXED), ...Object.values(BONUSES).flatMap(bonusLines)])
   for (const story of STORIES) {
     out.add(story.title)
     for (const page of story.pages) {

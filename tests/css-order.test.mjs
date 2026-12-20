@@ -63,3 +63,13 @@ test('手機版（@media 裡）的規則沒有被後面同一個選擇器的本�
   const bad = FILES.flatMap((full) => overridden(fs.readFileSync(full, 'utf8')).map((b) => `${path.relative(SRC, full)}：${b} 被後面的本體規則蓋掉`))
   assert.deepEqual(bad, [])
 })
+
+test('孩子端的樣式全部從 play.css 接上：元件不直接 import styles/ 底下的檔，疊放順序只有一個地方決定', () => {
+  const play = fs.readFileSync(path.join(SRC, 'play/play.css'), 'utf8')
+  const linked = [...play.matchAll(/@import '\.\/styles\/([\w-]+\.css)';/g)].map((m) => m[1])
+  // styles/ 裡每個檔都接上了，而且只接一次（漏接的檔，只有剛好有元件 import 它的畫面才有樣式）
+  assert.deepEqual([...linked].sort(), fs.readdirSync(path.join(SRC, 'play/styles')).filter((f) => f.endsWith('.css')).sort())
+  const direct = fs.readdirSync(SRC, { recursive: true }).filter((f) => /\.tsx?$/.test(f))
+    .filter((f) => /import\s+['"][^'"]*styles\/[\w-]+\.css['"]/.test(fs.readFileSync(path.join(SRC, f), 'utf8')))
+  assert.deepEqual(direct, [])
+})

@@ -1,5 +1,6 @@
 import type { Progress } from '../types'
 import type { Family } from './families'
+import { shuffle } from '../lib/random'
 
 /**
  * 蓋字工坊：部首家族的第三幕（變身故事 → 找家人 → 蓋字）。
@@ -102,13 +103,4 @@ export const canBuild = (family: Family, families: Family[], progress: Progress,
 export function restChar(parts: { char: string; strokes: number[] }[] | undefined, split: Split) {
   const same = (a: number[], b: number[]) => a.length === b.length && a.every((n, i) => n === b[i])
   return parts?.find((p) => same([...p.strokes].sort((x, y) => x - y), split.rest))?.char
-}
-
-function shuffle<T>(list: T[], random: () => number) {
-  const out = [...list]
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[out[i], out[j]] = [out[j], out[i]]
-  }
-  return out
 }

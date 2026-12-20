@@ -16,7 +16,7 @@ registerHooks({
 
 const { RADICALS, familyOf, radicalLines, radicalGlyphs } = await import('../shared/radicals.mjs')
 const { recordEvent } = await import('../shared/play-events.mjs')
-const { familiesIn, familyFor, foundIn, homesFor, sizeOf, storyMembers, pickFinds, nameFamilies, FIND_ROUNDS } = await import('../src/play/families.ts')
+const { familiesIn, familyFor, foundIn, homesFor, sizeOf, storyMembers, pickFinds, nameFamilies, FIND_ROUNDS, familyWant, parseFamilyWant } = await import('../src/play/families.ts')
 const { SOUNDS, soundLines } = await import('../shared/phonetics.mjs')
 
 const ROOT = path.resolve(import.meta.dirname, '..')
@@ -150,4 +150,10 @@ test('詞家族：同一個字的詞住一起，家人是詞，找到的詞記�
   assert.equal(got.progress.radicals['word-火']['火車'], at)
   assert.equal(foundIn(fire, got.progress), 1)
   assert.ok(recordEvent({ watched: {} }, 'radical', { char: '火', family: 'word-火', word: '喝水', ok: true, id: 'evt-00000302', at }, known).error, '詞裡要有這個字')
+})
+
+test('進字的家族帶的 want：組出來再拆回去一樣；只有字的也認得', () => {
+  assert.deepEqual(parseFamilyWant(familyWant('water', '海')), { family: 'water', char: '海' })
+  assert.deepEqual(parseFamilyWant('海'), { char: '海' })
+  assert.deepEqual(parseFamilyWant(undefined), { char: undefined })
 })

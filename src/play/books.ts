@@ -2,6 +2,7 @@ import type { CharEntry, Progress } from '../types'
 import { taiwanDay } from '../../shared/domain.mjs'
 import { PATTERNS, patternChars, sentenceText, spokenPart, type Pattern } from '../../shared/books.mjs'
 import { NO_PICTURE, wordsFor } from './puzzles'
+import { pick, shuffle } from '../lib/random'
 
 /**
  * 指讀小書（Book.tsx）的規則：今天這本書有哪幾句、每句用哪個句型與語詞、最後一頁的貨架。純函式，好測。
@@ -71,7 +72,7 @@ export function pickBook(library: CharEntry[], progress: Progress, focus: string
     const words = pictureWords(entry)
     // 還沒在小書裡讀過的詞先上
     const fresh = words.filter((w) => !read.has(sentenceText(pattern, w.text)))
-    const word = (fresh.length ? fresh : words)[Math.floor(random() * (fresh.length ? fresh : words).length)]
+    const word = pick(fresh.length ? fresh : words, random)
     return { kind: 'read', pattern, word, char: entry.char, text: sentenceText(pattern, word.text), segments: segmentsOf(pattern, word.text) }
   })
   if (!pages.length) return []
@@ -82,7 +83,7 @@ export function pickBook(library: CharEntry[], progress: Progress, focus: string
     if (shelf.length >= SHELF) break
     if (shelf.some((w) => w.char === c.char)) continue
     const words = pictureWords(c)
-    shelf.push(words[Math.floor(random() * words.length)])
+    shelf.push(pick(words, random))
   }
   const minePattern = patterns[(start + targets.length) % patterns.length]
   if (shelf.length >= 2) pages.push({ kind: 'mine', pattern: minePattern, shelf })
@@ -91,12 +92,3 @@ export function pickBook(library: CharEntry[], progress: Progress, focus: string
 
 /** 這一頁他要指出來的字在句子的第幾個位置（一句裡那個字只出現一次才能問） */
 export const askable = (page: ReadPage) => [...page.text].filter((c) => c === page.char).length === 1
-
-function shuffle<T>(list: T[], random: () => number) {
-  const out = [...list]
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]]
-  }
-  return out
-}

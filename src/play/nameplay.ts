@@ -1,5 +1,6 @@
 import type { CharEntry, Progress } from '../types'
 import { ALIKE } from './alike'
+import { shuffle } from '../lib/random'
 import { NAMES, hasNewScene, isHan, nameChars, spellChars, type Name, type PartSpan } from '../../shared/names.mjs'
 
 /**
@@ -58,13 +59,8 @@ export const DECOYS = 0
 export function tilesFor(name: Name, library: CharEntry[], decoys = DECOYS, rand: () => number = Math.random): Tile[] {
   const own = new Set(nameChars(name))
   const pool = [...new Set(library.map((c) => c.char))].filter((c) => isHan(c) && !own.has(c))
-  const shuffle = <T,>(list: T[]) => {
-    const a = [...list]
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] }
-    return a
-  }
-  const look = shuffle(pool.filter((c) => [...own].some((o) => alike(o, c))))
-  const rest = shuffle(pool.filter((c) => !look.includes(c)))
+  const look = shuffle(pool.filter((c) => [...own].some((o) => alike(o, c))), rand)
+  const rest = shuffle(pool.filter((c) => !look.includes(c)), rand)
   const extra = [...look, ...rest].slice(0, decoys)
   const tiles: Tile[] = [
     ...spellChars(name).map((char, i) => ({ key: `n${i}`, char, decoy: false })),
@@ -73,7 +69,7 @@ export function tilesFor(name: Name, library: CharEntry[], decoys = DECOYS, rand
   // 打散；剛好排成名字原本的順序就再洗一次（不然他不用讀，照著點就好）。
   // 沒有干擾字時兩個字的名字（恐龍、花生…）只剩一種不照順序的排法：洗不到就整排反過來，一定是反的
   for (let k = 0; k < 6; k++) {
-    const mixed = shuffle(tiles)
+    const mixed = shuffle(tiles, rand)
     if (mixed.filter((t) => !t.decoy).map((t) => t.char).join('') !== spellChars(name).join('') || tiles.length < 2) return mixed
   }
   return [...tiles].reverse()

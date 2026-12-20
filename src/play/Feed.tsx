@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CharEntry, Progress } from '../types'
-import { preloadVoice, say, stopSpeech, voiceDuration } from '../lib/audio'
+import { preloadVoice, say, stopSpeech, lasts } from '../lib/audio'
 import { boing, cheer, drum, gulp, hic, ladder, magic, tap } from '../lib/sfx'
 import { streakOf } from './streak'
 import { taiwanDay } from '../../shared/domain.mjs'
@@ -36,8 +36,6 @@ import { stopAfter, type Stop, type StopGo } from './today'
 type Phase = 'hello' | 'ask' | 'oops' | 'got' | 'chomp' | 'yum' | 'swell' | 'climax' | 'back' | 'recap' | 'full'
 
 const POSE: Record<Phase, string> = { hello: 'roar', ask: 'idle', oops: 'oops', got: 'surprised', chomp: 'surprised', yum: 'happy', swell: 'stuffed', climax: 'surprised', back: 'dizzy', recap: 'happy', full: 'happy' }
-/** 這句話大概要唸多久（有音檔就用音檔長度），下一句才不會蓋掉它 */
-const lasts = (text: string) => (voiceDuration(text) ?? 0.3 * [...text].length + 0.5) * 1000
 /** 句子之間的空拍：固定長度，聽起來才有節奏 */
 const BEAT = 380
 /** 點完菜他還沒選，隔多久再提醒一次、最多提醒幾次 */
@@ -311,7 +309,7 @@ export default function Feed({ library, progress, stars, want, onRecall, onPick,
   if (dishes.length < 2) {
     return (
       <div className="feed">
-        <Stage screen="feed" />
+        <Stage scene="feed" />
         <SubBar title="🍽️ 餵大怪獸" onBack={onBack} />
         <div className="feed-empty">
           <img className="feed-monster" src="/hero/monster/idle.png" alt="" />
@@ -334,7 +332,7 @@ export default function Feed({ library, progress, stars, want, onRecall, onPick,
   return (
     <div className={`feed sky-${skyFor(waiter)}`}>
       {/* 天色跟著端菜的夥伴（partners.ts 的 skyFor）；舞台的傍晚叫 dusk */}
-      <Stage screen="feed" sky={STAGE_SKY[skyFor(waiter)]} />
+      <Stage scene="feed" sky={STAGE_SKY[skyFor(waiter)]} />
       <SubBar title="🍽️ 餵大怪獸" stat={`餵了 ${served.length} / ${queue.length} 道`} onBack={onBack} />
       <div className="feed-plates" aria-label={`已經餵了 ${served.length} 道`}>
         <button className="nav-btn feed-breakfast" onClick={onBreakfast}>🥞 怪獸早餐店</button>

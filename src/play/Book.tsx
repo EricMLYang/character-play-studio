@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CharEntry, Progress } from '../types'
-import { preloadVoice, say, stopSpeech, voiceDuration } from '../lib/audio'
+import { preloadVoice, say, stopSpeech, lasts } from '../lib/audio'
 import { blip, boing, cheer, tap, whoosh } from '../lib/sfx'
 import { LINES } from '../../shared/voice-lines.mjs'
 import { BOOK_FIXED, sentenceText } from '../../shared/books.mjs'
@@ -20,7 +20,6 @@ import { stopAfter, type Stop, type StopGo } from './today'
  */
 type Phase = 'cover' | 'reading' | 'ask' | 'right' | 'done'
 
-const lasts = (text: string) => (voiceDuration(text) ?? 0.3 * [...text].length + 0.5) * 1000
 const BEAT = 320
 const RATE = 0.8
 

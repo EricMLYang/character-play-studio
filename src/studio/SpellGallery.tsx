@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { CharEntry, Progress } from '../types'
 import { LEVEL_BADGE, writeLevel } from '../play/wishes'
 import { COMBOS, SPELLS, type Combo, type Spell } from '../../shared/spells.mjs'
-import { sayAll, stopSpeech, voiceDuration } from '../lib/audio'
+import { sayAll, stopSpeech, lasts } from '../lib/audio'
 import { loadChar } from '../play/Strokes'
 import Conjure from '../play/Conjure'
 import Fuse, { type Written } from '../play/Fuse'
@@ -28,7 +28,6 @@ export default function SpellGallery({ characters, progress, onClose }: { charac
   const [auto, setAuto] = useState<number | null>(null)
   const autoRun = useRef(0)
   useEffect(() => () => { autoRun.current++; voice.current?.(); stopSpeech() }, [])
-  const lasts = (t: string) => (voiceDuration(t) ?? 0.28 * [...t].length + 0.5) * 1000
   /** 一個字要播多久：唸完那幾句、變身也演完，再多停一下 */
   const spellMs = (sp: Spell) => Math.max([sp.wish, sp.alt, sp.char, sp.thanks].filter(Boolean).reduce((n, t) => n + lasts(t!) + 300, 0), conjureTotal(hasOrigin(sp.char))) + 600
   const playAll = async () => {

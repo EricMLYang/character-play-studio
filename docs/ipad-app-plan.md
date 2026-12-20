@@ -160,6 +160,8 @@ Mac（開發＋製作，照舊）                         iPad（單機）
 
 ### 2-6 聲音
 - `public/voice/` 照搬（90 MB）。可以只帶 `index.json` 裡快照用得到的句子，省一點空間（選配）
+- `npm run app:build` 會先比對：伺服器整批同步會做的每一句（`server/voice.mjs` 的 `allVoiceTexts`）都要在 `index.json` 裡、檔案也在，缺的話擋下來並列出缺幾句與前幾句。
+  通常是新加的句子還沒做音檔：開著 `npm run dev` 等它補做，或跑 `npm run voice`。真的要先打包就加 `-- --skip-voice-check`（照樣打包，只印警告，缺的句子在 iPad 上用系統朗讀）
 - iPad Safari 規定要使用者先點一下才能出聲音：要確認首頁第一次點擊有沒有把音訊「解鎖」，這一點要到 iPad 實機才驗得出來，先記下
 - 系統朗讀（2 支 narration 影片和缺檔時的備案）在 iPad 上會用 iPad 的中文聲音，口音可能跟 Mac 不同。屬於可接受的備案
 - 授權：美佳是 macOS 內建聲音，個人、非商業、自家使用沒問題；**不上架是前提**

@@ -1,5 +1,6 @@
 import type { CharEntry, Progress } from '../types'
 import { looksAlike } from './dishes'
+import { pick, shuffle } from '../lib/random'
 
 /**
  * 詞語拼圖：看圖、聽一個詞（生日🎂），詞裡缺一個字，從幾張字卡裡把它找出來補上。
@@ -229,7 +230,7 @@ export function shelves(library: CharEntry[], progress: Progress) {
  */
 export function exampleWord(entry: CharEntry, random = Math.random) {
   const concrete = wordsFor(entry).filter((w) => !NO_PICTURE.has(w.text))
-  return concrete.length ? concrete[Math.floor(random() * concrete.length)] : entry.words?.[0]
+  return concrete.length ? pick(concrete, random) : entry.words?.[0]
 }
 
 /** 拼好 word 之後，這個字能拼的詞是不是全部收集到了（have：已經拼過的詞）。 */
@@ -241,13 +242,4 @@ export function completesChar(entry: CharEntry | undefined, have: Set<string>) {
 /** 圖鑑：拼好過的詞，新的在前。 */
 export function collection(progress: Progress) {
   return Object.entries(progress.puzzles || {}).sort((a, b) => Date.parse(b[1].first) - Date.parse(a[1].first)).map(([word, p]) => ({ word, ...p }))
-}
-
-function shuffle<T>(list: T[], random: () => number) {
-  const out = [...list]
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]]
-  }
-  return out
 }

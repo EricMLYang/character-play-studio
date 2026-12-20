@@ -1,5 +1,7 @@
 import type { CharEntry, Media, Progress, Resident, Scene } from '../src/types'
 export function taiwanDay(value?: Date | string): string
+export function addDay(days: string[], at: string): string[]
+export function nextDayReturns(days: string[]): number
 export function isPublished(media: Media): boolean
 export function publishedMedia(entry: CharEntry): Media[]
 export function completeWatch(progress: Progress, char: string, at?: string): Progress

@@ -50,6 +50,39 @@ test('applying an event the app does not know leaves progress untouched', () => 
   assert.equal(applyEvent(progress, { char: '山', id: 'x', at }).watched['山'].count, 1)
 })
 
+test('每一種紀錄送「格式正確但 id 不存在」的事件，套用時都不丟例外', () => {
+  // 孩子端開機會把排隊中的紀錄疊一次，不先過伺服器的檢查：字、故事、冒險後來被拿掉，都不能弄壞開機。
+  // 新增一種紀錄就要在這裡補一筆樣本（下面第一條斷言會提醒）。
+  const samples = {
+    battle: { char: '無', word: '無無', picked: '無', hero: 'nobody', rival: 'none', move: 0, result: 'won' },
+    quest: { char: 'gone', source: 'home', index: 0 },
+    townVisit: { char: 'town' },
+    factory: { char: '無無', mode: 'mission', target: '無有' },
+    gag: { char: '無', result: 1 },
+    partScene: { char: '無' },
+    watch: { char: '無' },
+    trace: { char: '無', strokes: [[0, 0, 1, 1]], blind: true },
+    discover: { char: '無' },
+    word: { char: '無有' },
+    recall: { char: '無', ok: true },
+    puzzle: { char: '無', word: '無有', ok: true },
+    radical: { char: '無', family: 'nofamily', ok: true, word: '無有' },
+    book: { char: '無', text: '無有句子', ok: true, mine: true },
+    story: { char: 'nobook', beat: 'p1:無', done: true },
+    storyRecall: { story: 'nobook', char: '無', picked: '有', cards: ['無', '有', '沒'], after: 1, origin: '2026-09-29T00:00:00Z' },
+    name: { char: 'noname', done: true },
+    fuse: { char: '無有' },
+  }
+  assert.deepEqual(Object.keys(samples).sort(), Object.keys(PLAY_EVENTS).sort())
+  const actions = { quest: ['start', 'pick', 'branch', 'finish', 'restart', 'change', 'leave', 'replay'] }
+  for (const [kind, body] of Object.entries(samples)) {
+    for (const action of actions[kind] ?? [undefined]) {
+      const event = { kind, id: 'event-0001', at, ...body, ...(action && { action }) }
+      assert.doesNotThrow(() => applyEvent(applyEvent({ watched: {} }, event), event), `${kind} ${action ?? ''}`)
+    }
+  }
+})
+
 test('old progress files are upgraded: leftovers dropped, event ids get a day so they can expire', () => {
   const old = { watched: { 山: { count: 1, last: at } }, days: { '2026-09-04': ['日'] }, stickers: ['日'], completedEvents: { 'event-1': '山' } }
   const next = migrateProgress(old, '2026-10-17')
@@ -143,4 +176,48 @@ test('部首短劇每幕兩種不同部首，保留相同筆數的右半邊，�
       assert.equal(counts.size, 1, act.base)
     }
   }
+})
+
+test('玩過的日子：同一天只記一次、照日期排，隔天回訪數得出來（搞怪字、造詞工廠、冒險共用）', async () => {
+  const { addDay, nextDayReturns } = await import('../shared/domain.mjs')
+  // 台灣時間 12/02 凌晨 1 點，UTC 還是 12/01
+  let days = addDay([], '2026-12-01T17:00:00Z')
+  days = addDay(days, '2026-11-30T03:00:00Z')
+  days = addDay(days, '2026-12-01T18:00:00Z')
+  assert.deepEqual(days, ['2026-11-30', '2026-12-02'])
+  assert.equal(nextDayReturns(days), 0)
+  assert.equal(nextDayReturns(addDay(days, '2026-12-01T03:00:00Z')), 2)
+})
+
+test('洗牌、抽一個、估一句唸多久都只有一份（src/lib/random.ts、audio.ts 的 lasts），各遊戲不再自己抄', async () => {
+  const { readdirSync } = await import('node:fs')
+  const { join } = await import('node:path')
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(join(dir, d.name)) : /\.tsx?$/.test(d.name) ? [join(dir, d.name)] : []))
+  const root = new URL('..', import.meta.url).pathname
+  const files = ['src/play', 'src/studio', 'src/lib'].flatMap((d) => walk(join(root, d))).filter((f) => !f.endsWith('src/lib/random.ts') && !f.endsWith('src/lib/audio.ts'))
+  const copies = files.flatMap((f) => {
+    const src = readFileSync(f, 'utf8')
+    const hits = []
+    // 亂數函式叫什麼都算（random、rand…）
+    if (/\w\(\)\s*\*\s*\(i \+ 1\)/.test(src)) hits.push('洗牌')
+    if (/\[Math\.floor\((?:Math\.)?\w+\(\)\s*\*\s*[\w.]+\.length\)\]/.test(src)) hits.push('抽一個')
+    if (/voiceDuration\([^)]*\)\s*\?\?\s*0?\.\d+\s*\*\s*\[\.\.\./.test(src)) hits.push('lasts')
+    return hits.map((h) => `${f.slice(root.length)}：${h}`)
+  })
+  assert.deepEqual(copies, [])
+
+  const { shuffle, pick } = await import('../src/lib/random.ts')
+  // 固定種子：跟各檔原本那份 Fisher–Yates 一樣，從最後一張往前換
+  let seed = 7
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  const deck = ['甲', '乙', '丙', '丁', '戊']
+  const before = [...deck]
+  const out = [...deck]
+  let s2 = 7
+  const r2 = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(r2() * (i + 1)); [out[i], out[j]] = [out[j], out[i]] }
+  assert.deepEqual(shuffle(deck, random), out)
+  assert.deepEqual(deck, before, '不改原本的陣列')
+  assert.equal(pick(['a', 'b', 'c'], () => 0.99), 'c')
+  assert.equal(pick([], Math.random), undefined)
 })

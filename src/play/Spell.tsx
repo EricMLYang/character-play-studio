@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { CharEntry, Progress } from '../types'
-import { preloadVoice, say, sayAll, stopSpeech, voiceDuration } from '../lib/audio'
+import { preloadVoice, say, sayAll, stopSpeech, lasts } from '../lib/audio'
 import { cheer, ladder, stroke as strokeTone, tap } from '../lib/sfx'
+// 這裡的 pick 是點選項，抽一個改叫 pickOne
+import { pick as pickOne } from '../lib/random'
 import { taiwanDay } from '../../shared/domain.mjs'
 import { COMBOS, SPELLS, SPELL_FIXED } from '../../shared/spells.mjs'
 import { SUN_SPELL_LINES } from '../../shared/sun-spell.mjs'
@@ -38,7 +40,6 @@ import { holdCelebrations } from './hold'
  * 一輪還在演的時候，加冕、寶箱先等（hold.ts）。
  */
 const RATE = 0.85
-const lasts = (text: string) => (voiceDuration(text) ?? 0.28 * [...text].length + 0.5) * 1000
 /**
  * 遮起來寫之前給他看多久：筆畫越多看越久（日 4 筆 2.2 秒、龍 16 筆 3.4 秒）。
  * 「看一眼、記住」是要他把字的樣子記下來，十幾筆的字兩秒看不完，只好偷看。
@@ -89,7 +90,7 @@ export default function Spell({ onFactory, library, progress, stars, want, focus
   const { wishes, combo } = plan
   /** 這一輪他寫的每個字（合體時並排他自己的筆跡） */
   const writtenRef = useRef<Written[]>([])
-  const partner = useMemo<Partner>(() => { const crew = partnersAt(stars); return crew[Math.floor(Math.random() * crew.length)] }, [round])
+  const partner = useMemo<Partner>(() => { const crew = partnersAt(stars); return pickOne(crew) }, [round])
   /** 現在寫第幾個願望；-1＝還在選 */
   const [index, setIndex] = useState(-1)
   /** 每開始寫一個願望 +1（同一個 index 也要重新開始：換一輪的時候） */
@@ -360,7 +361,7 @@ export default function Spell({ onFactory, library, progress, stars, want, focus
   const introOf = (c: string) => {
     const words = library.find((e) => e.char === c)?.words?.filter((w) => w?.text) ?? []
     if ([...c].length > 1 || !words.length) return c
-    return LINES.townWord(c, words[Math.floor(Math.random() * words.length)].text)
+    return LINES.townWord(c, pickOne(words).text)
   }
   /** 夥伴泡泡裡的話（畫面上的話都唸得出來：每一段跟當下唸的那句一樣） */
   const bubble = (w: Wish) => {

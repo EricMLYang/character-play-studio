@@ -5,6 +5,7 @@
  * - home：首頁字庫與遊戲入口
  * - viewer：看一個字（素材、語詞、描字、彩帶、動畫短片）
  * - games：遊戲共用的貨架、提示、底下那一排
+ * 每個樣式檔都只從這裡接上，元件不要自己 import（tests/css-order.test.mjs 擋著），疊放順序才只有這一個地方決定。
  */
 @import './styles/base.css';
 @import './styles/stage.css';
@@ -29,3 +30,10 @@
 @import './styles/breakfast.css';
 @import './styles/battle.css';
 @import './styles/battle-fx.css';
+/* 下面六個原本是元件自己 import 的，打包時排在上面全部之前；搬過來時逐一比對過畫面上每個元素的實際樣式，排在最後一樣 */
+@import './styles/adventure.css';
+@import './styles/gag.css';
+@import './styles/factory.css';
+@import './styles/part-tale.css';
+@import './styles/shelf.css';
+@import './styles/bonus.css';

@@ -1,6 +1,7 @@
 import type { Progress } from '../types'
 import { partsOf } from './parts'
 import { ALIKE } from './alike'
+import { pick, shuffle } from '../lib/random'
 
 /**
  * 餵大怪獸：怪獸唸一個字，孩子從兩張「只有字、沒有圖」的卡片裡找出來餵牠。
@@ -68,7 +69,7 @@ export function pickDecoy(target: string, known: string[], everyone: string[], r
   const ok = (c: string) => c !== target && !looksAlike(c, target)
   const pool = known.filter(ok)
   const from = pool.length ? pool : everyone.filter(ok)
-  return from[Math.floor(random() * from.length)]
+  return pick(from, random)
 }
 
 /**
@@ -118,15 +119,6 @@ export function fillBelly(belly: number, ok: boolean, burst = BURST) {
 
 /** 認得幾個字：至少有一次第一次就找對、而且還沒退回原點的字。 */
 export const knownCount = (progress: Progress) => Object.values(progress.recall || {}).filter((r) => r.box > 0).length
-
-function shuffle<T>(list: T[], random: () => number) {
-  const out = [...list]
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]]
-  }
-  return out
-}
 
 /**
  * 前面幾道只放兩張卡暖身，後面才三張。幾道算暖身跟著他走（recallLevel）：

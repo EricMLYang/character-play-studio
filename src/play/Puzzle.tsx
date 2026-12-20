@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CharEntry, Progress } from '../types'
-import { preloadVoice, say, stopSpeech, voiceDuration } from '../lib/audio'
+import { preloadVoice, say, stopSpeech, lasts } from '../lib/audio'
 import { boing, cheer, drum, ladder, snap, stash, tap } from '../lib/sfx'
+import { shuffle } from '../lib/random'
 import { streakOf } from './streak'
 import { FIXED_LINES, LINES } from '../../shared/voice-lines.mjs'
 import { requeue } from './dishes'
@@ -18,7 +19,6 @@ import { useDrag } from './useDrag'
  */
 type Phase = 'hello' | 'ask' | 'oops' | 'snap' | 'alive' | 'recap' | 'done'
 
-const lasts = (text: string) => (voiceDuration(text) ?? 0.3 * [...text].length + 0.5) * 1000
 const BEAT = 380
 const REMIND_AFTER = 5000
 const REMINDERS = 2
@@ -369,13 +369,4 @@ export default function Puzzle({ library, hues, progress, want, onSolve, onPick,
       {!done && phase === 'ask' && missed && !wrong && <p className="game-hint puz-tip">找找看發亮的那一張！</p>}
     </div>
   )
-}
-
-function shuffle<T>(list: T[]) {
-  const out = [...list]
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]]
-  }
-  return out
 }

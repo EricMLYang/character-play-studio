@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {THEMES, FACTORY_LINES, FACTORY_WORDS, joinWord, TRAINS} from '../shared/factory.mjs'
+import {THEMES, FACTORY_LINES, FACTORY_WORDS, wordOf, TRAINS} from '../shared/factory.mjs'
 import {recordEvent, acceptEvent} from '../shared/play-events.mjs'
 
 test('工廠四組十二個詞都有語音、筆順、獨立劇情和詞義題',()=>{
@@ -11,15 +11,15 @@ test('工廠四組十二個詞都有語音、筆順、獨立劇情和詞義題',
   assert.equal(THEMES.length,4)
   for(const t of THEMES){
     assert.equal(t.choices.length,3)
-    for(const [c,,line,q] of t.choices){
-      const word=joinWord(t.base,c)
+    for(const {char:c,line,ask} of t.choices){
+      const word=wordOf(t,c)
       assert.ok(vocab.has(word),word)
       assert.ok(film.includes("case '"+word+"':"),word)
-      assert.ok([word,c,line,q].every(l=>FACTORY_LINES.includes(l)))
+      assert.ok([word,c,line,ask].every(l=>FACTORY_LINES.includes(l)))
       assert.ok(JSON.parse(readFileSync(new URL('../public/strokes/'+c+'.json',import.meta.url))).medians.length)
     }
   }
-  assert.equal(joinWord('球','地'),'地球')
+  assert.equal(wordOf(THEMES.find(t=>t.base==='球'),'地'),'地球')
   assert.equal(Object.keys(TRAINS).length,7)
 })
 
@@ -40,4 +40,13 @@ test('自由探索、寫字、答錯再試不改認字或詞義首答，重送�
   for(const bad of [{target:'足球'},{target:undefined},{mode:'pen'},{mode:'free'},{mode:'unknown'},{char:'火牛'}]){
     assert.equal(acceptEvent('factory',{...a,at,...bad},()=>true),false)
   }
+})
+
+test('主題資料齊全：每個選項的音效都是 sfx.ts 真的有的函式，主題鈕的圖示不重複', () => {
+  const sfx = readFileSync(new URL('../src/lib/sfx.ts', import.meta.url), 'utf8')
+  for (const t of THEMES) {
+    assert.ok(t.icon && /^#[0-9a-f]{6}$/i.test(t.sky), t.base)
+    for (const c of t.choices) assert.match(sfx, new RegExp(`export (function|const) ${c.sound}\\b`), `${t.base}${c.char} 的 ${c.sound}`)
+  }
+  assert.equal(new Set(THEMES.map((t) => t.icon)).size, THEMES.length)
 })

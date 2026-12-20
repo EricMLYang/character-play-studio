@@ -8,11 +8,14 @@ export const LINES: {
   puzzleAsk: (char: string, word: string) => string
   puzzleAll: (char: string) => string
   }
-export const FIXED_LINES: Record<'eggStart' | 'eggNext' | 'eggPat' | 'eggFear' | 'eggHug' | 'eggRun' | 'eggAgain' | 'eggHatch' | 'eggGuide' | 'eggPatMore' | 'eggFearMore' | 'eggRunMore' | 'eggHugMore' | 'eggHand' | 'eggHeart' | 'eggFoot' | 'eggReplay' | 'feedHungry' | 'feedFull' | 'feedRecap' | 'feedSwell' | 'feedBoom' | 'feedAgain' | 'feedSleepy' | 'feedSnore' | 'feedWake' | 'feedBloat' | 'feedBurp' | 'feedFly' | 'feedWarm' | 'feedMagic' | 'feedRainbow' | 'guessWho' | 'guessFast'
-  | 'nudgeFirst' | 'nudgeToday' | 'nudgeLab' | 'nudgeTrain' | 'nudgePuzzle' | 'nudgeMore'
-  | 'nudgeFeedDue' | 'nudgeChest' | 'nudgeStars' | 'nudgeNearly'
-  | 'nudgeDoWatch' | 'nudgeDoWrite' | 'nudgeDoRecall' | 'nudgeDoPuzzle' | 'nudgeDoBrew' | 'nudgeDoFamily' | 'recallAsk' | 'blindInvite' | 'wroteBlind'
-  | 'labHello' | 'trainHello' | 'chestOpen' | 'crownFull' | 'pathRecall' | 'pathNew' | 'pathWrite' | 'pathFamily' | 'pathRead' | 'pathStory' | 'pathHome' | 'pathAllDone' | 'pathWake' | 'wakeAsk' | 'wakeUp' | 'dayCard' | 'originSay'
-  | 'movedIn' | 'movedGrow' | 'movedCrown' | 'puzzleHello' | 'puzzleRecap' | 'puzzleNew' | 'puzzlePicture' | 'puzzlePerfect' | 'clipAsk', string>
+export const FIXED_LINES: Record<
+  | 'eggStart' | 'eggNext' | 'eggPat' | 'eggFear' | 'eggHug' | 'eggRun' | 'eggAgain' | 'eggHatch' | 'eggGuide'
+  | 'eggPatMore' | 'eggFearMore' | 'eggRunMore' | 'eggHugMore' | 'eggHand' | 'eggHeart' | 'eggFoot' | 'eggReplay'
+  | 'feedHungry' | 'feedFull' | 'feedRecap' | 'feedSwell' | 'feedBoom' | 'feedAgain' | 'feedSleepy' | 'feedSnore' | 'feedWake'
+  | 'feedBloat' | 'feedBurp' | 'feedFly' | 'feedWarm' | 'feedMagic' | 'feedRainbow'
+  | 'recallAsk' | 'movedIn' | 'blindInvite' | 'wroteBlind' | 'movedGrow' | 'movedCrown' | 'chestOpen' | 'crownFull'
+  | 'pathRecall' | 'pathNew' | 'pathWrite' | 'pathFamily' | 'pathRead' | 'pathStory' | 'pathHome' | 'pathAllDone'
+  | 'dayCard' | 'originSay' | 'pathWake' | 'wakeAsk' | 'wakeUp' | 'guessWho'
+  | 'puzzleHello' | 'puzzleRecap' | 'puzzlePicture' | 'puzzlePerfect' | 'clipAsk', string>
 export const PARTNER_SERVES: string[]
 export function linesForEntry(entry: Pick<CharEntry, 'char' | 'words' | 'concept'>): string[]

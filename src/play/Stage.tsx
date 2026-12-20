@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { emojiCode, isNightSky, parallax, sceneFor, skyAt, type Sky } from './stageScenes'
+import { SCENES, emojiCode, isNightSky, parallax, skyAt, type SceneId, type Sky } from './stageScenes'
 import { EMOJI_3D } from '../anim/emoji3d'
 import { critter } from '../lib/sfx'
 import { isSpeaking } from '../lib/audio'
+import { pick } from '../lib/random'
 
 /**
  * 舞台（stageScenes.ts 有為什麼）：天空 → 太陽或月亮 → 雲 → 遠山與遠處的道具 → 近處的草地與道具 → 偶爾飛過去的東西。
@@ -10,8 +11,8 @@ import { isSpeaking } from '../lib/audio'
  *
  * sky 不給就照裝置時間（早上、白天、傍晚、晚上）；餵大怪獸有自己的天色（夥伴決定），由它傳進來。
  */
-export default function Stage({ screen, sky }: { screen: string; sky?: Sky }) {
-  const scene = sceneFor(screen)
+export default function Stage({ scene: id, sky }: { scene: SceneId; sky?: Sky }) {
+  const scene = SCENES[id]
   const now = useHourSky()
   const tone = sky ?? now
   const night = isNightSky(tone)
@@ -23,7 +24,7 @@ export default function Stage({ screen, sky }: { screen: string; sky?: Sky }) {
     const next = (first = false) => {
       t = setTimeout(() => {
         if (!alive) return
-        const emoji = scene.flyers[Math.floor(Math.random() * scene.flyers.length)]
+        const emoji = pick(scene.flyers)
         if (emoji) {
           setFlyer({ key: Date.now(), emoji, top: 10 + Math.random() * 30, rtl: Math.random() < 0.5 })
           // 飛過去叫一聲；正在唸字就不叫（唸字是主角）

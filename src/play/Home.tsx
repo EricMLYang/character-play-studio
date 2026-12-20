@@ -1,6 +1,7 @@
 import {dailyGags} from './storyShelf'
 import {taiwanDay} from '../../shared/domain.mjs'
 import { Launch } from './adventure/Adventure'
+import { questWant } from '../../shared/adventures.mjs'
 import { GAGS } from '../../shared/gags.mjs'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CharEntry, Progress } from '../types'
@@ -209,7 +210,7 @@ export default function Home({
       </header>
 
       {!explore && !road && <Launch progress={progress} quiet={mine} onRoad={()=>setRoad(true)} onScreen={onScreen}
-        onStart={id=>onGo({kind:'game',id:'adventure',want:'home.'+id})}/>}
+        onStart={id=>onGo({kind:'game',id:'adventure',want:questWant('home',id)})}/>}
       {!explore && road && (
         <PathBoard stops={path} walked={walked} starTotal={starTotal} todayCount={todayCount} made={made}
           onGo={onGo} onMine={() => { tap(); setMine(true) }} onExplore={() => { tap(); onExplore(true) }} />
@@ -385,7 +386,7 @@ function PathBoard({ stops, walked, starTotal, todayCount, made, onGo, onMine, o
 
 /**
  * 他一共收集到幾顆星。數字對六歲還太抽象，所以主角是那顆大星星，數字只是跟在旁邊。
- * 星星怎麼算在 shared/domain.mjs 的 STAR_DEEDS：一個字五顆，看過、自己寫、認出來、拼成詞、魔法鍋變出來。
+ * 星星怎麼算在 shared/domain.mjs 的 STAR_DEEDS：一個字最多五顆：看過、憑記憶寫出來、認出來、在詞裡讀到、找到它的家。
  */
 function StarBank({ total, onOpen }: { total: number; onOpen: () => void }) {
   if (!total) return null

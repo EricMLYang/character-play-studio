@@ -4,7 +4,7 @@ import { soundById } from './phonetics.mjs'
 /**
  * All daily records use Taiwan time, including timestamps saved as UTC.
  * 格式器建一次就好：首頁每拿到一顆星星就會對每一筆紀錄算一次台灣日期
- * （「今天的三件事」、首頁那隻角色），每次都 new 一個要花十幾毫秒。
+ * （今天的路、星星），每次都 new 一個要花十幾毫秒。
  */
 let dayFormat = null
 export function taiwanDay(value = new Date()) {
@@ -16,8 +16,15 @@ export function taiwanDay(value = new Date()) {
   return dayFormat.format(date)
 }
 
+/** 把這筆紀錄的那一天（台灣日期）加進玩過的日子：不重複、照日期排，家長才看得出隔天有沒有回來玩。 */
+export const addDay = (days, at) => [...new Set([...days, taiwanDay(at)])].sort()
+
+/** 玩過的日子（addDay 排好的）裡有幾次是「昨天玩過、今天又來」。 */
+export const nextDayReturns = (days) =>
+  days.filter((day, i) => i > 0 && Date.parse(day) - Date.parse(days[i - 1]) === 86400000).length
+
 /**
- * 每個字的場景：決定孩子端的背景小動畫，以及魔法鍋裡兩個字相遇的反應。
+ * 每個字的場景：決定孩子端字卡的背景小動畫。
  * 存在字卡的 scene 欄位；沒填的字（含還沒分類的新字）一律是 sparkle。
  */
 export const SCENES = ['rain', 'fire', 'glow', 'grow', 'fly', 'bounce', 'zap', 'sparkle']
@@ -77,7 +84,10 @@ export function fuseWord(progress, word, at = new Date().toISOString()) {
   return { ...progress, fused: { ...progress.fused, [word]: at } }
 }
 
-/** 魔法鍋第一次變出這個字的時間。之後再變出來不改，圖鑑記的是「發現」。 */
+/**
+ * 魔法鍋第一次變出這個字的時間，之後再變出來不改。魔法鍋 2026-10-24 拿掉了，孩子端不再送這種紀錄；
+ * 留著是為了收舊裝置佇列裡還沒送到的，而且這份紀錄仍算「找到牠的家」那顆星（下面的 foundHome）。
+ */
 export function discover(progress, char, at = new Date().toISOString()) {
   const previous = progress.lab?.[char]
   if (previous && Date.parse(previous) <= Date.parse(at)) return progress
@@ -227,7 +237,7 @@ export function findFamily(progress, family, char, at = new Date().toISOString()
 
 /**
  * 一個字可以收集的五顆星，剛好是五個不同的地方：看過它、自己把它寫出來、餵大怪獸時自己認出來、
- * 在詞裡把它補上、在魔法鍋裡把它變出來。集滿五顆＝這個字他整個樂園都玩過一遍了。
+ * 在詞裡讀到它（詞語拼圖或指讀小書）、在部首家族找到它的家。集滿五顆＝這個字他整個樂園都玩過一遍了。
  *
  * 星星完全從已經在記的紀錄算出來，不另外存一份：舊的進度檔一打開就有星星，
  * 也不會有「紀錄有、星星沒有」這種對不起來的狀況。
@@ -336,7 +346,7 @@ export function seePartScene(progress, char, at) {
 // 不更新 watched 或星星，收藏重播也不送事件。
 export function recordGag(progress, { char, result, at }) {
   const old = progress.gags?.[char] ?? { opens: 0, days: [], counts: [0, 0, 0] }
-  const days = [...new Set([...old.days, taiwanDay(at)])].sort()
+  const days = addDay(old.days, at)
   const counts = old.counts.map((n, i) => n + Number(result === i + 1))
   const first = result && (!old.first || Date.parse(at) < Date.parse(old.first)) ? at : old.first
   const entry = { ...old, opens: old.opens + Number(result === 0), days, counts, ...(first && { first }) }
@@ -348,7 +358,7 @@ export function recordFactory(progress, {char, mode, target, at}) {
   const factory = progress.factory ?? {}
   const empty = () => ({ seen:0, free:0, writes:0, right:0, attempts:0, days:[] })
   const found = factory[char] ?? empty()
-  const days = [...new Set([...found.days, taiwanDay(at)])].sort()
+  const days = addDay(found.days, at)
   const next = { ...factory, [char]: { ...found, days, seen:found.seen+1,
     free:found.free+Number(mode==='free'), writes:found.writes+Number(mode==='pen') } }
   if (mode==='mission') {
@@ -359,8 +369,10 @@ export function recordFactory(progress, {char, mode, target, at}) {
 }
 
 // 冒險按劇情保存，不以日期重設。錯誤選項也保存，隔天接續不重算第一次作答。
+// 找不到那個冒險（排隊中的舊紀錄，冒險後來改名或拿掉了）就原樣不動：孩子端開機會把排隊的紀錄疊一次，丟例外就整個開不起來。
 export function recordQuest(progress,e){
   const q=questById(e.char)
+  if (!q) return progress
   const old=progress.quests?.[e.char]
   const log=old?{...old}:{stage:0,branch:-1,missed:[],badges:[],starts:0,resumes:0,days:[],sources:{},finishes:0,replays:0,
     changes:0,attempts:0,right:0,leaves:[0,0,0]}
@@ -371,10 +383,10 @@ export function recordQuest(progress,e){
       log.starts++
       if(old && old.stage<3)log.resumes=(log.resumes??0)+1
       log.sources={...log.sources,[e.source]:(log.sources[e.source]??0)+1}
-      if(log.stage===3 && e.source!=='town'){ log.stage=0;log.branch=-1;log.missed=[] }
+      if(log.stage===3){ log.stage=0;log.branch=-1;log.missed=[] }
       break
     case 'pick':{
-      if(log.stage!==0 || log.missed.includes(i))break
+      if(log.stage!==0 || log.missed.includes(i) || !q.picks[i])break
       const ok=q.picks[i][0]===q.answer
       if(!log.missed.length){log.attempts++;log.right+=Number(ok)}
       if(ok)log.stage=1
@@ -402,7 +414,7 @@ export function recordQuest(progress,e){
       break
     case 'replay':log.replays++;break
   }
-  log.days=[...new Set([...log.days,taiwanDay(e.at)])].sort()
+  log.days=addDay(log.days,e.at)
   if(!log.last || Date.parse(log.last)<Date.parse(e.at))log.last=e.at
   return {...progress,quests:{...progress.quests,[q.id]:log}}
 }

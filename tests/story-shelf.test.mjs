@@ -55,7 +55,7 @@ test('五部番外篇的提示和旁白都有收錄，每一幕可獨立畫出�
     const {SecretFrame}=await vite.ssrLoadModule('/src/play/bonus/SecretShow.tsx')
     for(const [id,script] of Object.entries(EXTRAS)){
       assert.ok(unlocked(make(id)))
-      assert.ok(script.length===4&&script.every(l=>lines.has(l)))
+      assert.ok(script.lines.length===3&&[script.title,...script.lines].every(l=>lines.has(l)))
       for(const u of [0,.5,1.2,1.8,2.25,2.7,3]){
         const svg=renderToStaticMarkup(createElement(SecretFrame,{id,t:u*3.5,u,bump:.72}))
         assert.doesNotMatch(svg,/NaN|undefined|Infinity/)
@@ -63,4 +63,13 @@ test('五部番外篇的提示和旁白都有收錄，每一幕可獨立畫出�
       }
     }
   }finally{await vite.close()}
+})
+
+test('番外篇一部一檔：secrets/ 的檔名跟 EXTRAS 一一對上，沒有孤兒檔', async () => {
+  const fs = await import('node:fs')
+  const files = fs.readdirSync(new URL('../src/play/bonus/secrets/', import.meta.url)).map((f) => f.replace(/\.tsx$/, '')).sort()
+  assert.deepEqual(files, Object.keys(EXTRAS).sort())
+  // 畫面不認得個別的番外篇：音效、走位、天色都寫在各自的檔裡
+  const frame = fs.readFileSync(new URL('../src/play/bonus/SecretShow.tsx', import.meta.url), 'utf8')
+  for (const id of Object.keys(EXTRAS)) assert.ok(!frame.includes(`'${id}'`), `SecretShow.tsx 不該出現 '${id}'`)
 })

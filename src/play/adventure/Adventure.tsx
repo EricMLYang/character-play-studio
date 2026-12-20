@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
-import {QUESTS, QUEST_VOICE as V, branchWord, questById, recommendQuest, type QuestSource, type QuestAction} from '../../../shared/adventures.mjs'
+import {QUESTS, QUEST_VOICE as V, branchWord, parseQuestWant, questById, questWant, recommendQuest, type QuestAction} from '../../../shared/adventures.mjs'
 import {taiwanDay} from '../../../shared/domain.mjs'
 import type {Progress} from '../../types'
 import type {GameContext} from '../games'
@@ -9,7 +9,6 @@ import Strokes from '../Strokes'
 import {SubBar} from '../ui'
 import {holdCelebrations} from '../hold'
 import Scene,{Badge} from './Scene'
-import '../styles/adventure.css'
 
 export function Launch({progress,onStart,onRoad,onScreen,quiet}:{progress:Progress;onStart:(id:string)=>void;onRoad:()=>void;onScreen:(id:string)=>void;quiet:boolean}){
   const [selected,setSelected]=useState('')
@@ -59,7 +58,7 @@ export function Collection({progress,go}:{progress:Progress;go:GameContext['go']
   const all=QUESTS.flatMap(q=>(progress.quests?.[q.id]?.badges??[]).map(i=>({q,i})))
   if(!all.length)return null
   return <div className="adv-prizes" aria-label="冒險收藏">
-    {all.map(({q,i})=><button key={q.id+i} onClick={()=>go('adventure','town.'+q.id+'.'+i)}>
+    {all.map(({q,i})=><button key={q.id+i} onClick={()=>go('adventure',questWant('town',q.id,i))}>
       <Badge q={q} index={i}/>{q.paths[i][3]}
     </button>)}
   </div>
@@ -67,13 +66,13 @@ export function Collection({progress,go}:{progress:Progress;go:GameContext['go']
 
 export default function Adventure({ctx}:{ctx:GameContext}){
   const {progress,record,back,walk}=ctx
-  const [from,id,badge]=ctx.want?.split('.')??[]
-  const q=questById(id)??questById(from)??QUESTS[0]
-  const source:QuestSource=['home','story','town','factory','gag','menu'].includes(from)?from as QuestSource:'direct'
+  const {quest,source,badge}=parseQuestWant(ctx.want)
+  const q=quest??QUESTS[0]
   const log=progress.quests?.[q.id]
-  const exhibit=source==='town' && log?.badges.includes(Number(badge))
+  // 小鎮的收藏點進來（town.冒險id.造型）：直接演那個結局，不重玩
+  const exhibit=source==='town' && badge!==undefined && log?.badges.includes(badge)
   const [stage,setStage]=useState(exhibit?3:log?.stage===3?0:log?.stage??0)
-  const [branch,setBranch]=useState(exhibit?Number(badge):log?.stage===2?log.branch:-1)
+  const [branch,setBranch]=useState(exhibit?badge:log?.stage===2?log.branch:-1)
   const [pick,setPick]=useState(-1)
   const [hand,setHand]=useState<number[][]>()
   const [take,setTake]=useState(0)

@@ -72,7 +72,7 @@ export default function Mine({ progress, stars, fullCount, onGo, onClose }: {
  * 走過的路段是金色的，還沒到的是灰的；「你在這裡」那一格插在下一站的下面，
  * 一打開就捲到那裡——他第一眼看到的是「我站在這裡，下一個寶箱就在上面」。
  *
- * 夥伴頭像點下去就去跳石頭過河：那幾位真的會在河邊等他，這條路不是只有圖。
+ * 夥伴頭像點下去就去餵大怪獸：下一輪真的是那一位來端菜，這條路不是只有圖。
  */
 function Trail({ stars, onGo }: { stars: number; onGo: (where: string) => void }) {
   const stops = trailStops(stars)

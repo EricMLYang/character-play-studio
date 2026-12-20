@@ -2,7 +2,7 @@ import { audioContext } from './sfx'
 
 /**
  * 唸字。優先播伺服器預先做好的音檔（public/voice/，見 server/voice.mjs）：
- * 時機固定、手機也出聲、每台裝置一樣。沒有音檔的句子（字火車臨時接的詞、魔法鍋的反應）
+ * 時機固定、手機也出聲、每台裝置一樣。沒有音檔的句子（例如字火車臨時接的詞）
  * 退回瀏覽器的系統朗讀。兩種都是「新的打斷舊的」，一次只唸一句。
  */
 type Item = { file: string; dur: number }
@@ -17,8 +17,6 @@ if (typeof fetch !== 'undefined' && typeof window !== 'undefined') {
   fetch('/voice/index.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.items) items = j.items }).catch(() => {})
 }
 
-/** 這句有沒有做好的音檔。 */
-export const hasVoice = (text: string) => Boolean(items[text])
 /** 音檔長度（秒）；沒有音檔回 undefined。 */
 export const voiceDuration = (text: string) => items[text]?.dur
 
@@ -120,6 +118,12 @@ export function sayRepeat(text: string, times = 3, gap = 1100, volume = 1) {
 }
 
 /**
+ * 這句大概唸多久（毫秒）：有音檔照音檔的長度，沒有（系統朗讀）就用字數估。
+ * 下一句、下一個動作要等它唸完才接，不然會蓋掉他正在聽的那句。
+ */
+export const lasts = (text: string) => (voiceDuration(text) ?? 0.3 * [...text].length + 0.5) * 1000
+
+/**
  * 一句接一句唸完，回傳取消函式。
  * 帶數字或帶字的句子做不出音檔，拆成幾句固定句子＋那個字就都有音檔可以用（首頁那隻角色就是這樣講話的）。
  */
@@ -128,8 +132,7 @@ export function sayAll(texts: string[], rate = 0.75, gap = 300, over = false) {
   let at = 0
   for (const text of texts) {
     timers.push(window.setTimeout(() => say(text, rate, 1, over), at))
-    // 沒有音檔的句子用字數估，下一句才不會蓋掉上一句
-    at += ((voiceDuration(text) ?? 0.3 * [...text].length + 0.5) * 1000) + gap
+    at += lasts(text) + gap
   }
   return () => { timers.forEach(clearTimeout); stopSpeech() }
 }

@@ -47,8 +47,7 @@ export function Film({theme,word}:{theme:Theme;word:string}){
   const b=(start=0,d=.7)=>word?clamp((t-start)/d):0
   const p=b(.15,.94), q=b(1.06,.86), u=b(1.91,.88), jump=sin(PI*q)
   const hero=(x:number,y:number,a=0,s=.86,energy=jump)=> <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}><Actor name={theme.hero} t={t} energy={energy}/></g>
-  const sky=theme.base==='蛋'?'#ffc77b':theme.base==='雪'?'#689cd9':'#57cfff'
-  const snow=theme.base==='雪'
+  const {sky,snow}=theme
   const content=()=>{
     switch(word){
       case '火車':return <>

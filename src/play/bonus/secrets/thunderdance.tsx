@@ -1,0 +1,29 @@
+import { drum, toot } from '../../../lib/sfx'
+import { At, Icon, abs, ink, sides, sin } from '../../../story/films/ReelKit'
+import { Actor } from '../../gag/Actor'
+import type { Secret } from '../types'
+
+/** 屁屁指揮家：雷蛙睡著了，兩邊的鼓自己響，原來是屁屁拿著指揮棒 */
+const thunderdance: Secret = {
+  sounds: [drum, drum, toot],
+  night: true,
+  // 跟著鼓點一上一下
+  move: ({ act, dance }) => ({ lift: act * dance * 71 }),
+  Scene: ({ t, bump, act, end, dance, x, y }) => <>
+    {sides.map((s) => <At key={s} x={400 + s * 227} y={282 - abs(sin(9 * t + s)) * 76 * act} r={s * 16 * sin(t * 9) * act}>
+      <Icon x={0} y={0} s={154}>🥁</Icon>
+      <Icon x={0} y={-117} s={64 * act}>🎶</Icon>
+    </At>)}
+    <At x={x} y={y} r={-28 + act * 28 + sin(t * 9) * 14 * act} s={1.17}>
+      <Actor name="frog" t={t} energy={bump + act * dance} />
+      <Icon x={-116} y={-92} s={70 * (1 - act)}>💤</Icon>
+      {/* 第三幕：兩根指揮棒 */}
+      {sides.map((s) => <At key={s} x={s * 56} y={74} r={s * (sin(t * 11) * 32 + 60)} s={end}>
+        <path d="M0 0V-133" stroke={ink} strokeWidth="8" strokeLinecap="round" /><circle cy="-135" r="15" fill="#ffce43" />
+      </At>)}
+    </At>
+    <Icon x={241} y={315} s={119 * end}>💨</Icon>
+  </>,
+}
+
+export default thunderdance

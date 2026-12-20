@@ -12,7 +12,7 @@ import { ClipMedia } from '../anim/AnimMedia'
 import { pickSource, mediaUrl, type Broken } from './source'
 import VideoPlayer from './VideoPlayer'
 import { flow, initialFlow } from './viewerFlow'
-import { familiesIn, homesFor } from './families'
+import { familiesIn, familyWant, homesFor } from './families'
 import MeaningFx from './MeaningFx'
 import OriginPlay from './OriginPlay'
 import { hasOrigin } from './origins'
@@ -253,7 +253,7 @@ export default function Viewer({
             <span className="band-group">
               <span className="band-label">住在</span>
               {homes.map((home) => (
-                <button key={home.id} className="part root-home" onClick={() => onGame('roots', `${home.id}:${entry.char}`)}
+                <button key={home.id} className="part root-home" onClick={() => onGame('roots', familyWant(home.id, entry.char))}
                   aria-label={`去看${home.name}的家`}>
                   {/* 部首的家那顆小圖會演一下自己的意思（水滴下來、火冒上去），聲音家與詞家族不演 */}
                   <span className="root-home-fx"><MeaningFx family={home.id} small>{home.emoji}</MeaningFx></span> {home.name}的家
@@ -341,10 +341,10 @@ export default function Viewer({
 
 /**
  * 這個字的星星（shared/domain.mjs 的 STAR_DEEDS）：拿到的亮、還沒拿到的灰。
- * 點開來會說還差哪一顆、要去哪裡拿，按一下直接過去——魔法鍋、餵大怪獸、詞語拼圖
+ * 點開來會說還差哪一顆、要去哪裡拿，按一下直接過去——餵大怪獸、詞語拼圖、部首家族
  * 他不會自己想到要去，但「『火』還差這一顆」他看得懂。
  *
- * 做不到的事不列出來：沒有畫得出來的語詞就拿不到拼圖那顆，拆不出部件的字魔法鍋也變不出來，
+ * 做不到的事不列出來：沒有畫得出來的語詞就拿不到拼圖那顆，家裡湊不到兩個字的就找不到家（src/play/stars.ts），
  * 列了只會變成永遠拿不到的空格。
  */
 function StarBadge({ entry, count, bump, progress, known, onGame, onWrite }: {
@@ -352,7 +352,7 @@ function StarBadge({ entry, count, bump, progress, known, onGame, onWrite }: {
   count: number
   bump: boolean
   progress: Progress
-  /** 孩子端看得到的字：決定魔法鍋變不變得出這個字 */
+  /** 孩子端看得到的字：決定這個字找不找得到家（那一家要湊得到兩個字） */
   known: Set<string>
   onGame: (id: string, want?: string) => void
   /** 直接切到描字（已經在描字就不給，按了也沒事發生） */

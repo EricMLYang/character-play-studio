@@ -17,8 +17,6 @@ export const PATTERNS = [
   { id: 'love', before: '你愛', after: '。' },
 ]
 
-export const patternById = (id) => PATTERNS.find((p) => p.id === id)
-
 /** 一句話的文字（含標點） */
 export const sentenceText = (pattern, word) => `${pattern.before}${word}${pattern.after}`
 

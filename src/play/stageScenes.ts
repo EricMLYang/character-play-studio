@@ -5,7 +5,7 @@
  * 第一眼的差別不在玩法，是「這裡是一個活著的地方」：有天空、遠山、近處的草地、會飄的雲、
  * 偶爾飛過去的蝴蝶，手指一動整片景會跟著微微移動（視差）。
  *
- * 這個檔只放資料與純函式（哪個畫面是哪個景、幾點是什麼天色），畫面在 Stage.tsx。
+ * 這個檔只放資料與純函式（有哪些景、幾點是什麼天色），畫面在 Stage.tsx；哪個遊戲用哪個景寫在 games.tsx 那一筆的 scene。
  * 道具一律用 public/emoji3d/ 已經有的 3D 圖，沒有新圖檔要畫（tests/stage.test.mjs 會檢查）。
  */
 
@@ -120,11 +120,6 @@ export const SCENES: Record<SceneId, Scene> = {
   },
 }
 
-/** 哪個畫面是哪個景（games.tsx 的遊戲 id → 景）。沒列的用草地。 */
-const BY_SCREEN: Record<string, SceneId> = {
-  home: 'home', feed: 'feed', roots: 'roots', book: 'book', puzzle: 'puzzle', town: 'town', train: 'train',
-}
-export const sceneFor = (screen: string): Scene => SCENES[BY_SCREEN[screen] ?? 'meadow']
 
 /**
  * 手指（或滑鼠）在畫面上的位置 → 視差位移（-1..1）。
