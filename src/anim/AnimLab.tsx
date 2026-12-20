@@ -5,6 +5,7 @@ import { loadScenes } from '../story/scenes'
 import { loadNameScene } from '../names/scenes'
 import type { Clip } from './clip'
 import AnimPlayer, { type Art } from './AnimPlayer'
+import BattleLab from '../play/battle/Lab'
 import '../play/play.css'
 
 /**
@@ -13,6 +14,7 @@ import '../play/play.css'
  * 故事屋的戲也在這裡看：?story=cold 列出那本故事的每一段（src/story/scenes/cold.ts），&char=<戲的編號> 選其中一段。
  * 主角館的動畫：?name=dino 看那個名字的那一支（src/names/scenes/dino.ts），試播頁用名字的 id 當它的名字。
  * 另外掛一個 window.__animSeek(t)：npm run anim:shot 在同一頁連續換秒數截圖，不必每格重新載入。
+ * 英雄對戰的出招：?battle=frostlion:skyshot（src/play/battle/Lab.tsx，定格用 window.__battleSeek）。
  * 只有這個試播頁有（孩子端與 iPad 版都不打包 AnimLab）。
  */
 /**
@@ -27,6 +29,12 @@ async function loadOldClips(): Promise<Map<string, Clip>> {
 }
 
 export default function AnimLab() {
+  // 英雄對戰的舞台（?battle=我方:對手）有自己的試播頁：src/play/battle/Lab.tsx
+  if (new URLSearchParams(location.search).has('battle')) return <BattleLab />
+  return <ClipLab />
+}
+
+function ClipLab() {
   // 劇本是按需載入的，試播頁要全部列出來，先全部載入；?v=old 時有舊版的字換成舊版
   const [clips, setClips] = useState<Clip[] | null>(null)
   useEffect(() => {

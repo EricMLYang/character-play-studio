@@ -15,7 +15,8 @@
  * 招式家族。**順序不要改**：沒有專屬大招的角色是用 id 算出家族的（defaultMove），換了順序他們就換家族。
  *   element    命中時噴出來的東西；沒有專屬大招時飛出去的也是它
  *   fx         家族的預設特效（src/play/battle/fx/ 的登記表）。
- *              shot：飛行物沿著家族的軌跡飛過去；volley：再多兩顆元素，上下各一
+ *              shot：飛行物帶著殘影沿著家族的軌跡飛過去；volley：再多兩顆元素，上下各一。
+ *              命中的樣子每個家族不一樣（星芒、落雷、水柱、爆炸、葉片旋轉、旋渦），具名特效也有
  *   questions  這一家的題目：詞（word）挖掉第 blank 個字（從 0 算），跟兩個干擾字（decoys）一起給他選。
  *              出題時唸詞和例句（sentence），他聽得到這個詞怎麼用。題目只用字庫裡的字（測試擋著）
  */
@@ -95,7 +96,11 @@ export const SCHOOLS = {
  *   icon    飛出去的東西（emoji）
  *   lead    （可省略）出招前的兩格姿勢：[預備, 蓄力]。沒寫就從姿勢包裡挑（FALLBACK）
  *   pose    出招那一格的姿勢
- *   fx      （可省略）具名特效，沒寫就用家族的預設特效。兩個角色可以共用同一種
+ *   fx      （可省略）具名特效，沒寫就用家族的預設特效。兩個角色可以共用同一種，
+ *           有哪些見 src/play/battle/fx/index.tsx 的登記表：
+ *             arrow 一箭穿三星    rebound 回力球      icicles 地面三連冰柱   quake 地震腳印
+ *             rain 從天而降       beam 光束／水柱     roll 滾地             dash 衝刺
+ *             sonic 音波          volley 一次三顆（火系的預設，別家也能用）
  * 姿勢是 public/hero/<id>/ 底下的檔名（不寫副檔名），一定要在角色自己的姿勢包裡：
  * 打錯字會默默換成別張圖，所以測試會擋。
  */
@@ -104,49 +109,49 @@ export const MOVES = {
   skyshot: { school: 'star', name: '一箭穿三星', icon: '🏹', lead: ['nock', 'draw'], pose: 'release', fx: 'arrow' },
   comet: { school: 'wind', name: '閃電回力球', icon: '⚽', lead: ['dash', 'stride'], pose: 'kick', fx: 'rebound' },
   boltking: { school: 'bolt', name: '雷鳴彈弓', icon: '⚡', lead: ['aim', 'power'], pose: 'fire' },
-  boomfrog: { school: 'bolt', name: '肚皮響雷鼓', icon: '🥁', lead: ['ready', 'jump'], pose: 'croak' },
+  boomfrog: { school: 'bolt', name: '肚皮響雷鼓', icon: '🥁', lead: ['ready', 'jump'], pose: 'croak', fx: 'sonic' },
   ironturtle: { school: 'water', name: '鐵甲大浪', icon: '🌊', lead: ['shell', 'peek'], pose: 'balance' },
-  hercules: { school: 'fire', name: '大力流星拳', icon: '👊', lead: ['club', 'lift'], pose: 'slam' },
+  hercules: { school: 'fire', name: '大力流星拳', icon: '👊', lead: ['club', 'lift'], pose: 'slam', fx: 'quake' },
   cerberus: { school: 'fire', name: '三頭火球', icon: '🔥', lead: ['guard', 'drool'], pose: 'chomp' },
-  flyking: { school: 'star', name: '天馬光炮', icon: '☄️', pose: 'jump' },
-  trainmachine: { school: 'bolt', name: '火車衝鋒', icon: '🚂', pose: 'dash' },
-  bigfoot: { school: 'leaf', name: '腳印地震', icon: '🐾', lead: ['tiptoe', 'sole'], pose: 'stomp' },
+  flyking: { school: 'star', name: '天馬光炮', icon: '☄️', pose: 'jump', fx: 'beam' },
+  trainmachine: { school: 'bolt', name: '火車衝鋒', icon: '🚂', pose: 'dash', fx: 'dash' },
+  bigfoot: { school: 'leaf', name: '腳印地震', icon: '🐾', lead: ['tiptoe', 'sole'], pose: 'stomp', fx: 'quake' },
   bot: { school: 'bolt', name: '伸縮電拳', icon: '🥊', pose: 'extend' },
-  bunny: { school: 'leaf', name: '紅蘿蔔雨', icon: '🥕', lead: ['ready', 'dash'], pose: 'leap' },
+  bunny: { school: 'leaf', name: '紅蘿蔔雨', icon: '🥕', lead: ['ready', 'dash'], pose: 'leap', fx: 'rain' },
   burglar: { school: 'wind', name: '布袋旋風', icon: '💰', pose: 'sack' },
-  climbgoat: { school: 'leaf', name: '山頂飛石', icon: '🪨', lead: ['climb', 'charge'], pose: 'headbutt' },
+  climbgoat: { school: 'leaf', name: '山頂飛石', icon: '🪨', lead: ['climb', 'charge'], pose: 'headbutt', fx: 'rain' },
   dragonking: { school: 'water', name: '龍王大海嘯', icon: '🌊', lead: ['windup', 'leap'], pose: 'stomp' },
-  eric: { school: 'fire', name: '火輪衝刺', icon: '🛞', pose: 'dash' },
+  eric: { school: 'fire', name: '火輪衝刺', icon: '🛞', pose: 'dash', fx: 'roll' },
   flydragon: { school: 'wind', name: '飛龍捲風', icon: '🌪️', pose: 'fly' },
-  golem: { school: 'leaf', name: '石頭保齡球', icon: '🪨', pose: 'ball' },
-  hippo: { school: 'water', name: '河馬噴泉', icon: '💦', lead: ['gape', 'cannonball'], pose: 'spout' },
+  golem: { school: 'leaf', name: '石頭保齡球', icon: '🪨', pose: 'ball', fx: 'roll' },
+  hippo: { school: 'water', name: '河馬噴泉', icon: '💦', lead: ['gape', 'cannonball'], pose: 'spout', fx: 'beam' },
   jerry: { school: 'star', name: '月光骨頭', icon: '🦴', pose: 'throw' },
-  mouse: { school: 'bolt', name: '起司電光輪', icon: '🧀', pose: 'cheese' },
+  mouse: { school: 'bolt', name: '起司電光輪', icon: '🧀', pose: 'cheese', fx: 'roll' },
   pegasus: { school: 'wind', name: '飛馬流雲', icon: '☁️', pose: 'fly' },
-  pig: { school: 'star', name: '放大鏡光束', icon: '🔎', pose: 'point' },
-  raccoon: { school: 'leaf', name: '花生連發', icon: '🥜', pose: 'throw' },
-  rex: { school: 'fire', name: '恐龍大腳印', icon: '🦖', pose: 'bigStomp' },
-  sheriff: { school: 'bolt', name: '閃電警笛', icon: '🚨', pose: 'whistle' },
-  shinobi: { school: 'wind', name: '忍法木頭陣', icon: '🪵', lead: ['sign', 'power'], pose: 'sign' },
-  sleepanda: { school: 'leaf', name: '竹葉大翻滾', icon: '🎋', pose: 'ball' },
-  snowy: { school: 'water', name: '冰雪大雪球', icon: '❄️', lead: ['inhale', 'chill'], pose: 'blow' },
+  pig: { school: 'star', name: '放大鏡光束', icon: '🔎', pose: 'point', fx: 'beam' },
+  raccoon: { school: 'leaf', name: '花生連發', icon: '🥜', pose: 'throw', fx: 'volley' },
+  rex: { school: 'fire', name: '恐龍大腳印', icon: '🦖', pose: 'bigStomp', fx: 'quake' },
+  sheriff: { school: 'bolt', name: '閃電警笛', icon: '🚨', pose: 'whistle', fx: 'sonic' },
+  shinobi: { school: 'wind', name: '忍法木頭陣', icon: '🪵', lead: ['sign', 'power'], pose: 'sign', fx: 'rain' },
+  sleepanda: { school: 'leaf', name: '竹葉大翻滾', icon: '🎋', pose: 'ball', fx: 'roll' },
+  snowy: { school: 'water', name: '冰雪大雪球', icon: '❄️', lead: ['inhale', 'chill'], pose: 'blow', fx: 'roll' },
   strongman: { school: 'fire', name: '大力飛啞鈴', icon: '🏋️', pose: 'press' },
-  three: { school: 'star', name: '三倍幸運星', icon: '🌟', pose: 'jump' },
-  thunder: { school: 'bolt', name: '連環落雷', icon: '⚡', lead: ['windup', 'frenzy'], pose: 'bang' },
-  yang: { school: 'wind', name: '賽車衝刺', icon: '🏎️', pose: 'dash' },
-  alien: { school: 'star', name: '飛碟光波', icon: '🛸', pose: 'beam' },
-  astronaut: { school: 'star', name: '月球彈跳', icon: '🌕', pose: 'float' },
-  brick: { school: 'leaf', name: '積木大山', icon: '🧱', pose: 'stack' },
+  three: { school: 'star', name: '三倍幸運星', icon: '🌟', pose: 'jump', fx: 'volley' },
+  thunder: { school: 'bolt', name: '連環落雷', icon: '⚡', lead: ['windup', 'frenzy'], pose: 'bang', fx: 'rain' },
+  yang: { school: 'wind', name: '賽車衝刺', icon: '🏎️', pose: 'dash', fx: 'dash' },
+  alien: { school: 'star', name: '飛碟光波', icon: '🛸', pose: 'beam', fx: 'beam' },
+  astronaut: { school: 'star', name: '月球彈跳', icon: '🌕', pose: 'float', fx: 'rebound' },
+  brick: { school: 'leaf', name: '積木大山', icon: '🧱', pose: 'stack', fx: 'rain' },
   cape: { school: 'wind', name: '披風旋風', icon: '🌀', pose: 'fly' },
-  car: { school: 'bolt', name: '閃電車輪', icon: '🏎️', pose: 'fast' },
-  dino: { school: 'leaf', name: '恐龍吼叫', icon: '🦕', pose: 'roar' },
-  firefighter: { school: 'water', name: '消防水柱', icon: '💦', pose: 'hose' },
+  car: { school: 'bolt', name: '閃電車輪', icon: '🏎️', pose: 'fast', fx: 'dash' },
+  dino: { school: 'leaf', name: '恐龍吼叫', icon: '🦕', pose: 'roar', fx: 'sonic' },
+  firefighter: { school: 'water', name: '消防水柱', icon: '💦', pose: 'hose', fx: 'beam' },
   monster: { school: 'fire', name: '大嘴辣椒', icon: '🌶️', pose: 'roar' },
   ninja: { school: 'wind', name: '旋轉飛星', icon: '💫', pose: 'throw' },
   pirate: { school: 'water', name: '海盜水炮', icon: '💣', pose: 'treasure' },
-  robot: { school: 'bolt', name: '機器雷射', icon: '🔋', pose: 'fly' },
+  robot: { school: 'bolt', name: '機器雷射', icon: '🔋', pose: 'fly', fx: 'beam' },
   shark: { school: 'water', name: '鯊魚浪花', icon: '🫧', pose: 'chomp' },
-  warrior: { school: 'fire', name: '火花飛盾', icon: '🛡️', pose: 'swing' },
+  warrior: { school: 'fire', name: '火花飛盾', icon: '🛡️', pose: 'swing', fx: 'rebound' },
 }
 
 /** 沒有專屬大招的角色都用這一招；飛出去的是家族的元素 */
@@ -159,16 +164,17 @@ export const FEATURED = ['frostlion', 'skyshot', 'comet', 'boltking', 'boomfrog'
  * 出招節拍：從選字那一刻算起，每一格在第幾毫秒換上。**這是唯一的出處**——
  * 畫面照它換姿勢、放音效（src/play/battle/timeline.ts），CSS 從舞台上的 --t-<格> 讀同一組數字推出動畫的延遲。
  *   ready   贏的一方擺出第一格前置姿勢
- *   charge  蓄力
+ *   charge  蓄力：出招的人腳下的底座聚光，題目區把答案填進空格
  *   pose    發招：出招姿勢、飛行物出發（咻一聲）
- *   hit     命中：輸的一方受擊、命中火花、家族的聲音
+ *   hit     命中：輸的一方受擊閃一下、舞台震動、衝擊波和家族的命中、家族的聲音
  *   land    輸的一方倒地，贏的一方開心
- *   win     收尾（目前兩邊的姿勢跟 land 一樣）
- * 改一格的時間，CSS 裡掛在那一格的動畫會跟著移；動畫本身的長度是固定的，差很多要回頭看 CSS。
+ *   win     收尾：贏的一方腳下噴出元素、頭上彈出獎盃、比分加一跳一下（兩邊的姿勢跟 land 一樣）
+ * 改一格的時間，CSS 裡掛在那一格的動畫會跟著移。「必須剛好在命中那一刻到」的動畫（飛行物、最後一根冰柱…）
+ * 長度也從 發招→命中 的時間推（battle-fx.css 的 --fly），會跟著縮放；純裝飾的收尾長度是固定的。
  */
 export const BEATS = { ready: 0, charge: 155, pose: 330, hit: 680, land: 920, win: 1110 }
-/** 一場演完：舞台淨空、接下一題 */
-export const ROUND_MS = 1620
+/** 一場演完：舞台淨空、接下一題。收尾那一格的歡呼要演半秒，演完再停一下獎盃和比分才收（最多 1.8 秒，孩子等不住） */
+export const ROUND_MS = 1760
 
 /** 畫面上的字（他讀不到，都要唸得出來，所以也都在 BATTLE_LINES 裡） */
 export const BATTLE = {

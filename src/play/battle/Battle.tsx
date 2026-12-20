@@ -28,7 +28,8 @@ export default function Battle({ progress, library, record, back }: GameContext)
   const [last, setLast] = useState<Verdict>()
   /** 正在演的那一格；null 是沒在出招 */
   const [beat, setBeat] = useState<Beat | null>(null)
-  const [score, setScore] = useState([0, 0])
+  /** 這一對這一次的比分：[我方, 對手] */
+  const [score, setScore] = useState<[number, number]>([0, 0])
   const cancel = useRef<() => void>(stopSpeech)
   const timers = useRef<number[]>([])
   /** 出招中：不能再選字、不能重播 */
@@ -94,7 +95,7 @@ export default function Battle({ progress, library, record, back }: GameContext)
     const hero = pair[v.winner]!
     // 我方出招唸招式名；對手出招就再唸一次這個詞，他聽到正確的答案
     speak(v.winner === 0 ? hero.move : v.card.word)
-    playMove(hero.school, later, setBeat, () => {
+    playMove(hero, later, setBeat, () => {
       // 同一對直接接下一題。看重播時保留目前的題目和選項順序
       let next = deck
       if (!replay) {
@@ -117,7 +118,7 @@ export default function Battle({ progress, library, record, back }: GameContext)
     const event = duelResult(me.id, foe.id, q, c)
     if (!event) return
     const v: Verdict = { card: q, pick: c, winner: event.result === 'won' ? 0 : 1 }
-    setScore((s) => [s[0] + Number(!v.winner), s[1] + v.winner])
+    setScore(([mine, theirs]) => [mine + Number(!v.winner), theirs + v.winner])
     setLast(v)
     perform(v)
     record(event)
@@ -132,15 +133,22 @@ export default function Battle({ progress, library, record, back }: GameContext)
 
   return (
     <section className="duel">
-      <header className="duel-top">
-        <button onClick={q ? change : back}>‹ {q ? L.change : L.home}</button>
-        <h2>⚔️ {L.title}</h2>
-        <button aria-label={q ? L.review : L.choose} onClick={listen}>🔊</button>
-      </header>
+      <TopBar dueling={!!q} onBack={q ? change : back} onListen={listen} />
       {!q
         ? <Picker pair={pair} onPair={setPair} speak={speak} onStart={start} />
         : me && foe && <Stage me={me} foe={foe} card={shown} last={last} beat={beat} score={score}
           onReplay={(v) => perform(v, true)} onHint={() => speak(L.hint, q.word)} onListen={listen} onAnswer={answer} />}
     </section>
+  )
+}
+
+/** 最上面一排：返回（對戰中是換英雄）、標題、重聽。試播頁（Lab.tsx）也用它，舞台才跟孩子端一樣高 */
+export function TopBar({ dueling, onBack, onListen }: { dueling: boolean; onBack: () => void; onListen: () => void }) {
+  return (
+    <header className="duel-top">
+      <button onClick={onBack}>‹ {dueling ? L.change : L.home}</button>
+      <h2>⚔️ {L.title}</h2>
+      <button aria-label={dueling ? L.review : L.choose} onClick={onListen}>🔊</button>
+    </header>
   )
 }

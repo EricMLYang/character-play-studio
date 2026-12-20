@@ -12,6 +12,10 @@
 //   npm run anim:shot -- --story cold        故事屋的一本故事：每一段戲各出一張總覽（src/story/scenes/cold.ts）
 //   npm run anim:shot -- --story cold/warm:火  只拍其中一段
 //   npm run anim:shot -- --name dino         主角館的一個名字（src/names/scenes/dino.ts）；--name dino,wolf 一次好幾個、--name all 全部
+//   npm run anim:shot -- --battle frostlion:skyshot   英雄對戰的一招（我方:對手，我方出招）：整場 0～ROUND_MS 每 0.1 秒一格
+//   npm run anim:shot -- --battle frostlion:skyshot,golem:bot --rival   對手出招（特效鏡像）；逗號隔開一次好幾組
+//   npm run anim:shot -- --battle golem:bot --phone   手機直放（390 寬）；--from/--to/--step 一樣可以用（秒）
+//   npm run anim:shot -- --battle golem:bot --still   系統設定「減少動態效果」時的靜態樣子
 //
 // 其他參數：--out <資料夾>（預設 .anim-shots/，已 .gitignore）、--width <每格寬，預設 640>、
 // --cols <每列幾格，預設 3>、--rows <每張幾列，預設 5>、--fps <mp4 的格數，預設 30>、--mp4-width <預設 960>
@@ -34,13 +38,20 @@ const STAGE_W = 960
 
 // ── 參數 ──────────────────────────────────────────────
 const argv = process.argv.slice(2)
-const opts = { step: 0.25, from: 0, to: null, mp4: false, old: false, story: '', name: '', out: path.join(ROOT, '.anim-shots'), tag: '', width: 640, cols: 3, rows: 5, fps: 30, mp4Width: 960 }
+const opts = { step: 0.25, from: 0, to: null, mp4: false, old: false, story: '', name: '', battle: '', rival: false, phone: false, still: false, out: path.join(ROOT, '.anim-shots'), tag: '', width: 640, cols: 3, rows: 5, fps: 30, mp4Width: 960 }
 const chars = []
+/** 有自己給的參數（對戰的預設格數、寬度跟動畫不一樣，自己給的才蓋過去） */
+const given = new Set()
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i]
+  if (a.startsWith('--')) given.add(a)
   const val = () => { const v = argv[++i]; if (v === undefined) fail(`${a} 後面要接值`); return v }
   const num = () => { const v = Number(val()); if (!Number.isFinite(v)) fail(`${a} 要接數字`); return v }
   if (a === '--mp4') opts.mp4 = true
+  else if (a === '--battle') opts.battle = val()
+  else if (a === '--rival') opts.rival = true
+  else if (a === '--phone') opts.phone = true
+  else if (a === '--still') opts.still = true
   else if (a === '--old') opts.old = true
   else if (a === '--story') opts.story = val()
   else if (a === '--name') opts.name = val()
@@ -76,6 +87,16 @@ if (opts.name) {
   for (const id of ids) { if (!nameById(id)) fail(`沒有這個名字：${id}`); if (!has(id)) fail(`${id} 還沒有動畫（src/names/scenes/${id}.ts）`) }
   chars.length = 0
   chars.push(...ids)
+}
+// 英雄對戰：要拍的「字」換成「我方:對手」（試播頁 ?battle=我方:對手）。一場很短，預設每 0.1 秒一格、一列四格
+if (opts.battle) {
+  chars.length = 0
+  chars.push(...opts.battle.split(','))
+  for (const pair of chars) if (!/^[a-z][\w-]*:[a-z][\w-]*$/.test(pair)) fail(`--battle 要寫成 我方:對手，例如 frostlion:skyshot（收到 ${pair}）`)
+  if (!given.has('--step')) opts.step = 0.1
+  if (!given.has('--cols')) opts.cols = opts.phone ? 6 : 4
+  if (!given.has('--width')) opts.width = opts.phone ? 300 : 480
+  if (opts.mp4) fail('對戰還不支援 --mp4')
 }
 if (!chars.length) fail('要給字，例如：npm run anim:shot -- 哭')
 if (!(opts.step > 0)) fail('--step 要大於 0')
@@ -155,7 +176,10 @@ async function main() {
   // 拼圖用一頁空白頁（canvas 拼縮圖、寫秒數）
   const sheetPage = await cdp.page('about:blank')
   const page = await cdp.page('about:blank')
-  await page.send('Emulation.setDeviceMetricsOverride', { width: STAGE_W + 40, height: 1400, deviceScaleFactor: 1, mobile: false })
+  // 對戰拍整個畫面：iPad 橫放（1024×768）或手機直放（390×844）
+  const viewport = !opts.battle ? { width: STAGE_W + 40, height: 1400 } : opts.phone ? { width: 390, height: 844 } : { width: 1024, height: 768 }
+  await page.send('Emulation.setDeviceMetricsOverride', { ...viewport, deviceScaleFactor: 1, mobile: false })
+  if (opts.still) await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
 
   fs.mkdirSync(opts.out, { recursive: true })
   const outputs = []
@@ -163,12 +187,13 @@ async function main() {
     const started = Date.now()
     pageErrors.length = 0
     if (opts.old && !fs.existsSync(path.join(ROOT, 'src/anim/clips-old', `${char}.ts`))) throw new Error(`${char}：沒有舊版（src/anim/clips-old/${char}.ts）`)
-    const duration = await openClip(page, base, char)
+    const duration = opts.battle ? await openBattle(page, base, char) : await openClip(page, base, char)
     const from = Math.max(0, opts.from)
     const to = Math.min(duration, opts.to ?? duration)
     if (!(to >= from)) throw new Error(`${char}：--from/--to 範圍不對（劇本長 ${duration} 秒）`)
-    const custom = opts.from !== 0 || opts.to !== null || opts.step !== 0.25
-    const name = `${opts.name ? 'name-' : ''}${storyId ? `${storyId}-` : ''}${char.replace(':', '-')}${opts.tag ? `-${opts.tag}` : ''}${custom ? `-${fmt(from)}-${fmt(to)}s@${opts.step}` : ''}`
+    const custom = opts.from !== 0 || opts.to !== null || given.has('--step')
+    const battleTag = opts.battle ? `${opts.rival ? '-rival' : ''}${opts.phone ? '-phone' : ''}${opts.still ? '-still' : ''}` : ''
+    const name = `${opts.name ? 'name-' : ''}${opts.battle ? 'battle-' : ''}${storyId ? `${storyId}-` : ''}${char.replace(':', '-')}${battleTag}${opts.tag ? `-${opts.tag}` : ''}${custom ? `-${fmt(from)}-${fmt(to)}s@${opts.step}` : ''}`
 
     // 縮圖總覽
     const times = []
@@ -178,7 +203,7 @@ async function main() {
       times.push(tt)
     }
     const shots = []
-    for (const tt of times) shots.push({ t: tt, data: await shoot(page, tt, opts.width, 'png') })
+    for (const tt of times) shots.push({ t: tt, data: await (opts.battle ? shootBattle : shoot)(page, tt, opts.width, 'png') })
     const per = opts.cols * opts.rows
     const nSheets = Math.ceil(shots.length / per)
     for (const old of fs.readdirSync(opts.out)) {
@@ -186,7 +211,7 @@ async function main() {
     }
     for (let k = 0; k < nSheets; k++) {
       const part = shots.slice(k * per, (k + 1) * per)
-      const title = `${char}${opts.tag ? `（${opts.tag}）` : ''}　${fmt(part[0].t)}–${fmt(part.at(-1).t)} 秒　每 ${opts.step} 秒一格　共 ${duration} 秒${nSheets > 1 ? `　第 ${k + 1}/${nSheets} 張` : ''}`
+      const title = `${opts.battle ? `${char.replace(':', ' vs ')}${opts.rival ? '（對手出招）' : ''}${opts.phone ? '（手機）' : ''}${opts.still ? '（減少動態）' : ''}` : char}${opts.tag ? `（${opts.tag}）` : ''}　${fmt(part[0].t)}–${fmt(part.at(-1).t)} 秒　每 ${opts.step} 秒一格　共 ${duration} 秒${nSheets > 1 ? `　第 ${k + 1}/${nSheets} 張` : ''}`
       const png = await stitch(sheetPage, part, title)
       const file = path.join(opts.out, nSheets > 1 ? `${name}-${k + 1}of${nSheets}.png` : `${name}.png`)
       fs.writeFileSync(file, png)
@@ -269,6 +294,46 @@ async function shoot(page, t, width, format) {
   const res = await page.send('Page.captureScreenshot', {
     format, ...(format === 'jpeg' ? { quality: 92 } : {}),
     clip: { x: rect.x, y: rect.y, width: rect.w, height: rect.h, scale },
+  })
+  return Buffer.from(res.data, 'base64')
+}
+
+/** 開對戰的試播頁（真正的 Stage 與 CSS），等到定格的掛鉤好了，回傳一場的長度（秒）。 */
+async function openBattle(page, base, pair) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await page.send('Page.navigate', { url: `${base}/anim?battle=${pair}${opts.rival ? '&strike=1' : ''}&t=0` })
+    let ok = null
+    const until = Date.now() + 20000
+    while (ok === null && Date.now() < until) {
+      await new Promise((r) => setTimeout(r, 100))
+      // 角色 id 打錯時試播頁會列出有哪些（「要兩位不同的角色…」），其他的 .boot 是還在載入
+      ok = await page.eval(`(() => {
+        if (window.__battleSeek && document.querySelector('.duel[data-ready]')) return 'ok'
+        const msg = document.querySelector('.boot')?.textContent ?? ''
+        return msg.startsWith('要兩位') ? msg : null
+      })()`).catch(() => null)
+    }
+    if (ok === null) continue // 第一次開常碰到 vite 在整理套件，重來一次
+    if (ok !== 'ok') throw new Error(`${pair}：${ok}`)
+    return await page.eval('window.__battleSeek(0)')
+  }
+  throw new Error(`${pair}：對戰試播頁 20 秒內沒有載好`)
+}
+
+/** 對戰定格在 t 秒，等這一格的姿勢圖都解碼好，回傳整個畫面的截圖（Buffer）。 */
+async function shootBattle(page, t, width, format) {
+  const rect = await page.eval(`(async () => {
+    window.__battleSeek(${t})
+    const root = document.querySelector('.duel')
+    await Promise.all([...root.querySelectorAll('img')].map((img) => img.decode().catch(() => null)))
+    await document.fonts.ready
+    const frame = () => new Promise((r) => requestAnimationFrame(() => r()))
+    await frame(); await frame()
+    const b = root.getBoundingClientRect()
+    return { x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height }
+  })()`)
+  const res = await page.send('Page.captureScreenshot', {
+    format, clip: { x: rect.x, y: rect.y, width: rect.w, height: rect.h, scale: width / rect.w },
   })
   return Buffer.from(res.data, 'base64')
 }

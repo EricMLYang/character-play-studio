@@ -1,114 +1,131 @@
 /* ---------- 英雄對戰：選角色、舞台、題目區（src/play/battle/）。出招的特效在 battle-fx.css ---------- */
 .place-battle { background: #aabaff; }
 .duel {
-  --night:#222758; --lemon:#ffdd63; --blue:#61e0ff; --pink:#ff998e;
-  height:100%; display:flex; flex-direction:column; color:white; background:#171b46;
-  font-weight:800; text-align:center; padding:max(env(safe-area-inset-top),6px) max(env(safe-area-inset-right),10px) max(env(safe-area-inset-bottom),10px) max(env(safe-area-inset-left),10px);
+  --lemon: #ffdd63; --blue: #61e0ff; --pink: #ff998e;
+  height: 100%; display: flex; flex-direction: column; color: white; background: #171b46;
+  font-weight: 800; text-align: center; padding: max(env(safe-area-inset-top), 6px) max(env(safe-area-inset-right), 10px) max(env(safe-area-inset-bottom), 10px) max(env(safe-area-inset-left), 10px);
 }
-.duel button { font-weight:850; border-radius:18px; transition:transform .15s; }
-.duel button:not(:disabled):active { transform:translateY(3px); }
-.duel button:focus-visible { outline:4px solid var(--lemon); outline-offset:-4px; }
-.duel-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:4px 0 10px; }
-.duel-top h2 { margin:0; font-size:clamp(19px,3.2vh,32px); letter-spacing:.06em; }
-.duel-top button { min-height:44px; min-width:48px; justify-self:start; padding:0 14px; background:#343a72; }
-.duel-top button:last-child { justify-self:end; font-size:23px; background:#fff6d6; }
-.duel-top,.duel-pick,.duel-console,.duel-field { width:min(100%,1140px); margin-inline:auto; }
-.duel-pick { flex:1; min-height:0; display:grid; grid-template-rows:clamp(158px,30vh,338px) 1fr auto; gap:10px; }
-.duel-pair,.duel-field { isolation:isolate; position:relative; overflow:hidden; border-radius:25px; border:2px solid #54599c; }
-.duel-sky { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
-.duel-pair { display:grid; grid-template-columns:1fr 1fr; gap:10%; padding:7px 6%; }
-.duel-slot,.duel-roster button { position:relative; display:flex; align-items:center; flex-direction:column; justify-content:center; border:3px solid transparent; min-width:0; min-height:0; }
-.duel-slot[aria-pressed=true] { border-color:var(--team); background:#ffffff12; border-style:dashed; }
-.duel-slot strong { font-size:clamp(14px,2.3vh,24px); text-shadow:1px 2px #241044; line-height:1.2; }
-.duel-slot span { font-size:clamp(12px,1.8vh,18px); color:var(--lemon); }
-.duel-slot b { font:bold clamp(70px,14vh,150px)/1 var(--ui); color:#ffffffba; text-shadow:0 6px #342867; }
-.duel .side0 { --team:var(--blue); }
-.duel .side1 { --team:var(--pink); }
-.duel-slot small,.duel-roster small { position:absolute; top:4px; left:4px; border-radius:9px; background:var(--team); color:#12234a; padding:3px 8px; z-index:1; }
-.duel-slot img { width:98%; min-height:0; height:76%; object-fit:contain; filter:drop-shadow(0 4px 4px #130c3b66); }
-.duel-slot.side0 img,.duel-side.side0 img { transform:scaleX(-1); }
-.duel .duel-vs { position:absolute; left:50%; top:48%; translate:-50% -50%; padding:6px 10px; font:italic 1000 clamp(26px,5vw,56px)/1 var(--ui); text-shadow:0 4px #b34945,0 7px #201854; color:var(--lemon); }
-.duel-vs small { display:block; font-style:normal; font-size:.7em; color:white; }
-.duel-roster { min-height:0; overflow:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(clamp(96px,12vw,136px),1fr)); gap:10px; padding:4px 4px 14px; align-content:start; grid-auto-rows:max-content; scrollbar-color:#747cca transparent; }
-.duel-roster button { width:100%; height:auto; aspect-ratio:1; padding:3px; color:#252652; background:linear-gradient(155deg,#fff,#d8e0ff); box-shadow:0 4px #7a81bd; }
-.duel-roster button[aria-pressed=true] { border-color:var(--team); background:#424879; color:white; box-shadow:0 4px var(--team); }
-.duel-roster img { width:100%; height:77%; object-fit:contain; min-height:0; }
-.duel-roster strong { font-size:clamp(13px,1.5vw,17px); line-height:1.15; }
-.duel-roster small { font-size:12px; padding:2px 4px; }
-.duel-actions { width:100%; display:flex; align-items:center; justify-content:center; gap:14px; padding:3px 0 6px; }
-.duel-actions button { font-size:clamp(16px,2.6vh,26px); min-height:50px; padding:8px 16px; background:#454e8e; box-shadow:0 5px #0c123a; }
-.duel-actions .primary { width:min(50%,370px); color:#442b21; background:var(--lemon); box-shadow:0 5px #c37637; }
-.duel-actions button:disabled { opacity:.54; }
-.duel-field { flex:1; min-height:0; container-type:size; }
-.duel-side { position:absolute; inset:0 52% 0 0; }
-.duel-side.side1 { inset:0 0 0 52%; }
-.duel-status { position:absolute; top:5%; width:80%; left:7%; padding:7px 12px 9px; border-radius:17px; display:grid; grid-template-columns:1fr auto; gap:3px 6px; align-items:center; border:2px solid var(--team); background:#181942dc; text-align:left; font-size:clamp(15px,4.8cqh,26px); }
-.duel-base { position:absolute; width:84%; height:15%; left:8%; bottom:3%; border-radius:50%; background:#453d91; border:4px solid var(--team); box-shadow:0 7px 0 #19183c,inset 0 0 22px var(--team); }
-.duel-actor { position:absolute; inset:26% 1% 8%; animation:duel-rest 2.5s ease-in-out infinite; }
-.duel-actor img { width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 1px #140c3d55); }
-.duel-cards button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:0; color:#14234e; background:linear-gradient(#fff2b0,#ffb96d); box-shadow:0 6px #c77637; }
-.duel-word,.duel-cards button { font:bold clamp(36px,6vh,68px)/1.3 var(--kai); }
-.duel-word b { display:inline-block; vertical-align:bottom; width:1.2em; margin:0 4px; color:#ffdf72; border:2px dashed; border-radius:13px; }
-.duel-cards { max-width:730px; }
-.duel-cards button { background:#fffbeb; box-shadow:0 6px #d7a667; font-size:clamp(48px,9vh,95px); }
-.duel-console { flex:none; height:clamp(202px,32vh,302px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding-top:9px; }
-.duel-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(7px,1.7vw,19px); min-height:0; width:100%; flex:1; padding:0 0 7px; }
-.duel-status small { color:var(--team); font-size:.72em; }
-.duel-score,.duel .duel-verdict { position:absolute; top:5%; left:50%; translate:-50% 0; white-space:nowrap; }
-.duel-score { color:var(--lemon); font-size:clamp(19px,5.8cqh,34px); font-variant-numeric:tabular-nums; }
-.duel .duel-verdict { top:21%; background:#191545ed; color:#fff6b5; font-size:clamp(14px,4cqh,22px); padding:8px 16px; border:1px solid #ffdc6477; }
-.duel-prompt { height:clamp(54px,9vh,92px); display:grid; align-items:center; }
-.duel-prompt strong { font-size:clamp(20px,3.8vh,36px); }
-.duel-prompt mark { font:bold 1.4em var(--kai); color:var(--lemon); background:none; }
-.duel-cards button.right { color:#063e34; background:#8dffd4; box-shadow:0 6px #1eaa89; }
-.duel-cards button.miss { background:#ffc3bd; box-shadow:0 6px #e58088; }
-.duel-cards button.dim { opacity:.45; }
-.duel-side.side1 { --dir:-1; }
+.duel button { font-weight: 850; border-radius: 18px; transition: transform .15s; }
+.duel button:not(:disabled):active { transform: translateY(3px); }
+.duel button:focus-visible { outline: 4px solid var(--lemon); outline-offset: -4px; }
+/* 我方藍、對手粉紅：格子、名牌、底座都用 --team */
+.duel .side0 { --team: var(--blue); }
+.duel .side1 { --team: var(--pink); }
+
+/* ---------- 上方列（返回、標題、重聽） ---------- */
+.duel-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 4px 0 10px; }
+.duel-top h2 { margin: 0; font-size: clamp(19px, 3.2vh, 32px); letter-spacing: .06em; }
+.duel-top button { min-height: 44px; min-width: 48px; justify-self: start; padding: 0 14px; background: #343a72; }
+.duel-top button:last-child { justify-self: end; font-size: 23px; background: #fff6d6; }
+.duel-top, .duel-pick, .duel-console, .duel-field { width: min(100%, 1140px); margin-inline: auto; }
+
+/* ---------- 選角色：上面兩格＋VS，下面名單，最底下隨機與開始 ---------- */
+.duel-pick { flex: 1; min-height: 0; display: grid; grid-template-rows: clamp(158px, 30vh, 338px) 1fr auto; gap: 10px; }
+.duel-pair, .duel-field { isolation: isolate; position: relative; overflow: hidden; border-radius: 25px; border: 2px solid #54599c; }
+.duel-sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.duel-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; padding: 7px 6%; }
+.duel-slot, .duel-roster button { position: relative; display: flex; align-items: center; flex-direction: column; justify-content: center; border: 3px solid transparent; min-width: 0; min-height: 0; }
+.duel-slot[aria-pressed=true] { border-color: var(--team); background: #ffffff12; border-style: dashed; }
+.duel-slot strong { font-size: clamp(14px, 2.3vh, 24px); text-shadow: 1px 2px #241044; line-height: 1.2; }
+.duel-slot span { font-size: clamp(12px, 1.8vh, 18px); color: var(--lemon); }
+.duel-slot b { font: bold clamp(70px, 14vh, 150px)/1 var(--ui); color: #ffffffba; text-shadow: 0 6px #342867; }
+.duel-slot small, .duel-roster small { position: absolute; top: 4px; left: 4px; border-radius: 9px; background: var(--team); color: #12234a; padding: 3px 8px; z-index: 1; }
+.duel-slot img { width: 98%; min-height: 0; height: 76%; object-fit: contain; filter: drop-shadow(0 4px 4px #130c3b66); }
+/* 我方的圖都朝右（面對對手） */
+.duel-slot.side0 img, .duel-side.side0 img { transform: scaleX(-1); }
+.duel .duel-vs { position: absolute; left: 50%; top: 48%; translate: -50% -50%; padding: 6px 10px; font: italic 1000 clamp(26px, 5vw, 56px)/1 var(--ui); text-shadow: 0 4px #b34945, 0 7px #201854; color: var(--lemon); }
+.duel-vs small { display: block; font-style: normal; font-size: .7em; color: white; }
+.duel-roster { min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(96px, 12vw, 136px), 1fr)); gap: 10px; padding: 4px 4px 14px; align-content: start; grid-auto-rows: max-content; scrollbar-color: #747cca transparent; }
+.duel-roster button { width: 100%; height: auto; aspect-ratio: 1; padding: 3px; color: #252652; background: linear-gradient(155deg, #fff, #d8e0ff); box-shadow: 0 4px #7a81bd; }
+.duel-roster button[aria-pressed=true] { border-color: var(--team); background: #424879; color: white; box-shadow: 0 4px var(--team); }
+.duel-roster img { width: 100%; height: 77%; object-fit: contain; min-height: 0; }
+.duel-roster strong { font-size: clamp(13px, 1.5vw, 17px); line-height: 1.15; }
+.duel-roster small { font-size: 12px; padding: 2px 4px; }
+.duel-actions { width: 100%; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 3px 0 6px; }
+.duel-actions button { font-size: clamp(16px, 2.6vh, 26px); min-height: 50px; padding: 8px 16px; background: #454e8e; box-shadow: 0 5px #0c123a; }
+.duel-actions .primary { width: min(50%, 370px); color: #442b21; background: var(--lemon); box-shadow: 0 5px #c37637; }
+.duel-actions button:disabled { opacity: .54; }
+
+/* ---------- 舞台：左右兩邊各一位（名牌、底座、角色），中間比分與上一場 ---------- */
+.duel-field { flex: 1; min-height: 0; container-type: size; }
+/* 背景、兩邊的角色、特效：命中時一起震（battle-fx.css），比分和按鈕在外面不動 */
+.duel-world { position: absolute; inset: 0; }
+.duel-side { position: absolute; inset: 0 52% 0 0; }
+/* --dir：對手那一邊動作左右相反 */
+.duel-side.side1 { inset: 0 0 0 52%; --dir: -1; }
+.duel-status { position: absolute; top: 5%; width: 80%; left: 7%; padding: 7px 12px 9px; border-radius: 17px; display: grid; grid-template-columns: 1fr auto; gap: 3px 6px; align-items: center; border: 2px solid var(--team); background: #181942dc; text-align: left; font-size: clamp(15px, 4.8cqh, 26px); }
+.duel-status small { color: var(--team); font-size: .72em; }
+.duel-base { position: absolute; width: 84%; height: 15%; left: 8%; bottom: 3%; border-radius: 50%; background: #453d91; border: 4px solid var(--team); box-shadow: 0 7px 0 #19183c, inset 0 0 22px var(--team); }
+.duel-actor { position: absolute; inset: 26% 1% 8%; animation: duel-rest 2.5s ease-in-out infinite; }
+.duel-actor img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 5px 1px #140c3d55); }
+.duel-score, .duel .duel-verdict { position: absolute; top: 5%; left: 50%; translate: -50% 0; white-space: nowrap; }
+.duel-score { color: var(--lemon); font-size: clamp(19px, 5.8cqh, 34px); font-variant-numeric: tabular-nums; }
+.duel-score span { display: inline-block; }
+.duel .duel-verdict { top: 21%; background: #191545ed; color: #fff6b5; font-size: clamp(14px, 4cqh, 22px); padding: 8px 16px; border: 1px solid #ffdc6477; }
+@keyframes duel-rest { 50% { transform: translateY(-2%); } }
 /* 出招的一邊從預備那一格就衝出去，挨打的一邊在命中那一格被打退。延遲讀舞台上的節拍（shared/battle.mjs 的 BEATS），不寫死 */
-.duel-side.striker .duel-actor { animation:duel-strike 1.55s var(--t-ready) both; }
-.duel-side.receiver .duel-actor { animation:duel-recoil .7s var(--t-hit) both; }
-@keyframes duel-rest { 50% { transform:translateY(-2%); } }
+.duel-side.striker .duel-actor { animation: duel-strike 1.55s var(--t-ready) both; }
+.duel-side.receiver .duel-actor { animation: duel-recoil .7s var(--t-hit) both; }
 @keyframes duel-strike {
-  12% { transform:translateX(calc(-4% * var(--dir,1))) scale(.94); }
-  27%,43% { transform:translateX(calc(12% * var(--dir,1))) scale(1.06); }
-  60%,91% { transform:none; }
-  74% { transform:translateY(-12%) rotate(4deg); }
+  12% { transform: translateX(calc(-4% * var(--dir, 1))) scale(.94); }
+  27%, 43% { transform: translateX(calc(12% * var(--dir, 1))) scale(1.06); }
+  60%, 91% { transform: none; }
+  74% { transform: translateY(-12%) rotate(4deg); }
 }
 @keyframes duel-recoil {
-  25% { transform:translate(calc(-8% * var(--dir,1)),-12%) rotate(calc(-14deg * var(--dir,1))); }
-  60% { transform:scale(1.04,.93); }
+  25% { transform: translate(calc(-8% * var(--dir, 1)), -12%) rotate(calc(-14deg * var(--dir, 1))); }
+  60% { transform: scale(1.04, .93); }
 }
+
+/* ---------- 題目區：聽詞（空格是問號）、三張字卡；出招中換成整個詞，答案填進空格（.duel-reveal） ---------- */
+.duel-console { flex: none; height: clamp(202px, 32vh, 302px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding-top: 9px; }
+.duel-prompt { height: clamp(54px, 9vh, 92px); display: grid; align-items: center; }
+.duel-word { font: bold clamp(36px, 6vh, 68px)/1.3 var(--kai); }
+.duel-word b { display: inline-block; vertical-align: bottom; width: 1.2em; margin: 0 4px; color: #ffdf72; border: 2px dashed; border-radius: 13px; }
+.duel-reveal { margin: 0; font-size: clamp(44px, 8vh, 84px); line-height: 1.1; }
+.duel-reveal small { font: 800 .45em var(--ui); vertical-align: middle; }
+.duel-reveal b { border-style: solid; background: #ffdf7224; }
+.duel-cards { max-width: 730px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(7px, 1.7vw, 19px); min-height: 0; width: 100%; flex: 1; padding: 0 0 7px; }
+.duel-cards button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; color: #14234e; background: #fffbeb; box-shadow: 0 6px #d7a667; font: bold clamp(48px, 9vh, 95px)/1.3 var(--kai); }
+/* 出招中：答案亮綠色，他選錯的那張粉紅，另一張淡掉 */
+.duel-cards button.right { color: #063e34; background: #8dffd4; box-shadow: 0 6px #1eaa89; }
+.duel-cards button.miss { background: #ffc3bd; box-shadow: 0 6px #e58088; }
+.duel-cards button.dim { opacity: .45; }
+
+/* ---------- 手機、窄螢幕、橫放矮螢幕 ---------- */
 @media (max-width:830px) {
-  .duel-status { font-size:15px; display:flex; flex-direction:column; align-items:center; padding:5px 2px; }
-  .duel-status small { font-size:12px; }
+  .duel-status { font-size: 15px; display: flex; flex-direction: column; align-items: center; padding: 5px 2px; }
+  .duel-status small { font-size: 12px; }
 }
 @media (max-width:600px) {
-  .duel-pair { padding:5px; }
-  .duel-slot small { top:0; left:0; padding:2px 5px; font-size:12px; }
-  .duel-top button { padding:0 8px; font-size:14px; }
-  .duel-word { font-size:clamp(28px,9vw,44px); }
-  .duel-console { height:clamp(192px,30vh,250px); }
-  .duel-actor { inset:28% -4% 11%; }
-  .duel .duel-verdict { top:25%; font-size:14px; padding:8px 10px; }
-  .duel-score { font-size:17px; }
-  .duel-status { width:76%; left:8%; }
+  .duel-pair { padding: 5px; }
+  .duel-slot small { top: 0; left: 0; padding: 2px 5px; font-size: 12px; }
+  .duel-top button { padding: 0 8px; font-size: 14px; }
+  .duel-word { font-size: clamp(28px, 9vw, 44px); }
+  .duel-reveal { font-size: clamp(34px, 12vw, 56px); }
+  .duel-console { height: clamp(192px, 30vh, 250px); }
+  .duel-actor { inset: 28% -4% 11%; }
+  .duel .duel-verdict { top: 25%; font-size: 14px; padding: 8px 10px; }
+  .duel-score { font-size: 17px; }
+  .duel-status { width: 76%; left: 8%; }
 }
 @media (max-height:530px) and (orientation:landscape) {
-  .duel { padding-block:2px 6px; }
-  .duel-top { padding:0 0 4px; }
-  .duel-top button { min-height:37px; }
-  .duel-pick { grid-template-columns:45% 1fr; grid-template-rows:1fr auto; }
-  .duel-pair { padding:4px; }
-  .duel-roster { grid-column:2; grid-row:1/3; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); }
-  .duel-actions { gap:6px; }
-  .duel-actions button { min-height:42px; font-size:15px; padding:5px 10px; }
-  .duel-console { height:132px; gap:6px; padding-top:4px; }
-  .duel-prompt { height:38px; }
-  .duel-status { top:2%; padding:4px; font-size:14px; display:flex; flex-direction:row; justify-content:space-around; }
-  .duel-status small { font-size:11px; }
-  .duel-word { font-size:26px; }
-  .duel .duel-verdict { top:19%; font-size:13px; padding:4px 9px; }
+  .duel { padding-block: 2px 6px; }
+  .duel-top { padding: 0 0 4px; }
+  .duel-top button { min-height: 37px; }
+  .duel-pick { grid-template-columns: 45% 1fr; grid-template-rows: 1fr auto; }
+  .duel-pair { padding: 4px; }
+  .duel-roster { grid-column: 2; grid-row: 1/3; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  .duel-actions { gap: 6px; }
+  .duel-actions button { min-height: 42px; font-size: 15px; padding: 5px 10px; }
+  .duel-console { height: 132px; gap: 6px; padding-top: 4px; }
+  .duel-prompt { height: 38px; }
+  .duel-status { top: 2%; padding: 4px; font-size: 14px; display: flex; flex-direction: row; justify-content: space-around; }
+  .duel-status small { font-size: 11px; }
+  .duel-word { font-size: 26px; }
+  .duel-reveal { font-size: 34px; }
+  .duel .duel-verdict { top: 19%; font-size: 13px; padding: 4px 9px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .duel .duel-side .duel-actor { animation:none; }
+  .duel .duel-side .duel-actor { animation: none; }
 }
