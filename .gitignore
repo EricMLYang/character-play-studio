@@ -24,3 +24,6 @@ public/hero/*/.work/
 
 # npm run anim:shot 的截圖總覽與 mp4（看完就丟）
 .anim-shots/
+
+# npm run snap 的畫面基準（改畫面程式前存、改完比，只在這台 Mac 用）
+.snap/

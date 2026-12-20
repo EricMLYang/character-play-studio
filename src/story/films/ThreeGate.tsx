@@ -1,5 +1,6 @@
 import {useId,type ReactNode} from 'react'
-import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot} from './ReelKit'
+import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot,type Reel} from './ReelKit'
+import {achoo} from '../../lib/sfx'
 import {track,mix,clamp,R,lerp,toss,rot,smooth,limbEnd,Limb,Puff,Spark,Dizzy,Drop,Ask,Bark,Rumble,Snore,
   Dog,GroundShadow,DOG,HEADS,HS,hk,hf,faces,H,H3,aim,hpt,headOf,noseOf,mouthOf,mouthY,bellyAt,pant,neckCurve,wpt,FUR,FUR2,PINK,
   type DP,type HK,type Faces,type P} from './ThreeBelly'
@@ -1746,3 +1747,12 @@ export function ThreeGate({page,c,t,pulse,hits}:Shot){
     </g>
   </>
 }
+
+export const reels: Reel[] = [{
+  id: 'threegate', Scene: ThreeGate, hero: '三頭犬', thirdTap: achoo,
+  // 部件落在那樣東西上：飛來的燕子、擺姿勢的豹子、撐開的黑傘、雪雲、舔棒棒糖的舌頭、苦瓜，
+  // 結局落在變成馬、縮成球、包成糖的小偷。座標照逐格截圖量過
+  spots: { 燕: [230, 80], 豹: [505, 330], 黑: [330, 80], 冷: [360, 80], 甜: [497, 203], 苦: [500, 330], 馬: [476, 350], 球: [492, 369], 糖: [496, 352] },
+  // 豹的部首是小孩不認得的豸，整個字一起飛；甜說的是「左邊舌」
+  pieces: { 豹: 'whole', 甜: [[0, 1, 2, 3, 4, 5]] },
+}]

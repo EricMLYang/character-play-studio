@@ -11,6 +11,7 @@ description: 幫孩子端的「故事屋」寫新故事，或替一本故事寫�
 - 故事的文字：`shared/stories.mjs`（檔頭有為什麼這樣設計、資料格式）。**新書加在 `STORIES` 的最後面**：書架是倒過來排，最新的在最上面（`src/play/stories.ts` 的 `shelfOf`）
 - 每一頁的戲：`src/story/scenes/<故事 id>.ts`，一段戲是一份**沒有國字**的動畫劇本（`scene({...})`，見 `src/story/scene.ts`）
 - 範本：`src/story/scenes/cold.ts`（小豬好冷）。先整份讀過再動手
+- 關節動畫的書（`reelCover: true`，戲是 `src/story/films/` 手畫的 SVG）另有步驟：README「📚 故事屋」的「加一本關節動畫故事」。這份只講 `scene({...})` 的寫法
 - 引擎怎麼寫（動作、效果、鏡頭、音效、主角、場景）：`.claude/skills/char-animation/SKILL.md` 的「讓它好笑的小技巧」「引擎速查」「主角」三節。
   **國字、builds、glyph、park、「字、字、語詞」那些都跟這裡無關**，跳過
 

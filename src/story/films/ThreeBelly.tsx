@@ -1,5 +1,6 @@
 import {useId,type ReactNode} from 'react'
-import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot} from './ReelKit'
+import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot,type Reel} from './ReelKit'
+import {toot} from '../../lib/sfx'
 
 // 《三個頭，一個肚子》整本用程式畫的關節動畫。
 // 三頭犬（主角館 hero:cerberus）：紫藍色毛球身體、四條短短胖胖的腿、往上翹的蓬尾巴、寬寬的金項圈掛圓牌；肩上三條脖子各頂一顆大頭，
@@ -1671,3 +1672,12 @@ export function ThreeBelly({page,c,t,pulse,hits}:Shot){
     {big&&<Puff x={bx+30} y={by-jump} k={1-pulse} s={.7} color="#f6eeb4" edge="#d8c879"/>}
   </>
 }
+
+export const reels: Reel[] = [{
+  id: 'threebelly', Scene: ThreeBelly, hero: '三頭犬', thirdTap: toot, quickReturn: true,
+  // 部件落在那樣東西上：跳過來的蛙、樹上窩裡的蛋、走進來的象、滾進來的大餅、老鼠捧的茶壺、左邊的河，
+  // 結局落在湊到包子前的那顆頭（口字旁落在嘴、目字旁落在眼睛）。座標照逐格截圖量過，部件會落在這附近
+  spots: { 蛙: [645, 370], 蛋: [672, 118], 象: [194, 285], 餅: [323, 355], 茶: [96, 270], 河: [188, 335], 叫: [244, 295], 睡: [235, 240], 吃: [252, 288] },
+  // 象的部首是小孩不認得的豕，整個字一起飛
+  pieces: { 象: 'whole' },
+}]

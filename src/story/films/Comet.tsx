@@ -1,16 +1,16 @@
 import {useId} from 'react'
-import {Art,At,Pop,ink,seq,sides,sin,cos,abs,PI,timing,type Shot} from './ReelKit'
+import {Art,At,Pop,ink,seq,sides,sin,cos,abs,PI,timing,type Shot,type Reel,type Point} from './ReelKit'
+import {boing,burp} from '../../lib/sfx'
 
 // 兩本書的選字沒有重複。部件飛到手、腳、燈、葉片等實際落點。
-export const cometSpots:Record<string,[number,number]>={
+const spots:Record<string,Point>={
   跳:[528,336],跑:[528,336],蝶:[398,147],雲:[386,113],星:[616,150],燈:[679,150],
   笑:[400,198],睡:[441,235],飛:[400,285],
   手:[461,286],腳:[522,349],石:[447,248],葉:[428,218],快:[644,247],慢:[644,247],
   頭:[540,172],鼻:[494,256],嘴:[523,264],
 }
-export const cometPieces:Record<string,number[][]|'whole'>={
-  飛:'whole',手:'whole',石:[[2,3,4]],頭:[[0,1,2,3,4,5,6]],鼻:[[0,1,2,3,4,5]],
-}
+// 頭說的是「左邊豆」
+const pieces={頭:[[0,1,2,3,4,5,6]]}
 const mix=(a:number,b:number,u:number)=>a+(b-a)*u
 const run=(t:number)=>sin(21*t)>0?'dash':'stride'
 const stride=(t:number)=>9*abs(sin(10.5*t))
@@ -316,3 +316,8 @@ export function FastBun({page,c,t,pulse,hits}:Shot){
     {hits>0&&hits%3===0&&pulse>.01&&<Sparkles x={morning||missing?rabbitX:bx} y={morning||missing?rabbitY:by} t={t}/>}
   </>
 }
+
+export const reels: Reel[] = [
+  { id: 'blackpaw', Scene: BlackPaw, hero: '電光豹', thirdTap: boing, quickReturn: true, spots, pieces },
+  { id: 'fastbun', Scene: FastBun, hero: '電光豹', thirdTap: burp, quickReturn: true, spots, pieces },
+]

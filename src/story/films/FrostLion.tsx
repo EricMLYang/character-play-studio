@@ -1,14 +1,12 @@
-import {Art,At,Pop,World,ink,sin,seq,sides,timing,type Shot} from './ReelKit'
+import {Art,At,Pop,World,ink,sin,seq,sides,timing,type Shot,type Reel,type Point} from './ReelKit'
+import {clink,boing} from '../../lib/sfx'
 
-const spots:Record<string,[number,number]>={
+// 兩本書的選字沒有重複，共用一張落點表
+const spots:Record<string,Point>={
   腳:[310,353],鼻:[194,311],快:[624,360],慢:[624,360],花:[128,296],葉:[128,296],
   抱:[504,287],打:[467,257],接:[561,164],
   糖:[387,245],豆:[387,245],手:[209,117],雲:[208,119],星:[199,351],陽:[199,351],
   笑:[209,114],睡:[205,89],飛:[214,151],
-}
-export const frostSpot=(c:string)=>spots[c]
-export const frostPieces:Record<string,number[][]|'whole'>={
-  鼻:[[0,1,2,3,4,5]],豆:'whole',手:'whole',飛:'whole',
 }
 const mix=(a:number,b:number,u:number)=>a+(b-a)*u
 export function Iceberg({x,y,s=1,r=0}:{x:number;y:number;s?:number;r?:number}){
@@ -167,3 +165,8 @@ export function SunIce({page:p,c,t,pulse,hits}:Shot){
     {hop>0&&sides.map(d=><Art key={d} name="💧" x={sunX+102*d} y={322-hop*79} size={52*hop}/>)}
   </>
 }
+
+export const reels: Reel[] = [
+  { id: 'icewalk', Scene: IceWalk, hero: '冰甲獅', thirdTap: clink, quickReturn: true, spots },
+  { id: 'sunice', Scene: SunIce, hero: '冰甲獅', thirdTap: boing, quickReturn: true, spots },
+]

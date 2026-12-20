@@ -1,6 +1,7 @@
 import {useId} from 'react'
 import {Mouse} from '../../play/bonus/shows/cake'
-import {At,Icon,Pop,timing,ink,sin,abs,sides,seq,type Shot} from './ReelKit'
+import {At,Icon,Pop,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
+import {crack} from '../../lib/sfx'
 
 function Cat({t,look,mouth,small=false}:{t:number;look:number;mouth:number;small?:boolean}){
   const coat=small?'#ffbe66':'#f18645'
@@ -96,3 +97,5 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
     {pulse>0&&<Icon x={x+85} y={y-134*pulse} s={84*pulse}>{hits%3?'🥟':'🐾'}</Icon>}
   </>
 }
+
+export const reels: Reel[] = [{ id: 'bunthief', Scene: BunThief, hero: '小老鼠', thirdTap: crack }]

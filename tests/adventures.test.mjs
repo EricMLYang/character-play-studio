@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {QUESTS, QUEST_LINES, recommendQuest, questForStory, questFor, questWant, parseQuestWant, QUEST_SOURCES} from '../shared/adventures.mjs'
+import {QUESTS, QUEST_LINES, recommendQuest, questFor, questWant, parseQuestWant, QUEST_SOURCES} from '../shared/adventures.mjs'
 import {GAGS} from '../shared/gags.mjs'
 import {THEMES} from '../shared/factory.mjs'
 import {recordEvent, acceptEvent} from '../shared/play-events.mjs'
@@ -27,7 +27,7 @@ test('七個冒險三幕皆可完成，換結局收齊 21 種造型，收藏重�
   for(const q of QUESTS){
     for(const story of q.stories){
       assert.ok(storyById(story))
-      assert.equal(questForStory(story),q)
+      assert.equal(questFor('stories',story),q)
     }
     assert.equal(q.picks.filter(p=>p[0]===q.answer).length,1)
     const save=session(q.id)

@@ -30,7 +30,6 @@
 @import './styles/breakfast.css';
 @import './styles/battle.css';
 @import './styles/battle-fx.css';
-/* 下面六個原本是元件自己 import 的，打包時排在上面全部之前；搬過來時逐一比對過畫面上每個元素的實際樣式，排在最後一樣 */
 @import './styles/adventure.css';
 @import './styles/gag.css';
 @import './styles/factory.css';

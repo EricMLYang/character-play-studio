@@ -1,5 +1,6 @@
 import {useId,type ReactNode} from 'react'
-import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot} from './ReelKit'
+import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot,type Reel} from './ReelKit'
+import {burp} from '../../lib/sfx'
 
 // 《山羊什麼都吃》整本用程式畫的關節動畫。
 // 山羊：頭（下巴可以張到很大、兩隻角、毛帽、會甩的長耳朵、鬍子）、身體（肚子可以變形）、手（上臂＋前臂）、腳（大腿＋小腿）、短尾巴。
@@ -1280,3 +1281,14 @@ export function GoatEat({page,c,t,pulse,hits}:Shot){
     </g>
   </>
 }
+
+export const reels: Reel[] = [{
+  id: 'goateat', Scene: GoatEat, hero: '山羊', thirdTap: burp, quickReturn: true,
+  // 部件落在要吃的東西上：老鼠舉著的苦瓜、辣椒、星星、冰塊、閃電，飛過來的飛機、三隻飛蟲、蝴蝶、球
+  spots: {
+    苦: [215, 275], 辣: [203, 235], 星: [230, 282], 冰: [253, 260], 電: [230, 270],
+    機: [402, 228], 蟲: [[360, 194], [492, 126], [536, 166]], 蝶: [424, 200], 球: [424, 215],
+  },
+  // 蟲拆成三個虫，各落在一隻飛蟲上
+  pieces: { 蟲: [[0, 1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11], [12, 13, 14, 15, 16, 17]] },
+}]

@@ -8,7 +8,6 @@ export const QUEST_VOICE:Record<'start'|'resume'|'again'|'pick'|'gift'|'next'|'c
 export const QUEST_LINES:string[]
 export function questById(id:string):Quest|undefined
 export function questFor(from:'stories'|'gags'|'factory',key:string):Quest|undefined
-export function questForStory(id:string):Quest|undefined
 export function recommendQuest(p:Progress,today:string):Quest
 export function branchWord(q:Quest,i:number):string
 export function validQuest(e:unknown):boolean

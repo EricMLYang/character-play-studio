@@ -3,7 +3,7 @@ import {taiwanDay} from '../../shared/domain.mjs'
 import {readItem,writeItem} from '../lib/deviceStore'
 import {bookmark,emptyShelf,reviewBook,tabs,unlocked,visibleBooks,type ShelfState,type Tab} from './storyShelf'
 import SecretShow from './bonus/SecretShow'
-import { questForStory } from '../../shared/adventures.mjs'
+import { questFor } from '../../shared/adventures.mjs'
 import BonusShow from './bonus/BonusShow'
 import { editions } from './bonus/registry'
 import type { Edition } from './bonus/types'
@@ -343,7 +343,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
     if (book.story.pages.some(freeChoice)) line(STORY_FIXED.storyEncore)
     if (book.story.id === BREAKFAST_STORY) line(BREAKFAST.invite)
     const { stopDone: done, nextStop: next } = walk.current
-    const adventure=questForStory(book.story.id)
+    const adventure=questFor('stories',book.story.id)
     if(adventure)line(adventure.ask)
     else if (done && next) line(next.say)
   }, [step])
@@ -483,7 +483,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
 
   // ---------- 讀完：貼紙簿 ----------
   if (step === 'done') {
-    const adventure=questForStory(tale.id)
+    const adventure=questFor('stories',tale.id)
     const left = missing(book)
     return (
       <div className="story">

@@ -90,7 +90,7 @@ export default function Spell({ onFactory, library, progress, stars, want, focus
   const { wishes, combo } = plan
   /** 這一輪他寫的每個字（合體時並排他自己的筆跡） */
   const writtenRef = useRef<Written[]>([])
-  const partner = useMemo<Partner>(() => { const crew = partnersAt(stars); return pickOne(crew) }, [round])
+  const partner = useMemo<Partner>(() => pickOne(partnersAt(stars)), [round])
   /** 現在寫第幾個願望；-1＝還在選 */
   const [index, setIndex] = useState(-1)
   /** 每開始寫一個願望 +1（同一個 index 也要重新開始：換一輪的時候） */

@@ -1,4 +1,4 @@
-import {useId, type ReactNode} from 'react'
+import {useId, type ComponentType, type ReactNode} from 'react'
 
 export const ink='#442544'
 export const {sin,cos,PI,abs}=Math
@@ -12,6 +12,34 @@ export function timing(t:number){
   return {k,ease,arc,span}
 }
 export type Shot={page:string;c:string;t:number;pulse:number;hits:number}
+
+/** 舞台上的一點（800×450） */
+export type Point = [number, number]
+
+/**
+ * 一本關節動畫故事。寫在那本的檔裡、匯出成 reels（一個檔可以放兩本），StoryReel 自動收集。
+ * 大部分的書只畫戲（Scene），點畫面的反應、運鏡和部件卡由 StoryReel 統一處理；
+ * 《月餅》比 StoryReel 早做，部件卡和點畫面的反應都不一樣，所以自備播放器（Player）。
+ */
+export type Reel = { id: string } & ({
+  /** 每一頁、每個選字的戲 */
+  Scene: ComponentType<Shot>
+  /** 主角的名字：點畫面的按鈕叫「點點○○」 */
+  hero: string
+  /** 連點第三下的音效（第一、二下大家都是 boing、clink） */
+  thirdTap: () => void
+  /**
+   * 部件飛去的落點：整張字框的中心（部件偏在原字的哪一側，字框就往反方向偏，部件才剛好蓋在東西上）。
+   * 拆成幾塊就給幾個點。沒寫的字照 StoryReel 的共用規則。
+   */
+  spots?: Record<string, Point | Point[]>
+  /** 這本自己的拆法：每塊是一串筆畫序號（照 public/strokes 的筆順）。沒寫的照 StoryReel 共用的拆法 */
+  pieces?: Record<string, number[][] | 'whole'>
+  /** 主角吃掉道具或跑離落點：部件碰到以後不多停，提早飛回字裡 */
+  quickReturn?: boolean
+} | {
+  Player: ComponentType<{ beat: string; time: number; duration: number }>
+})
 export function At({x,y,s=1,r=0,w=1,h=1,children}:{x:number;y:number;s?:number;r?:number;w?:number;h?:number;children:ReactNode}){
   return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s*w} ${s*h})`}>{children}</g>
 }

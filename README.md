@@ -309,7 +309,13 @@ skyshot: { school: 'star', name: '一箭穿三星', icon: '🏹', lead: ['nock',
 
 《小豬的鼻子有腳》《雷蛙不要叫》《餃子裡的小偷》《獅子的頭髮飛了》《山羊什麼都吃》《太陽不想睡》《三個頭，一個肚子》《門後有寶》每本 13 頁、四次選字、三個結局。選字時先聽部件提示，部件飛出去再合回來。演出中可點畫面，第三下有不同反應。讀完可以換結局或接著玩相關的冒險。
 
-製作時在 `shared/stories.mjs` 寫劇本與提示，`src/story/scenes/` 用 `storyFilm` 配每段的聲效。動畫在 `src/story/films/`，`StoryReel.tsx` 共用觸控、運鏡和部件卡。提示和預設部首不同時要核對筆順資料並指定筆畫。驗收用 `npm run story:check -- noserun`（替換故事代號）與 `tests/story-reels.test.mjs`。
+加一本關節動畫故事：
+1. `shared/stories.mjs` 寫劇本與提示（四次選字、九張貼紙、三個結局），加 `reelCover: true`，封面放 `public/story-covers/<故事 id>.png`。
+2. `src/story/scenes/<故事 id>.ts` 用 `storyFilm` 配每段的聲效。
+3. `src/story/films/` 加一個檔畫每一頁、每個選字的戲，檔尾匯出 `reels`：故事代號、戲、主角名字（點畫面的按鈕叫「點點○○」）、連點第三下的音效。
+   部件要落在戲裡的東西上就寫 `spots`；提示說的部件跟部首不同就寫 `pieces`（核對 `public/strokes` 的筆順）；主角吃掉道具或跑離落點加 `quickReturn`。欄位說明在 `ReelKit.tsx` 的 `Reel`。
+   同一位主角的兩本書可以放同一個檔、共用場景（例如 `Comet.tsx`）。`StoryReel.tsx` 自動收集，不用改；沒寫的字照它的共用規則（`PIECES`、`spotOf`，沒有部首資料的字整個飛）。
+4. 驗收用 `npm run story:check -- <故事 id>` 與 `tests/story-reels.test.mjs`（書單從登記表來，會擋：選字與貼紙數不對、哪一段畫不出來、表裡寫了這本沒用到的字、播放器裡寫死書的代號）。
 
 [2026-12-12 使用檢討與開發規劃](docs/2026-12-12-learning-review.md)｜每讀完三遍故事，從剛選過的字出一題聽音找字。可以跳過，Studio 的學習小結另列第一次作答結果。
 
@@ -584,11 +590,17 @@ npm run parts     # 手動重算字的家族（改了 SKIP 排除表之後；第
 npm run alike     # 重算「長得像的字」（字庫加字之後）
 npm run story:check          # 檢查故事屋的場景：句子對不對、夠不夠長、兩段戲接不接得起來
 npm run anim:shot -- --story cold   # 一本故事每一段戲各出一張逐格總覽（.anim-shots/）
+npm run snap -- save              # 重整畫面程式之前：把故事屋動畫、番外篇、搞怪字、造詞工廠逐格存成基準（.snap/）
+npm run snap                      # 改完再比：列出哪一段、哪個時間點不一樣
 npm run dev:test  # http://127.0.0.1:5181/studio，獨立測試字庫，Ctrl+C 後清理
 npm run play      # http://127.0.0.1:5199/ 試玩孩子端，但不會寫進孩子的紀錄
 npm run play -- --empty   # 同上，但一筆紀錄都沒有（看第一次打開的樣子）
 PORT=5198 npm run play    # 想同時開好幾個版本比對時換埠
 ```
+
+`npm run snap` 用伺服器端渲染畫出每一格（不開瀏覽器、不碰紀錄、不出聲），整段 SVG 一個字元都要一樣；
+只該搬程式、不該改畫面的重整，改前存、改完比到「跟基準一樣」才算數。比不到的是聲音和筆畫（SSR 還沒載入筆畫，部件卡顯示整個字）。
+`npm run snap -- reel` 只比一種（reel 故事屋關節動畫、extra 番外篇、gag 搞怪字、factory 造詞工廠），要加別的畫面寫在 `scripts/snap.mjs` 的 `SURFACES`。
 
 手機版要實測的話，在 `npm run play` 開著的頁面裡塞一個 iframe 指回同一個網址，寬高設成
 **390×844（直的）與 844×390（橫的）兩種**（Chrome 的視窗縮放在這台機器上沒作用）。

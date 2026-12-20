@@ -1,5 +1,6 @@
 import {Actor} from '../../play/gag/Actor'
-import {At,Icon,Pop,World,timing,ink,sin,abs,sides,seq,type Shot} from './ReelKit'
+import {At,Icon,Pop,World,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
+import {toot} from '../../lib/sfx'
 
 function Shell({split,t,ice}:{split:number;t:number;ice:number}){
   return <g stroke={ink} strokeWidth="5">
@@ -70,3 +71,5 @@ export function EggSong({page,c,t,pulse,hits}:Shot){
     {pulse>0&&<Icon x={438} y={216-78*pulse} s={84*pulse}>{hits%3?'🎵':'💨'}</Icon>}
   </>
 }
+
+export const reels: Reel[] = [{ id: 'eggsong', Scene: EggSong, hero: '雷蛙', thirdTap: toot }]

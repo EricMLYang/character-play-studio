@@ -12,33 +12,30 @@ export type Partner = {
   /** public/hero/<id>/*.png */
   id: string
   name: string
-  /** 跳石頭過河（已拿掉）時在對岸等他的東西；目前沒有畫面用到 goal、want */
-  goal: string
-  want: string
 }
 
 /** 每幾顆星星開一個寶箱 */
 export const STARS_PER = 20
 
 export const PARTNERS: Partner[] = [
-  { id: 'yang', name: '楊捷睿', goal: '🏎️', want: '賽車' },
-  { id: 'mouse', name: '小老鼠', goal: '🧀', want: '起司' },
-  { id: 'monster', name: '大怪獸', goal: '🍰', want: '蛋糕' },
-  { id: 'robot', name: '機器人', goal: '🔋', want: '電池' },
-  { id: 'pirate', name: '海盜', goal: '💰', want: '寶藏' },
-  { id: 'dino', name: '恐龍', goal: '🍖', want: '大骨頭' },
-  { id: 'raccoon', name: '浣熊', goal: '🍉', want: '西瓜' },
-  { id: 'pig', name: '小豬', goal: '🍎', want: '蘋果' },
-  { id: 'astronaut', name: '太空人', goal: '🚀', want: '火箭' },
-  { id: 'cape', name: '披風英雄', goal: '⭐', want: '星星' },
-  { id: 'ninja', name: '忍者', goal: '🍙', want: '飯糰' },
-  { id: 'sheriff', name: '警長', goal: '🏆', want: '獎盃' },
-  { id: 'shark', name: '鯊魚', goal: '🐟', want: '小魚' },
-  { id: 'warrior', name: '勇士', goal: '🛡️', want: '盾牌' },
-  { id: 'firefighter', name: '消防員', goal: '🚒', want: '消防車' },
-  { id: 'alien', name: '外星人', goal: '🛸', want: '飛碟' },
-  { id: 'car', name: '小汽車', goal: '⛽', want: '加油' },
-  { id: 'brick', name: '積木人', goal: '🧱', want: '積木' },
+  { id: 'yang', name: '楊捷睿' },
+  { id: 'mouse', name: '小老鼠' },
+  { id: 'monster', name: '大怪獸' },
+  { id: 'robot', name: '機器人' },
+  { id: 'pirate', name: '海盜' },
+  { id: 'dino', name: '恐龍' },
+  { id: 'raccoon', name: '浣熊' },
+  { id: 'pig', name: '小豬' },
+  { id: 'astronaut', name: '太空人' },
+  { id: 'cape', name: '披風英雄' },
+  { id: 'ninja', name: '忍者' },
+  { id: 'sheriff', name: '警長' },
+  { id: 'shark', name: '鯊魚' },
+  { id: 'warrior', name: '勇士' },
+  { id: 'firefighter', name: '消防員' },
+  { id: 'alien', name: '外星人' },
+  { id: 'car', name: '小汽車' },
+  { id: 'brick', name: '積木人' },
 ]
 
 /**

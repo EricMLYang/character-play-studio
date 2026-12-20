@@ -1,5 +1,6 @@
 import {Pig} from '../../play/bonus/Pig'
-import {At,Icon,Pop,World,timing,ink,sin,abs,sides,seq,type Shot} from './ReelKit'
+import {At,Icon,Pop,World,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
+import {achoo} from '../../lib/sfx'
 
 function Snout({feet,t}:{feet:boolean;t:number}){
   return <g stroke={ink} strokeWidth="5" strokeLinejoin="round">
@@ -76,3 +77,5 @@ export function NoseRun({page,c,t,pulse,hits}:Shot){
     {pulse>0&&<Icon x={x-110} y={y-79*pulse} s={76*pulse}>{hits%3?'🌸':'🐽'}</Icon>}
   </>
 }
+
+export const reels: Reel[] = [{ id: 'noserun', Scene: NoseRun, hero: '小豬', thirdTap: achoo }]

@@ -189,7 +189,7 @@ test('玩過的日子：同一天只記一次、照日期排，隔天回訪數�
   assert.equal(nextDayReturns(addDay(days, '2026-12-01T03:00:00Z')), 2)
 })
 
-test('洗牌、抽一個、估一句唸多久都只有一份（src/lib/random.ts、audio.ts 的 lasts），各遊戲不再自己抄', async () => {
+test('洗牌、抽一個、估一句唸多久都只有一份（src/lib/random.ts、audio.ts 的 lasts），各遊戲不要自己抄一份', async () => {
   const { readdirSync } = await import('node:fs')
   const { join } = await import('node:path')
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(join(dir, d.name)) : /\.tsx?$/.test(d.name) ? [join(dir, d.name)] : []))
@@ -207,7 +207,7 @@ test('洗牌、抽一個、估一句唸多久都只有一份（src/lib/random.ts
   assert.deepEqual(copies, [])
 
   const { shuffle, pick } = await import('../src/lib/random.ts')
-  // 固定種子：跟各檔原本那份 Fisher–Yates 一樣，從最後一張往前換
+  // 出題的測試用固定種子，洗出來的順序要跟這個 Fisher–Yates（從最後一張往前換）一模一樣，換寫法那些題目會全變
   let seed = 7
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const deck = ['甲', '乙', '丙', '丁', '戊']

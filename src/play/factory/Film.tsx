@@ -43,7 +43,12 @@ export function Engine({t}:{t:number}){
 }
 
 export function Film({theme,word}:{theme:Theme;word:string}){
-  const t=useFilm(), id=useId()
+  return <FilmFrame theme={theme} word={word} t={useFilm()}/>
+}
+
+/** 一格畫面，只由 t 決定（npm run snap 拿它逐格比對） */
+export function FilmFrame({theme,word,t}:{theme:Theme;word:string;t:number}){
+  const id=useId()
   const b=(start=0,d=.7)=>word?clamp((t-start)/d):0
   const p=b(.15,.94), q=b(1.06,.86), u=b(1.91,.88), jump=sin(PI*q)
   const hero=(x:number,y:number,a=0,s=.86,energy=jump)=> <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}><Actor name={theme.hero} t={t} energy={energy}/></g>

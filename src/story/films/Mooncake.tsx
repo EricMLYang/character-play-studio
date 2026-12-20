@@ -7,6 +7,7 @@ import { clamp01 } from '../../play/bonus/motion'
 import { boing, toot, twinkle } from '../../lib/sfx'
 import { Cake, Turtle, Cloud, Night } from './MoonArt'
 import { moonPose } from './moonMotion'
+import type { Reel } from './ReelKit'
 
 const { PI, sin, cos } = Math
 type Pose = ReturnType<typeof moonPose>
@@ -173,3 +174,6 @@ export default function Mooncake({ beat, time, duration }: { beat: string; time:
     </svg>
   </button>
 }
+
+// 比 StoryReel 早做：部件卡、點畫面的反應、時間停在最後一格都是自己的，所以自備播放器
+export const reels: Reel[] = [{ id: 'mooncake', Player: Mooncake }]

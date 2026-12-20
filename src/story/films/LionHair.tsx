@@ -1,6 +1,7 @@
 import {useId,type ReactNode} from 'react'
 import {Mouse} from '../../play/bonus/shows/cake'
-import {At,Icon,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot} from './ReelKit'
+import {At,Icon,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot,type Reel} from './ReelKit'
+import {rumble} from '../../lib/sfx'
 
 // 《獅子的頭髮飛了》整本用程式畫的關節動畫。
 // 獅子的頭、身體、手（上臂＋前臂）、腳（大腿＋小腿）、尾巴、耳朵、每一撮頭髮都各自動；
@@ -972,3 +973,8 @@ export function LionHair({page,c,t,pulse,hits}:Shot){
     </g>
   </>
 }
+
+export const reels: Reel[] = [{
+  id: 'lionhair', Scene: LionHair, hero: '獅子', thirdTap: rumble,
+  spots: { 蛇: [498, 192], 蜂: [498, 192], 雲: [470, 140], 燕: [540, 140], 茶: [215, 352], 河: [658, 398], 花: [470, 262], 糖: [498, 246], 雪: [470, 252] },
+}]

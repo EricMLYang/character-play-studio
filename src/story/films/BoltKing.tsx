@@ -1,18 +1,13 @@
 import {useId} from 'react'
-import {Art,At,Pop,seq,sin,cos,PI,abs,timing,ink,type Shot} from './ReelKit'
+import {Art,At,Pop,seq,sin,cos,PI,abs,timing,ink,type Shot,type Reel,type Point} from './ReelKit'
+import {rumble,clink} from '../../lib/sfx'
 
-type Point=[number,number]
 const mix=(a:number,b:number,u:number)=>a+(b-a)*u
 const hill=(u:number)=>4*u*(1-u)
 const skySpot:Record<string,Point>={蛙:[213,334],兔:[170,330],星:[429,98],球:[251,95],米:[363,226],傘:[372,253],花:[258,376],雲:[260,380],頭:[603,180]}
 const partySpot:Record<string,Point>={糖:[471,218],花:[452,245],冰:[469,207],火:[450,206],大:[456,210],小:[452,210],嘴:[220,296],腳:[229,385],頭:[193,186]}
-// 同一個落點也給飛過來的部件用。左半邊的部件要把整字中心往右移。
-export function boltSpot(book:string,c:string):Point{
-  return (book==='skypig'?skySpot:partySpot)[c]??[400,220]
-}
-export const boltPieces:Record<string,number[][]|'whole'>={
-  兔:'whole',星:[[0,1,2,3]],米:'whole',傘:[[0,1]],頭:[[0,1,2,3,4,5,6]],火:'whole',大:'whole',小:'whole',
-}
+// 頭說的是「左邊豆」
+const pieces={頭:[[0,1,2,3,4,5,6]]}
 function Yard({t,party=false}:{t:number;party?:boolean}){
   const id=useId()
   return <>
@@ -257,3 +252,8 @@ export function TinySpark(p:Shot){
     <Pop x={end?bx:385} y={end?by:248} k={pop}/>
   </>
 }
+
+export const reels: Reel[] = [
+  { id: 'skypig', Scene: SkyPig, hero: '雷弓王', thirdTap: rumble, spots: skySpot, pieces },
+  { id: 'tinyspark', Scene: TinySpark, hero: '雷弓王', thirdTap: clink, spots: partySpot, pieces },
+]

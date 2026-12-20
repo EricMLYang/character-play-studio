@@ -1,4 +1,5 @@
-import {Art,At,Pop,World,ink,seq,sides,sin,cos,PI,timing,type Shot} from './ReelKit'
+import {Art,At,Pop,World,ink,seq,sides,sin,cos,PI,timing,type Shot,type Reel} from './ReelKit'
+import {clink,boing} from '../../lib/sfx'
 
 const starSpots:Record<string,[number,number]>={
   腳:[583,354],頭:[603,161],石:[380,351],雲:[380,346],傘:[375,137],燈:[326,161],
@@ -8,10 +9,8 @@ const ballSpots:Record<string,[number,number]>={
   手:[431,256],腿:[473,351],冰:[209,230],蝦:[209,230],嘴:[314,298],頭:[216,226],
   鼻:[629,278],耳:[653,210],腳:[624,355],
 }
-export const skySpot=(book:string,c:string)=>(book==='shystar'?starSpots:ballSpots)[c]
-export const skyPieces:Record<string,number[][]|'whole'>={
-  頭:[[0,1,2,3,4,5,6]],石:[[2,3,4]],鼻:[[0,1,2,3,4,5]],耳:'whole',手:'whole',飛:'whole',
-}
+// 頭說的是「左邊豆」
+const pieces={頭:[[0,1,2,3,4,5,6]]}
 const mix=(x:number,y:number,k:number)=>x+(y-x)*k
 
 // 三座門從右到左打開，小星星最靠近龍，怕高時眉毛也會垂下來。
@@ -219,3 +218,8 @@ export function FishBall({page:p,c,t,hits,pulse}:Shot){
     {end&&<Pop x={x} y={y} k={k(foot?3.8:3.54,.73)}/>}
   </>
 }
+
+export const reels: Reel[] = [
+  { id: 'shystar', Scene: ShyStar, hero: '星弓龍', thirdTap: clink, quickReturn: true, spots: starSpots, pieces },
+  { id: 'fishball', Scene: FishBall, hero: '星弓龍', thirdTap: boing, quickReturn: true, spots: ballSpots, pieces },
+]

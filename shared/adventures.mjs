@@ -54,7 +54,6 @@ export const QUEST_LINES=[...Object.values(QUEST_VOICE),...QUESTS.flatMap(q=>[q.
 export const questById=id=>QUESTS.find(q=>q.id===id)
 /** 從別的地方連過來的冒險：questFor('gags', '火') → 冰凍小豬；沒有就是 undefined（畫面就不放「去冒險」） */
 export const questFor = (from, key) => QUESTS.find((q) => q[from]?.includes(key))
-export const questForStory = (id) => questFor('stories', id)
 export const branchWord=(q,i)=>q.prefix?q.paths[i][0]+q.stem:q.stem+q.paths[i][0]
 
 

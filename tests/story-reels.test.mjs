@@ -1,15 +1,21 @@
-import test from 'node:test'
+import test,{after} from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {createServer} from 'vite'
-import {storyById, storyLines, beatsOf, isChoice, beatOf, stickersOf} from '../shared/stories.mjs'
+import {STORIES, storyById, storyLines, beatsOf, isChoice, beatOf, stickersOf, choiceChars} from '../shared/stories.mjs'
 import {loadStoryScenes} from '../scripts/story-check.mjs'
 
-const books=['bunthief','eggsong','noserun','lionhair','goateat','sunawake','threebelly','threegate','skypig','tinyspark','blackpaw','fastbun','shystar','fishball','icewalk','sunice'].map(storyById)
+const vite=await createServer({configFile:false,server:{middlewareMode:true,ws:false,hmr:false,watch:null},
+  esbuild:{jsx:'automatic'},optimizeDeps:{noDiscovery:true}})
+after(()=>vite.close())
+// 書單從 StoryReel 的登記表來（films/ 每個檔匯出的 reels）。自備播放器的《月餅》另見 tests/mooncake.test.mjs
+const {REELS,ReelFrame}=await vite.ssrLoadModule('/src/story/films/StoryReel.tsx')
+const reels=REELS.filter(reel=>reel.Scene)
+const books=reels.map(reel=>storyById(reel.id))
 
-test('十六本新故事各有四次選字、九張貼紙、三個可更換的結局',async()=>{
+test('每本關節動畫故事各有四次選字、九張貼紙、三個可更換的結局',async()=>{
   const lines=new Set(storyLines())
   for(const book of books){
     const scenes=await loadStoryScenes(book.id)
@@ -32,29 +38,60 @@ test('十六本新故事各有四次選字、九張貼紙、三個可更換的�
   }
 })
 
-test('全部 288 段可獨立畫出開頭、連點反應、選字結果及收尾',async()=>{
-  const vite=await createServer({configFile:false,server:{middlewareMode:true,ws:false,hmr:false,watch:null},
-    esbuild:{jsx:'automatic'},optimizeDeps:{noDiscovery:true}})
-  try{
-    const {ReelFrame}=await vite.ssrLoadModule('/src/story/films/StoryReel.tsx')
-    for(const book of books){
-      const scenes=await loadStoryScenes(book.id)
-      for(const beat of beatsOf(book)){
-        const clip=scenes[beat]
-        assert.equal(clip.film.id,book.id)
-        assert.equal(clip.film.beat,beat)
-        assert.ok(clip.cues.some(c=>c.sfx))
-        for(const time of [0,2.2,3.7,5.2,clip.duration]){
-          const render=extra=>renderToStaticMarkup(createElement(ReelFrame,{book:book.id,beat,time,...extra}))
-          const svg=render({})
-          assert.doesNotMatch(svg,/NaN|Infinity|undefined/,book.id+'/'+beat)
-          for(const [,src] of svg.matchAll(/<image [^>]*href="(\/(?:hero|emoji3d)\/[^"]+\.png)"/g)){
-            assert.ok(fs.existsSync('public'+src),book.id+'/'+beat+' 找不到 '+src)
-          }
-          assert.ok(svg.includes('data-beat="'+beat+'"'))
-          if(time===2.2)assert.notEqual(svg,render({age:.38,hits:3}))
+test('每一段都可獨立畫出開頭、連點反應、選字結果及收尾',async()=>{
+  for(const book of books){
+    const scenes=await loadStoryScenes(book.id)
+    for(const beat of beatsOf(book)){
+      const clip=scenes[beat]
+      assert.equal(clip.film.id,book.id)
+      assert.equal(clip.film.beat,beat)
+      assert.ok(clip.cues.some(c=>c.sfx))
+      for(const time of [0,2.2,3.7,5.2,clip.duration]){
+        const render=extra=>renderToStaticMarkup(createElement(ReelFrame,{book:book.id,beat,time,...extra}))
+        const svg=render({})
+        assert.doesNotMatch(svg,/NaN|Infinity|undefined/,book.id+'/'+beat)
+        for(const [,src] of svg.matchAll(/<image [^>]*href="(\/(?:hero|emoji3d)\/[^"]+\.png)"/g)){
+          assert.ok(fs.existsSync('public'+src),book.id+'/'+beat+' 找不到 '+src)
         }
+        assert.ok(svg.includes('data-beat="'+beat+'"'))
+        if(time===2.2)assert.notEqual(svg,render({age:.38,hits:3}))
       }
     }
-  }finally{await vite.close()}
+  }
+})
+
+test('films/ 的檔與登記表一一對上，劇本用到的動畫都有登記',async()=>{
+  const ids=REELS.map(reel=>reel.id)
+  assert.equal(new Set(ids).size,ids.length,'同一本登記了兩次')
+  // 共用的零件，不是一本書
+  const parts=['ReelKit.tsx','StoryReel.tsx','MoonArt.tsx']
+  for(const file of fs.readdirSync('src/story/films').filter(f=>f.endsWith('.tsx')&&!parts.includes(f))){
+    const {reels}=await vite.ssrLoadModule('/src/story/films/'+file)
+    assert.ok(reels?.length,file+' 沒有匯出 reels')
+  }
+  for(const story of STORIES){
+    const scenes=await loadStoryScenes(story.id)
+    const films=new Set(Object.values(scenes??{}).filter(clip=>clip.film).map(clip=>clip.film.id))
+    assert.deepEqual([...films],ids.includes(story.id)?[story.id]:[],story.id+' 的劇本與登記表對不上')
+  }
+})
+
+test('落點與拆法只寫這本用到的字，拆幾塊就有幾個落點',()=>{
+  // 兩本可以共用一張表，所以照「用到這張表的書」合起來算
+  const users=new Map()
+  for(const reel of reels)for(const table of [reel.spots,reel.pieces].filter(Boolean)){
+    users.set(table,[...(users.get(table)??[]),...choiceChars(storyById(reel.id))])
+  }
+  for(const [table,chars] of users)for(const c of Object.keys(table))assert.ok(chars.includes(c),'表裡的「'+c+'」沒有書用到')
+  for(const reel of reels)for(const [c,spot] of Object.entries(reel.spots??{})){
+    const pieces=reel.pieces?.[c]
+    assert.equal(Array.isArray(spot[0])?spot.length:1,Array.isArray(pieces)?pieces.length:1,reel.id+' 的「'+c+'」')
+  }
+})
+
+test('播放器不認書：StoryReel、AnimPlayer 裡沒有任何一本動畫的代號',()=>{
+  for(const file of ['src/story/films/StoryReel.tsx','src/anim/AnimPlayer.tsx']){
+    const src=fs.readFileSync(file,'utf8')
+    for(const {id} of REELS)assert.doesNotMatch(src,new RegExp(`['"\`]${id}['"\`]`),file+' 寫死了 '+id)
+  }
 })

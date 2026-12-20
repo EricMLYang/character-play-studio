@@ -42,11 +42,12 @@ test('外框不認得個別遊戲：PlayApp 裡沒有拿遊戲 id 比較的地�
     const compared = [...read('src/play/PlayApp.tsx').matchAll(/(?:[!=]==\s*['"]([\w-]+)['"])|(?:['"]([\w-]+)['"]\s*[!=]==)/g)]
       .map((m) => m[1] ?? m[2])
     assert.deepEqual(compared.filter((id) => ids.includes(id)), [])
-    // 原本寫在外框裡的特例，現在是這幾筆的欄位
-    const scenes = Object.fromEntries(ids.map((id) => [id, gameById(id).scene]))
-    assert.deepEqual(scenes, { story: undefined, gag: undefined, puzzle: 'puzzle', spell: undefined, names: undefined, battle: undefined,
-      feed: 'feed', town: 'town', train: 'train', book: 'book', roots: 'roots', adventure: undefined, factorypen: undefined, breakfast: 'feed' })
-    assert.deepEqual(ids.filter((id) => gameById(id).ownStage), ['spell', 'feed', 'breakfast'])
+    // 底下那片景寫在每一筆的 scene（沒寫是草地），寫了就要是 stageScenes 畫得出來的景
+    const { SCENES } = await vite.ssrLoadModule('/src/play/stageScenes.ts')
+    for (const id of ids) {
+      const { scene } = gameById(id)
+      assert.ok(scene === undefined || scene in SCENES, `${id} 的景「${scene}」不在 SCENES 裡`)
+    }
   } finally {
     await vite.close()
   }

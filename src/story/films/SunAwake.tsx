@@ -1,5 +1,6 @@
 import {useId,type ReactNode} from 'react'
-import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot} from './ReelKit'
+import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot,type Reel} from './ReelKit'
+import {achoo} from '../../lib/sfx'
 
 // 《太陽不想睡》整本用程式畫的關節動畫。
 // 太陽：圓臉（雀斑、眉毛、嘴可以張到很大）、一圈十二道光（各自伸縮擺動，可以炸開、垂下來、拉成一條橡皮筋）、兩隻手（上臂＋前臂）、兩條短腿（大腿＋小腿、紅球鞋）。
@@ -1353,3 +1354,10 @@ export function SunCover({t=1.3}:{t?:number}){
   const S={...SUN,x:224,y:362,s:1.6,glow:0,lean:-6,hr:-8,aL:150,eL:40,aR:-30,eR:-110,lL:-10,kL:30,lR:14,kR:-8,look:4,brow:.6,bristle:.25}
   return <Sun S={S} f={sf('tongue','sly')} t={t}/>
 }
+
+export const reels: Reel[] = [{
+  id: 'sunawake', Scene: SunAwake, hero: '太陽', thirdTap: achoo,
+  // 部件落在那樣東西上：牛、龜整個字落在牠身上，火字旁落在燈芯，雨字頭落在雲上，木字旁落在棕熊、四點落在黑熊，
+  // 夢裡的餅、球、蟹。座標照逐格截圖量過，部件會落在這附近
+  spots: { 牛: [330, 300], 龜: [430, 320], 燈: [462, 342], 雷: [640, 150], 棕: [410, 250], 黑: [385, 262], 餅: [405, 135], 球: [372, 100], 蟹: [405, 95] },
+}]
