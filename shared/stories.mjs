@@ -2723,6 +2723,39 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    // 天要掉下來，他舉著天、沒有手，鼻子卻一直出事。好笑的地方：鼻子上什麼都可以來玩，一噴連天都噴走。
+    // 「鳥、樹」是還沒看過字卡的字；「推、拉」在《大力神開門》剛認識，這裡換一個東西再用一次。
+    id: 'skyfall', reelCover: true, title: '天下來了', hero: 'hercules', emoji: '☁️',
+    pages: [
+      { id: 'fall', text: '快看！天下來了！' },
+      { id: 'hold', text: '大力神用手推天！' },
+      { id: 'stay', text: '天太大了，他走不開！' },
+      { id: 'nose', ask: '＿來鼻子上玩！', all: true, options: [
+        { char: '蟲', emoji: '🐛', hint: '蟲，三個虫！', text: '小蟲在鼻子上跳，他沒有手！' },
+        { char: '鳥', emoji: '🥚', hint: '鳥，整個字一起來！', text: '小鳥在鼻子上生了一個蛋！' },
+      ] },
+      { id: 'red', text: '鼻子好紅，快要噴了！' },
+      { id: 'dont', text: '不要噴！一噴，天會飛走！' },
+      { id: 'wrap', ask: '快用＿包鼻子！', options: [
+        { char: '手', emoji: '🙈', hint: '手，整個字一起來！', text: '手下來了，天也下來了！' },
+        { char: '葉', emoji: '🍃', hint: '葉，草字頭！', text: '大葉子包好鼻子了！', ok: true },
+      ] },
+      { id: 'achoo', text: '一噴！葉子飛了，天也飛了！' },
+      { id: 'nosky', text: '沒有天了！太陽坐在草上！' },
+      { id: 'bring', ask: '快把天＿下來！', options: [
+        { char: '推', emoji: '🗻', hint: '推，提手旁！', text: '一推，天跑到山上了！' },
+        { char: '拉', emoji: '🌤️', hint: '拉，右邊立！', text: '一拉，天下來了！', ok: true },
+      ] },
+      { id: 'stars', text: '星星不想走，在小兔頭上玩！' },
+      { id: 'tired', text: '大力神好累！誰來推天？' },
+      { id: 'who', ask: '＿來推天！', options: [
+        { char: '山', emoji: '⛰️', hint: '山，整個字一起來！', text: '山來推，天好高！大力神睡了！', ok: true },
+        { char: '樹', emoji: '🌳', hint: '樹，木字旁！', text: '樹一推，天上開了好多花！', ok: true },
+        { char: '爸', emoji: '🍪', hint: '爸，上面父！', text: '爸爸一手推天，一手吃餅！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
