@@ -12,6 +12,7 @@ media/*
 data/progress.json
 data/progress.*.json
 data/device-imports.json
+data/backups/
 
 # build 產物
 *.tsbuildinfo
