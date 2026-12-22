@@ -4,7 +4,7 @@ import { validFactory } from './factory.mjs'
 import { GAGS } from './gags.mjs'
 import { PART_CHARS } from './part-tales.mjs'
 import { recordBattle, recordQuest, recordFactory, recordGag, seePartScene, taiwanDay, completeWatch, addTrace, discover, fuseWord, validStrokes, saveWord, validWord, recall, validPuzzle, solvePuzzle, validRadical, findFamily, validBook, readBook, readStory, recordStoryRecall, passGate, spellName } from './domain.mjs'
-import { choiceChars, storyById, validStory } from './stories.mjs'
+import { storyById, storyChars, validStory } from './stories.mjs'
 import { validName } from './names.mjs'
 import { COMBOS } from './spells.mjs'
 
@@ -53,7 +53,7 @@ export const PLAY_EVENTS = {
     error: '故事聽音找字紀錄不正確',
     valid: (e) => {
       const story = storyById(e.story)
-      if (!story || !choiceChars(story).includes(e.char) || typeof e.picked !== 'string' || [...e.picked].length !== 1) return false
+      if (!story || !storyChars(story).includes(e.char) || typeof e.picked !== 'string' || [...e.picked].length !== 1) return false
       if (e.cards !== undefined && (!Array.isArray(e.cards) || e.cards.length !== 3 || new Set(e.cards).size !== 3 ||
         !e.cards.includes(e.char) || !e.cards.includes(e.picked))) return false
       if (e.ask !== undefined && (!['listen', 'picture', 'fill'].includes(e.ask) || !e.cards)) return false

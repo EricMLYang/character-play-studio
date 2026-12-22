@@ -142,6 +142,10 @@ export default function LearningSummary({ progress, characters, onPick }: {
               </div>
             ))}
           </div>
+          {reading.commonWords.total > 0 && <p>
+            故事常用字（書裡一直出現、但沒當過選項）{reading.commonWords.total} 個　認得 <b>{reading.commonWords.known.length}</b>{reading.commonWords.known.length > 0 && '　' + reading.commonWords.known.join('、')}
+            {reading.commonWords.missed.length > 0 && <>　還不熟　{reading.commonWords.missed.join('、')}</>}
+          </p>}
           {reading.stages.map(stage => stage.chars.length > 0 && (
             <p key={stage.label}>{stage.label}找對過　{stage.chars.join('、')}</p>
           ))}

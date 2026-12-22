@@ -6,6 +6,7 @@ import { deedsFor } from '../play/stars'
 import { browseCharacters } from '../../shared/selection.mjs'
 import { writeLevel, type WriteLevel } from '../play/wishes'
 import { STORIES, beatOf } from '../../shared/stories.mjs'
+import { commonChars } from '../play/gateRules'
 import { freeChoice, shelfOf, type Book } from '../play/stories'
 
 /**
@@ -98,6 +99,10 @@ export function readingReport(progress: Progress, shelf: Book[], today: string) 
     const group = answers.filter(a => (a.ask ?? 'listen') === ask)
     return { label, total: group.length, correct: group.filter(a => a.char === a.picked).length }
   }).filter(a => a.total > 0)
+  // 常用字：讀過的書裡一直出現、但從沒當過選項的（gateRules.ts）。最近一次第一下就對的算認得
+  const common = commonChars(progress)
+  const latest = new Map(answers.filter(a => common.has(a.char)).map(a => [a.char, a.char === a.picked]))
+  const commonWords = { total: common.size, known: [...latest].filter(([, ok]) => ok).map(([c]) => c), missed: [...latest].filter(([, ok]) => !ok).map(([c]) => c) }
   const revisited = shelf.filter(b => {
     const log = progress.stories?.[b.story.id]
     if (!log?.count || !b.stickers.length) return false
@@ -119,7 +124,7 @@ export function readingReport(progress: Progress, shelf: Book[], today: string) 
   const baseline = pages.filter(p => p.original)
   const branches = pages.flatMap(p => p.seen)
   return {
-    stages, asks, gate: progress.gate, revisited, fresh, branches: branches.length, explored: branches.filter(Boolean).length,
+    stages, asks, commonWords, gate: progress.gate, revisited, fresh, branches: branches.length, explored: branches.filter(Boolean).length,
     baseline: {
       pages: baseline.length, full: baseline.filter(p => p.seen.every(Boolean)).length,
       branches: baseline.flatMap(p => p.seen).length, explored: baseline.flatMap(p => p.seen).filter(Boolean).length,

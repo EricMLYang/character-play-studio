@@ -3,7 +3,7 @@ import type { CharEntry, StoryAnswer } from '../types'
 import { sayAll, say, stopSpeech, lasts, preloadVoice } from '../lib/audio'
 import { boing, cheer, magic } from '../lib/sfx'
 import { LINES } from '../../shared/voice-lines.mjs'
-import { BLANK, STORY_FIXED, filled } from '../../shared/stories.mjs'
+import { BLANK, STORY_FIXED } from '../../shared/stories.mjs'
 import { nextQueue, type GateQuestion } from './gateRules'
 import { Confetti, SubBar, emojiArt } from './ui'
 
@@ -12,7 +12,7 @@ const RATE = 0.85
 /** 這一題要唸的話。看字選圖不能把字唸出來，那就變成送答案了。 */
 const spoken = (q: GateQuestion) =>
   q.ask === 'picture' ? [STORY_FIXED.gatePicture]
-  : q.ask === 'fill' ? [STORY_FIXED.gateFill, filled(q.line!.page, q.line!.option)]
+  : q.ask === 'fill' ? [STORY_FIXED.gateFill, q.line!.say]
   : [q.after ? STORY_FIXED.storyReview : STORY_FIXED.storyListen, q.target]
 
 /**
@@ -112,7 +112,7 @@ export default function Gate({ questions, library, onAnswer, onPass, onSkip, onB
             {question.ask === 'listen' && <span className="gate-ear" aria-hidden>👂</span>}
             {question.ask === 'fill' && (
               <p className="story-line gate-line">
-                {[...question.line!.page.ask].map((c, i) => c === BLANK && !right
+                {[...question.line!.shown].map((c, i) => c === BLANK && !right
                   ? <span key={i} className="story-blank" aria-label="空格" />
                   : <span key={i} className="story-char">{c === BLANK ? question.target : c}</span>)}
               </p>
