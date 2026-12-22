@@ -125,8 +125,13 @@ export default function LearningSummary({ progress, characters, onPick }: {
             每一種結果一張貼紙，好笑的那幾種也算，所以他會回頭把每個字都選一遍。讀完過的故事再讀，會換他先讀、讀好了才演。
             {s.storyFirstTry !== null && <> 故事選字首次通過率 <b>{Math.round(s.storyFirstTry * 100)}%</b>，含每個都要選與自由結局。</>}
           </p>
-          <h4>聽音找字</h4>
-          <p className="st-dim">每題只計第一次點選。隔日和一週從讀完當天起算，晚做的題目也列入該組。</p>
+          <h4>🗝️ 過三關</h4>
+          <p className="st-dim">
+            每讀完兩本，或隔天有字該複習時，要過三關才能看下一本。答錯會先教、再考，每題只計第一次點選（三選一，亂猜也有三成多會對）。
+            隔日和一週從第一次考的那天起算，晚做的題目也列入該組。
+            {reading.gate && <> 過關 <b>{reading.gate.passes}</b> 次{reading.gate.skips > 0 && <>，家長放行 <b>{reading.gate.skips}</b> 次</>}。</>}
+          </p>
+          {reading.asks.length > 0 && <p>{reading.asks.map(a => `${a.label} ${a.correct}／${a.total}`).join('　')}</p>}
           <div className="st-tiles">
             {reading.stages.map(stage => (
               <div className="st-tile" key={stage.label}>
@@ -140,7 +145,7 @@ export default function LearningSummary({ progress, characters, onPick }: {
           {reading.stages.map(stage => stage.chars.length > 0 && (
             <p key={stage.label}>{stage.label}找對過　{stage.chars.join('、')}</p>
           ))}
-          {reading.mixups.length > 0 && <p>常混淆（聽到 → 點到）　{reading.mixups.map(([pair, n]) => pair + '（' + n + ' 次）').join('、')}</p>}
+          {reading.mixups.length > 0 && <p>常混淆（題目 → 點到）　{reading.mixups.map(([pair, n]) => pair + '（' + n + ' 次）').join('、')}</p>}
           <p>近七天首次看過 <b>{reading.fresh.length}</b> 字　{reading.fresh.join('、')}</p>
           <p>自由結局已選過 <b>{reading.explored}／{reading.branches}</b> 種　集滿後跨日回訪 <b>{reading.revisited.length}</b> 本</p>
           {reading.baseline.pages === 30 && <p className="st-dim">

@@ -25,10 +25,12 @@ test('家長分開看新字、三階段第一下、混淆與晚做，舊字重�
     { char: '火', picked: '水', at: origin },
     { char: '火', picked: '水', after: 1, origin, at: '2026-10-13T03:00:00Z' },
     { char: '火', picked: '火', after: 7, origin, at },
+    { char: '山', picked: '山', ask: 'picture', at },
   ]
   const report = summarize(p, characters, now).reading
   assert.deepEqual(report.fresh, ['火'])
-  assert.deepEqual(report.stages.map(g => [g.correct, g.total, g.late]), [[0, 1, 0], [0, 1, 0], [1, 1, 1]])
+  assert.deepEqual(report.stages.map(g => [g.correct, g.total, g.late]), [[1, 2, 0], [0, 1, 0], [1, 1, 1]])
+  assert.deepEqual(report.asks, [{ label: '聽音找字', total: 3, correct: 1 }, { label: '看字選圖', total: 1, correct: 1 }])
   assert.deepEqual(report.mixups, [['火 → 水', 2]])
 })
 

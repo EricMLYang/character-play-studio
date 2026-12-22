@@ -187,9 +187,22 @@ export function spellName(progress, id, at = new Date().toISOString()) {
 }
 
 /** 剛讀完的辨識另記，避免影響隔幾天再考的排程。 */
-export function recordStoryRecall(progress, { story, char, picked, at, cards, after, origin }) {
-  const answer = { story, char, picked, at, ...(cards && { cards }), ...(after && { after, origin }) }
+export function recordStoryRecall(progress, { story, char, picked, at, cards, after, origin, ask }) {
+  const answer = { story, char, picked, at, ...(cards && { cards }), ...(after && { after, origin }), ...(ask && { ask }) }
   return { ...progress, storyRecall: [...(progress.storyRecall ?? []), answer] }
+}
+
+/**
+ * 故事屋的過三關（src/play/gateRules.ts）：記下過關時一共讀完幾遍，下一次從這裡再數。
+ * skip 是家長長按放行，一樣重新數，但不算過關。離線補送的舊紀錄不把時間往回改。
+ */
+export function passGate(progress, skip, at = new Date().toISOString()) {
+  const old = progress.gate ?? { passes: 0, skips: 0, last: '', reads: 0 }
+  return { ...progress, gate: {
+    passes: old.passes + Number(!skip), skips: old.skips + Number(skip),
+    last: old.last && Date.parse(old.last) > Date.parse(at) ? old.last : at,
+    reads: Object.values(progress.stories ?? {}).reduce((n, s) => n + s.count, 0),
+  } }
 }
 
 /** 指讀小書：text 是整句（含標點），char 是他要指出來的那個字（要在句子裡），ok 是第一下就指對 */

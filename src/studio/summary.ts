@@ -88,11 +88,16 @@ export function readingReport(progress: Progress, shelf: Book[], today: string) 
     const late = group.filter(a => a.origin && after &&
       Date.parse(taiwanDay(a.at)) - Date.parse(taiwanDay(a.origin)) > after * 86400000)
     return {
-      label: after === 7 ? '一週後' : after ? '隔日' : '讀完當下',
+      label: after === 7 ? '一週後' : after ? '隔日' : '第一次考',
       total: group.length, correct: right.length, late: late.length,
       chars: [...new Set(right.map(a => a.char))],
     }
   })
+  // 2026-12-23 以前只有聽音找字，沒有記 ask
+  const asks = ([['listen', '聽音找字'], ['picture', '看字選圖'], ['fill', '聽句填字']] as const).map(([ask, label]) => {
+    const group = answers.filter(a => (a.ask ?? 'listen') === ask)
+    return { label, total: group.length, correct: group.filter(a => a.char === a.picked).length }
+  }).filter(a => a.total > 0)
   const revisited = shelf.filter(b => {
     const log = progress.stories?.[b.story.id]
     if (!log?.count || !b.stickers.length) return false
@@ -114,7 +119,7 @@ export function readingReport(progress: Progress, shelf: Book[], today: string) 
   const baseline = pages.filter(p => p.original)
   const branches = pages.flatMap(p => p.seen)
   return {
-    stages, revisited, fresh, branches: branches.length, explored: branches.filter(Boolean).length,
+    stages, asks, gate: progress.gate, revisited, fresh, branches: branches.length, explored: branches.filter(Boolean).length,
     baseline: {
       pages: baseline.length, full: baseline.filter(p => p.seen.every(Boolean)).length,
       branches: baseline.flatMap(p => p.seen).length, explored: baseline.flatMap(p => p.seen).filter(Boolean).length,

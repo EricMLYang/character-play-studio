@@ -1,7 +1,5 @@
-import type { CharEntry, Progress, StoryAnswer } from '../types'
+import type { CharEntry, Progress } from '../types'
 import { taiwanDay } from '../../shared/domain.mjs'
-import { pickDecoys } from './puzzles'
-import { pick } from '../lib/random'
 import { STORIES, choiceChars, stickersOf, storyChars, type Story, type StoryPage, type ChoicePage } from '../../shared/stories.mjs'
 
 /**
@@ -42,68 +40,6 @@ export function shelfOf(library: CharEntry[], progress: Progress): Book[] {
 
 export const freeChoice = (page: StoryPage): page is ChoicePage =>
   'options' in page && !page.all && page.options.every(o => o.ok)
-
-export type StoryQuestion = Pick<StoryAnswer, 'origin' | 'after'> & { target: string; cards: string[] }
-
-function makeCards(known: CharEntry[], target: CharEntry, tried: string[], random: () => number) {
-  const others = known.filter(c => c.zhuyin !== target.zhuyin).map(c => c.char)
-  const cards = pickDecoys(target.char, '', others.filter(c => tried.includes(c)), others, 2, random)
-  if (cards.length < 2) return
-  cards.splice(Math.floor(random() * 3), 0, target.char)
-  return cards
-}
-
-/** 每字以最近的立即題起算。跳過隔日、到第七天才回來，就只出一週題。 */
-function reviewState(progress: Progress, today: string) {
-  const recent = new Set<string>()
-  const originals = new Map<string, StoryAnswer>()
-  const completed = new Set<string>()
-  for (const a of progress.storyRecall ?? []) {
-    if (taiwanDay(a.at) === today) recent.add(a.char)
-    if (a.after) completed.add([a.char, a.origin, a.after].join('/'))
-    else if (a.at > (originals.get(a.char)?.at ?? '')) originals.set(a.char, a)
-  }
-  const pending = [...originals.values()].filter(a => !completed.has([a.char, a.at, 7].join('/')))
-  const due = pending.flatMap(a => {
-    const days = (Date.parse(today) - Date.parse(taiwanDay(a.at))) / 86400000
-    const after: 1 | 7 = days >= 7 ? 7 : 1
-    if (days < 1 || recent.has(a.char) || completed.has([a.char, a.at, after].join('/'))) return []
-    return [{ story: a.story, target: a.char, origin: a.at, after }]
-  }).sort((a, b) => a.origin.localeCompare(b.origin))
-  return { recent, pending, due }
-}
-
-const playable = (library: CharEntry[], progress: Progress) =>
-  library.filter(c => !c.hidden && c.zhuyin && progress.watched[c.char]?.count)
-
-/** 進書架先問一題，還沒唸書名或看貼紙。 */
-export function dueStoryQuestion(library: CharEntry[], progress: Progress, today = taiwanDay(), random = Math.random) {
-  const known = playable(library, progress)
-  for (const review of reviewState(progress, today).due) {
-    const target = known.find(c => c.char === review.target)
-    const story = STORIES.find(s => s.id === review.story)
-    if (!target || !story || !choiceChars(story).includes(target.char)) continue
-    const cards = makeCards(known, target, [], random)
-    if (cards) return { ...review, cards }
-  }
-}
-
-/** 完讀事件尚未送出，這一遍也要算進去。待複習期間保留原題的起算日。 */
-export function storyQuestion(library: CharEntry[], progress: Progress, tried: string[], today = taiwanDay(), random = Math.random): StoryQuestion | undefined {
-  const finished = Object.values(progress.stories ?? {}).reduce((n, story) => n + story.count, 0)
-  if ((finished + 1) % 3 !== 0) return
-
-  const { recent, pending } = reviewState(progress, today)
-  const misses = new Set(progress.storyRecall?.filter(a => a.char !== a.picked).map(a => a.char))
-  const known = playable(library, progress)
-  const candidates = known.filter(c => tried.includes(c.char) && !recent.has(c.char) && !pending.some(a => a.char === c.char))
-  const weak = candidates.filter(c => misses.has(c.char) || progress.recall?.[c.char]?.wrong)
-  const pool = weak.length ? weak : candidates
-  const target = pick(pool, random)
-  if (!target) return
-  const cards = makeCards(known, target, tried, random)
-  if (cards) return { target: target.char, cards }
-}
 
 /** 還有幾張貼紙沒拿到 */
 export const missing = (book: Book) => book.stickers.filter((s) => !s.got).length

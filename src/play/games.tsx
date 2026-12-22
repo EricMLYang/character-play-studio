@@ -112,6 +112,7 @@ export const GAMES: Game[] = [
         onSticker={(story, beat) => ctx.record({ kind: 'story', char: story, beat })}
         onDone={(story) => ctx.record({ kind: 'story', char: story, done: true })}
         onAnswer={answer => ctx.record({ kind: 'storyRecall', ...answer })}
+        onGate={skip => ctx.record({ kind: 'gate', char: 'story', ...(skip ? { skip: true as const } : {}) })}
         onRead={(text, char, ok) => ctx.record({ kind: 'book', char, text, ok })} />
     ),
   },

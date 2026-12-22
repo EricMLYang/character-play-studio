@@ -32,6 +32,7 @@ export function validRadical(event: unknown): boolean
 export function findFamily(progress: Progress, family: string, char: string, at?: string, word?: string): Progress
 export function readStory(progress: Progress, id: string, beat: string | undefined, done: boolean, at?: string): Progress
 export function recordStoryRecall(progress: Progress, answer: NonNullable<Progress['storyRecall']>[number]): Progress
+export function passGate(progress: Progress, skip: boolean, at?: string): Progress
 export function spellName(progress: Progress, id: string, at?: string): Progress
 export function validBook(event: unknown): boolean
 export function readBook(progress: Progress, text: string, char: string, ok: boolean, at?: string, mine?: boolean): Progress

@@ -67,6 +67,8 @@ export type StoryAnswer = {
   cards?: string[]
   after?: 1 | 7
   origin?: string
+  /** 過三關的考法（src/play/gateRules.ts）；2026-12-23 以前的都是聽音找字，沒有這一欄 */
+  ask?: 'listen' | 'picture' | 'fill'
 }
 
 export type Progress = {
@@ -98,6 +100,8 @@ export type Progress = {
   gags?: Record<string, { opens: number; days: string[]; counts: number[]; first?: string }>
   /** 故事後聽音找字，每題只留第一下，保留時間供跨日比較。 */
   storyRecall?: StoryAnswer[]
+  /** 故事屋的過三關：過了幾次、家長放行幾次、最近一次的時間，以及那時一共讀完幾遍（從那裡再數下一次） */
+  gate?: { passes: number; skips: number; last: string; reads: number }
   /** 主角館：哪一個名字（shared/names.mjs 的 id）→ 第一次與最後一次拼好的時間、拼了幾次 */
   names?: Record<string, NameLog>
   /** 部首家族：哪一家（shared/radicals.mjs 的 id）→ 他自己找到的家人 → 第一次找到的時間 */

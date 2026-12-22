@@ -1,0 +1,27 @@
+/* 故事屋的過三關（Gate.tsx）：三把鎖、一題、三張卡片。卡片沿用 story.css 的 .story-option */
+.gate-body { gap: clamp(12px, 3vh, 28px); justify-content: safe center; }
+.gate-locks { display: flex; gap: clamp(10px, 2vw, 18px); font-size: clamp(30px, 6vh, 48px); line-height: 1; }
+.gate-locks span { filter: grayscale(.5); opacity: .7; }
+.gate-locks .open { filter: none; opacity: 1; animation: pop .5s cubic-bezier(.2,1.7,.4,1) both; }
+.gate-question { display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 3.4vh, 30px); animation: pop .4s cubic-bezier(.2,1.5,.4,1) both; }
+.gate-char { font-family: var(--kai); font-size: clamp(88px, 20vh, 168px); line-height: 1; padding: .08em .16em; border-radius: 30px; background: #fff; box-shadow: 0 7px 0 rgba(0,0,0,.08); }
+.gate-ear { font-size: clamp(60px, 13vh, 110px); line-height: 1; animation: breathe 1.3s ease-in-out infinite; }
+.gate-line { margin: 0; }
+.gate-picture { width: 72%; height: 72%; object-fit: contain; display: grid; place-items: center; font-size: clamp(44px, 8vh, 72px); }
+/* 答錯之後，正確的那張亮起來等他自己按一次 */
+.gate .story-option.here { border-color: #FFB800; box-shadow: 0 0 0 8px #FFE27A, 0 14px 26px rgba(0,0,0,.14); animation: breathe .9s ease-in-out infinite; }
+.gate-parent { position: absolute; right: 14px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.75);
+  font-size: 14px; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.gate-parent.holding { background: var(--c0); color: #fff; transition: background 2s linear; }
+
+/* 手機橫放：畫面矮，字和鎖縮小才不用捲 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .gate-body { gap: 8px; }
+  .gate-locks { font-size: 26px; }
+  .gate-question { gap: 10px; }
+  .gate-char { font-size: 68px; }
+  .gate-ear { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate-question, .gate-ear, .gate .story-option.here { animation: none; }
+}

@@ -70,6 +70,7 @@ test('每一種紀錄送「格式正確但 id 不存在」的事件，套用時�
     book: { char: '無', text: '無有句子', ok: true, mine: true },
     story: { char: 'nobook', beat: 'p1:無', done: true },
     storyRecall: { story: 'nobook', char: '無', picked: '有', cards: ['無', '有', '沒'], after: 1, origin: '2026-09-29T00:00:00Z' },
+    gate: { char: 'story', skip: true },
     name: { char: 'noname', done: true },
     fuse: { char: '無有' },
   }

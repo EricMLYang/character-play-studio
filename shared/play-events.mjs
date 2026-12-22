@@ -3,7 +3,7 @@ import { validQuest } from './adventures.mjs'
 import { validFactory } from './factory.mjs'
 import { GAGS } from './gags.mjs'
 import { PART_CHARS } from './part-tales.mjs'
-import { recordBattle, recordQuest, recordFactory, recordGag, seePartScene, taiwanDay, completeWatch, addTrace, discover, fuseWord, validStrokes, saveWord, validWord, recall, validPuzzle, solvePuzzle, validRadical, findFamily, validBook, readBook, readStory, recordStoryRecall, spellName } from './domain.mjs'
+import { recordBattle, recordQuest, recordFactory, recordGag, seePartScene, taiwanDay, completeWatch, addTrace, discover, fuseWord, validStrokes, saveWord, validWord, recall, validPuzzle, solvePuzzle, validRadical, findFamily, validBook, readBook, readStory, recordStoryRecall, passGate, spellName } from './domain.mjs'
 import { choiceChars, storyById, validStory } from './stories.mjs'
 import { validName } from './names.mjs'
 import { COMBOS } from './spells.mjs'
@@ -56,6 +56,7 @@ export const PLAY_EVENTS = {
       if (!story || !choiceChars(story).includes(e.char) || typeof e.picked !== 'string' || [...e.picked].length !== 1) return false
       if (e.cards !== undefined && (!Array.isArray(e.cards) || e.cards.length !== 3 || new Set(e.cards).size !== 3 ||
         !e.cards.includes(e.char) || !e.cards.includes(e.picked))) return false
+      if (e.ask !== undefined && (!['listen', 'picture', 'fill'].includes(e.ask) || !e.cards)) return false
       if (e.after === undefined) return e.origin === undefined
       if (![1, 7].includes(e.after) || typeof e.origin !== 'string' || !e.cards) return false
       const days = (Date.parse(taiwanDay(e.at)) - Date.parse(taiwanDay(e.origin))) / 86400000
@@ -64,6 +65,9 @@ export const PLAY_EVENTS = {
     chars: (e) => e.cards ?? [e.char, e.picked],
     apply: recordStoryRecall,
   },
+  // 故事屋的過三關：三題都答對了（skip 是家長長按放行）。每一題的成績走 storyRecall
+  gate: { error: '過關紀錄不正確', chars: () => [], valid: (e) => e.char === 'story' && (e.skip === undefined || e.skip === true),
+    apply: (p, e) => passGate(p, e.skip === true, e.at) },
   // 主角館：char 是哪一個名字（shared/names.mjs 的 id，不是字，所以不查字庫）；done 是拼完、看完那一段
   name: { error: '主角紀錄不正確', valid: validName, chars: () => [], apply: (p, e) => spellName(p, e.char, e.at) },
   // 魔法筆的合體：char 是合出來的詞（shared/spells.mjs 的 COMBOS 裡才收），兩個字都要在字庫裡
