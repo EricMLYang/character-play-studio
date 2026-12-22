@@ -16,6 +16,6 @@ export const FIXED_LINES: Record<
   | 'recallAsk' | 'movedIn' | 'blindInvite' | 'wroteBlind' | 'movedGrow' | 'movedCrown' | 'chestOpen' | 'crownFull'
   | 'pathRecall' | 'pathNew' | 'pathWrite' | 'pathFamily' | 'pathRead' | 'pathStory' | 'pathHome' | 'pathAllDone'
   | 'dayCard' | 'originSay' | 'pathWake' | 'wakeAsk' | 'wakeUp' | 'guessWho'
-  | 'puzzleHello' | 'puzzleRecap' | 'puzzlePicture' | 'puzzlePerfect' | 'clipAsk', string>
+  | 'puzzleHello' | 'puzzleRecap' | 'puzzlePicture' | 'puzzleNew' | 'puzzlePerfect' | 'clipAsk', string>
 export const PARTNER_SERVES: string[]
 export function linesForEntry(entry: Pick<CharEntry, 'char' | 'words' | 'concept'>): string[]

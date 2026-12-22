@@ -143,7 +143,7 @@ export default function Puzzle({ library, hues, progress, want, onSolve, onPick,
   useEffect(() => {
     // 不到兩題時畫面是「先去看幾個字」，不要在背後開場、出題
     if (round.length < 2) return
-    preloadVoice([...round.map((r) => LINES.puzzleAll(r.char)), FIXED_LINES.puzzleHello, FIXED_LINES.puzzleRecap, FIXED_LINES.puzzlePicture, FIXED_LINES.puzzlePerfect, ...round.flatMap((r) => r.kind === 'picture'
+    preloadVoice([...round.map((r) => LINES.puzzleAll(r.char)), FIXED_LINES.puzzleHello, FIXED_LINES.puzzleRecap, FIXED_LINES.puzzlePicture, FIXED_LINES.puzzleNew, FIXED_LINES.puzzlePerfect, ...round.flatMap((r) => r.kind === 'picture'
       ? r.options
       : [r.word, LINES.puzzleAsk(r.char, r.word), ...r.options.map((o) => LINES.feedNotThis(o))])])
     const words = round.map((r) => r.word)
@@ -185,6 +185,10 @@ export default function Puzzle({ library, hues, progress, want, onSolve, onPick,
         const line = LINES.puzzleAll(item.char)
         later(() => { cheer(); say(line, 0.8) }, 450 + lasts(item.word) + BEAT)
         shown = Math.max(shown, 450 + lasts(item.word) + BEAT + lasts(line) + 700)
+      } else if (fresh) {
+        // 畫面上的「新的詞！」他讀不到，要唸出來
+        later(() => say(FIXED_LINES.puzzleNew, 0.8), 450 + lasts(item.word) + BEAT)
+        shown = Math.max(shown, 450 + lasts(item.word) + BEAT + lasts(FIXED_LINES.puzzleNew) + 500)
       }
       later(() => (at + 1 < queue.length ? serve(queue, at + 1) : finish(all)), shown)
       return
