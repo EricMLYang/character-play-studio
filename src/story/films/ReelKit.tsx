@@ -7,7 +7,8 @@ export const seq=(n:number)=>Array.from({length:n},(_,i)=>i)
 export function timing(t:number){
   const k=(at:number,d=1)=>Math.max(0,Math.min(1,(t-at)/d))
   const ease=(a:number,d=1)=>{const f=k(a,d);return f*f*(3-2*f)}
-  const arc=(a:number,d=1)=>sin(PI*k(a,d))
+  // 頭尾要剛好是 0：sin(PI) 是 1e-16，拿 >0 判斷要不要畫的特效會一直留在畫面上
+  const arc=(a:number,d=1)=>{const u=k(a,d);return u>0&&u<1?sin(PI*u):0}
   const span=(a:number,b:number,d=.35)=>ease(a,d)-ease(b,d)
   return {k,ease,arc,span}
 }
