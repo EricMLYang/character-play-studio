@@ -2691,6 +2691,38 @@ export const STORIES = [
       ] },
     ],
   },
+  {
+    // 門上貼著一張「拉」，他偏偏一直推：認得門上那個字才開得了門。「推、拉」是他還沒看過字卡的字，看過這本才打開。
+    id: 'pulldoor', reelCover: true, title: '大力神開門', hero: 'hercules', emoji: '🚪',
+    pages: [
+      { id: 'smell', text: '小兔叫大力神來吃蛋糕！' },
+      { id: 'shut', text: '門開不了！看我的大力！' },
+      { id: 'note', text: '門上有話，他沒有看！' },
+      { id: 'bash', ask: '他用＿打門！', all: true, options: [
+        { char: '頭', emoji: '🌸', hint: '頭，左邊豆！', text: '頭一打，門沒開，頭上開花了！' },
+        { char: '腳', emoji: '🦶', hint: '腳，左邊月！', text: '腳一打，門沒開，大腳好紅！' },
+      ] },
+      { id: 'peek', text: '小兔在窗裡叫，看看門上！' },
+      { id: 'read', text: '門上說什麼？你來看看！' },
+      { id: 'act', ask: '大力神＿門！', options: [
+        { char: '推', emoji: '🏠', hint: '推，提手旁！', text: '小兔的家跑了！跑到山下了！' },
+        { char: '拉', emoji: '🚪', hint: '拉，右邊立！', text: '門開了！門也飛下來了！', ok: true },
+      ] },
+      { id: 'oops', text: '門在大力神的手上了！' },
+      { id: 'wind', text: '大風來了！蛋糕飛了！' },
+      { id: 'save', ask: '快＿！', options: [
+        { char: '丟', emoji: '💫', hint: '丟，下面去！', text: '門一丟，飛回來打他的頭！' },
+        { char: '接', emoji: '🎂', hint: '接，提手旁！', text: '門一接，蛋糕坐在門上了！', ok: true },
+      ] },
+      { id: 'table', text: '門是大桌子！一起吃蛋糕！' },
+      { id: 'gone', text: '天黑了。小兔家沒有門！' },
+      { id: 'newdoor', ask: '新的門是＿！', options: [
+        { char: '餅', emoji: '🍪', hint: '餅，食字旁！', text: '小兔一口一口，門不見了！', ok: true },
+        { char: '花', emoji: '🌸', hint: '花，草字頭！', text: '大力神鼻子一噴，門飛了！', ok: true },
+        { char: '冰', emoji: '🧊', hint: '冰，兩點水！', text: '好冷！他的臉在門上下不來！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const storyById = (id) => STORIES.find((s) => s.id === id)
