@@ -218,6 +218,7 @@ const scenes: Scenes = {
     cues: [
       { at: 0.2, sfx: 'splash' },
       { at: 0.6, sfx: 'boing' },
+      { at: 1.05, sfx: 'plop' },
       { at: 1.15, say: '是蛙！蛙跳到爸爸頭上！' },
       { at: 2.4, sfx: 'whoosh' },
       { at: 3.3, sfx: 'boing' },

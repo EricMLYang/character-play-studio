@@ -241,6 +241,7 @@ const scenes: Scenes = {
       { at: 1.9, sfx: 'boing' },
       { at: 2.3, sfx: 'boing' },
       { at: 2.9, sfx: 'boing' },
+      { at: 3.5, sfx: 'plop' }, // 蟲從嘴裡蹦出來
       { at: 4.15, sfx: 'gulp' },
       { at: 5.0, sfx: 'boing' },
     ],

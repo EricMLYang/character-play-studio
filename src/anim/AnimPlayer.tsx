@@ -76,6 +76,10 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, clip])
 
+  // 兩個角色同時落地會排到兩個一樣的音效，疊在一起會突然變大聲：同一瞬間只留一個
+  const cues = useMemo(() => clip.cues.filter((c, i) => 'say' in c || !clip.cues.some((o, j) =>
+    'sfx' in o && o.sfx === c.sfx && (o.at < c.at ? c.at - o.at < 0.06 : o.at === c.at && j < i))), [clip])
+
   // 跨過的時間點才出聲
   useEffect(() => {
     const prev = last.current
@@ -83,13 +87,13 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
     if (!playing || t <= prev || t - prev > 0.5) return
     const crossed = (at: number) => at > prev && at <= t
     if (clip.film?.hint && crossed(.25)) say(clip.film.hint, .8)
-    for (const c of clip.cues) {
+    for (const c of cues) {
       if (!crossed(c.at)) continue
       if ('say' in c) say(c.say, 0.8)
       else sfx[c.sfx]()
     }
     for (const k of ticks) if (crossed(k.at)) sfx.stroke(k.i, k.n)
-  }, [t, playing, clip, ticks])
+  }, [t, playing, clip, cues, ticks])
 
   const actors = actorsAt(clip, t)
   // 0.05 秒前的位置：算速度，快速移動時畫速度線、沿著方向拉長、拖殘影
