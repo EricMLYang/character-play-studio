@@ -1,4 +1,4 @@
-import {Pig} from '../../play/bonus/Pig'
+import {Pig,type PigMood} from '../../play/bonus/Pig'
 import {At,Art,Icon,Pop,World,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
 import {achoo} from '../../lib/sfx'
 
@@ -45,17 +45,36 @@ export function NoseRun({page,c,t,pulse,hits}:Shot){
   if(river){nx=418+40*boat+60*catchUp;ny=272+92*boat-131*a(1.24,1)*Number(page==='boat')+7*sin(4*t)}
   if(back){
     const fly=page==='home'?e(1.5,2):1
-    nx=566-58*fly+fit*(c==='耳'?-33:c==='腳'?-63:-96)
-    ny=239+73*fly-178*sin(Math.PI*fly)+fit*(c==='耳'?-130:c==='腳'?58:-183)
+    nx=566-58*fly+fit*(c==='耳'?-19:c==='腳'?-63:-96)
+    ny=239+73*fly-178*sin(Math.PI*fly)+fit*(c==='耳'?-168:c==='腳'?58:-183)
     angle=fly*360+fit*360
   }
+  // 這一頁的臉：聞花陶醉、快打噴嚏憋著、摔跤痛、看小花可憐、親親跟著笑
+  const mood:PigMood|undefined=page==='garden'?t<1.9?'smile':t<4.8?'bliss':'grin'
+    :page==='sneeze'?t<.7?'smile':t<1.9?'ouch':'gasp'
+    :page==='feet'?t<1.8?'sad':'gasp'
+    :fall>.4?'ouch':race?'gasp'
+    :page==='stop'?t<2.6?'grin':'smile'
+    :c==='辣'?t<3.2?'smile':t<5.8?'gasp':'smile':page==='bait'?'sad'
+    :page==='lost'?t<1.6?'gasp':'sad'
+    :page==='boat'?t<2.2?'gasp':'grin'
+    :c==='喝'?t<2.2?'gasp':t<5.4?'bliss':'smile':page==='paddle'?t<4.2?'gasp':'grin'
+    :page==='kiss'?'grin'
+    :page==='home'?t<1.5?'smile':t<3.4?'bliss':'gasp'
+    :page==='wrong'?t<1.5?'sad':t<4.4?'gasp':'sad'
+    :end?t<2?'sad':t<3.4?'gasp':c==='腳'?'ouch':'grin':undefined
+  // 高興就舉手跳兩下、快打噴嚏整個往後仰、屁屁噴氣往前一彈
+  const inhale=page==='sneeze'?span(.7,1.92,.5):0
+  const joy=page==='boat'?a(2.4,.7)+a(3.4,.7)+a(4.6,.7):page==='kiss'?.6*(a(1.6,.7)+a(3.4,.7)+a(5,.7))
+    :c==='接'?a(4.6,.7)+a(5.7,.7):end&&c!=='腳'?a(4.2,.7)+a(5.4,.7):page==='feet'?.5*a(3.55,1):page==='garden'?.5*a(5,.8):0
+  const fart=page==='wrong'?a(3,.8):0
   const pig=(scale:number)=><At x={0} y={0} s={scale}><Pig char="" t={t} hits={0} tapAge={10}
-    acting={{stride:race?sin(15*t):0,look:5,lift:pulse+hop,gasp:launch>.2,noNose:launch>0}}/></At>
+    acting={{stride:race?sin(15*t):0,look:page==='wrong'&&t>1.4||page==='lost'||page==='bait'?9:5,lift:Math.min(1.1,pulse+hop+joy+.5*fart),gasp:launch>.2,noNose:launch>0,mood,red:fire}}/></At>
   return <>
     <World t={t} night={false} water={river}/>
     {river&&<path d="M0 295Q322 274 301 342L0 390ZM800 302Q586 273 575 344L800 380Z" fill="#8dc659"/>}
     {page==='wrong'&&<Icon x={593+76*a(3,1.4)} y={315} s={120*a(3,1.4)}>💨</Icon>}
-    <At x={x} y={y-34*puff} r={fall*82+5*sin(3*t)-19*fire} w={1+.19*puff}>
+    <At x={x-34*fart} y={y-34*puff-38*joy-22*fart} r={fall*82+5*sin(3*t)-19*fire-15*inhale-14*fart} w={1+.19*puff}>
       {pig(1.03)}
       {puff>0&&<><ellipse cy={72+22*puff} rx={42+84*puff} ry={24+46*puff} fill="#ffc0ac" stroke={ink} strokeWidth="6"/>
         <ellipse cx={-48*puff} cy={62+8*puff} rx={26*puff} ry={11*puff} fill="#ffe3d6" transform="rotate(-24)"/>
@@ -64,7 +83,12 @@ export function NoseRun({page,c,t,pulse,hits}:Shot){
     </At>
     {/* 花畫在豬的前面，湊到鼻子旁邊讓他聞 */}
     {page==='garden'&&<At x={474-84*e(.6,2)+8*a(3.1,.7)} y={248} r={14*sin(4*t)} s={.92}><path d="M0 20Q12 70 4 104" fill="none" stroke="#307e48" strokeWidth="9" strokeLinecap="round"/><Bloom t={t}/></At>}
-    {fall>0&&<Art name="prop:rock" x={x+100} y={326} size={94*fall}/>}
+    {/* 一口啃進土裡：一堆土，土塊往外飛 */}
+    {fall>0&&<At x={x+116} y={352} s={fall}>
+      <path d="M-74 26Q-70 -22 -34 -20Q-22 -52 12 -42Q44 -46 48 -12Q78 -8 80 26Z" fill="#9a5b34" stroke={ink} strokeWidth="5" strokeLinejoin="round"/>
+      <path d="M-40 4q9 -9 18 0M8 -14q9 -9 18 0M22 12q9 -9 18 0" fill="none" stroke="#6d3b1f" strokeWidth="5" strokeLinecap="round"/>
+      {seq(6).map(i=>{const u=k(4.3+.04*i,.7);return <circle key={i} cx={(i-2.5)*34*u} cy={-26-86*sin(3.14*u)+40*u} r={u>0&&u<1?6+i%3*3:0} fill="#7d4526"/>})}
+    </At>}
     {launch>0&&<At x={nx} y={ny-22*pulse} r={angle+12*pulse} s={1+.4*launch+.2*pulse}>
       <Snout feet={!back&&!boat&&page!=='sneeze'&&(page!=='feet'||t>1.8)} t={t}/>
     </At>}

@@ -7,9 +7,21 @@ const { sin, cos, PI } = Math
 const sides = [-1, 1]
 const cocoa = '#612d40'
 
+/** 臉：smile 笑、grin 大笑瞇眼、bliss 閉眼陶醉、sad 八字眉、ouch 眼睛擠成 ><、gasp 圓嘴。沒給就照原本的樣子 */
+export type PigMood = 'smile' | 'grin' | 'bliss' | 'sad' | 'ouch' | 'gasp'
+
+function PigMouth({ mood, t }: { mood: PigMood; t: number }) {
+  if (mood === 'gasp') return <ellipse cy="42" rx="11" ry={13 + 2 * sin(t * 9)} fill={cocoa}/>
+  if (mood === 'grin') return <g><path d="M-26 31Q0 40 26 31Q22 66 0 66Q-22 66 -26 31Z" fill="#8d2243"/><path d="M-13 56Q0 48 13 56Q8 64 0 64Q-8 64 -13 56Z" fill="#ff8796" stroke="none"/></g>
+  if (mood === 'sad') return <path d="M-17 50Q0 34 17 50" fill="none"/>
+  if (mood === 'ouch') return <path d="M-22 46q7 -10 14 0t15 0t15 0" fill="none"/>
+  return <path d="M-22 36Q0 58 22 36" fill="none"/>
+}
+
 export function Pig({ t, char, hits, tapAge, acting }: StageProps & {
-  acting?: { lift: number; stride: number; look: number; gasp: boolean; noNose?: boolean }
+  acting?: { lift: number; stride: number; look: number; gasp: boolean; noNose?: boolean; mood?: PigMood; red?: number }
 }) {
+  const mood = acting?.mood
   const id = useId()
   const tap = clamp01(tapAge / .78)
   const poke = sin(PI * tap)
@@ -47,9 +59,17 @@ export function Pig({ t, char, hits, tapAge, acting }: StageProps & {
           <path d="M-4 -8 Q27 -43 29 13Z" stroke="none" fill="#ea667d"/>
         </g>)}
         <path d="M-92 -8 C-93 -111 93 -111 92 -8 C122 81 -122 81 -92 -8Z" fill={`url(#${id})`}/>
-        <g transform="translate(0 -24)"><Eyes look={acting?.look ?? -7 * cos(t * 3)} lift={lift} blink={t % 2.4 > 2.28 || frozen > .8 || poke > .8}/></g>
+        {!!acting?.red && <path d="M-92 -8 C-93 -111 93 -111 92 -8 C122 81 -122 81 -92 -8Z" fill="#ff2f1f" stroke="none" opacity={.55 * acting.red}/>}
+        <g transform="translate(0 -24)">
+          <Eyes look={acting?.look ?? -7 * cos(t * 3)} lift={lift} small={mood === 'sad' || mood === 'ouch'}
+            blink={t % 2.4 > 2.28 || frozen > .8 || poke > .8 || mood === 'grin' || mood === 'bliss'} hide={mood === 'ouch'}/>
+          {(mood === 'sad' || mood === 'ouch') && sides.map(s => <g key={s} transform={`scale(${s} 1) translate(44 3)`} fill="none">
+            <path d="M-16 -31L13 -21"/>
+            {mood === 'ouch' && <path d="M13 -11L-11 1L13 13" strokeWidth="8"/>}
+          </g>)}
+        </g>
         {puff > 0 && sides.map(s => <circle key={s} cx={s * 68} cy="17" r={14 + puff * 21} fill="#ff9298"/>)}
-        {puff > .3 || acting?.gasp ? <circle cy="42" r={acting?.gasp ? 11 : 5} fill={cocoa}/> : <path d={`M-20 37Q0 44 20 37 Q0 ${60 + 12 * lift} -20 37Z`} fill="#ce365d"/>}
+        {mood ? <PigMouth mood={mood} t={t}/> : puff > .3 || acting?.gasp ? <circle cy="42" r={acting?.gasp ? 11 : 5} fill={cocoa}/> : <path d={`M-20 37Q0 44 20 37 Q0 ${60 + 12 * lift} -20 37Z`} fill="#ce365d"/>}
         <g opacity={acting?.noNose ? 0 : 1} transform={`translate(0 ${12 + 12 * (nose - 1)}) scale(${nose}) rotate(${poke * 25 + cookie * 19 * sin(t * 7)})`}>
           <rect x="-35" y="-21" width="70" height="46" rx={21 - 14 * frozen} fill={cookie ? '#ffc469' : frozen ? '#91edff' : '#ff7287'}/>
           {sides.map(s => <ellipse key={s} cx={s * 13} rx="6" ry="10" fill={cocoa} stroke="none"/>)}

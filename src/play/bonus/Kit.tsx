@@ -36,13 +36,14 @@ export function Card({ char, shot, t, data }: { char: string; shot: Shot; t: num
   </>
 }
 
-export function Eyes({ blink, look, lift, small = false, cold = false }: {
-  blink: boolean; look: number; lift: number; small?: boolean; cold?: boolean
+export function Eyes({ blink, look, lift, small = false, cold = false, hide = false }: {
+  /** hide：只留腮紅，眼睛自己畫 */
+  blink: boolean; look: number; lift: number; small?: boolean; cold?: boolean; hide?: boolean
 }) {
   return <>
         {[-1, 1].map(s => <g key={s} transform={`translate(${s * 44} 3)`}>
           <ellipse cx={s * 17} cy="24" rx="19" ry="9" stroke="none" fill="#ff8e82" opacity=".77"/>
-          {blink ? <path d="M-14 4 Q0 -14 14 4" fill="none" strokeWidth="8"/> :
+          {hide ? null : blink ? <path d="M-14 4 Q0 -14 14 4" fill="none" strokeWidth="8"/> :
             <g transform={`translate(${look} ${lift * -8})`}>
               <ellipse rx="11" ry={cold ? 11 : 16} fill={cocoa}/>
               <circle cx="-3" cy="-6" r="4.7" fill="white" stroke="none"/>
