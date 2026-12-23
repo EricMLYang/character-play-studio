@@ -238,7 +238,7 @@ export function TinySpark(p:Shot){
     <ellipse cx={bx} cy="392" rx="77" ry="11" fill="#32133944"/>
     <Art name={'bunny/'+bunny} x={bx} y={by} r={blow?-360*e(1.8,1.3):big?8*a(5,.5):0} size={224} flip/>
     {ice&&cold>0&&<At x={bx} y={by} s={cold}>
-      <rect x="-94" y="-104" width="188" height="200" rx="24" fill="#64ddff88" stroke="#cfffff" strokeWidth="9"/>
+      <rect x="-102" y="-120" width="204" height="232" rx="28" fill="#64ddff88" stroke="#cfffff" strokeWidth="9"/>
       <path d="M-78 -25L-20 -88M-76 2L-41 -35M38 62L80 20" stroke="white" strokeWidth="10" strokeLinecap="round"/>
     </At>}
     {cake&&<Cake x={cx} y={cy} t={t} candle={candle&&(page!=='wish'||t>=1.1)} flame={flame} r={360*launch+6*a(5,.4)*(big?1:0)}/>}
