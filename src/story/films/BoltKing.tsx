@@ -119,8 +119,17 @@ export function SkyPig(p:Shot){
   // 起頭跟著小豬走，朋友從左邊跳到腳尖，留出看臉的空間。
   const intro=['gift','rise','help'].includes(page)
   if(intro)x+=page==='help'?103*(1-e(3.7,2)):103
-  if(page==='gift')y-=24*(a(1.7,.7)+a(3.7,.7))
-  if(page==='help')r+=14*sin(t*10)
+  // 紅球從天上飄下來，小豬伸手、一跳抓住，抓到了開心得蹦蹦跳
+  const grab=page==='gift'?e(.1,1.5):1
+  if(page==='gift'){
+    y-=30*a(1.25,.7)+24*(a(2.9,.6)+a(3.6,.6))+14*a(5,.5)
+    pose=t<1.2?'reach':t<2?'jump':t<4.4?'laugh':'happy'
+  }
+  if(page==='rise'&&t>.9&&t<2.4)pose='surprised'
+  if(page==='help'){r+=14*sin(t*10);if(t>2.5&&t<4.1)pose='cry'}
+  // 起頭兩頁貼近小豬，他飛上去的時候鏡頭跟著退開
+  const near=page==='gift'?1.25:page==='rise'?1.25-.25*up:1
+  const starY=98+152*(near-1)
   const call=page==='catch'
   if(call){r+=9*sin(t*9);y-=10*(a(1,.6)+a(4.1,.6))}
   if(leap){x+=27*a(2.15,1.75);y-=12*a(2.15,1.75)}
@@ -132,14 +141,15 @@ export function SkyPig(p:Shot){
   const shot:Point|undefined=target?(star?[429,98]:[250,95]):slow?(c==='米'?[287,245]:[250,151]):land&&!seat?[260,351]:undefined
   const approach=page==='rush'?e(0,1.6):1
   const aiming=['aim','idea'].includes(page)
-  return <>
+  return <At x={353*(1-near)} y={400*(1-near)} s={near}>
     <Yard t={t}/>
-    {before&&(!star||t<2.9||t>6.4)&&<Star x={intro?429+x-250:429} y={98} r={10*sin(t*2)} s={star&&t>6?e(6.4,.5):1}/>}
+    {before&&(!star||t<2.9||t>6.4)&&<Star x={intro?429+x-250:429} y={starY} r={10*sin(t*2)} s={star&&t>6?e(6.4,.5):1}/>}
     {star&&t>=2.9&&t<6.4&&seq(8).map(i=>{
       const q=k(2.9,3.5),angle=i*PI/4
       return <Star key={i} x={429+160*cos(angle)*q} y={98+sin(angle)*85*q+200*q*q} s={.36*(1-q*q)} r={t*190+i*20}/>
     })}
-    {before&&!hit&&<Balloon x={x} y={y-120} t={t}/>}
+    {before&&!hit&&<Balloon x={x+330*(1-grab)+42*sin(grab*PI*2)*(1-grab)} y={y-120-230*(1-grab)} t={t}/>}
+    {page==='rise'&&seq(5).map(i=>{const q=k(1+i*.22,.8);return <path key={i} d={`M${x-92+i*46} ${330-150*q}v${46*sin(PI*q)}`} stroke="#ffffffc0" strokeWidth="6" strokeLinecap="round" opacity={sin(PI*q)}/>})}
     <ellipse cx={x} cy="395" rx={65-32*up} ry="8" fill="#19345844"/>
     {leap&&<At x={mix(163,213,a(2.15,1.75))-300*e(5.1,1.4)} y={334-(c==='蛙'?34:21)*a(2.15,1.75)-27*a(1.8,.38)} r={c==='兔'?30*a(4.1,.6):0}>
       <Art name={(c==='蛙'?'boomfrog':'bunny')+'/'+(t<2.15?'ready':t<3.9?'jump':t<5?'dizzy':'dash')} x={0} y={0} size={144} flip={t<5}/>
@@ -152,13 +162,15 @@ export function SkyPig(p:Shot){
     {land&&!seat&&<Art name={c==='花'?'🌸':'☁'} x={260} y={354} size={t<2.9?98:100+106*e(2.9,1)} r={c==='花'?t*28:0}/>}
     {umbrella&&<Art name="☂" x={x+18} y={y-90} size={167} r={r}/>}
     {slow&&t<2.9&&<Art name={c==='米'?'🍚':'☂'} x={mix(368,250,e(2.2,.7))} y={mix(226,c==='米'?245:151,e(2.2,.7))} size={87}/>}
+    {/* 小鳥飛過來看一看，拉不動，又飛走了 */}
+    {page==='help'&&t<4.3&&<Art name="prop:bird" x={x+118+420*(1-e(.5,1.1))+440*e(3.3,1)} y={y-14-60*a(.5,1.1)+7*sin(t*14)} size={76} r={10*sin(t*14)-16*span(1.8,3,.3)} flip={t>3.3}/>}
     <Art name={'pig/'+pose} x={x} y={y} size={155+(c==='米'?54*span(3,5,.65):0)} r={r} flip/>
     {leap&&c==='蛙'&&<Art name="✨" x={228} y={254-68*e(3,1)} size={49*a(3,1)}/>}
     {(page==='help'||call)&&(call?[1,4.1]:[1,2.6,4.2]).map(at=><Pop key={at} x={x} y={y} k={k(at,.5)}/>)}
     {page==='sail'&&seq(6).map(i=><path key={i} d={`M${(t*340+i*57)%990-180} ${155+26*i}q80 -16 142 0`} fill="none" stroke="#ffffffbd" strokeWidth="6" strokeLinecap="round"/>)}
     {land&&<Pop x={x} y={y} k={k(4.4,.52)}/>}
     {land&&c==='雲'&&t>5&&seq(3).map(i=><circle key={i} cx={320+i*13} cy={267-i*20-7*sin(t*3+i)} r={6+i*3} fill="#c7f6ff" stroke="white" strokeWidth="3"/>)}
-  </>
+  </At>
 }
 
 // 蛋糕和火分開畫，火苗的根固定在燈芯上。
@@ -199,18 +211,20 @@ export function TinySpark(p:Shot){
   const flight=blow?span(1.8,3.15,1.2):0
   const approach=page==='cake'?e(.2,1.4):1
   const dance=page==='party'?abs(sin(t*PI/2))*46:end&&t>3.1?24*abs(sin((t-3.1)*PI/.9)):0
-  const bx=176-75*flight+(big?136*span(3.4,5.15,1.25):0)+(c==='腳'?92*e(3.1,3.6):0)
-  const by=296-dance-18*p.pulse-(blow?110*a(1.8,1.3):0)+cold*4*sin(52*t)
+  const bx=176-75*flight+(big?136*span(3.4,5.15,1.25):0)+(page==='cake'?46*span(3.4,5.3,.5):0)+(c==='腳'?92*e(3.1,3.6):0)
+  const by=296-(page==='cake'?34*a(1.35,.5)+20*(a(2.3,.45)+a(2.8,.45)):0)-dance-18*p.pulse-(blow?110*a(1.8,1.3):0)+cold*4*sin(52*t)
   const bunny=cold>.2?'cold':blow&&t>1.75&&t<4?'dizzy':big&&t>3&&t<6.4?'lift':small&&t>4.15&&t<5.6||blow&&t<1.8?'blow'
     :sugar&&t>4.6&&t<5.6||c==='嘴'&&t>3||c==='腳'&&t>6.5?'eat':end||page==='party'?'happy':page==='bare'||page==='wish'?'point'
-    :light&&t>2.9||flash?'surprised':night?'hungry':'idle'
+    :page==='cake'&&t>1.1?t<2.2?'surprised':t<3.4?'laugh':t<5.4?'drool':'idle':light&&t>2.9||flash?'surprised':night?'hungry':'idle'
+  // 蛋糕「咚」一聲落地：小兔嚇一跳，再湊過去流口水；雷弓王得意地招手
+  const gift=page==='cake'
   const cx=385-(big?42*span(3.5,5.15,1.25):0)
   // 蛋糕落在舉起的手上，等小兔退回去才放回盤子。
   const caught=big?launch*(1-e(5.42,.96)):0
   const cy=336-91*hill(launch)-185*caught-420*(1-approach)+6*a(1.6,.5)*(page==='cake'?1:0)
   const flame=light&&!ice?2.45*e(2.9,.68):blow?2.45*(1-e(1.75,.55)):small?.7*span(2.9,4.8,.55):0
   const shoot=top||light||pull
-  const king=page==='party'?'wave':ready&&t>1.2?'draw':page==='bare'||page==='wish'||page==='again'?'think'
+  const king=page==='party'?'wave':gift&&t>1.5?t<3?'laugh':t<5.4?'smug':'idle':ready&&t>1.2?'draw':page==='bare'||page==='wish'||page==='again'?'think'
     :ice&&t>3||blow||big&&t>3?'scared':flash?'surprised':end&&t>3?'laugh':small&&t>4?'smug':'idle'
   const pop=top||light||pull||end?k(2.9,.5):0
   return <>
@@ -218,7 +232,7 @@ export function TinySpark(p:Shot){
     {page==='party'&&seq(18).map(i=><At key={i} x={45+i*41+14*sin(t*3+i)} y={(t*117+i*91)%445} r={t*120+i*30}>
       <rect width="9" height="23" rx="3" fill={['#ffdb48','#ff6480','#6ae4f5'][i%3]}/>
     </At>)}
-    <King {...p} pose={king} x={646} y={282-(page==='party'?dance*.8:0)}
+    <King {...p} pose={king} x={646} y={282-(page==='party'?dance*.8:gift?22*(a(1.5,.5)+a(2.1,.5)):0)}
       charge={ready?18*e(1.2,2):flash?30*a(.2,1.4):0}
       power={big?1.6:small?.54:1} to={shoot?[385,top?299:233]:undefined}/>
     <ellipse cx={bx} cy="392" rx="77" ry="11" fill="#32133944"/>

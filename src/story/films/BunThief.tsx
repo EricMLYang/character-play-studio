@@ -54,8 +54,10 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
   const reveal=page==='reveal'?e(2.1,1.4):Number(page==='hungry'||family)
   const jaw=c==='牙'||page==='reveal'?(.3+.7*abs(sin(4*t)))*(1-reveal)*(c?e(2,.6):1):0
   const foot=c==='腳'?span(3.35,5.48):0
-  const x=front?353:family?233:309+114*bite-62*jaw
-  const y=(front?337:247)-pulse*36-120*lift
+  // 桌下那頁踮腳偷看桌上；咬到石頭痛得直抖
+  const ouch=c==='石'?span(2.9,5.9,.2):0
+  const x=(front?353:family?233:309+114*bite-62*jaw)+5*ouch*sin(38*t)
+  const y=(front?337:247)-pulse*36-120*lift-(page==='table'?30*(a(1.3,.5)+a(2,.5)+a(4,.5)+a(4.7,.5)):0)-(c==='石'?14*(a(1,.4)+a(6.4,.45)):0)
   const sticky=c==='糖'?e(3.3,.58):0
   return <>
     <defs><linearGradient id={id} x2="0" y2="1"><stop stopColor="#dd6471"/><stop offset="1" stopColor="#ffdc84"/></linearGradient></defs>

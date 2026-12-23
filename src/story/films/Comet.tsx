@@ -14,6 +14,8 @@ const pieces={頭:[[0,1,2,3,4,5,6]]}
 const mix=(a:number,b:number,u:number)=>a+(b-a)*u
 const run=(t:number)=>sin(21*t)>0?'dash':'stride'
 const stride=(t:number)=>9*abs(sin(10.5*t))
+/** 站著也在呼吸：以腳底為支點微微伸縮，等選字、演完那幾秒才不會像停格 */
+const breath=(t:number)=>1+.024*sin(t*4.4)
 function Speed({x,y,t,sign=1}:{x:number;y:number;t:number;sign?:number}){
   return <At x={x} y={y} w={sign}>
     {seq(5).map(i=><path key={i} d={`M${45+i*9} ${i*17}h${100+47*sin(t*19+i)}`} stroke={i%2?'#ffeb74':'#c8fbff'} strokeWidth={i===2?8:4} strokeLinecap="round" opacity=".83"/>)}
@@ -98,10 +100,11 @@ export function BlackPaw({page,c,t,pulse,hits}:Shot){
   if(runCopy)x-=87*a(2.2,3.4)
   if(race){feet-=65*span(1.3,4.45,1.55);lift+=57*a(3.3,.8);if(t>4.2)pose='surprised'}
   if(page==='plan'){x-=20*(e(2,.3)+e(3,.3)+e(4,.3));pose=t<2?'think':t<4.75?'ready':'show'}
-  if(c==='蝶'){pose=t<3.4?'think':t<5?'laugh':'surprised';lift=33*a(5,.55)}
-  if(c==='雲')pose=t<3.6?'wave':'happy'
+  if(c==='蝶'){pose=t<3.4?'think':t<5?'laugh':'surprised';lift=33*a(5,.55)+16*a(6.3,.45)}
+  if(c==='雲'){pose=t<3.6?'wave':'happy';lift=30*(a(4.1,.55)+a(5.2,.55)+a(6.3,.55))}
   if(alone&&t>3.6||page==='night')pose=t<2?'think':t<4?'wave':'think'
-  if(c==='星')pose=t<5.3?'think':'dizzy'
+  // 星星在右上角：踮腳去搆，搆不到，還被閃得眼花
+  if(c==='星'){pose=t<2.7||t>4.7&&t<5.3?'think':t<4.7?'reach':'dizzy';lift=34*(a(2.9,.6)+a(3.7,.6))}
   if(c==='燈'){pose=t<3?'think':t<4.3?'surprised':'happy';lift=50*a(4.8,.8)}
   if(page==='switch'){pose=t<3?'think':'trap';tilt=9*(a(3.4,.6)+a(4.45,.6))}
   if(page==='double'){pose=t<2.5?'wave':'surprised';lift=47*a(4.2,1)}
@@ -130,7 +133,7 @@ export function BlackPaw({page,c,t,pulse,hits}:Shot){
     {go&&<Speed x={x} y={feet-105} t={t}/>}
     <Shadow x={x} feet={feet} offset={side*distance*shadow} pose={pose} lift={lift} tilt={tilt} opacity={shadow}/>
     {other>0&&<Shadow x={x} feet={feet} offset={-distance*other} pose={pose} lift={lift} tilt={tilt} opacity={other}/>}
-    <Art name={'comet/'+pose} x={x} y={feet-113-lift} size={248} r={tilt}/>
+    <At x={x} y={feet-lift} w={2-breath(t)} h={breath(t)}><Art name={'comet/'+pose} x={0} y={-113} size={248} r={tilt} flip={pose==='reach'}/></At>
     {c==='睡'&&t>3.5&&[-1,0,1].map(i=><Art key={i} name="💤" x={x+i*204} y={123+10*sin(t*3+i)} size={61}/>)}
     {c==='飛'&&t>5.8&&<Sparkles x={x} y={275} t={t}/>}
     {page==='spot'&&<Pop x={300} y={310} k={k(.6,.55)}/>}
@@ -207,7 +210,7 @@ export function FastBun({page,c,t,pulse,hits}:Shot){
     bx=mix(354,hand?462:456,q)-167*u
     by=mix(132,hand?316:343,q)-200*4*u*(1-u)-169*u
     roll=u*660
-    if(!hand&&t>5.55)by-=34*a(5.55,.65)
+    if(!hand&&t>5.55){by-=34*a(5.55,.65);by+=9*sin((t-5.55)*4);y-=24*(a(5.7,.5)+a(6.5,.5))}
     if(hand&&t>3.2){x+=9*sin(38*t)*span(3.2,5);tilt=8*sin(20*t)*span(3.2,5)}
   }
   if(page==='river'||page==='drop'){
@@ -284,13 +287,13 @@ export function FastBun({page,c,t,pulse,hits}:Shot){
     {rabbit&&<Art name="🏠" x={morning?576:100} y={178} size={225}/>}
     {rabbit&&<>
       <ellipse cx={rabbitX} cy={water?318:387} rx="76" ry="11" fill="#16404d40"/>
-      <Art name={'bunny/'+rabbitPose} x={rabbitX} y={rabbitY-(water?22:0)-pulse*24} size={water?187:218} r={morning?tilt:0} flip/>
+      <At x={rabbitX} y={rabbitY+(water?68:104)-pulse*24} w={2-breath(t+.6)} h={breath(t+.6)}><Art name={'bunny/'+rabbitPose} x={0} y={water?-90:-104} size={water?187:218} r={morning?tilt:0} flip/></At>
     </>}
     {morning&&[.6,2.3].map(at=><Pop key={at} x={rabbitX} y={rabbitY+44} k={k(at,.58)}/>)}
     {!morning&&<>
       <ellipse cx={x} cy={water?318:392} rx="87" ry="12" fill="#16404d44"/>
       {(pose==='dash'||pose==='stride')&&!slow&&<Speed x={x} y={y-19} t={t}/>}
-      <Art name={'comet/'+pose} x={x} y={y} size={water?205:250} r={tilt}/>
+      <At x={x} y={y+(water?96:117)} w={2-breath(t)} h={breath(t)}><Art name={'comet/'+pose} x={0} y={water?-96:-117} size={water?205:250} r={tilt}/></At>
     </>}
     {water&&<River t={t} scroll={scroll}/>}
     {save&&t<3.1&&<At x={mix(433,leafX,e(2.25,.85))} y={mix(233,leafY,e(2.25,.85))-50*a(2.25,.85)} r={360*e(2.25,.85)}>
