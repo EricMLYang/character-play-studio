@@ -212,11 +212,13 @@ const TREES: Actor[] = [
 ]
 
 /**
- * 開走：先加速、在洞前面一跳飛過洞，開出畫面右邊；車子衝出去的同時（REVEAL）洞收掉、新的地方冒出來，
+ * 開走：先加速、在洞前面一跳飛過洞，開出畫面右邊；車子衝出去的同時（REVEAL）洞往左退出去、新的地方從右邊滑進來，
  * 畫面上一直有東西（不留空的路）；車子再從左邊開進來停在 x
  */
-/** 新的地方冒出來的時間：車子正衝出畫面右邊 */
+/** 新的地方滑進來的時間：車子正衝出畫面右邊 */
 const REVEAL = 0.6
+/** 整片從右邊滑進來（世界往左退），不在原地長出來 */
+const slideFrom = (a: Actor): Move => ({ at: REVEAL, actor: a.id, do: 'enter', from: { x: a.x + 160, y: a.y }, dur: 0.35, ease: 'out' })
 const travel = (b: Bag, cr: Car, x: number, reveal: () => void) => {
   cr.go(b, 0.05, 0.28, { x: 74 }, 'in')
   b.s(0.05, 'rumble')
@@ -225,7 +227,7 @@ const travel = (b: Bag, cr: Car, x: number, reveal: () => void) => {
   b.s(0.33, 'boing')
   cr.go(b, 0.58, 0.17, { x: 200 }, 'linear')
   b.s(0.58, 'whoosh')
-  b.m({ at: REVEAL, actor: 'holeB', do: 'vanish', dur: 0.15 }, { at: REVEAL, actor: 'holeF', do: 'vanish', dur: 0.15 })
+  for (const id of ['holeB', 'holeF']) b.m({ at: REVEAL, actor: id, do: 'moveTo', to: { x: HX - 160, y: HY }, dur: 0.35, ease: 'out' }, { at: r2(REVEAL + 0.4), actor: id, do: 'vanish', dur: 0.05 })
   reveal()
   cr.vanish(b, 0.76)
   cr.go(b, 0.77, 0.01, { x: -40 }, 'linear')
@@ -618,9 +620,8 @@ const scenes: Scenes = {
     const cr = new Car(OUT, ['dad', 'yang'])
     const AX = 46
     travel(b, cr, AX, () => {
-      b.m({ at: REVEAL, actor: 'field', do: 'pop', dur: 0.3 })
-      b.f({ at: r2(REVEAL + 0.03), kind: 'burst', x: FIELD.x, y: 60, emoji: '✨', n: 7, scale: 1.1, dur: 0.5 })
-      b.s(REVEAL, 'poof')
+      b.m(slideFrom(FIELD))
+      b.s(REVEAL, 'slide')
     })
     const g: G = { ...OUT, x: AX }
     const FR = 12
@@ -676,9 +677,8 @@ const scenes: Scenes = {
     const b = new Bag()
     const cr = new Car(OUT, ['dad', 'yang'])
     travel(b, cr, 30, () => {
-      b.m({ at: REVEAL, actor: 'mount', do: 'pop', dur: 0.3 })
-      b.f({ at: r2(REVEAL + 0.03), kind: 'burst', x: MX, y: 40, emoji: '✨', n: 7, scale: 1.2, dur: 0.5 })
-      b.s(REVEAL, 'poof')
+      b.m(slideFrom(MOUNT))
+      b.s(REVEAL, 'slide')
     })
     // 左邊的山坡：坡度約 59 度。車子變小貼著坡往上爬（車底離坡面 SINK）
     const SLOPE = -50
@@ -748,12 +748,10 @@ const scenes: Scenes = {
     const cr = new Car(OUT, ['dad', 'yang'])
     const AX = 74
     travel(b, cr, AX, () => {
-      for (const [i, t] of TREES.entries()) {
-        const at = r2(REVEAL + i * 0.06)
-        b.m({ at, actor: t.id, do: 'pop', dur: 0.3 })
-        b.f({ at: r2(at + 0.03), kind: 'burst', x: t.x, y: r1(t.y - 6), emoji: '✨', n: 5, scale: 0.8, dur: 0.45 })
+      for (const t of TREES) {
+        b.m(slideFrom(t))
       }
-      b.s(REVEAL, 'poof')
+      b.s(REVEAL, 'slide')
     })
     // 兩個人下車看樹
     const OFF = 1.65
