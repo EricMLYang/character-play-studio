@@ -22,7 +22,12 @@ export function useFilm(length=3.6) {
   return time
 }
 
+// 這幾隻動物有自製的圖（跟角色同樣的粗框），畫出來時換掉系統 emoji
+const ART:Record<string,string>={'🐙':'octopus','🦐':'shrimp','🐂':'cow','🐴':'horse','🐢':'turtle','🐠':'fish'}
+
 export function Prop({x,y,a=0,size=70,children}:{x:number;y:number;a?:number;size?:number;children:string}){
+  const art=ART[children]
+  if(art)return <image href={`/props/${art}.png`} transform={`translate(${x} ${y}) rotate(${a})`} x={-size*.6} y={-size*.6} width={size*1.2} height={size*1.2}/>
   return <text transform={`translate(${x} ${y}) rotate(${a})`} y={size*.33} fontSize={size} textAnchor="middle">{children}</text>
 }
 

@@ -157,14 +157,14 @@ const clip: Clip = {
     // 第 1 次：伸手進去摸——軟軟的！她往後一跳；小雞冒出來
     ...t1.moves,
     { at: T1 + HOLD, actor: 'bunny', do: 'moveTo', to: { x: REACH - 12, y: BY }, arc: 4, dur: 0.3, ease: 'out' },
-    ...reveal(T1 + 0.25, 0, '🐥', 2.75),
+    ...reveal(T1 + 0.25, 0, 'prop:chick', 2.75),
     { at: 2.6, actor: 'bunny', do: 'swap', emoji: 'hero:bunny/idle' },
     { at: 2.65, actor: 'bunny', do: 'moveTo', to: { x: REACH, y: BY }, dur: 0.3 },
     // 第 2 次：黏黏的！她嚇得跳開、跌坐；章魚冒出來
     ...t2.moves,
     { at: T2 + HOLD, actor: 'bunny', do: 'moveTo', to: { x: REACH - 30, y: BY }, arc: 10, dur: 0.35, ease: 'out' },
     { at: T2 + HOLD + 0.35, actor: 'bunny', do: 'swap', emoji: 'hero:bunny/fall' },
-    ...reveal(T2 + 0.25, 1, '🐙', 4.6),
+    ...reveal(T2 + 0.25, 1, 'prop:octopus', 4.6),
     { at: 4.6, actor: 'bunny', do: 'swap', emoji: 'hero:bunny/idle' },
     { at: 4.65, actor: 'bunny', do: 'moveTo', to: { x: REACH, y: BY }, dur: 0.35 },
     // 第 3 次前停一拍：她盯著箱子發抖，箱子自己抖一下

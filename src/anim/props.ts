@@ -401,6 +401,7 @@ export const PROP_BOX: Record<string, readonly [number, number, number, number]>
   'octo-dizzy': [0.068, 0.248, 0.928, 0.961],
   'octo-head': [0.076, 0.246, 0.924, 0.961],
   'octo-kiss': [0.039, 0.256, 0.959, 0.961],
+  'octopus': [0.039, 0.09, 0.959, 0.961],
   'owl-shock': [0.041, 0.068, 0.959, 0.959],
   'owl-stand': [0.117, 0.041, 0.881, 0.961],
   'owl': [0.127, 0.162, 0.873, 0.961],

@@ -132,7 +132,7 @@ function Sing(p:Props){
       return <Prop key={i} x={490+169*u} y={234-137*u+21*sin(i+u*9)} size={55} angle={u*28}>🎵</Prop>
     })}
     <g transform={`translate(668 ${281-(r===2?147*sin(k*PI):0)}) rotate(${r===2?k*360:0})`}>
-      {r===3 && k>0?<><Prop x={0} y={-55*k} size={89*k}>🦆</Prop>
+      {r===3 && k>0?<><Prop x={0} y={-55*k} size={89*k}>prop:duck</Prop>
         {[0,1,2,3,4,5,6].map(i=><path key={i} d="M-19 0L10 -34L17 15Z" fill="#bff" stroke="white" strokeWidth="4"
           transform={`translate(${(i-3)*34*k} ${50*k-sin(k*PI)*(70+17*i)}) rotate(${87*i*k})`}/>)}</>:
         <path d="M-57 -95H57L39 52H-39Z" fill="#b7edffae" stroke="#fff" strokeWidth="8"/>}
@@ -181,7 +181,7 @@ function Tears(p:Props){
     {r===1 && <Prop x={480} y={237+k*94-50*sin(k*PI)} size={66}>💧</Prop>}
     {r===3 && <path d={`M383 ${305-104*k}h294l-62 80H444Z`} fill="#ffac53" stroke={ink} strokeWidth="7"/>}
     {r>=2 && <Water top={403-k*(r===2?67:153)} amp={18} t={t}/>}
-    {r===2 && <Prop x={692} y={404-k*96+sin(t*5)*10} size={91}>🦆</Prop>}
+    {r===2 && <Prop x={692} y={404-k*96+sin(t*5)*10} size={91}>prop:duck</Prop>}
   </>
 }
 
@@ -230,7 +230,7 @@ function Surf(p:Props){
     </g>
     <Water top={313-62*f-64*wave*r} amp={28+f*69+wave*74} t={t}/>
     {r>0 && <Prop x={744-[0,133,141,201][r]*k} y={338-[0,91,53,234][r]*k-128*wave+sin(5*t)*10}
-      angle={360*k} size={r===3?130:84}>{['','prop:fish','prop:crab','🐙'][r]}</Prop>}
+      angle={360*k} size={r===3?130:84}>{['','prop:fish','prop:crab','prop:octopus'][r]}</Prop>}
   </>
 }
 
