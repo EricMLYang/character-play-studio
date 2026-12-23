@@ -29,6 +29,8 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k
 const easeIn = (k: number) => k * k
 const easeOut = (k: number) => 1 - (1 - k) * (1 - k)
+/** 一開始在畫面右邊外面，0.4 秒內滑進來（不要原地長出來） */
+const slideIn = (t: number) => 58 * (1 - easeOut(clamp01((t - 0.02) / 0.38)))
 const easeInOut = (k: number) => (k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k))
 const rad = (deg: number) => (deg * Math.PI) / 180
 
@@ -418,9 +420,9 @@ const scenes: Scenes = {
     q1Base(b, dur, (t) => ({ x: bx(t), y: BALL_CY }), (t) => (t > ON && t < SLIP ? 1.8 : 1))
     // 牛在吃草，跟著地往後退
     const X0 = 124
-    const xa = (t: number) => X0 - v * (t - 0.05)
-    b.m(at0(0.02, 'cow', { x: X0, y: CWY }), mv(0.05, 'cow', 'pop', { dur: 0.25 }))
-    b.s(0.05, 'poof')
+    const xa = (t: number) => X0 - v * (t - 0.05) + slideIn(t)
+    b.m(at0(0.02, 'cow', { x: X0 + 58, y: CWY }), mv(0.03, 'cow', 'pop', { dur: 0.01 }))
+    b.s(0.05, 'whoosh')
     track(b, 'cow', 0.05, RUN, (t) => ({ x: xa(t), y: CWY }))
     b.m(mv(0.15, 'cow', 'tilt', { amount: -6, dur: 0.25 }))
     // 抬頭看到球：嚇一跳，轉身就跑（跑得比球慢）
@@ -476,9 +478,9 @@ const scenes: Scenes = {
     const HIDE = 1.45
     q1Base(b, dur, () => ({ x: WX, y: BALL_CY }))
     const X0 = 126
-    const xa = (t: number) => X0 - v * (t - 0.05)
-    b.m(at0(0.02, 'tt', { x: X0, y: TSY }), mv(0.05, 'tt', 'pop', { dur: 0.25 }))
-    b.s(0.05, 'poof')
+    const xa = (t: number) => X0 - v * (t - 0.05) + slideIn(t)
+    b.m(at0(0.02, 'tt', { x: X0 + 58, y: TSY }), mv(0.03, 'tt', 'pop', { dur: 0.01 }))
+    b.s(0.05, 'whoosh')
     track(b, 'tt', 0.05, RUN, (t) => ({ x: xa(t), y: TSY }))
     // 看到球：嚇一跳，轉身拚命跑——好慢好慢
     b.f({ at: 0.4, kind: 'pop', actor: 'tt', emoji: '❗', dur: 0.45 })
@@ -537,7 +539,7 @@ const scenes: Scenes = {
     const v = LOOP / dur
     const RUN = 0.55
     const X0 = 128
-    const xa = (t: number) => X0 - v * (t - 0.05)
+    const xa = (t: number) => X0 - v * (t - 0.05) + slideIn(t)
     // 蛇的左緣碰到球的時候
     const HIT = r2(0.05 + (X0 - 0.4 * SN - (WX + R)) / v)
     const APEX = r2(HIT + 0.55)
@@ -553,8 +555,8 @@ const scenes: Scenes = {
       return lerp(WX + 26, WX, easeInOut(clamp01((t - BOUNCE - JUMP) / 1.1)))
     }
     q1Base(b, dur, (t) => ({ x: bx(t), y: BALL_CY }))
-    b.m(at0(0.02, 'sn', { x: X0, y: SNY }), mv(0.05, 'sn', 'pop', { dur: 0.25 }))
-    b.s(0.05, 'poof')
+    b.m(at0(0.02, 'sn', { x: X0 + 58, y: SNY }), mv(0.03, 'sn', 'pop', { dur: 0.01 }))
+    b.s(0.05, 'whoosh')
     track(b, 'sn', 0.05, HIT, (t) => ({ x: xa(t), y: SNY }))
     // 看到球：轉身想逃——沒有腳，扭來扭去還在原地
     b.f({ at: 0.4, kind: 'pop', actor: 'sn', emoji: '❗', dur: 0.45 })

@@ -194,6 +194,8 @@ const dadDown = (at: number): Move[] => [
 const momOut = (at: number, pose: string): Move[] => [
   { at: r1(at - 0.25), actor: 'tent', do: 'shake', amount: 0.7, dur: 0.3 },
   { at, actor: 'mom', do: 'swap', emoji: `hero:three/${pose}` },
+  // 從帳篷門口鑽出來
+  { at, actor: 'mom', do: 'enter', from: { x: MX, y: MOMY + 3 }, dur: 0.3, ease: 'out' },
   { at, actor: 'mom', do: 'pop', dur: 0.25 },
   { at, actor: 'mom', do: 'hop', amount: 4, dur: 0.3 },
 ]
@@ -479,6 +481,7 @@ const scenes: Scenes = {
         ...flicker(0.1, 5.9),
         // 拉鍊一響，媽媽跳出來，叉著腰
         { at: 0.1, actor: 'tent', do: 'shake', amount: 0.7, dur: 0.3 },
+        { at: 0.35, actor: 'mom', do: 'enter', from: { x: MX, y: MOMY + 3 }, dur: 0.3, ease: 'out' },
         { at: 0.35, actor: 'mom', do: 'pop', dur: 0.25 },
         { at: 0.35, actor: 'mom', do: 'hop', amount: 4, dur: 0.3 },
         { at: 0.8, actor: 'mom', do: 'tilt', amount: 5, dur: 0.35 },

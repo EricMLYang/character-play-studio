@@ -1,3 +1,4 @@
+import type { Move } from '../../anim/clip'
 import { scene } from '../scene'
 import { act, actor, move, sound, swap } from '../stageMoves'
 import type { Scenes } from './index'
@@ -8,7 +9,7 @@ const star = { ...actor('star', '⭐', 82, 20, 14), float: true, pivot: 'center'
 const pair = [actor('turtle', 'hero:ironturtle/lookup', 82, 64, 31), star]
 const shell = actor('turtle', 'hero:ironturtle/shell', 82, 64, 31)
 const jumper = (emoji: string, size: number) => [shell, star, actor('pet', emoji, 114, 77 - size * 0.42, size, true)]
-const leap = [act(0.1, 'pet', 'pop', 0.4), move(0.65, 'pet', 82, 49, 0.85, 18)]
+const leap: Move[] = [{ at: 0.05, actor: 'pet', do: 'enter', from: { x: 180, y: 67 }, dur: 0.55, ease: 'out', arc: 6 }, move(0.65, 'pet', 82, 49, 0.85, 18)]
 const falling = [pair[0], { ...star, y: 32 }]
 
 export default {
@@ -36,14 +37,14 @@ export default {
       move(3.6, 'turtle', 82, 64, 0.7, 7), turtle(4.3, 'shell')],
     camera: [{ at: 1.5, do: 'shake', dur: 0.35, amount: 2 }],
     fx: [{ at: 1.5, kind: 'puff', actor: 'turtle' }, { at: 3.1, kind: 'dizzy', actor: 'turtle', dur: 0.7 }],
-    cues: [{ at: 0.45, say: '小象沒飛，鐵甲龜飛了！' }, sound(1.5, 'boing'), sound(3.05, 'bonk')],
+    cues: [sound(0.05, 'whoosh'), { at: 0.45, say: '小象沒飛，鐵甲龜飛了！' }, sound(1.5, 'boing'), sound(3.05, 'bonk')],
   }),
   'jump:蛇': scene({
     bg, duration: 4.2, actors: jumper('prop:snake-flower', 19),
     moves: [...leap, act(1.5, 'pet', 'spin', 0.6), swap(2, 'pet', 'prop:snake-ball'), turtle(2.1, 'peek'),
       move(2.1, 'pet', 51, 69, 0.85, 14), act(3, 'pet', 'bounce', 0.7, 5), act(3.7, 'pet', 'vanish', 0.3), turtle(4, 'shell')],
     fx: [{ at: 2, kind: 'puff', actor: 'pet' }],
-    cues: [{ at: 0.6, say: '小蛇變一個球！' }, sound(1.5, 'slide'), sound(2, 'poof'), sound(3, 'boing')],
+    cues: [sound(0.05, 'whoosh'), { at: 0.6, say: '小蛇變一個球！' }, sound(1.5, 'slide'), sound(2, 'poof'), sound(3, 'boing')],
   }),
   'jump:兔': scene({
     bg, duration: 4.7, actors: jumper('prop:rabbit', 19),
@@ -53,7 +54,7 @@ export default {
       { at: 1.6, actor: 'turtle', do: 'swap', emoji: 'hero:ironturtle/peek' },
     ],
     fx: [{ at: 2.3, kind: 'burst', actor: 'star', emoji: '✨' }],
-    cues: [{ at: 0.5, say: '小兔跳上去，拍到星星了！' }, sound(1.5, 'boing'), sound(2.3, 'clink'), sound(3.3, 'plop')],
+    cues: [sound(0.05, 'whoosh'), { at: 0.5, say: '小兔跳上去，拍到星星了！' }, sound(1.5, 'boing'), sound(2.3, 'clink'), sound(3.3, 'plop')],
   }),
   fall: scene({
     bg, duration: 3.5, actors: pair,

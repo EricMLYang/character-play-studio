@@ -442,7 +442,7 @@ const scenes: Scenes = {
     const b = new Bag()
     const T0 = 122
     const T1 = 96
-    b.m({ at: 0.05, actor: 'tur', do: 'pop', dur: 0.25 })
+    b.m({ at: 0.02, actor: 'tur', do: 'enter', from: { x: 156, y: TY }, dur: 0.38, ease: 'out' })
     b.s(0.05, 'plop')
     b.c(frame(0.05, 0.4, { z: 1.6, c: { x: 84, y: 50 } }))
     // 慢慢爬

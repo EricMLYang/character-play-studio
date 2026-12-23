@@ -39,10 +39,10 @@ export default {
   }),
   'try:蜂': scene({
     bg, duration: 4.6, actors: [...pair, { ...actor('bee', 'prop:bee', 87, 49, 11, true), float: true }],
-    moves: [act(0.15, 'bee', 'pop', 0.3), move(0.5, 'bee', 56, 58, 1.25, 8), frog(1.8, 'listen'), swap(1.95, 'bee', 'prop:bee-nap'),
+    moves: [{ at: 0.05, actor: 'bee', do: 'enter', from: { x: 176, y: 20 }, dur: 0.45, ease: 'out' }, move(0.5, 'bee', 56, 58, 1.25, 8), frog(1.8, 'listen'), swap(1.95, 'bee', 'prop:bee-nap'),
       { ...act(2, 'bee', 'rotateTo', 0.5, -20), pivot: 'center' }, frog(2.7, 'laugh'), act(2.8, 'frog', 'bounce', 0.9, 4), act(2.6, 'panda', 'squash', 1.2, -0.12), act(3.8, 'bee', 'vanish', 0.4), frog(4.2, 'idle')],
     fx: [{ ...snore, actor: 'bee', at: 2.3 }],
-    cues: [{ at: 0.4, say: '蜂飛到頭上，也睡了！' }, sound(0.5, 'whoosh'), sound(1.8, 'plop')],
+    cues: [sound(0.05, 'whoosh'), { at: 0.4, say: '蜂飛到頭上，也睡了！' }, sound(0.5, 'whoosh'), sound(1.8, 'plop')],
   }),
   'try:冰': scene({
     bg, duration: 4.6, actors: [...pair, actor('ice', 'prop:ice', 79, 69, 15, true)],

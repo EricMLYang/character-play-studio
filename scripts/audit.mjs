@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { loadStoryScenes } from './story-check.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const KINDS = ['靜止', '同一張臉', '太小', '切掉', '蓋臉', '太晚出現', '太暗', '沒音效', '換頁換臉', 'emoji臉', '粗線', '倒著走', '撞了沒聲']
+const KINDS = ['靜止', '同一張臉', '太小', '切掉', '蓋臉', '太晚出現', '太暗', '沒音效', '換頁換臉', 'emoji臉', '粗線', '倒著走', '撞了沒聲', '憑空冒出']
 /** 每 STEP 秒量一格 */
 const STEP = 0.05
 /** 站著等的符號：有在動，但看起來還是同一個畫面 */
@@ -175,6 +175,14 @@ export function measure(clip, { option = false } = {}) {
   // 畫面重重震一下，卻沒有聲音
   const sounds = clip.cues.filter((c) => 'sfx' in c)
   for (const c of clip.camera ?? []) if (c.do === 'shake' && (c.amount ?? 1) >= 1.2 && !sounds.some((s) => s.at > c.at - 0.35 && s.at < c.at + 0.25)) found.push(['撞了沒聲', `${c.at}s 畫面震一下`, 1])
+  // 憑空冒出：活的角色在畫面中間從小變大長出來，旁邊又沒有煙或亮光。變出來的、從洞裡長出來的不算
+  for (const m of clip.moves) {
+    if (m.do !== 'pop' || (m.dur ?? 0.35) < 0.15) continue
+    const a = actorsAt(clip, Math.min(clip.duration, m.at + 0.12)).find((x) => x.id === m.actor)
+    if (!a || !(a.emoji.startsWith('hero:') || SIDED.test(a.emoji)) || a.x < 12 || a.x > 148) continue
+    if ((clip.fx ?? []).some((f) => ['burst', 'pop', 'shape'].includes(f.kind) && Math.abs(f.at - m.at) <= 0.3)) continue
+    found.push(['憑空冒出', `「${m.actor}」 ${m.at}s`, 1])
+  }
   return found
 }
 
