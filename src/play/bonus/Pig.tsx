@@ -21,7 +21,6 @@ function PigMouth({ mood, t }: { mood: PigMood; t: number }) {
 export function Pig({ t, char, hits, tapAge, acting }: StageProps & {
   acting?: { lift: number; stride: number; look: number; gasp: boolean; noNose?: boolean; mood?: PigMood; red?: number }
 }) {
-  const mood = acting?.mood
   const id = useId()
   const tap = clamp01(tapAge / .78)
   const poke = sin(PI * tap)
@@ -30,6 +29,8 @@ export function Pig({ t, char, hits, tapAge, acting }: StageProps & {
   const frozen = sneeze ? action : 0
   const cookie = char === '餅' ? action : 0
   const teeth = char === '石' ? clamp01((t - 1.78) / .94) : 0
+  // 咬石頭崩了牙：擠眼到牙齒飛完
+  const mood = acting?.mood ?? (teeth > .1 && t < 3.3 ? 'ouch' : undefined)
   const jump = bounceAt(tap < 1 ? tap : acting ? 0 : (t - 1.28) / 1.53)
   const shiver = char && (t < 1.4 || frozen) ? 3 * sin(t * 58) : 0
   const puff = hits % 3 === 2 ? clamp01(tap * 4) * clamp01((1.35 - tapAge) * 3) : 0
