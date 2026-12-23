@@ -51,10 +51,18 @@ function Weather({ p, t }: { p: Pose; t: number }) {
       <path d="M138 405l95 -46m176 38l98 -48m-60 63l56 -29" stroke="#effdff" strokeWidth="9"/>
     </g>}
     {p.shock > 0 && <path d={`M450 64L371 127L412 123L${p.x} 159L370 104L338 100Z`} fill="#ffe046" stroke="#fffbad" strokeWidth="5"/>}
-    {p.spout > 0 && <g opacity={1-p.at(2.9,.75)} transform={`translate(516 393) scale(1 ${p.spout})`}>
-      <path d="M-90 0Q-35 -151 -61 -450H65Q34 -175 95 0Z" fill="#41d3fa" stroke="#a1ffff" strokeWidth="10"/>
-      {[0,1,2,3,4].map(i => <circle key={i} cy={-(180*t+i*91)%430} cx={sin(i*8)*64} r="16" fill="#cbffff"/>)}
-    </g>}
+    {p.spout > 0 && (() => {
+      // 水柱：腳邊一圈水花、頂端圓圓地頂著烏龜（不要拿一塊兩頭切平的藍板子去拉長）
+      const H = 450*p.spout, w = (u: number, s: number) => (90 - 32*u)*(1 + .05*sin(9*t - 9*u + s))
+      const side = (s: number) => [0,.25,.5,.75,1].map(u => `${s*w(u, s)} ${-H*u}`)
+      const [a0,a1,a2,a3,a4] = side(-1), [b0,b1,b2,b3,b4] = side(1)
+      return <g opacity={1-p.at(2.9,.75)} transform="translate(516 393)">
+        <path d={`M${a0}C${a1} ${a2} ${a3}L${a4}C${-w(1,-1)} ${-H-78*p.spout} ${w(1,1)} ${-H-78*p.spout} ${b4}L${b3}C${b2} ${b1} ${b0}Q0 34 ${a0}Z`} fill="#41d3fa" stroke="#a1ffff" strokeWidth="10" strokeLinejoin="round"/>
+        {[-34,6,38].map((x,i) => <path key={x} d={`M${x*1.2} -14Q${x+8*sin(8*t+i)} ${-H*.5} ${x*.8} ${-H*.9}`} fill="none" stroke="#a9f0ff" strokeWidth={7-i} strokeLinecap="round" strokeDasharray="70 46" strokeDashoffset={420*t+i*50}/>)}
+        {[-98,-58,-18,24,64,100].map((x,i) => <circle key={x} cx={x} cy={4+7*sin(11*t+i*2)} r={(20+i%3*5)*Math.min(1, p.spout*5)} fill="#dffcff"/>)}
+        {[0,1,2,3,4,5].map(i => { const u = (t*1.3+i/6)%1, s = i%2 ? 1 : -1; return <circle key={i} cx={s*(80+95*u)} cy={-150*sin(3.14*u)} r={9*(1-u)*Math.min(1, p.spout*5)} fill="#a1ffff"/> })}
+      </g>
+    })()}
     {p.cloud > 0 && <g transform={`translate(425 ${400-74*p.cloud}) scale(${p.cloud*1.52} ${p.cloud*.7})`}><Cloud/></g>}
     {p.fart > 0 && [0,1,2,3,4].map(i => <g key={i} opacity={p.fart*.9}
       transform={`translate(${p.x-40+sin(i*8)*62} ${p.y+113+i*32}) scale(${p.fart*(.2+i*.085)})`}><Cloud/></g>)}

@@ -1,6 +1,6 @@
 import {useId,type ReactNode} from 'react'
 import {Mouse} from '../../play/bonus/shows/cake'
-import {At,Icon,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot,type Reel} from './ReelKit'
+import {At,Flame,Icon,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot,type Reel} from './ReelKit'
 import {rumble} from '../../lib/sfx'
 
 // 《獅子的頭髮飛了》整本用程式畫的關節動畫。
@@ -664,11 +664,11 @@ function scene3(page:string,c:string,t:number):Out{
       {t>6.1&&t<6.75&&<ellipse cx={t<6.55?bird.x-8:L.x+2} cy={dropY} rx={30} ry={38} fill="#7fdcff" stroke="#2b8fb8" strokeWidth="6"/>}
       <Drops x={hx} y={hy-40} k={k(6.75,.6)} n={14} spread={200}/>
       <Drops x={hx} y={hy} k={k(6.95,.5)} n={8} spread={160}/>
-      {t>4.5&&t<5.35&&[0,1].map(i=><Icon key={'f'+i} x={L.x+(i-.5)*30} y={L.y+22+8*sin(t*30+i)} s={34*(1-k(5.1,.25))} r={180}>🔥</Icon>)}
+      {t>4.5&&t<5.35&&<Flame x={L.x} y={L.y-26} to={[L.x+7*sin(t*26),L.y+78]} width={26} reach={.75*(1-k(5.1,.25))} t={t}/>}
 
       {inCup&&<At x={CUP_X} y={406} s={.85}><Cup t={t} steam={0}/></At>}
       <Drops x={CUP_X} y={300} k={k(2.1,.7)} n={10} spread={160} color="#c27a3a"/>
-      {t>3.1&&t<4.5&&[0,1,2].map(i=><Icon key={i} x={L.x+(i-1)*34} y={L.y+30+12*sin(t*30+i)} s={60-10*abs(i-1)} r={180}>🔥</Icon>)}
+      {t>3.24&&t<4.5&&<Flame x={L.x} y={L.y-28} to={[L.x+10*sin(t*26),L.y+112]} width={38} reach={k(3.24,.12)-.25*k(4.2,.3)} t={t}/>}
       {t>3.3&&t<5.2&&[0,1,2,3].map(i=><Puff key={i} x={butt[0]-20*i*sin(L.r*R)} y={butt[1]+30+i*36} k={(t*2+i*.25)%1} s={.45} color="#fff"/>)}
       {t>4.5&&t<6.6&&<Puff x={butt[0]} y={butt[1]+10} k={(t*1.4)%1} s={.35} color="#fff"/>}
       {t>2.15&&t<3.3&&<Icon x={hx} y={hy-95} s={50*a(2.5,.8)}>❗</Icon>}
