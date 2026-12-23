@@ -268,6 +268,7 @@ const scenes: Scenes = {
       { at: 4.45, actor: 'dino', do: 'rotateTo', amount: LEAN, dur: 0.35, ease: 'in' },
       { at: 4.8, actor: 'dino', do: 'squash', amount: 0.3, dur: 0.35 },
       // 肚子一上一下，睡著了
+      { at: 5.15, actor: 'dino', do: 'swap', emoji: 'hero:dino/doze' },
       { at: 5.25, actor: 'dino', do: 'squash', amount: 0.07, dur: 0.75 },
       { at: 1.4, actor: 'dino', do: 'tilt', amount: 5, dur: 0.6 },
     ],
@@ -301,7 +302,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       tree,
-      { ...wait, x: LIE, emoji: 'hero:dino/dizzy' },
+      { ...wait, x: LIE, emoji: 'hero:dino/doze' },
       { id: 'moon', emoji: '🌙', x: 122, y: 25, size: 12, hidden: true, float: true, top: true },
       ...(['🎵', '🎶', '🎵'] as const).map((emoji, i) => ({ id: `n${i}`, emoji, ...BELLY, size: 9, hidden: true, float: true, top: true })),
       { id: 'bug', emoji: 'prop:caterpillar', ...MOUTH_UP, size: 10, hidden: true, top: true, flip: true },
@@ -329,7 +330,7 @@ const scenes: Scenes = {
       { at: 5.4, actor: 'bug', do: 'tilt', amount: 15, dur: 0.6 },
       { at: 6.1, actor: 'bug', do: 'moveTo', to: MOUTH_UP, dur: 0.25, ease: 'in' },
       { at: 6.35, actor: 'bug', do: 'vanish', dur: 0.06 },
-      { at: 6.6, actor: 'dino', do: 'swap', emoji: 'hero:dino/dizzy' },
+      { at: 6.6, actor: 'dino', do: 'swap', emoji: 'hero:dino/doze' },
     ],
     fx: [
       { at: 0.6, kind: 'zzz', ...HEAD_UP, dur: 1.6 },

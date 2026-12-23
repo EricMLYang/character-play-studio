@@ -5,7 +5,7 @@ import type { Scenes } from './index'
 // 人馬機器人大戰怪獸：森林裡一扇門，怪獸（年獸那一套 prop:nian）從右邊走來、一屁股坐在門口；小龍（hero:dino）從門後面擠出來，坐在旁邊。
 // 一隻蝴蝶想飛過去，兩個一起吼，蝴蝶嚇跑——這扇門誰都過不去。
 // 人馬機器人從天上飛下來，碰！落地擺好姿勢；怪獸、小龍嚇一跳，又吼回去，人馬跺腳不認輸，兩邊瞪來瞪去。
-// 打小龍：人馬一陣連環踢、連環掌，小龍卻像在被按摩，舒服到打哈欠、躺下去打呼；人馬跳到最高用力一踩，小龍打呼更大聲。
+// 打小龍：人馬一陣連環踢、連環掌，小龍卻像在被按摩，舒服到打哈欠、往後一靠打呼；人馬跳到最高用力一踩，小龍打呼更大聲。
 //   人馬哭著戳一下，小龍醒了，人馬嚇得跳回原位。
 // 打怪獸：人馬先倒退助跑，飛越小龍，整隻撞進怪獸的大肚子——陷進毛裡推不動，怪獸翻白眼、坐得更直，肚子一彈，人馬轉著圈飛回去、趴在地上。
 // 楊捷睿拿著一根大鳥毛跑來，先搔人馬的腰，人馬笑到發抖：有了！人馬鞠躬讓路，楊捷睿走到前面。
@@ -222,7 +222,7 @@ const scenes: Scenes = {
     ],
   }),
 
-  // 他打小龍，小龍睡了！——連環踢、連環掌，小龍卻像被按摩，舒服到打哈欠、躺下去打呼；人馬跳最高用力一踩，小龍打呼更大聲。
+  // 他打小龍，小龍睡了！——連環踢、連環掌，小龍卻像被按摩，舒服到打哈欠、往後一靠打呼；人馬跳最高用力一踩，小龍打呼更大聲。
   // 人馬哭著戳一下，小龍醒來，人馬嚇得跳回原位（回到 W1）
   'duel:龍': scene({
     duration: 6.3,
@@ -246,9 +246,9 @@ const scenes: Scenes = {
       { at: 2.2, actor: 'dino', do: 'squash', amount: -0.2, dur: 0.6 },
       hs(2.25, 'surprised'),
       { at: 2.25, actor: 'horse', do: 'hop', amount: 2, dur: 0.25 },
-      // 躺下去睡
-      ds(2.85, 'dizzy'),
-      { at: 2.9, actor: 'dino', do: 'rotateTo', amount: 75, dur: 0.45 },
+      // 往後一靠，閉上眼睡著（坐姿圖整個放平會像倒栽，只仰一點）
+      ds(2.85, 'doze'),
+      { at: 2.9, actor: 'dino', do: 'rotateTo', amount: 28, dur: 0.45 },
       ...[3.5, 4.1, 4.7].map((at): Move => ({ at, actor: 'dino', do: 'squash', amount: 0.08, dur: 0.5 })),
       // 用最大的力氣：跳到最高，轉一圈，踩下去
       hs(3.1, 'angry'),
@@ -264,7 +264,8 @@ const scenes: Scenes = {
       // 戳一下，小龍醒來，人馬嚇得跳回去
       hs(5.0, 'reach'),
       { at: 5.0, actor: 'horse', do: 'moveTo', to: { x: 56, y: HG }, dur: 0.15 },
-      { at: 5.2, actor: 'dino', do: 'rotateTo', amount: -75, dur: 0.3 },
+      ds(5.2, 'dizzy'),
+      { at: 5.2, actor: 'dino', do: 'rotateTo', amount: -28, dur: 0.3 },
       { at: 5.2, actor: 'dino', do: 'hop', amount: 4, dur: 0.35 },
       hs(5.3, 'scared'),
       { at: 5.3, actor: 'horse', do: 'moveTo', to: { x: HX, y: HG }, arc: 4, dur: 0.4, ease: 'out' },

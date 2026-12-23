@@ -40,7 +40,7 @@ export default {
   }),
   'jump:蛇': scene({
     bg, duration: 4.2, actors: jumper('prop:snake-flower', 19),
-    moves: [...leap, act(1.5, 'pet', 'spin', 0.6), swap(2, 'pet', '🟢'), turtle(2.1, 'peek'),
+    moves: [...leap, act(1.5, 'pet', 'spin', 0.6), swap(2, 'pet', 'prop:snake-ball'), turtle(2.1, 'peek'),
       move(2.1, 'pet', 51, 69, 0.85, 14), act(3, 'pet', 'bounce', 0.7, 5), act(3.7, 'pet', 'vanish', 0.3), turtle(4, 'shell')],
     fx: [{ at: 2, kind: 'puff', actor: 'pet' }],
     cues: [{ at: 0.6, say: '小蛇變一個球！' }, sound(1.5, 'slide'), sound(2, 'poof'), sound(3, 'boing')],

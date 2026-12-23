@@ -10,7 +10,7 @@ const clip: Clip = {
   actors: [
     { id: 'belt', emoji: '➖', x: 40, y: 75, size: 20, float: true, hidden: true, tint: 'brightness(0.4)' },
     { id: 'panel', emoji: '🎛️', x: 118, y: 71.8, size: 12.5, hidden: true },
-    { id: 'turtle', emoji: '🐢', x: 134, y: 71.2, size: 13.8, hidden: true },
+    { id: 'turtle', emoji: 'prop:turtle', x: 134, y: 71.2, size: 13.8, hidden: true },
     { id: 'cheetah', emoji: '🐆', x: 40, y: 68.5, size: 17.5, hidden: true, flip: true },
   ],
   moves: [
@@ -28,6 +28,7 @@ const clip: Clip = {
     { at: 2, actor: 'cheetah', do: 'bounce', amount: 3, times: 8, dur: 1.0 },
     { at: 2, actor: 'cheetah', do: 'shake', amount: 1, dur: 1.0 },
     // 教練睡著，趴在按鈕上：速度爆表
+    { at: 2.7, actor: 'turtle', do: 'swap', emoji: 'prop:turtle-nap' },
     { at: 3.11, actor: 'turtle', do: 'rotateTo', amount: -25, dur: 0.4 },
     { at: 3.22, actor: 'panel', do: 'flash', dur: 1.2 },
     { at: 3.22, actor: 'belt', do: 'shake', amount: 1.5, dur: 1.0 },
@@ -40,6 +41,7 @@ const clip: Clip = {
     { at: 4.95, actor: 'cheetah', do: 'squash', amount: 0.35, dur: 0.3 },
     // 控制台過熱爆掉，教練醒了
     { at: 5.15, actor: 'panel', do: 'shake', amount: 1.5, dur: 0.4 },
+    { at: 5.35, actor: 'turtle', do: 'swap', emoji: 'prop:turtle' },
     { at: 5.35, actor: 'turtle', do: 'rotateTo', amount: 25, dur: 0.2 },
     { at: 5.35, actor: 'turtle', do: 'hop', amount: 6, dur: 0.35 },
     { at: 5.55, actor: 'panel', do: 'vanish', dur: 0.2 },

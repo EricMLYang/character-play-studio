@@ -39,8 +39,8 @@ export default {
   }),
   'try:蜂': scene({
     bg, duration: 4.6, actors: [...pair, { ...actor('bee', 'prop:bee', 87, 49, 11, true), float: true }],
-    moves: [act(0.15, 'bee', 'pop', 0.3), move(0.5, 'bee', 56, 58, 1.25, 8), frog(1.8, 'listen'),
-      { ...act(2, 'bee', 'rotateTo', 0.5, -65), pivot: 'center' }, frog(2.7, 'laugh'), act(2.8, 'frog', 'bounce', 0.9, 4), act(2.6, 'panda', 'squash', 1.2, -0.12), act(3.8, 'bee', 'vanish', 0.4), frog(4.2, 'idle')],
+    moves: [act(0.15, 'bee', 'pop', 0.3), move(0.5, 'bee', 56, 58, 1.25, 8), frog(1.8, 'listen'), swap(1.95, 'bee', 'prop:bee-nap'),
+      { ...act(2, 'bee', 'rotateTo', 0.5, -20), pivot: 'center' }, frog(2.7, 'laugh'), act(2.8, 'frog', 'bounce', 0.9, 4), act(2.6, 'panda', 'squash', 1.2, -0.12), act(3.8, 'bee', 'vanish', 0.4), frog(4.2, 'idle')],
     fx: [{ ...snore, actor: 'bee', at: 2.3 }],
     cues: [{ at: 0.4, say: '蜂飛到頭上，也睡了！' }, sound(0.5, 'whoosh'), sound(1.8, 'plop')],
   }),
@@ -51,14 +51,18 @@ export default {
     fx: [snore, { at: 3.6, kind: 'burst', actor: 'ice', emoji: '💧' }],
     cues: [{ at: 0.45, say: '冰冰的！他抱起來睡！' }, sound(0.6, 'clink'), sound(3.5, 'bubble')],
   }),
+  // 香味飄過來，熊貓還閉著眼睡，鼻子先聞到：頭被鼻子一下一下拉起來，聞兩口，又倒回去睡
   nose: scene({
-    bg, duration: 4.3, actors: pair,
-    moves: [frog(0.2, 'listen'), act(1.5, 'panda', 'hop', 0.5, 3), act(2.2, 'panda', 'hop', 0.65, 6), act(3, 'panda', 'squash', 1.2, -0.12), frog(3.2, 'giggle'), act(3.25, 'frog', 'hop', 0.4, 3), frog(3.8, 'idle'),
+    bg, duration: 4.3, actors: [...pair, { ...actor('scent', 'prop:scent', 14, 46, 13, true), float: true }],
+    moves: [frog(0.2, 'listen'), act(0.5, 'scent', 'pop', 0.2), move(0.55, 'scent', 45, 48, 0.9),
+      act(1.45, 'panda', 'rotateTo', 0.35, 14), act(2, 'panda', 'rotateTo', 0.35, 14), act(1.5, 'scent', 'tilt', 0.8, -10),
+      act(2.4, 'panda', 'squash', 0.3, -0.1), act(2.7, 'panda', 'squash', 0.3, -0.1), act(2.55, 'scent', 'vanish', 0.4),
+      act(3.05, 'panda', 'rotateTo', 0.3, -28), act(3.35, 'panda', 'squash', 0.4, 0.15), frog(3.2, 'giggle'), act(3.25, 'frog', 'hop', 0.4, 3), frog(3.8, 'idle'),
       { at: 0.8, actor: 'panda', do: 'squash', amount: -0.1, dur: 0.8 },
       { at: 0.9, actor: 'frog', do: 'tilt', amount: -6, dur: 0.6 },
     ],
-    fx: [{ at: 1.45, kind: 'pop', actor: 'panda', emoji: '👃', dur: 2, scale: 1.9, dx: -9, dy: 3 }],
-    cues: [{ at: 0.4, say: '熊貓沒起來，鼻子起來了！' }, sound(1.5, 'blip'), sound(2.2, 'blip')],
+    fx: [{ at: 1.45, kind: 'pop', actor: 'panda', emoji: '👃', dur: 1.5, scale: 1.4, dx: 2, dy: -4 }],
+    cues: [{ at: 0.4, say: '熊貓沒起來，鼻子起來了！' }, sound(1.5, 'blip'), sound(2.05, 'blip'), sound(3.3, 'plop')],
   }),
   'food:竹': scene({
     bg, duration: 4.3, actors: [...pair, actor('bamboo', 'prop:bamboo-clump', 44, 63, 25, true)],

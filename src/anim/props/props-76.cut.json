@@ -1,0 +1,7 @@
+{
+  "about": "第七十六張（2026-12-24）：閉著眼睡覺的烏龜、蝴蝶（側面）、蜜蜂（都由張眼那張補上眼皮；頭上冒 Zzz 的時候要用這種），和捲成一顆球的小蛇（球身是 SVG，頭是 snake-head）。",
+  "file": "props-76.png",
+  "key": "#FF00FF",
+  "grid": [4, 1],
+  "props": ["turtle-nap", "butterfly-nap", "bee-nap", "snake-ball"]
+}

@@ -201,7 +201,7 @@ const scenes: Scenes = {
   'in:龜': scene({
     duration: 7.2,
     bg: BG,
-    actors: [...waiting(), { id: 'turtle', emoji: 'prop:turtle', x: IN_MOUTH.x + 2, y: IN_MOUTH.y, size: 14, float: true, hidden: true }],
+    actors: [...waiting(), { id: 'turtle', emoji: 'prop:turtle-nap', x: IN_MOUTH.x + 2, y: IN_MOUTH.y, size: 14, float: true, hidden: true }],
     moves: [
       { at: 0.15, actor: 'turtle', do: 'pop', dur: 0.25 },
       ms(0.4, 'surprised'),
@@ -226,6 +226,7 @@ const scenes: Scenes = {
       ms(4.5, 'angry'),
       { at: 4.5, actor: 'mouse', do: 'hop', amount: 2, dur: 0.3 },
       // 烏龜醒來，打個哈欠，自己爬走
+      { at: 4.9, actor: 'turtle', do: 'swap', emoji: 'prop:turtle' },
       { at: 4.9, actor: 'turtle', do: 'hop', amount: 2, dur: 0.3 },
       ms(5.0, 'surprised'),
       { at: 5.3, actor: 'turtle', do: 'moveTo', to: { x: 66, y: gy(14) }, arc: 6, dur: 0.6 },

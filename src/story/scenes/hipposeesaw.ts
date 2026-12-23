@@ -80,7 +80,7 @@ const EG = r1(77 - 0.42 * E)
 const BF_K = 0.6
 /** 小蟲（props-6 caterpillar 趴著；props-45 caterpillar-wave 站起來揮手） */
 const CT_K = 0.6
-const FACTOR: Record<string, number> = { 'butterfly': 1, 'butterfly-side': 0.7, 'caterpillar': 1, 'caterpillar-wave': 0.85, 'caterpillar-yawn': 1 }
+const FACTOR: Record<string, number> = { 'butterfly': 1, 'butterfly-side': 0.7, 'butterfly-nap': 0.7, 'caterpillar': 1, 'caterpillar-wave': 0.85, 'caterpillar-yawn': 1 }
 const KOF: Record<string, number> = { bf: BF_K, cat: CT_K }
 const POSE0: Record<string, string> = { bf: 'butterfly', cat: 'caterpillar-wave', ele: 'elephant' }
 /** 小東西換了圖、縮成 k 以後：圖的底（v 0.96）落在 bottom，actor 的 y */
@@ -452,6 +452,7 @@ const scenes: Scenes = {
     // （第二下 2.68 蹬下去，鏡頭在那之後切過去：蝴蝶只被彈一下，又停回去睡）
     const NAP = 2.75
     const BACK = 3.75
+    b.ps(NAP, 'bf', 'butterfly-nap')
     b.m(mv(3.1, 'bf', 'tilt', { amount: -14, dur: 0.7 }))
     b.f({ at: 3.0, kind: 'zzz', actor: 'bf', dur: 2.0, scale: 1.1 })
     // 切回河馬：累得喘氣
