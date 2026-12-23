@@ -13,6 +13,11 @@ export default function Scenery({ kind = 'hills', t, floor, sky, bottom, uid, no
   // --sun：背景太陽的透明度（天黑、月亮出來時淡掉）。用 CSS 變數，太陽那一層不用重畫
   return <g aria-hidden style={sunset ? { '--sun': 1 - sunset } as CSSProperties : undefined}>
     <SceneDefs uid={uid} c={c} />
+    {/* 天黑、月亮出來：白天的天空換成有星星的夜空，不是只蓋一層灰 */}
+    {sunset > 0 && kind !== 'room' && kind !== 'night' && kind !== 'space' && kind !== 'ocean' && <g opacity={sunset}>
+      <rect x="-20" y="-20" width="200" height={FLOOR + 22} fill={`url(#dusk${uid})`} />
+      <Stars t={t} n={24} />
+    </g>}
     <StaticBack kind={kind} c={c} uid={uid} noMoon={noMoon} noSun={noSun || noWindow} />
     {MOVING_BACK[kind]?.(t, c, uid)}
     <StaticMid kind={kind} c={c} uid={uid} />
@@ -65,6 +70,10 @@ function palette(floor: string, sky: string, bottom: string): Pal {
 
 const SceneDefs = memo(function SceneDefs({ uid, c }: { uid: string; c: Pal }) {
   return <defs>
+    <linearGradient id={`dusk${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#2A3BA0" />
+      <stop offset="1" stopColor="#8C8FE0" />
+    </linearGradient>
     <linearGradient id={`gnd${uid}`} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stopColor={mix(c.floor, c.bottom, 0.25)} />
       <stop offset=".35" stopColor={c.floor} />

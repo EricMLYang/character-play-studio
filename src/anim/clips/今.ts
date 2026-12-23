@@ -132,7 +132,7 @@ const clip: Clip = {
   char: '今',
   meta: { theme: '豬探長賴床，太陽一直彈出來', cast: '豬探長＋太陽＋床', gags: ['豬探長賴床，太陽每次從地底下「噹」地彈出來（今天到了！）就把他轟起來，一次比一次猛（在床上跳起來→轟下床→連人帶床轟上天），他每次都把太陽按回地底下倒頭再睡；回馬槍是他直接睡在太陽出來的洞口上壓住它，結果被太陽頂上天、飛得最高'] },
   duration: 15,
-  bg: { top: '#CFE8FF', bottom: '#FFF4D6', floor: '#C9E4B4', scenery: 'hills' },
+  bg: { top: '#CFE8FF', bottom: '#FFF4D6', floor: '#C9E4B4', scenery: 'hills', dusk: true },
   actors: [
     // 太陽（畫面正中間最大的東西）：一開始在地底下
     { id: 'sun', emoji: '🌞', x: SUN_X, y: sunDown(SUN[0]).y, size: SUN[0], pivot: 'center' },

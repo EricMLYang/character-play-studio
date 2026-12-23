@@ -20,6 +20,8 @@ import type { Scenes } from './index'
 type Cue = Clip['cues'][number]
 type Cam = NonNullable<Clip['camera']>[number]
 const BG = { top: '#bce4f8', bottom: '#fff1d5', floor: '#e0ba91', scenery: 'city' as const }
+/** 天黑時掛在天上的月亮（左上，不擋到樓） */
+const moon = (hidden = false): Actor => ({ id: 'moon', emoji: '🌙', x: 118, y: 14, size: 11, float: true, hidden })
 const gy = (size: number) => +(77 - 0.42 * size).toFixed(1)
 
 const TS = 30
@@ -570,7 +572,7 @@ const scenes: Scenes = {
   home: scene({
     duration: 7.0,
     bg: BG,
-    actors: [table, ...wall, bush, train('happy', TX2), clock({ x: CX_E, y: CG }), horse('happy', HX_E, HG), mouse('scared', MX_E)],
+    actors: [table, ...wall, bush, train('happy', TX2), clock({ x: CX_E, y: CG }), horse('happy', HX_E, HG), mouse('scared', MX_E), moon(true)],
     moves: [
       ms(0.3, 'bow'),
       { at: 1.0, actor: 'horse', do: 'hop', amount: 2, dur: 0.3 },
@@ -582,6 +584,8 @@ const scenes: Scenes = {
       ...tiptoe(1.85, ['clock'], 0.8, 5, 2.4),
       { at: 2.7, actor: 'clock', do: 'moveTo', to: HOME, arc: 8, dur: 0.4 },
       ...rattle(3.1, 0.4, 0.5),
+      // 天黑了，月亮出來
+      { at: 3.4, actor: 'moon', do: 'pop', dur: 0.5 },
       // 打哈欠、睡覺
       ts(3.2, 'yawn'),
       hs(3.35, 'yawn'),
@@ -618,14 +622,15 @@ const scenes: Scenes = {
   alarm: scene({
     duration: 6.4,
     bg: BG,
-    actors: [table, ...wall, bush, train('sleep', TX2), clock(HOME), horse('sleep', 88, HG, { flip: false }), mouse('sleep', 112)],
+    actors: [table, ...wall, bush, train('sleep', TX2), clock(HOME), horse('sleep', 88, HG, { flip: false }), mouse('sleep', 112), moon()],
     moves: [
       // 叮鈴鈴（一）：翻個身，還在睡
       ...rattle(0.45, 0.6, 1),
       { at: 0.5, actor: 'train', do: 'shake', amount: 0.5, dur: 0.4 },
       { at: 0.6, actor: 'horse', do: 'shake', amount: 0.5, dur: 0.4 },
       { at: 0.7, actor: 'mouse', do: 'shake', amount: 0.5, dur: 0.4 },
-      // 叮鈴鈴（二）：大家都跳起來！
+      // 叮鈴鈴（二）：大家都跳起來！天也亮了
+      { at: 1.5, actor: 'moon', do: 'vanish', dur: 0.25 },
       ...rattle(1.5, 1.4, 1.8),
       { at: 1.5, actor: 'clock', do: 'hop', amount: 4, dur: 0.25 },
       { at: 1.8, actor: 'clock', do: 'hop', amount: 4, dur: 0.25 },

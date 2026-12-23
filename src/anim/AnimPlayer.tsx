@@ -55,7 +55,7 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
   const noMoon = useMemo(() => clip.actors.some((a) => /🌙|🌕|🌛|🌜|🌝|🌚|^prop:moon-/u.test(a.emoji)), [clip])
 
   // 白天的佈景演到天黑、月亮出來：背景的太陽跟著變暗淡掉，天上才不會兩顆
-  const moonrise = useMemo(() => noMoon || clip.moves.some((m) => m.do === 'swap' && /🌙|🌕|🌛|🌜|🌝|🌚|^prop:moon-/u.test(m.emoji ?? '')), [clip, noMoon])
+  const moonrise = useMemo(() => noMoon || !!clip.bg.dusk || clip.moves.some((m) => m.do === 'swap' && /🌙|🌕|🌛|🌜|🌝|🌚|^prop:moon-/u.test(m.emoji ?? '')), [clip, noMoon])
 
   // 時鐘：從目前的 t 接著播
   useEffect(() => {

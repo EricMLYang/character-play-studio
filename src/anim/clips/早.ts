@@ -133,7 +133,7 @@ const clip: Clip = {
   char: '早',
   meta: { theme: '公雞一叫太陽就蹦上來', cast: '楊捷睿＋大公雞＋太陽', gags: ['天還暗，楊捷睿還想睡，公雞吸一大口氣「喔喔喔——」一叫，太陽就咻地蹦上來、天一下變亮，他被震得彈起來，一次比一次高（坐起來→彈到半空→飛到畫面頂再摔下來），太陽一落他又倒回去睡；回馬槍是他比公雞早起，湊到打瞌睡的公雞旁邊大喊，換公雞被震飛、羽毛亂飛，太陽照樣蹦上來'] },
   duration: 15,
-  bg: { top: '#BFE3FF', bottom: '#FFF6E0', floor: '#B5D88A', scenery: 'hills' },
+  bg: { top: '#BFE3FF', bottom: '#FFF6E0', floor: '#B5D88A', scenery: 'hills', dusk: true },
   actors: [
     { id: 'sun', emoji: '🌞', x: SUN_DOWN.x, y: SUN_DOWN.y, size: SUN_SIZE, float: true },
     { id: 'rooster', emoji: 'prop:rooster', x: RX, y: RY, size: RS },

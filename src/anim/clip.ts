@@ -211,7 +211,7 @@ export type Clip = {
   meta?: { theme: string; cast: string; gags: string[] }
   duration: number
   /** scenery：背景場景，沒寫就是 hills（小丘＋雲） */
-  bg: { top: string; bottom: string; floor: string; scenery?: Scenery }
+  bg: { top: string; bottom: string; floor: string; scenery?: Scenery; /** 燈光變暗就是天黑（戲裡沒有月亮時才要寫；有月亮會自己變成夜空） */ dusk?: boolean }
   actors: Actor[]
   moves: Move[]
   builds: Build[]
