@@ -92,7 +92,7 @@ export function World({night,t,water,hideSun=false}:{night:boolean;t:number;wate
     {night?seq(43).map(i=><circle key={i} cx={i*183%800} cy={i*101%255} r={2+1.7*sin(i+t*3)} fill="#fffbd4"/>)
       :[65,420,714].map((x,i)=><At key={i} x={x+33*sin(t*.42+i)} y={64+i*33} s={.82}><path d="M-84 0Q-85 -34 -50 -28C-40 -77 32 -74 39 -29Q90 -41 89 0Z" fill="#fff9"/></At>)}
     {[0,1].map(i=><At key={i} x={i*15*sin(t*.45)} y={60*i}><path d="M-50 299Q90 119 254 231T580 217T870 224V450H-50Z" fill={(night?['#6e4b94','#423477']:['#76bcb7','#5dba88'])[i]}/></At>)}
-    <path d="M0 331Q190 287 410 327T800 307V450H0Z" fill={water?night?'#3055a2':'#3cbad5':'#a4df6a'}/>
+    <path d="M0 331Q190 287 410 327T800 307V450H0Z" fill={water?night?'#3055a2':'#3cbad5':night?'#5b9c78':'#a4df6a'}/>
     {water?seq(19).map(i=><path key={i} d={`M${i*117%812-32+sin(t*2+i)*19} ${350+i*43%93}q15 5 54 0`} stroke="#ffffff77" strokeWidth="4" fill="none"/>)
       :seq(17).map(i=><Icon key={i} x={i*143%799} y={384+i*29%64} s={20+i%4*5} r={sin(t+i)*13}>{i%3?'🌱':'🌼'}</Icon>)}
     {sides.map(s=><At key={s} x={400+s*388} y={466} w={s}>
