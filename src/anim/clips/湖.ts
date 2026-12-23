@@ -24,31 +24,21 @@ const BS = 20
 const BX = 14
 const BY = 77 - 0.42 * BS
 
-// ---- 湖：一排一排的藍色粗線疊成一個橢圓的湖面（掛在看不見的錨點上，錨點在 0,0，dx／dy 就是舞台座標） ----
+// ---- 湖：水面與岸是一張圖（prop:lake-oval，畫在花生前面，走進去水才會淹到腿）；
+// 水紋、荷葉、蘆葦、漣漪、水柱是線（掛在看不見的錨點上，錨點在 0,0，dx／dy 就是舞台座標） ----
 
 /** 湖的中心與半徑（橢圓、從側面看過去扁扁的） */
 const CX = 97
 const CY = 81
 const RX = 56
 const RYL = 7.5
-/** 岸（湖外面一圈泥土色的邊） */
-const RIM_X = RX + 3.5
-const RIM_Y = RYL + 1.2
-const ROW = 1.5
-const ROW_W = 1.9
+/** 湖那張圖的大小與位置（圖的左右各留 4%、底部對齊，所以中心比湖面高很多） */
+const LAKE = 2 * (RX + 3.7) / 0.92
+const LAKE_Y = CY + 8.9 - 0.46 * LAKE
 
-const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
-function mix(a: string, b: string, k: number) {
-  const A = hex(a), B = hex(b)
-  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join('')
-}
 const clamp01 = (p: number) => Math.max(0, Math.min(1, p))
 const easeOut = (p: number) => 1 - (1 - p) * (1 - p)
 const ease = (p: number) => p * p * (3 - 2 * p)
-
-/** 遠的（上面）淺、近的（下面）深 */
-const waterColor = (y: number) => mix('#86D3F7', '#2A7FD4', clamp01((y - (CY - RYL)) / (2 * RYL)))
-const RIM = '#B99A62'
 
 /** 某一刻在湖面上的點：在水裡（中心起算的比例 ≤ k） */
 const inside = (p: Vec, k = 0.97) => ((p.x - CX) / RX) ** 2 + ((p.y - CY) / RYL) ** 2 <= k * k
@@ -66,28 +56,10 @@ function lakeScale(t: number) {
   return 1 - ease(clamp01((t - SHRINK) / 0.32))
 }
 
-/** 某一刻整個湖的樣子（一組線段，每段有自己的名字，前後格一樣就合併成一段） */
+/** 某一刻湖面上那些線的樣子（一組線段，每段有自己的名字，前後格一樣就合併成一段） */
 function lakeFrame(t: number, ripples: Ripple[], col: Column): Map<string, Seg> {
   const out = new Map<string, Seg>()
   const s = lakeScale(t)
-  if (s <= 0.02) return out
-  const row = (key: string, y: number, rx: number, ry: number, color: string, layer: number) => {
-    const q = (y - CY) / (ry * s)
-    if (Math.abs(q) >= 1) return
-    const w = rx * s * Math.sqrt(1 - q * q)
-    if (w < 0.6) return
-    out.set(key, { a: { x: CX - w, y }, b: { x: CX + w, y }, color, width: ROW_W, layer })
-  }
-  // 岸：比水大一圈的泥土色
-  for (let i = 0; CY - RIM_Y + 0.8 + i * ROW <= CY + RIM_Y; i++) {
-    const y = CY - RIM_Y + 0.8 + i * ROW
-    row(`k${i}`, y, RIM_X, RIM_Y, RIM, 0)
-  }
-  // 水面：上面淺、下面深
-  for (let i = 0; CY - RYL + 0.75 + i * ROW <= CY + RYL; i++) {
-    const y = CY - RYL + 0.75 + i * ROW
-    row(`w${i}`, y, RX, RYL, waterColor(y), 1)
-  }
   if (s < 0.999) return out
   // 平平靜靜的幾道白色水紋（慢慢地左右漂一點點）
   const drift = Math.sin(Math.floor(t * 4) / 4 * 1.3) * 1.2
@@ -169,7 +141,7 @@ function sheet(at: number, from: Vec, head: Vec): Fx[] {
   return fx
 }
 
-/** 把整支的湖每 0.05 秒取一格，前後格一樣的線段合成一段，變成一串 line 效果（照圖層排：岸、水、水紋、漣漪、水柱） */
+/** 把湖面上的線每 0.05 秒取一格，前後格一樣的線段合成一段，變成一串 line 效果（照圖層排：水紋、漣漪、水柱） */
 function lakeFx(end: number, ripples: Ripple[], col: Column): Fx[] {
   const fx: (Fx & { layer: number })[] = []
   const open = new Map<string, { seg: Seg; at: number }>()
@@ -388,8 +360,12 @@ const clip: Clip = {
     { id: 'stone', emoji: '🟦', x: HAND_UP.x, y: HAND_UP.y, size: 1, hidden: true, float: true },
     { id: 'boulder', emoji: 'prop:rock', x: BX, y: BY, size: BS, pivot: 'center' },
     { id: 'raccoon', emoji: 'hero:raccoon/walk', x: SHORE, y: RY, size: RS, flip: true },
+    { id: 'lake', emoji: 'prop:lake-oval', x: CX, y: LAKE_Y, size: LAKE, float: true },
   ],
   moves: [
+    // 問他之前，湖縮回去
+    { at: SHRINK, actor: 'lake', do: 'scaleTo', amount: 0.05, dur: 0.3, ease: 'in' },
+    { at: SHRINK + 0.3, actor: 'lake', do: 'vanish', dur: 0.02 },
     // 開場：走到湖邊，抬頭指著字框「湖」
     { at: 0, actor: 'raccoon', do: 'enter', from: { x: -14, y: RY }, dur: 0.45 },
     { at: 0.45, actor: 'raccoon', do: 'swap', emoji: 'hero:raccoon/point' },

@@ -294,6 +294,7 @@ export const PROP_BOX: Record<string, readonly [number, number, number, number]>
   'kiss-mark': [0.041, 0.285, 0.959, 0.959],
   'knob': [0.041, 0.105, 0.959, 0.961],
   'ladder': [0.227, 0.041, 0.773, 0.961],
+  'lake-oval': [0.039, 0.816, 0.959, 0.961],
   'lamp': [0.262, 0.041, 0.734, 0.959],
   'lantern': [0.113, 0.041, 0.887, 0.959],
   'leaf-pile': [0.039, 0.48, 0.959, 0.961],
