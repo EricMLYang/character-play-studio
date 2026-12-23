@@ -121,10 +121,14 @@ export function SkyPig(p:Shot){
   if(intro)x+=page==='help'?103*(1-e(3.7,2)):103
   if(page==='gift')y-=24*(a(1.7,.7)+a(3.7,.7))
   if(page==='help')r+=14*sin(t*10)
+  const call=page==='catch'
+  if(call){r+=9*sin(t*9);y-=10*(a(1,.6)+a(4.1,.6))}
   if(leap){x+=27*a(2.15,1.75);y-=12*a(2.15,1.75)}
   if(land&&seat)y+=13*drop
   y-=18*p.pulse
-  const tx=seat?625:635
+  // 接人：雷弓王追著小豬左右跑，停下來回到原位
+  const chase=call?span(.7,5.3,.6)*sin((t-.7)*2.6):0
+  const tx=(seat?625:635)-95*abs(chase)
   const shot:Point|undefined=target?(star?[429,98]:[250,95]):slow?(c==='米'?[287,245]:[250,151]):land&&!seat?[260,351]:undefined
   const approach=page==='rush'?e(0,1.6):1
   const aiming=['aim','idea'].includes(page)
@@ -150,7 +154,7 @@ export function SkyPig(p:Shot){
     {slow&&t<2.9&&<Art name={c==='米'?'🍚':'☂'} x={mix(368,250,e(2.2,.7))} y={mix(226,c==='米'?245:151,e(2.2,.7))} size={87}/>}
     <Art name={'pig/'+pose} x={x} y={y} size={155+(c==='米'?54*span(3,5,.65):0)} r={r} flip/>
     {leap&&c==='蛙'&&<Art name="✨" x={228} y={254-68*e(3,1)} size={49*a(3,1)}/>}
-    {page==='help'&&[1,2.6,4.2].map(at=><Pop key={at} x={x} y={y} k={k(at,.5)}/>)}
+    {(page==='help'||call)&&(call?[1,4.1]:[1,2.6,4.2]).map(at=><Pop key={at} x={x} y={y} k={k(at,.5)}/>)}
     {page==='sail'&&seq(6).map(i=><path key={i} d={`M${(t*340+i*57)%990-180} ${155+26*i}q80 -16 142 0`} fill="none" stroke="#ffffffbd" strokeWidth="6" strokeLinecap="round"/>)}
     {land&&<Pop x={x} y={y} k={k(4.4,.52)}/>}
     {land&&c==='雲'&&t>5&&seq(3).map(i=><circle key={i} cx={320+i*13} cy={267-i*20-7*sin(t*3+i)} r={6+i*3} fill="#c7f6ff" stroke="white" strokeWidth="3"/>)}
@@ -239,6 +243,17 @@ export function TinySpark(p:Shot){
     {(night||flash&&t<1||small&&t>=5.94)&&[186,625].map((x,i)=><At key={x} x={x+(i?0:170*timing(eyeTime).ease(0,3))} y={257+13*sin(eyeTime*6+i)} h={.95-.8*timing(eyeTime).arc(1.8+i,.28)}>
       {[-1,1].map(d=><At key={d} x={21*d} y={0}><ellipse rx="17" ry="23" fill="white"/><circle cx={7*sin(eyeTime*4+i)} r="10" fill={ink}/></At>)}
     </At>)}
+    {/* 摸黑偷吃：左邊那雙眼睛底下一口白牙，咬兩口、掉碎屑（對著 1.4、2.8 秒的吞聲） */}
+    {night&&[1,2.4].map((at,n)=>{
+      const mx=186+170*e(0,3),bite=a(at,.42)+a(at+.42,.42)
+      return <g key={at}>
+        {t>=at&&t<at+.9&&<At x={mx} y={316} h={.18+.82*bite}>
+          <path d="M-34 -17Q0 -27 34 -17Q38 20 0 26Q-38 20 -34 -17Z" fill="#8c2747" stroke="#fff" strokeWidth="4"/>
+          {seq(4).map(i=><g key={i}><rect x={-27+i*14} y={-21} width="12" height="15" rx="4" fill="#fff"/><rect x={-21+i*11} y={9} width="9" height="12" rx="4" fill="#fff"/></g>)}
+        </At>}
+        {seq(5).map(i=>{const q=k(at+.35+.05*i,.8);return q>0&&q<1&&<circle key={i} cx={mx+(i-2)*22*q+(n?8:-6)} cy={322+70*q*q-26*hill(q)} r={6-q*3} fill={i%2?'#fff1d8':'#ff9a67'}/>})}
+      </g>
+    })}
     {flash&&<Pop x={395} y={245} k={k(.8,.86)}/>}
     {end&&c==='頭'&&[-1,1].map(d=><At key={d} x={bx+d*22} y={by-94} r={d*(12+21*abs(sin(t*3.5)))}>
       <ellipse cy="-20" rx="14" ry="33" fill="white" stroke={ink} strokeWidth="4"/>

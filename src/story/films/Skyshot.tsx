@@ -122,7 +122,7 @@ export function Fish({x,y,open=0,sad=false,r=0,s=1}:{x:number;y:number;open?:num
       <ellipse rx="105" ry="74" fill="#4286e7"/>
       <path d="M-97 13Q-36 19 -8 -5Q20 -40 92 -21Q121 4 72 52Q-10 108 -80 47Z" fill="#a9f5f1" stroke="none"/>
       <path d="M-19 -1Q-92 -43 -71 -1T-19 -1Z" fill="#ffb955"/>
-      <path d={`M55 1Q78 ${11+open*80} 104 2Q110 ${-open*30} 55 1`} fill="#6e254b" stroke="#ff8954" strokeWidth="9"/>
+      <path d={sad?'M54 20Q79 -6 104 14Q80 6 54 20':`M55 1Q78 ${11+open*80} 104 2Q110 ${-open*30} 55 1`} fill="#6e254b" stroke="#ff8954" strokeWidth="9"/>
     </g>
     {[17,65].map(x=><At x={x} y={-38} key={x}>
       <ellipse rx="24" ry="30" fill="white" stroke="#263974" strokeWidth="5"/>

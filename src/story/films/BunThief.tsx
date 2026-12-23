@@ -76,7 +76,7 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
         {c==='腳'&&<Icon x={-80} y={94+51*a(1.8,1.1)} s={86*span(1.8,3.3)}>🐾</Icon>}
       </At>}
     {folded<1&&<At x={x} y={y-35*folded} r={360*folded+12*bite-9*jaw} s={(1-folded)*(front ? .88 : .82)}>
-      <Mouse t={t} run={pulse} crawl={0} nibble={bite} contact={wrap}/>
+      <Mouse t={t} run={pulse} crawl={0} nibble={bite} contact={wrap} sad={page==='bite'&&t>2.67&&t<5.4||c==='石'&&t>2.9&&t<6.2}/>
     </At>}
     {wrap>0&&<At x={x} y={y+(c==='葉'?23:-26)} s={wrap}>
       {sides.map(s=><At key={s} x={s*26} y={0} r={s*33}><ellipse rx="56" ry="81" fill={c==='葉'?'#8acd5a':'#52b572'} stroke={ink} strokeWidth="5"/><path d="M0 -65V69M0 0L-32 -42M0 35L29 -8" stroke="#dfff91" strokeWidth="6"/></At>)}
@@ -93,6 +93,7 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
     {c==='石'&&<><Art name="prop:rock" x={424} y={234} size={96*span(2,5.6)}/>{sides.map(s=><Icon key={s} x={x+s*60} y={195-112*abs(sin(4*t+s))} s={53*span(3,5.8)} r={360*t}>🦷</Icon>)}</>}
     {page==='hungry'&&sides.map(s=><Icon key={s} x={407+s*108} y={277} s={60*a(s===1?1.4:2.9,1)}>⚡</Icon>)}
     {(c==='鼻'||page==='blast'||lift>0)&&<Icon x={345} y={206+118*lift} s={130*(c==='鼻'?a(4.55,1.72):page==='blast'?a(1,1.6):lift)}>💨</Icon>}
+    {page==='bite'&&<Icon x={x-8+46*k(2.75,1.5)} y={y-20-118*a(2.75,1.9)+58*k(2.75,1.9)} s={50*span(2.7,4.8)} r={400*k(2.75,1.9)}>🦷</Icon>}
     <Pop x={x} y={y} k={k(page==='bite'?2.67:page==='dough'?2.49:30)}/>
     {pulse>0&&<Icon x={x+85} y={y-134*pulse} s={84*pulse}>{hits%3?'🥟':'🐾'}</Icon>}
   </>

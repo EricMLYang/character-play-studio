@@ -22,6 +22,8 @@ function Bloom({t}:{t:number}){
 export function NoseRun({page,c,t,pulse,hits}:Shot){
   const {ease:e,arc:a,k,span}=timing(t)
   const run=c==='跑', jump=c==='跳', race=run||jump
+  // 親親：花媽媽先彎下來親小花，小花再跳下去親鼻子
+  const mom=page==='kiss'?a(.9,1.5):0, peck=page==='kiss'?a(2.6,1.9):0
   const river=['stop','bait','lost','boat','paddle','kiss'].includes(page)
   const launch=page==='sneeze'?e(1.92,1.37):page==='garden'?0:1
   const rescue=page==='paddle'||page==='kiss'
@@ -52,7 +54,6 @@ export function NoseRun({page,c,t,pulse,hits}:Shot){
   return <>
     <World t={t} night={false} water={river}/>
     {river&&<path d="M0 295Q322 274 301 342L0 390ZM800 302Q586 273 575 344L800 380Z" fill="#8dc659"/>}
-    {page==='garden'&&<At x={462-75*e(.6,2)} y={241} r={14*sin(4*t)}><Bloom t={t}/></At>}
     {page==='wrong'&&<Icon x={593+76*a(3,1.4)} y={315} s={120*a(3,1.4)}>💨</Icon>}
     <At x={x} y={y-34*puff} r={fall*82+5*sin(3*t)-19*fire} w={1+.19*puff}>
       {pig(1.03)}
@@ -61,6 +62,8 @@ export function NoseRun({page,c,t,pulse,hits}:Shot){
         <path d={`M-7 ${88+24*puff}q7 8 14 0`} fill="none" stroke={ink} strokeWidth="5" strokeLinecap="round"/></>}
       {hop>.75&&sides.map(s=><path key={s} transform={`scale(${s} 1)`} d="M44 -83Q110 -66 115 -145Q99 -101 48 -109Z" fill="#fff4ce" stroke={ink} strokeWidth="5"/>)}
     </At>
+    {/* 花畫在豬的前面，湊到鼻子旁邊讓他聞 */}
+    {page==='garden'&&<At x={474-84*e(.6,2)+8*a(3.1,.7)} y={248} r={14*sin(4*t)} s={.92}><path d="M0 20Q12 70 4 104" fill="none" stroke="#307e48" strokeWidth="9" strokeLinecap="round"/><Bloom t={t}/></At>}
     {fall>0&&<Art name="prop:rock" x={x+100} y={326} size={94*fall}/>}
     {launch>0&&<At x={nx} y={ny-22*pulse} r={angle+12*pulse} s={1+.4*launch+.2*pulse}>
       <Snout feet={!back&&!boat&&page!=='sneeze'&&(page!=='feet'||t>1.8)} t={t}/>
@@ -68,9 +71,11 @@ export function NoseRun({page,c,t,pulse,hits}:Shot){
     {c==='辣'&&<Art name="prop:chili" x={560-122*e(1.5,.8)} y={277} size={92*span(1.45,2.26)}/>}
     {fire>0&&seq(6).map(i=><Icon key={i} x={475+i*49} y={262-i*19+12*sin(t*15+i)} s={fire*(68+i*9)} r={67}>🔥</Icon>)}
     {(c==='花'||['lost','boat','paddle','kiss'].includes(page))&&<>
-      <At x={542-84*boat+122*catchUp} y={358-59*boat-61*catchUp+7*sin(t*4)-42*a(2.9,1)*Number(page==='kiss')} s={.88} r={12*sin(4*t)}><Bloom t={t}/></At>
-      {page!=='bait'&&<At x={689-26*a(1.5,.9)*Number(page==='kiss')} y={214} s={1.34}><path d="M0 0V77" stroke="#307e48" strokeWidth="10"/><Bloom t={t}/></At>}
+      <At x={542-84*boat+122*catchUp-14*mom-56*peck} y={358-59*boat-61*catchUp+7*sin(t*4)+56*peck} s={.88} r={12*sin(4*t)}><Bloom t={t}/></At>
+      {page!=='bait'&&<At x={689-36*mom} y={214+10*mom} r={-16*mom} s={1.34}><path d="M0 0V77" stroke="#307e48" strokeWidth="10"/><Bloom t={t}/></At>}
     </>}
+    {mom>0&&<Icon x={612} y={196-34*k(1.2,1.2)} s={64*mom}>❤️</Icon>}
+    {peck>0&&<Icon x={562} y={262-44*k(3.1,1.4)} s={64*a(3.1,1.4)}>❤️</Icon>}
     {c==='接'&&<path d={`M${x+47} 260Q${x+112} 312 ${nx-27} 320`} fill="none" stroke="#ff957e" strokeWidth={22*catchUp} strokeLinecap="round"/>}
     {c==='頭'&&[0,1].map(i=><At key={i} x={nx} y={ny-53-48*i-21*a(3.5+i*1.4,.8)}>{pig((.42-i*.2)*e(3.4+i*1.4,.55))}</At>)}
     {c==='腳'&&<Icon x={523} y={337-141*a(5,1.7)} s={98*span(3.65,6.5)}>🤢</Icon>}

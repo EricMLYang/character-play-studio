@@ -13,7 +13,7 @@ export default storyFilm('noserun',{
   'boat':[[1.3,'boing'],[2.2,'splash'],[3.5,'plop']],
   'paddle:喝':[[2.2,'gulp'],[3,'gulp'],[3.8,'gulp'],[5.2,'hic'],[6.3,'deflate']],
   'paddle:接':[[2.3,'whoosh'],[4.25,'plop'],[5,'cheer']],
-  'kiss':[[1.9,'plop'],[3.25,'plop']],
+  'kiss':[[1.6,'plop'],[3.5,'plop']],
   'home':[[1.5,'boing'],[3.15,'whoosh']],
   'wrong':[[1.2,'bonk'],[3,'toot']],
   'new:耳':[[2.1,'slide'],[3.6,'blip'],[5.2,'bubble']],
