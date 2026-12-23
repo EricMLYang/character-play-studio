@@ -458,15 +458,15 @@ function eggHalf(half: string, cut: number, size: number) {
   return `M${ends.map((p) => p.map((n) => n.toFixed(2)).join(' ')).join('L')}Z`
 }
 
-/** 一個 emoji，置中在 (0,0)。3D 圖的四邊留白比 emoji 字多一點，放大一點才會一樣大。 */
 /** 亮黃色、深色描邊的音符（🎵 一個、🎶 兩個連在一起） */
-function NightNote({ pair, size }: { pair: boolean; size: number }) {
+export function NightNote({ pair, size }: { pair: boolean; size: number }) {
   const d = pair
     ? 'M-2.9,-3.4 L3.6,-4.6 V2.6 a1.75,1.4 0 1 1 -1.2,-1.35 V-1.9 L-1.7,-1.1 V3.6 a1.75,1.4 0 1 1 -1.2,-1.35 Z'
     : 'M-0.2,-4.5 H1 C1.3,-2.6 3.9,-2.2 3,1 C2.7,-0.7 1.8,-1.2 1,-1.3 V3 a1.95,1.55 0 1 1 -1.2,-1.4 Z'
   return <path d={d} transform={`scale(${size / 10})`} fill="#FFE25A" stroke="#3A2A5E" strokeWidth="1.1" strokeLinejoin="round" paintOrder="stroke" />
 }
 
+/** 一個 emoji，置中在 (0,0)。3D 圖的四邊留白比 emoji 字多一點，放大一點才會一樣大。 */
 function Emoji({ char, size, art }: { char: string; size: number; art: Art }) {
   if (char.startsWith(HERO_PREFIX)) {
     return <image href={`/hero/${char.slice(HERO_PREFIX.length)}.png`} x={-size / 2} y={-size / 2} width={size} height={size} />

@@ -2,6 +2,7 @@ import type { ComponentType, ComponentProps } from 'react'
 import { achoo, boing, bonk, bubble, burp, clink, crack, drum, gulp, hic, inflate, laser, magic, plop, poof, slide, snap, splash, toot, whoosh } from '../../lib/sfx'
 import type { Fx } from '../../anim/clip'
 import { flameJet, waterSheet } from '../../anim/shape'
+import { NightNote } from '../../anim/AnimPlayer'
 import { Actor } from './Actor'
 import type { Props } from './Stage'
 import { clamp, tier } from './gesture'
@@ -93,14 +94,15 @@ function Listen(p:Props){
 function Jump(p:Props){
   const {f,result:r,t}=p
   const k=beat(p,0,1.07), up=sin(k*PI), squash=f*.35+.14*sin(PI*beat(p,.94,.3))
-  const h=[0,26,117,174][r]*up
+  const h=[0,26,117,150][r]*up
   return <>
     <ellipse cx="530" cy="344" rx="166" ry={25+18*up} fill="#ff678b" stroke="#fff3ac" strokeWidth="11"/>
     <Prop x={714} y={315-(r===1?101*up:0)} size={50}>🐜</Prop>
     <g transform={`translate(530 ${263-h+squash*88}) rotate(${r===2?k*360:0}) scale(${.84+squash} ${.84-squash})`}>
       <Actor name="frog" t={t} energy={up+f}/>
     </g>
-    <Prop x={530} y={r===3 && k>.49?Math.max(46,179-h):48} size={85} angle={sin(t*6)*14}>⭐</Prop>
+    {/* 接到以後停在頭頂的兩根閃電中間，不蓋到眼睛 */}
+    <Prop x={530} y={r===3 && k>.49?Math.max(22,150-h):48} size={85} angle={sin(t*6)*14}>⭐</Prop>
   </>
 }
 
@@ -264,6 +266,6 @@ function Charge(p:Props){
       </g>}
       {r===3 && [-1,1].map(s=><path key={s} d={`M${67*s} 44h${64*s}v${dance*s*63}`} stroke="#e6fffe" strokeWidth="22" fill="none"/>)}
     </g>
-    {r===3 && [0,1,2].map(i=><Prop key={i} x={437+145*i} y={62+sin(t*8+i)*13} size={63}>🎶</Prop>)}
+    {r===3 && [0,1,2].map(i=><g key={i} transform={`translate(${437+145*i} ${62+sin(t*8+i)*13})`}><NightNote pair size={56}/></g>)}
   </>
 }
