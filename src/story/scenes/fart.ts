@@ -86,7 +86,6 @@ const scenes: Scenes = {
     fx: [
       { at: 1.05, kind: 'pop', actor: 'rex', emoji: '❗', dur: 0.5 },
       ...[1.9, 2.35, 2.8].map((at) => ({ at, kind: 'burst' as const, actor: 'beans', emoji: '🫘', n: 5, dur: 0.5 })),
-      { at: 4.0, kind: 'pop', actor: 'rex', emoji: '😋', dx: -14, dur: 1.2 },
     ],
     cues: [
       { at: 0.25, sfx: 'plop' },
@@ -124,7 +123,6 @@ const scenes: Scenes = {
     fx: [
       { at: 0.3, kind: 'pop', actor: 'rex', emoji: '❓', dur: 0.5 },
       { at: 0.95, kind: 'pop', actor: 'rex', emoji: '❗', dur: 0.6 },
-      { at: 3.15, kind: 'pop', actor: 'rex', emoji: '😣', dx: -14, dur: 1.4 },
       { at: 4.3, kind: 'sweat', actor: 'rex' },
       { at: 4.9, kind: 'pop', actor: 'rex', emoji: '❗', dur: 0.6 },
     ],
@@ -175,7 +173,6 @@ const scenes: Scenes = {
     ],
     fx: [
       { at: 0.4, kind: 'pop', actor: 'flower', emoji: '😊', dur: 1.3 },
-      { at: 5.0, kind: 'pop', actor: 'rex', emoji: '😣', dx: -14, dur: 0.9 },
       { at: 1.4, kind: 'blow', x: butt(X).x, y: butt(X).y, to: { x: 104, y: 60 }, n: 5, dur: 0.6 },
       { at: 1.95, kind: 'pop', actor: 'flower', emoji: '😖', dur: 1.6 },
       { at: 2.1, kind: 'rain', actor: 'flower', emoji: '🍂', n: 6, dur: 1.3 },

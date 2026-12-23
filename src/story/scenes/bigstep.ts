@@ -478,7 +478,6 @@ const scenes: Scenes = {
       { at: 0.3, kind: 'sweat', actor: 'bf', dur: 0.6 },
       ...[1.35, 1.47, 1.59].map((at, i): Fx => ({ at, kind: 'burst', ...mudPos(i), emoji: '🟤', n: 4, scale: 0.5, dur: 0.4 })),
       ...stinky(2.0, 3.6),
-      { at: 2.7, kind: 'pop', actor: 'bf', emoji: '😮‍💨', dx: -10, dur: 1.2 },
       { at: 4.6, kind: 'sweat', actor: 'bf', dur: 0.8 },
     ],
     camera: [
@@ -648,14 +647,12 @@ const scenes: Scenes = {
       ],
       fx: [
         { at: 0.12, kind: 'burst', x: TX, y: 64, emoji: '💦', n: 7, dur: 0.6 },
-        { at: 0.6, kind: 'pop', actor: 'bf', emoji: '😊', dx: -10, dur: 0.5 },
         // 熱氣一陣比一陣大
         ...STEAM.map((at, i): Fx => ({ at, kind: 'pop', x: TX + (i % 2 ? 8 : -8), y: 58, emoji: '♨️', scale: 0.9 + i * 0.25, dur: 0.5 })),
         ...STEAM.map((at, i): Fx => ({ at: at + 0.1, kind: 'puff', x: TX + (i % 2 ? -6 : 6), y: 62, scale: 1 + i * 0.3, dur: 0.5 })),
         { at: 0.7, kind: 'pop', x: CX, y: 54, emoji: '♨️', scale: 0.8, dur: 0.6 },
         { at: 1.4, kind: 'pop', actor: 'bf', emoji: '❗', dur: 0.4 },
         { at: 1.6, kind: 'burst', x: TX, y: 64, emoji: '🫧', n: 6, dur: 0.5 },
-        { at: 1.7, kind: 'pop', actor: 'bf', emoji: '🥵', dx: -12, scale: 1.3, dur: 0.4 },
         { at: 2.1, kind: 'burst', x: TX, y: 62, emoji: '💦', n: 8, dur: 0.6 },
         // 天上叮一下
         { at: 2.45, kind: 'pop', x: BX, y: 14, emoji: '🌟', scale: 1.8, dur: 0.55 },
@@ -768,7 +765,6 @@ const scenes: Scenes = {
         { at: 4.15, kind: 'burst', x: DX, y: 66, emoji: '🟤', n: 10, dur: 0.7 },
         { at: 4.15, kind: 'puff', x: DX, y: 72, dur: 0.5 },
         { at: 4.9, kind: 'puff', x: BX - 10, y: 75, dur: 0.5 },
-        { at: 5.3, kind: 'pop', actor: 'bf', emoji: '😮‍💨', dx: -10, dur: 0.9 },
       ],
       camera: [
         { at: 4.15, dur: 0.3, do: 'punch', amount: 0.07, to: { x: BX, y: 58 } },

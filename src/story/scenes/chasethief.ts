@@ -456,7 +456,6 @@ const scenes: Scenes = {
     const LAUGH = 2.7
     b.m(cs(LAUGH, 'snicker'), { at: LAUGH, actor: 'cat', do: 'hop', amount: 3, dur: 0.25 })
     for (let at = r2(LAUGH + 0.3); at < LAUGH + 0.9; at = r2(at + 0.15)) b.m({ at, actor: 'cat', do: 'shake', amount: 0.7, dur: 0.14 })
-    b.f({ at: r2(LAUGH + 0.1), kind: 'pop', actor: 'cat', emoji: '😆', dur: 0.6, dx: -4, dy: -4 })
     b.m(ds(r2(LAUGH + 0.2), 'angry'))
     // 龜嚇得縮進殼裡，他滾下來趴著
     const HIDE = 3.4
@@ -547,7 +546,6 @@ const scenes: Scenes = {
     // 小偷一直在偷笑
     b.m({ at: 1.3, actor: 'cat', do: 'hop', amount: 2, dur: 0.25 })
     b.m({ at: r2(DROP + 0.2), actor: 'cat', do: 'hop', amount: 4, dur: 0.3 })
-    b.f({ at: r2(DROP + 0.25), kind: 'pop', actor: 'cat', emoji: '😆', dur: 0.6, dx: -4, dy: -4 })
     for (let at = r2(DROP + 0.5); at < DROP + 1.0; at = r2(at + 0.12)) b.m({ at, actor: 'cat', do: 'shake', amount: 0.7, dur: 0.11 })
     // 爬起來喘
     const UP = r2(ACHOO + 0.65)
@@ -639,7 +637,6 @@ const scenes: Scenes = {
     b.m(cs(COLD, 'scared'), { at: COLD, actor: 'ice', do: 'moveTo', to: { x: r1(KX - 22), y: ICE_Y }, dur: 0.2, ease: 'in' })
     b.m({ at: COLD, actor: 'cat', do: 'tint', filter: 'saturate(0.6) brightness(1.15)' })
     for (let at = COLD; at < 2.2; at = r2(at + 0.1)) b.m({ at, actor: 'cat', do: 'shake', amount: 1, dur: 0.09 })
-    b.f({ at: r2(COLD + 0.05), kind: 'pop', actor: 'cat', emoji: '🥶', dur: 0.5, dx: -4, dy: 9 })
     // 冰塊一下罩住他
     const FREEZE = 2.2
     b.m({ at: FREEZE, actor: 'ice', do: 'moveTo', to: { x: KX, y: ICE_Y }, dur: 0.15, arc: 6 },
@@ -684,7 +681,7 @@ const scenes: Scenes = {
     // ……一起大笑
     const LAUGH = r2(LOOK + 0.45)
     b.m(ds(LAUGH, 'laugh'), cs(LAUGH, 'laugh'), { at: LAUGH, actor: 'dog', do: 'hop', amount: 3, dur: 0.25 }, { at: LAUGH, actor: 'cat', do: 'hop', amount: 3, dur: 0.25 })
-    b.f({ at: r2(LAUGH + 0.05), kind: 'pop', actor: 'dog', emoji: '😆', dur: 0.6, dx: 6, dy: 4 }, { at: r2(LAUGH + 0.05), kind: 'pop', actor: 'cat', emoji: '😆', dur: 0.6, dx: -4, dy: -4 })
+    b.f({ at: r2(LAUGH + 0.05), kind: 'pop', actor: 'cat', emoji: '😆', dur: 0.6, dx: -4, dy: -4 })
     b.s(LAUGH, 'cheer')
     for (let at = r2(LAUGH + 0.3); at < LAUGH + 0.8; at = r2(at + 0.15)) {
       b.m({ at, actor: 'dog', do: 'shake', amount: 0.6, dur: 0.14 }, { at, actor: 'cat', do: 'shake', amount: 0.6, dur: 0.14 })
@@ -791,7 +788,7 @@ const scenes: Scenes = {
     b.m({ at: LOOK, actor: 'dog', do: 'tilt', amount: 6, dur: 0.3 }, { at: LOOK, actor: 'cat', do: 'tilt', amount: -6, dur: 0.3 })
     const LAUGH = r2(LOOK + 0.35)
     b.m(ds(LAUGH, 'laugh'), cs(LAUGH, 'laugh'), { at: LAUGH, actor: 'dog', do: 'hop', amount: 3, dur: 0.25 }, { at: LAUGH, actor: 'cat', do: 'hop', amount: 3, dur: 0.25 })
-    b.f({ at: r2(LAUGH + 0.05), kind: 'pop', actor: 'dog', emoji: '😆', dur: 0.6, dx: 6, dy: 4 }, { at: r2(LAUGH + 0.05), kind: 'pop', actor: 'cat', emoji: '😆', dur: 0.6, dx: -4, dy: -4 })
+    b.f({ at: r2(LAUGH + 0.05), kind: 'pop', actor: 'cat', emoji: '😆', dur: 0.6, dx: -4, dy: -4 })
     b.s(LAUGH, 'cheer')
     for (let at = r2(LAUGH + 0.3); at < LAUGH + 0.8; at = r2(at + 0.15)) {
       b.m({ at, actor: 'dog', do: 'shake', amount: 0.6, dur: 0.14 }, { at, actor: 'cat', do: 'shake', amount: 0.6, dur: 0.14 })
@@ -865,7 +862,6 @@ const scenes: Scenes = {
     b.m({ at: PAT, actor: 'belly', do: 'squash', amount: 0.1, dur: 0.25 }, { at: PAT, actor: 'chest', do: 'hop', amount: 1.5, dur: 0.25 })
     b.s(PAT, 'boing')
     b.m(ds(3.1, 'point'), { at: 3.1, actor: 'dog', do: 'hop', amount: 2.5, dur: 0.22 })
-    b.f({ at: 3.15, kind: 'pop', actor: 'dog', emoji: '😮', dur: 0.5, dx: 7, dy: 8 })
     // 打一個大嗝……
     const HIC = 3.85
     for (const id of ['cat', 'chest', 'belly']) b.m({ at: HIC, actor: id, do: 'hop', amount: 4, dur: 0.25 })
@@ -914,7 +910,6 @@ const scenes: Scenes = {
       const at = r2(RUB + i * 0.28)
       b.m({ at, actor: 'chest', do: 'tilt', amount: i % 2 ? 5 : -5, dur: 0.26 }, { at, actor: 'belly', do: 'squash', amount: 0.06, dur: 0.26 })
     }
-    b.f({ at: r2(RUB + 0.1), kind: 'pop', actor: 'cat', emoji: '😋', dur: 0.8, dx: -6, dy: 2 })
     b.s(RUB, 'boing')
     b.say(0.4, '是飯！好多飯！小偷的肚子好大！')
     return scene({ duration: r2(RUB + 1.1), bg: BG, actors: W2(), ...b.out(), camera: [start(WC), ...b.out().camera] })

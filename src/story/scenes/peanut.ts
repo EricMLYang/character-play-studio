@@ -262,7 +262,6 @@ const scenes: Scenes = {
     fx: [
       { at: 0.25, kind: 'bubble', actor: 'rac', emoji: '🥜', scale: 1.6, dur: 1.4 },
       { at: 1.95, kind: 'blow', actor: 'rac', dx: -10, dy: 8, to: { x: RX - 34, y: 66 }, dur: 0.8 },
-      { at: 2.0, kind: 'pop', actor: 'rac', emoji: '😮‍💨', dx: -12, dy: 8, dur: 1.0 },
       { at: 3.3, kind: 'puff', x: RX - 8, y: 73, dur: 0.5 },
       { at: 3.35, kind: 'puff', x: RX + 8, y: 73, dur: 0.5 },
       { at: 3.6, kind: 'pop', ...FLAT_HEAD, emoji: '😑', dur: 1.4 },

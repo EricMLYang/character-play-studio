@@ -427,7 +427,6 @@ const scenes: Scenes = {
       { at: 2.95, kind: 'burst', actor: 'horse', emoji: '😂', n: 5, dur: 0.7 },
       { at: 3.5, kind: 'pop', actor: 'horse', emoji: '💡', dur: 1.0 },
       { at: 3.85, kind: 'pop', actor: 'beast', emoji: '❓', dx: -8, dur: 0.8 },
-      { at: 5.0, kind: 'pop', actor: 'boy', emoji: '😤', dur: 0.9 },
     ],
     camera: frame(6.4, 0.3),
     cues: [
@@ -662,7 +661,6 @@ const scenes: Scenes = {
       { at: 0.35, kind: 'pop', actor: 'beast', emoji: '❗', dx: -8, dur: 0.6 },
       { at: 0.4, kind: 'sweat', actor: 'dino', dur: 0.6 },
       { at: 0.85, kind: 'burst', actor: 'beast', emoji: '💧', n: 5, dur: 0.6 },
-      { at: 2.0, kind: 'pop', actor: 'horse', emoji: '😂', dur: 1.0 },
       { at: 4.2, kind: 'burst', actor: 'door', emoji: '🎉', n: 8, dur: 1.0 },
       { at: 4.25, kind: 'burst', actor: 'door', emoji: '✨', n: 6, dy: 10, dur: 0.9 },
       { at: 5.0, kind: 'burst', x: 116, y: 42, emoji: '⭐', n: 8, dur: 1.0 },

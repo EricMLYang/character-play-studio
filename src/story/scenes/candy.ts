@@ -283,7 +283,6 @@ const scenes: Scenes = {
     fx: [
       { at: 0.55, kind: 'pop', actor: 'jerry', emoji: '❓', dur: 0.5 },
       { at: 1.25, kind: 'blow', actor: 'lion', to: { x: 62, y: 58 }, dx: -14, dy: 10, n: 5, dur: 0.9 },
-      { at: 1.4, kind: 'pop', actor: 'jerry', emoji: '😱', dx: -10, dur: 0.8 },
       { at: 2.15, kind: 'puff', actor: 'jerry', dur: 0.4 },
       { at: 2.7, kind: 'pop', actor: 'lion', emoji: '😤', dx: -6, dur: 0.8 },
       { at: 5.0, kind: 'sweat', actor: 'jerry' },

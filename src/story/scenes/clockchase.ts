@@ -614,7 +614,6 @@ const scenes: Scenes = {
     ],
     fx: [
       { at: 0.4, kind: 'sweat', actor: 'mouse', dur: 0.9 },
-      { at: 1.0, kind: 'pop', actor: 'horse', emoji: '😊', dur: 0.8 },
       { at: 3.1, kind: 'burst', actor: 'clock', emoji: '✨', n: 6, dur: 0.6 },
       { at: 4.2, kind: 'zzz', actor: 'train', dur: 2.8 },
       { at: 4.4, kind: 'zzz', actor: 'horse', dur: 2.6 },
@@ -686,7 +685,6 @@ const scenes: Scenes = {
       ...ringing(3.7, 2),
       ...ringing(4.2, 2),
       { at: 3.3, kind: 'sweat', actor: 'mouse', dur: 0.8 },
-      { at: 5.0, kind: 'pop', actor: 'mouse', emoji: '😆', dur: 1.0 },
     ],
     lights: [{ at: -0.05, dur: 0.01, level: 0.45 }, { at: 1.5, dur: 0.2, level: 0 }],
     camera: [...frame(6.4, 0.3), { at: 1.5, dur: 0.5, do: 'shake', amount: 1.4 }, { at: 2.45, dur: 0.3, do: 'shake', amount: 0.8 }],

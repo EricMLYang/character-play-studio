@@ -625,7 +625,6 @@ const scenes: Scenes = {
       { at: 2.65, kind: 'burst', actor: 'yang', emoji: '🎉', n: 5, dy: -4, dur: 0.6 },
       { at: 3.6, kind: 'puff', actor: 'dad', dur: 0.4 },
       { at: 3.65, kind: 'burst', actor: 'bowl', emoji: '✨', n: 6, dur: 0.6 },
-      { at: 4.0, kind: 'pop', actor: 'dad', emoji: '😤', dx: 8, dur: 0.8 },
     ],
     camera: [START, release(0.3), holdWide(1.9, 0.4), release(4.0, 0.5), holdWide(5.3, 0.5)],
     cues: [
@@ -1017,8 +1016,6 @@ const scenes: Scenes = {
     fx: [
       { at: 1.65, kind: 'burst', x: 76, y: 32, emoji: '💗', n: 8, dur: 1.0 },
       { at: 2.15, kind: 'burst', x: 76, y: 30, emoji: '💕', n: 10, scale: 1.3, dur: 1.1 },
-      { at: 2.7, kind: 'pop', actor: 'mom', emoji: '🥰', dx: -12, dur: 0.6 },
-      { at: 3.5, kind: 'pop', actor: 'yang', emoji: '🤫', dx: -9, dur: 1.2 },
       ...[3.4, 4.3, 5.2, 6.1].map((at): Fx => ({ at, kind: 'zzz', actor: 'mom', emoji: '💤', dx: -10, dur: 1.2 })),
       { at: 5.0, kind: 'burst', x: 104, y: 30, emoji: '💗', n: 5, dur: 1.0 },
       { at: 6.5, kind: 'burst', x: 104, y: 30, emoji: '💕', n: 5, dur: 0.9 },

@@ -922,12 +922,10 @@ const scenes: Scenes = {
           { at: 1.0, kind: 'burst', actor: 'bun', emoji: '💕', n: 7, dy: -4, dur: 0.9 },
           { at: 1.0, kind: 'puff', actor: 'bun', scale: 1.3, dur: 0.4 },
           ...[2.1, 2.5, 2.9].map((t): Fx => ({ at: t, kind: 'burst', actor: 'veg', emoji: '🍃', n: 4, dy: 4, scale: 0.7, dur: 0.4 })),
-          { at: 1.7, kind: 'pop', actor: 'pig', emoji: '🤫', dur: 1.0 },
           { at: 3.5, kind: 'burst', actor: 'bun', emoji: '💥', n: 1, dy: -6, dur: 0.3 },
           { at: 4.2, kind: 'burst', actor: 'bun', emoji: '💧', n: 5, dy: 6, dur: 0.6 },
           { at: 4.7, kind: 'bubble', actor: 'bun', emoji: '🥬', dx: -20, dy: 20, dur: 0.9 },
           { at: 5.05, kind: 'burst', x: 84, y: 60, emoji: '⭐', n: 5, dur: 0.7 },
-          { at: 5.65, kind: 'pop', actor: 'pig', emoji: '😤', dx: 16, dy: 10, dur: 0.8 },
         ],
         camera: [START, release(0.5), holdWide(5.8, 0.6)],
         cues: [
@@ -1113,8 +1111,6 @@ const scenes: Scenes = {
           { at: 7.45, actor: 'bun', do: 'tilt', amount: -8, dur: 0.3 },
         ],
         fx: [
-          { at: 0.3, kind: 'pop', actor: 'pig', emoji: '🤤', dur: 0.6 },
-          { at: 1.05, kind: 'pop', actor: 'pig', emoji: '🤫', dur: 1.0 },
           { at: 1.6, kind: 'sweat', actor: 'pig' },
           { at: 3.1, kind: 'burst', actor: 'gift', emoji: '✨', n: 4, scale: 0.6, dur: 0.4 },
           { at: 4.15, kind: 'pop', actor: 'bun', emoji: '❗', dur: 0.5 },

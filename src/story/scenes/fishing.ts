@@ -389,7 +389,6 @@ const scenes: Scenes = {
       { at: 0.5, kind: 'pop', x: DX - 12, y: 40, emoji: '❗', dur: 0.5 },
       ...[1.35, 2.25, 3.15].map((at): Fx => ({ at, kind: 'burst', x: DX + 16, y: 58, emoji: '🔥', n: 4, scale: 0.8, dur: 0.45 })),
       { at: 1.5, kind: 'sweat', x: DX - 10, y: 44, dur: 1.6 },
-      { at: 2.0, kind: 'pop', actor: 'boy', emoji: '😆', dur: 1.2 },
       { at: 4.45, kind: 'burst', x: SKY_STAR.x, y: SKY_STAR.y + 2, emoji: '✨', n: 8, dur: 0.8 },
       { at: 5.0, kind: 'burst', x: SKY_STAR.x, y: SKY_STAR.y + 2, emoji: '✨', n: 5, scale: 0.7, dur: 0.6 },
     ],

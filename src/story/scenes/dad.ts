@@ -546,7 +546,6 @@ const scenes: Scenes = {
       { at: 3.55, kind: 'burst', x: BITE.x, y: BITE.y - 2, n: 1, scale: 0.8, dur: 0.3 },
       ...[3.9, 4.25, 4.6].map((t, i): Fx => ({ at: t, kind: 'burst', x: BITE.x, y: BITE.y, emoji: '🟤', n: 4 + i, scale: 0.7, dur: 0.4 })),
       { at: 4.95, kind: 'burst', actor: 'dad', emoji: '⭐', n: 7, dy: -6, dur: 0.8 },
-      { at: 5.0, kind: 'pop', actor: 'dad', emoji: '😋', dx: 4, dur: 1.0 },
       { at: 5.6, kind: 'swoosh', actor: 'dad', dx: -6, dy: 26, target: 'meat', n: 8, dur: 0.3 },
     ],
     cues: [
@@ -597,7 +596,6 @@ const scenes: Scenes = {
       { at: 0.3, kind: 'blow', actor: 'dad', dx: -6, dy: 8, target: 'yang', n: 4, dur: 0.7 },
       { at: 1.05, kind: 'burst', actor: 'yang', emoji: '🎉', n: 6, dy: -6, dur: 0.8 },
       { at: 2.8, kind: 'burst', actor: 'yang', emoji: '💗', n: 7, dy: -6, dur: 0.9 },
-      { at: 3.3, kind: 'pop', actor: 'dad', emoji: '😆', dx: 6, dy: 8, dur: 1.0 },
     ],
     cues: [
       { at: 0.3, sfx: 'whoosh' },

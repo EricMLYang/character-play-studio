@@ -759,7 +759,6 @@ const scenes: Scenes = {
     fx: [
       { at: 0.6, kind: 'puff', x: TX, y: 77, dur: 0.4 },
       { at: 0.7, kind: 'sweat', actor: 'th', dur: 1.2 },
-      { at: 1.2, kind: 'pop', actor: 'th', emoji: '😮‍💨', dy: 4, dur: 0.8 },
       { at: 1.7, kind: 'burst', x: F1X, y: 62, emoji: '💧', n: 3, scale: 0.5, dur: 0.5 },
       { at: 1.8, kind: 'pop', x: F1X + 4, y: 56, emoji: '😭', scale: 0.8, dur: 0.8 },
       { at: 2.6, kind: 'dizzy', x: F2X, y: 64, dur: 0.8 },

@@ -296,7 +296,6 @@ const scenes: Scenes = {
       fx: [
         { at: 0.1, kind: 'burst', x: 120, y: 24, emoji: '✨', n: 4, scale: 0.7, dur: 0.5 },
         { at: 0.9, kind: 'burst', x: AT.x - 8, y: AT.y, emoji: '☁️', n: 4, scale: 0.6, dur: 0.5 },
-        { at: 1.7, kind: 'pop', actor: 'peg', emoji: '😋', dx: 16, dy: 10, dur: 0.6 },
         // 肚子裡的大閃電
         ...BOOM.flatMap((at, i): Fx[] => [
           { at, kind: 'burst', ...B0, emoji: '⚡', n: 1, scale: 2.4 - i * 0.2, dur: 0.3 },

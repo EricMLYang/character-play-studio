@@ -324,7 +324,6 @@ const scenes: Scenes = {
     const SNICKER = r2(DROP + 0.45)
     b.m({ at: SNICKER, actor: 'cat', do: 'flip' }, cs(SNICKER, 'giggle'), cm(SNICKER, 0.25, TX), hop(SNICKER, 'cat', 3, 0.22))
     for (let at = r2(SNICKER + 0.3); at < 3.15; at = r2(at + 0.15)) b.m(shake(at, 'cat', 0.6, 0.14))
-    b.f({ at: r2(SNICKER + 0.1), kind: 'pop', actor: 'cat', emoji: '😆', dur: 0.6, dx: -4, dy: -4 })
     // 警犬氣得跺腳、吹哨子
     const MAD = 2.25
     b.m(ds(MAD, 'stomp'), hop(MAD, 'dog', 4, 0.22), hop(r2(MAD + 0.3), 'dog', 4, 0.22))
@@ -864,7 +863,7 @@ const scenes: Scenes = {
     const PROUD = r2(CATCH + 0.35)
     for (const [i, at] of [PROUD, r2(PROUD + 0.35), r2(PROUD + 0.7), r2(PROUD + 1.05)].entries()) b.m(hop(at, 'dog', 3, 0.25), hop(at, 'catF', i % 2 ? 5 : 3, 0.25))
     for (let at = CATCH; at < PROUD + 1.35; at = r2(at + 0.12)) b.m(shake(at, 'catF', 0.8, 0.11))
-    b.f({ at: r2(CATCH + 0.1), kind: 'sweat', actor: 'catF', dur: 0.8 }, { at: r2(PROUD + 0.05), kind: 'pop', actor: 'dog', emoji: '😆', dur: 0.6, dx: 12, dy: 14 })
+    b.f({ at: r2(CATCH + 0.1), kind: 'sweat', actor: 'catF', dur: 0.8 })
     b.s(PROUD, 'cheer')
     // 毛毛蟲從蓋子底下探出頭揮揮手：小偷抖得更兇，縮進警犬懷裡
     const BYE = r2(PROUD + 0.4)
@@ -874,7 +873,6 @@ const scenes: Scenes = {
     b.m(tilt(r2(BYE + 0.25), 'bugIn', 10, 0.25), tilt(r2(BYE + 0.5), 'bugIn', -10, 0.25))
     b.s(BYE, 'blip')
     b.m(sq(r2(BYE + 0.2), 'catF', 0.15, 0.25))
-    b.f({ at: r2(BYE + 0.2), kind: 'pop', actor: 'catF', emoji: '😱', dur: 0.5, dx: 4, dy: 2 })
     const HIDE = r2(BYE + 0.8)
     b.m({ at: HIDE, actor: 'bugIn', do: 'moveTo', to: { x: r1(CANX - 4), y: r1(RIM + 4) }, dur: 0.15, ease: 'in' }, { at: HIDE, actor: 'lid', do: 'moveTo', to: lidAt(0), dur: 0.15, ease: 'in' },
       { at: r2(HIDE + 0.16), actor: 'bugIn', do: 'vanish', dur: 0.01 })
