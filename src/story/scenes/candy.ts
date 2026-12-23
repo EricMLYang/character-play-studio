@@ -1,5 +1,5 @@
 import { scene } from '../scene'
-import { castScale, type Move } from '../../anim/clip'
+import { castScale, type Move, type Actor } from '../../anim/clip'
 import type { Scenes } from './index'
 
 // 誰在門後：萬聖節晚上，小骷髏提著南瓜桶肚子好餓，走到一扇大門前「叩叩叩」。
@@ -68,6 +68,8 @@ const HOME_X = 52
 /** 小車：停在畫面中間偏右；坐在車頂比站在地上高 roof */
 const CAR = { x: 104, y: 58.5, size: 44, roof: 14 }
 /** 小車載著的：車頂前面是他、後面是南瓜桶與糖 */
+/** 馬跑太快，掉在地上的糖 */
+const LEFT = [{ emoji: '🍬', x: 48 }, { emoji: '🍭', x: 76 }, { emoji: '🍬', x: 100 }, { emoji: '🍭', x: 124 }]
 const CAR_RIDERS: [string, number, number][] = [['car', 0, CAR.y], ['jerry', -8, G - CAR.roof], ['pump', 9, PUMP.y - CAR.roof], ...LOOT.map((c): [string, number, number] => [c.id, 9 + c.dx, PUMP.y - CAR.roof + c.dy])]
 /** 馬：停下來的位置；騎在馬背上比站在地上高 back */
 const HORSE = { x: 104, y: 60.2, size: 40, back: 24 }
@@ -415,6 +417,7 @@ const scenes: Scenes = {
       { id: 'jerry', emoji: `${J}tired`, x: HOME_X, y: G, size: 24, flip: true },
       { id: 'pump', emoji: '🎃', x: BAG_X, y: PUMP.y, size: PUMP.size * BIG },
       ...loot(BAG_X),
+      { id: 'left', emoji: '🍭', x: 92, y: 72, size: 13, hidden: true },
     ],
     moves: [
       { at: 0.15, actor: 'car', do: 'enter', from: { x: 200, y: CAR.y }, dur: 0.75, ease: 'back' },
@@ -435,6 +438,10 @@ const scenes: Scenes = {
       { at: 2.75, actor: 'car', do: 'swap', emoji: 'hero:car/fast' },
       ...[['car', CAR.y], ['jerry', 0], ['pump', 0]].map(([actor]): Move => ({ at: 2.8, actor: actor as string, do: 'shake', amount: 0.7, dur: 0.4 })),
       ...CAR_RIDERS.map(([actor, dx, y]): Move => ({ at: 3.2, actor, do: 'moveTo', to: { x: -80 + dx, y }, dur: 1.2, anticipate: 4, ease: 'in' })),
+      // 開太快，掉了一根棒棒糖在路上（最後一格才不會是空的）
+      { at: 3.55, actor: 'left', do: 'enter', from: { x: 62, y: 46 }, arc: 16, dur: 0.45 },
+      { at: 4.0, actor: 'left', do: 'hop', amount: 5, dur: 0.3 },
+      { at: 4.0, actor: 'left', do: 'tilt', amount: 24, dur: 0.5 },
     ],
     fx: [
       { at: 0.9, kind: 'puff', actor: 'car', dur: 0.5 },
@@ -463,6 +470,7 @@ const scenes: Scenes = {
       { id: 'jerry', emoji: `${J}tired`, x: HOME_X, y: G, size: 24, flip: true },
       { id: 'pump', emoji: '🎃', x: BAG_X, y: PUMP.y, size: PUMP.size * BIG },
       ...loot(BAG_X),
+      ...LEFT.map(({ emoji, x }, i): Actor => ({ id: `left${i}`, emoji, x, y: 72, size: 12, hidden: true })),
     ],
     moves: [
       { at: 0.15, actor: 'horse', do: 'enter', from: { x: 200, y: HORSE.y }, dur: 0.75, ease: 'out' },
@@ -479,6 +487,11 @@ const scenes: Scenes = {
       ...gallop(3.15, 1.5, 192, -60, 'linear', true),
       ...LOOT.map((c, i): Move => ({ at: 2.6 + i * 0.25, actor: c.id, do: 'vanish', dur: 0.15 })),
       { at: 3.25, actor: 'pump', do: 'scaleTo', amount: 0.5, dur: 1.2 },
+      // 糖一顆一顆掉到地上，馬跑掉了，糖還在
+      ...LEFT.flatMap(({ x }, i): Move[] => [
+        { at: 3.5 + i * 0.2, actor: `left${i}`, do: 'enter', from: { x: x + 8, y: -10 }, dur: 0.4, ease: 'in' },
+        { at: 3.9 + i * 0.2, actor: `left${i}`, do: 'hop', amount: 5 - i * 0.6, dur: 0.28 },
+      ]),
     ],
     fx: [
       { at: 1.0, kind: 'pop', actor: 'jerry', emoji: '❗', dur: 0.6 },

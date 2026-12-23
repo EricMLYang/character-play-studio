@@ -1,6 +1,9 @@
 import {Actor} from '../../play/gag/Actor'
+import {waterSheet} from '../../anim/shape'
 import {At,Icon,Pop,World,Zzz,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
 import {toot} from '../../lib/sfx'
+
+const pourOnHead=waterSheet(.1,99,[{w:6,pts:Array.from({length:14},(_,i)=>({x:60.6+.5*Math.sin(i*.9),y:-4+i*2.85}))}])
 
 function Shell({split,t,ice}:{split:number;t:number;ice:number}){
   return <g stroke={ink} strokeWidth="5">
@@ -72,7 +75,9 @@ export function EggSong({page,c,t,pulse,hits}:Shot){
     </At>
     {noise>0&&<Icon x={468} y={257} s={151*noise}>💨</Icon>}
     {c==='雨'&&seq(40).map(i=><ellipse key={'r'+i} cx={(i*187)%800} cy={(t*260+i*61)%450} rx="3" ry="10" fill="#88faff" opacity=".55"/>)}
-    {c==='雨'&&seq(22).map(i=><ellipse key={i} cx={306+14*sin(i)} cy={((t*260+i*69)%262)} rx="5" ry="12" fill="#88faff"/>)}
+    {/* 一道水剛好淋在頭上：上細下寬，落點濺開 */}
+    {c==='雨'&&<g transform="scale(5)">{pourOnHead.draw!(t,()=>({x:0,y:0})).map((p,i)=><path key={i} d={p.d} fill={p.fill??'none'} stroke={p.stroke} strokeWidth={p.sw} strokeLinecap="round" opacity={p.o}/>)}</g>}
+    {c==='雨'&&t>.3&&seq(7).map(i=>{const u=(t*1.6+i*.31)%1,s=i%2?1:-1;return <ellipse key={'s'+i} cx={300+s*(12+(30+i*6)*u)} cy={168-70*u*(1-u)*2+34*u*u} rx="6" ry="8" fill="#8FD6FF" stroke="#3E97DD" strokeWidth="2" opacity={1-u}/>})}
     {c==='雪'&&seq(61).map(i=><circle key={i} cx={i*187%800+sin(t+i)*12} cy={(t*139+i*37)%450} r="6" fill="#fff"/>)}
     {c==='星'&&seq(3).map(i=>{const f=k(2.28+i*1.1,1.12);return <Icon key={i} x={546-f*233} y={111+f*163-75*sin(3.14*f)} r={360*f} s={66*(1-f)}>⭐</Icon>})}
     {/* 飛進去的星星留在爸爸嘴裡，閉著眼一起睡 */}

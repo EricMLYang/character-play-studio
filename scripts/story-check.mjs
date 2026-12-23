@@ -132,6 +132,8 @@ export async function sceneProblems(story, scenes) {
       else if (here && there && (Math.abs(s.x - e.x) > 3 || Math.abs(s.y - e.y) > 3)) warnings.push(`${story.id}：${a} → ${b}，「${id}」從 (${e.x.toFixed(0)}, ${e.y.toFixed(0)}) 跳到 (${s.x.toFixed(0)}, ${s.y.toFixed(0)})`)
       else if (here && there && Math.abs(s.size * s.s - e.size * e.s) > 3) warnings.push(`${story.id}：${a} → ${b}，「${id}」大小從 ${(e.size * e.s).toFixed(0)} 變成 ${(s.size * s.s).toFixed(0)}`)
     }
+    // 換了佈景（從路上回到房間）：留在原地的東西不跟過來是對的，不算憑空消失
+    if (ca.bg?.scenery !== cb.bg?.scenery) continue
     for (const [id, e] of end) {
       if (!(e.visible && e.o > 0.3) || e.x < -5 || e.x > 165 || e.y < -10 || e.y > 95) continue
       const s = start.get(id)
