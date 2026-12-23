@@ -1,6 +1,7 @@
 import { scene } from '../scene'
 import { castScale } from '../../anim/clip'
 import type { Actor, Camera, Cue, Fx, Move, Vec } from '../../anim/clip'
+import { waterJet } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 生日陀螺大戰：楊捷睿生日（爸爸送他的生日禮物，要比平常的書精緻、好笑）。
@@ -163,6 +164,9 @@ const SPIN_YANG = 50
 const DAD_HAND = { x: DAD1 - 5, y: 51 }
 /** 爸爸的臉（不 flip，水噴過去的地方） */
 const DAD_FACE = { x: DAD1 - 4, y: 47 }
+// 水陀螺往爸爸臉上噴的一道水：從紅陀螺頂上拱過去，一次比一次粗
+const squirt = (at: number, dur: number, width: number) =>
+  waterJet(at, dur, (where) => { const p = where('red'); return { x: p.x + 2, y: p.y - 4 } }, (where) => { const p = where('dad'); return { x: p.x - 3, y: p.y - 6 } }, width, { lift: 7 })
 /** 推近看爸爸被噴（盤裡的紅陀螺也在畫面裡） */
 const DAD_VIEW = { x: 98, y: 52 }
 /** 火跟著紅陀螺、在它上面 */
@@ -943,13 +947,12 @@ const scenes: Scenes = {
     fx: [
       { at: 0.15, kind: 'burst', actor: 'red', emoji: '💦', n: 6, dy: 4, dur: 0.6, scale: 0.8 },
       { at: 0.2, kind: 'fountain', actor: 'red', emoji: '💧', dur: 0.6 },
-      { at: 1.0, kind: 'blow', actor: 'red', to: DAD_FACE, emoji: '💦', n: 3, dur: 0.35, scale: 0.8 },
+      squirt(1.0, 0.45, 2.2),
       { at: 1.3, kind: 'burst', actor: 'dad', emoji: '💦', n: 4, dx: -4, dy: 8, dur: 0.4, scale: 0.6 },
-      { at: 2.1, kind: 'blow', actor: 'red', to: DAD_FACE, emoji: '💦', n: 5, dur: 0.35, scale: 1.1 },
+      squirt(2.1, 0.55, 3.2),
       { at: 2.4, kind: 'burst', actor: 'dad', emoji: '💦', n: 6, dx: -4, dy: 8, dur: 0.5, scale: 0.9 },
-      { at: 3.2, kind: 'blow', actor: 'red', to: DAD_FACE, emoji: '💦', n: 7, dur: 0.4, scale: 1.5 },
+      squirt(3.2, 0.65, 4.4),
       { at: 3.5, kind: 'burst', actor: 'dad', emoji: '💦', n: 8, dx: -4, dy: 8, dur: 0.5, scale: 1.2 },
-      { at: 3.6, kind: 'burst', actor: 'dad', emoji: '🌫️', n: 1, dx: -3, dy: 7, dur: 1.0, scale: 0.45 },
       { at: 3.85, kind: 'fountain', actor: 'dad', emoji: '💦', dx: -6, dy: 12, dur: 0.8 },
       { at: 4.65, kind: 'burst', actor: 'dad', emoji: '💦', n: 10, dy: 18, dur: 0.7, scale: 1.0 },
     ],

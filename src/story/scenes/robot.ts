@@ -174,6 +174,7 @@ const scenes: Scenes = {
       // 整桶水嘩啦倒在他頭上
       waterJet(0.7, 0.7, { x: X - 0.5, y: 31 }, (where) => { const p = where('robot'); return { x: p.x, y: p.y - 7 } }, 6, { lift: 0 }),
       { at: 0.85, kind: 'burst', actor: 'robot', emoji: '💦', n: 8, dy: 6, dur: 0.6 },
+      { at: 1.4, kind: 'rain', x: X, y: 34, emoji: '💧', n: 4, dur: 0.6 },
       { at: 1.05, kind: 'burst', actor: 'robot', emoji: '⚡', n: 6, dur: 0.5 },
       { at: 1.45, kind: 'burst', actor: 'robot', emoji: '✨', n: 8, dur: 0.5 },
       { at: 1.05, kind: 'pop', actor: 'robot', emoji: '😱', dx: 12, dur: 0.9 },

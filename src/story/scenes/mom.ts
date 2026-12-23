@@ -46,7 +46,7 @@ const START = holdWide(-0.3, 0.01)
 
 /** 房間：左邊的門、背景窗戶裡的月亮（傍晚） */
 const door: Actor = { id: 'door', emoji: '🚪', x: 14, y: 77 - 0.42 * 30, size: 30 }
-const moon: Actor = { id: 'moon', emoji: '🌙', x: 27, y: 18, size: 8, float: true }
+const moon: Actor = { id: 'moon', emoji: '🌙', x: 28.2, y: 15.6, size: 5.4, float: true }
 const room = [moon, door]
 /** 媽媽的包包（丟在門邊）與花頁以後插在包包裡的鬱金香 */
 const BAG_S = 10

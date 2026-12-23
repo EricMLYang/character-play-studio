@@ -565,7 +565,7 @@ const scenes: Scenes = {
     duration: 6.6,
     bg: { top: '#BDB5EC', bottom: '#E6E1FA', floor: '#D7B48A', scenery: 'room' },
     actors: [
-      { id: 'moon', emoji: '🌙', x: 30, y: 24, size: 10, float: true, hidden: true },
+      { id: 'moon', emoji: '🌙', x: 28.2, y: 15.6, size: 5.4, float: true, hidden: true },
       { id: 'bed', emoji: '🛏️', x: BED.x, y: BED.y, size: BED.size, hidden: true },
       { id: 'jerry', emoji: `${J}walk`, x: 68, y: G, size: 24, flip: true, hidden: true },
       { id: 'drip', emoji: '💧', x: BED.x - 10, y: BED.lie + 7, size: 3, float: true, hidden: true },

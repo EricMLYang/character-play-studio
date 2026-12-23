@@ -11,7 +11,7 @@ const DARK = 0.62
 const LIT = 0.12
 const BG = { top: '#B9B4E6', bottom: '#DCD7F5', floor: '#B58A66', scenery: 'room' as const }
 /** 窗外的月亮：畫在黑幕上面，關了燈還在發亮 */
-const moon = { id: 'moon', emoji: '🌙', x: 23, y: 25, size: 9, float: true, top: true }
+const moon = { id: 'moon', emoji: '🌙', x: 28.2, y: 15.6, size: 5.4, float: true, top: true }
 /** 天花板垂下來的燈泡（給他燈以後一直都在） */
 const lamp = { id: 'lamp', emoji: '💡', x: 100, y: 22, size: 11, float: true, pivot: 'center' as const }
 /** 小貓（kitten 以後）：站在超人右邊的地上 */

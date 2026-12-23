@@ -284,7 +284,8 @@ const BACK: Partial<Record<Kind, (c: Pal, uid: string, noMoon?: boolean, noSun?:
     </g>
   </>,
 
-  room: (c, _uid, _m, noWindow) => <>
+  // night：劇本自己有月亮，窗外就是夜空（不然月亮會貼在大白天的藍天上）
+  room: (c, _uid, night, noWindow) => <>
     {/* 牆：上半淡色壁紙，下半護牆板 */}
     {Array.from({ length: 18 }, (_, i) => <rect key={i} x={-20 + i * 12} y="-20" width="6" height={FLOOR - 16 + 20} fill="#fff" opacity=".1" />)}
     <rect x="-20" y={FLOOR - 16} width="200" height="16" fill={mix(c.bottom, '#8B6A4E', 0.3)} />
@@ -292,9 +293,11 @@ const BACK: Partial<Record<Kind, (c: Pal, uid: string, noMoon?: boolean, noSun?:
     {Array.from({ length: 11 }, (_, i) => <rect key={i} x={-16 + i * 18} y={FLOOR - 13} width="14" height="10" rx="1" fill="none" stroke="#000" strokeOpacity=".08" strokeWidth=".6" />)}
     {/* 窗戶：外面是藍天，旁邊有窗簾（劇本自己有窗戶時不畫） */}
     {!noWindow && <g>
-      <rect x="10" y="10" width="26" height="22" rx="1.2" fill="#9FD8FF" />
-      <rect x="10" y="10" width="26" height="9" fill="#C9ECFF" />
-      <ellipse cx="18" cy="17" rx="5" ry="1.8" fill="#fff" opacity=".9" />
+      <rect x="10" y="10" width="26" height="22" rx="1.2" fill={night ? '#2B3F7E' : '#9FD8FF'} />
+      <rect x="10" y="10" width="26" height="9" fill={night ? '#1D2C60' : '#C9ECFF'} />
+      {night
+        ? [[17.5, 13.4, 0.45], [20.6, 17.8, 0.35], [18.2, 25.6, 0.4], [26.4, 24.4, 0.35], [29.4, 28.2, 0.45]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="#FFF3C4" />)
+        : <ellipse cx="18" cy="17" rx="5" ry="1.8" fill="#fff" opacity=".9" />}
       <rect x="10" y="10" width="26" height="22" rx="1.2" fill="none" stroke="#fff" strokeWidth="1.6" />
       <line x1="23" y1="10" x2="23" y2="32" stroke="#fff" strokeWidth="1.1" />
       <line x1="10" y1="21" x2="36" y2="21" stroke="#fff" strokeWidth="1.1" />
