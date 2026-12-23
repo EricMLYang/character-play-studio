@@ -11,7 +11,7 @@ const clip: Clip = {
     { id: 'dust1', emoji: '🌫️', x: 50, y: 71, size: 13, tint: 'brightness(.7)' },
     { id: 'dust2', emoji: '🌫️', x: 70, y: 71, size: 13, tint: 'brightness(.7)' },
     { id: 'sock', emoji: '🧦', x: 84, y: 72, size: 10 },
-    { id: 'cat', emoji: '🐈', x: 130, y: 70, size: 17 },
+    { id: 'cat', emoji: 'prop:tabby-nap', x: 130, y: 70, size: 17 },
     { id: 'grayCat', emoji: '🐈', x: 26, y: 70, size: 17, hidden: true, flip: true, tint: 'grayscale(1) brightness(.72)' },
     { id: 'cat2', emoji: '🐈', x: 26, y: 70, size: 17, hidden: true, flip: true },
     { id: 'dustBall', emoji: '🌫️', x: 30, y: 64, size: 13, hidden: true, float: true, tint: 'brightness(.7)' },
@@ -33,6 +33,8 @@ const clip: Clip = {
     { at: 3.35, actor: 'robot', do: 'scaleTo', amount: 1.15, dur: 0.25 },
     // 連貓都吸進去
     { at: 3.9, actor: 'robot', do: 'moveTo', to: { x: 100, y: 70 }, dur: 0.5 },
+    // 被吸到才驚醒
+    { at: 4.45, actor: 'cat', do: 'swap', emoji: '🐈' },
     { at: 4.5, actor: 'cat', do: 'moveTo', to: { x: 112, y: 70 }, dur: 0.4 },
     { at: 4.7, actor: 'cat', do: 'squash', amount: -0.45, dur: 0.3 },
     { at: 4.95, actor: 'cat', do: 'moveTo', to: { x: 102, y: 70 }, dur: 0.12 },

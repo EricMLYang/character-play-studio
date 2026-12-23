@@ -557,6 +557,7 @@ export const PROP_BOX: Record<string, readonly [number, number, number, number]>
   'swan-happy': [0.078, 0.041, 0.918, 0.961],
   'swan-stand': [0.039, 0.102, 0.959, 0.961],
   'swan': [0.154, 0.043, 0.846, 0.959],
+  'tabby-nap': [0.039, 0.074, 0.959, 0.961],
   'table': [0.041, 0.123, 0.959, 0.959],
   'tall-tree': [0.381, 0.041, 0.619, 0.961],
   'target': [0.127, 0.043, 0.873, 0.961],

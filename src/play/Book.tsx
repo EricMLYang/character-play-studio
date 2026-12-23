@@ -22,6 +22,8 @@ type Phase = 'cover' | 'reading' | 'ask' | 'right' | 'done'
 
 const BEAT = 320
 const RATE = 0.8
+/** 這句幾個字：窄畫面照字數縮字，一句才放得進一行（book.css 的 --book-fs） */
+const fitLine = (text: string) => ({ '--n': [...text].length }) as React.CSSProperties
 
 export default function Book({ library, progress, focus, stars, path, onWalk, onRead, onPick, onBack }: {
   /** 今天的路：讀完這一站就給「下一站」按鈕（跟餵大怪獸一樣） */
@@ -43,7 +45,7 @@ export default function Book({ library, progress, focus, stars, path, onWalk, on
   /** 正在唸第幾段 */
   const [lit, setLit] = useState(-1)
   const [missed, setMissed] = useState<number[]>([])
-  const [results, setResults] = useState<{ text: string; ok: boolean }[]>([])
+  const [results, setResults] = useState<{ text: string; ok: boolean; mine?: boolean }[]>([])
   /** 最後一頁他接的那一句 */
   const [mine, setMine] = useState<Word | null>(null)
   const timers = useRef<number[]>([])
@@ -139,6 +141,7 @@ export default function Book({ library, progress, focus, stars, path, onWalk, on
     blip()
     setMine(word)
     const text = sentenceText(page.pattern, word.text)
+    setResults((r) => r.some((x) => x.text === text) ? r : [...r, { text, ok: true, mine: true }])
     onRead(text, word.char, true, true)
     let t = 300
     for (const s of segmentsOf(page.pattern, word.text)) {
@@ -185,7 +188,7 @@ export default function Book({ library, progress, focus, stars, path, onWalk, on
       {page?.kind === 'read' && phase !== 'done' && (
         <div className="book-page">
           <BookScene act={stagingFor(page.pattern.id).act} acting={acting} emoji={page.word.emoji} hero={actor.id} reaction={reaction} />
-          <p className="book-sentence" aria-label={page.text}>
+          <p className="book-sentence" style={fitLine(page.text)} aria-label={page.text}>
             {(() => {
               let index = 0
               return page.segments.map((s, si) => (
@@ -220,7 +223,7 @@ export default function Book({ library, progress, focus, stars, path, onWalk, on
           <div className="book-picture" aria-hidden>
             {mine ? (emojiArt(mine.emoji) ? <img src={emojiArt(mine.emoji)!} alt="" /> : mine.emoji) : '✏️'}
           </div>
-          <p className="book-sentence">
+          <p className="book-sentence" style={fitLine(sentenceText(page.pattern, mine?.text ?? '＿＿＿'))}>
             {page.pattern.before && <span className="book-seg">{page.pattern.before}</span>}
             <span className={'book-seg slot' + (mine ? ' lit' : ' empty')}>{mine ? mine.text : '＿＿'}</span>
             {page.pattern.after && <span className="book-seg">{page.pattern.after}</span>}
@@ -246,7 +249,7 @@ export default function Book({ library, progress, focus, stars, path, onWalk, on
           <Confetti />
           <b>📖 你自己讀完一本小書了！</b>
           <ul className="book-list">
-            {results.map((r) => <li key={r.text} className={r.ok ? 'ok' : ''}>{r.ok ? '⭐' : '📖'} {r.text}</li>)}
+            {results.map((r) => <li key={r.text} className={r.ok ? 'ok' : ''}>{r.mine ? '✏️' : r.ok ? '⭐' : '📖'} {r.text}</li>)}
           </ul>
           <div className="book-actions">
             {stopDone && nextStop
