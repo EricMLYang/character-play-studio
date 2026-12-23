@@ -16,23 +16,25 @@ const scenes: Scenes = {
   snow: scene({
     duration: 4.5,
     bg: BG,
-    actors: [{ id: 'pig', emoji: 'hero:pig/idle', x: 78, y: G, size: 24, hidden: true }],
+    actors: [{ id: 'pig', emoji: 'hero:pig/walk', x: 78, y: G, size: 24, hidden: true, flip: true }],
     moves: [
       { at: 0, actor: 'pig', do: 'enter', from: { x: -18, y: G }, dur: 0.9, ease: 'out' },
+      { at: 0.95, actor: 'pig', do: 'swap', emoji: 'hero:pig/cold' },
+      { at: 0.95, actor: 'pig', do: 'flip' },
       { at: 1.0, actor: 'pig', do: 'shake', amount: 1.4, dur: 0.6 },
-      { at: 1.7, actor: 'pig', do: 'swap', emoji: 'hero:pig/surprised' },
+      { at: 1.7, actor: 'pig', do: 'swap', emoji: 'hero:pig/scared' },
       { at: 1.75, actor: 'pig', do: 'shake', amount: 2.2, dur: 0.8 },
       // 噴嚏：先往後仰（拉長）再噴
+      { at: 2.6, actor: 'pig', do: 'swap', emoji: 'hero:pig/sour' },
       { at: 2.75, actor: 'pig', do: 'squash', amount: -0.3, dur: 0.35 },
       { at: 3.1, actor: 'pig', do: 'squash', amount: 0.45, dur: 0.3 },
-      { at: 3.1, actor: 'pig', do: 'swap', emoji: 'hero:pig/dizzy' },
-      // 甩甩頭，回到兩手捧著臉發抖的樣子：等他選的時候停在這裡
-      { at: 3.7, actor: 'pig', do: 'swap', emoji: 'hero:pig/surprised' },
+      { at: 3.1, actor: 'pig', do: 'swap', emoji: 'hero:pig/sneeze' },
+      // 甩甩頭，回到抱著自己發抖的樣子：等他選的時候停在這裡
+      { at: 3.7, actor: 'pig', do: 'swap', emoji: 'hero:pig/cold' },
       { at: 3.75, actor: 'pig', do: 'shake', amount: 1.4, dur: 0.7 },
     ],
     fx: [
       { at: 0.3, kind: 'rain', x: 60, y: 6, emoji: '❄️', n: 7, dur: 1.6 },
-      { at: 1.0, kind: 'pop', actor: 'pig', emoji: '🥶', dur: 1.5 },
       { at: 1.9, kind: 'rain', x: 100, y: 4, emoji: '❄️', n: 7, dur: 1.6 },
       { at: 3.1, kind: 'burst', actor: 'pig', emoji: '❄️', n: 8, dy: 8, dur: 0.7 },
       { at: 3.15, kind: 'puff', actor: 'pig', dur: 0.5 },
@@ -51,16 +53,21 @@ const scenes: Scenes = {
     actors: [
       { id: 'log', emoji: '🪵', x: 112, y: 71.5, size: 12, hidden: true },
       { id: 'fire', emoji: '🔥', x: 112, y: 62, size: 19, hidden: true },
-      { id: 'pig', emoji: 'hero:pig/surprised', x: 78, y: G, size: 24 },
+      { id: 'pig', emoji: 'hero:pig/cold', x: 78, y: G, size: 24 },
     ],
     moves: [
       { at: 0, actor: 'pig', do: 'shake', amount: 1.2, dur: 0.5 },
       { at: 0.35, actor: 'log', do: 'drop', dur: 0.45 },
       { at: 0.85, actor: 'fire', do: 'pop', dur: 0.4 },
+      { at: 0.95, actor: 'pig', do: 'swap', emoji: 'hero:pig/surprised' },
       { at: 0.95, actor: 'pig', do: 'hop', amount: 5, dur: 0.35 },
       { at: 1.25, actor: 'fire', do: 'squash', amount: -0.3, dur: 0.5 },
+      // 兩隻手伸到火前面烤
+      { at: 1.5, actor: 'pig', do: 'swap', emoji: 'hero:pig/reach' },
+      { at: 1.5, actor: 'pig', do: 'flip' },
       { at: 1.5, actor: 'pig', do: 'moveTo', to: { x: 93, y: G }, dur: 0.7 },
-      { at: 2.25, actor: 'pig', do: 'swap', emoji: 'hero:pig/happy' },
+      { at: 2.75, actor: 'pig', do: 'swap', emoji: 'hero:pig/happy' },
+      { at: 2.75, actor: 'pig', do: 'flip' },
       { at: 2.9, actor: 'pig', do: 'hop', amount: 6, dur: 0.4 },
       { at: 3.4, actor: 'pig', do: 'hop', amount: 4, dur: 0.35 },
       { at: 2.9, actor: 'fire', do: 'squash', amount: -0.2, dur: 0.5 },
@@ -68,7 +75,6 @@ const scenes: Scenes = {
     fx: [
       { at: 0.85, kind: 'burst', actor: 'fire', emoji: '✨', n: 8, dy: 6, dur: 0.7 },
       { at: 0.95, kind: 'pop', actor: 'pig', emoji: '❗', dur: 0.5 },
-      { at: 2.3, kind: 'pop', actor: 'pig', emoji: '😊', dur: 1.2 },
       { at: 2.9, kind: 'burst', actor: 'pig', emoji: '💗', n: 6, dur: 0.9 },
     ],
     cues: [
@@ -84,13 +90,14 @@ const scenes: Scenes = {
     duration: 5.4,
     bg: BG,
     actors: [
-      { id: 'pig', emoji: 'hero:pig/surprised', x: 78, y: G, size: 24 },
+      { id: 'pig', emoji: 'hero:pig/cold', x: 78, y: G, size: 24 },
       { id: 'ball', emoji: '⚪', x: 78, y: 60, size: 30, hidden: true, pivot: 'center' },
       { id: 'man', emoji: '⛄', x: 78, y: 64, size: 30, hidden: true },
     ],
     moves: [
       { at: 0, actor: 'pig', do: 'shake', amount: 1.2, dur: 0.4 },
       // 抬頭看：影子越來越大
+      { at: 0.35, actor: 'pig', do: 'swap', emoji: 'hero:pig/surprised' },
       { at: 0.35, actor: 'pig', do: 'hop', amount: 2, dur: 0.2 },
       { at: 0.55, actor: 'ball', do: 'enter', from: { x: 78, y: -24 }, dur: 0.45, ease: 'in' },
       { at: 1.0, actor: 'ball', do: 'vanish', dur: 0.12 },
@@ -107,7 +114,7 @@ const scenes: Scenes = {
       { at: 4.0, actor: 'pig', do: 'swap', emoji: 'hero:pig/dizzy' },
       { at: 4.0, actor: 'pig', do: 'pop', dur: 0.3 },
       { at: 4.0, actor: 'pig', do: 'hop', amount: 6, dur: 0.4 },
-      { at: 4.75, actor: 'pig', do: 'swap', emoji: 'hero:pig/surprised' },
+      { at: 4.75, actor: 'pig', do: 'swap', emoji: 'hero:pig/cold' },
       { at: 4.8, actor: 'pig', do: 'shake', amount: 1.4, dur: 0.6 },
     ],
     fx: [
@@ -140,14 +147,14 @@ const scenes: Scenes = {
       { at: 0.3, actor: 'pig', do: 'hop', amount: 3, dur: 0.3 },
       { at: 0.9, actor: 'pig', do: 'squash', amount: 0.22, dur: 0.3 },
       { at: 0.9, actor: 'pig', do: 'shake', amount: 0.9, dur: 0.5 },
-      { at: 1.0, actor: 'pig', do: 'swap', emoji: 'hero:pig/surprised' },
+      { at: 0.95, actor: 'pig', do: 'swap', emoji: 'hero:pig/hungry' },
       { at: 1.9, actor: 'pig', do: 'squash', amount: 0.3, dur: 0.3 },
       { at: 1.9, actor: 'pig', do: 'shake', amount: 1.3, dur: 0.6 },
-      { at: 2.5, actor: 'pig', do: 'swap', emoji: 'hero:pig/think' },
+      { at: 2.5, actor: 'pig', do: 'swap', emoji: 'hero:pig/drool' },
       { at: 2.5, actor: 'pig', do: 'moveTo', to: { x: 78, y: G }, dur: 0.7 },
+      { at: 3.5, actor: 'pig', do: 'swap', emoji: 'hero:pig/hungry' },
     ],
     fx: [
-      { at: 1.0, kind: 'pop', actor: 'pig', emoji: '❓', dur: 0.6 },
       { at: 2.6, kind: 'bubble', actor: 'pig', emoji: '🍚', dur: 1.3 },
     ],
     cues: [
@@ -163,30 +170,33 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       ...fire,
-      { id: 'pig', emoji: 'hero:pig/think', x: 78, y: G, size: 24 },
+      { id: 'pig', emoji: 'hero:pig/hungry', x: 78, y: G, size: 24 },
       { id: 'cookie', emoji: '🍪', x: 58, y: 69, size: 16, hidden: true, pivot: 'center' },
     ],
     moves: [
       { at: 0.3, actor: 'cookie', do: 'drop', dur: 0.6 },
-      { at: 0.75, actor: 'pig', do: 'swap', emoji: 'hero:pig/surprised' },
+      { at: 0.75, actor: 'pig', do: 'swap', emoji: 'hero:pig/drool' },
       { at: 0.75, actor: 'pig', do: 'hop', amount: 4, dur: 0.3 },
       // 撲過去咬第一口：餅乾變小
+      { at: 1.3, actor: 'pig', do: 'swap', emoji: 'hero:pig/reach' },
       { at: 1.3, actor: 'pig', do: 'moveTo', to: { x: 68, y: G }, dur: 0.3, anticipate: 3, ease: 'in' },
       { at: 1.6, actor: 'cookie', do: 'scaleTo', amount: 0.6, dur: 0.12 },
+      { at: 1.6, actor: 'pig', do: 'swap', emoji: 'hero:pig/eat' },
       { at: 1.6, actor: 'pig', do: 'squash', amount: 0.25, dur: 0.25 },
       { at: 2.1, actor: 'cookie', do: 'moveTo', to: { x: 66, y: 62 }, dur: 0.15 },
       { at: 2.25, actor: 'cookie', do: 'vanish', dur: 0.12 },
       { at: 2.25, actor: 'pig', do: 'squash', amount: 0.25, dur: 0.25 },
-      { at: 2.6, actor: 'pig', do: 'swap', emoji: 'hero:pig/happy' },
+      { at: 2.6, actor: 'pig', do: 'swap', emoji: 'hero:pig/full' },
+      { at: 3.2, actor: 'pig', do: 'swap', emoji: 'hero:pig/jump' },
       { at: 3.2, actor: 'pig', do: 'hop', amount: 7, dur: 0.45 },
       { at: 3.2, actor: 'pig', do: 'spin', times: 1, dur: 0.45, pivot: 'center' },
+      { at: 3.7, actor: 'pig', do: 'swap', emoji: 'hero:pig/happy' },
       { at: 3.8, actor: 'pig', do: 'hop', amount: 4, dur: 0.35 },
     ],
     fx: [
       { at: 0.75, kind: 'pop', actor: 'pig', emoji: '❗', dur: 0.5 },
       { at: 1.6, kind: 'burst', actor: 'cookie', emoji: '🟤', n: 5, dur: 0.5 },
       { at: 2.25, kind: 'burst', actor: 'pig', emoji: '🟤', n: 5, dx: -8, dy: 8, dur: 0.5 },
-      { at: 2.7, kind: 'pop', actor: 'pig', emoji: '😋', dur: 1.4 },
       { at: 3.2, kind: 'burst', actor: 'pig', emoji: '⭐', n: 8, dur: 0.9 },
     ],
     cues: [
@@ -203,15 +213,16 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       ...fire,
-      { id: 'pig', emoji: 'hero:pig/think', x: 78, y: G, size: 24 },
+      { id: 'pig', emoji: 'hero:pig/hungry', x: 78, y: G, size: 24 },
       { id: 'rock', emoji: '🪨', x: 58, y: 69, size: 16, hidden: true, pivot: 'center' },
       { id: 'tooth', emoji: '🦷', x: 66, y: 58, size: 7, hidden: true, float: true, pivot: 'center' },
     ],
     moves: [
       { at: 0.3, actor: 'rock', do: 'drop', dur: 0.5 },
-      { at: 0.75, actor: 'pig', do: 'swap', emoji: 'hero:pig/surprised' },
+      { at: 0.75, actor: 'pig', do: 'swap', emoji: 'hero:pig/doubt' },
       { at: 0.75, actor: 'pig', do: 'hop', amount: 4, dur: 0.3 },
       // 張大嘴撲上去
+      { at: 1.3, actor: 'pig', do: 'swap', emoji: 'hero:pig/reach' },
       { at: 1.3, actor: 'pig', do: 'squash', amount: -0.25, dur: 0.3 },
       { at: 1.6, actor: 'pig', do: 'moveTo', to: { x: 68, y: G }, dur: 0.22, ease: 'in' },
       { at: 1.82, actor: 'pig', do: 'squash', amount: 0.4, dur: 0.3 },
@@ -224,20 +235,21 @@ const scenes: Scenes = {
       { at: 2.8, actor: 'tooth', do: 'vanish', dur: 0.2 },
       // 彈回去，眼冒金星
       { at: 2.1, actor: 'pig', do: 'moveTo', to: { x: 82, y: G }, dur: 0.4, ease: 'out' },
+      { at: 2.65, actor: 'pig', do: 'swap', emoji: 'hero:pig/cry' },
       { at: 2.6, actor: 'pig', do: 'shake', amount: 1.6, dur: 0.8 },
       // 生氣把石頭踢走
-      { at: 4.1, actor: 'pig', do: 'swap', emoji: 'hero:pig/surprised' },
+      { at: 3.85, actor: 'pig', do: 'swap', emoji: 'hero:pig/angry' },
       { at: 4.2, actor: 'pig', do: 'moveTo', to: { x: 72, y: G }, dur: 0.2, anticipate: 3, ease: 'in' },
+      { at: 4.3, actor: 'pig', do: 'swap', emoji: 'hero:pig/kick' },
       { at: 4.4, actor: 'rock', do: 'moveTo', to: { x: -20, y: 30 }, arc: 14, dur: 0.6, ease: 'out' },
       { at: 4.4, actor: 'rock', do: 'spin', times: -2, dur: 0.6 },
       { at: 4.7, actor: 'pig', do: 'moveTo', to: { x: 78, y: G }, dur: 0.35 },
-      { at: 5.05, actor: 'pig', do: 'swap', emoji: 'hero:pig/think' },
+      { at: 4.95, actor: 'pig', do: 'swap', emoji: 'hero:pig/hungry' },
     ],
     fx: [
       { at: 0.75, kind: 'pop', actor: 'pig', emoji: '❓', dur: 0.5 },
       { at: 1.82, kind: 'burst', actor: 'rock', n: 1, dy: 4, dur: 0.5 },
-      { at: 2.2, kind: 'dizzy', actor: 'pig', dur: 1.8 },
-      { at: 2.7, kind: 'pop', actor: 'pig', emoji: '😖', dx: -14, dur: 1.2 },
+      { at: 2.2, kind: 'dizzy', actor: 'pig', dur: 0.6 },
       { at: 4.4, kind: 'puff', actor: 'pig', dur: 0.4 },
     ],
     camera: [{ at: 1.82, dur: 0.35, do: 'shake', amount: 2 }],
@@ -255,12 +267,16 @@ const scenes: Scenes = {
     bg: BG,
     actors: [...fire, { id: 'pig', emoji: 'hero:pig/happy', x: 68, y: G, size: 24 }],
     moves: [
+      { at: 0.2, actor: 'pig', do: 'swap', emoji: 'hero:pig/laugh' },
       { at: 0.2, actor: 'pig', do: 'hop', amount: 5, dur: 0.35 },
       { at: 0.65, actor: 'pig', do: 'hop', amount: 5, dur: 0.35 },
+      { at: 1.1, actor: 'pig', do: 'swap', emoji: 'hero:pig/giggle' },
       { at: 1.1, actor: 'pig', do: 'tilt', amount: 10, dur: 0.4 },
       // 往後蹲一下，衝到你面前
       { at: 1.9, actor: 'pig', do: 'squash', amount: 0.3, dur: 0.3 },
       // 腳底在畫面下緣外面，整張臉剛好在正中間（放大是從腳底往上長）
+      { at: 1.9, actor: 'pig', do: 'swap', emoji: 'hero:pig/happy' },
+      { at: 2.2, actor: 'pig', do: 'swap', emoji: 'hero:pig/hug' },
       { at: 2.2, actor: 'pig', do: 'moveTo', to: { x: 80, y: 76 }, dur: 0.5, ease: 'back' },
       { at: 2.2, actor: 'pig', do: 'scaleTo', amount: 2.3, dur: 0.5, ease: 'back' },
       { at: 2.9, actor: 'pig', do: 'tilt', amount: -8, dur: 0.5 },
@@ -268,7 +284,6 @@ const scenes: Scenes = {
       { at: 3.9, actor: 'pig', do: 'squash', amount: 0.12, dur: 0.4 },
     ],
     fx: [
-      { at: 0.3, kind: 'pop', actor: 'pig', emoji: '😆', dur: 1.2 },
       { at: 2.6, kind: 'burst', x: 80, y: 40, emoji: '💗', n: 12, dur: 1.2 },
       { at: 3.3, kind: 'burst', x: 80, y: 36, emoji: '💖', n: 10, dur: 1.2 },
     ],

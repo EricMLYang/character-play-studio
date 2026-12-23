@@ -25,6 +25,15 @@ def cut_sheet(name, spec):
     """切一張姿勢表，回傳 {姿勢: RGBA 圖（裁到角色）}。去背、找格線、清雜點在 sheet_cut.py（道具表也用同一套）。"""
     return cells(src_root / spec['file'], f'姿勢表 {name}', spec.get('grid', [3, 3]), spec['poses'], spec.get('key', '#00FF00'), spec.get('speck', 40))
 
+def trim(im, sides):
+    """設定的 trim：{ 姿勢: [左, 右] }，把隔壁格跑進來的碎片切掉（裁到角色的圖，左右各去掉這個比例），再裁到角色"""
+    a = np.array(im)
+    w = a.shape[1]
+    a[:, :round(w * sides[0]), 3] = 0
+    a[:, w - round(w * sides[1]):, 3] = 0
+    im = Image.fromarray(a)
+    return im.crop(im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox())
+
 crops = {}
 for name, spec in cfg['sheets'].items():
     if not (src_root / spec['file']).exists():
@@ -34,6 +43,8 @@ for name, spec in cfg['sheets'].items():
     for pose, im in cut_sheet(name, spec).items():
         if spec.get('flip', cfg.get('flip', False)):
             im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        if pose in cfg.get('trim', {}):
+            im = trim(im, cfg['trim'][pose])
         crops[pose] = (im, spec.get('scale', 1))
 
 ref = cfg.get('ref', 'idle')

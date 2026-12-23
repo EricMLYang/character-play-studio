@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { loadStoryScenes } from './story-check.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const KINDS = ['靜止', '同一張臉', '太小', '切掉', '蓋臉', '太晚出現', '太暗', '沒音效']
+const KINDS = ['靜止', '同一張臉', '太小', '切掉', '蓋臉', '太晚出現', '太暗', '沒音效', '換頁換臉', 'emoji臉']
 /** 每 STEP 秒量一格 */
 const STEP = 0.05
 /** 站著等的符號：有在動，但看起來還是同一個畫面 */
@@ -36,8 +36,8 @@ if (!pick.story && !pick.name && !pick.char) Object.assign(pick, { story: [], na
 
 // 先載入一次故事檔，補上「不帶副檔名」的 import 規則（story-check 的 hook）
 await loadStoryScenes('cold')
-const { actorsAt, baseActorsAt, viewAt, lightAt, bodyBox, durOf, FLOOR } = await import('../src/anim/clip.ts')
-const { STORIES, beatsOf } = await import('../shared/stories.mjs')
+const { actorsAt, baseActorsAt, viewAt, lightAt, bodyBox, durOf } = await import('../src/anim/clip.ts')
+const { STORIES, beatsOf, isChoice, beatOf, advances } = await import('../shared/stories.mjs')
 const voice = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'public/voice/index.json'), 'utf8')).items } catch { return {} } })()
 
 const isCast = (emoji) => emoji.startsWith('hero:')
@@ -145,8 +145,33 @@ export function measure(clip, { option = false } = {}) {
 
   for (const r of runs(frames.map((f) => lightAt(clip, f.t) > 0.62), 1)) found.push(['太暗', span(r), r[1] - r[0]])
   if (!clip.cues.some((c) => 'sfx' in c)) found.push(['沒音效', '整段沒有音效', 1])
-  void FLOOR
+  // 頭上飄一張 emoji 臉代替表情：主角有自己的姿勢可以演
+  const faces = (clip.fx ?? []).filter((f) => f.kind === 'pop' && f.emoji && /^[\u{1F600}-\u{1F64F}\u{1F910}-\u{1F92F}\u{1F970}-\u{1F97A}]/u.test(f.emoji) && clip.actors.some((a) => a.id === f.actor && isCast(a.emoji)))
+  if (faces.length) found.push(['emoji臉', faces.map((f) => `${f.at}s「${f.actor}」${f.emoji}`).join('、'), faces.length])
   return found
+}
+
+/** 換頁：上一段最後一格 → 下一段第一格，同一位主角的姿勢要一樣（位置、大小由 story:check 管） */
+function seams(story, scenes) {
+  const joins = []
+  let before = []
+  for (const page of story.pages) {
+    if (!isChoice(page)) { for (const b of before) joins.push([b, beatOf(page)]); before = [beatOf(page)]; continue }
+    const beats = (ok) => page.options.filter((o) => Boolean(advances(page, o)) === ok).map((o) => beatOf(page, o))
+    for (const o of page.options) for (const b of [...before, ...beats(false), ...(page.all ? beats(true) : [])]) if (b !== beatOf(page, o)) joins.push([b, beatOf(page, o)])
+    before = beats(true)
+  }
+  const out = []
+  for (const [a, b] of joins) {
+    const from = scenes[a], to = scenes[b]
+    if (!from || !to || from.film) continue
+    const end = new Map(baseActorsAt(from, from.duration).filter((x) => x.visible && x.o > 0.3).map((x) => [x.id, x]))
+    for (const s of baseActorsAt(to, 0)) {
+      const e = end.get(s.id)
+      if (e && s.visible && s.o > 0.3 && (e.emoji !== s.emoji || e.flip !== s.flip)) out.push(`${a} → ${b}：「${s.id}」${e.emoji !== s.emoji ? `${e.emoji} → ${s.emoji}` : '突然轉身'}`)
+    }
+  }
+  return [...new Set(out)]
 }
 
 const load = async (file) => (await import(pathToFileURL(path.join(ROOT, file)).href)).default
@@ -162,6 +187,7 @@ function report(where, clip, opts) {
 if (pick.story) for (const story of STORIES.filter((s) => !pick.story.length || pick.story.includes(s.id))) {
   const scenes = await loadStoryScenes(story.id)
   for (const beat of beatsOf(story)) if (scenes?.[beat]) report(`${story.id}/${beat}`, scenes[beat], { option: beat.includes(':') })
+  if (scenes && only.includes('換頁換臉')) for (const text of seams(story, scenes)) { total['換頁換臉']++; if (!countOnly) console.log(`換頁換臉\t${story.id}\t${text}`) }
 }
 const list = (dir) => fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.ts') && f !== 'index.ts').map((f) => f.slice(0, -3))
 if (pick.name) for (const id of list('src/names/scenes').filter((x) => !pick.name.length || pick.name.includes(x))) report(`主角館/${id}`, await load(`src/names/scenes/${id}.ts`))

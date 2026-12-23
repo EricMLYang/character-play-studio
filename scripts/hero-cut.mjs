@@ -13,6 +13,7 @@
 //   sheets.<名字>：file（姿勢表檔名）、grid [欄, 列]（預設 3×3）、poses（照「左到右、上到下」每格的姿勢名，null 跳過）、
 //     scale（這張表裡角色相對 ref 那張的大小，預設 1）、optional（還沒生出來也沒關係：先跳過並列出缺哪幾個）、flip
 //   fallback：{ 姿勢: 頂替的姿勢 }，optional 的表還沒到時先借別張頂著，劇本才不會指到不存在的圖
+//   trim：{ 姿勢: [左, 右] }，切格時隔壁格的線條跑進來、黏在旁邊的，左右各去掉這個比例（0～1）
 //   alias：{ 姿勢: 同一張的姿勢 }，同一張圖再多一個名字（花生、小老鼠沒有放大鏡，think 就用托下巴的 ponder），各主角的姿勢名才一致
 // 姿勢表怎麼來、版面規則、生圖的 prompt：assets/hero-sheets/README.md。
 // 中間不產生暫存檔；需要 uv tool install 'rembg[cpu,cli]'（只借它的 Python 環境：numpy、Pillow；壓 PNG 的 imagequant 由 uv 自動加，見 scripts/py-env.mjs）。
