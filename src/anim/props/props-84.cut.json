@@ -1,0 +1,12 @@
+{
+  "about": "第八十四張（2026-12-24）：裂成兩半的石頭（rock 用 PIL 挖一道鋸齒縫，補切面和描邊）。「分」「岩」切石頭用，配 half: left／right。",
+  "file": "props-84.png",
+  "key": "#FF00FF",
+  "grid": [
+    1,
+    1
+  ],
+  "props": [
+    "rock-halves"
+  ]
+}

@@ -1,6 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
 import { partColor } from '../parts'
-import { part, smooth } from '../shape'
+import { dots, part, smooth, taper } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 哭（v2）：小恐龍的冰淇淋「啪」掉在地上，他吸一大口氣——「哇——！」張大嘴大哭，兩道藍色的眼淚像噴泉一樣從兩隻眼睛往兩邊噴出來。
@@ -53,8 +53,8 @@ const SPLAT = { x: RX - 24, y: 67.5 }
 const FRAME = { x: 81, y: 16.5 }
 const FRAME_K = 0.4
 
-const TEAR = '#1789F0'
-const TEAR_HI = '#D8F3FF'
+const TEAR = '#7FCBFB'
+const TEAR_HI = '#FFFFFF'
 const WATER = '#49ADF2'
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; lights: Light[] }
@@ -85,7 +85,7 @@ function arc(eye: Vec, dir: number, lv: Level, wob: number, n = 11): Vec[] {
 }
 
 /**
- * 兩道眼淚噴泉：高度微微晃、亮的水紋一直往前流，粗的深藍＋亮的水芯；
+ * 兩道眼淚噴泉：高度微微晃、亮的水紋一直往前流，越往外越寬；
  * 落地的地方一直濺水花。eyes 是兩個眼角。
  */
 function fountain(at: number, dur: number, lv: Level, k: number, eyes: [Vec, Vec] = [EYE_L, EYE_R]): Fx[] {
@@ -97,11 +97,16 @@ function fountain(at: number, dur: number, lv: Level, k: number, eyes: [Vec, Vec
       const pts = arc(e, dir, lv, wob, N)
       const shown = part(pts, long)
       if (shown.length < 2) return []
-      const flow = Array.from({ length: 5 }, (_, i) => Math.floor((((i + (t - at) * 5) % 5) / 5) * N)).filter((i) => i + 4 < shown.length)
+      // 從眼角細細地出來，越往外越寬；兩頭圓的
+      const w0 = lv.width * 0.55, w1 = lv.width * (0.55 + 0.95 * long), end = shown[shown.length - 1]
+      const body = (rim: number) => `${taper(shown, w0 + rim, w1 + rim)}${dots([{ ...shown[0], r: (w0 + rim) / 2 }, { ...end, r: (w1 + rim) / 2 }])}`
+      // 水紋：左右兩排錯開的亮紋往前流
+      const flow = Array.from({ length: 6 }, (_, i) => ({ p: (i * 0.37 + (t - at) * 1.5) % 1, off: i % 2 ? 0.22 : -0.24 }))
+        .map((f) => ({ i: Math.floor(f.p * N), off: f.off })).filter((f) => f.i + 5 < shown.length)
       return [
-        { d: smooth(shown), stroke: '#0F6CCB', sw: lv.width + 1, o },
-        { d: smooth(shown), stroke: TEAR, sw: lv.width, o },
-        ...flow.map((i) => ({ d: smooth(pts.slice(i, i + 4)), stroke: TEAR_HI, sw: lv.width * 0.34, o })),
+        { d: body(1), fill: '#3E97DD', o },
+        { d: body(0), fill: TEAR, o },
+        ...flow.map((f) => ({ d: smooth(pts.slice(f.i, f.i + 5).map((q) => ({ x: q.x + f.off * lv.width, y: q.y }))), stroke: TEAR_HI, sw: lv.width * 0.17, o: o * 0.85 })),
       ]
     })
   } }]
@@ -115,7 +120,7 @@ function fountain(at: number, dur: number, lv: Level, k: number, eyes: [Vec, Vec
 }
 
 /** 地上的淚水：一片水從他腳下往兩邊漫開、由下往上漲到 top；退的時候往下退。bottom 沒給就是一直到畫面底 */
-function water(at: number, until: number, top: number, bottom = 114, x0 = -14, x1 = 174): Fx[] {
+function water(at: number, until: number, top: number, bottom = 114, x0 = -60, x1 = 220): Fx[] {
   const from = Math.min(bottom, 92)
   return [{ at, dur: until + 0.35 - at, kind: 'shape', draw: (t) => {
     const p = Math.min(1, (t - at) / 0.35), q = Math.max(0, (t - until) / 0.35)

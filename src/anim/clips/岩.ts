@@ -145,7 +145,7 @@ const clip: Clip = {
   actors: [
     { id: 'rock', emoji: 'prop:rock', x: RX, y: RY, size: RS },
     // 回馬槍裂開的右半邊（裂開那一刻 rock 換成左半邊）
-    { id: 'rR', emoji: 'prop:rock', x: RX, y: RY, size: RS, half: 'right', hidden: true },
+    { id: 'rR', emoji: 'prop:rock-halves', x: RX, y: RY, size: RS, half: 'right', hidden: true },
     { id: 'flower', emoji: '🌷', x: RX, y: 60, size: 18, hidden: true },
     { id: 'raccoon', emoji: 'hero:raccoon/walk', x: X1, y: P, size: S, hidden: true, flip: true },
     { id: 'tool', emoji: '🔨', x: 0, y: 0, size: B, hidden: true, float: true, pivot: 'center' },
@@ -199,7 +199,7 @@ const clip: Clip = {
     { at: LEAN, actor: 'raccoon', do: 'moveTo', to: { x: 52, y: P }, dur: 0.2 },
     { at: LEAN + 0.05, actor: 'raccoon', do: 'rotateTo', amount: 10, dur: 0.3 },
     { at: CRACK, actor: 'rock', do: 'shake', amount: 0.8, dur: 0.3 },
-    { at: OPEN, actor: 'rock', do: 'swap', emoji: 'prop:rock', half: 'left' },
+    { at: OPEN, actor: 'rock', do: 'swap', emoji: 'prop:rock-halves', half: 'left' },
     { at: OPEN, actor: 'rR', do: 'pop', dur: 0.01 },
     { at: OPEN, actor: 'rock', do: 'moveTo', to: { x: RX - 4, y: RY }, dur: 0.15, ease: 'out' },
     { at: OPEN, actor: 'rR', do: 'moveTo', to: { x: RX + 4, y: RY }, dur: 0.15, ease: 'out' },

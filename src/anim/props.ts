@@ -482,6 +482,7 @@ export const PROP_BOX: Record<string, readonly [number, number, number, number]>
   'river-side': [0.039, 0.732, 0.957, 0.961],
   'river': [0.041, 0.49, 0.957, 0.961],
   'riverbed': [0.039, 0.59, 0.957, 0.959],
+  'rock-halves': [0.039, 0.219, 0.959, 0.961],
   'rock': [0.039, 0.217, 0.959, 0.961],
   'rooster-sleep': [0.041, 0.07, 0.957, 0.959],
   'rooster': [0.061, 0.043, 0.938, 0.959],

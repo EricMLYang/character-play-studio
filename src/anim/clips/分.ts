@@ -18,7 +18,7 @@ const Y = 77 - 0.42 * BASE
 const ITEMS = [
   { whole: 'prop:cake', halves: 'prop:cake-halves', crop: true, size: 30, d: 17 },
   { whole: 'prop:watermelon', halves: 'prop:watermelon-half', crop: false, size: 38, d: 22 },
-  { whole: 'prop:rock', halves: 'prop:rock', crop: true, size: 50, d: 46 },
+  { whole: 'prop:rock', halves: 'prop:rock-halves', crop: true, size: 50, d: 46 },
 ] as const
 /** 東西的頂端（舞台 y）：照道具圖量的內容範圍 */
 const TOP = [77 - 0.42 * 30 - 15 + 0.098 * 30, 77 - 0.42 * 38 - 19 + 0.055 * 38, 77 - 0.42 * 50 - 25 + 0.217 * 50]
