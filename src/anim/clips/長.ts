@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { rope } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 長（v2）：地上的洞口露出一截綠色的蛇尾巴，楊捷睿抓住用力一拉——「啵」地拉出好長一截，他往後飛出去跌坐，傻眼：還沒完！
@@ -17,6 +18,7 @@ const FIST = { dx: -0.18 * YS, dy: 0.08 * YS }
 /** 蛇身的顏色與粗細（跟 3D 的 🐍 同一種綠） */
 const SNAKE = '#3DAE6A'
 const SNAKE_W = 4.6
+const SKIN = { edge: '#1C6B3C', shine: '#A6EBBB' }
 /** 他站的地方：開場抓尾巴、第 1 次拉完、第 2 次拉完（整個畫面）、第 4 次跟長頸鹿一起拉 */
 const X0 = 40
 const X1 = 80
@@ -75,15 +77,14 @@ function pull(at: number, k: number, toX?: number) {
 }
 
 /** 一圈蛇身纏在他身上（cy 是這一圈的高度）：從他身上畫一圈橢圓 */
-function coil(at: number, dur: number, cx: number, cy: number, rx: number, ry: number): Fx[] {
-  const N = 16
-  const pt = (i: number) => ({ x: cx + rx * Math.cos((i / N) * 2 * Math.PI), y: cy + ry * Math.sin((i / N) * 2 * Math.PI) })
+function coil(at: number, dur: number, cy: number, rx: number, ry: number): Fx[] {
   // 只畫前面那半圈（繞到他身體後面的那半圈看不到），中間留空看得到他的臉
-  return Array.from({ length: N / 2 }, (_, i): Fx => {
-    const a = pt(i), b = pt(i + 1)
-    return { at, dur, kind: 'line', actor: 'yang', dx: a.x - cx, dy: a.y - P, to: b, color: SNAKE, width: 2.6 }
-  })
+  const half = Array.from({ length: 9 }, (_, i) => ({ dx: rx * Math.cos((i / 8) * Math.PI), dy: cy - P + ry * Math.sin((i / 8) * Math.PI) }))
+  return [rope(at, dur, (_t, where) => half.map((p) => ({ x: where('yang').x + p.dx, y: where('yang').y + p.dy })), SNAKE, 2.8, SKIN)]
 }
+/** 蛇身：從 a 角色身上（加一點偏移）拉到 b 角色 */
+const body = (at: number, dur: number, a: string, d: { dx: number; dy: number }, b: string | Vec): Fx =>
+  rope(at, dur, (_t, where) => [{ x: where(a).x + d.dx, y: where(a).y + d.dy }, typeof b === 'string' ? where(b) : b], SNAKE, SNAKE_W, SKIN)
 
 const H1 = 1.5, H2 = 3.15, H3 = 5.8, H4 = 9.35
 const s1 = pull(H1, 0, X1)
@@ -202,13 +203,13 @@ const clip: Clip = {
   ],
   fx: [
     // 開場：洞口露出一截尾巴
-    { at: 0, dur: 1.0, kind: 'line', actor: 'hole', dx: 0, dy: -1, to: { x: 33, y: 63 }, color: SNAKE, width: SNAKE_W },
+    body(0, 1.0, 'hole', { dx: 0, dy: -1 }, { x: 33, y: 63 }),
     { at: 0.5, kind: 'pop', actor: 'yang', emoji: '❗', dx: -4, dur: 0.5, scale: 1.4 },
     // 蛇身：從他握拳的地方拉到洞口，他飛多遠、蛇身就多長
-    { at: 0.95, dur: WRAP + 0.05 - 0.95, kind: 'line', actor: 'yang', dx: FIST.dx, dy: FIST.dy, target: 'hole', color: SNAKE, width: SNAKE_W },
+    body(0.95, WRAP + 0.05 - 0.95, 'yang', FIST, 'hole'),
     // 纏住的時候蛇身從最下面那一圈拉回洞口（貼著地，國字放大時才不會穿過字）
-    { at: WRAP - 0.05, dur: UNWRAP + 0.3 - WRAP + 0.05, kind: 'line', actor: 'yang', dx: -9, dy: COIL_Y[2] + 1.5 - P, target: 'hole', color: SNAKE, width: SNAKE_W },
-    { at: UNWRAP + 0.2, dur: H4 + 0.05 - UNWRAP - 0.2, kind: 'line', actor: 'yang', dx: FIST.dx, dy: FIST.dy, target: 'hole', color: SNAKE, width: SNAKE_W },
+    body(WRAP - 0.05, UNWRAP + 0.3 - WRAP + 0.05, 'yang', { dx: -9, dy: COIL_Y[2] + 1.5 - P }, 'hole'),
+    body(UNWRAP + 0.2, H4 + 0.05 - UNWRAP - 0.2, 'yang', FIST, 'hole'),
     ...s1.fx,
     { at: H1 + 0.7, kind: 'sweat', actor: 'yang' },
     ...s2.fx,
@@ -217,16 +218,16 @@ const clip: Clip = {
     { at: 4.85, kind: 'pop', actor: 'yang', emoji: '👀', dx: -7, dy: 2, dur: 0.6, scale: 1.6 },
     ...s3.fx,
     // 纏三圈
-    ...COIL_Y.flatMap((cy, i) => coil(WRAP + 0.08 * i, UNWRAP + 0.1 - WRAP - 0.08 * i, X2, cy, 9.5, 2.6)),
+    ...COIL_Y.flatMap((cy, i) => coil(WRAP + 0.08 * i, UNWRAP + 0.1 - WRAP - 0.08 * i, cy, 9.5, 2.6)),
     { at: WRAP + 0.35, kind: 'dizzy', actor: 'yang', dur: 0.8 },
     // 語詞那一刻
     { at: WORD + 0.05, kind: 'burst', actor: 'giraffe', emoji: '✨', n: 6, dx: -8, dy: 12, dur: 0.5 },
     ...s4.fx,
     // 拉到底：另一頭是一隻小小的蛇，跟他揮揮手
-    { at: H4 - 0.02, dur: 0.45, kind: 'line', actor: 'yang', dx: FIST.dx, dy: FIST.dy, target: 'snake', color: SNAKE, width: SNAKE_W },
+    body(H4 - 0.02, 0.45, 'yang', FIST, 'snake'),
     // 落地以後接到小蛇的尾巴（不蓋住牠）；牠溜回洞裡時蛇身跟著收回去
-    { at: H4 + 0.38, dur: 10.45 - H4 - 0.38, kind: 'line', actor: 'yang', dx: FIST.dx, dy: FIST.dy, to: { x: SNX + TAIL.dx, y: SNY + TAIL.dy }, color: SNAKE, width: SNAKE_W },
-    { at: 10.4, dur: 0.3, kind: 'line', actor: 'snake', dx: TAIL.dx, dy: TAIL.dy, target: 'yang', color: SNAKE, width: SNAKE_W },
+    body(H4 + 0.38, 10.45 - H4 - 0.38, 'yang', FIST, { x: SNX + TAIL.dx, y: SNY + TAIL.dy }),
+    body(10.4, 0.3, 'snake', TAIL, 'yang'),
     { at: H4 + 0.5, kind: 'pop', actor: 'snake', emoji: '👋', dx: -2, dur: 0.6, scale: 2 },
     { at: H4 + 0.45, kind: 'pop', actor: 'yang', emoji: '❗', dx: -4, dur: 0.5, scale: 1.6 },
     { at: H4 + 0.45, kind: 'dizzy', actor: 'giraffe', dur: 0.6 },

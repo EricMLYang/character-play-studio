@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move } from '../clip'
 import { partColor } from '../parts'
+import { rope } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 七（v2）：熱心的浣熊花生排好一道七種顏色的彩虹（一條一條亮過去，數到七）。每次排好他就得意地轉身——
@@ -16,7 +17,7 @@ const RX = 36
 const RC = { x: 100, y: 74 }
 /** 七條色帶的半徑（外圈紅 → 內圈紫）與粗細 */
 const radius = (i: number) => 36 - 3.1 * i
-const BW = 2.8
+const BW = 3.15
 const COLORS = ['#E53935', '#FB8C00', '#F9C80E', '#43A047', '#1E88E5', '#3F51B5', '#8E24AA']
 /** 尾巴的顏色（灰色毛） */
 const TAIL = '#55525E'
@@ -24,7 +25,7 @@ const TAIL = '#55525E'
 const HIT = { x: 66, y: 62 }
 
 type V = { x: number; y: number }
-const SEG = 9
+const SEG = 18
 /** 一條色帶的折線：半圓（rot 度轉一下、sy 壓扁） */
 function arcPts(r: number, cx = RC.x, cy = RC.y, rot = 0, sy = 1): V[] {
   const c = Math.cos((rot * Math.PI) / 180), s = Math.sin((rot * Math.PI) / 180)
@@ -34,11 +35,9 @@ function arcPts(r: number, cx = RC.x, cy = RC.y, rot = 0, sy = 1): V[] {
     return { x: cx + x * c - y * s, y: cy + x * s + y * c }
   })
 }
-/** 把折線畫成一段一段的線（錨在看不見的 rb 上，dx／dy 就是舞台座標） */
+/** 一條色帶：圓順的一條，一出現就是整條 */
 function strip(at: number, dur: number, pts: V[], color: string, width = BW): Fx[] {
-  const out: Fx[] = []
-  for (let j = 0; j < pts.length - 1; j++) out.push({ at, dur, kind: 'line', actor: 'rb', dx: pts[j].x, dy: pts[j].y, to: pts[j + 1], color, width })
-  return out
+  return [rope(at, dur, pts, color, width, { grow: 0.08 })]
 }
 /** 整整齊齊的彩虹：七條從外圈（紅）開始一條一條亮過去，第 i 條在 at + gap × i 出現、end(i) 收掉 */
 function rainbow(at: number, gap: number, end: (i: number) => number): Fx[] {
@@ -137,7 +136,7 @@ const wrapped = (at: number, end: number): Fx[] =>
 /** 被捲過來的那一下：七條從彩虹拉成直直的線，一路連到他身上 */
 const pulled = (at: number, dur: number): Fx[] =>
   COLORS.flatMap((c, i) => {
-    const p = arcPts(radius(i))[3]
+    const p = arcPts(radius(i))[SEG / 3]
     return strip(at, dur, [p, { x: AWAY + 4, y: 57 + 2.2 * i }], c)
   })
 
@@ -148,8 +147,6 @@ const clip: Clip = {
   duration: 15,
   bg: { top: '#CDEBFF', bottom: '#F2FAFF', floor: '#A8D98A', scenery: 'hills' },
   actors: [
-    // 看不見的錨：彩虹的線都掛在它身上（dx／dy 直接是舞台座標）
-    { id: 'rb', emoji: '⭐', x: 0, y: 0, size: 40, hidden: true },
     { id: 'raccoon', emoji: 'hero:raccoon/walk', x: RX, y: RY, size: RS, flip: true, hidden: true },
   ],
   moves: [

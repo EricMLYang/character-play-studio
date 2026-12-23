@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { part, smooth } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 哭（v2）：小恐龍的冰淇淋「啪」掉在地上，他吸一大口氣——「哇——！」張大嘴大哭，兩道藍色的眼淚像噴泉一樣從兩隻眼睛往兩邊噴出來。
@@ -58,10 +59,6 @@ const WATER = '#49ADF2'
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; lights: Light[] }
 
-/** 一段線（錨在看不見的 sea 上，sea 在 0,0，所以 dx／dy 就是舞台座標） */
-const seg = (at: number, dur: number, a: Vec, b: Vec, color: string, width: number): Fx =>
-  ({ at, dur, kind: 'line', actor: 'sea', dx: a.x, dy: a.y, to: b, color, width })
-
 /** 噴泉有多大：最高點的 y、往旁邊噴多遠、多粗、落在哪個高度（地上／水面） */
 type Level = { apex: number; reach: number; width: number; land: number }
 const LEVELS: Level[] = [
@@ -88,20 +85,26 @@ function arc(eye: Vec, dir: number, lv: Level, wob: number, n = 11): Vec[] {
 }
 
 /**
- * 兩道眼淚噴泉：每 0.1 秒重畫一次（高度微微晃、亮的水紋一格一格往前流），粗的深藍＋亮的水芯；
+ * 兩道眼淚噴泉：高度微微晃、亮的水紋一直往前流，粗的深藍＋亮的水芯；
  * 落地的地方一直濺水花。eyes 是兩個眼角。
  */
 function fountain(at: number, dur: number, lv: Level, k: number, eyes: [Vec, Vec] = [EYE_L, EYE_R]): Fx[] {
-  const out: Fx[] = []
-  const step = 0.1
-  for (let s = 0; at + s * step < at + dur - 0.06; s++) {
-    const t = at + s * step
-    const d = Math.min(0.22, at + dur - t)
-    const wob = (s % 2 ? 1 : -1) * (0.5 + 0.25 * k)
-    const arcs = [arc(eyes[0], -1, lv, wob), arc(eyes[1], 1, lv, wob)]
-    for (const pts of arcs) for (let i = 0; i < pts.length - 1; i++) out.push(seg(t, d, pts[i], pts[i + 1], TEAR, lv.width))
-    for (const pts of arcs) for (let i = 0; i < pts.length - 1; i++) if ((i + 3 - (s % 3)) % 3 === 0) out.push(seg(t, d, pts[i], pts[i + 1], TEAR_HI, lv.width * 0.38))
-  }
+  const out: Fx[] = [{ at, dur, kind: 'shape', draw: (t) => {
+    const wob = (0.5 + 0.25 * k) * Math.sin((t - at) * 16)
+    const o = Math.min(1, (at + dur - t) / 0.12), long = Math.min(1, (t - at) / 0.18)
+    const N = 33
+    return ([[eyes[0], -1], [eyes[1], 1]] as [Vec, number][]).flatMap(([e, dir]) => {
+      const pts = arc(e, dir, lv, wob, N)
+      const shown = part(pts, long)
+      if (shown.length < 2) return []
+      const flow = Array.from({ length: 5 }, (_, i) => Math.floor((((i + (t - at) * 5) % 5) / 5) * N)).filter((i) => i + 4 < shown.length)
+      return [
+        { d: smooth(shown), stroke: '#0F6CCB', sw: lv.width + 1, o },
+        { d: smooth(shown), stroke: TEAR, sw: lv.width, o },
+        ...flow.map((i) => ({ d: smooth(pts.slice(i, i + 4)), stroke: TEAR_HI, sw: lv.width * 0.34, o })),
+      ]
+    })
+  } }]
   // 落地的水花（一次比一次大）
   for (let t = at + 0.12; t < at + dur - 0.2; t += 0.32) {
     for (const [e, dir] of [[eyes[0], -1], [eyes[1], 1]] as [Vec, number][]) {
@@ -111,12 +114,26 @@ function fountain(at: number, dur: number, lv: Level, k: number, eyes: [Vec, Vec
   return out
 }
 
-/** 地上的淚水：一排一排的藍色橫線疊成水面，從他腳下往兩邊漫開、由下往上漲；退的時候由上往下退 */
-function water(at: number, until: number, ys: number[], width = 3.4, x0 = -14, x1 = 174): Fx[] {
-  return ys.flatMap((y, j) => {
-    const start = at + j * 0.06, end = until + (ys.length - 1 - j) * 0.06
-    return [x0, x1].map((x) => seg(start, end - start, { x: RX, y }, { x, y }, WATER, width))
-  })
+/** 地上的淚水：一片水從他腳下往兩邊漫開、由下往上漲到 top；退的時候往下退。bottom 沒給就是一直到畫面底 */
+function water(at: number, until: number, top: number, bottom = 114, x0 = -14, x1 = 174): Fx[] {
+  const from = Math.min(bottom, 92)
+  return [{ at, dur: until + 0.35 - at, kind: 'shape', draw: (t) => {
+    const p = Math.min(1, (t - at) / 0.35), q = Math.max(0, (t - until) / 0.35)
+    const spread = 1 - (1 - p) ** 2, y = from + (top - from) * spread * (1 - q)
+    const a = RX + (x0 - RX) * spread, b = RX + (x1 - RX) * spread
+    if (bottom < 100) {
+      // 腳邊一小攤：扁扁的橢圓
+      const rx = ((b - a) / 2) * (1 - q), ry = (bottom - top) / 2, cx = (a + b) / 2, cy = (top + bottom) / 2
+      return rx < 0.5 ? [] : [{ d: `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`, fill: '#7CCBF7', fill2: WATER, y0: top, y1: bottom, stroke: '#2F8FDC', sw: 0.5 }]
+    }
+    const N = 20
+    const face = Array.from({ length: N + 1 }, (_, i) => ({ x: a + ((b - a) * i) / N, y: y + 0.6 * Math.sin(i * 1.4 + t * 5) }))
+    const line = smooth(face)
+    return [
+      { d: `${line}L${b} ${bottom}L${a} ${bottom}Z`, fill: '#6CC3F6', fill2: '#2C8BE0', y0: y, y1: 94 },
+      { d: line, stroke: '#E8F7FF', sw: 0.9 },
+    ]
+  } }]
 }
 
 /**
@@ -204,8 +221,8 @@ const s3 = sniff(BEAT)
 const s4 = sniff(GIVE)
 
 /** 水面：第 2 次以後前面的草地上一片水，第 3 次再漲到膝蓋 */
-const SHEET = [88.6, 85.4, 82.2, 79.4]
-const KNEE = [76.2, 73, 70.2]
+const SHEET = 77.7
+const KNEE = 68.5
 /** 水開始退 */
 const DRAIN = EAT + 0.05
 /** 氣球（楊捷睿伸手拿著，跟著他走）：錨在他頭上，放大以後在他前面、兩個人中間 */
@@ -221,8 +238,6 @@ const clip: Clip = {
   // 暖暖的蜜桃色天空、綠草地：藍色的眼淚和淚水跳得出來
   bg: { top: '#FFD8BE', bottom: '#FFF3E4', floor: '#BCDD96', scenery: 'hills' },
   actors: [
-    // 看不見的錨點：眼淚、水面的線都掛在它身上（在 0,0，不會動）
-    { id: 'sea', emoji: '🟦', x: 0, y: 0, size: 1, hidden: true, float: true },
     { id: 'rex', emoji: 'hero:rex/happy', x: RX, y: P, size: S },
     { id: 'cone', emoji: '🍦', x: HAND.x, y: HAND.y, size: CS, float: true, pivot: 'center' },
     { id: 'yang', emoji: 'hero:yang/walk', x: Y0, y: PY, size: SY, hidden: true, flip: true },
@@ -385,7 +400,7 @@ const clip: Clip = {
     ...all.flatMap((g) => g.fx),
     ...fountain(WORD, DW, WORD_LEVEL, 2),
     // 地上的淚水：腳邊一灘 → 一片水 → 淹到膝蓋；冰淇淋一吃到就退
-    ...water(C1 + 0.3, C2 + 0.3, [76], 2.4, RX - 24, RX + 22),
+    ...water(C1 + 0.3, C2 + 0.3, 74.8, 77.2, RX - 24, RX + 22),
     ...water(C2 + 0.25, DRAIN, SHEET),
     ...water(C3 + 0.3, DRAIN, KNEE),
     // 冰淇淋「啪」

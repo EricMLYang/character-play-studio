@@ -1,5 +1,6 @@
-import type { Build, Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
+import type { Build, Camera, Clip, Cue, Fx, Move, Shape, Vec } from '../clip'
 import { partColor } from '../parts'
+import { rope } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 湖（v2）：浣熊花生站在一大片平平靜靜的湖邊打水漂——每次撿起小石頭、身體往後一仰「咻」地甩出去，
@@ -25,7 +26,7 @@ const BX = 14
 const BY = 77 - 0.42 * BS
 
 // ---- 湖：水面與岸是一張圖（prop:lake-oval，畫在花生前面，走進去水才會淹到腿）；
-// 水紋、荷葉、蘆葦、漣漪、水柱是線（掛在看不見的錨點上，錨點在 0,0，dx／dy 就是舞台座標） ----
+// 水紋、荷葉、蘆葦、漣漪、水柱是平滑的色塊（fx 的 shape），畫在他前面 ----
 
 /** 湖的中心與半徑（橢圓、從側面看過去扁扁的） */
 const CX = 97
@@ -46,8 +47,6 @@ const inside = (p: Vec, k = 0.97) => ((p.x - CX) / RX) ** 2 + ((p.y - CY) / RYL)
 /** 漣漪：at 那一刻在 (x, y) 漾開，半徑長到 R，life 秒後散掉 */
 type Ripple = { at: number; x: number; y: number; R: number; life: number }
 
-type Seg = { a: Vec; b: Vec; color: string; width: number; layer: number }
-
 /** 水柱：回馬槍的大石頭「噗通」那一下，從落水的地方往上噴、再往左倒在花生頭上 */
 type Column = { at: number; x: number; y: number }
 
@@ -56,117 +55,78 @@ function lakeScale(t: number) {
   return 1 - ease(clamp01((t - SHRINK) / 0.32))
 }
 
-/** 某一刻湖面上那些線的樣子（一組線段，每段有自己的名字，前後格一樣就合併成一段） */
-function lakeFrame(t: number, ripples: Ripple[], col: Column): Map<string, Seg> {
-  const out = new Map<string, Seg>()
-  const s = lakeScale(t)
-  if (s < 0.999) return out
+/** 某一刻湖面上的東西：水紋 → 荷葉 → 蘆葦 → 漣漪 → 水柱 */
+function lakeShapes(t: number, ripples: Ripple[], col: Column): Shape[] {
+  const out: Shape[] = []
+  if (lakeScale(t) < 0.999) return out
   // 平平靜靜的幾道白色水紋（慢慢地左右漂一點點）
-  const drift = Math.sin(Math.floor(t * 4) / 4 * 1.3) * 1.2
+  const drift = Math.sin(t * 1.3) * 1.2
   const DASH: [number, number, number][] = [[70, 75.6, 7], [112, 75.2, 9], [92, 78.6, 6], [130, 80.8, 7], [62, 83.4, 8], [106, 85.3, 9]]
   DASH.forEach(([x, y, len], i) => {
-    const d = i % 2 ? drift : -drift
-    out.set(`d${i}`, { a: { x: x + d, y }, b: { x: x + d + len, y }, color: '#EAF8FF', width: 0.7, layer: 2 })
+    out.push({ d: `M${(x + (i % 2 ? drift : -drift)).toFixed(2)} ${y}q${len / 4} -.7 ${len / 2} 0t${len / 2} 0`, stroke: '#EAF8FF', sw: 0.6 })
   })
   // 遠的岸邊一抹亮光
-  out.set('hl', { a: { x: CX - 30, y: CY - RYL + 1.1 }, b: { x: CX + 30, y: CY - RYL + 1.1 }, color: '#C9EEFF', width: 0.8, layer: 2 })
-  // 兩片荷葉（浮在水上、扁扁的圓）
-  for (const [i, [x, y]] of ([[126, 84.5], [141, 77.2]] as [number, number][]).entries()) {
-    out.set(`p${i}`, { a: { x: x - 2.6, y }, b: { x: x + 2.6, y }, color: '#3E9B3A', width: 2.3, layer: 2 })
-    out.set(`pn${i}`, { a: { x: x + 0.4, y: y - 0.1 }, b: { x: x + 2.4, y: y - 0.5 }, color: '#76C95A', width: 0.6, layer: 2 })
+  out.push({ d: `M${CX - 30} ${CY - RYL + 1.3}Q${CX} ${CY - RYL + 0.5} ${CX + 30} ${CY - RYL + 1.3}`, stroke: '#C9EEFF', sw: 0.7, o: 0.8 })
+  // 兩片荷葉（浮在水上、扁扁的圓，缺一角）
+  for (const [x, y] of [[126, 84.5], [141, 77.2]]) {
+    out.push({ d: `M${x} ${y}L${x + 3.9} ${y - 0.5}A4 1.35 0 1 0 ${x + 2.6} ${y + 1.05}Z`, fill: '#6CC24A', fill2: '#3E9B3A', y0: y - 1.4, y1: y + 1.4, stroke: '#2B6E2A', sw: 0.4 })
   }
   // 岸邊的蘆葦（只有湖有，海沒有）：綠色的莖＋咖啡色的穗
   const REEDS: [number, number, number][] = [[42, 76, 11], [45, 75, 13], [48.5, 74.5, 9.5], [150, 75, 12], [153.5, 76, 10], [146.5, 74.2, 8.5]]
   REEDS.forEach(([x, y, h], i) => {
-    const lean = (i % 2 ? 0.7 : -0.7) + Math.sin(Math.floor(t * 4) / 4 * 2 + i) * 0.35
-    out.set(`r${i}`, { a: { x, y }, b: { x: x + lean, y: y - h }, color: '#4D8F2E', width: 0.75, layer: 3 })
-    out.set(`rt${i}`, { a: { x: x + lean * 0.86, y: y - h * 0.86 }, b: { x: x + lean * 1.02, y: y - h * 1.02 + 0.4 }, color: '#7A4B23', width: 1.5, layer: 3 })
+    const lean = (i % 2 ? 0.7 : -0.7) + Math.sin(t * 2 + i) * 0.35
+    const at = (k: number) => `${(x + lean * k * k).toFixed(2)} ${(y - h * k).toFixed(2)}`
+    out.push({ d: `M${at(0)}Q${x} ${y - h * 0.5} ${at(1)}`, stroke: '#4D8F2E', sw: 0.8 })
+    out.push({ d: `M${x} ${y}q${i % 2 ? 1.6 : -1.6} ${-h * 0.3} ${i % 2 ? 2.4 : -2.4} ${-h * 0.55}`, stroke: '#67A83E', sw: 0.7 })
+    out.push({ d: `M${at(0.8)}L${at(0.98)}`, stroke: '#4E2D14', sw: 2 }, { d: `M${at(0.8)}L${at(0.98)}`, stroke: '#8A5529', sw: 1.4 })
   })
-  // 漣漪：一圈白色的扁圓，漾開、外面再跟一圈
-  ripples.forEach((r, j) => {
+  // 漣漪：一圈白色的扁圓，漾開、外面再跟一圈；碰到岸邊就斷開，快散掉時變淡
+  for (const r of ripples) {
     const a = (t - r.at) / r.life
-    if (a < 0 || a > 1) return
-    for (const [m, lag] of [[0, 0], [1, 0.22]] as [number, number][]) {
+    if (a < 0 || a > 1) continue
+    for (const [m, lag] of [[0, 0], [1, 0.22]]) {
       const q = (a - lag) / (1 - lag)
       if (q <= 0) continue
       const rad = r.R * (0.3 + 0.7 * easeOut(q)) * (m ? 0.62 : 1)
-      const N = 18
-      for (let i = 0; i < N; i++) {
-        const p0 = { x: r.x + Math.cos((i / N) * Math.PI * 2) * rad, y: r.y + Math.sin((i / N) * Math.PI * 2) * rad * 0.3 }
-        const p1 = { x: r.x + Math.cos(((i + 1) / N) * Math.PI * 2) * rad, y: r.y + Math.sin(((i + 1) / N) * Math.PI * 2) * rad * 0.3 }
-        if (!inside(p0) || !inside(p1)) continue
-        // 快散掉的時候變細
-        const w = (q > 0.75 ? 0.4 : 0.6) * (m ? 0.8 : 1)
-        out.set(`z${j}-${m}-${i}`, { a: p0, b: p1, color: '#FFFFFF', width: w, layer: 4 })
+      const N = 40
+      let d = '', pen = false
+      for (let i = 0; i <= N; i++) {
+        const p = { x: r.x + Math.cos((i / N) * Math.PI * 2) * rad, y: r.y + Math.sin((i / N) * Math.PI * 2) * rad * 0.3 }
+        if (!inside(p)) { pen = false; continue }
+        d += `${pen ? 'L' : 'M'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`
+        pen = true
       }
+      if (d) out.push({ d, stroke: '#FFFFFF', sw: m ? 0.5 : 0.7, o: Math.min(1, (1 - q) / 0.4) })
     }
-  })
-  // 水柱：先往上噴（白藍兩色），再一片一片往左倒到花生頭上
+  }
+  // 水柱：先往上噴，再一片往左倒到花生頭上
   const c = t - col.at
   if (c >= 0 && c < 0.75) {
     const up = easeOut(clamp01(c / 0.22))
     const fall = clamp01((c - 0.45) / 0.3)
     const H = 26 * up * (1 - 0.7 * fall)
-    for (const [i, dx] of [-4.5, -1.5, 1.5, 4.5].entries()) {
-      if (H < 1) break
-      const h = H * (i === 1 || i === 2 ? 1 : 0.72)
-      out.set(`c${i}`, { a: { x: col.x + dx * 0.6, y: col.y }, b: { x: col.x + dx, y: col.y - h }, color: i % 2 ? '#3D9BEA' : '#9FDBFF', width: 3.2, layer: 5 })
+    if (H > 1) {
+      const { x, y } = col
+      // 底窄頂寬、頂上三朵水花
+      const d = `M${x - 4} ${y}C${x - 3.4} ${y - H * 0.5} ${x - 6} ${y - H * 0.6} ${x - 6.6} ${y - H * 0.78}q-.4 -3 2.4 -3.4q.6 -4.4 4.2 ${(-H * 0.22).toFixed(2)}q4 -.6 4.4 ${(H * 0.2).toFixed(2)}q3 .6 2.4 3.6C${x + 6} ${y - H * 0.6} ${x + 3.4} ${y - H * 0.5} ${x + 4} ${y}Z`
+      out.push({ d, fill: '#9FDBFF', fill2: '#3D9BEA', y0: y - H, y1: y, stroke: '#2C7CC9', sw: 0.6 })
+      for (const dx of [-1.8, 1.6]) out.push({ d: `M${x + dx} ${y - 1.5}L${x + dx * 1.6} ${y - H * 0.72}`, stroke: '#EAF8FF', sw: 0.9, o: 0.85 })
     }
   }
   return out
 }
 
-/** 水柱倒下來那一片：從水柱頂上往左畫一道道弧線，一段一段長過去，落在花生頭上 */
+/** 水柱倒下來那一片：從水柱頂上往左畫幾道弧線長過去，落在花生頭上 */
 function sheet(at: number, from: Vec, head: Vec): Fx[] {
-  const fx: Fx[] = []
   const arcs = [
     { apex: 50, land: { x: head.x + 2, y: head.y }, w: 4.4 },
     { apex: 53, land: { x: head.x - 6, y: head.y + 4 }, w: 3.6 },
     { apex: 55, land: { x: head.x + 9, y: head.y + 5 }, w: 3.0 },
   ]
-  const N = 10
-  for (const [j, a] of arcs.entries()) {
-    const pts = Array.from({ length: N + 1 }, (_, i) => {
-      const s = i / N
-      const x = from.x + (a.land.x - from.x) * s
-      const y = from.y + (a.land.y - from.y) * s - 4 * (from.y - a.apex) * s * (1 - s)
-      return { x, y }
-    })
-    for (let i = 0; i < N; i++) {
-      const t = at + j * 0.03 + i * 0.022
-      fx.push({ at: t, dur: at + 0.5 - t, kind: 'line', actor: 'water', dx: pts[i].x, dy: pts[i].y, to: pts[i + 1], color: '#3D9BEA', width: a.w })
-      if (i % 2 === 0) fx.push({ at: t, dur: at + 0.5 - t, kind: 'line', actor: 'water', dx: pts[i].x, dy: pts[i].y, to: pts[i + 1], color: '#D8F1FF', width: a.w * 0.35 })
-    }
-  }
-  return fx
-}
-
-/** 把湖面上的線每 0.05 秒取一格，前後格一樣的線段合成一段，變成一串 line 效果（照圖層排：水紋、漣漪、水柱） */
-function lakeFx(end: number, ripples: Ripple[], col: Column): Fx[] {
-  const fx: (Fx & { layer: number })[] = []
-  const open = new Map<string, { seg: Seg; at: number }>()
-  const same = (p: Seg, q: Seg) => Math.abs(p.a.x - q.a.x) < 0.05 && Math.abs(p.a.y - q.a.y) < 0.05 && Math.abs(p.b.x - q.b.x) < 0.05 && Math.abs(p.b.y - q.b.y) < 0.05 && p.color === q.color && p.width === q.width
-  const close = (key: string, t: number, last: boolean) => {
-    const o = open.get(key)!
-    // 多留 0.12 秒跟下一段疊在一起，換段的時候不會閃
-    fx.push({ at: o.at, dur: t - o.at + (last ? 0 : 0.12), kind: 'line', actor: 'water', dx: o.seg.a.x, dy: o.seg.a.y, to: o.seg.b, color: o.seg.color, width: o.seg.width, layer: o.seg.layer })
-    open.delete(key)
-  }
-  const STEP = 0.05
-  for (let n = 0; n * STEP < end - 1e-6; n++) {
-    const t = +(n * STEP).toFixed(3)
-    const frame = lakeFrame(t, ripples, col)
-    for (const key of [...open.keys()]) {
-      const now = frame.get(key)
-      if (!now || !same(now, open.get(key)!.seg)) close(key, t, false)
-    }
-    for (const [key, seg] of frame) if (!open.has(key)) open.set(key, { seg, at: t })
-  }
-  for (const key of [...open.keys()]) close(key, end, true)
-  // 第一格就要看得到整個湖：一開始就在的線提早 0.15 秒出來（線要 0.12 秒才長完）
-  for (const f of fx) if (f.at === 0) { f.at = -0.15; f.dur = (f.dur ?? 0) + 0.15 }
-  // 效果照陣列順序畫：照圖層排好，漣漪才會在水面上面
-  return fx.sort((p, q) => p.layer - q.layer).map(({ layer: _l, ...f }) => f)
+  return arcs.map((a, j) => rope(at + j * 0.03, 0.5 - j * 0.03, Array.from({ length: 15 }, (_, i) => {
+    const s = i / 14
+    return { x: from.x + (a.land.x - from.x) * s, y: from.y + (a.land.y - from.y) * s - 4 * (from.y - a.apex) * s * (1 - s) }
+  }), '#3D9BEA', a.w, { shine: '#D8F1FF', grow: 0.22, fade: 0.15 }))
 }
 
 // ---- 時間表 ----
@@ -228,7 +188,7 @@ ripples.push({ at: WORD + 0.3, x: WADE.x + 2, y: WATER_Y - 1.5, R: 14, life: 1.0
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[] }
 
 /**
- * 打水漂：往後仰（預備）→「咻」甩出去 → 每碰到水面一下「咚」＋水花＋一圈漣漪（漣漪在 lakeFrame 畫）。
+ * 打水漂：往後仰（預備）→「咻」甩出去 → 每碰到水面一下「咚」＋水花＋一圈漣漪（漣漪在 lakeShapes 畫）。
  * k 越大，往後仰得越多、鏡頭震得越大。
  */
 function skip(th: Throw, k: number, windup: number): Gag {
@@ -355,8 +315,6 @@ const clip: Clip = {
   // 淡藍的天、綠油油的草地：中間一池藍色的湖跳得出來
   bg: { top: '#CDEBFF', bottom: '#F2FAFF', floor: '#A6D98A', scenery: 'hills' },
   actors: [
-    // 看不見的錨點：湖面、漣漪、水柱的線都掛在 water 身上（在 0,0，不會動）；stone 是打水漂的小石片
-    { id: 'water', emoji: '🟦', x: 0, y: 0, size: 1, hidden: true, float: true },
     { id: 'stone', emoji: '🟦', x: HAND_UP.x, y: HAND_UP.y, size: 1, hidden: true, float: true },
     { id: 'boulder', emoji: 'prop:rock', x: BX, y: BY, size: BS, pivot: 'center' },
     { id: 'raccoon', emoji: 'hero:raccoon/walk', x: SHORE, y: RY, size: RS, flip: true },
@@ -416,7 +374,7 @@ const clip: Clip = {
     { at: 14.3, dur: 0.5, do: 'pulse' },
   ],
   fx: [
-    ...lakeFx(ASK, ripples, { at: S4, x: SPLASH_AT.x, y: SPLASH_AT.y }),
+    { at: 0, dur: ASK, kind: 'shape', draw: (t) => lakeShapes(t, ripples, { at: S4, x: SPLASH_AT.x, y: SPLASH_AT.y }) },
     ...g1.fx,
     ...g2.fx,
     ...g3.fx,

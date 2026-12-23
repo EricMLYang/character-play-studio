@@ -358,9 +358,10 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
               </g>
             })}
             {f.beam && <polygon points={f.beam.map((q) => `${q.x},${q.y}`).join(' ')} fill="#FFF27A" opacity=".45" />}
+            {/* 線外圈一層淡淡的光；粗線的光只多一點點，不然會糊成一大圈 */}
             {f.line && <>
               <line x1={f.line.from.x} y1={f.line.from.y} x2={f.line.to.x} y2={f.line.to.y} stroke={f.line.color}
-                strokeWidth={f.line.width * 2.6} strokeLinecap="round" opacity=".3" />
+                strokeWidth={Math.min(f.line.width * 2.6, f.line.width + 2)} strokeLinecap="round" opacity=".3" />
               <line x1={f.line.from.x} y1={f.line.from.y} x2={f.line.to.x} y2={f.line.to.y} stroke={f.line.color}
                 strokeWidth={f.line.width} strokeLinecap="round" />
             </>}

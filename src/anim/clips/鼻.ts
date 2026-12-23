@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move } from '../clip'
 import { partColor } from '../parts'
+import { rope } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 鼻（v2）：小恐龍的鼻子超靈。畫面另一邊放著一個倒扣的紙箱（看不到裡面），他閉上眼睛、鼻子抬高「吸、吸、吸」，
@@ -47,11 +48,11 @@ const STINK = '#4CAF1A'
 
 /**
  * 一條彎彎的味道線：從 from 先往上飄、再彎彎曲曲地鑽到 to，一段一段長出來（從箱子那頭先出現）。
- * 用 line 效果串起來：每一段掛在 actor 身上（dx／dy 對到那一點），線很粗、外面還有一圈光，淺色背景上看得清楚。
+ * 圓順的一條、外面還有一圈淡淡的光，淺色背景上看得清楚。
  */
-function trail(at: number, dur: number, actor: string, anchor: { x: number; y: number }, from: { x: number; y: number }, to: { x: number; y: number },
+function trail(at: number, dur: number, from: { x: number; y: number }, to: { x: number; y: number },
   color: string, width = 1.5, lift = 12): Fx[] {
-  const N = 12
+  const N = 30
   const ctrl = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - lift }
   const pt = (q: number) => {
     const b = { x: (1 - q) ** 2 * from.x + 2 * (1 - q) * q * ctrl.x + q * q * to.x, y: (1 - q) ** 2 * from.y + 2 * (1 - q) * q * ctrl.y + q * q * to.y }
@@ -59,13 +60,7 @@ function trail(at: number, dur: number, actor: string, anchor: { x: number; y: n
     const w = 2.4 * Math.sin(q * Math.PI * 5) * Math.sin(q * Math.PI)
     return { x: b.x, y: b.y + w }
   }
-  const out: Fx[] = []
-  for (let i = 0; i < N; i++) {
-    const a = pt(i / N), b = pt((i + 1) / N)
-    const t0 = at + i * 0.025
-    out.push({ at: t0, dur: dur - i * 0.025, kind: 'line', actor, dx: a.x - anchor.x, dy: a.y - anchor.y, to: b, color, width })
-  }
-  return out
+  return [rope(at, dur, Array.from({ length: N + 1 }, (_, i) => pt(i / N)), color, width, { edge: color, edgeW: 2, edgeO: 0.28, grow: 0.28 })]
 }
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[] }
@@ -93,7 +88,7 @@ function sniff(at: number, k: number, bx: number, bs: number, x = SX, color = SC
     { at, dur: 0.15, actor: 'rex', do: 'rotateTo', amount: -UP },
   ]
   const fx: Fx[] = [
-    ...trail(at + 0.04, SNIFF - 0.02, 'rex', { x, y: P }, top, tip, color, 1.4 + 0.15 * k),
+    ...trail(at + 0.04, SNIFF - 0.02, top, tip, color, 1.4 + 0.15 * k),
   ]
   const cues: Cue[] = []
   for (let i = 0; i < 3; i++) {
@@ -307,15 +302,14 @@ const g3 = merge(
  */
 function stinkWaves(from: number, to: number): Fx[] {
   const x = B4 - GAP
-  const anchor = { x, y: P }
   const top = { x: B4, y: 77 - 0.75 * F4 * 1.2 }
   const out: Fx[] = []
   // 每一段線至少要 0.3 秒才長得完（trail 一段一段晚 0.025 秒出現），最後一波也在 to 之前收掉
   const d = 0.42
   for (let t = from, i = 0; t + d <= to; t += 0.24, i++) {
-    out.push(...trail(t, d, 'rex', anchor, { x: top.x - 2, y: top.y }, { x: B4 + 4 + (i % 2) * 3, y: 28 }, STINK, 2.1, 4))
-    out.push(...trail(t + 0.06, d - 0.06, 'rex', anchor, { x: top.x + 4, y: top.y + 2 }, { x: B4 + 20, y: 33 }, STINK, 1.9, 4))
-    if (i < 3) out.push(...trail(t + 0.04, d, 'rex', anchor, { x: top.x - 5, y: top.y + 2 }, noseAt('surprised', x), STINK, 2.1, 5))
+    out.push(...trail(t, d, { x: top.x - 2, y: top.y }, { x: B4 + 4 + (i % 2) * 3, y: 28 }, STINK, 2.1, 4))
+    out.push(...trail(t + 0.06, d - 0.06, { x: top.x + 4, y: top.y + 2 }, { x: B4 + 20, y: 33 }, STINK, 1.9, 4))
+    if (i < 3) out.push(...trail(t + 0.04, d, { x: top.x - 5, y: top.y + 2 }, noseAt('surprised', x), STINK, 2.1, 5))
   }
   return out
 }
