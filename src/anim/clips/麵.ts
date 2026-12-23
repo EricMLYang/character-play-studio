@@ -1,6 +1,7 @@
 import { baseActorsAt } from '../clip'
 import type { ActorState, Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { smooth as curve } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 麵（v2）：吸不完的麵條。左邊一大碗拉麵，豬探長從碗裡叼起一根麵，嘟起嘴「咻——」地吸，可是麵條怎麼吸都吸不完，
@@ -272,8 +273,6 @@ const clip: Clip = {
   duration: 15,
   bg: { top: '#FFE8CC', bottom: '#FFF8EE', floor: '#D9B68A', scenery: 'room' },
   actors: [
-    // 看不見的錨點（0,0）：麵條的每一段 tube 掛在這上面，dx／dy 就是舞台座標
-    { id: 'rb', emoji: '⭐', x: 0, y: 0, size: 2, hidden: true, float: true },
     { id: 'bowl', emoji: 'prop:noodles', x: BX, y: BY, size: BS, pivot: 'center' },
     { id: 'pig', emoji: 'hero:pig/walk', x: STAND, y: PY, size: PS, hidden: true },
   ],
@@ -408,36 +407,24 @@ const clip: Clip = {
   ],
 }
 
-// ---------- 麵條：照時間切片（每 1/30 秒；沒在動的時候合成一片），每一段是一根 tube ----------
+// ---------- 麵條：每一刻照豬探長和碗的位置算一次，畫成圓順的一條（深色描邊、上緣一道亮光） ----------
 {
-  const END = THROW + 0.4
   const pigI = clip.actors.findIndex((a) => a.id === 'pig')
   const bowlI = clip.actors.findIndex((a) => a.id === 'bowl')
-  const key = (sh: Shape[]) => sh.map((s) => s.pts.map((q) => `${q.x.toFixed(2)},${q.y.toFixed(2)}`).join(' ') + (s.mouth ? 'm' : '')).join('|')
-  const slices: { at: number; dur: number; sh: Shape[] }[] = []
-  let last = ''
-  for (let t = 0; t < END - 1e-6; t += 1 / 30) {
+  clip.fx!.push({ at: 0, dur: THROW + 0.4, kind: 'shape', draw: (t, where) => {
     const st = baseActorsAt(clip, t)
-    const p = st[pigI], b = st[bowlI]
-    const sh = t >= G4 ? shapes4(t, p, b) : shapesAt(t, p, b)
-    const k = key(sh)
-    if (k === last && slices.length) slices[slices.length - 1].dur += 1 / 30
-    else slices.push({ at: t, dur: 1 / 30, sh })
-    last = k
-  }
-  for (const s of slices) {
-    for (const shape of s.sh) {
-      const pts = shape.pts
-      // 接嘴巴的最後一段掛在豬探長身上（跟著他走路的上下顛，麵條才不會離開嘴巴）
-      const n = shape.mouth ? pts.length - 2 : pts.length - 1
-      for (let j = 0; j < n; j++) {
-        clip.fx!.push({ at: s.at, dur: s.dur, kind: 'tube', actor: 'rb', dx: pts[j].x, dy: pts[j].y, to: pts[j + 1], color: NOODLE, width: NW, n: 99 })
-      }
-      if (shape.mouth && pts.length >= 2) {
-        clip.fx!.push({ at: s.at, dur: s.dur, kind: 'tube', actor: 'pig', dx: MOUTH.x, dy: MOUTH.y, to: pts[pts.length - 2], color: NOODLE, width: NW, n: 99 })
-      }
-    }
-  }
+    const list = t >= G4 ? shapes4(t, st[pigI], st[bowlI]) : shapesAt(t, st[pigI], st[bowlI])
+    return list.filter((s) => s.pts.length > 1).flatMap((s) => {
+      // 接嘴巴的那一頭跟著他走路的上下顛，麵條才不會離開嘴巴
+      const pts = s.mouth ? [...s.pts.slice(0, -1), add(where('pig'), MOUTH)] : s.pts
+      const d = curve(pts)
+      return [
+        { d, stroke: '#7A4A10', sw: NW + 1.1 },
+        { d, stroke: NOODLE, sw: NW },
+        { d: curve(pts.map((q) => ({ x: q.x, y: q.y - 0.5 }))), stroke: '#FFF0A8', sw: 0.5, o: 0.9 },
+      ]
+    })
+  } })
 }
 
 export default clip

@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { part } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 雷（v2）：陰陰的傍晚，一朵大烏雲飄到小機器人頭上。雲裡先「滋…滋…」閃兩下光（他抬頭看，天線尖冒小火花）——
@@ -59,7 +60,7 @@ const BOLT = '#FFE21A'
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; lights: Light[] }
 
-/** 一道鋸齒：外圈白、內圈亮黃的粗線，從 from 一節一節接到 to（錨在 anchor 這個角色上，pos 是他當下的位置） */
+/** 一道鋸齒：外圈白、內圈亮黃的粗線，從 from 打到 to（跟著 anchor 這個角色上，pos 是他當下的位置） */
 function zigzag(at: number, dur: number, from: Vec, to: Vec, w: number, amp: number, anchor: { id: string; pos: Vec }, segs = 4): Fx[] {
   const pts: Vec[] = []
   for (let i = 0; i <= segs; i++) {
@@ -67,11 +68,17 @@ function zigzag(at: number, dur: number, from: Vec, to: Vec, w: number, amp: num
     const side = i === 0 || i === segs ? 0 : i % 2 ? amp : -amp
     pts.push({ x: from.x + (to.x - from.x) * k + side, y: from.y + (to.y - from.y) * k })
   }
-  const layer = (color: string, width: number): Fx[] => pts.slice(0, -1).map((p, i) => ({
-    at: at + i * 0.015, dur: dur - i * 0.015, kind: 'line', actor: anchor.id,
-    dx: p.x - anchor.pos.x, dy: p.y - anchor.pos.y, to: pts[i + 1], color, width,
-  } as Fx))
-  return [...layer('#FFFFFF', w * 1.9), ...layer(BOLT, w)]
+  // 一整條鋸齒，0.06 秒打到底，最後一下淡掉
+  return [{ at, dur, kind: 'shape', draw: (t, where) => {
+    const p = where(anchor.id), dx = p.x - anchor.pos.x, dy = p.y - anchor.pos.y
+    const d = part(pts, (t - at + 0.015) / 0.06).map((q, i) => `${i ? 'L' : 'M'}${(q.x + dx).toFixed(2)} ${(q.y + dy).toFixed(2)}`).join('')
+    const o = Math.min(1, (at + dur - t) / 0.1)
+    return [
+      { d, stroke: BOLT, sw: w * 2.8, o: o * 0.3 },
+      { d, stroke: '#FFFFFF', sw: w * 1.9, o },
+      { d, stroke: BOLT, sw: w, o },
+    ]
+  } }]
 }
 
 /**

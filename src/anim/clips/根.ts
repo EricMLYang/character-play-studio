@@ -1,6 +1,7 @@
-import type { Build, Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
+import type { Build, Camera, Clip, Cue, Fx, Move, Shape, Vec } from '../clip'
 import { easeBy } from '../clip'
 import { partColor } from '../parts'
+import { dots, part, taper } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 根（v2）：拔不起來。畫面下半是土的剖面（上緣是地面線），地上長著植物，地下看得到咖啡色的根。
@@ -109,7 +110,7 @@ function treeAt(t: number) {
   return { x: keyed(TREE_X, t), y: t > OUT ? GY + keyed(TREE_SINK, t) : groundAt(t), k: keyed(TREE_K, t) }
 }
 
-// ---- 根：一條一條的折線（以植物的根部為原點，y 往下），用 tube 畫成咖啡色、深色描邊的粗根 ----
+// ---- 根：一條一條的折線（以植物的根部為原點，y 往下），畫成頭粗尾細、深色描邊的根 ----
 type Root = { pts: [number, number][]; w0: number; w1: number; s?: number }
 const ROOT_COLOR = '#7A4521'
 
@@ -143,30 +144,24 @@ const R3: Root[] = [
   { pts: [[1.5, 9], [6, 14]], w0: 2.0, w1: 1.0, s: 0.4 },
 ]
 
-type Seg = { a: Vec; b: Vec; w: number }
+/** 一條根這一刻的樣子（頭粗尾細） */
+type Strand = { pts: Vec[]; w0: number; w1: number }
 
 /**
  * 一組根在某一刻的樣子：base 是根部、k 縮放、sx 左右收攏（拔出來吊著時往中間收）、
  * g 長到哪裡（0～1，分岔晚一點長）、wig 根尖扭動的幅度（抓緊、語詞那一刻）。
  */
-function drawRoots(out: Map<string, Seg>, id: string, roots: Root[], base: Vec, o: { k?: number; sx?: number; g?: number; wig?: number; t: number }) {
+function drawRoots(out: Strand[], roots: Root[], base: Vec, o: { k?: number; sx?: number; g?: number; wig?: number; t: number }) {
   const k = o.k ?? 1, sx = o.sx ?? 1, g = o.g ?? 1, wig = o.wig ?? 0
   roots.forEach((r, ri) => {
     const s = r.s ?? 0
     const gr = clamp01((g - s) / (1 - s))
     if (gr <= 0) return
     const n = r.pts.length - 1
-    const shown = gr * n
-    for (let i = 0; i < n && i < shown; i++) {
-      const f = Math.min(1, shown - i)
-      const p0 = r.pts[i], p1 = r.pts[i + 1]
-      const e0 = [p0[0], p0[1]], e1 = [p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f]
-      const sway = (j: number) => wig * (j / n) * Math.sin(o.t * 22 + ri * 1.7 + j)
-      const A = { x: q(base.x + (e0[0] * sx + sway(i)) * k), y: q(base.y + e0[1] * k) }
-      const B = { x: q(base.x + (e1[0] * sx + sway(i + f)) * k), y: q(base.y + e1[1] * k) }
-      const w = (r.w0 + (r.w1 - r.w0) * ((i + 0.5) / n)) * k
-      out.set(`${id}-${ri}-${i}`, { a: A, b: B, w: Math.round(w * 20) / 20 })
-    }
+    const pts = part(r.pts.map(([x, y], j) => ({
+      x: base.x + (x * sx + wig * (j / n) * Math.sin(o.t * 22 + ri * 1.7 + j)) * k, y: base.y + y * k,
+    })), gr)
+    if (pts.length > 1) out.push({ pts, w0: r.w0 * k, w1: (r.w0 + (r.w1 - r.w0) * gr) * k })
   })
 }
 
@@ -197,106 +192,54 @@ function plantBase(t: number): { base: Vec; sx: number; roots: Root[]; g: number
 }
 
 /** 回馬槍：從小樹左邊那條根鑽出土、捲住他的腳的那條根 */
-function grabRoot(out: Map<string, Seg>, t: number) {
+function grabRoot(out: Strand[], t: number) {
   if (t < GRAB || t > OUT + 0.15) return
   const g = t < OUT ? clamp01((t - GRAB) / 0.15) : 1 - clamp01((t - OUT) / 0.15)
   const foot = { x: XM + 3, y: GY + (t > YANK ? SINK * easeIn(clamp01((t - YANK) / 0.12)) : 0) - 2.2 }
   const tr = treeAt(t)
   const p0 = { x: tr.x - 11, y: GY + 5 }
   const pts: Vec[] = [p0, { x: p0.x - 5, y: Math.min(GY + 2, foot.y + 6) }, foot, { x: foot.x + 3.2, y: foot.y - 1.6 }, { x: foot.x + 4.2, y: foot.y + 1.2 }]
-  const n = pts.length - 1
-  for (let i = 0; i < n && i < g * n; i++) {
-    const f = Math.min(1, g * n - i)
-    const a = pts[i], b = { x: a.x + (pts[i + 1].x - a.x) * f, y: a.y + (pts[i + 1].y - a.y) * f }
-    out.set(`grab-${i}`, { a: { x: q(a.x), y: q(a.y) }, b: { x: q(b.x), y: q(b.y) }, w: i < 2 ? 2.8 : 2.2 })
-  }
+  if (g > 0.02) out.push({ pts: part(pts, g), w0: 3, w1: 1.8 })
 }
 
 /** 某一刻所有的根 */
-function rootsFrame(t: number): Map<string, Seg> {
-  const out = new Map<string, Seg>()
+function rootsFrame(t: number): Shape[] {
+  const out: Strand[] = []
   const p = plantBase(t)
-  if (p) drawRoots(out, 'p', p.roots, p.base, { sx: p.sx, g: p.g, t })
+  if (p) drawRoots(out, p.roots, p.base, { sx: p.sx, g: p.g, t })
   if (t >= GROW3 && t < OUT + 0.35) {
     const tr = treeAt(t)
     // 抓緊：第三次、回馬槍拔的時候根尖扭動；語詞那一刻也扭一扭
     const wig = (t > G3 + 0.2 && t < SNAP) || (t > G4 + 0.15 && t < YANK) ? 1.4 : t > WORD && t < WORD + 0.6 ? 2.2 : 0
-    drawRoots(out, 't', R3, { x: tr.x, y: tr.y }, { k: tr.k, g: clamp01((t - GROW3) / 0.6), wig, t })
+    drawRoots(out, R3, { x: tr.x, y: tr.y }, { k: tr.k, g: clamp01((t - GROW3) / 0.6), wig, t })
   }
   grabRoot(out, t)
-  return out
+  const ds = out.filter((r) => r.pts.length > 1).map((r) => taper(r.pts, r.w0, r.w1))
+  if (!ds.length) return []
+  // 先一起描邊、再一起填色：分岔的地方連成一整片，沒有接縫
+  return [{ d: ds.join(''), stroke: '#3E210D', sw: 1.2 }, ...ds.map((d) => ({ d, fill: ROOT_COLOR }))]
 }
 
-// ---- 土的剖面：一排一排的土色粗線疊起來（掛在看不見的錨點上，錨點在 0,0，dx／dy 就是舞台座標） ----
-type Line = { a: Vec; b: Vec; color: string; width: number; tube?: boolean }
-const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
-function mix(a: string, b: string, k: number) {
-  const A = hex(a), B = hex(b)
-  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join('')
-}
-const ROW = 2.3
-const ROW_W = 3.1
+// ---- 土的剖面：一整片上淺下深的土，上緣是草皮 ----
 /** 土裡的小石頭（x、離地面多深） */
 const PEBBLES: [number, number][] = [[14, 7], [36, 19], [52, 9], [150, 8], [128, 27], [8, 26], [62, 29], [148, 24]]
 
-function soilFrame(t: number): Map<string, Line> {
-  const out = new Map<string, Line>()
-  const g = q(groundAt(t))
-  if (g > 91) return out
-  // 每排的高度釘在固定的格子上：地面往下讓位時，上面幾排直接收掉、不跟著移動（線效果換格會從左邊長出來，看起來會拖影）；
-  // 只有最上面那一排跟著地面走。每排切成短短幾段，重新長出來時看不出來
-  const rows: [string, number][] = []
-  for (let i = 0; GY + 1.55 + i * ROW < 92.5; i++) {
-    const y = q(GY + 1.55 + i * ROW)
-    if (y > g + 2.2) rows.push([`r${i}`, y])
-  }
-  for (const [id, y] of rows) {
-    const color = mix('#E0BC86', '#B98B57', clamp01((y - GY) / 30))
-    for (let j = 0; j < 18; j++) out.set(`${id}-${j}`, { a: { x: -10 + j * 10, y }, b: { x: j * 10, y }, color, width: ROW_W })
-  }
-  PEBBLES.forEach(([x, d], i) => {
-    if (g + d < 91) out.set(`s${i}`, { a: { x, y: q(g + d) }, b: { x: x + 1.4, y: q(g + d - 0.3) }, color: '#9C8C7C', width: 1.8 })
-  })
-  // 地面線：一條綠綠的草皮，下面一條深一點的土邊
-  // 跟著地面走的最上面一排土、草皮：用 tube（不會長出來也不會淡掉，移動時不拖影；深色描邊剛好是土的上緣）
-  out.set('top', { a: { x: -12, y: q(g + 1.9) }, b: { x: 172, y: q(g + 1.9) }, color: '#E0BC86', width: 3.2, tube: true })
-  out.set('grass', { a: { x: -12, y: q(g) }, b: { x: 172, y: q(g) }, color: '#5BAA3C', width: 1.8, tube: true })
-  return out
+function soilFrame(t: number): Shape[] {
+  const g = groundAt(t)
+  if (g > 94) return []
+  const box = (y0: number, y1: number) => `M-14 ${y0.toFixed(2)}H174V${y1.toFixed(2)}H-14Z`
+  return [
+    { d: box(g, 114), fill: '#E0BC86', fill2: '#B98B57', y0: g, y1: g + 34 },
+    { d: dots(PEBBLES.flatMap(([x, d]) => [{ x, y: g + d, r: 1 }, { x: x + 1.5, y: g + d + 0.15, r: 0.75 }])), fill: '#9C8C7C' },
+    // 草皮下面一條深一點的土邊
+    { d: box(g + 0.6, g + 2), fill: '#A87843' },
+    { d: box(g - 0.9, g + 0.9), fill: '#6CBB46', fill2: '#4E9A33', y0: g - 0.9, y1: g + 0.9, stroke: '#2F6B22', sw: 0.4 },
+  ]
 }
+const soilFx: Fx[] = [{ at: 0, dur: ASK, kind: 'shape', draw: soilFrame }]
+const rootFx: Fx[] = [{ at: 0, dur: ASK, kind: 'shape', draw: rootsFrame }]
 
 const STEP = 0.04
-/** 每 STEP 取一格（取那一格中間的時間），前後格一樣的合成一段 */
-function sampled<S>(end: number, frame: (t: number) => Map<string, S>, same: (p: S, s: S) => boolean, emit: (s: S, at: number, dur: number, last: boolean) => Fx, start = 0): Fx[] {
-  const fx: Fx[] = []
-  const open = new Map<string, { seg: S; at: number }>()
-  const close = (key: string, t: number, last: boolean) => {
-    const o = open.get(key)!
-    fx.push(emit(o.seg, o.at, t - o.at, last))
-    open.delete(key)
-  }
-  for (let n = 0; start + n * STEP < end - 1e-6; n++) {
-    const t = +(start + n * STEP).toFixed(3)
-    const frame0 = frame(t + STEP / 2)
-    for (const key of [...open.keys()]) {
-      const now = frame0.get(key)
-      if (!now || !same(now, open.get(key)!.seg)) close(key, t, false)
-    }
-    for (const [key, seg] of frame0) if (!open.has(key)) open.set(key, { seg, at: t })
-  }
-  for (const key of [...open.keys()]) close(key, end, true)
-  return fx
-}
-const sameV = (a: Vec, b: Vec) => a.x === b.x && a.y === b.y
-
-const soilFx = sampled(ASK, soilFrame, (p, s) => sameV(p.a, s.a) && sameV(p.b, s.b) && p.width === s.width,
-  (s, at, dur, last) => s.tube ? { at, dur: dur + 0.002, kind: 'tube', actor: 'soil', dx: s.a.x, dy: s.a.y, to: s.b, color: s.color, width: s.width, n: 999 } : ({
-    // 一開場就在（線效果前 0.12 秒會從左邊長出來，提早開始）；換格時跟下一段疊 0.12 秒，不會閃
-    at: at === 0 ? -0.15 : at, dur: dur + (at === 0 ? 0.15 : 0) + (last ? 0 : 0.12),
-    kind: 'line', actor: 'soil', dx: s.a.x, dy: s.a.y, to: s.b, color: s.color, width: s.width,
-  }))
-const rootFx = sampled(ASK, rootsFrame, (p, s) => sameV(p.a, s.a) && sameV(p.b, s.b) && p.w === s.w,
-  (s, at, dur) => ({ at, dur: dur + 0.002, kind: 'tube', actor: 'soil', dx: s.a.x, dy: s.a.y, to: s.b, color: ROOT_COLOR, width: s.w, n: 999 }))
-
 // ---- 植物跟著根部走：每 STEP 一段直線 moveTo（跟根同一套時間） ----
 function track(actor: string, from: number, to: number, pos: (t: number) => Vec): Move[] {
   const out: Move[] = []
@@ -395,8 +338,6 @@ const clip: Clip = {
   // 淺藍的天、草綠的地；土是淺淺的土黃色，咖啡色的根跳得出來
   bg: { top: '#BFE3FF', bottom: '#EEF8FF', floor: '#A9D47A', scenery: 'hills' },
   actors: [
-    // 看不見的錨點：土和根的線都掛在它身上（在 0,0，不會動）
-    { id: 'soil', emoji: '🟫', x: 0, y: 0, size: 1, hidden: true, float: true },
     { id: 'plant', emoji: '🌱', x: XP, y: GY - 0.42 * PS, size: PS, float: true },
     { id: 'tree', emoji: 'prop:tree', x: XP, y: GY - 0.42 * TS, size: TS, float: true, hidden: true },
     { id: 'mouse', emoji: 'hero:mouse/dash', x: XM, y: my(GY), size: MS, flip: true },

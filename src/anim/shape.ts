@@ -86,3 +86,16 @@ export function windStreaks(at: number, ys: number[], x0: number, x1: number, c:
     return d ? [{ d, fill: c.color, stroke: c.edge, sw: 0.4, o: Math.min(1, (at + dur - t) / 0.15) }] : []
   } }
 }
+
+/** 一條頭粗尾細的帶子（樹根、尾巴）：沿著 pts 走，粗細從 w0 收到 w1，尾端是圓尖的 */
+export function taper(pts: Vec[], w0: number, w1: number): string {
+  const N = pts.length - 1
+  const side = (k: 1 | -1) => pts.map((p, i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(N, i + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1
+    const w = ((w0 + ((w1 - w0) * i) / N) / 2) * k
+    return { x: p.x - ((b.y - a.y) / l) * w, y: p.y + ((b.x - a.x) / l) * w }
+  })
+  const end = pts[N], back = pts[Math.max(0, N - 1)], l = Math.hypot(end.x - back.x, end.y - back.y) || 1
+  const tip = { x: end.x + ((end.x - back.x) / l) * w1 * 0.7, y: end.y + ((end.y - back.y) / l) * w1 * 0.7 }
+  return `${smooth([...side(1), tip, ...side(-1).reverse()])}Z`
+}

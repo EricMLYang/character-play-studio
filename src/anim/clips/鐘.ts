@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { rope, smooth } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 鐘（v2）：敲鐘被鐘聲震。畫面中間偏右吊著一口金黃色的大銅鐘，鐘錘上綁著一條繩子拖到地上。
@@ -41,7 +42,7 @@ const HAND = { dx: 9, dy: 3 }
 /** 繩子、鏈子的顏色 */
 const ROPE = '#C8894A'
 const CHAIN = '#8C6A3A'
-/** 聲波：黃色、有深色描邊（tube），在亮的天空上也看得清楚 */
+/** 聲波：黃色、有深色描邊，在亮的天空上也看得清楚 */
 const WAVE = '#FFD43B'
 /** 鐘被震飛出畫面的高度 */
 const SKY = -48
@@ -50,35 +51,27 @@ type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[] }
 
 /** 聲波最高、最低到圓心上下多遠（扁扁的，不掃到左上角的字框） */
 const WAVE_H = 12
-/** 一段「(」「)」形的聲波（拆成幾截 tube）：離圓心 RING 水平 r 遠、side 是 1（右）或 -1（左），上下兩端往回彎 */
-function arc(at: number, dur: number, r: number, side: 1 | -1, width: number): Fx[] {
-  const out: Fx[] = []
-  const N = 4
-  const h = Math.min(WAVE_H, 4 + r * 0.35)
-  const bow = Math.min(5, r * 0.18)
-  const pt = (u: number): Vec => ({ x: RING.x + side * (r - bow * u * u), y: RING.y + u * h })
-  for (let i = 0; i < N; i++) {
-    const p = pt(-1 + (2 * i) / N)
-    const q = pt(-1 + (2 * (i + 1)) / N)
-    out.push({ at, dur, kind: 'tube', actor: 'mid', dx: p.x - RING.x, dy: p.y - RING.y, to: q, color: WAVE, width, n: 99 })
-  }
-  return out
-}
-
 /**
  * 「噹」的聲波：fronts 圈，一圈一圈從鐘口往左右兩邊擴散到 reach 那麼遠（往左的那邊撞到他）。
- * 每一圈是一格一格往外跳的弧，像卡通的聲波。
+ * 每一圈是左右一對兩端細、中間粗的月牙，越往外越大，到最遠的地方淡掉。
  */
 function waves(at: number, fronts: number, reach: number, width: number): Fx[] {
-  const out: Fx[] = []
-  for (let f = 0; f < fronts; f++) {
-    const start = at + f * 0.13
-    for (let r = 24, j = 0; r <= reach; r += 7, j++) {
-      const t = start + j * 0.035
-      out.push(...arc(t, 0.05, r, 1, width), ...arc(t, 0.05, r, -1, width))
-    }
-  }
-  return out
+  const SPEED = 190
+  return Array.from({ length: fronts }, (_, f): Fx => {
+    const t0 = at + f * 0.13, go = (reach - 24) / SPEED, dur = go + 0.14
+    return { at: t0, dur, kind: 'shape', draw: (t) => {
+      const u = t - t0, r = 24 + Math.min(u, go) * SPEED + Math.max(0, u - go) * 40
+      const h = Math.min(WAVE_H, 4 + r * 0.35), bow = Math.min(6, r * 0.2)
+      const o = Math.min(1, u / 0.04, (dur - u) / 0.14)
+      return ([1, -1] as const).map((side) => {
+        const edge = (k: 1 | -1) => Array.from({ length: 9 }, (_, j) => {
+          const v = -1 + j / 4
+          return { x: RING.x + side * (r - bow * v * v + k * width * 0.75 * (1 - v * v)), y: RING.y + v * h }
+        })
+        return { d: `${smooth(edge(1))}${smooth(edge(-1).reverse(), 'L')}Z`, fill: WAVE, stroke: '#B7791F', sw: 0.6, o }
+      })
+    } }
+  })
 }
 
 /** 鐘和綁在鐘錘上的繩頭、一起做同一個動作（抖、跳、轉） */
@@ -99,8 +92,17 @@ function lean(at: number, deg: number, dur: number, ease: Move['ease'] = 'out'):
 }
 
 /** 繩子：沒人拿時從鐘錘拖到地上；拉的時候從鐘錘拉到他手上 */
-const ropeIdle = (at: number, until: number): Fx => ({ at, dur: until - at, kind: 'tube', actor: 'clap', to: ROPE_END, color: ROPE, width: 1.6, n: 99 })
-const ropeHeld = (at: number, until: number): Fx => ({ at, dur: until - at, kind: 'tube', actor: 'jerry', dx: HAND.dx, dy: HAND.dy, target: 'clap', color: ROPE, width: 1.6, n: 99 })
+const LOOK = { edge: '#6B4420', edgeW: 0.9, shine: '#E8B87E', grow: 0, fade: 0.01 }
+const ropeIdle = (at: number, until: number): Fx => rope(at, until - at, (t, where) => {
+  // 從鐘錘直直垂下來，到地上彎過去，尾巴躺在他腳邊
+  const c = where('clap'), sway = Math.sin(t * 2.2) * 0.8, y = ROPE_END.y
+  return [c, { x: c.x - 1 + sway, y: c.y + 7 }, { x: c.x - 4 + sway * 0.6, y: y - 3.2 }, { x: c.x - 11, y: y - 0.2 }, { x: (c.x + ROPE_END.x) / 2, y: y + 1 }, { x: ROPE_END.x + 5, y: y - 0.6 }, ROPE_END]
+}, ROPE, 1.6, LOOK)
+const ropeHeld = (at: number, until: number): Fx => rope(at, until - at, (_t, where) => {
+  const h = where('jerry'), c = where('clap'), a = { x: h.x + HAND.dx, y: h.y + HAND.dy }
+  // 拉緊了只剩一點點垂；手後面多出一小截
+  return [{ x: a.x - 3, y: a.y + 5 }, a, { x: (a.x + c.x) / 2, y: (a.y + c.y) / 2 + 1.2 }, c]
+}, ROPE, 1.6, LOOK)
 
 /**
  * 同一個笑點：撿起繩子（hit − pre）→ 身體往後倒、鐘被拉得往他那邊斜 → 用力一拉，「噹！」（hit）：
@@ -201,8 +203,6 @@ const clip: Clip = {
   // 晴朗的淺藍天空、淺色地板：一身黑的小骷髏和金黃色的鐘都看得清楚
   bg: { top: '#9FD3F5', bottom: '#EAF6FD', floor: '#E9D8B4', scenery: 'hills' },
   actors: [
-    // 看不見的錨點：聲波的中心
-    { id: 'mid', emoji: '⚫', x: RING.x, y: RING.y, size: 1, hidden: true, float: true },
     // 小骷髏畫在鐘前面（陣列前面）：回馬槍躲進鐘裡時，鐘蓋住他的上半身
     { id: 'jerry', emoji: 'hero:jerry/walk', x: JX, y: JY, size: JS, flip: true },
     { id: 'bell', emoji: 'prop:bell', x: BELL.x, y: BELL.y, size: BS, float: true, pivot: 'center' },
