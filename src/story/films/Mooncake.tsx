@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { loadChar } from '../../play/Strokes'
 import type { StrokeData } from '../../play/building'
-import { Pig } from '../../play/bonus/Pig'
+import { Pig, type PigMood } from '../../play/bonus/Pig'
 import { Card } from '../../play/bonus/Kit'
 import { clamp01 } from '../../play/bonus/motion'
 import { boing, toot, twinkle } from '../../lib/sfx'
@@ -89,6 +89,36 @@ function Treat({ p, t }: { p: Pose; t: number }) {
   </>
 }
 
+/** 小豬每一頁的臉，跟著唸的那句走；沒列到的就是平常的笑臉。頁尾的臉要接得上下一頁開頭 */
+function pigMood(page: string, char: string, t: number, p: Pose): PigMood | undefined {
+  if (p.shock > 0) return 'gasp'
+  if (p.fart > .15) return 'ouch'
+  switch (page) {
+    case 'moon': return t > 2.2 ? 'sad' : undefined
+    case 'plate': return t < .9 ? 'sad' : t < 4 ? 'grin' : undefined
+    case 'toes': return t > 2 ? 'gasp' : undefined
+    case 'chase': return char === '跳' && t > 4.15 && t < 6.2 ? 'ouch' : undefined
+    case 'eyes': return t < 1.7 ? 'gasp' : 'sad'
+    case 'hello': return t < .8 ? 'sad' : t < 2 ? 'gasp' : t < 4.6 ? 'grin' : undefined
+    case 'home': return t > 1.3 ? 'sad' : undefined
+    case 'bed': return (char === '冰' && t > 2 && t < 5.4) || (char === '水' && t > 2.6 && t < 6) ? 'grin'
+      : t < 1.8 || char !== '水' ? 'sad' : undefined
+    case 'spout': return t > 1.3 ? 'gasp' : undefined
+    case 'bean': return t < .9 ? 'sad' : undefined
+    case 'fall': return 'gasp'
+    case 'sky': return char === '雲' && t > 4 ? 'grin' : 'gasp'
+    case 'together': return 'grin'
+    case 'gift': return t > 1.6 && t < 4.6 ? 'grin' : undefined
+    case 'listen': return t > .8 && t < 4.6 ? 'bliss' : undefined
+    case 'inside': return char === '蛋' && t > 3.6 ? (t < 4.7 ? 'gasp' : 'bliss') : t > 4.2 ? 'grin' : undefined
+  }
+}
+
+/** 小龜難過的時候：回不了家、往下掉；有水了、上冰玩、被接到就笑 */
+const turtleSad = (page: string, char: string, t: number) => page === 'eyes' || page === 'home' || page === 'fall'
+  || (page === 'bed' && !(char === '水' && t > 2.2) && !(char === '冰' && t > 2 && t < 5.4))
+  || (page === 'sky' && !(char === '雲' && t > 4))
+
 export function MoonFrame({ beat, t, age = 10, hits = 0 }: { beat: string; t: number; age?: number; hits?: number }) {
   const p = moonPose(beat,t)
   const { page, char, at, arc, span } = p
@@ -112,7 +142,7 @@ export function MoonFrame({ beat, t, age = 10, hits = 0 }: { beat: string; t: nu
       <Weather p={p} t={t}/>
       <ellipse cx={p.x} cy="375" rx="100" ry="14" opacity={.23*(1-p.up)} fill="#352039"/>
       <g transform={`translate(${p.x} ${p.y}) rotate(${nod + p.tilt*27 + wobble*9 + 12*p.leap + p.fart*12}) scale(${1+.21*p.swallow} 1)`}>
-        <Pig t={t} char="" tapAge={age} hits={hits} acting={{ lift: p.lift, stride: p.stride, look: 6, gasp }}/>
+        <Pig t={t} char="" tapAge={age} hits={hits} acting={{ lift: p.lift, stride: p.stride, look: 6, gasp, mood: pigMood(page, char, t, p) }}/>
         {bump > 0 && <ellipse cy="-108" rx="29" ry={bump*28} fill="#ff858e" stroke="#712738" strokeWidth="5"/>}
         {p.shock > 0 && <path d="M-45 -87L-57 -157L-20 -121L-12 -180L14 -130L49 -161L42 -89Z" fill="#48233d" stroke="#ffcb45" strokeWidth="4"/>}
       </g>
@@ -124,7 +154,7 @@ export function MoonFrame({ beat, t, age = 10, hits = 0 }: { beat: string; t: nu
       </g>}
       {page !== 'moon' && <g transform={`translate(${p.tx} ${p.ty + 3*sin(t*6)}) scale(${(p.kitchen ? .8 : .89)*(page === 'plate' ? at(.3,1.1) : 1)}) rotate(${wobble*8 + p.spout*420 + (page === 'inside' ? 5*sin(t*9) : 0)})`}>
         {page === 'plate' || !showFeet ? <Cake/> : <Turtle t={t} show={p.reveal} feet={p.feet} step={p.stride + p.feet*.25*sin(t*9) + p.wet*sin(t*8)}
-          sad={page === 'eyes' || page === 'home' || page === 'fall'}/>}
+          sad={turtleSad(page, char, t)}/>}
         {page === 'eyes' && [0,1].map(i => <text key={i} x={49+i*23} y={-70-i*32+sin(t*5)*10} fontSize="50" fill="#fffcc5">?</text>)}
       </g>}
       {(page === 'together' || (page === 'inside' && t > 5)) && [0,1,2].map(i =>
