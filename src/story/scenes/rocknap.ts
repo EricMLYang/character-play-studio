@@ -1,6 +1,7 @@
 import { scene } from '../scene'
 import { castScale } from '../../anim/clip'
 import type { Actor, Clip, Move, Vec } from '../../anim/clip'
+import { dots, taper } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 石頭人睡了：石頭人（hero:golem）的第二本。第一本「頭飛走了」是打噴嚏把頭噴飛；這本他從頭到尾都在睡（H 表「睡覺」九格）。
@@ -485,7 +486,14 @@ const scenes: Scenes = {
         { at: 1.3, kind: 'burst', ...HIVE, emoji: '✨', n: 6, scale: 0.6, dur: 0.5 },
         { at: 1.32, kind: 'burst', ...HIVE, emoji: '💨', n: 4, scale: 0.7, dur: 0.45 },
         // 蜂蜜流下來
-        { at: 1.95, kind: 'line', actor: 'hive', dx: -5, dy: 6, to: { x: r1(MOUTH.x - 1), y: r1(MOUTH.y - 1) }, color: '#F2AE0E', width: 1.6, dur: 1.5 },
+        // 蜂蜜從蜂窩邊慢慢流下來，貼著臉彎彎的，最下面一滴圓圓的
+        { at: 1.95, kind: 'shape', dur: 1.5, draw: (t, where) => {
+          const h = where('hive'), a = { x: h.x - 7, y: h.y + 6 }, b = { x: r1(MOUTH.x - 1), y: r1(MOUTH.y - 1) }
+          const go = Math.min(1, (t - 1.95) / 0.7), o = Math.min(1, (3.45 - t) / 0.15)
+          const at = (p: number) => ({ x: a.x + (b.x - a.x) * p - 1.6 * Math.sin(Math.PI * p), y: a.y + (b.y - a.y) * p })
+          const d = taper([0, 0.25, 0.5, 0.75, 1].map((p) => at(p * go)), 2.4, 1.1), drop = dots([{ ...at(go), r: 1.3 }])
+          return [{ d, stroke: '#9A5B06', sw: 0.9, o }, { d: drop, stroke: '#9A5B06', sw: 0.9, o }, { d, fill: '#FBB81C', o }, { d: drop, fill: '#FBB81C', o }]
+        } },
         { at: 2.5, kind: 'burst', ...on(HOME, 0.18, 0.45), emoji: '😋', n: 1, scale: 0.6, dur: 0.5 },
         { at: 3.15, kind: 'burst', ...on(HOME, 0.18, 0.42), emoji: '💕', n: 3, scale: 0.5, dur: 0.55 },
         { at: 3.55, kind: 'pop', x: 84, y: 30, emoji: '💢', scale: 0.7, dur: 0.6 },

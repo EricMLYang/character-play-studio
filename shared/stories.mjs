@@ -946,7 +946,7 @@ export const STORIES = [
       { id: 'behind', text: '大腳怪不見了？他在後面！' },
       { id: 'find', ask: '大家快用＿！', options: [
         { char: '鼻', emoji: '👃', text: '是鼻！聞到大腳了！', ok: true },
-        { char: '耳', emoji: '🌬️', text: '是耳！大家只聽到風！' },
+        { char: '耳', emoji: '🍃', text: '是耳！大家只聽到風！' },
         { char: '腦', emoji: 'prop:brain-hot', text: '是腦！想一想，頭好熱！' },
       ] },
       { id: 'turn', text: '大腳怪不看了！一，二，三！' },

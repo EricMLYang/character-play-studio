@@ -776,7 +776,7 @@ const scenes: Scenes = {
         { at: 1.4, kind: 'sweat', actor: 'bf', dur: 0.7 },
         { at: 2.5, kind: 'blow', actor: 'bf', dx: -6, dy: 2, to: { x: 40, y: 56 }, n: 7, scale: 1.8, dur: 0.8 },
         { at: 2.6, kind: 'rain', x: 60, y: 36, emoji: '🍃', n: 7, dur: 1.0 },
-        { at: 3.4, kind: 'pop', actor: 'yang', emoji: '🌬️', scale: 1.3, dur: 1.0 },
+        { at: 3.4, kind: 'pop', actor: 'yang', emoji: '🍃', scale: 1.3, dur: 1.0 },
         { at: 3.5, kind: 'pop', actor: 'pig', emoji: '❓', dur: 0.7 },
         { at: 3.3, kind: 'sweat', actor: 'bf', dx: 4, dur: 0.7 },
       ],
