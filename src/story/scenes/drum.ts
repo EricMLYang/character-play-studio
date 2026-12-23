@@ -1,5 +1,6 @@
 import { scene } from '../scene'
 import { castScale } from '../../anim/clip'
+import { flameJet } from '../../anim/shape'
 import type { Actor, Clip, Move, Vec } from '../../anim/clip'
 import type { Scenes } from './index'
 
@@ -928,7 +929,7 @@ const scenes: Scenes = {
         { at: 0.15, kind: 'swoosh', actor: 'cloud', to: AWAY, dur: 0.35 },
         { at: 1.7, kind: 'pop', ...SUN_BIG, emoji: '💢', scale: 1.0, dur: 0.6 },
         { at: 1.75, kind: 'burst', ...SUN_BIG, emoji: '🔥', n: 8, scale: 0.9, dur: 0.6 },
-        { at: 2.2, kind: 'blow', actor: 'sun', to: { x: 104, y: 36 }, emoji: '🔥', dur: 0.5 },
+        flameJet(2.2, 0.5, (w) => ({ x: w('sun').x + 8, y: w('sun').y + 5 }), { x: 104, y: 36 }, 6),
         ...[2.5, 2.9, 3.3].map((at): Fx => ({ at, kind: 'burst', actor: 'th', emoji: '🔥', n: 2, dy: 10, scale: 0.6, dur: 0.4 })),
         { at: 3.6, kind: 'burst', x: SIT.x, y: 70, emoji: 'prop:smoke', n: 1, scale: 1.3, dur: 0.5 },
         { at: 3.65, kind: 'puff', x: SIT.x, y: 72, dur: 0.6 },

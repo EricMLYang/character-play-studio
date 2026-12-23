@@ -1,5 +1,6 @@
 // 演的是字面意思：噴＋火＋龍——一隻感冒的小恐龍，一打噴嚏就噴火，把阿嬤晾的衣服一件一件烤焦（不是橘色有翅膀、尾巴有火的原作造型，也沒有蚊子）。
 import type { Camera, Cue, Fx, Move } from '../../anim/clip'
+import { flameJet } from '../../anim/shape'
 import { scene } from '../../story/scene'
 
 // 主軸笑點（一句話）：感冒的小恐龍「哈……哈……啾！」一打噴嚏就噴出火來，燒到的東西一次比一次大。
@@ -34,7 +35,7 @@ const look = (x: number, y: number, z: number) => ({ x: (x * z - 80) / (z - 1), 
 const HOLD = 0.6
 
 /**
- * 「哈……哈……啾！」：仰頭吸氣（yawn 姿勢＋拉長）兩下 → 噴嚏（sneeze 姿勢）那一刻一串火從嘴巴噴到 to，
+ * 「哈……哈……啾！」：仰頭吸氣（yawn 姿勢＋拉長）兩下 → 噴嚏（sneeze 姿勢）那一刻一大把火從嘴巴噴到 to，
  * 火球撞上去、一圈小火、黑煙往上冒 → 他傻眼停 HOLD 秒。k 是第幾次：火一次比一次粗、一次比一次遠、煙一次比一次大、音效多疊一個。
  * gap 是兩聲「哈」之間停多久（第三次拉長，讓阿嬤衝回來）。
  * pan：第三次火打在阿嬤舉的平底鍋上——火球、一圈小火、煙都收在鍋子上方偏右，不蓋到阿嬤的身體和臉（火不能燒到人）。
@@ -42,11 +43,10 @@ const HOLD = 0.6
 function sneeze(hit: number, k: number, to: { x: number; y: number }, burn: string[], gap = 0.5, pan = false) {
   const h1 = hit - 0.5 - gap
   const h2 = hit - 0.5
-  const big = pan ? 1.9 : [1.3, 1.9, 2.6][k]
   // 火球、小火、煙的中心（打鍋子時往右上挪，離阿嬤遠一點）
   const hot = pan ? { x: to.x + 6, y: to.y - 2 } : to
-  // blow 的 scale 會把整條路徑以起點放大，終點要先縮回去才會剛好撞到 to
-  const end = { x: MOUTH.x + (to.x - MOUTH.x) / big, y: MOUTH.y + (to.y - MOUTH.y) / big }
+  // 火停在目標前面一點點，不燒到站在旁邊的阿嬤
+  const end = { x: MOUTH.x + (to.x - MOUTH.x) * (k === 1 ? 0.8 : 0.95), y: MOUTH.y + (to.y - MOUTH.y) * 0.95 }
   const moves: Move[] = [
     // 哈……
     { at: h1, actor: 'rex', do: 'swap', emoji: 'hero:rex/yawn' },
@@ -65,8 +65,8 @@ function sneeze(hit: number, k: number, to: { x: number; y: number }, burn: stri
     moves.push({ at: hit + 0.12 + 0.08 * i, actor: id, do: 'shake', amount: 0.8, dur: 0.35 })
   })
   const fx: Fx[] = [
-    // 一串火從嘴巴噴出去
-    { at: hit, kind: 'blow', x: MOUTH.x, y: MOUTH.y, to: end, emoji: '🔥', n: 4 + 3 * k, dur: 0.35 + 0.05 * k, scale: big },
+    // 一大把火從嘴巴噴出去，一次比一次大
+    flameJet(hit - 0.04, 0.42 + 0.08 * k, MOUTH, end, 3.5 + 2.2 * k),
     // 撞上去：一大團火＋一圈小火
     { at: hit + 0.12, kind: 'burst', x: hot.x, y: hot.y, emoji: '🔥', n: 1, dur: 0.5, scale: pan ? 1.7 : 1.1 + 0.5 * k },
     { at: hit + 0.15, kind: 'burst', x: hot.x, y: hot.y - (pan ? 6 : 0), emoji: '🔥', n: 5 + 2 * k, dur: 0.5, scale: pan ? 0.75 : 1.2 + 0.3 * k },
@@ -166,7 +166,7 @@ export default scene({
     ...s3.fx,
     { at: REVEAL, kind: 'burst', x: PAN.x, y: PAN.y - 8, emoji: '✨', n: 8, dur: 0.6, scale: 1.3 },
     // 亮相：仰頭噴一小口火＋彩帶
-    { at: POSE + 0.05, kind: 'blow', x: REX - 12, y: R - 6, to: { x: REX - 26, y: R - 24 }, emoji: '🔥', n: 4, dur: 0.45, scale: 1.2 },
+    flameJet(POSE + 0.05, 0.5, { x: REX - 9, y: R - 7 }, { x: REX - 26, y: R - 24 }, 4),
     { at: POSE + 0.1, kind: 'burst', x: REX - 2, y: R - 22, emoji: '✨', n: 10, dur: 0.9, scale: 1.4 },
     { at: POSE + 0.45, kind: 'burst', x: REX + 14, y: R - 16, emoji: '🎉', n: 6, dur: 0.9, scale: 1.2 },
   ],

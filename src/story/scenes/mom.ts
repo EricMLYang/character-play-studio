@@ -1,5 +1,6 @@
 import { scene } from '../scene'
 import type { Actor, Clip, Fx, Move } from '../../anim/clip'
+import { flameJet } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 媽媽好累：傍晚，爸爸和楊捷睿在房間裡踢球；門一開，媽媽拖著包包、彎著腰走進來，包包一丟、嘆一口大氣，
@@ -702,9 +703,9 @@ const scenes: Scenes = {
       { at: 1.5, kind: 'burst', actor: 'mom', emoji: '🔥', n: 6, dy: -6, dur: 0.6 },
       { at: 1.6, kind: 'puff', actor: 'mom', dy: 2, dur: 0.5 },
       { at: 2.3, kind: 'burst', x: 104, y: 50, emoji: '🍚', n: 5, scale: 0.6, dur: 0.4 },
-      { at: 3.05, kind: 'blow', actor: 'dad', dx: 8, dy: 10, to: { x: 165, y: 44 }, emoji: '🔥', n: 4, scale: 1.4, dur: 0.6 },
-      { at: 3.7, kind: 'blow', actor: 'dad', dx: 8, dy: 10, to: { x: 165, y: 30 }, emoji: '🔥', n: 4, scale: 1.4, dur: 0.6 },
-      { at: 4.35, kind: 'blow', actor: 'dad', dx: 8, dy: 10, to: { x: 165, y: 44 }, emoji: '🔥', n: 4, scale: 1.4, dur: 0.5 },
+      flameJet(3.05, 0.6, (w) => ({ x: w('dad').x + 14, y: w('dad').y - 4 }), { x: 158, y: 44 }, 7),
+      flameJet(3.7, 0.6, (w) => ({ x: w('dad').x + 14, y: w('dad').y - 4 }), { x: 158, y: 30 }, 7),
+      flameJet(4.35, 0.5, (w) => ({ x: w('dad').x + 14, y: w('dad').y - 4 }), { x: 158, y: 44 }, 7),
       { at: 5.3, kind: 'burst', x: 154, y: 40, emoji: '💦', n: 10, scale: 1.6, dur: 0.6 },
       { at: 5.65, kind: 'puff', actor: 'dad', dy: -2, scale: 1.4, dur: 0.6 },
       { at: 5.8, kind: 'burst', actor: 'dad', emoji: '💧', n: 6, dy: -4, dur: 0.7 },
