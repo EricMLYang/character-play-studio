@@ -72,7 +72,6 @@ export function FilmFrame({theme,word,t}:{theme:Theme;word:string;t:number}){
         </g>
         {hero(211+23*p,219-32*jump,10*sin(t*26)*q,.86+.14*q)}
         {[-1,1].map(s=><rect key={s} x={234+s*(149-77*q)-31} y="102" width="62" height="163" rx="10" fill="#ffc548" stroke={ink} strokeWidth="6" opacity={p}/>)}
-        <Prop x={665} y={143-47*u} size={82*u}>😳</Prop>
       </>
       case '火山':return <>
         <path d="M114 332L285 158H452L663 332Z" fill="#835467" stroke={ink} strokeWidth="7"/>
