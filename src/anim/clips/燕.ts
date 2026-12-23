@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { taper } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 燕（v2）：燕子的尾巴分叉，像一把剪刀。楊捷睿開心地拿著一樣有線的東西，屋簷下的燕子先「啾」一聲飛到畫面上方亮相（他沒發現），
@@ -65,27 +66,21 @@ const TRAIL = '#2E4FA3'
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; lights: Light[] }
 
-/** 一條從 anchor（停著不動的角色，在 base）出發的線段：from、to 都是舞台座標 */
-const seg = (at: number, dur: number, anchor: string, base: Vec, from: Vec, to: Vec, color: string, width: number): Fx => ({
-  at, dur, kind: 'line', actor: anchor, dx: from.x - base.x, dy: from.y - base.y, to, color, width,
-})
-
 /** moveTo 的路徑（linear、arc 往下凹 sag）：p 時的位置 */
 const path = (a: Vec, b: Vec, sag: number, p: number): Vec => ({
   x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p + sag * Math.sin(Math.PI * p),
 })
 
-/** 飛行軌跡：照燕子走過的路一段一段畫出粗線（錨在不動的鳥巢上），走過就留著，一起淡掉 */
-function trail(t0: number, dur: number, a: Vec, b: Vec, sag: number, until: number, width = 1.8): Fx[] {
-  const n = 6
-  const out: Fx[] = []
-  for (let i = 0; i < n; i++) {
-    const at = t0 + (dur * i) / n
-    out.push(seg(at, until - at, 'nest', NEST, path(a, b, sag, i / n), path(a, b, sag, (i + 1) / n), TRAIL, width))
-  }
-  return out
+/** 飛行軌跡：照燕子走過的路畫一條圓順的線，尾巴細、越靠近燕子越粗，走過就留著、一起淡掉。at(p) 是 p（0～1）走到哪 */
+function trail(t0: number, dur: number, at: (p: number) => Vec, until: number, w0: number, w1: number): Fx {
+  const N = 28
+  return { at: t0, dur: until - t0, kind: 'shape', draw: (t) => {
+    const p = Math.min(1, (t - t0) / dur)
+    if (p < 0.05) return []
+    const pts = Array.from({ length: N + 1 }, (_, i) => at((p * i) / N))
+    return [{ d: taper(pts, w0, w0 + (w1 - w0) * p), fill: TRAIL, o: Math.min(1, (until - t) / 0.25) * 0.9 }]
+  } }
 }
-
 /**
  * 同一個笑點：燕子從右邊飛進來，停在畫面上方亮相（上下拍兩下翅膀、「啾啾」）→ 往後一縮 →
  * 「咻」地一道往下凹的弧線俯衝，剪刀尾巴剛好經過線的那一格「喀嚓！」：鏡頭推一下＋震、淡淡的白光、✂️ 閃一下、線斷開的小火花 →
@@ -118,24 +113,25 @@ function snip(at: number, k: number, cut: Vec, sag: number, arrive: 'enter' | 'f
     { at: at - 0.14, dur: 0.14, actor: 'sw', do: 'rotateTo', amount: 25 },
   )
   cues.push({ at: at - 0.3, sfx: 'whoosh' })
-  const fx: Fx[] = [...trail(at - 0.3, 0.3, back, c, sag, at + 0.6)]
+  const fx: Fx[] = [trail(at - 0.3, 0.3, (p) => path(back, c, sag, p), at + 0.6, 0.3, 2)]
   if (k < 3) {
     // 往左上爬升，繞一圈，從左邊飛走；回到右邊外面、變小，等下一次
     moves.push(
       { at, dur: 0.28, actor: 'sw', do: 'moveTo', to: LOOP_IN, arc: -3, ease: 'linear' },
       { at, dur: 0.1, actor: 'sw', do: 'rotateTo', amount: 20 },
     )
-    fx.push(...trail(at, 0.28, c, LOOP_IN, 3, at + 0.75))
+    fx.push(trail(at, 0.28, (p) => path(c, LOOP_IN, 3, p), at + 0.75, 2, 1.4))
     const n = 8
     const lt = at + 0.28
     for (let i = 1; i <= n; i++) {
       const th = (2 * Math.PI * i) / n
       const p = { x: LOOP_C.x - Math.sin(th) * LOOP_R, y: LOOP_C.y + Math.cos(th) * LOOP_R }
       moves.push({ at: lt + 0.07 * (i - 1), dur: 0.07, actor: 'sw', do: 'moveTo', to: p, ease: 'linear' })
-      const th0 = (2 * Math.PI * (i - 1)) / n
-      const p0 = { x: LOOP_C.x - Math.sin(th0) * LOOP_R, y: LOOP_C.y + Math.cos(th0) * LOOP_R }
-      fx.push(seg(lt + 0.07 * (i - 1), at + 1.0 - (lt + 0.07 * (i - 1)), 'nest', NEST, p0, p, TRAIL, 1.2))
     }
+    fx.push(trail(lt, 0.07 * n, (p) => {
+      const th = 2 * Math.PI * p
+      return { x: LOOP_C.x - Math.sin(th) * LOOP_R, y: LOOP_C.y + Math.cos(th) * LOOP_R }
+    }, at + 1.0, 1.4, 1))
     moves.push(
       { at: lt, dur: 0.56, actor: 'sw', do: 'rotateTo', amount: 340, ease: 'linear' },
       { at: lt + 0.56, dur: 0.2, actor: 'sw', do: 'moveTo', to: { x: -30, y: 34 }, ease: 'in' },

@@ -1,5 +1,6 @@
-import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
+import type { Camera, Clip, Cue, Fx, Light, Move, Shape, Vec } from '../clip'
 import { partColor } from '../parts'
+import { dots, taper } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 蛇（v2）：小老鼠對著籃子吹笛子——「嗶哩哩～」音樂一響，蛇就從籃子裡扭啊扭地升起來，跟著笛聲左搖右擺；音樂一停，蛇「咻」地縮回去。
@@ -97,7 +98,18 @@ function bodyPoint(t: number, s: number): Vec {
 const FLUTE_POSE = { from: Infinity, to: -Infinity }
 const neckAt = (t: number) => (t >= FLUTE_POSE.from && t < FLUTE_POSE.to ? NECK_F : NECK)
 
-/** 一段時間裡，蛇頭跟著身體走（每 0.05 秒一段 moveTo），蛇身每 1/30 秒畫一次（一節一節的綠色管子） */
+/** 蛇皮：深色描邊、綠色身體、中間一道黃黃的肚皮。用密密的圓點疊成一條，短短的轉彎也不會打結 */
+function snakeSkin(pts: Vec[], w0: number, w1: number): Shape[] {
+  const N = pts.length - 1
+  const row = (k: number, more = 0) => dots(pts.map((p, i) => ({ ...p, r: ((w0 + ((w1 - w0) * i) / N) / 2) * k + more })))
+  return [
+    { d: row(1, 0.9), fill: '#1E4D0A' },
+    { d: row(1), fill: SNAKE },
+    { d: row(0.42), fill: '#D3EC55' },
+  ]
+}
+
+/** 一段時間裡，蛇頭跟著身體走（每 0.05 秒一段 moveTo），蛇身是連到脖子的一整條 */
 function snakeTrack(t0: number, t1: number): { moves: Move[]; fx: Fx[] } {
   const moves: Move[] = []
   const fx: Fx[] = []
@@ -106,20 +118,15 @@ function snakeTrack(t0: number, t1: number): { moves: Move[]; fx: Fx[] } {
     const k = neckAt(t + 0.05)
     moves.push({ at: t, dur: 0.05, actor: 'snake', do: 'moveTo', to: { x: n.x - k.dx, y: n.y - k.dy }, ease: 'linear' })
   }
-  const DT = 1 / 30
-  for (let t = t0; t < t1 - 1e-6; t += DT) {
-    const { ny } = snakeAt(t)
-    const len = BASE.y - ny
-    if (len < 1) continue
-    const K = Math.max(1, Math.min(7, Math.round(len / 6)))
+  fx.push({ at: t0, dur: t1 - t0, kind: 'shape', draw: (t, at) => {
+    const len = BASE.y - snakeAt(t).ny
+    if (len < 1) return []
+    const K = 48
     const pts = Array.from({ length: K + 1 }, (_, i) => bodyPoint(t, i / K))
-    const w = (i: number) => BODY_W0 + (BODY_W - BODY_W0) * i / K
-    for (let i = 0; i < K - 1; i++) {
-      fx.push({ at: t, dur: DT + 0.004, kind: 'tube', actor: 'basket', dx: pts[i].x - BX, dy: pts[i].y - BY, to: pts[i + 1], color: SNAKE, width: w(i), n: 3 })
-    }
-    // 最上面一節接在蛇頭的脖子上（跟著蛇頭角色走，不會脫節）
-    fx.push({ at: t, dur: DT + 0.004, kind: 'tube', actor: 'snake', dx: neckAt(t).dx, dy: neckAt(t).dy, to: pts[K - 1], color: SNAKE, width: BODY_W, n: 3 })
-  }
+    // 最上面接在蛇頭的脖子上（跟著蛇頭角色走，不會脫節）
+    const head = at('snake'), k = neckAt(t), off = { x: head.x + k.dx - pts[K].x, y: head.y + k.dy - pts[K].y }
+    return snakeSkin(pts.map((p, i) => ({ x: p.x + off.x * (i / K) ** 2, y: p.y + off.y * (i / K) ** 2 })), BODY_W0, BODY_W)
+  } })
   return { moves, fx }
 }
 
@@ -272,22 +279,17 @@ function tail4(): { moves: Move[]; fx: Fx[] } {
   const moves: Move[] = []
   for (let t = GRAB; t < PLAY4 - 1e-6; t += 0.05) moves.push({ at: t, dur: 0.05, actor: 'flute', do: 'moveTo', to: flute4(t + 0.05), ease: 'linear' })
   const fx: Fx[] = []
-  const DT = 1 / 30, K = 6
-  for (let t = TAIL; t < PLAY4 - 1e-6; t += DT) {
-    const g = Math.min(1, (t - TAIL) / 0.25)
+  fx.push({ at: TAIL, dur: PLAY4 - TAIL, kind: 'shape', draw: (t) => {
+    const g = Math.min(1, (t - TAIL) / 0.25), K = 12
+    if (g < 0.05) return []
     const E0 = flute4(t)
     const E = { x: TAIL_ROOT.x + (E0.x - TAIL_ROOT.x) * g, y: TAIL_ROOT.y + (E0.y - TAIL_ROOT.y) * g }
     const C = { x: Math.min(TAIL_ROOT.x, E.x) - 9 * g, y: TAIL_ROOT.y + 1 }
-    const pts = Array.from({ length: K + 1 }, (_, i) => {
+    return [{ d: taper(Array.from({ length: K + 1 }, (_, i) => {
       const u = i / K
       return { x: (1 - u) ** 2 * TAIL_ROOT.x + 2 * u * (1 - u) * C.x + u * u * E.x, y: (1 - u) ** 2 * TAIL_ROOT.y + 2 * u * (1 - u) * C.y + u * u * E.y }
-    })
-    for (let i = 0; i < K - (g < 1 ? 0 : 1); i++) {
-      fx.push({ at: t, dur: DT + 0.004, kind: 'tube', actor: 'basket', dx: pts[i].x - BX, dy: pts[i].y - BY, to: pts[i + 1], color: SNAKE, width: 5.6 - 2 * i / K, n: 2.6 })
-    }
-    // 尾巴尖捲在笛子上（跟著笛子角色走）
-    if (g >= 1) fx.push({ at: t, dur: DT + 0.004, kind: 'tube', actor: 'flute', to: pts[K - 1], color: SNAKE, width: 3.6, n: 2.6 })
-  }
+    }), 5.6, 2.8), fill: SNAKE, stroke: '#1E4D0A', sw: 0.9 }]
+  } })
   return { moves, fx }
 }
 const tl = tail4()

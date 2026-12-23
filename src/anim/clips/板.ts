@@ -189,7 +189,7 @@ key(POPUP, ON_HIM)
 key(POPUP + 0.22, { x: -20, y: 30, a: 180 + 200, ls: 0, lr: BL }, 'out')
 const BOARD_END = POPUP + 0.22
 
-/** 木板的每一格：照關鍵格切片（動的時候每 1/30 秒一段，停著的時候一整段） */
+/** 木板每一刻的樣子：照關鍵格內插 */
 function boardAt(t: number): BS {
   if (t <= KEYS[0].t) return KEYS[0].s
   for (let i = 0; i < KEYS.length - 1; i++) {
@@ -202,29 +202,29 @@ function boardAt(t: number): BS {
   }
   return KEYS[KEYS.length - 1].s
 }
-const same = (a: BS, b: BS) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) + Math.abs(a.a - b.a) + Math.abs(a.ls - b.ls) + Math.abs(a.lr - b.lr) < 1e-4
 /** 第 3 次飛出畫面到掉下來接住之間，木板不在畫面上 */
 const hiddenAt = (t: number) => t >= GONE3 - 1e-6 && t < CATCH - 0.4 - 1e-6
-const boardFx: Fx[] = []
-{
-  KEYS.sort((a, b) => a.t - b.t)
-  const marks = [...new Set([0, ...KEYS.map((k) => k.t), GONE3, CATCH - 0.4, BOARD_END])].filter((t) => t <= BOARD_END).sort((a, b) => a - b)
-  for (let i = 0; i < marks.length - 1; i++) {
-    const a = marks[i], b = marks[i + 1]
-    if (b - a < 1e-6 || hiddenAt(a)) continue
-    const moving = !same(boardAt(a + 1e-4), boardAt(b - 1e-4))
-    const n = moving ? Math.max(1, Math.round((b - a) * 30)) : 1
-    for (let j = 0; j < n; j++) {
-      const t0 = a + ((b - a) * j) / n
-      const d = (b - a) / n
-      const e = ends(boardAt(t0 + d / 2))
-      // 相鄰兩段的接縫挪到不整的時間（x.xxxxx3），同一刻不會畫兩塊、也不會一塊都沒有
-      const s0 = t0 < 1e-6 ? 0 : Math.round(t0 * 1e5) / 1e5 + 3e-6
-      const s1 = Math.round((t0 + d) * 1e5) / 1e5 + 3e-6
-      boardFx.push({ at: s0, dur: s1 - s0 - 1e-7, kind: 'tube', actor: 'rb', dx: e.long.x, dy: e.long.y, to: e.short, color: WOOD, width: BW, n: 99 })
-    }
-  }
-}
+KEYS.sort((a, b) => a.t - b.t)
+/** 一塊方方的木板：四角切直（一點點圓）、有厚度、木紋和兩頭的釘子 */
+const boardFx: Fx[] = [{ at: 0, dur: BOARD_END, kind: 'shape', draw: (t) => {
+  if (hiddenAt(t)) return []
+  const { long: a, short: b } = ends(boardAt(t))
+  const len = Math.hypot(b.x - a.x, b.y - a.y) || 1
+  let u = { x: (b.x - a.x) / len, y: (b.y - a.y) / len }
+  // 厚度那一邊永遠朝下
+  let n = { x: -u.y, y: u.x }, o = a
+  if (n.y < 0) { u = { x: -u.x, y: -u.y }; n = { x: -n.x, y: -n.y }; o = b }
+  const p = (along: number, across: number) => `${(o.x + u.x * along + n.x * across).toFixed(2)} ${(o.y + u.y * along + n.y * across).toFixed(2)}`
+  const e = BW / 2, h = BW / 2, L0 = -e, L1 = len + e
+  const nail = (x: number, y: number) => `M${p(x, y)}L${p(x + 0.01, y)}`
+  return [
+    { d: `M${p(L0, -h)}L${p(L1, -h)}L${p(L1, h)}L${p(L0, h)}Z`, fill: '#B47A3A', stroke: '#5E3A17', sw: 1 },
+    { d: `M${p(L0 + 0.3, -h + 0.3)}L${p(L1 - 0.3, -h + 0.3)}L${p(L1 - 0.3, h - 1.8)}L${p(L0 + 0.3, h - 1.8)}Z`, fill: WOOD },
+    { d: `M${p(L0 + 0.5, -h + 0.7)}L${p(L1 - 0.5, -h + 0.7)}`, stroke: '#F0C88C', sw: 0.7 },
+    { d: `M${p(6, -0.6)}Q${p(len * 0.3, -1.8)} ${p(len * 0.46, -0.6)}M${p(len * 0.52, -1.3)}Q${p(len * 0.7, 0.8)} ${p(len - 5, -0.8)}M${p(len * 0.2, 0.7)}L${p(len * 0.42, 0.7)}`, stroke: '#B9803F', sw: 0.5 },
+    { d: [nail(0, -1.6), nail(0, 0.4), nail(len, -1.6), nail(len, 0.4)].join(''), stroke: '#6B5B4B', sw: 1 },
+  ]
+} }]
 
 const builds: Build[] = [
   // 每一次木板「啪」地打中，木板上就震出一組筆畫：木 → 反（上半）→ 反（下半）
@@ -240,8 +240,6 @@ const clip: Clip = {
   duration: 15,
   bg: { top: '#BFE4FF', bottom: '#F6FBFF', floor: '#BFE0A0', scenery: 'hills' },
   actors: [
-    // 看不見的錨點（0,0）：木板的每一段 tube 掛在這上面，dx／dy 就是舞台座標
-    { id: 'rb', emoji: '⭐', x: 0, y: 0, size: 2, hidden: true, float: true },
     { id: 'jerry', emoji: 'hero:jerry/walk', x: X0, y: JY, size: JS, flip: true },
   ],
   moves: [

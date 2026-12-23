@@ -1,6 +1,7 @@
 import { easeBy } from '../clip'
-import type { Camera, Clip, Cue, Ease, Fx, Light, Move, Vec } from '../clip'
+import type { Camera, Clip, Cue, Ease, Fx, Light, Move, Shape, Vec } from '../clip'
 import { partColor } from '../parts'
+import { smooth, taper } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 枝（v2）：大樹的樹幹上橫著長出一根長長的樹枝，像一塊跳板。東西每次停到樹枝尖端，樹枝就被壓得往下彎、抖一抖（吱——），
@@ -113,10 +114,6 @@ function shapeAt(t: number): V[] {
   }
   return pts
 }
-/** 這一刻樹枝在不在動（在動就每 1/30 秒切一片） */
-const moving = (t: number) => tweens.some((w) => t >= w.at && t < w.at + w.dur) || quivers.some((q) => t >= q.at && t < q.at + q.dur)
-/** 下一次開始動的時間 */
-const nextStart = (t: number) => Math.min(...[...tweens.map((w) => w.at), ...quivers.map((q) => q.at)].filter((a) => a > t + 1e-6), Infinity)
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; lights: Light[] }
 
@@ -224,19 +221,24 @@ const goneMoves: Move[] = [
   { at: GONE + 0.25, dur: 0.02, actor: 'tree', do: 'vanish' },
 ]
 
-/** 樹枝的每一段（tube）：照時間切片畫到 end；斷掉之後第一段（接樹幹那段）不見了，樹幹上留一小截 */
+/** 樹枝：一整條頭粗尾細、有樹皮紋的枝；斷掉之後接樹幹那段不見了，樹幹上留一小截 */
 const BRANCH_END = GONE + 0.25
-const branchFx: Fx[] = []
-for (let t = 0; t < BRANCH_END - 1e-6; ) {
-  const d = moving(t) ? 1 / 30 : Math.min(nextStart(t), BRANCH_END) - t
-  const pts = shapeAt(t)
-  for (let j = 1; j < S.length; j++) {
-    if (j === 1 && t >= SNAP - 1e-6) continue
-    branchFx.push({ at: t, dur: d, kind: 'tube', actor: 'rb', dx: pts[j].x, dy: pts[j].y, to: pts[j - 1], color: BARK, width: W[j], n: 99 })
-  }
-  t += d
-}
-branchFx.push({ at: SNAP, dur: BRANCH_END - SNAP, kind: 'tube', actor: 'rb', dx: X0, dy: Y0, to: { x: X0 + 6, y: Y0 - 0.3 }, color: BARK, width: W[1], n: 99 })
+const EDGE = '#46290F'
+const branchFx: Fx[] = [{ at: 0, dur: BRANCH_END, kind: 'shape', draw: (t) => {
+  const all = shapeAt(t), broken = t >= SNAP - 1e-6
+  const pts = broken ? all.slice(1) : all
+  // 樹縮小時，枝也跟著細一點
+  const k = Math.min(1, Math.max(0.12, Math.hypot(pts[pts.length - 1].x - pts[0].x, pts[pts.length - 1].y - pts[0].y) / (L * (broken ? 0.7 : 0.9))))
+  const w0 = (broken ? W[1] - 0.6 : W[1] + 0.6) * k, w1 = 2.6 * k
+  const line = (off: number, a: number, b: number) => smooth(pts.slice(a, b).map((p) => ({ x: p.x, y: p.y + off * k })))
+  const out: Shape[] = [
+    { d: taper(pts, w0, w1), fill: BARK, stroke: EDGE, sw: 1 },
+    { d: line(-1.1, 0, pts.length - 1), stroke: '#B98350', sw: 0.8 * k },
+    { d: line(1.1, 1, pts.length - 1), stroke: '#6A4220', sw: 0.6 * k },
+  ]
+  if (broken) out.push({ d: `M${X0} ${Y0 - 3.2}L${X0 + 6} ${Y0 - 3}l2.4 1l-1.6 1.2l2.8 1l-2.6 1l1.2 1.4L${X0} ${Y0 + 3.2}Z`, fill: BARK, stroke: EDGE, sw: 1, o: Math.max(0, Math.min(1, (GONE - t) / 0.1 + 1)) })
+  return out
+} }]
 
 /** 第 1、2 次彈上天：從尖端往左上飛出畫面（看得到一段），一路翻滾 */
 const BIRD_UP: V = { x: 66, y: -28 }
@@ -255,8 +257,6 @@ const clip: Clip = {
   duration: 15,
   bg: { top: '#CDE8FF', bottom: '#F3FAEA', floor: '#A9D07E', scenery: 'forest' },
   actors: [
-    // 看不見的錨點（0,0）：樹枝的每一段 tube 掛在這上面，dx／dy 就是舞台座標
-    { id: 'rb', emoji: '⭐', x: 0, y: 0, size: 2, hidden: true, float: true },
     { id: 'tree', emoji: 'prop:tree', x: TX, y: TY, size: TS },
     { id: 'leaf', emoji: '🌿', x: pose(0).leaf.x, y: pose(0).leaf.y, size: LS, float: true, pivot: 'center' },
     { id: 'yang', emoji: 'hero:yang/walk', x: YX, y: YP, size: YS, hidden: true },
