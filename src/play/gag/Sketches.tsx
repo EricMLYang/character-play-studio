@@ -1,11 +1,20 @@
 import type { ComponentType, ComponentProps } from 'react'
 import { achoo, boing, bonk, bubble, burp, clink, crack, drum, gulp, hic, inflate, laser, magic, plop, poof, slide, snap, splash, toot, whoosh } from '../../lib/sfx'
+import type { Fx } from '../../anim/clip'
+import { flameJet, waterSheet } from '../../anim/shape'
 import { Actor } from './Actor'
 import type { Props } from './Stage'
 import { clamp, tier } from './gesture'
 
 const {sin,cos,PI}=Math
 const ink='#38244b'
+/** 畫動畫引擎的色塊（火、水）：引擎一格 160 寬，這裡放大 5 倍 */
+const S5=5
+const Paint=({fx,t}:{fx:Fx;t:number})=><g transform={`scale(${S5})`}>{fx.draw?.(t,()=>({x:0,y:0})).map((p,i)=>
+  <path key={i} d={p.d} fill={p.fill??'none'} stroke={p.stroke} strokeWidth={p.sw} strokeLinecap="round" strokeLinejoin="round" opacity={p.o}/>)}</g>
+/** 兩道眼淚：從眼角噴出去、落到兩旁 */
+const tears=waterSheet(-9,999,[-1,1].map(s=>({w:5.5,pts:Array.from({length:17},(_,i)=>{const p=i/16,q=1-p
+  return {x:s*(q*q*48+2*q*p*123+p*p*137)/S5,y:(q*q*-6+2*q*p*-47+p*p*247)/S5}})})))
 type Hero=ComponentProps<typeof Actor>['name']
 type Sketch={actor:Hero; icon:string; scene:ComponentType<Props>; colors:[string,string]; sounds:[()=>void,()=>void,()=>void]}
 export const sketches:Record<string,Sketch>={
@@ -61,7 +70,7 @@ function Snack(p:Props){
     </g>
     <Targets p={p} food/>
     {r===2 && <>
-      {[0,1,2].map(i=><Prop key={i} x={565+i*45*k} y={189+sin(19*t+i)*6} size={k*(75-i*9)} angle={90}>🔥</Prop>)}
+      {k>.08&&<Paint t={t} fx={flameJet(-9,999,{x:108,y:36},{x:108+40*k,y:38},8*k)}/>}
       <Prop x={712} y={197-112*k} size={86*k} angle={k*380}>🍞</Prop>
     </>}
   </>
@@ -178,7 +187,7 @@ function Tears(p:Props){
     <g transform={`translate(526 ${251-(r===3?109*k:0)}) scale(${.9+f*.11})`}>
       <Actor name="mouse" t={t} energy={f+k} sad/>
       {[-1,1].map(s=><ellipse key={s} cx={s*48} cy="-6" rx={6+f*15} ry={5+f*13} fill="#64e9ff"/>)}
-      {r>=2 && [-1,1].map(s=><path key={s} d={`M${48*s} -6q${123*s} -47 ${137*s} 247`} fill="none" stroke="#44caff" strokeWidth="15" strokeDasharray="26 9" strokeDashoffset={-t*191}/>)}
+      {r>=2 && <Paint t={t} fx={tears}/>}
     </g>
     {r===1 && <Prop x={480} y={237+k*94-50*sin(k*PI)} size={66}>💧</Prop>}
     {r===3 && <path d={`M383 ${305-104*k}h294l-62 80H444Z`} fill="#ffac53" stroke={ink} strokeWidth="7"/>}
