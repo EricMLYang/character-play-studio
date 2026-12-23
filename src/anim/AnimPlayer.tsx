@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'rea
 import { loadChar, type CharData } from '../play/Strokes'
 import { preloadVoice, say } from '../lib/audio'
 import * as sfx from '../lib/sfx'
-import Scenery, { FloorDecor, Foreground, Ground } from './Scenery'
+import Scenery, { FloorDecor, Foreground, Ground, isDark } from './Scenery'
 import { swipe } from './shape'
 import { EMOJI_3D } from './emoji3d'
 import { PROP_BOX } from './props'
@@ -55,10 +55,7 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
   const noMoon = useMemo(() => clip.actors.some((a) => /🌙|🌕|🌛|🌜|🌝|🌚|^prop:moon-/u.test(a.emoji)), [clip])
 
   // 夜裡、深色房間：音符貼紙是黑的會看不見，改畫亮黃色
-  const night = useMemo(() => {
-    const n = parseInt(clip.bg.top.slice(1), 16)
-    return (n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11 < 115
-  }, [clip])
+  const night = isDark(clip.bg.top)
   // 白天的佈景演到天黑、月亮出來：背景的太陽跟著變暗淡掉，天上才不會兩顆
   const moonrise = useMemo(() => noMoon || !!clip.bg.dusk || clip.moves.some((m) => m.do === 'swap' && /🌙|🌕|🌛|🌜|🌝|🌚|^prop:moon-/u.test(m.emoji ?? '')), [clip, noMoon])
 

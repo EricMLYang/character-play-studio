@@ -55,6 +55,9 @@ const toHex = (rgb: number[]) => '#' + rgb.map((v) => Math.round(Math.min(255, M
 export const mix = (a: string, b: string, k: number) => { const x = hex(a), y = hex(b); return toHex(x.map((v, i) => v + (y[i] - v) * k)) }
 const dark = (a: string, k: number) => toHex(hex(a).map((v) => v * (1 - k)))
 
+/** 天色是不是深的（夜裡、黃昏、關燈的房間） */
+export const isDark = (sky: string) => { const [r, g, b] = hex(sky); return r * 0.3 + g * 0.59 + b * 0.11 < 115 }
+
 function palette(floor: string, sky: string, bottom: string): Pal {
   return {
     floor, sky, bottom,
@@ -212,7 +215,8 @@ const BACK: Partial<Record<Kind, (c: Pal, uid: string, noMoon?: boolean, noSun?:
   snow: (c, uid) => <>
     <g filter={`url(#far${uid})`}>
       <path d={`M-20,${FLOOR} L10,${FLOOR - 38} L28,${FLOOR - 26} L52,${FLOOR - 46} L80,${FLOOR - 20} L104,${FLOOR - 40} L128,${FLOOR - 24} L150,${FLOOR - 44} L180,${FLOOR} Z`}
-        fill={mix(c.far, '#8FA3C8', 0.35)} />
+        // 天色深（黃昏）時山要比天暗，不然天空會變成倒三角形的一塊
+        fill={isDark(c.sky) ? mix(c.sky, '#2B2A5C', 0.65) : mix(c.far, '#8FA3C8', 0.35)} />
       {/* 山頂的雪 */}
       {[[10, 38], [52, 46], [104, 40], [150, 44]].map(([x, h], i) => (
         <path key={i} d={`M${x},${FLOOR - h} L${x + 7},${FLOOR - h + 9} L${x + 3},${FLOOR - h + 7} L${x},${FLOOR - h + 10} L${x - 3},${FLOOR - h + 7} L${x - 7},${FLOOR - h + 9} Z`} fill="#fff" opacity=".95" />
