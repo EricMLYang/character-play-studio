@@ -12,11 +12,23 @@ const sides = [-1, 1]
 const ink = '#252350'
 type Pose = ReturnType<typeof eggPose>
 
+/** 雷蛙的兩隻手。only 只畫一邊（另一隻手自己伸出去時）；low 抱在比較低的地方，不蓋到懷裡小龍的臉 */
+function Arms({ p, hug, only, low = false }: { p: Pose; hug: number; only?: number; low?: boolean }) {
+  const [inX, inY] = low ? [77, 78] : [91, 45]
+  return <>
+    {sides.filter(s => !only || s === only).map(s => <g key={s} transform={`translate(${s*59} 22) scale(${s} 1) rotate(${(1 - hug)*(p.stride*s*46 - 54*p.leap - 23*p.join)})`}>
+      <path d={`M0 0 Q32 ${28 + 18*hug} ${51 + p.press*29 - inX*hug} ${-7 - p.press*33 + (inY - 7*s)*hug}`} fill="none" strokeWidth="19" stroke="#4059de"/>
+      <circle cx={51 + p.press*29 - inX*hug} cy={-7 - p.press*33 + (inY - 7*s)*hug} r="18" fill="#657fff"/>
+    </g>)}
+  </>
+}
+
 /** hush：閉緊嘴巴忍著不出聲 */
 /** hug 0～1：兩隻手往下收，抱住自己的肚子 */
 /** hand：右手自己伸到 to 那裡（k 0→1）；finger 是伸出一根手指頭（噓）。不要再貼黃色的手 emoji，會變成三隻手 */
 export type Hand = { k: number; to: [number, number]; finger?: boolean }
-export function Thunder({ p, t, fear, sleep = false, hush = false, squint = false, hug = 0, hand }: { p: Pose; t: number; fear: boolean; sleep?: boolean; hush?: boolean; squint?: boolean; hug?: number; hand?: Hand }) {
+/** armless：手另外畫（抱著東西時，手要蓋在東西前面） */
+export function Thunder({ p, t, fear, sleep = false, hush = false, squint = false, hug = 0, hand, armless = false }: { p: Pose; t: number; fear: boolean; sleep?: boolean; hush?: boolean; squint?: boolean; hug?: number; hand?: Hand; armless?: boolean }) {
   const id = useId()
   return <g transform={`translate(${p.x} ${p.y}) rotate(${p.tilt})`}>
     <defs><radialGradient id={id} cx=".34" cy=".21" r=".84">
@@ -43,10 +55,7 @@ export function Thunder({ p, t, fear, sleep = false, hush = false, squint = fals
       {sleep ? <ellipse cy="26" rx={22 + 5*sin(t*3)} ry={14 + 5*sin(t*3)} fill="#93274b"/> : hush ? <path d="M-22 27q11 -7 22 0t22 0" fill="none" strokeWidth="6"/> : fear || p.leap > .1 || p.spin % 1 !== 0 ? <ellipse cy="25" rx="17" ry={11 + abs(sin(t*12))*8} fill="#93274b"/> :
         <path d="M-25 19Q0 29 25 19Q0 54 -25 19Z" fill="#ff7d88"/>}
     </g>
-    {sides.filter(s => !(hand && hand.k > 0 && s > 0)).map(s => <g key={s} transform={`translate(${s*59} 22) scale(${s} 1) rotate(${(1 - hug)*(p.stride*s*46 - 54*p.leap - 23*p.join)})`}>
-      <path d={`M0 0 Q32 ${28 + 18*hug} ${51 + p.press*29 - 91*hug} ${-7 - p.press*33 + (45 - 7*s)*hug}`} fill="none" strokeWidth="19" stroke="#4059de"/>
-      <circle cx={51 + p.press*29 - 91*hug} cy={-7 - p.press*33 + (45 - 7*s)*hug} r="18" fill="#657fff"/>
-    </g>)}
+    {!armless && <Arms p={p} hug={hug} only={hand && hand.k > 0 ? -1 : undefined}/>}
     {hand && hand.k > 0 && (() => {
       const x = 110 + (hand.to[0] - 110)*hand.k, y = 15 + (hand.to[1] - 15)*hand.k
       return <g>
@@ -133,12 +142,13 @@ export default function EggStage({ char, baby, extra, hint, line, replay }: {
         <path d="M543 375L632 411L681 403Z" fill="#399eb3"/>
         <ellipse cx={p.x} cy="377" rx="90" ry="12" fill="#588b7388"/>
         <g stroke={ink} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
-          <Thunder p={p} t={t} fear={char === '怕'}/>
+          <Thunder p={p} t={t} fear={char === '怕'} armless={char === '抱'}/>
           <g transform={`translate(${p.companionX} ${p.companionY})`}>
-            {baby ? <Baby t={t} join={p.join}/> : <Shell p={p} t={t}/>}
+            {baby ? <Baby t={t} join={p.join * (char === '抱' ? 1.8 : 1)}/> : <Shell p={p} t={t}/>}
           </g>
+          {char === '抱' && <g transform={`translate(${p.x} ${p.y}) rotate(${p.tilt})`}><Arms p={p} hug={p.join} low/></g>}
         </g>
-        {p.sock > 0 && <text fontSize="81" textAnchor="middle" transform={`translate(${p.x + 30*p.sock} ${p.y + 79 - p.sock*238 - sin(PI*p.sock)*74}) rotate(${p.sock*720})`}>🧦</text>}
+        {p.sock > 0 && <text fontSize="81" textAnchor="middle" transform={`translate(${p.x + 30*p.sock} ${p.y + 79 - p.sock*276 - sin(PI*p.sock)*74}) rotate(${p.sock*720})`}>🧦</text>}
         {puff > 0 && puff < 1 && <text x={488 + puff*48} y={355 - puff*95} fontSize={115*sin(PI*puff)}>💨</text>}
         {hint ? <text x="145" y={240 + 20*sin(8*t)} fontSize="125" textAnchor="middle">{hint}</text> :
           char ? <Card char={char} shot={{ line, targets: [target] }} data={data} t={t}/> :

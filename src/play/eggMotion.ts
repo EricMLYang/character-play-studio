@@ -22,8 +22,9 @@ export function eggPose(char: string, extra: boolean, t: number) {
   const roll = fear && extra ? beat(0, 1.22) : 0
   const x = 440 + 55 * press - 14 * flee + (fear ? 5 * sin(48 * t) : 0) + stride * 9
   const y = 278 - 139 * leap - 24 * abs(stride) + wind * 12 - (run ? 15 * join : 0)
-  const companionX = 647 + (x - 647 + (run ? 30 : 16)) * join - 102 * flee * (fear ? 1 : 0) + 58 * roll
-  const companionY = 304 + (y - 304 - (run ? 122 : 27)) * join - 111 * arc(-.68, .68) * (run || hug ? 1 : 0)
+  // 跑：坐在頭頂正中間；抱：抱在肚子前面。兩個都不能蓋到雷蛙的臉
+  const companionX = 647 + (x - 647 + (run ? 10 : 0)) * join - 102 * flee * (fear ? 1 : 0) + 58 * roll
+  const companionY = 304 + (y - 304 + (run ? -152 : 66)) * join - 111 * arc(-.68, .68) * (run || hug ? 1 : 0)
     - 94 * sin(PI * roll) - (run ? 0 : 23 * abs(stride)) - (pat ? 23 * arc(0, .42) : 0)
   return { x, y, stride, press, leap, roll, spin, join, companionX, companionY, age,
     sock: run && extra ? beat(-.1, 1.09) : 0, crack: pat && age >= 0,

@@ -31,7 +31,16 @@ test('雷蛙八段演出都留在字卡右邊，寶寶跳起時不切到頭', ()
     for (let frame = 0; frame <= 300; frame++) {
       const p = eggPose(c, extra, frame / 60)
       assert.ok(p.x >= 405 && p.x < 600 && p.y >= 130 && p.y <= 295, c)
-      assert.ok(p.companionX > 375 && p.companionX < 728 && p.companionY >= 70 && p.companionY < 320, c)
+      assert.ok(p.companionX > 375 && p.companionX < 728 && p.companionY >= 70 && p.companionY < 350, c)
     }
+  }
+})
+
+test('小恐龍坐頭上、抱懷裡都不蓋到雷蛙的臉', () => {
+  // 雷蛙的臉大約在 y - 100 到 y + 20；小恐龍坐著時半身高約 67，抱著時縮小到約 50
+  for (const t of [1.6, 2.4, 3, 5]) {
+    const run = eggPose('跑', false, t), hug = eggPose('抱', false, t)
+    assert.ok(run.companionY + 67 <= run.y - 80, `跑 ${t}`)
+    assert.ok(hug.companionY - 50 >= hug.y + 14, `抱 ${t}`)
   }
 })
