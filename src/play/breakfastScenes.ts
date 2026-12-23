@@ -9,7 +9,7 @@ const table = { id: 'table', emoji: 'prop:table', x: 93, y: 73, size: 35 }
 const pan = { id: 'pan', emoji: 'prop:pan', x: 93, y: 60, size: 20 }
 // 《一個蛋來吃餅》結尾，小鳥送給人馬的蛋殼帽（下半顆蛋翻過來，切口就是 y）。
 // 要戴在頭上、不是浮在旁邊：切口比安全帽頂低一點（人馬大多是 listen，頭比 idle 低一點，取兩者中間）；寬度跟故事裡一樣，差不多是頭的寬。
-const hat: Actor = { id: 'hat', emoji: '🥚', x: 18.4, y: 58, size: 20, half: 'bottom', pivot: 'center', float: true }
+const hat: Actor = { id: 'hat', emoji: 'prop:egg', x: 18.4, y: 58, size: 20, half: 'bottom', pivot: 'center', float: true }
 const dough: Actor = { id: 'dough', emoji: 'prop:snowball', x: 93, y: 58, size: 12, tint: 'sepia(.65)', float: true }
 const cake: Actor = { id: 'cake', emoji: 'prop:pancake', x: 93, y: 57, size: 17, pivot: 'center', float: true, hidden: true }
 const shop = [horse, train, table, pan, monster, hat]
@@ -42,9 +42,11 @@ export const BREAKFAST_SCENES = {
     { at: 1.27, actor: 'fire', do: 'vanish' },
     pose(1.46, 'train', 'hero:trainmachine/laugh'),
     pose(1.49, 'horse', 'hero:flyking/surprised'),
+    go(1.49, 'hat', 18.4, 60.3, 0.12), // 嚇一跳那張頭比較低，帽子跟著下去
     pose(2.05, 'monster', 'hero:monster/oops'),
     { at: 2.08, actor: 'monster', do: 'shake', amount: 1.7, dur: 0.7 },
     pose(3.9, 'horse', 'hero:flyking/listen'),
+    go(3.9, 'hat', 18.4, 58, 0.12),
     pose(4.05, 'train', 'hero:trainmachine/point'),
   ], [{ at: 0.35, sfx: 'hic' }, { at: 0.58, sfx: 'whoosh' }, { at: 0.97, sfx: 'poof' }, { at: 1.03, say: BREAKFAST.fire }, { at: 1.86, sfx: 'plop' }], 6.5),
 
