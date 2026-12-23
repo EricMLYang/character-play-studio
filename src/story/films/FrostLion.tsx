@@ -3,7 +3,7 @@ import {clink,boing} from '../../lib/sfx'
 
 // 兩本書的選字沒有重複，共用一張落點表
 const spots:Record<string,Point>={
-  腳:[310,353],鼻:[194,311],快:[624,360],慢:[624,360],花:[128,296],葉:[128,296],
+  腳:[310,353],鼻:[443,311],快:[624,360],慢:[624,360],花:[128,296],葉:[128,296],
   抱:[504,287],打:[467,257],接:[561,164],
   糖:[387,245],豆:[387,245],手:[209,117],雲:[208,119],星:[199,351],陽:[199,351],
   笑:[209,114],睡:[205,89],飛:[214,151],
@@ -72,12 +72,13 @@ export function IceWalk({page:p,c,t,hits,pulse}:Shot){
     :hill?t>3.3&&t<4.7?'surprised':'idle':move||listen||p==='growl'||sneeze>0?'surprised':fast?skid>.7?'dizzy':'ready'
     :slow?'ready':chase?'jump':p==='hungry'?'ready':c==='打'?t<3.4?'lift':t<4.65?'slam':'happy'
     :c==='抱'?'ready':c==='接'?'surprised':reveal?'happy':'idle'
-  const ly=259-(chase?38*hops(.4,.7,7):slow?13*hops(2.45,1,4):listen?29*a(1.45,.78):p==='growl'?22*(a(1.05,.6)+a(3.1,.6)):fast?64*a(2.85,1.38):c==='接'?19*hops(4.72,.74,3):0)
+  const ly=259-(chase?38*hops(.4,.7,7):slow?13*hops(2.45,1,4):listen?29*a(1.45,.78):p==='growl'?22*(a(1.05,.6)+a(3.1,.6)):fast?64*a(2.85,1.38):c==='接'?26*hops(5,.7,4):0)
   // 帽沿先遮住鐵甲龜，聞到葉子才露臉。最後帽子落到獅子頭上。
   const toss=hat?e(2.28,1.57):0
+  const slip=c==='接'?e(4.35,.4):0
   const hatX=mix(mx,c==='抱'?448:lx,toss)+bob
   let hatY=my+nod-42*feet-93*show-77*a(2.28,1.57)*Number(hat)
-  if(hat)hatY=mix(196,c==='接'?ly-143:268,toss)-40*a(2.28,1.57)
+  if(hat)hatY=mix(196,c==='接'?mix(ly-118,ly-20,slip):268,toss)-40*a(2.28,1.57)
   if(c==='打')hatY-=420*e(3.4,1.05)
   const foam=track?e(1.85,2.6):early||chase?0:1
   return <>
@@ -90,14 +91,16 @@ export function IceWalk({page:p,c,t,hits,pulse}:Shot){
     </At>)}
     {(hill||peek||chase||speed)&&seq(4).map(i=><At key={i} x={mx-73+i*49} y={my+55-17*feet}
       s={peek&&c==='腳'?span(2.2+.8*i,5.75,.33):hill?span(2.95,4.15,.15):chase||speed?1:0}>
-      <ellipse rx="19" ry="26" cy={chase?10*sin(13*t+i*3):1} fill="#62c791" stroke="#155469" strokeWidth="5"/>
+      <ellipse rx="19" ry="26" cy={chase?10*sin(13*t+i*3):1} fill="#f4902f" stroke="#7a3413" strokeWidth="5"/>
     </At>)}
-    {nose>0&&<At x={mx-138} y={308} s={nose}><ellipse rx="34" ry="23" fill="#71d397" stroke="#155469" strokeWidth="5"/>
+    {nose>0&&<At x={mx+(c==='鼻'?138:-138)} y={308} s={nose} w={1+.18*sneeze*Math.abs(sin(16*t))}><ellipse rx="34" ry="23" fill="#f4902f" stroke="#7a3413" strokeWidth="5"/>
       {sides.map(d=><circle key={d} cx={11*d} r="5" fill={ink}/>)}</At>}
     {show>0&&<Art name={'ironturtle/'+(p==='pals'?'cold':hat?'happy':sniff?'eat':'peek')} x={mx} y={280+68*(1-show)} size={231*show} r={p==='pals'?6*sin(27*t):0}/>}
     <Lion x={lx} y={ly} t={t} pose={pose} hits={hits} pulse={pulse} r={fast?360*e(2.84,1.38):slow?6*sin(t*6):0}/>
-    <Iceberg x={hatX} y={hatY} s={1-.28*show-(c==='抱'?.28*toss:0)}
-      r={c==='打'?320*e(3.41,1):listen?6*a(1.5,.65):c==='接'?9*sin(8*t)*toss:0}/>
+    <Iceberg x={hatX} y={hatY} s={1-.28*show-(c==='抱'?.28*toss:0)+.68*slip}
+      r={c==='打'?320*e(3.41,1):listen?6*a(1.5,.65):c==='接'?9*sin(8*t)*toss*(1-.7*slip):0}/>
+    {/* 他一叫，聲音一圈一圈推過去 */}
+    {listen&&seq(3).map(i=>{const u=k(1.5+.22*i,.8);return u>0&&u<1&&<path key={i} d={`M${lx-96-90*u} ${190-26*u}q${-22-10*u} ${34+26*u} 0 ${68+52*u}`} fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" opacity={1-u}/>})}
     {growl>0&&seq(3).map(i=><path key={i} d={`M${mx-46+i*38} ${332+4*sin(20*t+i)}q10 -13 20 0t20 0`} stroke="#ff7a3d" strokeWidth="7" fill="none" strokeLinecap="round" opacity={growl}/>)}
     {ask&&t>.8&&<At x={416} y={98} s={e(.8,.3)*(1+.12*a(.8+1.25*Math.min(2,Math.floor((t-.8)/1.25)),.4))}>
       <path d="M34 34L82 74L62 22Z" fill="white" stroke={ink} strokeWidth="5" strokeLinejoin="round"/>
@@ -105,9 +108,11 @@ export function IceWalk({page:p,c,t,hits,pulse}:Shot){
       <Art name={ask} x={0} y={0} size={66}/>
     </At>}
     {track&&<Pop x={531} y={342} k={k(1.89,.64)} color="#71efff"/>}
+    {/* 葉子跟後面的山都是綠的，墊一圈亮光才看得見 */}
+    {c==='葉'&&<ellipse cx={103+64*e(2.5,1.74)} cy={297+10*sin(t*5)} rx={62*span(2.16,4.23,.46)} ry={56*span(2.16,4.23,.46)} fill="#fffbe0" opacity=".8"/>}
     {sniff&&<Art name={c==='花'?'🌸':'🍃'} x={103+64*e(2.5,1.74)-185*sneeze} y={297+10*sin(t*5)}
       size={84*span(2.16,4.23,.46)} r={18*sin(6*t)}/>}
-    {sneeze>0&&<Flurry x={lx-48} y={259} t={t} amount={sneeze}/>}
+    {sneeze>0&&<Flurry x={c==='花'?mx-196:lx-48} y={c==='花'?300:259} t={t} amount={sneeze}/>}
     {c==='抱'&&sides.map(d=><Art key={d} name="🧊" x={487+d*30} y={316} size={68*e(5.16+d*.5,.4)}/>)}
     {c==='打'&&[139,386,627].map(x=><Flurry key={x} x={x} y={190} amount={e(4.15,.64)} t={t}/>)}
   </>

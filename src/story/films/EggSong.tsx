@@ -45,10 +45,13 @@ export function EggSong({page,c,t,pulse,hits}:Shot){
     <World t={t} water night/>
     {seq(9).map(i=><Icon key={i} x={42+i*91} y={54+i%3*32+croak*75*sin(i+7*t)} r={croak*150} s={25+croak*15}>⭐</Icon>)}
     {thunder&&<At x={428} y={67+7*sin(4*t)} s={1+e(1,.6)*.25-lightning}>
-      {[0,1,2].map(i=><ellipse key={i} cx={65*(i-1)} cy={i===1?-19:0} rx="62" ry="36" fill="#584185"/>)}
-      <path d="M-42 -5l18 8m48 0l18 -8" stroke="white" strokeWidth="7"/>
+      {[0,1,2].map(i=><ellipse key={i} cx={65*(i-1)} cy={i===1?-19:0} rx="62" ry="36" fill="#a99be0"/>)}
+      <path d="M-46 -16l22 9m48 0l22 -9" stroke={ink} strokeWidth="7" strokeLinecap="round"/>
+      {sides.map(s=><circle key={s} cx={s*30} cy="3" r="6" fill={ink}/>)}
+      <path d="M-15 20Q0 7 15 20" fill="none" stroke={ink} strokeWidth="6" strokeLinecap="round"/>
     </At>}
     {thunder&&<Icon x={432-123*lightning} y={150+65*lightning} s={(1-lightning)*(83+30*sin(19*t))} r={-11}>⚡</Icon>}
+    {page==='storm'&&<rect width="800" height="450" fill="#fffbe0" opacity={.5*(a(1.5,.3)+a(3.5,.3)+.6*a(3.9,.25))}/>}
     <ellipse cx="303" cy="339" rx="156" ry="29" fill="#36b58a" stroke="#145863" strokeWidth="6"/>
     <ellipse cx="582" cy="340" rx="100" ry="22" fill="#43c59a"/>
     <At x={x} y={y} r={-43*noise-58*sleep} w={1+.13*glow+.09*laugh+.17*full} h={1-.09*laugh+.04*sin(4*t)}>
@@ -68,6 +71,8 @@ export function EggSong({page,c,t,pulse,hits}:Shot){
     </At>
     {nap&&<Zzz x={196} y={196} s={sleep} t={t}/>}
     {page==='hush'&&<Zzz x={560} y={176} s={.9*e(.5,.5)} t={t}/>}
+    {/* 蛋一躺上雲就打呼 */}
+    {c==='雲'&&<Zzz x={704} y={206} s={.9*e(3.4,.6)} t={t}/>}
     {pillow>0&&<At x={580} y={eggY+70} s={pillow}>{seq(5).map(i=><ellipse key={i} cx={i*40-80} cy={sin(i*2)*5} rx="45" ry="26" fill="#f8f6ff"/>)}</At>}
     <At x={580+ice*sin(t*44)*8} y={eggY-47*pulse} r={8*sin(6*t)+12*bounce}>
       {split>0&&<At x={0} y={-24*split-44*a(2,1.2)*Number(page==='open')} s={.56*split}><Actor name="frog" t={t} energy={pulse+Number(!!c)*.4}/></At>}
@@ -78,6 +83,11 @@ export function EggSong({page,c,t,pulse,hits}:Shot){
     {c==='雨'&&seq(22).map(i=><ellipse key={i} cx={306+14*sin(i)} cy={((t*260+i*69)%262)} rx="5" ry="12" fill="#88faff"/>)}
     {c==='雪'&&seq(61).map(i=><circle key={i} cx={i*187%800+sin(t+i)*12} cy={(t*139+i*37)%450} r="6" fill="#fff"/>)}
     {c==='星'&&seq(3).map(i=>{const f=k(2.28+i*1.1,1.12);return <Icon key={i} x={546-f*233} y={111+f*163-75*sin(3.14*f)} r={360*f} s={66*(1-f)}>⭐</Icon>})}
+    {/* 飛進去的星星留在爸爸嘴裡，閉著眼一起睡 */}
+    {c==='星'&&t>3.3&&<At x={308} y={271} s={e(3.3,.3)*(1+.16*(a(4.45,.35)+a(5.55,.35)))+.05*sin(4*t)} r={-20+6*sin(2*t)}>
+      <Icon x={0} y={0} s={62}>⭐</Icon>
+      {sides.map(s=><path key={s} d={`M${s*8-5} 0q5 6 10 0`} fill="none" stroke={ink} strokeWidth="3" strokeLinecap="round"/>)}
+    </At>}
     <Pop x={580} y={eggY} k={k(page==='loud'?1.25:page==='open'?1.65:30)}/>
     {pulse>0&&<Icon x={438} y={216-78*pulse} s={84*pulse}>{hits%3?'🎵':'💨'}</Icon>}
   </>
