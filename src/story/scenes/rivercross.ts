@@ -82,10 +82,11 @@ const KS = 70
 const KY = r1(BT + (0.5 - 0.17) * KS)
 /** 左岸（坡在右邊）、右岸（flip，坡在左邊）；外面再各墊一塊，鏡頭往旁邊看也不會露出切口 */
 const BANKS: Actor[] = [
-  { id: 'bankL2', emoji: 'prop:bank', x: -12, y: KY, size: KS },
-  { id: 'bankR2', emoji: 'prop:bank', x: 152, y: KY, size: KS, flip: true },
-  { id: 'bankL', emoji: 'prop:bank', x: 27, y: KY, size: KS },
-  { id: 'bankR', emoji: 'prop:bank', x: 115, y: KY, size: KS, flip: true },
+  { id: 'bankL2', emoji: 'prop:bank-open', x: -2, y: KY, size: KS },
+  { id: 'bankR2', emoji: 'prop:bank-open', x: 144, y: KY, size: KS, flip: true },
+  // 用外側沒有描邊的 bank-open，不然兩塊接起來地上會有一條直直的黑線
+  { id: 'bankL', emoji: 'prop:bank-open', x: 28, y: KY, size: KS },
+  { id: 'bankR', emoji: 'prop:bank-open', x: 114, y: KY, size: KS, flip: true },
 ]
 /** 站在土堤上：腳底的高度 */
 const FL = BT + 1

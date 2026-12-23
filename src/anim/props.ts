@@ -28,6 +28,7 @@ export const PROP_BOX: Record<string, readonly [number, number, number, number]>
   'bamboo-shoot': [0.066, 0.041, 0.934, 0.961],
   'bamboo': [0.244, 0.041, 0.756, 0.961],
   'banana': [0.041, 0.113, 0.959, 0.959],
+  'bank-open': [0.078, 0.041, 0.92, 0.961],
   'bank': [0.061, 0.041, 0.938, 0.961],
   'bao-bite': [0.051, 0.041, 0.947, 0.961],
   'bao-plate': [0.039, 0.08, 0.959, 0.961],
