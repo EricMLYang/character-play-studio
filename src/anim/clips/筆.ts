@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { part, smooth } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 筆（v2）：神奇的鉛筆，畫什麼就變出什麼。兔子女孩抱著一枝大鉛筆在空中「唰唰唰」畫，黑色的線稿一筆一筆長出來——
@@ -104,7 +105,7 @@ const arc = (c: Vec, rx: number, ry: number, a0: number, a1: number, n: number):
   })
 
 /**
- * 唰唰唰畫線稿：筆尖沿著每一筆走，走過的地方長出黑線（線掛在看不見的 ink 上，dx／dy 就是舞台座標）。
+ * 唰唰唰畫線稿：筆尖沿著每一筆走，走過的地方長出黑線。
  * 線一直留到「叮」（ding）那一刻剛好淡掉。回傳畫完的時間。
  */
 function draw(t0: number, step: number, strokes: Vec[][], ding: number, p: Pose = 'reach', flip = false): number {
@@ -113,9 +114,17 @@ function draw(t0: number, step: number, strokes: Vec[][], ding: number, p: Pose 
     const a0 = aim(s[0], p)
     go(t, step * 1.5, { x: a0.x, pose: p, a: a0.a, g: a0.g, flip })
     t += step * 1.5
+    const from = t, len = step * (s.length - 1)
+    // 圓圈、弧線畫成圓順的一筆；尖尖的耳朵、短橫線照折線畫
+    if (ding > 0) fx.push({ at: from, dur: ding + 0.08 - from, kind: 'shape', draw: (now) => {
+      const p = part(s, (now - from) / len)
+      if (p.length < 2) return []
+      const d = s.length > 3 ? smooth(p) : p.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(2)} ${q.y.toFixed(2)}`).join('')
+      const o = Math.min(1, (ding + 0.08 - now) / 0.12)
+      return [{ d, stroke: '#FFFFFF', sw: INK_W + 1.4, o: o * 0.8 }, { d, stroke: INK, sw: INK_W, o }]
+    } })
     for (let i = 1; i < s.length; i++) {
       const q = aim(s[i], p)
-      if (ding > 0) fx.push({ at: t, dur: ding + 0.08 - t, kind: 'line', actor: 'ink', dx: s[i - 1].x, dy: s[i - 1].y, to: s[i], color: INK, width: INK_W })
       go(t, step, { x: q.x, a: q.a, g: q.g, ease: 'linear' })
       t += step
     }
@@ -385,8 +394,6 @@ const clip: Clip = {
   duration: 15,
   bg: { top: '#E3F2FF', bottom: '#FFF9EC', floor: '#BFE3A0', scenery: 'hills' },
   actors: [
-    // 看不見的錨：線稿的每一段都掛在它身上（dx／dy 直接是舞台座標）
-    { id: 'ink', emoji: '⭐', x: 0, y: 0, size: 40, hidden: true },
     { id: 'win', emoji: 'prop:window', x: WIN.x, y: WIN_Y, size: WIN_SIZE, float: true, hidden: true },
     { id: 'bunny', emoji: 'hero:bunny/walk', x: START_X, y: P, size: S, flip: true },
     // 畫出來的東西：蘋果、青蛙、老虎輪流用同一個角色（底子是最大的老虎）

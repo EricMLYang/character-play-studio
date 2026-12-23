@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move } from '../clip'
 import { partColor } from '../parts'
+import { smooth } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 蛋（v2）：野餐，小機器人要把籃子裡的一顆雞蛋拿到右邊的平底鍋裡。蛋好脆，一碰就破：
@@ -66,13 +67,22 @@ function newEgg(at: number, size = ES) {
 
 /** 地上的一灘一灘蛋黃（一直留到問他之前：一灘、兩灘、三灘），最後才畫 */
 const puddles: [number, number, number][] = []
-/** 一灘蛋黃：白色的蛋白上面一攤黃（伸縮管畫成扁扁的一條，掛在不會動的平底鍋上） */
+/** 一灘蛋黃：白色的蛋白（邊邊圓圓鼓鼓的）上面一顆黃，扁扁地貼在地上，「啪」一下攤開 */
 function puddle(at: number, x: number, w: number, until: number) {
   const y = 79.5
-  fx.push(
-    { at, dur: until - at, kind: 'tube', actor: 'pan', dx: x - w / 2 - PAN.x, dy: y - PAN.y, to: { x: x + w / 2, y }, color: '#FFFFFF', width: 4.2, n: 99 },
-    { at, dur: until - at, kind: 'tube', actor: 'pan', dx: x - 1.2 - PAN.x, dy: y - 0.8 - PAN.y, to: { x: x + 1.2, y: y - 0.8 }, color: '#FFC21A', width: 3.6, n: 99 },
-  )
+  fx.push({ at, dur: until - at, kind: 'shape', draw: (t) => {
+    const k = Math.min(1, 0.35 + (t - at) / 0.12), W = (w / 2 + 2.6) * k, H = 2.7 * k
+    const rim = Array.from({ length: 25 }, (_, i) => {
+      const a = (i / 24) * Math.PI * 2, r = 1 + 0.13 * Math.sin(a * 4 + x)
+      return { x: x + Math.cos(a) * W * r, y: y + Math.sin(a) * H * r }
+    })
+    const yolk = (rx: number, ry: number, dy: number) => `M${x - rx} ${y + dy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`
+    return [
+      { d: `${smooth(rim)}Z`, fill: '#FFFFFF', fill2: '#E9EEF2', y0: y - 2, y1: y + 3, stroke: '#8C98A4', sw: 0.5 },
+      { d: yolk(3.4 * k, 1.75 * k, -0.7), fill: '#FFD23A', fill2: '#FFA91A', y0: y - 2.4, y1: y + 1, stroke: '#C97A10', sw: 0.4 },
+      { d: `M${x - 1.8} ${y - 1.4}q.8 -.6 1.7 -.6`, stroke: '#FFF6C8', sw: 0.6 },
+    ]
+  } })
 }
 
 /**

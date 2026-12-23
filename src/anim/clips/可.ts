@@ -1,5 +1,6 @@
 import type { Build, Camera, Clip, Cue, Fx, Move } from '../clip'
 import { partColor } from '../parts'
+import { smooth, taper } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 可（v2）：兔子女孩很有禮貌，想跳水坑之前都先舉手、歪頭問（頭上冒 ❓）「可以嗎？」——豬探長想都不想，閉眼大方地比一個大大的 👌「可！」，
@@ -18,7 +19,7 @@ const PY = 77 - 0.42 * SP // 豬探長（size 34）
 const BX = 34
 const PX = 80
 const GX = 124
-/** 水坑：地板上的一攤水（深藍底、淺藍水面、白亮邊疊成扁橢圓），一次比一次大：小水坑 → 大水坑 → 大水池 */
+/** 水坑：地板上的一攤水，一次比一次大：小水坑 → 大水坑 → 大水池 */
 const PW = [9, 15, 22]
 const PDY = 75
 /** 👌 每次都在同一個地方：他頭的左邊（臉前面），像他比出來的。pop 畫在錨點右上 6×scale，所以錨點往左下退 */
@@ -65,11 +66,20 @@ function splash(L: number, k: number, to: { x: number; y: number }) {
   )
   // 一道道深藍的水柱從水坑潑到他身上（第 1 次低低地潑到腳、第 2 次潑滿半身）
   const m = 3 + Math.min(k, 2)
-  for (let i = 0; i < m; i++) {
-    const sy = (i - (m - 1) / 2) * (3 + 2 * Math.min(k, 2))
-    g.fx.push({ at: L + 0.02 + 0.03 * i, kind: 'line', actor: 'pd', dx: PX + 4, dy: PDY - 2 - i, to: { x: to.x - 2, y: to.y + sy },
-      color: JET, width: 1.3 + 0.5 * k, dur: 0.45 })
-  }
+  g.fx.push({ at: L + 0.02, dur: 0.5, kind: 'shape', draw: (t) => {
+    const u = t - L - 0.02, o = Math.min(1, (0.5 - u) / 0.15)
+    return Array.from({ length: m }, (_, i) => {
+      const go = Math.min(1, (u - 0.02 * i) / 0.13)
+      if (go < 0.08) return []
+      const a = { x: PX + 3, y: PDY - 1 - i * 0.6 }, b = { x: to.x - 2, y: to.y + (i - (m - 1) / 2) * (3 + 2 * Math.min(k, 2)) }
+      // 每一道都往上拱一點，頭細尾粗
+      const pts = Array.from({ length: 15 }, (_, j) => {
+        const p = (go * j) / 14
+        return { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p - (7 - i) * 4 * p * (1 - p) }
+      })
+      return [{ d: taper(pts, 1.4, 2.2 + 0.6 * k), fill: '#6FBBF4', stroke: JET, sw: 0.6, o }]
+    }).flat()
+  } })
   if (k >= 2) g.fx.push({ at: L + 0.02, kind: 'blow', x: PX + 4, y: PDY - 8, to: { x: GX - 8, y: to.y + 4 }, emoji: '🌊', n: 3, dur: 0.45, scale: 1.5 + 0.4 * (k - 2) })
   g.camera.push(
     { at: L, dur: 0.45, do: 'punch', amount: 0.08 + 0.04 * k, to: { x: (PX + GX) / 2, y: 56 } },
@@ -162,18 +172,23 @@ splash(L4, 3, { x: GX + 2, y: 44 })
 const ASK = L4 + 0.5
 
 /**
- * 一攤水：從中心往兩邊長開（每一層是中心往左、往右兩段線），深藍底＋淺藍水面＋白亮邊，疊成有厚度的扁橢圓。
+ * 一攤水：扁扁的、邊邊彎彎的水坑，中間淺、邊緣深，水面上一道亮光；出現時從中間長開。
  * k 是第幾攤（0 小水坑、1 大水坑、2 大水池）；最後那一跳把水全濺光（回馬槍落水時收掉）。
  */
-function puddle(from: number, to: number, k: number): Fx[] {
-  const w = PW[k], d = to - from
-  const layer = (hw: number, y: number, color: string, width: number): Fx[] => [-1, 1].map((side): Fx => (
-    { at: from, dur: d, kind: 'line', actor: 'pd', dx: PX, dy: y, to: { x: PX + side * hw, y }, color, width }))
-  return [
-    ...layer(w, PDY, '#2F7FD8', 3.2 + 0.6 * k),
-    ...layer(w - 1.6, PDY - 0.7 - 0.2 * k, '#7CC2F2', 2.2 + 0.5 * k),
-    { at: from, dur: d, kind: 'line', actor: 'pd', dx: PX - 0.55 * w, dy: PDY - 1.3 - 0.3 * k, to: { x: PX + 0.1 * w, y: PDY - 1.3 - 0.3 * k }, color: '#EAF7FF', width: 0.8 },
-  ]
+function puddle(from: number, to: number, k: number): Fx {
+  return { at: from, dur: to - from, kind: 'shape', draw: (t) => {
+    const g = Math.min(1, 0.4 + (t - from) / 0.2), w = (PW[k] + 2) * g, h = (2.3 + 0.5 * k) * g
+    const rim = (q: number, dy = 0) => `${smooth(Array.from({ length: 33 }, (_, i) => {
+      const a = (i / 32) * Math.PI * 2, r = q * (1 + 0.05 * Math.sin(a * 5 + k))
+      return { x: PX + Math.cos(a) * w * r, y: PDY + dy + Math.sin(a) * h * r }
+    }))}Z`
+    const wave = Math.sin(t * 3) * 0.6
+    return [
+      { d: rim(1), fill: '#5AA7E8', fill2: '#2F7FD8', y0: PDY - h, y1: PDY + h, stroke: '#2566B0', sw: 0.5 },
+      { d: rim(0.8, -0.15), fill: '#A5DBFA', fill2: '#62B4EE', y0: PDY - h, y1: PDY + h },
+      { d: `M${PX - 0.55 * w + wave} ${PDY - 0.45 * h}q${0.2 * w} -.5 ${0.42 * w} 0M${PX + 0.15 * w - wave} ${PDY + 0.35 * h}q${0.12 * w} .4 ${0.26 * w} 0`, stroke: '#F2FBFF', sw: 0.6 },
+    ]
+  } }
 }
 
 const clip: Clip = {
@@ -184,8 +199,6 @@ const clip: Clip = {
   // 淡藍天空、草地：太陽在右上，字框放左上（背後只有天空）
   bg: { top: '#DCEFFF', bottom: '#F5FAFF', floor: '#BFE3A0', scenery: 'hills' },
   actors: [
-    // 水坑的錨點（看不見），線條效果用舞台座標畫
-    { id: 'pd', emoji: '⭐', x: 0, y: 0, size: 10, hidden: true },
     { id: 'pig', emoji: 'hero:pig/idle', x: GX, y: PY, size: SP, hidden: true },
     { id: 'umb', emoji: '☂️', x: GX - 3, y: PY - 20, size: 26, hidden: true, pivot: 'center' },
     { id: 'bunny', emoji: 'hero:bunny/idle', x: BX, y: BY, size: SB, flip: true, hidden: true },
@@ -276,9 +289,9 @@ const clip: Clip = {
   ],
   fx: [
     // 水坑：從頭到尾都在，最後那一跳把水全濺光
-    ...puddle(-0.2, A2 + 0.05, 0),
-    ...puddle(A2 - 0.05, A3 + 0.05, 1),
-    ...puddle(A3 - 0.05, L4 + 0.1, 2),
+    puddle(-0.2, A2 + 0.05, 0),
+    puddle(A2 - 0.05, A3 + 0.05, 1),
+    puddle(A3 - 0.05, L4 + 0.1, 2),
     ...g.fx,
     // 第 1、2 次：他身上滴水
     { at: L1 + 0.4, kind: 'rain', actor: 'pig', dy: 22, n: 4, dur: 0.6 },
