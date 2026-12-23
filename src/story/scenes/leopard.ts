@@ -196,7 +196,7 @@ const scenes: Scenes = {
       ls(6.0, 'leopard-brake'),
     ],
     fx: [
-      { at: 0.15, kind: 'burst', x: 52, y: 66, emoji: 'prop:splash', n: 5, dur: 0.6 },
+      { at: 0.15, kind: 'burst', x: 52, y: 66, emoji: '🌊', n: 5, dur: 0.6 },
       { at: 0.95, kind: 'burst', x: 52, y: 66, emoji: '💦', n: 8, dur: 0.7 },
       { at: 1.1, kind: 'burst', x: 52, y: 70, emoji: '🫧', n: 4, dur: 0.6 },
       { at: 2.2, kind: 'rain', x: BX, y: 46, dur: 1.6 },
