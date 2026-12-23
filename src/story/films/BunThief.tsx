@@ -5,7 +5,7 @@ import {crack} from '../../lib/sfx'
 
 function Cat({t,look,mouth,small=false}:{t:number;look:number;mouth:number;small?:boolean}){
   const coat=small?'#ffbe66':'#f18645'
-  return <g stroke={ink} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round">
+  return <g transform={`translate(0 ${3*sin(4*t)}) scale(${1-.016*sin(4*t)} ${1+.022*sin(4*t)})`} stroke={ink} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round">
     <ellipse cy="81" rx="77" ry="58" fill={coat}/>
     {sides.map(s=><At key={s} x={s*61} y={-48} w={s} r={s*5*sin(7*t)}>
       <path d="M-54 -15L21 -68L37 29Z" fill={coat}/>
@@ -54,6 +54,7 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
   const reveal=page==='reveal'?e(2.1,1.4):Number(page==='hungry'||family)
   const jaw=c==='牙'||page==='reveal'?(.3+.7*abs(sin(4*t)))*(1-reveal)*(c?e(2,.6):1):0
   const foot=c==='腳'?span(3.35,5.48):0
+  const paw=c==='腳'?span(1.5,3.3,.4):0,tap=abs(sin(5.4*(t-1.9)))
   // 桌下那頁踮腳偷看桌上；咬到石頭痛得直抖
   const ouch=c==='石'?span(2.9,5.9,.2):0
   const x=(front?353:family?233:309+114*bite-62*jaw)+5*ouch*sin(38*t)
@@ -75,7 +76,6 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
       <At x={front?636+282*(page==='peek'?1-e(1.3,1):0):family?432:395-46*sniff}
         y={(front?278:family?136:120)+48*sniff-(c==='豆'?26:345)*flight} s={front ? 1.16 : family ? .87 : 1} r={flight*360-8*sniff}>
         <Cat t={t} look={front?-13:page==='count'?12*sin((t-2)*3):0} mouth={sticky?0:abs(sin(4*t))}/>
-        {c==='腳'&&<Icon x={-80} y={94+51*a(1.8,1.1)} s={86*span(1.8,3.3)}>🐾</Icon>}
       </At>}
     {folded<1&&<At x={x} y={y-35*folded} r={360*folded+12*bite-9*jaw} s={(1-folded)*(front ? .88 : .82)}>
       <Mouse t={t} run={pulse} crawl={0} nibble={bite} contact={wrap} sad={page==='bite'&&t>2.67&&t<5.4||c==='石'&&t>2.9&&t<6.2}/>
@@ -89,6 +89,14 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
       {reveal>0&&<At x={0} y={-64*a(2.42,1.4)*Number(page==='reveal')} s={.68*reveal}><Cat t={t} look={-9} mouth={abs(sin(4*t))} small/></At>}
       <At x={0} y={49*reveal} s={1-reveal}><Wrapper t={t} jaw={jaw}/></At>
     </At>}
+    {/* 貓掌伸過來，在左邊的餃子上拍三下；餃子的腳就被摸出來了 */}
+    {c==='腳'&&paw>0&&<g stroke={ink} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round">
+      <path d={`M300 158Q${300-72*paw} ${150-34*paw} ${300-46*paw} ${150+28*paw-20*tap}`} fill="none" strokeWidth={42*paw}/>
+      <path d={`M300 158Q${300-72*paw} ${150-34*paw} ${300-46*paw} ${150+28*paw-20*tap}`} fill="none" stroke="#f18645" strokeWidth={31*paw}/>
+      <At x={300-46*paw} y={152+36*paw-20*tap} s={paw}>
+        <ellipse rx="32" ry="24" fill="#fff4ca"/><path d="M-10 8V20M10 8V20" fill="none" strokeWidth="5"/>
+      </At>
+    </g>}
     {family&&<At x={634} y={222-112*lift} s={.75}><Cat t={t} look={-8} mouth={1-sticky} small/></At>}
     {family&&<At x={427+(c==='蝦'?220*sin(3*t)*span(2,5):0)} y={270-(c==='蝦'?174*abs(sin(3*t))*span(2,5):0)} s={.67*(c&&c!=='蝦'?1-e(2.4,1):1)}><Wrapper t={t}/>{c==='蝦'?<Art name="prop:shrimp" x={0} y={-36} size={88}/>:c&&<Icon x={0} y={-36} s={71}>{c==='糖'?'🍬':'🫘'}</Icon>}</At>}
     {sticky>0&&<path d="M234 247Q339 356 432 181Q531 337 636 262" fill="none" stroke="#ff81b0" strokeWidth={16*sticky} strokeLinecap="round"/>}
