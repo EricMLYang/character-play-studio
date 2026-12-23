@@ -388,7 +388,7 @@ const scenes: Scenes = {
       ],
       camera: [
         START,
-        frame(0.1, 0.3, close(76, 73, 4.5)),
+        frame(0.1, 0.3, close(83, 73, 4.5)),
         frame(1.0, 0.35, NEAR),
         { at: 2.25, dur: 0.3, do: 'shake', amount: 0.8 },
         frame(2.7, 0.5, { z: 1.65, c: { x: 70, y: 59 } }),

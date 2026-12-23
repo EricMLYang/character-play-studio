@@ -175,6 +175,8 @@ const scenes: Scenes = {
       { at: 2.9, dur: 0.04, level: -0.5 }, { at: 3.0, dur: 0.35, level: DARK },
     ],
     camera: [
+      // 披風俠跟雷雲一起框大一點（全景的話他只有畫面三成高）
+      { at: 0.3, dur: 0.6, do: 'zoom', amount: 1.22, to: { x: 66, y: 36 } }, { at: 4.4, dur: 0.6, do: 'zoom', amount: 1 },
       { at: 1.3, dur: 0.35, do: 'shake', amount: 1.6 },
       { at: 2.9, dur: 0.45, do: 'shake', amount: 2.4 },
     ],
