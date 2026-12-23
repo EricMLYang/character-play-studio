@@ -213,7 +213,7 @@ function Pull(p:Props){
     <g transform={`translate(${x} 215) rotate(${18*(f+sin(PI*k))}) scale(.81)`}>
       <Actor name="mouse" t={t} energy={f+k}/>
     </g>
-    <path d={`M396 ${327-93*k}L${x-32} 271`} stroke="#97572d" strokeWidth="10" strokeLinecap="round"/>
+    <path d={`M396 ${327-93*k}L${x-32} 271`} stroke="#97572d" strokeWidth="10" strokeLinecap="round" opacity={1-snapBack}/>
     {!r && <Prop x={398} y={318} size={64}>🌱</Prop>}
     {r===1 && <Prop x={410} y={335-k*148} angle={k*347} size={135*k}>🥕</Prop>}
     {r===2 && <Prop x={404} y={335-k*154} angle={12*sin(t*12)} size={154*k}>prop:snake-flower</Prop>}
