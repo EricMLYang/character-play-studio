@@ -87,7 +87,8 @@ function Glyph({game, t, touch, result, f, n}:Props) {
     </g>}
     {mode!=='cloud' && [0,1,2].map(i=><rect key={i} x={42+i*76} y="338" width="66" height="25" rx="12"
       fill={i<(result || (mode==='plant'?n:touch || n?tier(f):0))?'#ffcf3f':'#ffffff85'} stroke="white" strokeWidth="3"/>)}
-    {!touch && !result && !n && <text x={mode==='rub'?510:mode==='hold'?511:95} y={mode==='rub'||mode==='hold'?280:243}
+    {/* 點：手指停在字卡右下角，不蓋到字；按住：指尖停在下巴以下，不蓋到臉 */}
+    {!touch && !result && !n && <text x={mode==='rub'?510:mode==='hold'?511:mode==='tap'?204:95} y={mode==='rub'?280:mode==='hold'?348:mode==='tap'?322:243}
       transform={`translate(${mode==='tap'||mode==='hold'?0:(mode==='rub'?86:61)*sin(t*4)} ${9*cos(t*7)})`} fontSize="61">👆</text>}
   </>
 }
