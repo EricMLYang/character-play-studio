@@ -89,8 +89,12 @@ const scenes: Scenes = {
     cues: [
       { at: 0.2, sfx: 'bonk' },
       { at: 0.6, say: '大魚哭了！牙不好！' },
+      { at: 1.2, sfx: 'bubble' },
+      { at: 2, sfx: 'bubble' },
       { at: 2.7, sfx: 'boing' },
       { at: 3.2, sfx: 'tap' },
+      { at: 3.9, sfx: 'blip' },
+      { at: 5.3, sfx: 'tap' },
     ],
   }),
 
@@ -139,8 +143,11 @@ const scenes: Scenes = {
       { at: 0.15, sfx: 'plop' },
       { at: 0.7, say: '是蟲！蟲在吃糖！' },
       { at: 1.0, sfx: 'tap' },
+      { at: 1.6, sfx: 'plop' },
       { at: 2.2, sfx: 'tap' },
+      { at: 2.8, sfx: 'plop' },
       { at: 3.8, sfx: 'whoosh' },
+      { at: 4.9, sfx: 'plop' },
     ],
   }),
 
@@ -193,7 +200,10 @@ const scenes: Scenes = {
       { at: 0.15, sfx: 'blip' },
       { at: 1.95, sfx: 'bonk' },
       { at: 2.2, say: '是蜂！小鼠大叫！' },
+      { at: 2.3, sfx: 'blip' },
+      { at: 2.9, sfx: 'bubble' },
       { at: 3.5, sfx: 'whoosh' },
+      { at: 4.5, sfx: 'blip' },
     ],
   }),
 
@@ -256,6 +266,9 @@ const scenes: Scenes = {
       { at: 2.4, sfx: 'tap' },
       { at: 3.1, sfx: 'tap' },
       { at: 3.8, sfx: 'bonk' },
+      { at: 4.8, sfx: 'tap' },
+      { at: 5.3, sfx: 'whoosh' },
+      { at: 5.9, sfx: 'plop' },
     ],
   }),
 
@@ -314,9 +327,12 @@ const scenes: Scenes = {
     camera: [CLOSE(-0.3, 0.01), WIDE(0.1, 0.5), CLOSE(5.6, 0.6), CLOSE(6.6)],
     cues: [
       { at: 0.1, sfx: 'whoosh' },
+      { at: 1, sfx: 'tap' },
       { at: 1.6, sfx: 'whoosh' },
       { at: 2.1, say: '是車！車把大魚拉走了！' },
+      { at: 2.2, sfx: 'bubble' },
       { at: 3.45, sfx: 'slide' },
+      { at: 5.4, sfx: 'bubble' },
     ],
   }),
 
@@ -371,8 +387,11 @@ const scenes: Scenes = {
     camera: [CLOSE(-0.3, 0.01), WIDE(0.0, 0.5), { at: 2.45, dur: 0.35, do: 'punch', amount: 0.1, to: { x: 70, y: 52 } }, zoom(3.4, 0.5, 1.25, 76, 50), zoom(5.6, 0.6, 1.2, 76, 50)],
     cues: [
       { at: 0.1, sfx: 'whoosh' },
+      { at: 1, sfx: 'whoosh' },
+      { at: 1.6, sfx: 'plop' },
       { at: 2.4, sfx: 'boing' },
       { at: 3.2, say: '是機器人！牙下來了！' },
+      { at: 3.7, sfx: 'whoosh' },
       { at: 4.3, sfx: 'cheer' },
     ],
   }),
@@ -424,8 +443,12 @@ const scenes: Scenes = {
     cues: [
       { at: 0.3, sfx: 'cheer' },
       { at: 0.8, say: '好大的牙！大魚笑了！' },
+      { at: 0.8, sfx: 'boing' },
+      { at: 1.5, sfx: 'boing' },
+      { at: 2.2, sfx: 'boing' },
       { at: 2.9, sfx: 'whoosh' },
       { at: 3.5, sfx: 'gulp' },
+      { at: 4, sfx: 'boing' },
     ],
   }),
 }

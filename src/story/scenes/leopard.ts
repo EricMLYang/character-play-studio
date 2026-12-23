@@ -104,10 +104,12 @@ const scenes: Scenes = {
     camera: [...baseFrame(5.4), { at: 2.4, dur: 0.3, do: 'shake', amount: 0.8 }],
     cues: [
       { at: 0.3, sfx: 'whoosh' },
+      { at: 0.65, sfx: 'poof' },
       { at: 1.25, sfx: 'whoosh' },
       { at: 2.05, sfx: 'whoosh' },
       { at: 2.35, sfx: 'slide' },
       { at: 3.0, say: '小豹跑好快！' },
+      { at: 3, sfx: 'clink' },
     ],
   }),
 
@@ -156,6 +158,8 @@ const scenes: Scenes = {
       { at: 1.8, sfx: 'whoosh' },
       { at: 2.4, sfx: 'slide' },
       { at: 2.6, say: '太快了！小豹慢不下來！' },
+      { at: 2.75, sfx: 'poof' },
+      { at: 3.6, sfx: 'blip' },
     ],
   }),
 
@@ -212,8 +216,10 @@ const scenes: Scenes = {
       { at: 0.95, sfx: 'splash' },
       { at: 1.6, sfx: 'splash' },
       { at: 2.2, say: '是河！小豹好冷好冷！' },
+      { at: 2.2, sfx: 'plop' },
       { at: 4.3, sfx: 'boing' },
       { at: 4.9, sfx: 'plop' },
+      { at: 5.8, sfx: 'bubble' },
     ],
   }),
 
@@ -260,6 +266,8 @@ const scenes: Scenes = {
       { at: 1.8, sfx: 'bubble' },
       { at: 2.1, say: '是茶！小豹好苦！' },
       { at: 4.5, sfx: 'boing' },
+      { at: 5.05, sfx: 'plop' },
+      { at: 5.7, sfx: 'poof' },
     ],
   }),
 
@@ -342,7 +350,9 @@ const scenes: Scenes = {
       { at: 0.1, sfx: 'poof' },
       { at: 0.7, sfx: 'whoosh' },
       { at: 1.6, say: '棕的！熊說他是小熊！' },
+      { at: 1.6, sfx: 'boing' },
       { at: 3.2, sfx: 'boing' },
+      { at: 4.05, sfx: 'whoosh' },
       { at: 5.1, sfx: 'whoosh' },
       { at: 5.5, sfx: 'poof' },
     ],
@@ -395,8 +405,11 @@ const scenes: Scenes = {
     camera: [...baseFrame(7.4), zoom(0.4, 0.5, 1.35, 72, 50), zoom(2.4, 0.4, 1.6, 88, 50), zoom(3.6, 0.4, 1.3, 70, 50), BASE(5.6)],
     cues: [
       { at: 0.1, sfx: 'poof' },
+      { at: 0.55, sfx: 'whoosh' },
+      { at: 1.2, sfx: 'blip' },
       { at: 2.0, sfx: 'rumble' },
       { at: 2.3, say: '黑的！大家只看見牙！' },
+      { at: 2.6, sfx: 'boing' },
       { at: 3.4, sfx: 'boing' },
       { at: 4.0, sfx: 'whoosh' },
       { at: 5.9, sfx: 'poof' },
@@ -442,6 +455,8 @@ const scenes: Scenes = {
     cues: [
       { at: 0.1, sfx: 'poof' },
       { at: 0.6, say: '小豹變回來了！再跑！' },
+      { at: 0.7, sfx: 'boing' },
+      { at: 1.4, sfx: 'boing' },
       { at: 3.1, sfx: 'whoosh' },
       { at: 3.6, sfx: 'whoosh' },
       { at: 4.0, sfx: 'slide' },

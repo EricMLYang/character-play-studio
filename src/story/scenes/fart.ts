@@ -134,6 +134,7 @@ const scenes: Scenes = {
       { at: 1.0, say: '他的肚子叫了。屁要來了！' },
       { at: 3.1, sfx: 'plop' },
       { at: 3.8, sfx: 'rumble' },
+      { at: 4.9, sfx: 'blip' },
     ],
   }),
 
@@ -187,7 +188,10 @@ const scenes: Scenes = {
       { at: 1.4, sfx: 'deflate' },
       { at: 1.45, sfx: 'poof' },
       { at: 2.0, say: '花聞到屁，不笑了！' },
+      { at: 2.3, sfx: 'poof' },
       { at: 3.6, sfx: 'slide' },
+      { at: 4.2, sfx: 'poof' },
+      { at: 5, sfx: 'boing' },
     ],
   }),
 
@@ -245,10 +249,12 @@ const scenes: Scenes = {
       { at: 3.3, dur: 0.3, do: 'shake', amount: 0.8 },
     ],
     cues: [
+      { at: 0.3, sfx: 'whoosh' },
       { at: 1.8, sfx: 'deflate' },
       { at: 1.85, sfx: 'poof' },
       { at: 2.2, say: '蜂飛不起來了！' },
       { at: 2.4, sfx: 'whoosh' },
+      { at: 2.75, sfx: 'poof' },
       { at: 3.3, sfx: 'bonk' },
     ],
   }),
@@ -313,12 +319,14 @@ const scenes: Scenes = {
       { at: 2.7, dur: 0.4, do: 'zoom', amount: 1, to: { x: 80, y: 45 } },
     ],
     cues: [
+      { at: 0.4, sfx: 'whoosh' },
       { at: 1.0, sfx: 'rumble' },
       { at: 2.35, sfx: 'deflate' },
       { at: 2.4, sfx: 'poof' },
       { at: 2.6, say: '屁太大了！象飛上天了！' },
       { at: 2.8, sfx: 'whoosh' },
       { at: 3.45, sfx: 'clink' },
+      { at: 5.1, sfx: 'boing' },
     ],
   }),
 
@@ -379,6 +387,7 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.4, sfx: 'boing' },
+      { at: 0.8, sfx: 'whoosh' },
       { at: 1.4, say: '大家都怕他的屁。他哭了。' },
       { at: 2.5, sfx: 'whoosh' },
       { at: 2.7, sfx: 'boing' },
@@ -429,6 +438,8 @@ const scenes: Scenes = {
       { at: 1.3, sfx: 'poof' },
       { at: 2.0, sfx: 'deflate' },
       { at: 2.2, say: '小車沒電了，不會走。' },
+      { at: 3.3, sfx: 'blip' },
+      { at: 4.6, sfx: 'poof' },
     ],
   }),
 
@@ -459,7 +470,9 @@ const scenes: Scenes = {
     cues: [
       { at: 0.6, say: '用手推，車不走。' },
       { at: 0.7, sfx: 'slide' },
+      { at: 1.05, sfx: 'poof' },
       { at: 1.4, sfx: 'slide' },
+      { at: 1.75, sfx: 'poof' },
       { at: 2.1, sfx: 'slide' },
     ],
   }),
@@ -502,6 +515,7 @@ const scenes: Scenes = {
       { at: 1.2, say: '用頭推！頭上有星星！' },
       { at: 1.75, sfx: 'bonk' },
       { at: 2.3, sfx: 'boing' },
+      { at: 2.9, sfx: 'plop' },
     ],
   }),
 
@@ -550,7 +564,9 @@ const scenes: Scenes = {
       { at: 1.75, sfx: 'poof' },
       { at: 1.85, sfx: 'whoosh' },
       { at: 2.0, say: '好大的屁！小車跑好快！' },
+      { at: 2.45, sfx: 'plop' },
       { at: 3.4, sfx: 'cheer' },
+      { at: 4.2, sfx: 'boing' },
     ],
   }),
 
@@ -616,6 +632,7 @@ const scenes: Scenes = {
       { at: 1.65, sfx: 'blip' },
       { at: 1.9, say: '大家都愛他的屁了！' },
       { at: 2.0, sfx: 'cheer' },
+      { at: 3.45, sfx: 'boing' },
       { at: 4.45, sfx: 'plop' },
       { at: 4.6, sfx: 'boing' },
       { at: 5.6, sfx: 'cheer' },

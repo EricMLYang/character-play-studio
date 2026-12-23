@@ -58,10 +58,12 @@ const scenes: Scenes = {
       { at: 2.3, kind: 'pop', actor: 'yang', emoji: '🎵', dx: 4, dur: 1.4 },
     ],
     cues: [
+      { at: 0.35, sfx: 'whoosh' },
       { at: 0.6, say: '楊捷睿在打球。' },
       { at: 1.2, sfx: 'boing' },
       { at: 2.3, sfx: 'tap' },
       { at: 2.7, sfx: 'tap' },
+      { at: 3.7, sfx: 'plop' },
     ],
   }),
 
@@ -97,6 +99,8 @@ const scenes: Scenes = {
     cues: [
       { at: 0.75, sfx: 'whoosh' },
       { at: 0.9, say: '球飛上天了！' },
+      { at: 2.3, sfx: 'blip' },
+      { at: 2.95, sfx: 'boing' },
     ],
   }),
 
@@ -138,6 +142,7 @@ const scenes: Scenes = {
     ],
     camera: [{ at: 0.7, dur: 0.3, do: 'shake', amount: 0.8 }],
     cues: [
+      { at: 0.25, sfx: 'whoosh' },
       { at: 0.7, sfx: 'plop' },
       { at: 1.0, say: '球在樹上了。他太矮了！' },
       { at: 2.1, sfx: 'boing' },
@@ -188,6 +193,8 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.1, sfx: 'rumble' },
+      { at: 0.65, sfx: 'blip' },
+      { at: 1.2, sfx: 'boing' },
       { at: 1.5, say: '象好高！象把球給他了！' },
       { at: 2.0, sfx: 'tap' },
       { at: 3.05, sfx: 'whoosh' },
@@ -252,7 +259,9 @@ const scenes: Scenes = {
     camera: [{ at: 3.8, dur: 0.3, do: 'shake', amount: 0.8 }],
     cues: [
       { at: 0.2, sfx: 'slide' },
+      { at: 0.55, sfx: 'boing' },
       { at: 1.8, say: '龜好慢！太慢了！' },
+      { at: 2.95, sfx: 'whoosh' },
       { at: 3.8, sfx: 'boing' },
       { at: 5.35, sfx: 'whoosh' },
     ],
@@ -317,7 +326,11 @@ const scenes: Scenes = {
     camera: [{ at: 5.7, dur: 0.3, do: 'shake', amount: 1.2 }],
     cues: [
       { at: 0.2, sfx: 'whoosh' },
+      { at: 0.65, sfx: 'plop' },
+      { at: 1.3, sfx: 'plop' },
       { at: 1.4, say: '猴想玩他的球！不給他！' },
+      { at: 2.5, sfx: 'boing' },
+      { at: 3, sfx: 'blip' },
       { at: 4.3, sfx: 'whoosh' },
       { at: 5.7, sfx: 'bonk' },
       { at: 6.25, sfx: 'plop' },
@@ -355,8 +368,11 @@ const scenes: Scenes = {
       { at: 3.4, kind: 'burst', x: 104, y: 42, emoji: '💖', n: 8, dur: 1.1 },
     ],
     cues: [
+      { at: 0.2, sfx: 'boing' },
       { at: 0.4, say: '楊捷睿笑了。他抱抱象。' },
       { at: 2.3, sfx: 'cheer' },
+      { at: 4.2, sfx: 'boing' },
+      { at: 4.65, sfx: 'tap' },
     ],
   }),
 
@@ -414,7 +430,11 @@ const scenes: Scenes = {
       { at: 0.6, sfx: 'whoosh' },
       { at: 0.8, say: '象打球！球飛上天了！' },
       { at: 2.4, sfx: 'blip' },
+      { at: 2.8, sfx: 'clink' },
       { at: 3.2, sfx: 'cheer' },
+      { at: 3.8, sfx: 'boing' },
+      { at: 4.4, sfx: 'boing' },
+      { at: 5, sfx: 'boing' },
     ],
   }),
 
@@ -464,7 +484,9 @@ const scenes: Scenes = {
     cues: [
       { at: 0.8, sfx: 'splash' },
       { at: 1.2, say: '象給他水！好冷的水！' },
+      { at: 1.55, sfx: 'plop' },
       { at: 3.95, sfx: 'achoo' },
+      { at: 4.4, sfx: 'boing' },
       { at: 5.0, sfx: 'splash' },
     ],
   }),

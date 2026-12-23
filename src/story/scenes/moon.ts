@@ -144,6 +144,7 @@ const scenes: Scenes = {
     camera: frame(5.2),
     cues: [
       { at: 0.5, say: '夜晚，月公公在天上睡。' },
+      { at: 2, sfx: 'tap' },
       { at: 2.9, sfx: 'bubble' },
       { at: 4.0, sfx: 'deflate' },
     ],
@@ -194,6 +195,8 @@ const scenes: Scenes = {
       { at: 2.0, sfx: 'splash' },
       { at: 2.15, say: '月公公下來了！到田裡了！' },
       { at: 2.4, sfx: 'boing' },
+      { at: 2.9, sfx: 'bubble' },
+      { at: 3.9, sfx: 'bubble' },
     ],
   }),
 
@@ -218,8 +221,10 @@ const scenes: Scenes = {
     ],
     camera: frame(5.6),
     cues: [
+      { at: 0.2, sfx: 'bubble' },
       { at: 0.5, say: '月公公哭了。楊捷睿來了！' },
       { at: 1.3, sfx: 'whoosh' },
+      { at: 2.15, sfx: 'boing' },
     ],
   }),
 
@@ -354,6 +359,8 @@ const scenes: Scenes = {
       { at: 2.75, sfx: 'boing' },
       { at: 3.3, say: '竹好高！月公公回到天上了！' },
       { at: 3.4, sfx: 'cheer' },
+      { at: 4, sfx: 'boing' },
+      { at: 4.95, sfx: 'tap' },
     ],
   }),
 
@@ -509,6 +516,7 @@ const scenes: Scenes = {
       { at: 0.3, sfx: 'poof' },
       { at: 1.1, sfx: 'plop' },
       { at: 1.4, say: '是月餅！好好吃！' },
+      { at: 1.45, sfx: 'clink' },
       { at: 2.2, sfx: 'gulp' },
       { at: 2.7, sfx: 'gulp' },
       { at: 3.2, sfx: 'gulp' },
@@ -631,10 +639,12 @@ const scenes: Scenes = {
     ],
     camera: [...frame(6.4), { at: 2.9, dur: 0.6, do: 'punch', amount: 1.12, to: { x: MX + 6, y: 32 } }],
     cues: [
+      { at: 0.35, sfx: 'whoosh' },
       { at: 1.1, say: '月公公睡了。他沒有下來！' },
       { at: 2.0, sfx: 'slide' },
       { at: 2.95, sfx: 'rumble' },
       { at: 3.25, sfx: 'boing' },
+      { at: 4.3, sfx: 'whoosh' },
     ],
   }),
 }

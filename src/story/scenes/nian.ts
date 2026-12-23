@@ -286,6 +286,7 @@ const scenes: Scenes = {
       { at: 1.0, say: '年獸好怕紅的！他跑了！' },
       { at: 2.0, sfx: 'whoosh' },
       { at: 2.6, sfx: 'bonk' },
+      { at: 3.05, sfx: 'plop' },
     ],
   }),
 
@@ -360,6 +361,7 @@ const scenes: Scenes = {
       { at: 1.4, sfx: 'tap' },
       { at: 1.2, say: '不怕粉的！他愛粉的花！' },
       { at: 2.05, sfx: 'whoosh' },
+      { at: 2.45, sfx: 'plop' },
       { at: 4.85, sfx: 'gulp' },
       { at: 5.2, sfx: 'hic' },
       { at: 5.9, sfx: 'rumble' },
@@ -472,6 +474,7 @@ const scenes: Scenes = {
     ],
     camera: [...frame(4.9, 0.3), { at: 1.6, dur: 0.3, do: 'shake', amount: 0.4 }, { at: 3.4, dur: 0.35, do: 'shake', amount: 0.7 }],
     cues: [
+      { at: 0.45, sfx: 'blip' },
       { at: 0.5, say: '年獸哭了。他只是好餓。' },
       { at: 1.6, sfx: 'rumble' },
       { at: 2.85, sfx: 'blip' },
@@ -596,6 +599,7 @@ const scenes: Scenes = {
     camera: [START, release(0.3), { at: 2.95, dur: 0.3, do: 'shake', amount: 0.6 }, holdWide(5.1, 0.35), { at: 5.45, dur: 0.35, do: 'shake', amount: 1.0 }],
     cues: [
       { at: 0.1, sfx: 'poof' },
+      { at: 0.45, sfx: 'boing' },
       { at: 1.25, sfx: 'clink' },
       { at: 1.3, say: '好甜的糖！他的嘴打不開了！' },
       { at: 2.2, sfx: 'rumble' },

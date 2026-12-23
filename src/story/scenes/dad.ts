@@ -285,6 +285,7 @@ const scenes: Scenes = {
       { at: 3.85, sfx: 'boing' },
       { at: 4.2, sfx: 'boing' },
       { at: 4.75, sfx: 'rumble' },
+      { at: 5.25, sfx: 'plop' },
     ],
   }),
 
@@ -358,10 +359,12 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.1, sfx: 'boing' },
+      { at: 0.75, sfx: 'plop' },
       { at: 1.0, say: '蛙在他的頭上叫。他沒聽到！' },
       { at: 1.1, sfx: 'blip' },
       { at: 1.9, sfx: 'blip' },
       { at: 2.8, sfx: 'blip' },
+      { at: 3.55, sfx: 'plop' },
       { at: 5.1, sfx: 'whoosh' },
     ],
   }),
@@ -453,10 +456,12 @@ const scenes: Scenes = {
       { at: 0.15, sfx: 'poof' },
       { at: 1.35, sfx: 'slide' },
       { at: 2.3, say: '好冰！爸爸跳到天上了！' },
+      { at: 2.3, sfx: 'blip' },
       { at: 3.25, sfx: 'whoosh' },
       { at: 3.75, sfx: 'blip' },
       { at: 4.6, sfx: 'whoosh' },
       { at: 4.95, sfx: 'bonk' },
+      { at: 5.5, sfx: 'plop' },
     ],
   }),
 
@@ -595,10 +600,13 @@ const scenes: Scenes = {
       { at: 3.3, kind: 'pop', actor: 'dad', emoji: '😆', dx: 6, dy: 8, dur: 1.0 },
     ],
     cues: [
+      { at: 0.3, sfx: 'whoosh' },
       { at: 0.4, say: '爸爸起來了！一起玩！' },
+      { at: 1.05, sfx: 'boing' },
       { at: 2.35, sfx: 'boing' },
       { at: 2.8, sfx: 'boing' },
       { at: 3.25, sfx: 'cheer' },
+      { at: 4.3, sfx: 'plop' },
     ],
   }),
 
@@ -826,9 +834,12 @@ const scenes: Scenes = {
     cues: [
       { at: 0.2, sfx: 'rumble' },
       { at: 0.35, say: '爸爸是大熊！抱抱！' },
+      { at: 0.85, sfx: 'poof' },
       { at: 1.6, sfx: 'bonk' },
       { at: 2.25, sfx: 'deflate' },
       { at: 3.0, sfx: 'boing' },
+      { at: 3.95, sfx: 'boing' },
+      { at: 5.4, sfx: 'boing' },
     ],
   }),
 
@@ -883,7 +894,9 @@ const scenes: Scenes = {
       { at: 4.9, kind: 'pop', actor: 'yang', emoji: '❗', dur: 0.45 },
     ],
     cues: [
+      { at: 0.15, sfx: 'splash' },
       { at: 0.3, say: '玩了好多。爸爸累了。' },
+      { at: 0.9, sfx: 'boing' },
       { at: 3.95, sfx: 'bubble' },
       { at: 4.85, sfx: 'poof' },
     ],
@@ -938,7 +951,10 @@ const scenes: Scenes = {
     camera: [{ at: 0.35, dur: 0.35, do: 'shake', amount: 1.4 }],
     cues: [
       { at: 0.35, sfx: 'bonk' },
+      { at: 1, sfx: 'whoosh' },
       { at: 1.3, say: '爸爸睡了。楊捷睿也睡了。' },
+      { at: 1.7, sfx: 'whoosh' },
+      { at: 2.15, sfx: 'plop' },
       { at: 2.8, sfx: 'boing' },
       { at: 3.4, sfx: 'plop' },
     ],

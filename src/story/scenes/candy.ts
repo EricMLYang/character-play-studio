@@ -158,9 +158,12 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 1.0, say: '前面有一個大門。' },
+      { at: 1.4, sfx: 'boing' },
       { at: 2.75, sfx: 'tap' },
       { at: 3.1, sfx: 'tap' },
       { at: 3.45, sfx: 'tap' },
+      { at: 4.4, sfx: 'blip' },
+      { at: 4.75, sfx: 'tap' },
     ],
   }),
 
@@ -223,6 +226,7 @@ const scenes: Scenes = {
     camera: [{ at: 2.5, dur: 0.3, do: 'shake', amount: 1.2 }],
     cues: [
       { at: 0.2, sfx: 'slide' },
+      { at: 0.55, sfx: 'blip' },
       { at: 0.9, say: '姑姑給他好多糖！' },
       { at: 1.5, sfx: 'plop' },
       { at: 2.0, sfx: 'plop' },
@@ -289,6 +293,7 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.2, sfx: 'slide' },
+      { at: 0.55, sfx: 'blip' },
       { at: 0.6, say: '是獅子！快跑！' },
       { at: 1.25, sfx: 'rumble' },
       { at: 2.15, sfx: 'whoosh' },
@@ -359,6 +364,7 @@ const scenes: Scenes = {
     cues: [
       { at: 0.2, sfx: 'slide' },
       { at: 0.8, say: '熊在睡。不要叫他！' },
+      { at: 1.9, sfx: 'tap' },
       { at: 3.75, sfx: 'achoo' },
       { at: 4.1, sfx: 'rumble' },
       { at: 6.4, sfx: 'tap' },
@@ -404,8 +410,11 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.3, say: '好多糖！他要回家了。' },
+      { at: 0.3, sfx: 'boing' },
+      { at: 1.6, sfx: 'boing' },
       { at: 2.15, sfx: 'bonk' },
       { at: 3.1, sfx: 'slide' },
+      { at: 3.8, sfx: 'poof' },
     ],
   }),
   // 坐車回家，好快！——小車叭叭開進來，南瓜桶先跳上去，他也跳上去坐好，咻一聲開走
@@ -504,9 +513,11 @@ const scenes: Scenes = {
     cues: [
       { at: 0.15, sfx: 'rumble' },
       { at: 1.5, sfx: 'boing' },
+      { at: 1.95, sfx: 'plop' },
       { at: 2.2, say: '馬跑太快了！糖都飛了！' },
       { at: 2.4, sfx: 'whoosh' },
       { at: 3.2, sfx: 'whoosh' },
+      { at: 3.9, sfx: 'boing' },
     ],
   }),
 
@@ -565,6 +576,8 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.15, sfx: 'whoosh' },
+      { at: 0.9, sfx: 'boing' },
+      { at: 1.4, sfx: 'whoosh' },
       { at: 1.8, sfx: 'boing' },
       { at: 2.5, say: '雲太高了！他好怕！' },
       { at: 4.5, sfx: 'splash' },
@@ -609,8 +622,11 @@ const scenes: Scenes = {
       { at: 4.4, kind: 'burst', actor: 'moon', emoji: '⭐', n: 6, dur: 1.4 },
     ],
     cues: [
+      { at: 0.1, sfx: 'blip' },
       { at: 0.6, say: '到家了。他累了，睡了。' },
+      { at: 3.6, sfx: 'whoosh' },
       { at: 4.0, sfx: 'plop' },
+      { at: 4.4, sfx: 'clink' },
       { at: 5.4, sfx: 'bubble' },
     ],
   }),

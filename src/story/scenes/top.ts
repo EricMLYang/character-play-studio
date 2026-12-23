@@ -382,10 +382,13 @@ const scenes: Scenes = {
     ],
     camera: [START, release(0.3), { at: 1.35, dur: 0.3, do: 'shake', amount: 1 }, holdWide(4.9, 0.6)],
     cues: [
+      { at: 0.35, sfx: 'boing' },
+      { at: 0.95, sfx: 'whoosh' },
       { at: 1.35, sfx: 'poof' },
       { at: 1.5, say: '今天是楊捷睿的生日！' },
       { at: 1.6, sfx: 'cheer' },
       { at: 3.05, sfx: 'whoosh' },
+      { at: 4, sfx: 'boing' },
     ],
   }),
 
@@ -493,6 +496,7 @@ const scenes: Scenes = {
       { at: 2.4, sfx: 'poof' },
       { at: 2.55, sfx: 'cheer' },
       { at: 3.65, sfx: 'whoosh' },
+      { at: 4.1, sfx: 'boing' },
     ],
   }),
 
@@ -576,7 +580,10 @@ const scenes: Scenes = {
       { at: 1.1, sfx: 'whoosh' },
       { at: 1.15, say: '他一拉，陀螺好快！' },
       { at: 2.55, sfx: 'boing' },
+      { at: 3.05, sfx: 'whoosh' },
       { at: 3.7, sfx: 'clink' },
+      { at: 4.45, sfx: 'boing' },
+      { at: 5.1, sfx: 'boing' },
     ],
   }),
 
@@ -661,6 +668,7 @@ const scenes: Scenes = {
     ],
     camera: [START, release(0.3), closeUp(2.9, 0.4, { x: 88, y: 60 }, 1.5), { at: 3.45, dur: 0.25, do: 'shake', amount: 0.7 }, { at: 4.12, dur: 0.3, do: 'shake', amount: 1.4 }, holdWide(4.5, 0.5)],
     cues: [
+      { at: 0.6, sfx: 'boing' },
       { at: 1.05, sfx: 'poof' },
       { at: 1.15, say: '爸爸也有陀螺。他要和楊捷睿大戰！' },
       { at: 2.25, sfx: 'whoosh' },
@@ -965,6 +973,7 @@ const scenes: Scenes = {
       { at: 3.2, sfx: 'splash' },
       { at: 3.85, sfx: 'bubble' },
       { at: 4.65, sfx: 'splash' },
+      { at: 5.65, sfx: 'boing' },
     ],
   }),
 
@@ -1232,6 +1241,7 @@ const scenes: Scenes = {
       { at: 1.2, say: '跳到大陀螺的頭上了！大陀螺好怕！' },
       { at: 1.4, sfx: 'rumble' },
       { at: 2.9, sfx: 'rumble' },
+      { at: 4, sfx: 'bubble' },
       { at: 4.4, sfx: 'rumble' },
     ],
   }),
@@ -1405,6 +1415,7 @@ const scenes: Scenes = {
       { at: 3.9, sfx: 'whoosh' },
       { at: 4.3, sfx: 'whoosh' },
       { at: 5.0, sfx: 'deflate' },
+      { at: 5.55, sfx: 'boing' },
     ],
   }),
 

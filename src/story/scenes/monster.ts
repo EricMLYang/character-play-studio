@@ -135,8 +135,11 @@ const scenes: Scenes = {
     camera: fixed(),
     cues: [
       { at: 0.2, sfx: 'boing' },
+      { at: 0.9, sfx: 'boing' },
       { at: 1.4, sfx: 'rumble' },
       { at: 1.6, say: '大怪獸想和大家玩。' },
+      { at: 2.3, sfx: 'boing' },
+      { at: 4.5, sfx: 'tap' },
     ],
   }),
 
@@ -210,7 +213,12 @@ const scenes: Scenes = {
       { at: 0.85, sfx: 'rumble' },
       { at: 0.9, say: '他說你好！大家都跑了！' },
       { at: 1.55, sfx: 'whoosh' },
+      { at: 2.25, sfx: 'blip' },
+      { at: 3, sfx: 'whoosh' },
       { at: 3.4, sfx: 'splash' },
+      { at: 4.15, sfx: 'plop' },
+      { at: 4.95, sfx: 'plop' },
+      { at: 5.75, sfx: 'plop' },
     ],
   }),
 
@@ -303,8 +311,13 @@ const scenes: Scenes = {
     cues: [
       { at: 0.2, sfx: 'poof' },
       { at: 0.5, say: '一個大大的心！大家都來了！' },
+      { at: 1.55, sfx: 'whoosh' },
       { at: 3.0, sfx: 'cheer' },
+      { at: 3.55, sfx: 'plop' },
       { at: 3.9, sfx: 'blip' },
+      { at: 5.75, sfx: 'whoosh' },
+      { at: 6.4, sfx: 'clink' },
+      { at: 6.9, sfx: 'boing' },
     ],
   }),
 
@@ -406,10 +419,13 @@ const scenes: Scenes = {
     cues: [
       { at: 0.85, sfx: 'deflate' },
       { at: 1.5, sfx: 'blip' },
+      { at: 1.85, sfx: 'whoosh' },
       { at: 1.9, say: '小鼠聞到他的屁！飛走了！' },
+      { at: 2.7, sfx: 'blip' },
       { at: 3.2, sfx: 'poof' },
       { at: 4.3, sfx: 'whoosh' },
       { at: 5.2, sfx: 'deflate' },
+      { at: 5.55, sfx: 'whoosh' },
       { at: 5.95, sfx: 'plop' },
     ],
   }),
@@ -447,6 +463,7 @@ const scenes: Scenes = {
     cues: [
       { at: 1.0, sfx: 'boing' },
       { at: 1.1, say: '大家都想飛高高！' },
+      { at: 1.7, sfx: 'boing' },
       { at: 3.3, sfx: 'blip' },
     ],
   }),
@@ -491,9 +508,14 @@ const scenes: Scenes = {
     camera: [...fixed(), zoom(1.5, 0.8, 1.05, 80, 45), BASE(5.4, 0.7)],
     cues: [
       { at: 0.2, sfx: 'boing' },
+      { at: 0.7, sfx: 'plop' },
       { at: 1.6, sfx: 'slide' },
       { at: 1.9, say: '坐在角上，好高好高！' },
       { at: 3.0, sfx: 'cheer' },
+      { at: 3.4, sfx: 'clink' },
+      { at: 4, sfx: 'boing' },
+      { at: 6.7, sfx: 'tap' },
+      { at: 7.3, sfx: 'tap' },
     ],
   }),
 
@@ -605,6 +627,7 @@ const scenes: Scenes = {
       { at: 2.2, sfx: 'whoosh' },
       { at: 3.45, sfx: 'bonk' },
       { at: 3.55, sfx: 'whoosh' },
+      { at: 4.65, sfx: 'whoosh' },
       { at: 5.02, sfx: 'plop' },
       { at: 6.0, sfx: 'plop' },
     ],
@@ -639,8 +662,11 @@ const scenes: Scenes = {
     camera: [zoom(-0.3, 0.01, 1.05, 80, 45), zoom(0.3, 0.6, 1.3, MX, 54)],
     cues: [
       { at: 0.2, sfx: 'slide' },
+      { at: 0.7, sfx: 'plop' },
       { at: 1.1, say: '大家都愛大怪獸！' },
       { at: 1.3, sfx: 'blip' },
+      { at: 2.4, sfx: 'boing' },
+      { at: 2.9, sfx: 'tap' },
     ],
   }),
 
@@ -722,6 +748,7 @@ const scenes: Scenes = {
       { at: 3.55, sfx: 'whoosh' },
       { at: 5.05, sfx: 'boing' },
       { at: 6.1, sfx: 'cheer' },
+      { at: 6.5, sfx: 'boing' },
     ],
   }),
 }

@@ -279,10 +279,13 @@ const scenes: Scenes = {
     // 一翻開先看到整棵樹，推近樹頂看火冒出來；最後退回全景（消防車要從左邊衝進來）
     camera: [START, { at: 0.5, dur: 0.6, do: 'zoom', amount: 1.35, to: { x: 160, y: 34 } }, holdWide(4.5, 0.8)],
     cues: [
+      { at: 0.55, sfx: 'tap' },
       { at: 0.9, sfx: 'poof' },
       { at: 1.25, say: '不好了！樹上有火！' },
+      { at: 1.55, sfx: 'boing' },
       { at: 2.2, sfx: 'boing' },
       { at: 2.6, sfx: 'whoosh' },
+      { at: 3.35, sfx: 'tap' },
     ],
   }),
 
@@ -728,9 +731,13 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.4, say: '火沒了。他想再噴水！' },
+      { at: 0.45, sfx: 'clink' },
       { at: 1.2, sfx: 'splash' },
+      { at: 1.7, sfx: 'boing' },
       { at: 2.15, sfx: 'splash' },
       { at: 2.8, sfx: 'cheer' },
+      { at: 3.4, sfx: 'blip' },
+      { at: 4.35, sfx: 'blip' },
     ],
   }),
 

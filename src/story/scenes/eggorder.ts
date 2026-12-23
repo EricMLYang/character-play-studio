@@ -179,8 +179,11 @@ const scenes: Scenes = {
       { at: 0.3, sfx: 'tap' },
       { at: 0.65, sfx: 'tap' },
       { at: 1.1, say: '一早，一個蛋在門口跳。' },
+      { at: 1.3, sfx: 'boing' },
+      { at: 2.1, sfx: 'boing' },
       { at: 3.2, sfx: 'whoosh' },
       { at: 3.95, sfx: 'plop' },
+      { at: 5, sfx: 'boing' },
     ],
   }),
 
@@ -320,6 +323,7 @@ const scenes: Scenes = {
       { at: 1.5, sfx: 'blip' },
       { at: 2.1, sfx: 'whoosh' },
       { at: 2.45, sfx: 'plop' },
+      { at: 3, sfx: 'clink' },
       { at: 5.3, sfx: 'tap' },
     ],
   }),
@@ -365,8 +369,11 @@ const scenes: Scenes = {
     cues: [
       { at: 0.6, sfx: 'blip' },
       { at: 0.65, say: '小力一丟，火車接到餅！' },
+      { at: 1.15, sfx: 'plop' },
       { at: 2.3, sfx: 'tap' },
+      { at: 2.7, sfx: 'boing' },
       { at: 3.1, sfx: 'cheer' },
+      { at: 3.5, sfx: 'boing' },
     ],
   }),
 
@@ -416,9 +423,13 @@ const scenes: Scenes = {
     ],
     camera: frame(4.8, 0.2),
     cues: [
+      { at: 0.4, sfx: 'tap' },
       { at: 0.55, say: '火車說，人馬，你來接！' },
+      { at: 1, sfx: 'boing' },
       { at: 1.5, sfx: 'whoosh' },
       { at: 2.0, sfx: 'clink' },
+      { at: 2.75, sfx: 'plop' },
+      { at: 3.65, sfx: 'tap' },
     ],
   }),
 
@@ -621,8 +632,10 @@ const scenes: Scenes = {
     cues: [
       { at: 0.75, say: '給你餅！蛋裡是誰？' },
       { at: 0.9, sfx: 'plop' },
+      { at: 1.9, sfx: 'blip' },
       { at: 2.8, sfx: 'tap' },
       { at: 3.5, sfx: 'crack' },
+      { at: 4, sfx: 'blip' },
       { at: 4.4, sfx: 'crack' },
     ],
   }),

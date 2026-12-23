@@ -218,8 +218,12 @@ const scenes: Scenes = {
       { at: 0, sfx: 'poof' },
       { at: 1.0, sfx: 'boing' },
       { at: 1.6, say: '小豬在夢裡。看！那是什麼？' },
+      { at: 1.85, sfx: 'tap' },
+      { at: 2.45, sfx: 'boing' },
+      { at: 2.95, sfx: 'whoosh' },
       { at: 3.3, sfx: 'bonk' },
       { at: 5.4, sfx: 'rumble' },
+      { at: 6.5, sfx: 'clink' },
     ],
   }),
 
@@ -298,6 +302,7 @@ const scenes: Scenes = {
       { at: 4.35, sfx: 'boing' },
       { at: 4.4, sfx: 'clink' },
       { at: 5.2, sfx: 'cheer' },
+      { at: 5.9, sfx: 'boing' },
     ],
   }),
 
@@ -454,8 +459,11 @@ const scenes: Scenes = {
       { at: 1.25, sfx: 'poof' },
       { at: 1.5, say: '好老！小豬走好慢！' },
       { at: 3.0, sfx: 'whoosh' },
+      { at: 3.8, sfx: 'blip' },
       { at: 5.05, sfx: 'bonk' },
+      { at: 5.6, sfx: 'tap' },
       { at: 6.15, sfx: 'poof' },
+      { at: 7.2, sfx: 'boing' },
     ],
   }),
 
@@ -649,7 +657,9 @@ const scenes: Scenes = {
     cues: [
       { at: 0.8, say: '看！小豬真的老了！' },
       { at: 3.35, sfx: 'achoo' },
+      { at: 4.05, sfx: 'boing' },
       { at: 4.8, sfx: 'rumble' },
+      { at: 5.85, sfx: 'whoosh' },
       { at: 6.2, sfx: 'plop' },
       { at: 6.95, sfx: 'gulp' },
       { at: 7.3, sfx: 'gulp' },

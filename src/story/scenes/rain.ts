@@ -193,7 +193,9 @@ const scenes: Scenes = {
       { at: 0.65, sfx: 'boing' },
       { at: 0.7, say: '小兔在外面玩。' },
       { at: 1.2, sfx: 'boing' },
+      { at: 1.7, sfx: 'plop' },
       { at: 2.2, sfx: 'whoosh' },
+      { at: 4.5, sfx: 'boing' },
     ],
   }),
 
@@ -239,6 +241,7 @@ const scenes: Scenes = {
       { at: 1.5, sfx: 'rumble' },
       { at: 2.3, sfx: 'whoosh' },
       { at: 3.4, sfx: 'whoosh' },
+      { at: 4.7, sfx: 'tap' },
     ],
   }),
 
@@ -285,6 +288,7 @@ const scenes: Scenes = {
       { at: 4.3, dur: 0.3, do: 'shake', amount: 1 },
     ],
     cues: [
+      { at: 0.2, sfx: 'blip' },
       { at: 0.9, say: '小兔都是水！好冷！' },
       { at: 2.65, sfx: 'achoo' },
       { at: 3.3, sfx: 'splash' },
@@ -391,10 +395,14 @@ const scenes: Scenes = {
       hold(4.9, 0.6),
     ],
     cues: [
+      { at: 0.1, sfx: 'clink' },
+      { at: 0.6, sfx: 'plop' },
       { at: 1.45, sfx: 'tap' },
       { at: 1.8, say: '葉太小了！只有鼻子不冷！' },
+      { at: 3.65, sfx: 'tap' },
       { at: 4.35, sfx: 'achoo' },
       { at: 4.4, sfx: 'whoosh' },
+      { at: 5.1, sfx: 'tap' },
     ],
   }),
 
@@ -466,6 +474,7 @@ const scenes: Scenes = {
       { at: 2.3, sfx: 'gulp' },
       { at: 3.0, sfx: 'gulp' },
       { at: 4.1, sfx: 'splash' },
+      { at: 5.1, sfx: 'tap' },
       { at: 5.5, sfx: 'slide' },
     ],
   }),
@@ -514,7 +523,10 @@ const scenes: Scenes = {
       { at: 1.0, sfx: 'deflate' },
       { at: 1.4, sfx: 'whoosh' },
       { at: 1.9, say: '雲也到傘下來了！' },
+      { at: 2.1, sfx: 'boing' },
+      { at: 2.5, sfx: 'plop' },
       { at: 3.2, sfx: 'splash' },
+      { at: 4.2, sfx: 'tap' },
     ],
   }),
 
@@ -708,9 +720,12 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.2, sfx: 'whoosh' },
+      { at: 1, sfx: 'plop' },
       { at: 1.3, say: '月公公來了，雲睡了！' },
+      { at: 1.4, sfx: 'whoosh' },
       { at: 3.21, sfx: 'plop' },
       { at: 3.36, sfx: 'whoosh' },
+      { at: 3.85, sfx: 'plop' },
       { at: 5.27, sfx: 'slide' },
       { at: 5.55, sfx: 'whoosh' },
       { at: 5.94, sfx: 'bonk' },

@@ -136,7 +136,9 @@ const scenes: Scenes = {
     cues: [
       { at: 0.2, sfx: 'poof' },
       { at: 0.93, sfx: 'crack' },
+      { at: 1.35, sfx: 'boing' },
       { at: 1.95, say: '有電了！機器人笑了。' },
+      { at: 2.8, sfx: 'boing' },
       { at: 3.3, sfx: 'cheer' },
     ],
   }),
@@ -299,11 +301,14 @@ const scenes: Scenes = {
     ],
     camera: [{ at: 2.68, dur: 0.35, do: 'shake', amount: 1.8 }],
     cues: [
+      { at: 0.1, sfx: 'blip' },
       { at: 0.7, sfx: 'whoosh' },
       { at: 1.05, say: '機器人快跑！太快了！太快了！' },
       { at: 1.5, sfx: 'whoosh' },
+      { at: 2.35, sfx: 'whoosh' },
       { at: 2.68, sfx: 'bonk' },
       { at: 3.3, sfx: 'rumble' },
+      { at: 3.65, sfx: 'tap' },
     ],
   }),
 
@@ -338,7 +343,10 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.2, sfx: 'slide' },
+      { at: 0.75, sfx: 'blip' },
       { at: 2.0, say: '慢慢走，真乖。' },
+      { at: 4.4, sfx: 'clink' },
+      { at: 5.1, sfx: 'tap' },
     ],
   }),
 
@@ -384,6 +392,8 @@ const scenes: Scenes = {
       { at: 0.65, sfx: 'whoosh' },
       { at: 0.9, say: '太快了！他飛上天了！' },
       { at: 1.15, sfx: 'blip' },
+      { at: 1.5, sfx: 'whoosh' },
+      { at: 2.1, sfx: 'clink' },
       { at: 2.85, sfx: 'whoosh' },
       { at: 3.25, sfx: 'bonk' },
     ],
@@ -428,7 +438,9 @@ const scenes: Scenes = {
     ],
     camera: [{ at: 3.8, dur: 0.4, do: 'shake', amount: 2 }],
     cues: [
+      { at: 0.35, sfx: 'whoosh' },
       { at: 0.9, sfx: 'boing' },
+      { at: 1.35, sfx: 'plop' },
       { at: 1.4, say: '他跳到雲上了！好高！' },
       { at: 1.9, sfx: 'boing' },
       { at: 2.6, sfx: 'boing' },
@@ -474,9 +486,11 @@ const scenes: Scenes = {
       { at: 2.4, dur: 0.3, do: 'shake', amount: 1 },
     ],
     cues: [
+      { at: 0.3, sfx: 'clink' },
       { at: 0.6, say: '機器人給我花。他愛我。' },
       { at: 1.9, sfx: 'whoosh' },
       { at: 2.45, sfx: 'cheer' },
+      { at: 4.3, sfx: 'boing' },
     ],
   }),
 }

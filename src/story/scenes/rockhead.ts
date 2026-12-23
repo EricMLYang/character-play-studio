@@ -339,6 +339,7 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.4, say: '頭不見了！他摸來摸去。' },
+      { at: 0.4, sfx: 'blip' },
       { at: 2.65, sfx: 'bonk' },
       { at: 2.75, sfx: 'plop' },
       { at: 3.8, sfx: 'boing' },

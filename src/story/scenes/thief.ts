@@ -246,6 +246,7 @@ const scenes: Scenes = {
       { at: 1.75, sfx: 'blip' },
       { at: 2.3, sfx: 'poof' },
       { at: 2.75, sfx: 'boing' },
+      { at: 4.35, sfx: 'blip' },
     ],
   }),
 
@@ -610,6 +611,7 @@ const scenes: Scenes = {
       { at: 1.35, sfx: 'whoosh' },
       { at: 2.1, sfx: 'whoosh' },
       { at: 2.4, sfx: 'slide' },
+      { at: 3, sfx: 'bubble' },
     ],
   }),
 

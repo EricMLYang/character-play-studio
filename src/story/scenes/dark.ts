@@ -55,6 +55,8 @@ const scenes: Scenes = {
     ],
     lights: [{ at: 2.2, dur: 0.12, level: DARK }],
     cues: [
+      { at: 0.35, sfx: 'whoosh' },
+      { at: 1.2, sfx: 'clink' },
       { at: 2.2, sfx: 'tap' },
       { at: 2.5, say: '夜晚了，天好黑。' },
     ],
@@ -84,6 +86,7 @@ const scenes: Scenes = {
     lights: [stayDark],
     camera: [{ at: 1.8, dur: 0.4, do: 'punch', amount: 1.05 }],
     cues: [
+      { at: 0.3, sfx: 'boing' },
       { at: 0.4, say: '超人好怕！' },
       { at: 1.8, sfx: 'rumble' },
     ],
@@ -121,6 +124,7 @@ const scenes: Scenes = {
       { at: 0.3, sfx: 'plop' },
       { at: 0.7, sfx: 'blip' },
       { at: 1.4, say: '有燈了，不怕了！' },
+      { at: 1.5, sfx: 'plop' },
       { at: 2.85, sfx: 'cheer' },
     ],
   }),
@@ -186,6 +190,7 @@ const scenes: Scenes = {
       { at: 1.5, say: '打雷了！好怕！好怕！' },
       { at: 2.9, sfx: 'crack' },
       { at: 4.0, sfx: 'whoosh' },
+      { at: 4.95, sfx: 'poof' },
     ],
   }),
 
@@ -228,10 +233,13 @@ const scenes: Scenes = {
     lights: [stayDark],
     cues: [
       { at: 0.2, sfx: 'slide' },
+      { at: 0.95, sfx: 'boing' },
       { at: 1.0, say: '有蛇！快跑！' },
       { at: 1.45, sfx: 'whoosh' },
       { at: 2.1, sfx: 'whoosh' },
+      { at: 3.25, sfx: 'blip' },
       { at: 3.65, sfx: 'slide' },
+      { at: 4.25, sfx: 'whoosh' },
     ],
   }),
 
@@ -276,6 +284,7 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.5, sfx: 'rumble' },
+      { at: 1, sfx: 'boing' },
       { at: 1.4, say: '牆上有大大的黑熊！' },
       { at: 2.6, sfx: 'rumble' },
     ],
@@ -323,7 +332,9 @@ const scenes: Scenes = {
       { at: 0.3, sfx: 'deflate' },
       { at: 1.4, say: '那不是熊。是小小的貓！' },
       { at: 1.2, sfx: 'crack' },
+      { at: 2.2, sfx: 'blip' },
       { at: 3.2, sfx: 'boing' },
+      { at: 3.9, sfx: 'boing' },
     ],
   }),
 
@@ -353,8 +364,10 @@ const scenes: Scenes = {
     lights: [stayLit],
     cues: [
       { at: 0.4, sfx: 'boing' },
+      { at: 0.9, sfx: 'plop' },
       { at: 1.0, say: '超人抱抱小貓。不怕了。' },
       { at: 2.6, sfx: 'cheer' },
+      { at: 3, sfx: 'boing' },
     ],
   }),
 
@@ -416,10 +429,14 @@ const scenes: Scenes = {
     lights: [stayLit],
     cues: [
       { at: 0.2, sfx: 'plop' },
+      { at: 0.7, sfx: 'blip' },
       { at: 1.4, say: '小貓吃魚。超人也想吃！' },
+      { at: 1.4, sfx: 'bubble' },
+      { at: 1.9, sfx: 'plop' },
       { at: 2.6, sfx: 'gulp' },
       { at: 3.95, sfx: 'bonk' },
       { at: 4.6, sfx: 'gulp' },
+      { at: 6.1, sfx: 'plop' },
     ],
   }),
 
@@ -451,8 +468,11 @@ const scenes: Scenes = {
     // 自動取景會去框頭上的小貓、把超人的腳切掉：自己定住
     camera: [{ at: 0.2, dur: 0.6, do: 'zoom', amount: 1.3, to: { x: X + 4, y: 54 } }],
     cues: [
+      { at: 0.3, sfx: 'whoosh' },
+      { at: 0.75, sfx: 'plop' },
       { at: 1.2, sfx: 'tap' },
       { at: 1.9, say: '超人再也不怕黑了。' },
+      { at: 1.9, sfx: 'clink' },
       { at: 2.7, sfx: 'cheer' },
     ],
   }),

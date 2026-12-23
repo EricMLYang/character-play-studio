@@ -93,7 +93,9 @@ const scenes: Scenes = {
     camera: [...nearFrame(5.4)],
     cues: [
       { at: 1.2, say: '他叫花生。大家好！' },
+      { at: 1.2, sfx: 'boing' },
       { at: 2.65, sfx: 'boing' },
+      { at: 4.2, sfx: 'boing' },
     ],
   }),
 
@@ -269,7 +271,12 @@ const scenes: Scenes = {
     camera: [NEAR(-0.3, 0.01), WIDE(3.5, 0.8), WIDE(5.2)],
     cues: [
       { at: 0.3, say: '是花生，花生。他好累。' },
+      { at: 0.5, sfx: 'tap' },
+      { at: 1.25, sfx: 'tap' },
+      { at: 1.95, sfx: 'whoosh' },
       { at: 3.3, sfx: 'deflate' },
+      { at: 4.15, sfx: 'whoosh' },
+      { at: 5, sfx: 'blip' },
     ],
   }),
 
@@ -643,11 +650,14 @@ const scenes: Scenes = {
     ],
     camera: [...wideFrame(6.0)],
     cues: [
+      { at: 1.4, sfx: 'blip' },
       { at: 1.5, say: '花生吃花生。' },
       { at: 1.9, sfx: 'gulp' },
+      { at: 2.25, sfx: 'tap' },
       { at: 2.7, sfx: 'gulp' },
       { at: 3.3, sfx: 'boing' },
       { at: 4.6, sfx: 'cheer' },
+      { at: 5.2, sfx: 'boing' },
     ],
   }),
 }

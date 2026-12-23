@@ -217,10 +217,12 @@ const scenes: Scenes = {
     ],
     camera: [START, release(0.3), hold(3.9, 0.6)],
     cues: [
+      { at: 0.3, sfx: 'whoosh' },
       { at: 0.75, sfx: 'boing' },
       { at: 1.2, sfx: 'gulp' },
       { at: 1.1, say: '豬八戒回來了！快變！' },
       { at: 1.75, sfx: 'whoosh' },
+      { at: 2.6, sfx: 'whoosh' },
     ],
   }),
 

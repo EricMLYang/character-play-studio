@@ -63,9 +63,12 @@ const scenes: Scenes = {
     ],
     camera: [{ at: 1.85, dur: 0.4, do: 'shake', amount: 1.2 }],
     cues: [
+      { at: 0.35, sfx: 'whoosh' },
+      { at: 1.15, sfx: 'blip' },
       { at: 1.85, sfx: 'rumble' },
       { at: 2.0, say: '小龍的嘴好大。他愛吃！' },
       { at: 3.4, sfx: 'rumble' },
+      { at: 4.3, sfx: 'boing' },
     ],
   }),
 
@@ -106,9 +109,12 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.1, sfx: 'slide' },
+      { at: 0.9, sfx: 'blip' },
       { at: 1.7, sfx: 'gulp' },
       { at: 2.1, say: '好甜的瓜！' },
+      { at: 2.1, sfx: 'clink' },
       { at: 3.0, sfx: 'cheer' },
+      { at: 3.35, sfx: 'boing' },
     ],
   }),
 
@@ -173,8 +179,10 @@ const scenes: Scenes = {
     camera: [{ at: 3.3, dur: 0.4, do: 'shake', amount: 1.6 }],
     cues: [
       { at: 0.15, sfx: 'plop' },
+      { at: 0.75, sfx: 'blip' },
       { at: 1.35, sfx: 'gulp' },
       { at: 2.2, say: '好辣！嘴裡有火了！' },
+      { at: 2.25, sfx: 'boing' },
       { at: 2.95, sfx: 'whoosh' },
       { at: 3.3, sfx: 'poof' },
       { at: 5.1, sfx: 'boing' },
@@ -344,12 +352,14 @@ const scenes: Scenes = {
     camera: [BED_CAM, { at: 4.2, dur: 0.3, do: 'shake', amount: 0.8 }],
     lights: [{ at: 0, dur: 0.8, level: 0.12 }],
     cues: [
+      { at: 0.4, sfx: 'blip' },
       { at: 1.0, say: '夜晚，蟲在他的肚子裡叫。' },
       { at: 2.2, sfx: 'blip' },
       { at: 2.8, sfx: 'blip' },
       { at: 3.4, sfx: 'blip' },
       { at: 4.2, sfx: 'boing' },
       { at: 5.0, sfx: 'plop' },
+      { at: 6.35, sfx: 'poof' },
     ],
   }),
 }

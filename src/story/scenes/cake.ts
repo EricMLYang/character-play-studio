@@ -121,6 +121,10 @@ const scenes: Scenes = {
     cues: [
       { at: 0.4, sfx: 'blip' },
       { at: 0.6, say: '桌上有一個大蛋糕。' },
+      { at: 0.85, sfx: 'tap' },
+      { at: 1.5, sfx: 'clink' },
+      { at: 2.4, sfx: 'clink' },
+      { at: 2.75, sfx: 'tap' },
       { at: 3.3, sfx: 'slide' },
     ],
   }),
@@ -163,8 +167,11 @@ const scenes: Scenes = {
     ],
     cues: [
       { at: 0.4, say: '小老鼠想偷吃。貓在睡。' },
+      { at: 0.5, sfx: 'boing' },
+      { at: 0.9, sfx: 'clink' },
       { at: 1.4, sfx: 'whoosh' },
       { at: 1.8, sfx: 'boing' },
+      { at: 3.9, sfx: 'blip' },
     ],
   }),
 
@@ -199,8 +206,14 @@ const scenes: Scenes = {
       { at: 5.85, kind: 'burst', actor: 'cake', emoji: '✨', n: 6, dy: 4, dur: 0.8 },
     ],
     cues: [
+      { at: 0.65, sfx: 'tap' },
       { at: 0.9, say: '慢慢爬，貓沒聽到。' },
+      { at: 1.25, sfx: 'blip' },
+      { at: 2.8, sfx: 'tap' },
+      { at: 3.55, sfx: 'tap' },
+      { at: 4.25, sfx: 'tap' },
       { at: 5.3, sfx: 'boing' },
+      { at: 5.75, sfx: 'plop' },
     ],
   }),
 
@@ -315,6 +328,7 @@ const scenes: Scenes = {
       { at: 4.25, dur: 0.3, do: 'shake', amount: 1 },
     ],
     cues: [
+      { at: 0.25, sfx: 'plop' },
       { at: 0.8, sfx: 'boing' },
       { at: 1.4, sfx: 'bonk' },
       { at: 1.5, say: '他跳到貓的頭上了！' },
@@ -357,6 +371,7 @@ const scenes: Scenes = {
     cues: [
       { at: 1.3, sfx: 'boing' },
       { at: 1.4, say: '貓起來了！貓也想吃！' },
+      { at: 3.2, sfx: 'tap' },
     ],
   }),
 
@@ -458,6 +473,8 @@ const scenes: Scenes = {
       { at: 1.0, sfx: 'crack' },
       { at: 1.3, sfx: 'boing' },
       { at: 1.4, say: '好酸！貓的毛都起來了！' },
+      { at: 1.75, sfx: 'plop' },
+      { at: 3.05, sfx: 'whoosh' },
     ],
   }),
 
@@ -512,6 +529,8 @@ const scenes: Scenes = {
       { at: 1.0, sfx: 'gulp' },
       { at: 1.3, sfx: 'gulp' },
       { at: 2.0, say: '好苦！貓的臉綠了！' },
+      { at: 2, sfx: 'plop' },
+      { at: 3.5, sfx: 'whoosh' },
       { at: 4.45, sfx: 'bonk' },
     ],
   }),
