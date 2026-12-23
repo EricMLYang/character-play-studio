@@ -374,7 +374,7 @@ const scenes: Scenes = {
         actors: [
           { ...ears },
           ...room,
-          { id: 'snake', emoji: 'prop:snake-flower', x: SX, y: sy, size: 18, hidden: true },
+          { id: 'snake', emoji: 'prop:snake-flower', x: SX, y: sy, size: 18, hidden: true, flip: true },
           { id: 'f0', emoji: 'prop:feather', ...f0, size: 12, hidden: true, float: true, pivot: 'center' as const },
           { id: 'f1', emoji: 'prop:feather', ...f1, size: 12, hidden: true, float: true, flip: true, pivot: 'center' as const },
           pigAt('think'),

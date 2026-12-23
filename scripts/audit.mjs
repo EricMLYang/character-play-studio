@@ -14,11 +14,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { loadStoryScenes } from './story-check.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const KINDS = ['靜止', '同一張臉', '太小', '切掉', '蓋臉', '太晚出現', '太暗', '沒音效', '換頁換臉', 'emoji臉', '粗線']
+const KINDS = ['靜止', '同一張臉', '太小', '切掉', '蓋臉', '太晚出現', '太暗', '沒音效', '換頁換臉', 'emoji臉', '粗線', '倒著走', '撞了沒聲']
 /** 每 STEP 秒量一格 */
 const STEP = 0.05
 /** 站著等的符號：有在動，但看起來還是同一個畫面 */
 const IDLE_FX = new Set(['sweat', 'zzz', 'stink', 'dizzy', 'bubble'])
+
+/** 側面走路、跑步、飛的姿勢，和側面畫的動物車輛（蝴蝶、蜜蜂左右差不多，不算） */
+const WALKING = /^hero:[\w-]+\/(run|dash|tiptoe|walk|fast|getaway|sprint|sneak|sack|sneaksack|fly|charge)$/
+const SIDED = /^prop:(leopard-run|swallow|fish|horse|cow|deer|car-|cat$|firetruck|train|duckling|goose|snake-flower)/
 
 const args = process.argv.slice(2)
 const pick = { story: null, name: null, char: null }
@@ -155,6 +159,22 @@ export function measure(clip, { option = false } = {}) {
     if (lines > most) { most = lines; when = t }
   }
   if (most >= 15) found.push(['粗線', `${when.toFixed(1)}s 同時有 ${most} 條線`, most])
+  // 倒著走：圖預設都朝左，往右移要翻面。往後跳、被撞飛、被拖走、順水漂是對的，只看跑步走路的姿勢和有方向的動物車輛
+  for (const id of new Set(clip.actors.map((a) => a.id))) {
+    let fast = 0
+    const back = frames.map((f, i) => {
+      const a = f.actors.find((x) => x.id === id), b = i ? frames[i - 1].actors.find((x) => x.id === id) : null
+      if (!a || !b || !(WALKING.test(a.emoji) || SIDED.test(a.emoji)) || a.x < f.view.x0 || a.x > f.view.x1) return false
+      const vx = (a.x - b.x) / STEP
+      if (Math.abs(vx) < 16 || (vx > 0) === !!a.flip) return false
+      fast = Math.max(fast, Math.abs(vx))
+      return true
+    })
+    for (const r of runs(back, 0.3)) found.push(['倒著走', `「${id}」 ${span(r)}`, fast])
+  }
+  // 畫面重重震一下，卻沒有聲音
+  const sounds = clip.cues.filter((c) => 'sfx' in c)
+  for (const c of clip.camera ?? []) if (c.do === 'shake' && (c.amount ?? 1) >= 1.2 && !sounds.some((s) => s.at > c.at - 0.35 && s.at < c.at + 0.25)) found.push(['撞了沒聲', `${c.at}s 畫面震一下`, 1])
   return found
 }
 

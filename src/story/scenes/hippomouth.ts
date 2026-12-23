@@ -374,10 +374,10 @@ const scenes: Scenes = {
     b.f({ at: 2.3, kind: 'burst', x: 15, y: 66, emoji: '💦', n: 3, scale: 0.6, dur: 0.35 })
     frogHop(b, 2.2, { x: 50, y: BANK }, 0.3)
     b.f({ at: 2.6, kind: 'burst', x: 50, y: 66, emoji: '💧', n: 4, scale: 0.6, dur: 0.4 })
-    b.m(to(2.4, 'bird', 0.35, { x: 24, y: 55 }, { arc: 4 }))
+    b.m(mv(2.38, 'bird', 'flip'), to(2.4, 'bird', 0.35, { x: 24, y: 55 }, { arc: 4 }))
     // 找不到地方：往左邊跑掉
     const OFF = 3.4
-    b.m(mv(OFF, 'frog', 'flip'), mv(OFF, 'bird', 'flip'))
+    b.m(mv(OFF, 'frog', 'flip'))
     b.ps(OFF, 'leo', 'leopard-run')
     frogHop(b, OFF, { x: 26, y: BANK }, 0.3)
     frogHop(b, r2(OFF + 0.35), { x: 4, y: BANK }, 0.3)

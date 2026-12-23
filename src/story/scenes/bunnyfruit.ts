@@ -343,6 +343,8 @@ const scenes: Scenes = {
     b.m(bs(0.45, 'surprised'), { at: 0.45, actor: 'bunny', do: 'hop', amount: 2.5, dur: 0.22 }, bs(0.95, 'point'))
     // 溜到樹下（從她後面）；鏡頭拉遠
     const GO = 0.85
+    // 蛇的圖朝左：往右溜要翻面，到了樹上再轉回來探頭
+    b.m({ at: 0.04, actor: 'snake', do: 'flip' }, { at: r2(GO + 0.45), actor: 'snake', do: 'flip' })
     b.m({ at: GO, actor: 'snake', do: 'moveTo', to: { x: 120, y: SNG }, dur: 0.45, ease: 'in' })
     wiggle(GO, r2(GO + 0.45))
     b.s(GO, 'slide')

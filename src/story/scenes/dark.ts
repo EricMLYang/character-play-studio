@@ -195,7 +195,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       moon,
-      { id: 'snake', emoji: 'prop:snake-flower', x: 104, y: 71.5, size: 13, hidden: true, top: true, flip: true },
+      { id: 'snake', emoji: 'prop:snake-flower', x: 104, y: 71.5, size: 13, hidden: true, top: true },
       { id: 'hero', emoji: 'hero:cape/surprised', x: X, y: G, size: 24 },
     ],
     moves: [

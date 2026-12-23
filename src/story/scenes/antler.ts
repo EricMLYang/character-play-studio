@@ -387,6 +387,7 @@ const scenes: Scenes = {
       { at: 5.65, actor: 'nest', do: 'spin', times: 2, dur: 0.8, pivot: 'center' },
       { at: 5.65, actor: 'worm', do: 'moveTo', to: { x: -16, y: 46 }, dur: 0.5, ease: 'out' },
       { at: 5.65, actor: 'worm', do: 'spin', times: -3, dur: 0.5 },
+      { at: 5.8, actor: 'bird', do: 'flip' },
       { at: 5.8, actor: 'bird', do: 'moveTo', to: { x: 196, y: -10 }, dur: 0.8, ease: 'in' },
       ds(6.4, 'deer'),
       // 甩甩頭，鬆一口氣
@@ -707,7 +708,9 @@ const scenes: Scenes = {
       return [
         { at: 0.3, actor: 'monkey', do: 'moveTo', to: DAD_MONKEY, arc: 22, dur: 0.8 },
         { at: 0.6, actor: 'nest', do: 'moveTo', to: DAD_NEST, arc: 14, dur: 0.8 },
+        { at: 0.65, actor: 'bird', do: 'flip' }, // 往右飛先翻面，到了再轉回來
         { at: 0.65, actor: 'bird', do: 'moveTo', to: birdBy(DAD_NEST), arc: 14, dur: 0.8 },
+        { at: 1.45, actor: 'bird', do: 'flip' },
         { at: 0.9, actor: 't2', do: 'swap', emoji: 'prop:tree' },
         ...APPLES.flatMap((id, i): Move[] => [
           { at: 0.9, actor: id, do: 'pop', dur: 0.15 },
