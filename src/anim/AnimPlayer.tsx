@@ -54,6 +54,11 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
   // 月公公（prop:moon-*，故事屋「月公公下來了」）也算劇本自己的月亮：他掉下來以後天上不能還有一個
   const noMoon = useMemo(() => clip.actors.some((a) => /🌙|🌕|🌛|🌜|🌝|🌚|^prop:moon-/u.test(a.emoji)), [clip])
 
+  // 夜裡、深色房間：音符貼紙是黑的會看不見，改畫亮黃色
+  const night = useMemo(() => {
+    const n = parseInt(clip.bg.top.slice(1), 16)
+    return (n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11 < 115
+  }, [clip])
   // 白天的佈景演到天黑、月亮出來：背景的太陽跟著變暗淡掉，天上才不會兩顆
   const moonrise = useMemo(() => noMoon || !!clip.bg.dusk || clip.moves.some((m) => m.do === 'swap' && /🌙|🌕|🌛|🌜|🌝|🌚|^prop:moon-/u.test(m.emoji ?? '')), [clip, noMoon])
 
@@ -333,7 +338,7 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
               <circle cx={-4.6} cy={5.2} r={1.5} fill="#fff" stroke="rgba(0,0,0,.15)" strokeWidth=".3" />
               <ellipse rx={6.8} ry={5.2} fill="#fff" stroke="rgba(0,0,0,.15)" strokeWidth=".4" />
             </>}
-            {f.emoji && (SPLAT[f.emoji]
+            {f.emoji && (night && (f.emoji === '🎵' || f.emoji === '🎶') ? <NightNote pair={f.emoji === '🎶'} size={f.size} /> : SPLAT[f.emoji]
               // 色塊方塊當成油漆／顏料點：畫成一顆有亮點的圓滴，不要一塊方形貼紙
               ? <g><circle r={f.size * 0.36} fill={SPLAT[f.emoji]} /><circle cx={-f.size * 0.12} cy={-f.size * 0.12} r={f.size * 0.1} fill="#fff" opacity=".7" /></g>
               // 效果的 emoji 也是照 Apple 的朝向挑的：3D 版朝向相反的要翻回來
@@ -453,6 +458,14 @@ function eggHalf(half: string, cut: number, size: number) {
 }
 
 /** 一個 emoji，置中在 (0,0)。3D 圖的四邊留白比 emoji 字多一點，放大一點才會一樣大。 */
+/** 亮黃色、深色描邊的音符（🎵 一個、🎶 兩個連在一起） */
+function NightNote({ pair, size }: { pair: boolean; size: number }) {
+  const d = pair
+    ? 'M-2.9,-3.4 L3.6,-4.6 V2.6 a1.75,1.4 0 1 1 -1.2,-1.35 V-1.9 L-1.7,-1.1 V3.6 a1.75,1.4 0 1 1 -1.2,-1.35 Z'
+    : 'M-0.2,-4.5 H1 C1.3,-2.6 3.9,-2.2 3,1 C2.7,-0.7 1.8,-1.2 1,-1.3 V3 a1.95,1.55 0 1 1 -1.2,-1.4 Z'
+  return <path d={d} transform={`scale(${size / 10})`} fill="#FFE25A" stroke="#3A2A5E" strokeWidth="1.1" strokeLinejoin="round" paintOrder="stroke" />
+}
+
 function Emoji({ char, size, art }: { char: string; size: number; art: Art }) {
   if (char.startsWith(HERO_PREFIX)) {
     return <image href={`/hero/${char.slice(HERO_PREFIX.length)}.png`} x={-size / 2} y={-size / 2} width={size} height={size} />
