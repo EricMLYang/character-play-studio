@@ -482,7 +482,8 @@ const scenes: Scenes = {
       { at: 4.0, kind: 'pop', actor: 'snail', emoji: '💗', dur: 1.0 },
     ],
     camera: [
-      { at: 1.6, dur: 0.3, do: 'zoom', amount: 1.02, to: { x: 80, y: 45 } },
+      // 跟走到鏡頭前同一段時間慢慢退，不然看起來像機器人先縮小
+      { at: 1.75, dur: 0.6, do: 'zoom', amount: 1.02, to: { x: 80, y: 45 } },
       { at: 2.4, dur: 0.3, do: 'shake', amount: 1 },
     ],
     cues: [
