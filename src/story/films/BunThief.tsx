@@ -3,7 +3,10 @@ import {Mouse} from '../../play/bonus/shows/cake'
 import {At,Art,Icon,Pop,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
 import {crack} from '../../lib/sfx'
 
-function Cat({t,look,mouth,small=false}:{t:number;look:number;mouth:number;small?:boolean}){
+/** 貓的臉：沒給就是瞪大眼張著嘴；think 想不通、grin 瞇眼大笑、smile 貓嘴笑、stink 被臭到、sad 餓得可憐 */
+type CatMood='think'|'grin'|'smile'|'stink'|'sad'
+function Cat({t,look,mouth,small=false,mood}:{t:number;look:number;mouth:number;small?:boolean;mood?:CatMood}){
+  const shut=mood==='grin'||mood==='stink'
   const coat=small?'#ffbe66':'#f18645'
   return <g transform={`translate(0 ${3*sin(4*t)}) scale(${1-.016*sin(4*t)} ${1+.022*sin(4*t)})`} stroke={ink} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round">
     <ellipse cy="81" rx="77" ry="58" fill={coat}/>
@@ -12,13 +15,25 @@ function Cat({t,look,mouth,small=false}:{t:number;look:number;mouth:number;small
       <path d="M-29 -9L11 -38L20 18Z" fill="#ff8190" stroke="none"/>
     </At>)}
     <ellipse rx="109" ry="86" fill={coat}/>
-    {sides.map(s=><At key={s} x={s*41} y={-9} h={t%2.8>2.66 ? .09 : 1}>
+    {shut&&sides.map(s=><At key={s} x={s*41} y={-6} w={s}>
+      <path d={mood==='grin'?'M-24 10Q0 -26 24 10':'M20 -20L-16 0L22 18'} fill="none" strokeWidth="10"/>
+    </At>)}
+    {!shut&&sides.map(s=><At key={s} x={s*41} y={-9} h={t%2.8>2.66 ? .09 : 1}>
       <ellipse rx="37" ry="40" fill="#fff"/>
       <ellipse cx={look} cy="6" rx="15" ry="23" fill={ink}/>
       <circle cx={look+5} r="6" fill="white" stroke="none"/>
+      {/* 想不通：眼皮半垂；一邊眉毛挑高 */}
+      {mood==='think'&&<path d="M-39 -8Q-36 -43 0 -43T39 -8Z" fill={coat}/>}
     </At>)}
+    {mood==='think'&&<path d="M-68 -42L-22 -34M20 -50Q42 -70 64 -50" fill="none" strokeWidth="8"/>}
+    {mood==='sad'&&<path d="M-64 -44L-24 -60M64 -44L24 -60" fill="none" strokeWidth="8"/>}
     <path d="M-12 25Q0 13 12 25L0 34Z" fill="#fe6084"/>
-    <ellipse cy="53" rx={23+9*mouth} ry={4+18*mouth} fill="#932c55"/>
+    {mood==='grin'?<path d="M-34 42Q0 54 34 42Q30 82 0 82Q-30 82 -34 42Z" fill="#932c55"/>
+      :mood==='smile'?<path d="M-26 44Q-24 60 -11 58Q0 56 0 40Q0 56 11 58Q24 60 26 44" fill="none"/>
+      :mood==='stink'?<path d={`M-26 56q9 ${-12+3*sin(20*t)} 18 0t18 0t18 0`} fill="none"/>
+      :mood==='think'?<path d="M-6 56Q8 48 22 54" fill="none"/>
+      :mood==='sad'?<path d="M-20 62Q0 44 20 62" fill="none"/>
+      :<ellipse cy="53" rx={23+9*mouth} ry={4+18*mouth} fill="#932c55"/>}
     {sides.map(s=><At key={s} x={s*58} y={39} w={s}><path d="M0 0L66 -9M0 7L64 22" fill="none" strokeWidth="4"/>
       <ellipse cy={69+6*sin(7*t+s)} rx="28" ry="19" fill="#fff4ca"/></At>)}
   </g>
@@ -60,6 +75,19 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
   const x=(front?353:family?233:309+114*bite-62*jaw)+5*ouch*sin(38*t)
   const y=(front?337:247)-pulse*36-120*lift-(page==='table'?30*(a(1.3,.5)+a(2,.5)+a(4,.5)+a(4.7,.5)):0)-(c==='石'?14*(a(1,.4)+a(6.4,.45)):0)
   const sticky=c==='糖'?e(3.3,.58):0
+  // 大貓：找不到老鼠在想、數餃子想不通才嚇一跳、聞到屁臭得擠眼、最後大家一起吃笑開
+  const big:CatMood|undefined=page==='wrap'?t>2.6&&t<5.5?'think':undefined
+    :page==='count'?t<4.3?'think':undefined
+    :c==='腳'?t<3.4?'think':undefined
+    :c==='鼻'?t<2?'think':t<4.5?'smile':'stink'
+    :page==='blast'?'stink'
+    :page==='share'?t>3.4?'grin':undefined
+    :c==='蝦'?t<2?'smile':t>5.2?'grin':undefined
+    :c==='糖'?t<3.3?'grin':undefined
+    :c==='豆'?t<4.4?'grin':t>6?'grin':undefined:undefined
+  const kitten:CatMood|undefined=page==='reveal'?t>3.7?'smile':undefined
+    :page==='hungry'?t<4?'sad':'smile'
+    :page==='share'?t>1&&t<3?undefined:'grin':big
   return <>
     <defs><linearGradient id={id} x2="0" y2="1"><stop stopColor="#dd6471"/><stop offset="1" stopColor="#ffdc84"/></linearGradient></defs>
     <rect width="800" height="450" fill={`url(#${id})`}/>
@@ -75,7 +103,7 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
     {['peek','wrap','count','sniff','blast','share','filling'].includes(page)&&
       <At x={front?636+282*(page==='peek'?1-e(1.3,1):0):family?432:395-46*sniff}
         y={(front?278:family?136:120)+48*sniff-(c==='豆'?26:345)*flight} s={front ? 1.16 : family ? .87 : 1} r={flight*360-8*sniff}>
-        <Cat t={t} look={front?-13:page==='count'?12*sin((t-2)*3):0} mouth={sticky?0:abs(sin(4*t))}/>
+        <Cat t={t} look={front?-13:page==='count'?12*sin((t-2)*3):0} mouth={sticky?0:abs(sin(4*t))} mood={big}/>
       </At>}
     {folded<1&&<At x={x} y={y-35*folded} r={360*folded+12*bite-9*jaw} s={(1-folded)*(front ? .88 : .82)}>
       <Mouse t={t} run={pulse} crawl={0} nibble={bite} contact={wrap} sad={page==='bite'&&t>2.67&&t<5.4||c==='石'&&t>2.9&&t<6.2}/>
@@ -86,7 +114,7 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
     </At>}
     {folded>0&&<At x={x} y={251-33*foot-45*a(2.1,1)*Number(page==='dough')} s={folded}><Wrapper feet={foot} t={t}/></At>}
     {!family&&<At x={front?460:520} y={front?119:243-14*abs(sin(t*6))*jaw}>
-      {reveal>0&&<At x={0} y={-64*a(2.42,1.4)*Number(page==='reveal')} s={.68*reveal}><Cat t={t} look={-9} mouth={abs(sin(4*t))} small/></At>}
+      {reveal>0&&<At x={0} y={-64*a(2.42,1.4)*Number(page==='reveal')} s={.68*reveal}><Cat t={t} look={-9} mouth={abs(sin(4*t))} small mood={kitten}/></At>}
       <At x={0} y={49*reveal} s={1-reveal}><Wrapper t={t} jaw={jaw}/></At>
     </At>}
     {/* 貓掌伸過來，在左邊的餃子上拍三下；餃子的腳就被摸出來了 */}
@@ -97,7 +125,7 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
         <ellipse rx="32" ry="24" fill="#fff4ca"/><path d="M-10 8V20M10 8V20" fill="none" strokeWidth="5"/>
       </At>
     </g>}
-    {family&&<At x={634} y={222-112*lift} s={.75}><Cat t={t} look={-8} mouth={1-sticky} small/></At>}
+    {family&&<At x={634} y={222-112*lift} s={.75}><Cat t={t} look={-8} mouth={1-sticky} small mood={kitten}/></At>}
     {family&&<At x={427+(c==='蝦'?220*sin(3*t)*span(2,5):0)} y={270-(c==='蝦'?174*abs(sin(3*t))*span(2,5):0)} s={.67*(c&&c!=='蝦'?1-e(2.4,1):1)}><Wrapper t={t}/>{c==='蝦'?<Art name="prop:shrimp" x={0} y={-36} size={88}/>:c&&<Icon x={0} y={-36} s={71}>{c==='糖'?'🍬':'🫘'}</Icon>}</At>}
     {sticky>0&&<path d="M234 247Q339 356 432 181Q531 337 636 262" fill="none" stroke="#ff81b0" strokeWidth={16*sticky} strokeLinecap="round"/>}
     {c==='石'&&<><Art name="prop:rock" x={424} y={234} size={96*span(2,5.6)}/>{sides.map(s=><Icon key={s} x={x+s*60} y={195-112*abs(sin(4*t+s))} s={53*span(3,5.8)} r={360*t}>🦷</Icon>)}</>}
