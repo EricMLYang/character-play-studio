@@ -12,7 +12,7 @@ const clip: Clip = {
     { id: 'rooster', emoji: 'prop:rooster', x: 36, y: 69.1, size: 18.8, hidden: true },
     { id: 'alarm', emoji: '⏰', x: 110, y: 72.8, size: 10, hidden: true },
     { id: 'pig', emoji: 'prop:pig-red-sleep', x: 128, y: 68.6, size: 20 },
-    { id: 'cow', emoji: 'prop:cow-stand', x: 146, y: 68.6, size: 20 },
+    { id: 'cow', emoji: 'prop:cow-nap', x: 146, y: 68.6, size: 20 },
   ],
   moves: [
     { at: 0, actor: 'sun', do: 'enter', from: { x: 14, y: 80 }, dur: 1.0 },
@@ -30,6 +30,7 @@ const clip: Clip = {
     { at: 4.36, actor: 'rooster', do: 'squash', amount: -0.4, dur: 0.4 },
     { at: 4.79, actor: 'sun', do: 'moveTo', to: { x: 16, y: 14 }, dur: 0.5 },
     { at: 4.79, actor: 'sun', do: 'spin', dur: 0.5 },
+    { at: 4.85, actor: 'cow', do: 'swap', emoji: 'prop:cow-stand' },
     { at: 4.85, actor: 'cow', do: 'hop', amount: 10, dur: 0.4 },
     { at: 5.1, actor: 'rooster', do: 'scaleTo', amount: 0.625, dur: 0.3 },
     // 鬧鐘掉下來、響

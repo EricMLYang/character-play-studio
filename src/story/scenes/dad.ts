@@ -316,7 +316,7 @@ const scenes: Scenes = {
       { at: 2.8, actor: 'yang', do: 'swap', emoji: 'hero:yang/duck' },
       ...frog.moves,
       // 青蛙被鼾聲催眠：搖啊搖、閉眼
-      { at: 3.8, actor: 'frog', do: 'swap', emoji: 'prop:frog-wink' },
+      { at: 3.8, actor: 'frog', do: 'swap', emoji: 'prop:frog-sleep' },
       { at: 3.8, actor: 'frog', do: 'scaleTo', amount: 0.82, dur: 0.01 },
       { at: 3.8, actor: 'frog', do: 'tilt', amount: -14, dur: 0.6 },
       { at: 3.8, actor: 'frog', do: 'squash', amount: 0.12, dur: 0.6 },
@@ -919,7 +919,7 @@ const scenes: Scenes = {
       { at: 2.8, actor: 'frog', do: 'moveTo', to: { x: 106, y: on(58.5, 14) }, arc: 14, dur: 0.6, ease: 'linear' },
       { at: 3.4, actor: 'frog', do: 'swap', emoji: 'prop:frog' },
       { at: 3.4, actor: 'yang', do: 'squash', amount: 0.12, dur: 0.2 },
-      { at: 3.9, actor: 'frog', do: 'swap', emoji: 'prop:frog-wink' },
+      { at: 3.9, actor: 'frog', do: 'swap', emoji: 'prop:frog-sleep' },
       { at: 3.9, actor: 'frog', do: 'scaleTo', amount: 0.82, dur: 0.01 },
       { at: 4.0, actor: 'frog', do: 'tilt', amount: -10, dur: 0.6 },
       { at: 4.6, actor: 'frog', do: 'tilt', amount: 8, dur: 0.6 },

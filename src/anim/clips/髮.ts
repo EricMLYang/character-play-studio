@@ -8,7 +8,7 @@ const clip: Clip = {
   duration: 10,
   bg: { top: '#E7E2FF', bottom: '#F6F1FF', floor: '#B7A5D8', scenery: 'room' },
   actors: [
-    { id: 'cat', emoji: 'prop:cat', x: 72, y: 69.6, size: 17.5, hidden: true },
+    { id: 'cat', emoji: 'prop:cat-sit', x: 72, y: 69.6, size: 17.5, hidden: true },
     { id: 'sci', emoji: '🧑‍🦲', x: 26, y: 68.6, size: 20, hidden: true },
     { id: 'balloon', emoji: '🎈', x: 40, y: 50, size: 12.5, hidden: true, float: true },
   ],
@@ -24,6 +24,7 @@ const clip: Clip = {
     { at: 2.81, actor: 'sci', do: 'moveTo', to: { x: 54, y: 68.6 }, dur: 0.4 },
     { at: 2.92, actor: 'balloon', do: 'moveTo', to: { x: 72, y: 60 }, dur: 0.4 },
     { at: 3.35, actor: 'balloon', do: 'shake', dur: 0.7, amount: 2 },
+    { at: 4.1, actor: 'cat', do: 'swap', emoji: 'prop:cat' },
     { at: 4.1, actor: 'cat', do: 'scaleTo', amount: 1.5, dur: 0.25 },
     { at: 4.1, actor: 'cat', do: 'moveTo', to: { x: 72, y: 68.2 }, dur: 0.25 },
     { at: 4.1, actor: 'cat', do: 'flash', dur: 0.5 },

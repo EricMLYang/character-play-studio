@@ -619,6 +619,7 @@ const scenes: Scenes = {
       // 青蛙也回來了，在旁邊一起睡
       { at: 4.0, actor: 'frog', do: 'enter', from: { x: 176, y: gy(10) }, dur: 0.8, ease: 'out' },
       ...[0, 1, 2].map((i): Move => ({ at: +(4.0 + 0.27 * i).toFixed(2), actor: 'frog', do: 'hop', amount: 3, dur: 0.27 })),
+      { at: 5.0, actor: 'frog', do: 'swap', emoji: 'prop:frog-sleep' },
       { at: 5.0, actor: 'frog', do: 'squash', amount: 0.15, dur: 0.4 },
     ],
     fx: [

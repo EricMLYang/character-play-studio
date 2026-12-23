@@ -116,9 +116,9 @@ const feet = (b: number) => r1(b - 14.7)
 /** 不同張表的同一隻動物，同 size 時畫出來不一樣大：換過去時乘上比例（props-52 的青蛙要縮 0.85、props-49 的小豹要縮 1／1.13） */
 const FACTOR: Record<string, number> = {
   'frog': 1, 'frog-jump': 1, 'frog-flat': 1, 'frog-sleep': 0.85, 'frog-freeze': 0.85, 'frog-tired': 0.85, 'frog-spin': 0.85, 'frog-wink': 0.79,
-  'swallow': 1, 'swallow-carry': 1,
+  'swallow': 1, 'swallow-carry': 1, 'swallow-nap': 1,
   'leopard': 1, 'leopard-run': 1, 'leopard-wet': 1, 'leopard-happy': 1, 'leopard-brake': 1, 'leopard-dizzy': 1, 'leopard-splat': 0.8,
-  'leopard-sit': 0.885, 'leopard-yawn': 0.885, 'leopard-wave': 0.885, 'leopard-lift': 0.885,
+  'leopard-sit': 0.885, 'leopard-yawn': 0.885, 'leopard-wave': 0.885, 'leopard-lift': 0.885, 'leopard-nap': 0.823,
 }
 /** 蛙（props-4 frog，畫出來約 8.8 高：剛好坐得進 cave 的嘴裡） */
 const FROG_K = 0.36
@@ -235,19 +235,19 @@ const FS = view(1.12, 4, 0)
 // —— full／sneeze：三隻擠在 cave-max 的嘴裡睡（豹坐在舌頭上、蛙睡在他前面、燕子趴在豹的頭上，尾巴朝外戳到鼻孔）
 /** 小豹在嘴裡縮成一團（比平常小一點，才塞得進 cave-max 的嘴裡） */
 const IN_K = 0.82
-const IN_LEO = onto('leo', 'leopard-sit', 82, MAX_FLOOR, IN_K)
+const IN_LEO = onto('leo', 'leopard-nap', 82, MAX_FLOOR, IN_K)
 const IN_FROG = onto('frog', 'frog-sleep', 76, r1(MAX_FLOOR + 0.5))
 const IN_BIRD = onto('bird', 'swallow', 78, r1(MAX_FLOOR - tall('leo', 'leopard-sit', 0.11, IN_K) + 2))
 /** 憋到滿臉通紅（full 的最後一拍到 sneeze 噴出來之前） */
 const RED = 'saturate(1.9) hue-rotate(-18deg) brightness(0.92)'
-const POSE15 = { frog: 'frog-sleep', bird: 'swallow', leo: 'leopard-sit' }
+const POSE15 = { frog: 'frog-sleep', bird: 'swallow-nap', leo: 'leopard-nap' }
 /** W1.5（full 的結尾＝sneeze 的開頭）：雨停了、太陽出來，河馬嘴巴張到極限，三隻擠在裡面睡 */
 const W15 = (o: Over = {}) => CAST({
   sun: { hidden: false }, ...Object.fromEntries([0, 1, 2, 3].map((i) => [`c${i}`, { ...CLOUD_OFF[i] }])),
   hp: { emoji: H('cave-max') },
-  leo: { emoji: 'prop:leopard-sit', ...IN_LEO, hidden: false },
+  leo: { emoji: 'prop:leopard-nap', ...IN_LEO, hidden: false },
   frog: { emoji: 'prop:frog-sleep', ...IN_FROG, hidden: false },
-  bird: { emoji: 'prop:swallow', ...IN_BIRD, hidden: false, flip: true },
+  bird: { emoji: 'prop:swallow-nap', ...IN_BIRD, hidden: false, flip: true },
   ...o,
 })
 // —— W2：三隻被噴上天，在河馬的左上方翻滾
@@ -579,7 +579,8 @@ const scenes: Scenes = {
     const OPEN = 1.65
     b.c(frame(1.4, 0.5, FMX))
     b.m(hs(OPEN, 'cave-max'), mv(OPEN, 'hp', 'squash', { amount: -0.08, dur: 0.3 }))
-    dress(b, r2(OPEN - 0.05), 'leo', 'leopard-sit')
+    dress(b, r2(OPEN - 0.05), 'leo', 'leopard-nap')
+    dress(b, r2(OPEN - 0.05), 'bird', 'swallow-nap')
     dress(b, r2(OPEN - 0.05), 'frog', 'frog-sleep')
     b.m(mv(r2(OPEN - 0.05), 'bird', 'flip'))
     appear(b, OPEN, 'leo', IN_LEO, 0.12)
@@ -641,6 +642,7 @@ const scenes: Scenes = {
     b.s(IN1, 'whoosh')
     b.ps(IN1, 'frog', 'frog-freeze')
     b.ps(IN1, 'leo', 'leopard-wet')
+    b.ps(IN1, 'bird', 'swallow')
     b.m(mv(IN1, 'bird', 'hop', { amount: 2, dur: 0.2 }))
     b.f({ at: r2(IN1 + 0.05), kind: 'pop', actor: 'leo', emoji: '❗', dur: 0.45 })
     // 再吸一大口：整個人往後仰（嘴巴朝上，三隻掉進去看不到）

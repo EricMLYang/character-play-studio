@@ -491,7 +491,7 @@ const PROP_ANIMALS = new Set(['bear', 'bear-sleep', 'bear-roar', 'panda', 'frog'
   'tiger', 'tiger-roar', 'tiger-scared', 'goose', 'goose-chase', 'goose-peck', 'wolf', 'wolf-howl', 'wolf-blow',
   'rabbit', 'rabbit-hop', 'rabbit-chomp', 'rabbit-drool', 'rabbit-dizzy', 'chick', 'egg-chick', 'bird',
   'pig-red', 'pig-blue', 'pig-yellow', 'pig-red-oof', 'pig-blue-oof', 'pig-yellow-oof',
-  'pig-red-sleep', 'snail', 'squirrel', 'hedgehog', 'fly', 'horse', 'hippo', 'duck', 'penguin', 'cow-stand', 'croc', 'shark',
+  'pig-red-sleep', 'snail', 'squirrel', 'hedgehog', 'fly', 'horse', 'hippo', 'duck', 'penguin', 'cow-stand', 'leopard-nap', 'swallow-nap', 'cow-nap', 'croc', 'shark',
   'croc-sleep', 'owl-stand', 'gorilla', 'mosquito', 'whale', 'puffer', 'peacock', 'flamingo', 'swan-stand', 'dodo', 'dolphin', 'giraffe',
   'skydragon', 'skydragon-puff', 'skydragon-blow', 'skydragon-full', 'octopus'])
 /** 人（姑姑）：跟 🧍 一樣算角色——會走、會跳、閒著換重心、唸字時點頭；彎腰嘟嘴要親的那張不踩步伐（湊過去是整個人滑過去） */

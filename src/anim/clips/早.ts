@@ -204,7 +204,9 @@ const clip: Clip = {
     { at: WORD + 0.2, actor: 'yang', do: 'swap', emoji: 'hero:yang/yawn' },
     // 回馬槍（第 4 次）：天又暗了，公雞打起瞌睡；這次他比公雞早起，踮腳湊過去
     ...n4.moves,
+    { at: 9.5, actor: 'rooster', do: 'swap', emoji: 'prop:rooster-sleep' },
     { at: 9.5, actor: 'rooster', do: 'rotateTo', amount: -8, dur: 0.4 },
+    { at: C4 + 0.1, actor: 'rooster', do: 'swap', emoji: 'prop:rooster' },
     { at: 9.45, actor: 'yang', do: 'swap', emoji: 'hero:yang/sneak' },
     { at: 9.45, actor: 'yang', do: 'moveTo', to: { x: SX, y: P }, dur: 0.25 },
     ...c4.moves,

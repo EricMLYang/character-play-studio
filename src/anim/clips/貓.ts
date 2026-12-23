@@ -66,7 +66,7 @@ const clip: Clip = {
   actors: [
     { id: 'bush', emoji: '🌿', x: 14, y: B, size: 14 },
     { id: 'field', emoji: '🌾', x: 32, y: B, size: 14 },
-    { id: 'cat', emoji: 'prop:cat', x: 124, y: C, size: 34, flip: true },
+    { id: 'cat', emoji: 'prop:cat-sit', x: 124, y: C, size: 34, flip: true },
     // 新的豬探長圖朝左，翻過來朝右：伸手（reach）才是伸向右邊的大貓，最後也是朝右指著字
     { id: 'pig', emoji: 'hero:pig/idle', x: 84, y: P, size: 24, hidden: true, flip: true },
   ],
@@ -75,6 +75,9 @@ const clip: Clip = {
     { at: 0, actor: 'pig', do: 'enter', from: { x: -25, y: P }, dur: 0.45, ease: 'out' },
     // 第 1 次：伸手——啪，傻眼，轉一圈退回去
     { at: 0.8, actor: 'pig', do: 'moveTo', to: { x: REACH, y: P }, dur: 0.4 },
+    // 貓坐著睡，豬一靠近就站起來（尾巴才甩得到人）
+    { at: 1.05, actor: 'cat', do: 'swap', emoji: 'prop:cat' },
+    { at: 1.05, actor: 'cat', do: 'squash', amount: -0.12, dur: 0.18 },
     { at: 1.2, actor: 'pig', do: 'swap', emoji: 'hero:pig/reach' },
     { at: 1.2, actor: 'pig', do: 'tilt', amount: 12, dur: 0.3 },
     ...s1.moves,

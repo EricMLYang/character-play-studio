@@ -771,6 +771,7 @@ const scenes: Scenes = {
     b.m(mv(2.55, 'dad', 'swap', { emoji: 'hero:eric/idle' }), at0(2.55, 'book', HANDS), mv(2.57, 'book', 'pop', { dur: 0.12 }))
     b.s(2.55, 'poof')
     b.m(mv(COVER, 'book', 'swap', { emoji: 'prop:book-tent' }), to(COVER, 'book', 0.2, FACE, { arc: 4 }), mv(r2(COVER + 0.2), 'dad', 'squash', { amount: 0.08, dur: 0.18 }))
+    b.m(mv(r2(COVER + 0.18), 'dad', 'swap', { emoji: 'hero:eric/doze' }))
     b.s(r2(COVER + 0.2), 'tap')
     for (const [t, a] of [[3.2, -7], [3.9, 7], [4.6, -7], [5.3, 7]] as const) b.m(mv(t, 'dad', 'tilt', { amount: a, dur: 0.6 }), mv(t, 'book', 'tilt', { amount: a, dur: 0.6 }))
     // 大家一起打呼，一個接一個
