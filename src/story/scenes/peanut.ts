@@ -605,7 +605,8 @@ const scenes: Scenes = {
     duration: 6.0,
     bg: BG,
     actors: [
-      ...crowd(),
+      // 接上一頁：大家還在笑，看到他累了才停
+      ...crowd().map((a) => ({ ...a, emoji: { bunny: 'hero:bunny/laugh', mouse: 'hero:mouse/giggle', pig: 'hero:pig/laugh' }[a.id] ?? a.emoji })),
       rc('surprised'),
       { ...PILE },
       { id: 'nut', emoji: 'prop:peanut-big', x: RX - 10, y: 52, size: 9, float: true, pivot: 'center', hidden: true },
@@ -615,6 +616,9 @@ const scenes: Scenes = {
       { at: 0.55, actor: 'rac', do: 'flip' },
       { at: 0.9, actor: 'rac', do: 'squash', amount: 0.15, dur: 0.4 },
       { at: 0.9, actor: 'rac', do: 'swap', emoji: 'hero:raccoon/tired' },
+      cs('bunny', 1.0, 'idle'),
+      cs('mouse', 1.1, 'idle'),
+      cs('pig', 1.2, 'idle'),
       // 爬出半身，拿起一顆花生
       { at: 1.3, actor: 'rac', do: 'moveTo', to: { x: RX, y: RY - 7 }, dur: 0.25, ease: 'out' },
       rs(1.3, 'eat'),
