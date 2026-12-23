@@ -39,7 +39,7 @@ export function EggSong({page,c,t,pulse,hits}:Shot){
   const eggY=263-106*bounce-40*pillow-18*noise+6*sin(t*4)
   return <>
     <World t={t} water night/>
-    {seq(9).map(i=><Icon key={i} x={42+i*91} y={54+i%3*32+croak*75*sin(i+7*t)} r={croak*150} s={25+croak*15}>⭐</Icon>)}
+    {seq(9).map(i=><Icon key={i} x={i===7?620:42+i*91} y={(i===7?126:54+i%3*32)+croak*75*sin(i+7*t)} r={croak*150} s={25+croak*15}>⭐</Icon>)}
     {thunder&&<At x={428} y={67+7*sin(4*t)} s={1+e(1,.6)*.25-lightning}>
       {[0,1,2].map(i=><ellipse key={i} cx={65*(i-1)} cy={i===1?-19:0} rx="62" ry="36" fill="#a99be0"/>)}
       <path d="M-46 -16l22 9m48 0l22 -9" stroke={ink} strokeWidth="7" strokeLinecap="round"/>
@@ -51,7 +51,7 @@ export function EggSong({page,c,t,pulse,hits}:Shot){
     <ellipse cx="303" cy="339" rx="156" ry="29" fill="#36b58a" stroke="#145863" strokeWidth="6"/>
     <ellipse cx="582" cy="340" rx="100" ry="22" fill="#43c59a"/>
     <At x={x} y={y} r={-43*noise-58*sleep} w={1+.13*glow+.09*laugh+.17*full} h={1-.09*laugh+.04*sin(4*t)}>
-      <Actor name="frog" t={t} energy={Math.max(noise,pulse,croak,jump,glow,page==='swallow'?a(1.2,1.5):0)} sleep={sleep>.6} hush={page==='hush'&&t>1||c==='笑'&&t<6.2}/>
+      <Actor name="frog" t={t} energy={Math.max(noise,pulse,croak,jump,glow,page==='swallow'?a(1.2,1.5):0)} sleep={sleep>.6} hush={page==='hush'&&t>1||c==='笑'&&t<6.2} hug={c==='抱'?e(1.9,.7):0}/>
       {/* 嘴沒有笑，肚子在笑：肚皮上一張笑臉，跟著笑聲抖 */}
       {c==='笑'&&<At x={0} y={59-5*laugh} s={.92*span(1.9,6)} w={1+.12*laugh}>
         {sides.map(s=><path key={s} d={`M${s*20-9} 2q9 -13 18 0`} fill="none" stroke={ink} strokeWidth="5" strokeLinecap="round"/>)}
@@ -59,9 +59,6 @@ export function EggSong({page,c,t,pulse,hits}:Shot){
       </At>}
       {page==='hush'&&<Icon x={0} y={5} s={74*e(1,.5)}>☝️</Icon>}
       {glow>0&&<Icon x={page==='belly'&&t>2&&t<3?-94:0} y={54} s={105*glow}>⚡</Icon>}
-      {c==='抱'&&sides.map(s=><At key={s} x={s*65} y={40} w={s} r={60-65*e(1.9,.7)}>
-        <path d="M0 0Q-5 32 -54 18" fill="none" stroke="#74cefa" strokeWidth="24" strokeLinecap="round"/>
-      </At>)}
       {c==='打'&&<Icon x={112-68*a(2.19,.8)} y={40} s={86*span(1.9,3)}>👋</Icon>}
       {c==='雪'&&['#442544','#fff'].map((fill,layer)=>CURLS.map(([cx,cy,r],i)=><circle key={fill+i} cx={cx} cy={cy} r={e(2.5+.22*i,.8)*(r+(layer?0:5))} fill={fill}/>))}
     </At>

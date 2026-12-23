@@ -2,6 +2,8 @@ import {Pig,type PigMood} from '../../play/bonus/Pig'
 import {At,Art,Icon,Pop,World,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
 import {achoo} from '../../lib/sfx'
 
+const mix=(a:number,b:number,k:number)=>a+(b-a)*k
+
 function Snout({feet,t}:{feet:boolean;t:number}){
   return <g stroke={ink} strokeWidth="5" strokeLinejoin="round">
     {feet&&sides.map(s=><At key={s} x={s*18} y={18} r={s*38*sin(t*16)}>
@@ -35,14 +37,15 @@ export function NoseRun({page,c,t,pulse,hits}:Shot){
   const fit=end?e(2,1.5):0
   const fall=run?span(4.05,5.64,.5):0
   const hop=jump?a(2.15,2.78):0
-  const x=(back?412:river?232:295)+(race?88*sin(t*2):0)+catchUp*183
+  // 河邊站在字卡（右緣 177）右邊，選字的時候臉才不會被蓋住
+  const x=(back?412:river?270:295)+(race?88*sin(t*2):0)+catchUp*50 // 站在岸邊伸手撈，不踩到水上
   const y=(river?219:253)+fall*44-55*pulse-(race?12*abs(sin(t*10)):0)
   let nx=549+13*sin(t*3),ny=302-9*abs(sin(t*9)),angle=0
   if(page==='sneeze'){nx=x+258*launch;ny=y-3+45*launch-182*a(1.92,1.37);angle=720*launch}
   if(page==='feet')ny-=92*a(3.55,1)
   if(run)nx+=126*sin(t*3)
   if(jump){nx+=(x-nx)*hop;ny-=139*hop+125*abs(sin(Math.PI*hop))}
-  if(river){nx=418+40*boat+60*catchUp;ny=272+92*boat-131*a(1.24,1)*Number(page==='boat')+7*sin(4*t)}
+  if(river){nx=432+34*boat+60*catchUp;ny=272+92*boat-131*a(1.24,1)*Number(page==='boat')+7*sin(4*t)}
   if(back){
     const fly=page==='home'?e(1.5,2):1
     nx=566-58*fly+fit*(c==='耳'?-19:c==='腳'?-63:-96)
@@ -72,7 +75,7 @@ export function NoseRun({page,c,t,pulse,hits}:Shot){
     acting={{stride:race?sin(15*t):0,look:page==='wrong'&&t>1.4||page==='lost'||page==='bait'?9:5,lift:Math.min(1.1,pulse+hop+joy+.5*fart),gasp:launch>.2,noNose:launch>0,mood,red:fire}}/></At>
   return <>
     <World t={t} night={false} water={river}/>
-    {river&&<path d="M0 295Q322 274 301 342L0 390ZM800 302Q586 273 575 344L800 380Z" fill="#8dc659"/>}
+    {river&&<path d="M0 295Q418 268 384 344L0 402ZM800 302Q586 273 575 344L800 380Z" fill="#8dc659"/>}
     {page==='wrong'&&<Icon x={593+76*a(3,1.4)} y={315} s={120*a(3,1.4)}>💨</Icon>}
     <At x={x-34*fart} y={y-34*puff-38*joy-22*fart} r={fall*82+5*sin(3*t)-19*fire-15*inhale-14*fart} w={1+.19*puff}>
       {pig(1.03)}
@@ -100,7 +103,11 @@ export function NoseRun({page,c,t,pulse,hits}:Shot){
     </>}
     {mom>0&&<Icon x={612} y={196-34*k(1.2,1.2)} s={64*mom}>❤️</Icon>}
     {peck>0&&<Icon x={562} y={262-44*k(3.1,1.4)} s={64*a(3.1,1.4)}>❤️</Icon>}
-    {c==='接'&&<path d={`M${x+47} 260Q${x+112} 312 ${nx-27} 320`} fill="none" stroke="#ff957e" strokeWidth={22*catchUp} strokeLinecap="round"/>}
+    {/* 手從肩膀伸下去撈：有邊線、有手掌，跟本人的手同色 */}
+    {c==='接'&&catchUp>0&&<g strokeLinecap="round" fill="none">
+      {[[ink,24],['#ffada9',14]].map(([color,w])=><path key={color} d={`M${x+62} ${y+50-38*joy}Q${mix(x+72,x+96,catchUp)} 312 ${mix(x+70,nx-34,catchUp)} ${mix(y+66,322,catchUp)}`} stroke={color as string} strokeWidth={w}/>)}
+      <circle cx={mix(x+70,nx-34,catchUp)} cy={mix(y+66,322,catchUp)} r="14" fill="#ffada9" stroke={ink} strokeWidth="5"/>
+    </g>}
     {c==='頭'&&[0,1].map(i=><At key={i} x={nx} y={ny-53-48*i-21*a(3.5+i*1.4,.8)}>{pig((.42-i*.2)*e(3.4+i*1.4,.55))}</At>)}
     {c==='腳'&&<Icon x={523} y={337-141*a(5,1.7)} s={98*span(3.65,6.5)}>🤢</Icon>}
     {c==='耳'&&<At x={616+23*sin(t*5)} y={144} s={e(3.4)}><Bloom t={t}/><Icon x={-72} y={-25} s={48}>🎶</Icon></At>}

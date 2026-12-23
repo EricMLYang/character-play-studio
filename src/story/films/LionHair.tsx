@@ -633,7 +633,7 @@ function scene3(page:string,c:string,t:number):Out{
     const L=track(t,{...H},[
       [0,{}],[.3,{lL:30,lR:-10,kL:-30}],[.6,{lL:-10,lR:30,kR:-30,aL:120,eL:30}],[.9,{aL:150,eL:20,lL:30,lR:30,kL:-20,kR:-20}],
       [2.05,{x:CUP_X,y:352,aL:140,aR:140,eL:10,eR:10,lL:50,lR:50,r:-12,reach:1}],[2.15,{sq:.74,r:0,drop:24,lL:70,lR:70,kL:-20,kR:-20}],[2.4,{sq:1.02}],[2.6,{sq:.96,aL:30,aR:30}],
-      [2.85,{sq:1.12,hs:1.1,brow:1,swell:.7}],[3.1,{sq:.8}],[3.35,{y:250,sq:1.25,drop:0,aL:20,aR:20,eL:-60,eR:-60,r:-10}],
+      [2.85,{sq:1.12,hs:1.1,brow:1,swell:.7}],[3.1,{sq:.8}],/* 往右一點，臉才不會被字卡遮住 */[3.35,{x:CUP_X+75,y:250,sq:1.25,drop:0,aL:20,aR:20,eL:-60,eR:-60,r:-10}],
       [4.2,{x:HANG.x,y:HANG.y-30,r:20,sq:1.1,reach:1.2}],[4.5,{y:HANG.y,aL:172,aR:172,eL:0,eR:0,r:0,sq:1,reach:1.45}],
       // 4.5～5.3 屁股還在冒火，吊著用兩隻腳拚命往屁股搧
       [4.7,{lL:100,kL:-10,lR:-55,kR:0,lean:-16,hr:-14}],[4.9,{lL:-55,kL:0,lR:100,kR:-10,lean:16,hr:14}],[5.1,{lL:100,kL:-10,lR:-55,kR:0,lean:-16,hr:-14}],[5.3,{lL:10,lR:10,kL:-10,kR:-10,lean:0,hr:0}],
@@ -676,7 +676,7 @@ function scene3(page:string,c:string,t:number):Out{
   }
   case 'fall:河':{
     const H={...L0,x:HANG.x,y:HANG.y,aL:172,aR:172,eL:0,eR:0,reach:1.45}
-    const IN={x:625,y:458}
+    const IN={x:645,y:458}
     const L=track(t,{...H},[
       [0,{}],[.35,{x:HANG.x-30,lean:-12,lL:20,lR:20,kL:-40,kR:-40}],[.75,{x:HANG.x+30,lean:14}],
       [.95,{aL:150,aR:150}],[1.85,{reach:1,x:IN.x,y:IN.y,aL:150,aR:150,eL:10,eR:10,lL:40,lR:40,lean:0,r:14}],[2.0,{sq:.8,r:0,drop:24,lL:70,lR:70,kL:-20,kR:-20}],
@@ -723,7 +723,7 @@ function scene4(page:string,c:string,t:number):Out{
   const COVER={aL:132,eL:108,aR:132,eR:108}
   switch(page+(c?':'+c:'')){
   case 'shake':{
-    const IN={x:625,y:458,drop:24,lL:70,lR:70,kL:-20,kR:-20,aL:20,eL:-110,aR:20,eR:-110,lookY:-12}
+    const IN={x:645,y:458,drop:24,lL:70,lR:70,kL:-20,kR:-20,aL:20,eL:-110,aR:20,eR:-110,lookY:-12}
     const L=track(t,{...L0,...IN,wet:1},[
       [0,{}],[.4,{sq:.82}],[.75,{x:560,y:300,sq:1.15,drop:0,lL:20,lR:20,kL:-40,kR:-40,aL:150,aR:150,eL:0,eR:0,lookY:0}],[1.15,{x:470,y:400,sq:.8,lL:4,lR:4,kL:-4,kR:-4}],[1.35,{sq:1,aL:60,aR:60}],
       [2.9,{aL:60,aR:60}],[3.2,{aL:14,aR:14,eL:-8,eR:-8,wet:.3}],[3.6,{sq:.95,aR:150,eR:85,hr:-10,blush:.8}],[3.95,{sq:1,hr:-4}],
@@ -961,9 +961,10 @@ export function LionHair({page,c,t,pulse,hits}:Shot){
       {s.mid}
       <Lion p={L} f={F} t={t}/>
       {(s.water??0)>0&&<g opacity={s.water}>
-        <path d="M506 414H812V470H500Z" fill="#43b9dc"/>
-        <ellipse cx={625} cy={414} rx={130+8*sin(t*6)} ry={18} fill="#6fd0ee" stroke="#2b8fb8" strokeWidth="5"/>
-        {[0,1].map(i=><ellipse key={i} cx={625} cy={414} rx={150+60*((t*.8+i*.5)%1)} ry={22+10*((t*.8+i*.5)%1)} fill="none" stroke="#fff" strokeWidth="4" opacity={1-((t*.8+i*.5)%1)}/>)}
+        <path d="M530 414H812V470H504Z" fill="#43b9dc"/>
+        {/* 水圈收在河裡，不畫到草地上 */}
+        <ellipse cx={645} cy={414} rx={102+6*sin(t*6)} ry={17} fill="#6fd0ee" stroke="#2b8fb8" strokeWidth="5"/>
+        {[0,1].map(i=><ellipse key={i} cx={650} cy={416} rx={106+24*((t*.8+i*.5)%1)} ry={20+8*((t*.8+i*.5)%1)} fill="none" stroke="#fff" strokeWidth="4" opacity={1-((t*.8+i*.5)%1)}/>)}
       </g>}
       {s.front}
       <Pop x={hx} y={hy} k={roar?1-pulse:0} color="#ffb347"/>
