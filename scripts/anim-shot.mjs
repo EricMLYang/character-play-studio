@@ -12,6 +12,7 @@
 //   npm run anim:shot -- --story cold        故事屋的一本故事：每一段戲各出一張總覽（src/story/scenes/cold.ts）
 //   npm run anim:shot -- --story cold/warm:火  只拍其中一段
 //   npm run anim:shot -- --name dino         主角館的一個名字（src/names/scenes/dino.ts）；--name dino,wolf 一次好幾個、--name all 全部
+//   npm run anim:shot -- --story cold --strip   整本一張：每段一列、每列 8 格（--name、一次好幾個字也可以），快速掃一遍用
 //   npm run anim:shot -- --battle frostlion:skyshot   英雄對戰的一招（我方:對手，我方出招）：整場 0～ROUND_MS 每 0.1 秒一格
 //   npm run anim:shot -- --battle frostlion:skyshot,golem:bot --rival   對手出招（特效鏡像）；逗號隔開一次好幾組
 //   npm run anim:shot -- --battle golem:bot --viewport 768x1024   指定視窗大小（預設 iPad 橫放 1024x768）；--phone 是 390x844 的簡寫
@@ -39,7 +40,7 @@ const STAGE_W = 960
 
 // ── 參數 ──────────────────────────────────────────────
 const argv = process.argv.slice(2)
-const opts = { step: 0.25, from: 0, to: null, mp4: false, old: false, story: '', name: '', battle: '', rival: false, viewport: '', still: false, out: path.join(ROOT, '.anim-shots'), tag: '', width: 640, cols: 3, rows: 5, fps: 30, mp4Width: 960 }
+const opts = { step: 0.25, from: 0, to: null, mp4: false, strip: false, old: false, story: '', name: '', battle: '', rival: false, viewport: '', still: false, out: path.join(ROOT, '.anim-shots'), tag: '', width: 640, cols: 3, rows: 5, fps: 30, mp4Width: 960 }
 const chars = []
 /** 有自己給的參數（對戰的預設格數、寬度跟動畫不一樣，自己給的才蓋過去） */
 const given = new Set()
@@ -55,6 +56,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--viewport') opts.viewport = val()
   else if (a === '--still') opts.still = true
   else if (a === '--old') opts.old = true
+  else if (a === '--strip') opts.strip = true
   else if (a === '--story') opts.story = val()
   else if (a === '--name') opts.name = val()
   else if (a === '--step') opts.step = num()
@@ -102,6 +104,13 @@ if (opts.battle) {
   if (!given.has('--cols')) opts.cols = h > w ? 6 : 4
   if (!given.has('--width')) opts.width = h > w ? 300 : 480
   if (opts.mp4) fail('對戰還不支援 --mp4')
+}
+// 一段一列：預設每列 8 格、每格 230 寬、一張 14 列
+if (opts.strip) {
+  if (opts.battle || opts.mp4) fail('--strip 只給動畫用，不能跟 --battle、--mp4 一起')
+  if (!given.has('--cols')) opts.cols = 8
+  if (!given.has('--width')) opts.width = 230
+  if (!given.has('--rows')) opts.rows = 14
 }
 if (!chars.length) fail('要給字，例如：npm run anim:shot -- 哭')
 if (!(opts.step > 0)) fail('--step 要大於 0')
@@ -193,6 +202,7 @@ async function main() {
 
   fs.mkdirSync(opts.out, { recursive: true })
   const outputs = []
+  const stripShots = []
   for (const char of chars) {
     const started = Date.now()
     pageErrors.length = 0
@@ -201,6 +211,15 @@ async function main() {
     const from = Math.max(0, opts.from)
     const to = Math.min(duration, opts.to ?? duration)
     if (!(to >= from)) throw new Error(`${char}：--from/--to 範圍不對（劇本長 ${duration} 秒）`)
+    if (opts.strip) {
+      // 頭尾一定拍，中間平均分；第一格寫上是哪一段
+      for (let i = 0; i < opts.cols; i++) {
+        const tt = Math.round((from + (to - from) * i / (opts.cols - 1)) * 100) / 100
+        stripShots.push({ t: tt, label: i ? undefined : char, data: await shoot(page, tt, opts.width, 'png') })
+      }
+      for (const e of [...new Set(pageErrors)]) console.log(`  注意：${char} 的頁面有錯誤：${e}`)
+      continue
+    }
     const custom = opts.from !== 0 || opts.to !== null || given.has('--step')
     const size = opts.viewport === '390x844' ? ['-phone', '（手機）'] : opts.viewport && opts.viewport !== '1024x768' ? [`-${opts.viewport}`, `（${opts.viewport}）`] : ['', '']
     const battleTag = opts.battle ? `${opts.rival ? '-rival' : ''}${size[0]}${opts.still ? '-still' : ''}` : ''
@@ -243,6 +262,16 @@ async function main() {
     for (const e of [...new Set(pageErrors)]) console.log(`  注意：${char} 的頁面有錯誤：${e}`)
     for (const [what, ts] of crowded) console.log(`  擠到：${what}（${fmt(ts[0])}–${fmt(ts.at(-1))} 秒，${ts.length} 格）`)
     console.log(`${char}：${shots.length} 格、${nSheets} 張總覽 ${sheetSec.toFixed(1)} 秒${opts.mp4 ? `；mp4 ${mp4Sec.toFixed(1)} 秒` : ''}`)
+  }
+  if (opts.strip) {
+    const per = opts.cols * opts.rows, nSheets = Math.ceil(stripShots.length / per)
+    const name = `strip-${storyId || (opts.name ? 'name' : chars[0])}${opts.tag ? `-${opts.tag}` : ''}`
+    for (let k = 0; k < nSheets; k++) {
+      const png = await stitch(sheetPage, stripShots.slice(k * per, (k + 1) * per), `${storyId || (opts.name ? '主角館' : '字')}　一段一列${nSheets > 1 ? `　第 ${k + 1}/${nSheets} 張` : ''}`)
+      const file = path.join(opts.out, `${name}${nSheets > 1 ? `-${k + 1}of${nSheets}` : ''}.png`)
+      fs.writeFileSync(file, png)
+      outputs.push(file)
+    }
   }
   cdp.close()
   for (const f of outputs) console.log(f)
@@ -363,7 +392,7 @@ async function shootBattle(page, t, width, format) {
 
 /** 用 canvas 把一串截圖拼成格狀，左上角標秒數，最上面一行標題。 */
 async function stitch(sheetPage, shots, title) {
-  const imgs = JSON.stringify(shots.map((s) => ({ t: s.t, src: `data:image/png;base64,${s.data.toString('base64')}` })))
+  const imgs = JSON.stringify(shots.map((s) => ({ t: s.t, label: s.label, src: `data:image/png;base64,${s.data.toString('base64')}` })))
   const dataUrl = await sheetPage.eval(`(async () => {
     const shots = ${imgs}
     const cols = Math.min(${opts.cols}, shots.length), rows = Math.ceil(shots.length / cols)
@@ -379,8 +408,8 @@ async function stitch(sheetPage, shots, title) {
     imgs.forEach((img, i) => {
       const x = gap + (i % cols) * (w + gap), y = head + gap + Math.floor(i / cols) * (h + gap)
       g.drawImage(img, x, y)
-      const label = shots[i].t.toFixed(2) + 's'
-      g.font = 'bold 22px Menlo, monospace'
+      const label = shots[i].label ? shots[i].label : shots[i].t.toFixed(${opts.strip ? 1 : 2}) + 's'
+      g.font = 'bold ${opts.strip ? 16 : 22}px Menlo, "PingFang TC", monospace'
       const tw = g.measureText(label).width
       g.fillStyle = 'rgba(0,0,0,.72)'
       g.beginPath(); g.roundRect(x + 6, y + 6, tw + 16, 30, 7); g.fill()
