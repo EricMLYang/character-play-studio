@@ -185,7 +185,7 @@ export function waterJet(at: number, dur: number, from: Vec | ((where: (id: stri
       { d: body(0.45), fill: c.edge ?? '#4AA3E0', o },
       { d: body(0), fill: c.color ?? '#8FD6FF', o },
       ...flow.map((f) => ({ d: smooth([side(f.p, f.off), side(f.p + 0.1, f.off), side(f.p + 0.2, f.off)]), stroke: c.hi ?? '#FFFFFF', sw: width * 0.13, o: o * 0.75 })),
-      ...(splash && c.splash !== false ? [{ d: splash, fill: c.hi ?? '#DFF4FF', o: o * 0.8 }] : []),
+      ...(splash && c.splash !== false ? [{ d: splash, fill: c.hi ?? '#DFF4FF', stroke: c.edge ?? '#4AA3E0', sw: 0.35, o: o * 0.9 }] : []),
     ]
   } }
 }

@@ -1,6 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
 import { partColor } from '../parts'
-import { waterJet } from '../shape'
+import { waterJet, waterSheet } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 象（v2）：大太陽底下好熱，楊捷睿熱得吐舌頭搧風，請大象幫他沖個涼——「來一點點就好」。
@@ -297,8 +297,9 @@ const clip: Clip = {
     // 語詞那一刻：大象身邊亮晶晶
     { at: WORD, dur: 0.6, kind: 'burst', x: WX, y: 46, n: 8, emoji: '✨', scale: 1.3 },
     // 回馬槍：噗！水從兩隻耳朵噴出來，嘩啦啦淋回自己身上
-    jet(H4, 0.4, '', 1.15, EAR_L, { x: WX - 40, y: 16 }),
-    jet(H4, 0.4, '', 1.15, EAR_R, { x: WX + 40, y: 16 }),
+    // 兩隻耳朵像噴泉一樣，往外噴出去再落下來
+    ...([[EAR_L, -1], [EAR_R, 1]] as const).map(([e, dir]) => waterSheet(H4, 0.45, [[30, 8, 6], [22, 14, 5]].map(([reach, top, w]) => ({ w,
+      pts: Array.from({ length: 15 }, (_, i) => { const s = i / 14, y0 = EY + e.dy; return { x: WX + e.dx + dir * reach * s, y: y0 + 22 * s - 4 * (y0 + 11 - top) * s * (1 - s) } }) })), 0.2)),
     { at: H4 + 0.05, dur: 0.5, kind: 'burst', x: WX, y: 24, emoji: '💦', n: 8, scale: 1.6 },
     { at: H4 + 0.2, dur: 0.45, kind: 'rain', actor: 'ele', n: 8, scale: 1.8 },
     { at: H4 + 0.45, kind: 'sweat', actor: 'ele', dx: -12, dy: 6, scale: 1.4 },

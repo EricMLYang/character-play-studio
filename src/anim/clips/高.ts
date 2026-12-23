@@ -28,12 +28,12 @@ const REACHGAP = 17
 const BX = JX + 5
 /** 每一次氣球等著的高度：他每墊高一個箱子，氣球就剛好高一個箱子 */
 const BY = STAND.map((s) => s - JH - REACHGAP)
-/** 高山（🏔️ size 46）在右邊（國字回到正中央時不能擋到） */
+/** 高山（prop:mountain size 46）在右邊（國字回到正中央時不能擋到） */
 const MX = 128
 const MS = 46
 const MY = 77 - 0.42 * MS
 /** 山頂（站上去的腳底） */
-const PEAK = MY - 0.5 * MS + 0.13 * MS
+const PEAK = MY - 0.5 * MS + 0.17 * MS
 /** 每次摔下來落地的地方（往後摔，一次比一次遠） */
 const LAND = [34, 30, 28]
 /** 在半空中傻眼停多久，才掉下去 */
@@ -106,7 +106,7 @@ const clip: Clip = {
   duration: 15,
   bg: { top: '#BFE3FF', bottom: '#EEF8FF', floor: '#A8D77C', scenery: 'hills' },
   actors: [
-    { id: 'mountain', emoji: '🏔️', x: MX, y: MY, size: MS },
+    { id: 'mountain', emoji: 'prop:mountain', x: MX, y: MY, size: MS },
     // 兩個紙箱一開始疊在左邊角落：上面的是 boxA（第 2 次先搬），下面的是 boxB（第 3 次疊上去）
     { id: 'boxB', emoji: '📦', x: PILE, y: BOX_Y, size: BOX },
     { id: 'boxA', emoji: '📦', x: PILE, y: BOX_Y - BOX_H, size: BOX },

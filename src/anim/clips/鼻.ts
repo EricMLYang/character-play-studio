@@ -53,12 +53,13 @@ const STINK = '#4CAF1A'
 function trail(at: number, dur: number, from: { x: number; y: number }, to: { x: number; y: number },
   color: string, width = 1.5, lift = 12): Fx[] {
   const N = 30
+  const len = Math.hypot(to.x - from.x, to.y - from.y) || 1, turns = Math.max(2, Math.min(5, Math.round(len / 11)))
   const ctrl = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - lift }
   const pt = (q: number) => {
     const b = { x: (1 - q) ** 2 * from.x + 2 * (1 - q) * q * ctrl.x + q * q * to.x, y: (1 - q) ** 2 * from.y + 2 * (1 - q) * q * ctrl.y + q * q * to.y }
-    // 沿著線左右扭兩個半波，兩端不扭（從箱子冒出來、鑽進鼻尖）
-    const w = 2.4 * Math.sin(q * Math.PI * 5) * Math.sin(q * Math.PI)
-    return { x: b.x, y: b.y + w }
+    // 往線的旁邊扭（直的線只扭上下會變成鋸齒）；線越短扭越少次、越小；兩端不扭（從箱子冒出來、鑽進鼻尖）
+    const w = Math.min(2.4, len * 0.05) * Math.sin(q * Math.PI * turns) * Math.sin(q * Math.PI)
+    return { x: b.x - ((to.y - from.y) / len) * w, y: b.y + ((to.x - from.x) / len) * w }
   }
   return [rope(at, dur, Array.from({ length: N + 1 }, (_, i) => pt(i / N)), color, width, { edge: color, edgeW: 2, edgeO: 0.28, grow: 0.28 })]
 }
@@ -425,7 +426,7 @@ const clip: Clip = {
     // （掛在他身上：他傻眼站著不動的這段才畫，他一往後仰就收掉）
     // （掛在他身上：他站在原地不動，一波一波從襪子冒出來，到他坐倒都還在冒）
     ...stinkWaves(R4 + 0.08, ASK - 0.05),
-    { at: R4 + 0.1, dur: ASK - R4 - 0.1, kind: 'stink', actor: 'food', dy: -4, scale: 2.6 },
+    { at: R4 + 0.1, dur: ASK - R4 - 0.1, kind: 'stink', actor: 'food', dy: -14, scale: 1.6 },
     { at: R4 + DIZZY + 0.06, dur: ASK - R4 - DIZZY - 0.06, kind: 'dizzy', actor: 'rex' },
   ],
   camera: [

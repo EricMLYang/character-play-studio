@@ -15,10 +15,10 @@ const P = 77 - 0.42 * YS // 楊捷睿站在地上的 y
 const HOLE: Vec = { x: 22, y: 72.5 }
 /** 楊捷睿握拳的地方（pull 姿勢圖朝左，拳頭在左前方；照他的 x、y 算） */
 const FIST = { dx: -0.18 * YS, dy: 0.08 * YS }
-/** 蛇身的顏色與粗細（跟 3D 的 🐍 同一種綠） */
-const SNAKE = '#3DAE6A'
+/** 蛇身的顏色與粗細（跟 prop:snake-head 同一種綠） */
+const SNAKE = '#74C41F'
 const SNAKE_W = 4.6
-const SKIN = { edge: '#1C6B3C', shine: '#A6EBBB' }
+const SKIN = { edge: '#24540C', shine: '#CDF08A' }
 /** 他站的地方：開場抓尾巴、第 1 次拉完、第 2 次拉完（整個畫面）、第 4 次跟長頸鹿一起拉 */
 const X0 = 40
 const X1 = 80
@@ -30,11 +30,11 @@ const GX = 82
 const GY = 77 - 0.42 * GS
 /** 拉的那一下前，他咬牙用力多久（預備） */
 const WIND = 0.7
-/** 最後蹦出來的小蛇（3D 🐍 的尾巴在右下） */
-const SNS = 12
+/** 最後蹦出來的蛇頭（脖子在正下方，蛇身從脖子接出去） */
+const SNS = 19
 const SNX = 42
 const SNY = 77 - 0.42 * SNS
-const TAIL = { dx: 0.36 * SNS, dy: 0.3 * SNS }
+const TAIL = { dx: 0.02 * SNS, dy: 0.4 * SNS }
 
 /** 蛇身中段（筆畫從拉出來的那一截飛出來） */
 const mid = (x: number): Vec => ({ x: (HOLE.x + x) / 2, y: 70 })
@@ -111,7 +111,7 @@ const clip: Clip = {
   bg: { top: '#FFEFC2', bottom: '#FFFAEA', floor: '#D8C47E', scenery: 'hills' },
   actors: [
     { id: 'hole', emoji: '🕳️', x: HOLE.x, y: HOLE.y, size: 16 },
-    { id: 'snake', emoji: '🐍', x: HOLE.x, y: HOLE.y, size: SNS, hidden: true },
+    { id: 'snake', emoji: 'prop:snake-head', x: HOLE.x, y: HOLE.y, size: SNS, hidden: true },
     { id: 'giraffe', emoji: 'prop:giraffe', x: GX, y: GY, size: GS, hidden: true },
     { id: 'yang', emoji: 'hero:yang/walk', x: X0, y: P, size: YS, hidden: true },
   ],
@@ -159,6 +159,7 @@ const clip: Clip = {
     { at: H4, actor: 'giraffe', do: 'moveTo', to: { x: 128, y: GY }, dur: 0.35, ease: 'out' },
     { at: H4 + 0.45, actor: 'giraffe', do: 'shake', amount: 0.8, dur: 0.3 },
     { at: H4 + 0.4, actor: 'snake', do: 'hop', amount: 2, dur: 0.2 },
+    { at: H4 + 0.5, actor: 'snake', do: 'swap', emoji: 'prop:snake-sing' },
     // 小蛇溜回洞裡，長頸鹿爬起來走掉，洞口也收起來
     { at: 10.45, actor: 'snake', do: 'moveTo', to: HOLE, dur: 0.25, ease: 'in' },
     { at: 10.7, actor: 'snake', do: 'vanish', dur: 0.1 },
@@ -223,12 +224,11 @@ const clip: Clip = {
     // 語詞那一刻
     { at: WORD + 0.05, kind: 'burst', actor: 'giraffe', emoji: '✨', n: 6, dx: -8, dy: 12, dur: 0.5 },
     ...s4.fx,
-    // 拉到底：另一頭是一隻小小的蛇，跟他揮揮手
+    // 拉到底：另一頭是一隻小小的蛇，對著他哈哈笑
     body(H4 - 0.02, 0.45, 'yang', FIST, 'snake'),
     // 落地以後接到小蛇的尾巴（不蓋住牠）；牠溜回洞裡時蛇身跟著收回去
     body(H4 + 0.38, 10.45 - H4 - 0.38, 'yang', FIST, { x: SNX + TAIL.dx, y: SNY + TAIL.dy }),
     body(10.4, 0.3, 'snake', TAIL, 'yang'),
-    { at: H4 + 0.5, kind: 'pop', actor: 'snake', emoji: '👋', dx: -2, dur: 0.6, scale: 2 },
     { at: H4 + 0.45, kind: 'pop', actor: 'yang', emoji: '❗', dx: -4, dur: 0.5, scale: 1.6 },
     { at: H4 + 0.45, kind: 'dizzy', actor: 'giraffe', dur: 0.6 },
     { at: ANSWER, kind: 'burst', x: 98, y: 38, emoji: '🌟', n: 10, dur: 0.38 },
