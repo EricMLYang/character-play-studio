@@ -1,4 +1,4 @@
-import type { Build, Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
+import type { Build, Camera, Clip, Cue, Fx, Move, Shape, Vec } from '../clip'
 import { partColor } from '../parts'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
@@ -26,7 +26,7 @@ const MID = 84
 const PARK_AT: Vec = { x: 28, y: 19 }
 const PARK_K = 0.48
 
-// ---- 草：一根一根尖尖的綠線，掛在看不見的錨點上（錨點在 0,0，dx／dy 就是舞台座標） ----
+// ---- 草：一根一根尖尖的葉子，平滑的色塊（fx 的 shape） ----
 
 const GROUND = 74.6
 const N = 29
@@ -35,8 +35,6 @@ const BX = Array.from({ length: N }, (_, i) => 46 + i * 3.5)
 const JIT = BX.map((_, i) => [1, 0.84, 0.95, 0.78, 1.06, 0.88, 0.97][i % 7])
 /** 每根草往左右歪一點 */
 const LEAN = BX.map((_, i) => ((((i * 37) % 7) - 3) / 3) * 0.9)
-const DARK = '#1F7A2A'
-const LIGHT = '#3FA338'
 /** 剪平的高度 */
 const CUT_H = 2.2
 
@@ -81,48 +79,31 @@ function leanAt(events: GrassEvent[], i: number, t: number, h: number) {
   return l
 }
 
-type Seg = { a: Vec; b: Vec; color: string; width: number }
-const q = (v: number) => Math.round(v * 20) / 20
+const n2 = (v: number) => +v.toFixed(2)
 
-/** 某一刻整排草的樣子：每根草三段，越上面越細（下面深綠、上面亮綠），尖尖的 */
-function grassFrame(t: number, events: GrassEvent[], h0: number): Map<string, Seg> {
-  const out = new Map<string, Seg>()
+/** 某一刻整排草的樣子：每根是底寬、頂尖的葉子；前後兩排顏色不同，看得出一叢一叢 */
+function grassShapes(t: number, events: GrassEvent[], h0: number): Shape[] {
+  const rows = ['', '']
+  let most = CUT_H
   BX.forEach((x, i) => {
     const h = heightAt(events, i, t, h0)
     if (h < 0.4) return
-    const l = leanAt(events, i, t, h)
-    const mid = { x: q(x + l * 0.2), y: q(GROUND - h * 0.45) }
-    const up = { x: q(x + l * 0.6), y: q(GROUND - h * 0.8) }
-    const tip = { x: q(x + l), y: q(GROUND - h) }
-    out.set(`a${i}`, { a: { x, y: GROUND }, b: mid, color: DARK, width: 2.0 })
-    out.set(`b${i}`, { a: mid, b: up, color: LIGHT, width: 1.3 })
-    out.set(`c${i}`, { a: up, b: tip, color: LIGHT, width: 0.6 })
-  })
-  return out
-}
-
-/** 把整支的草每 0.05 秒取一格，前後格一樣的線段合成一段，變成一串 line 效果（做法跟「海」一樣） */
-function grassFx(end: number, events: GrassEvent[], h0: number): Fx[] {
-  const fx: Fx[] = []
-  const open = new Map<string, { seg: Seg; at: number }>()
-  const same = (p: Seg, s: Seg) => p.a.x === s.a.x && p.a.y === s.a.y && p.b.x === s.b.x && p.b.y === s.b.y
-  const close = (key: string, t: number, last: boolean) => {
-    const o = open.get(key)!
-    fx.push({ at: o.at, dur: t - o.at + (last ? 0 : 0.12), kind: 'line', actor: 'lawn', dx: o.seg.a.x, dy: o.seg.a.y, to: o.seg.b, color: o.seg.color, width: o.seg.width })
-    open.delete(key)
-  }
-  const STEP = 0.05
-  for (let n = 0; n * STEP < end - 1e-6; n++) {
-    const t = +(n * STEP).toFixed(3)
-    const frame = grassFrame(t, events, h0)
-    for (const key of [...open.keys()]) {
-      const now = frame.get(key)
-      if (!now || !same(now, open.get(key)!.seg)) close(key, t, false)
+    most = Math.max(most, h)
+    // 一點點風：越高搖得越明顯
+    const l = leanAt(events, i, t, h) + Math.sin(t * 2.2 + i * 0.7) * h * 0.02
+    // 每個位置一根高的、旁邊再靠一根矮的
+    for (const [dx, k, row] of [[0, 1, 1], [1.75, 0.8, 0]] as const) {
+      const X0 = x + dx, H = h * k, L = l * k, w = 1.35
+      const tip = H <= CUT_H * 1.3 ? 0.7 : 0.12
+      const top = `${n2(X0 + L)} ${n2(GROUND - H)}`
+      rows[row] += `M${n2(X0 - w)} ${GROUND}Q${n2(X0 - w * 0.8 + L * 0.25)} ${n2(GROUND - H * 0.55)} ${n2(X0 + L - tip)} ${n2(GROUND - H)}L${top}L${n2(X0 + L + tip)} ${n2(GROUND - H)}Q${n2(X0 + w * 0.9 + L * 0.25)} ${n2(GROUND - H * 0.5)} ${n2(X0 + w)} ${GROUND}Z`
     }
-    for (const [key, seg] of frame) if (!open.has(key)) open.set(key, { seg, at: t })
-  }
-  for (const key of [...open.keys()]) close(key, end, true)
-  return fx
+  })
+  const y0 = GROUND - most
+  return [
+    { d: rows[0], fill: '#3E9A3A', fill2: '#1B6A28', y0, y1: GROUND },
+    { d: rows[1], fill: '#7CCB4E', fill2: '#2C8A34', y0, y1: GROUND, stroke: '#1F6B29', sw: 0.3 },
+  ]
 }
 
 // ---- 時間表 ----
@@ -313,8 +294,6 @@ const clip: Clip = {
   // 淺藍的天、淺沙色的地：深綠的草跳得出來
   bg: { top: '#C4E6FF', bottom: '#F1F9FF', floor: '#EBDDB0', scenery: 'hills' },
   actors: [
-    // 看不見的錨點：草的線都掛在它身上（在 0,0，不會動）
-    { id: 'lawn', emoji: '🟩', x: 0, y: 0, size: 1, hidden: true, float: true },
     { id: 'sheriff', emoji: 'hero:sheriff/walk', x: START, y: SY, size: SS, flip: true },
     { id: 'scissors', emoji: '✂️', x: START + 11, y: SY + 3, size: 13, float: true, pivot: 'center' },
   ],
@@ -383,7 +362,7 @@ const clip: Clip = {
     { at: 14.3, dur: 0.5, do: 'pulse' },
   ],
   fx: [
-    ...grassFx(ASK, GRASS, H0),
+    { at: 0, dur: ASK, kind: 'shape', draw: (t) => grassShapes(t, GRASS, H0) },
     ...g1.fx,
     ...g2.fx,
     { at: PAUSE + 0.1, kind: 'sweat', actor: 'sheriff', dx: 8, dur: 0.45 },

@@ -1,4 +1,4 @@
-import type { Camera, Clip, Cue, Fx, Move } from '../clip'
+import type { Camera, Clip, Cue, Fx, Move, Shape } from '../clip'
 import { partColor } from '../parts'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
@@ -26,55 +26,42 @@ const CREASE = '#9AAFC6'
 const FRAME = { x: 30, y: 21 }
 const FRAME_K = 0.5
 
-// ---------- 畫紙：所有線條都掛在看不見的錨點 rb（0,0）上，dx／dy 就是舞台座標 ----------
+// ---------- 畫紙：平滑的色塊（fx 的 shape） ----------
 
-/** 用一排直線把凸多邊形塗滿白色，再描邊（creases 是摺痕） */
+const pt = (p: V) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`
+const area = (ps: V[]) => `M${ps.map(pt).join('L')}Z`
+
+/** 一張紙：白色的多邊形、描邊，creases 是摺痕 */
 function sheet(at: number, dur: number, poly: V[], creases: [V, V][] = []): Fx[] {
-  const xs = poly.map((p) => p.x)
-  const x0 = Math.min(...xs), x1 = Math.max(...xs), W = x1 - x0
-  const n = Math.max(6, Math.round(W / 1.8))
-  const w = (W / n) * 1.5
-  const out: Fx[] = []
-  for (let i = 0; i <= n; i++) {
-    const x = x0 + w / 2 + ((W - w) * i) / n
-    let top = Infinity, bot = -Infinity
-    for (let j = 0; j < poly.length; j++) {
-      const a = poly[j], b = poly[(j + 1) % poly.length]
-      if ((x < Math.min(a.x, b.x)) || (x > Math.max(a.x, b.x)) || a.x === b.x) continue
-      const y = a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x)
-      top = Math.min(top, y); bot = Math.max(bot, y)
-    }
-    if (!(bot - top > w)) continue
-    out.push({ at, dur, kind: 'line', actor: 'rb', dx: x, dy: top + w / 2, to: { x, y: bot - w / 2 }, color: PAPER, width: w })
-  }
-  for (let j = 0; j < poly.length; j++) {
-    const a = poly[j], b = poly[(j + 1) % poly.length]
-    out.push({ at, dur, kind: 'line', actor: 'rb', dx: a.x, dy: a.y, to: b, color: EDGE, width: 0.7 })
-  }
-  for (const [a, b] of creases) out.push({ at, dur, kind: 'line', actor: 'rb', dx: a.x, dy: a.y, to: b, color: CREASE, width: 0.5 })
-  return out
+  const shapes: Shape[] = [
+    { d: area(poly), fill: PAPER, stroke: EDGE, sw: 0.7 },
+    ...creases.map(([a, b]) => ({ d: `M${pt(a)}L${pt(b)}`, stroke: CREASE, sw: 0.5 })),
+  ]
+  return [{ at, dur, kind: 'shape', draw: () => shapes }]
 }
 
 /** 紙飛機的半高（尾巴那端） */
 const halfH = (L: number) => 0.24 * L
 
+/** 紙飛機的樣子：兩片翅膀、中間一道摺痕、下面那片暗一點，尾巴往裡凹；跟著尾巴→尖頭的方向轉 */
+function planeShapes(tail: V, tip: V, L: number): Shape[] {
+  const h = halfH(L), len = Math.hypot(tip.x - tail.x, tip.y - tail.y) || 1
+  const d = { x: (tip.x - tail.x) / len, y: (tip.y - tail.y) / len }
+  // 不管往左往右飛，暗的那片都在下面
+  const side = d.x < 0 ? -1 : 1, n = { x: -d.y * side, y: d.x * side }
+  const up = { x: tail.x - n.x * h, y: tail.y - n.y * h }, low = { x: tail.x + n.x * h, y: tail.y + n.y * h }
+  const mid = { x: tail.x + d.x * L * 0.14, y: tail.y + d.y * L * 0.14 }
+  const sw = Math.min(0.9, 0.45 + L * 0.008)
+  return [
+    { d: area([tip, low, mid]), fill: '#D7E3F0', stroke: EDGE, sw },
+    { d: area([tip, up, mid]), fill: PAPER, stroke: EDGE, sw },
+  ]
+}
 /**
- * 紙飛機：從尾巴往尖頭拉一把扇形的白線＝尖尖的白色三角形，上下兩條描邊、中間一條摺痕。
- * 沒給 rest 就掛在兩個看不見的錨點上（tail → tip，跟著飛）；給了就畫在固定的位置（停在地上的）。
+ * 紙飛機。沒給 rest 就掛在兩個看不見的錨點上（tail → tip，跟著飛）；給了就畫在固定的位置（停在地上的）。
  */
 function plane(at: number, dur: number, L: number, rest?: { tail: V; tip: V }): Fx[] {
-  const h = halfH(L)
-  const n = Math.max(4, Math.ceil((2 * h) / 1.8))
-  const w = Math.max(1.1, ((2 * h) / n) * 1.5)
-  const hh = Math.max(0.5, h - w / 2)
-  const ln = (o: V, color: string, width: number): Fx => rest
-    ? { at, dur, kind: 'line', actor: 'rb', dx: rest.tail.x + o.x, dy: rest.tail.y + o.y, to: rest.tip, color, width }
-    : { at, dur, kind: 'line', actor: 'tail', dx: o.x, dy: o.y, target: 'tip', color, width }
-  const out: Fx[] = []
-  for (let i = 0; i <= n; i++) out.push(ln({ x: 0, y: -hh + (2 * hh * i) / n }, PAPER, w))
-  out.push(ln({ x: 0.3 * h, y: 0 }, PAPER, w), ln({ x: -0.3 * h, y: 0 }, PAPER, w))
-  out.push(ln({ x: 0, y: -h }, EDGE, 0.7), ln({ x: 0, y: h }, EDGE, 0.7), ln({ x: 0, y: h * 0.3 }, CREASE, 0.5))
-  return out
+  return [{ at, dur, kind: 'shape', draw: (_t, where) => planeShapes(rest?.tail ?? where('tail'), rest?.tip ?? where('tip'), L) }]
 }
 
 // ---------- 飛：兩個錨點沿著同一條曲線走，尾巴永遠在尖頭後面 L 的地方（方向自己就對了） ----------
@@ -243,9 +230,7 @@ const clip: Clip = {
   duration: 15,
   bg: { top: '#78B4E6', bottom: '#BCDDF4', floor: '#97C878', scenery: 'hills' },
   actors: [
-    // 看不見的錨點（0,0）：停著的紙、紙飛機的線都掛在這上面，dx／dy 就是舞台座標
-    { id: 'rb', emoji: '⭐', x: 0, y: 0, size: 2, hidden: true, float: true },
-    // 飛著的紙飛機：尖頭、尾巴兩個看不見的錨點，白色的扇形線從尾巴拉到尖頭
+    // 飛著的紙飛機：尖頭、尾巴兩個看不見的錨點，紙飛機的色塊照它們的位置畫
     { id: 'tail', emoji: '⭐', x: F1.tail.x, y: F1.tail.y, size: 2, hidden: true, float: true },
     { id: 'tip', emoji: '⭐', x: F1.tip.x, y: F1.tip.y, size: 2, hidden: true, float: true },
     { id: 'yang', emoji: 'hero:yang/idle', x: 190, y: PY, size: YS },

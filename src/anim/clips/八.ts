@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move } from '../clip'
 import { partColor } from '../parts'
+import { smooth } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 八（v2）：一隻熱情的章魚有八隻腳（開場一隻一隻長出來，數到八）。小恐龍每次伸手要跟牠握手——
@@ -30,11 +31,20 @@ function bez(p0: V, c: V, p1: V, n = 5): V[] {
     return { x: (1 - s) ** 2 * p0.x + 2 * (1 - s) * s * c.x + s * s * p1.x, y: (1 - s) ** 2 * p0.y + 2 * (1 - s) * s * c.y + s * s * p1.y }
   })
 }
-/** 把折線畫成一段一段的線（錨在看不見的 rb 上，dx／dy 就是舞台座標） */
+/** 一隻腳：圓圓順順的一條，深色描邊＋本色＋一道亮光；剛出現的 0.12 秒從頭底下長出來 */
 function strip(at: number, end: number, pts: V[]): Fx[] {
-  const out: Fx[] = []
-  for (let j = 0; j < pts.length - 1; j++) out.push({ at, dur: end - at, kind: 'line', actor: 'rb', dx: pts[j].x, dy: pts[j].y, to: pts[j + 1], color: LEG, width: LW })
-  return out
+  return [{ at, dur: end - at, kind: 'shape', draw: (t) => {
+    const n = Math.min(1, Math.max(0, (t - at) / 0.12)) * (pts.length - 1), i = Math.floor(n)
+    if (n < 0.2) return []
+    const part = pts.slice(0, i + 1)
+    if (i < pts.length - 1) part.push({ x: pts[i].x + (pts[i + 1].x - pts[i].x) * (n - i), y: pts[i].y + (pts[i + 1].y - pts[i].y) * (n - i) })
+    const d = smooth(part)
+    return [
+      { d, stroke: '#7E1F2B', sw: LW + 1.3 },
+      { d, stroke: LEG, sw: LW + 0.3 },
+      { d: smooth(part.map((p) => ({ x: p.x - 0.35, y: p.y - 0.35 }))), stroke: '#FF9AA0', sw: 0.5, o: 0.8 },
+    ]
+  } }]
 }
 /** 第 i 隻腳（左到右 0～7）長在章魚頭底下的哪裡 */
 const root = (i: number, cx = OX, cy = OY): V => ({ x: cx - 11 + i * (22 / 7), y: cy + BOT - 1 })
@@ -46,13 +56,13 @@ function rest(i: number, at: number, end: number): Fx[] {
   pts.push({ x: tip.x + dir * 2.4, y: 69.8 })
   return strip(at, end, pts)
 }
-/** 舉高高：八隻腳往上張開成一把扇子 */
+/** 舉高高：左邊四隻從左邊、右邊四隻從右邊繞上去張開（不從臉前面經過） */
 function raised(i: number, at: number, end: number): Fx[] {
-  const r = root(i), a = ((150 - i * (115 / 7)) * Math.PI) / 180, L = 19
-  const tip = { x: r.x + Math.cos(a) * L, y: r.y - Math.sin(a) * L }
-  const c = { x: r.x + Math.cos(a) * L * 0.5 + Math.sin(a) * 3, y: r.y - Math.sin(a) * L * 0.5 + Math.cos(a) * 3 }
-  const pts = bez(r, c, tip, 3)
-  pts.push({ x: tip.x + (i < 4 ? -2 : 2), y: tip.y + 1.8 })
+  const r = root(i), side = i < 4 ? -1 : 1, k = i < 4 ? i : 7 - i // k 0 是最外面那隻
+  const a = ((-14 + k * 19) * Math.PI) / 180, L = 25 - k * 0.6
+  const tip = { x: OX + side * Math.cos(a) * L, y: OY + 1 - Math.sin(a) * L }
+  const pts = bez(r, { x: OX + side * (21 - k * 0.8), y: OY + BOT + 3 - k * 0.5 }, tip, 5)
+  pts.push({ x: tip.x + side * 1.6, y: tip.y - 1.6 })
   return strip(at, end, pts)
 }
 /** 伸過去抓住 p：長長的一條，中間往下垂一點（sag） */
@@ -188,7 +198,6 @@ const clip: Clip = {
   bg: { top: '#BFE6FF', bottom: '#EAF7FF', floor: '#F3DDA6', scenery: 'hills' },
   actors: [
     // 看不見的錨：章魚腳的線都掛在它身上（dx／dy 直接是舞台座標）
-    { id: 'rb', emoji: '⭐', x: 0, y: 0, size: 40, hidden: true },
     { id: 'rex', emoji: 'hero:rex/walk', x: RX, y: RY, size: RS, flip: true, hidden: true },
     { id: 'oct', emoji: 'prop:octo-head', x: OX, y: OY, size: OS, hidden: true },
   ],

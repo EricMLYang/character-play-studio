@@ -170,8 +170,8 @@ export type Fx = {
   windup?: number
   /** swoosh 上下顛倒：從下面（後下方）往前甩，像踢腿、下勾拳。中心用 dx／dy 對到屁股 */
   low?: boolean
-  /** shape：t 秒那一刻要畫的色塊（舞台座標，畫在角色前面）。大片的水、土、洞用這個，不要拿粗線一排一排疊（邊緣會有階梯和光暈） */
-  draw?: (t: number) => Shape[]
+  /** shape：t 秒那一刻要畫的色塊（舞台座標，畫在角色前面）；at(角色 id) 是那個角色當下的位置，要跟著他動時用。大片的水、土、洞用這個，不要拿粗線一排一排疊（邊緣會有階梯和光暈） */
+  draw?: (t: number, at: (id: string) => Vec) => Shape[]
 }
 
 /** 一塊色塊：d 是 SVG 路徑。給 fill2 就是上（y0）到下（y1）的漸層；只給 stroke 就是一條線 */
@@ -1149,7 +1149,7 @@ export function fxAt(clip: Clip, t: number): FxItem[] {
         break
       }
       case 'shape':
-        if (f.draw) out.push({ key: key(0), shapes: f.draw(t), x: 0, y: 0, size: 0, o: 1, s: 1, r: 0 })
+        if (f.draw) out.push({ key: key(0), shapes: f.draw(t, (id) => actors.get(id) ?? { x: 0, y: 0 }), x: 0, y: 0, size: 0, o: 1, s: 1, r: 0 })
         break
       case 'swoosh': {
         // 一段固定長度的弧（像一條尾巴）：預備時往反方向翹起來停住、微微抖，然後在剩下時間的前一半甩到對方那一側，停一下淡掉

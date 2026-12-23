@@ -1,4 +1,4 @@
-import type { Build, Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
+import type { Build, Camera, Clip, Cue, Fx, Light, Move, Shape, Vec } from '../clip'
 import { partColor } from '../parts'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
@@ -55,28 +55,30 @@ type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; lights: Lig
 const empty = (): Gag => ({ moves: [], fx: [], camera: [], cues: [], lights: [] })
 
 /**
- * 一圈會轉的光芒：用一段一段的線畫（錨在太陽身上，終點是舞台座標），每 STEP 秒換一組、角度往前轉一點，看起來就在轉。
+ * 一圈會轉的光芒：尖尖的三角形（fx 的 shape），跟著太陽走，角度一直往前轉。
  * n 條、從半徑 r0 伸到 r1；only 是只畫往上的那幾條（被雲遮住時露出來的光邊）。c 是太陽當下的中心、k 是太陽的倍率。
  */
-const STEP = 0.08
-const LIFE = 0.24
 function rays(t0: number, t1: number, o: { n: number; r0: number; r1: number; w: number; color?: string; only?: [number, number]; c?: Vec; spin?: number }): Fx[] {
-  const c = o.c ?? SUN
-  const out: Fx[] = []
-  for (let t = t0; t < t1 - 0.05; t += STEP) {
-    const dur = Math.min(LIFE, t1 - t)
+  return [{ at: t0, dur: t1 - t0, kind: 'shape', draw: (t, at) => {
+    const c = o.c ?? at('sun')
+    // 出現時從太陽身上長出來，結束前縮回去
+    const grow = Math.min(1, (t - t0) / 0.15, (t1 - t) / 0.12)
+    let d = ''
     for (let i = 0; i < o.n; i++) {
       const deg = (i * 360) / o.n + (o.spin ?? 45) * t
       const a = (((deg % 360) + 360) % 360) - 360 // -360～0：畫面上 y 往下，負角度是往上
       if (o.only && !(a > -o.only[1] && a < -o.only[0])) continue
       const rad = (a * Math.PI) / 180
       const cs = Math.cos(rad), sn = Math.sin(rad)
-      // 往上的光芒伸到畫面頂端就停（不出界）
-      const r1 = sn < 0 ? Math.min(o.r1, (c.y - 2) / -sn) : o.r1
-      out.push({ at: t, dur, kind: 'line', actor: 'sun', dx: cs * o.r0, dy: sn * o.r0, to: { x: c.x + cs * r1, y: c.y + sn * r1 }, color: o.color ?? GOLD, width: o.w })
+      // 往上的光芒伸到畫面頂端就停（不出界）；長短交錯
+      const far = o.r0 + (o.r1 - o.r0) * (i % 2 ? 0.72 : 1) * Math.max(0, grow)
+      const r1 = sn < 0 ? Math.min(far, (c.y - 2) / -sn) : far
+      if (r1 - o.r0 < 0.4) continue
+      const w = o.w * 1.15, P = (r: number, k: number) => `${(c.x + cs * r - sn * k).toFixed(2)} ${(c.y + sn * r + cs * k).toFixed(2)}`
+      d += `M${P(o.r0, -w)}L${P(r1, -0.25)}L${P(r1, 0.25)}L${P(o.r0, w)}Z`
     }
-  }
-  return out
+    return d ? [{ d, fill: o.color ?? GOLD, stroke: '#F29A1F', sw: 0.5 }] : []
+  } }]
 }
 
 /**
@@ -271,6 +273,15 @@ const builds: Build[] = [
 ]
 
 const WORD_C: Vec = SUN
+/** 陽光被子：跟著呼吸慢慢起伏 */
+function quilt(t: number): Shape[] {
+  const x = RX, y = RY, b = 0.5 * Math.sin(t * 5)
+  return [
+    { d: `M${x - 17} ${y + 15}C${x - 18} ${y + 7 - b} ${x - 12} ${y + 4 - b} ${x - 5} ${y + 4.5 - b}S${x + 5} ${y + 5 - b} ${x + 6} ${y + 8}Q${x + 6.5} ${y + 12} ${x + 5} ${y + 15.2}q-2.7 1.4 -5.5 0t-5.5 0t-5.5 0t-5.5 -.2Z`, fill: '#FFE58A', fill2: '#FFB92E', y0: y + 4, y1: y + 16, stroke: '#D98A12', sw: 0.7 },
+    { d: `M${x - 14} ${y + 9 - b}q6 -2.6 16 -.6`, stroke: '#FFF6CF', sw: 0.9, o: 0.9 },
+  ]
+}
+
 const clip: Clip = {
   format: 2,
   char: '陽',
@@ -376,8 +387,8 @@ const clip: Clip = {
     ...g4.fx,
     ...rays(BURST, BURST + 0.35, { n: 16, r0: SR + 2, r1: SR + 26, w: 3.2, spin: 90 }),
     { at: BURST, kind: 'burst', x: SUN.x + 26, y: 22, emoji: '💥', n: 1, dur: 0.45, scale: 2.2 },
-    // 陽光被子：一條厚厚的金光蓋在他身上
-    { at: SLEEP + 0.05, dur: UP - SLEEP - 0.05, kind: 'line', actor: 'raccoon', dx: -13, dy: 10, to: { x: RX + 14, y: RY + 6 }, color: '#FFC83A', width: 6 },
+    // 陽光被子：一條厚厚的金被子蓋在他身上（頭露在外面）
+    { at: SLEEP + 0.05, dur: UP - SLEEP - 0.05, kind: 'shape', draw: (t) => quilt(t) },
     { at: SLEEP + 0.1, dur: UP - SLEEP - 0.1, kind: 'zzz', actor: 'raccoon', dx: 6, dy: 8 },
     { at: ANSWER, kind: 'burst', x: 64, y: 38, emoji: '🌟', n: 10, dur: 0.38 },
   ],
