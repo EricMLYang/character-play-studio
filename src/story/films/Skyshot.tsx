@@ -159,7 +159,14 @@ export function FishBall({page:p,c,t,hits,pulse}:Shot){
   const pose=thread?t<1?'idle':t<2?'nock':'draw':stick?t<1.3?'draw':'release':tug?hop>.05?'jump':t<3.5?'draw':'surprised'
     :eyes||bite||ice||cry?'surprised':net?t<1.4?'ready':'happy':after?'happy':shrimp&&reel>.5?'happy':'idle'
   const nose=end&&c==='鼻',ear=end&&c==='耳',foot=end&&c==='腳'
-  const rabbit=foot&&t>3.25&&t<4.45?'kick':cry?'cry':guess||end&&t>3.4?'happy':bounce&&t<2?'jump':'surprised'
+  // 小兔看著戲走：好奇、笑他被拉著跳、怕水裡的眼睛、氣大魚不開口、丟球、抬頭等球
+  const rabbit=foot&&t>3.25&&t<4.45?'kick':cry?'cry':guess||end&&t>3.4?'happy':bounce?t<2?'jump':t<4?'surprised':'cry'
+    :thread?t<2?'think':'giggle':stick?t<2.7?'point':'happy'
+    :leg?t<3.3?'surprised':'laugh':tug?t<3.4?'surprised':'giggle'
+    :eyes?t<2?'giggle':'scared':bite?t<1.5?'surprised':'angry'
+    :ice?t<3?'point':t<5.6?'cold':'think':shrimp?t<3.2?'point':'happy'
+    :mouth?t<2.4?'happy':t<3?'throw':t<5?'surprised':'happy':head?t<2.4?'happy':t<3?'throw':'happy'
+    :net?t<1.5?'surprised':'happy':watch?t<3?'think':'surprised':'surprised'
   const rx=688-(watch?25*e(3,1):end?25:0),ry=294-(guess?45*a(1.6,1.1):foot?47*a(3.32,.98):0)
   // 水面遮住魚身，眼睛先露出來。球從水面回到岸上之後，拿弓弦當彈床。
   const rise=eyes?e(1.9,1.26)*.35:bite?.35+.65*e(.34,1.1):ice||shrimp||after?1:0
@@ -215,7 +222,7 @@ export function FishBall({page:p,c,t,hits,pulse}:Shot){
       <rect x="-31" y="-31" width="62" height="62" rx="12" fill="#e3fcff" stroke="#263974" strokeWidth="6"/>
       <path d="M-15 12V-15H12M8 17h9v-9" fill="none" stroke="#69cdf2" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
     </At>}
-    {(shrimp||cry)&&<Art name="prop:shrimp" x={cry?147-210*e(.2,2):437-290*e(2.3,1.1)} y={cry?241+140*e(.2,2):244-113*a(2.3,1.1)} size={cry?64*(1-e(.4,1.7)):64*e(2.16,.43)} r={23*sin(t*6)}/>}
+    {(shrimp||cry)&&<Art name="prop:shrimp" x={cry?322-14*e(.6,1.4):437-115*e(2.3,1.1)} y={cry?238+150*e(.6,1.4):244-113*a(2.3,1.1)-6*e(2.3,1.1)} size={cry?84*(1-e(1.3,.7)):84*e(2.16,.43)} r={23*sin(t*6)}/>}
     <Dragon x={dx} y={dy} size={235} pose={pose} r={pull*13-hop*11+(net?-65*span(.1,1.42,.68):0)} t={t} pulse={pulse} hits={hits}/>
     <Art name={'bunny/'+rabbit} x={rx} y={ry-pulse*23} size={192} r={nose?8*sin(6*t)*e(3.5,.5):0}/>
     {grab>0&&<path d={`M${dx-60} ${dy-9}${leg?`L${dx-18} ${dy+81}`:''}Q${(dx-60+gx)/2} ${gy+16} ${gx} ${gy}`} stroke="#ba2842" strokeWidth="6" fill="none"/>}

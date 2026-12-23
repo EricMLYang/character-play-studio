@@ -228,7 +228,7 @@ function SkyFall({page:p,c,t,hits,pulse}:Shot){
     tree=1
   }
   const drop=(at:number)=>{const u=k(at,.7);return u<1?-540*(1-u*u):-54*abs(sin((t-at-.7)*5))*Math.exp(-(t-at-.7)*1.5)}
-  const sunDown=(x:number,y0:number)=><Daylight key="sun" x={x} y={322+y0} s={.72} t={t} open={.3+.3*sin(t*5)} red/>
+  const sunDown=(x:number,y0:number)=><Daylight key="sun" x={x} y={322+y0} s={.72} t={t} open={.3+.3*sin(t*5)} red mood="sad"/>
   if(p==='nosky'){
     sky=false;atlas=false
     front.push(sunDown(166+20*sin(t*1.7)*e(2,1),drop(.25)),<Moon key="m" x={676} y={346+drop(1.3)} r={-20+14*sin(t*2)} s={1.15}/>)
@@ -270,7 +270,7 @@ function SkyFall({page:p,c,t,hits,pulse}:Shot){
     if(sunUp<1&&!(skyFront&&H>300)){
       // 太陽、月亮、星星從草地跳回天上
       const u=sunUp,up=90*sin(u*3.14)
-      front.push(<Daylight key="sun" x={mix(150,128,u)} y={mix(322,122,u)-up*.4} s={mix(.72,.6,u)} t={t} open={.4} red={u<.4}/>,<Moon key="m" x={mix(700,676,u)} y={mix(346,126,u)-up*.4} s={1}/>)
+      front.push(<Daylight key="sun" x={mix(150,128,u)} y={mix(322,122,u)-up*.4} s={mix(.72,.6,u)} t={t} open={.4} red={u<.4} mood={u<.4?'sad':'grin'}/>,<Moon key="m" x={mix(700,676,u)} y={mix(346,126,u)-up*.4} s={1}/>)
     }
   }
   if(p==='stars'){
@@ -302,7 +302,7 @@ function SkyFall({page:p,c,t,hits,pulse}:Shot){
       sx=mix(400,570,e(2.8,.9));H=swap?mix(HELD,60,high):HELD;sag=mix(78,58,high)
       if(swap){relax(t<4?'happy':t<4.9?'yawn':'sleep',mix(400,300,leave),t<4?-20*abs(sin(t*6)):0)
         if(t>4.9){hero=<><Shadow x={250} rx={120} y={GROUND+5}/><g transform={`translate(0 ${3*sin(t*2.6)})`}><Actor who="hercules" pose="sleep" right x={300} y={GROUND+6} size={262} r={-9+3*sin(t*2.6)}/></g></>;dim=.38*e(4.9,1);bx=176}}
-      if(t>5)front.push(...seq(3).map(i=>{const u=(t*.45+i/3)%1;return <Art key={'z'+i} name="💤" x={330+70*u+12*sin(u*9)} y={200-130*u} size={34+34*u}/>}))
+      if(t>5)front.push(...seq(3).map(i=>{const u=(t*.45+i/3)%1;return <text key={'z'+i} x={330+70*u+12*sin(u*9)} y={210-130*u} fontSize={24+26*u} fontWeight="900" fill="#fff6c9" stroke={ink} strokeWidth="6" paintOrder="stroke">Z</text>}))
     }
     if(c==='樹'){
       const grow=e(2.1,1.5)
