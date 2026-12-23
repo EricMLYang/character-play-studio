@@ -2,6 +2,7 @@ import { scene } from '../scene'
 import { castScale } from '../../anim/clip'
 import type { Actor, Clip, Move, Vec } from '../../anim/clip'
 import type { Scenes } from './index'
+import { smooth } from '../../anim/shape'
 
 // 拉不起來的菜：大力士（hero:strongman）的第三本。第一本「門打不開」在家門口、第二本「大力士怕什麼」在馬戲團；這本在田裡，骨架是公版民間故事「拔蘿蔔」。
 // 田裡有一個好大的菜（露在土外面的是一大叢葉子，跟他差不多高），他什麼都舉得起來，就是拉不起來。
@@ -77,6 +78,22 @@ const HOLE = seat({ x: VX, y: FY + 1.5 }, HD)
 const hole = (more: Partial<Actor> = {}): Actor => ({ id: 'hole', emoji: 'prop:hole', ...HOLE, size: sizeFor(HD), float: true, ...more })
 /** 洞口那條線（洞的深色橢圓中間偏下）：從洞裡冒出來的東西只畫這條線以上 */
 const HOLE_Y = r1(HOLE.y + (0.83 - 0.5) * HD)
+/** 石頭人比洞還寬：他冒出來時洞口的土被擠翻起來，一圈堆在他前面（蓋住身體在地面那條切口）。t0 開始堆、t1 收平，sink 開始往下沉 */
+const dirtRing = (t0: number, t1: number, sink: number): Fx => ({ at: t0, dur: t1 - t0, kind: 'shape', draw: (t) => {
+  const up = Math.min(1, (t - t0) / 0.3), down = t < sink ? 1 : Math.max(0, 1 - (t - sink) / (t1 - sink))
+  const k = up * (0.35 + 0.65 * down), W = 29 * (0.72 + 0.28 * k), H = 5.2 * k, y = HOLE_Y + 2.2
+  // 上緣一團一團鼓起來，兩邊慢慢變低
+  const top = Array.from({ length: 41 }, (_, i) => {
+    const q = i / 40, edge = Math.sin(Math.PI * q) ** 0.45
+    return { x: VX + (q * 2 - 1) * W, y: y - H * edge * (0.72 + 0.28 * Math.abs(Math.sin(q * 25 + 0.6))) }
+  })
+  const bottom = Array.from({ length: 15 }, (_, i) => ({ x: VX + (1 - (i / 14) * 2) * W, y: y + 1.6 * Math.sin((Math.PI * i) / 14) }))
+  const crumbs = [-0.8, -0.52, -0.22, 0.12, 0.44, 0.74].map((q, i) => `M${r1(VX + q * W)} ${r1(y - H * 0.35 + (i % 2) * 0.9)}q.9 -.8 1.8 0`).join('')
+  return [
+    { d: `${smooth([...top, ...bottom])}Z`, fill: '#B5703A', fill2: '#7E4A22', y0: y - H, y1: y + 1.6, stroke: '#3B1F0C', sw: 0.7 },
+    { d: crumbs, stroke: '#5E3516', sw: 0.5, o: 0.8 },
+  ]
+} })
 
 /**
  * 從洞裡冒出來／沉回去：只畫上面一截（half top），切口一直在洞口 HOLE_Y。
@@ -1152,6 +1169,7 @@ const scenes: Scenes = {
         { at: 0.15, kind: 'burst', x: VX, y: 72, emoji: 'prop:clod', n: 4, scale: 0.6, dur: 0.5 },
         { at: 0.45, kind: 'burst', x: VX, y: 70, emoji: 'prop:clod', n: 8, scale: 0.9, dur: 0.6 },
         { at: 0.45, kind: 'puff', x: VX, y: 76, dur: 0.5 },
+        dirtRing(0.95, 6.05, 5.4),
         { at: 1.35, kind: 'pop', x: r1(VX - 16), y: 46, emoji: '❗', scale: 0.7, dur: 0.6 },
         { at: 1.7, kind: 'burst', x: HANG.x, y: r1(HANG.y + 16), emoji: '💦', n: 4, scale: 0.6, dur: 0.5 },
         { at: 2.25, kind: 'pop', x: r1(VX - 16), y: 46, emoji: '❓', scale: 0.6, dur: 0.6 },

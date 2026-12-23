@@ -1060,11 +1060,13 @@ export function fxAt(clip: Clip, t: number): FxItem[] {
         const from = { x: a.x, y: a.y + a.size * 0.25 }, to = { x: b.x, y: b.y - b.size * 0.2 }
         const seed = Math.floor(t * 20)
         const pts: Vec[] = [from]
-        for (let i = 1; i < 7; i++) {
-          const k = i / 7
-          const jitter = 4 + Math.abs((Math.sin(seed * 12.9 + i * 78.2) * 43758.5) % 1) * 6
+        const len = Math.hypot(to.x - from.x, to.y - from.y) || 1
+        // 距離短就少折幾下、折小一點，不然會擠成一團塗鴉
+        const folds = Math.max(3, Math.min(7, Math.round(len / 7))), small = Math.min(1, len / 45)
+        for (let i = 1; i < folds; i++) {
+          const k = i / folds
+          const jitter = (4 + Math.abs((Math.sin(seed * 12.9 + i * 78.2) * 43758.5) % 1) * 6) * small
           // 往垂直於閃電方向的那邊抖，不管閃電斜向哪裡都是鋸齒
-          const len = Math.hypot(to.x - from.x, to.y - from.y) || 1
           const nx = -(to.y - from.y) / len, ny = (to.x - from.x) / len
           const side = i % 2 ? jitter : -jitter
           pts.push({ x: lerp(from.x, to.x, k) + nx * side, y: lerp(from.y, to.y, k) + ny * side })
