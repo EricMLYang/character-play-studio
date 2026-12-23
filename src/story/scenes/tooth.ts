@@ -1,5 +1,6 @@
 import { scene } from '../scene'
 import type { Actor, Clip, Move, Vec } from '../../anim/clip'
+import { rope } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 大魚哭了：大魚（hero:shark）牙不好，一抽一抽地哭、大顆眼淚一顆一顆掉，牙那裡一直閃⚡；小鼠（hero:mouse）走過來，大魚張開大嘴，小鼠站在嘴前往裡看。
@@ -296,8 +297,13 @@ const scenes: Scenes = {
       ms(6.3, 'idle'),
     ],
     fx: [
-      // 繩子：從大魚的牙接到車（線跟著兩個角色走）
-      { at: 0.65, kind: 'line', actor: 'shark', dx: IN_MOUTH.x - SX, dy: IN_MOUTH.y - SY, target: 'car', color: '#8B5A2B', width: 1.4, dur: 2.75 },
+      // 繩子：從大魚的牙綁到車尾，本來垂垂的，車一衝就繃直抖一下（跟著兩個角色走）
+      rope(0.65, 2.75, (t, where) => {
+        const k = where('shark'), c = where('car')
+        const a = { x: k.x + IN_MOUTH.x - SX, y: k.y + IN_MOUTH.y - SY }, b = { x: c.x + 12, y: c.y + 7 }
+        const sag = t < 1.6 ? 7 : Math.max(0.4, 7 - (t - 1.6) * 40), shiver = t > 1.75 ? 0.7 * Math.sin(t * 60) * Math.max(0, 1 - (t - 1.75) * 1.5) : 0
+        return [0, 0.25, 0.5, 0.75, 1].map((p) => ({ x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p + (sag + shiver) * 4 * p * (1 - p) }))
+      }, '#C68A4E', 1.3, { edge: '#6B4020', edgeW: 0.8, shine: '#F0C48A', grow: 0.3 }),
       { at: 1.1, kind: 'puff', x: 52, y: 70, dur: 0.5 },
       { at: 1.65, kind: 'swoosh', x: 40, y: 64, dur: 0.5 },
       { at: 1.85, kind: 'pop', x: SX, y: 34, emoji: '❗', scale: 1.3, dur: 0.5 },

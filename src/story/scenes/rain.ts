@@ -1,6 +1,7 @@
 import { scene } from '../scene'
 import { castScale } from '../../anim/clip'
 import type { Actor, Clip, Move, Vec } from '../../anim/clip'
+import { sunRay } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 下大雨了：小兔（hero:bunny，兔子女孩）在外面跳著玩，一朵白雲飄過來，她開心揮手。
@@ -583,13 +584,13 @@ const scenes: Scenes = {
       { at: 0.4, kind: 'burst', ...SUN_AT, emoji: '✨', n: 8, dur: 0.8 },
       { at: 0.95, kind: 'pop', actor: 'bunny', emoji: '❗', dx: 12, dy: 10, dur: 0.6 },
       // 熱光：從日公公照到小雲、再照到小兔
-      ...[0, 1, 2].map((i): Fx => ({ at: 1.75 + 0.1 * i, kind: 'line', actor: 'sun', dx: -6, dy: 2 + 3 * i, to: { x: TINY_AT.x + 5, y: 50 + 2 * i }, color: '#FF9A1F', width: 1.8, dur: 0.6 })),
+      sunRay(1.75, 0.6, (where) => { const p = where('sun'); return { x: p.x - 6, y: p.y + 6 } }, { x: TINY_AT.x + 3, y: 52 }, 13),
       { at: 1.9, kind: 'sweat', x: TINY_AT.x + 4, y: TINY_HEAD, dur: 0.7 },
       { at: 2.7, kind: 'puff', x: 40, y: 50, dur: 0.4 },
       // 身上的水變成熱氣冒走
       { at: 3.0, kind: 'burst', actor: 'bunny', emoji: '💨', n: 8, dy: 10, dur: 0.9 },
       { at: 3.3, kind: 'burst', actor: 'bunny', emoji: '✨', n: 6, dy: 6, dur: 0.7 },
-      ...[0, 1, 2].map((i): Fx => ({ at: 4.0 + 0.1 * i, kind: 'line', actor: 'sun', dx: -6, dy: 2 + 3 * i, to: { x: BX + 2, y: 58 + 3 * i }, color: '#FF9A1F', width: 1.8, dur: 0.6 })),
+      sunRay(4.0, 0.8, (where) => { const p = where('sun'); return { x: p.x - 6, y: p.y + 6 } }, { x: BX + 1, y: 63 }, 22),
       { at: 5.65, kind: 'sweat', x: SUN_AT.x + 4, y: SUN_AT.y - 11, dur: 0.8 },
     ],
     // 放晴：一選「日」，畫面白光一閃（-0.5 是上限），收掉時天空已經換成晴天的鮮藍、草地的鮮綠（SUNNY），之後不再蓋任何一層

@@ -139,10 +139,11 @@ const DDX = 124
 const DDY = gy(DDS)
 /** 爸爸圖上的 (u, v) 換成舞台座標 */
 const Q = (u: number, v: number): Vec => ({ x: r1(DDX + (u - 0.5) * DDS), y: r1(DDY + (v - 0.5) * DDS) })
-/** 只露出角：圖的上面 0.32（耳朵以上） */
-const DAD_CUT = 0.32
+/** 只露出角：圖的上面 0.298（再多就會切到散開的角尖，空中飄著碎片） */
+const DAD_CUT = 0.298
 const dad = (more: Partial<Actor> = {}): Actor => ({ id: 'dad', emoji: 'prop:deer-dad', x: DDX, y: DDY, size: DDS, half: 'top', cut: DAD_CUT, ...more })
-const BUS = 54
+// 要大到蓋住爸爸角的切口，不然角會飄在樹叢上面
+const BUS = 64
 const bush = (more: Partial<Actor> = {}): Actor => ({ id: 'bush', emoji: 'prop:bush', x: DDX, y: gy(BUS), size: BUS, ...more })
 const DAD_NOSE = Q(0.33, 0.445)
 /** 爸爸的角：猴子、燕子窩、蘋果的位置 */

@@ -201,3 +201,23 @@ export function tongue(at: number, dur: number, from: Vec | ((where: (id: string
     ]
   } }
 }
+
+/** 太陽曬下來的一道光：從太陽往下越照越寬，半透明、會一閃一閃（不要用橘色粗線，看起來像一根鉛筆） */
+export function sunRay(at: number, dur: number, from: Vec | ((where: (id: string) => Vec) => Vec), to: Vec, width: number, c: { color?: string; hi?: string } = {}): Fx {
+  return { at, dur, kind: 'shape', draw: (t, where) => {
+    const a = typeof from === 'function' ? from(where) : from, u = t - at
+    const go = Math.min(1, u / 0.16), o = Math.min(1, (at + dur - t) / 0.18) * (0.88 + 0.12 * Math.sin(u * 26))
+    const L = Math.hypot(to.x - a.x, to.y - a.y) || 1, nx = -(to.y - a.y) / L, ny = (to.x - a.x) / L
+    const b = { x: a.x + (to.x - a.x) * go, y: a.y + (to.y - a.y) * go }
+    const cone = (k: number) => {
+      const w0 = width * 0.28 * k, w1 = width * 0.5 * k * (0.4 + 0.6 * go)
+      const p = (v: Vec, w: number) => `${(v.x + nx * w).toFixed(2)},${(v.y + ny * w).toFixed(2)}`
+      return `M${p(a, w0)} L${p(b, w1)} Q${(b.x + (b.x - a.x) / L * w1).toFixed(2)},${(b.y + (b.y - a.y) / L * w1).toFixed(2)} ${p(b, -w1)} L${p(a, -w0)} Z`
+    }
+    return [
+      { d: cone(1), fill: c.color ?? '#FFC52E', o: o * 0.45 },
+      { d: cone(0.68), fill: c.color ?? '#FFC52E', o: o * 0.55 },
+      { d: cone(0.34), fill: c.hi ?? '#FFF6C2', o: o * 0.85 },
+    ]
+  } }
+}
