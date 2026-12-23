@@ -56,7 +56,10 @@ export function FilmFrame({theme,word,t}:{theme:Theme;word:string;t:number}){
   const id=useId()
   const b=(start=0,d=.7)=>word?clamp((t-start)/d):0
   const p=b(.15,.94), q=b(1.06,.86), u=b(1.91,.88), jump=sin(PI*q)
-  const hero=(x:number,y:number,a=0,s=.86,energy=jump)=> <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}><Actor name={theme.hero} t={t} energy={energy}/></g>
+  // 臉跟著那句話：屁股卡住擠眼、飛上天張嘴、變黑炭難過、發現褲子沒跟上嚇一跳、蛋捲跑掉也嚇一跳
+  const mood=word==='火車'?(q>.4?'ouch':undefined):word==='火山'?(u>.3?'sad':p>.1?'gasp':undefined):word==='火箭'?(q>.3?'gasp':'smile')
+    :word==='蛋捲'?(q>.05?'gasp':undefined):word==='蛋餅'?(q>.05&&u<.6?'ouch':undefined):undefined
+  const hero=(x:number,y:number,a=0,s=.86,energy=jump)=> <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}><Actor name={theme.hero} t={t} energy={energy} mood={mood}/></g>
   const {sky,snow}=theme
   const content=()=>{
     switch(word){
@@ -91,7 +94,7 @@ export function FilmFrame({theme,word,t}:{theme:Theme;word:string;t:number}){
       </>
       case '蛋糕':return <>
         {hero(391,244+18*jump)}
-        <g transform={`translate(391 ${-119+273*p-53*jump})`}>
+        <g transform={`translate(391 ${-119+293*p-53*jump})`}>
           <rect x="-125" y="-68" width="250" height="82" rx="24" fill="#ffae57" stroke={ink} strokeWidth="6"/>
           <path d="M-126 -54Q-126 -80 -94 -80H99Q132 -75 125 -44Q96 -5 65 -40Q34 -1 0 -39Q-29 -7 -59 -37Q-109 -11 -126 -54" fill="#fff7eb" stroke={ink} strokeWidth="5"/>
           {[-1,0,1].map(i=><Prop key={i} x={i*75} y={-87} size={46}>🍓</Prop>)}

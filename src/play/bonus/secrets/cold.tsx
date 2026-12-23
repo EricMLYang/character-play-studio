@@ -8,7 +8,7 @@ const cold: Secret = {
   sounds: [hic, plop, achoo],
   Scene: ({ t, u, bump, act, end, x, y, ease, arc }) => <>
     <At x={x} y={y} s={1.18} r={-11 * arc(1.84, .4)}>
-      <Pig t={t} hits={2} tapAge={u < 2 ? 1 - act * .58 : 2} char="" acting={{ gasp: act > .2, stride: 0, look: -3, lift: end + bump }} />
+      <Pig t={t} hits={2} tapAge={u < 2 ? 1 - act * .58 : 2} char="" acting={{ gasp: act > .2, stride: 0, look: -3, lift: end + bump, mood: end > .6 ? 'grin' : undefined }} />
     </At>
     {/* 玉米飛進鼻子 */}
     <Icon x={207 + 196 * ease(.36, .5)} y={224 - 72 * arc(.36, .5)} s={80 * (1 - ease(.76, .2))}>🌽</Icon>

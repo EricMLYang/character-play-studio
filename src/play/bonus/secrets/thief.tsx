@@ -11,7 +11,7 @@ const thief: Secret = {
   move: ({ t, act, end }) => ({ dx: act * (1 - end) * 159 * sin(t * 3) }),
   Scene: ({ t, bump, act, end, dance, x, y }) => <>
     <At x={x} y={y - 16 * act * dance} r={-11 * act * sin(t * 7)}>
-      <Pig char="" t={t} hits={0} tapAge={9} acting={{ lift: bump + end, gasp: act > .1, look: -6, stride: act * sin(t * 16) }} />
+      <Pig char="" t={t} hits={0} tapAge={9} acting={{ lift: bump + end, gasp: act > .1, look: -6, stride: act * sin(t * 16), mood: end > .3 ? 'gasp' : undefined }} />
       {/* 偵探帽：第三幕飛起來 */}
       <At x={0} y={-86 - 78 * end} r={end * 23}><path d="M-86 0Q-72 -85 0 -76Q84 -75 85 0Z" fill="#c58d59" stroke={ink} strokeWidth="6" />
         <rect x="-104" y="-12" width="208" height="24" rx="12" fill="#f9ce78" stroke={ink} strokeWidth="6" /></At>
