@@ -1,5 +1,6 @@
 import {useId,type ReactNode} from 'react'
 import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot,type Reel} from './ReelKit'
+import {dots,smooth as line,taper} from '../../anim/shape'
 import {toot} from '../../lib/sfx'
 
 // 《三個頭，一個肚子》整本用程式畫的關節動畫。
@@ -81,12 +82,14 @@ export function Drop({x,y,s=1}:{x:number;y:number;s?:number}){
 export function Jet({from,to,h,k,w=14,color='#8fdcff',edge='#2f8fd0',tail=0}:{from:P;to:P;h:number;k:number;w?:number;color?:string;edge?:string;tail?:number}){
   const a=clamp(tail), b=clamp(k)
   if(b<=a)return null
-  const pts=seq(15).map(i=>toss(a+(b-a)*i/14,from,to,h))
-  const d='M'+pts.map(p=>`${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')
+  const pts=seq(15).map(i=>{const [x,y]=toss(a+(b-a)*i/14,from,to,h);return {x,y}})
+  // 出口細、越往前越寬，兩頭圓；亮紋左右錯開（排成一直線會像馬路的虛線）
+  const w0=w*.7,w1=w*1.35
+  const body=(rim:number)=>`${taper(pts,w0+rim,w1+rim)}${dots([{...pts[0],r:(w0+rim)/2},{...pts[14],r:(w1+rim)/2}])}`
   return <g strokeLinecap="round" strokeLinejoin="round" fill="none">
-    <path d={d} stroke={edge} strokeWidth={w+7}/>
-    <path d={d} stroke={color} strokeWidth={w}/>
-    <path d={d} stroke="#fff" strokeWidth={w*.25} opacity=".8" strokeDasharray="12 20"/>
+    <path d={body(7)} fill={edge}/>
+    <path d={body(0)} fill={color}/>
+    {[1,5,9].map((n,i)=><path key={n} d={line(pts.slice(n,n+4).map(p=>({x:p.x,y:p.y+(i%2?.2:-.2)*w})))} stroke="#fff" strokeWidth={Math.max(2,w*.17)} opacity=".85"/>)}
   </g>
 }
 // 問號（「咦？」）
