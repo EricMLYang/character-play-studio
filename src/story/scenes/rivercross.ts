@@ -507,6 +507,8 @@ const scenes: Scenes = {
     b.m({ at: 0.45, actor: 'cat', do: 'tilt', amount: -10, dur: 0.4 }, { at: 0.45, actor: 'fish', do: 'tilt', amount: -6, dur: 0.4 })
     // 俯衝下來抓住魚
     const GRIP = { x: r1(H.x + 2), y: r1(H.y - 0.4 * WS) }
+    // 往右衝下來抓魚：先翻面，抓住了再轉回來
+    b.m({ at: 0.86, actor: 'sw', do: 'flip' }, { at: 1.2, actor: 'sw', do: 'flip' })
     b.m({ at: 0.9, actor: 'sw', do: 'moveTo', to: GRIP, dur: 0.3, ease: 'in' }, { at: 1.2, actor: 'sw', do: 'swap', emoji: 'prop:swallow-carry' })
     b.s(0.9, 'whoosh')
     b.m(cs(1.2, 'surprised'))
@@ -534,7 +536,7 @@ const scenes: Scenes = {
     b.f({ at: 2.85, kind: 'sweat', actor: 'sw', dur: 0.55 })
     b.m({ at: 2.9, actor: 'sw', do: 'shake', amount: 1, dur: 0.4 })
     const DROP = 3.4
-    b.m({ at: DROP, actor: 'sw', do: 'swap', emoji: 'prop:swallow' }, { at: DROP, actor: 'sw', do: 'moveTo', to: { x: 180, y: -15 }, dur: 0.9, ease: 'in' })
+    b.m({ at: DROP, actor: 'sw', do: 'flip' }, { at: DROP, actor: 'sw', do: 'swap', emoji: 'prop:swallow' }, { at: DROP, actor: 'sw', do: 'moveTo', to: { x: 180, y: -15 }, dur: 0.9, ease: 'in' })
     // 先張開手 → 魚才掉進河 → 他才摔回右岸
     b.m(cs(DROP, 'flail'))
     b.m(fs(r2(DROP + 0.1), 'fish-jump'), { at: r2(DROP + 0.1), actor: 'fish', do: 'moveTo', to: { x: 70, y: 96 }, dur: 0.55, ease: 'in' })
@@ -570,7 +572,8 @@ const scenes: Scenes = {
     const turn = (at: number): Move[] => [{ at, actor: 'cat', do: 'flip' }, { at, actor: 'fish', do: 'flip' }]
     b.c(frame(0, 0.4, RC))
     // 豹從左岸衝進來急煞（整隻在畫面裡）
-    b.m({ at: 0.05, actor: 'leo', do: 'enter', from: { x: -20, y: LB }, dur: 0.01 },
+    // 豹的圖都朝左：從左岸往右衝要先翻面
+    b.m({ at: 0.04, actor: 'leo', do: 'flip' }, { at: 0.05, actor: 'leo', do: 'enter', from: { x: -20, y: LB }, dur: 0.01 },
       { at: 0.05, actor: 'leo', do: 'moveTo', to: { x: 34, y: LB }, dur: 0.4, ease: 'out' })
     b.m(ls(0.45, 'leopard-brake'))
     b.f({ at: 0.45, kind: 'burst', x: 26, y: r1(FL - 4), emoji: 'prop:dust-dash', n: 1, scale: 1.4, dur: 0.4 })
@@ -618,7 +621,7 @@ const scenes: Scenes = {
     const WET = r2(DASH + 0.9)
     b.m(ls(WET, 'leopard-wet'), { at: WET, actor: 'leo', do: 'moveTo', to: { x: 74, y: r1(LB + 10) }, dur: 0.3, ease: 'out' })
     for (let at = r2(WET + 0.3); at < WET + 0.8; at = r2(at + 0.12)) b.m({ at, actor: 'leo', do: 'shake', amount: 0.8, dur: 0.11 })
-    b.m({ at: r2(WET + 0.8), actor: 'leo', do: 'flip' }, { at: r2(WET + 0.8), actor: 'leo', do: 'moveTo', to: { x: 36, y: LB }, dur: 0.35, arc: 6 },
+    b.m({ at: r2(WET + 0.8), actor: 'leo', do: 'moveTo', to: { x: 36, y: LB }, dur: 0.35, arc: 6 },
       { at: r2(WET + 1.15), actor: 'leo', do: 'moveTo', to: { x: -25, y: LB }, dur: 0.5, ease: 'in' })
     b.s(r2(WET + 0.8), 'splash')
     b.m({ at: r2(WET + 0.9), actor: 'cat', do: 'tilt', amount: 8, dur: 0.35 }, { at: r2(WET + 1.4), actor: 'cat', do: 'tilt', amount: -8, dur: 0.35 })

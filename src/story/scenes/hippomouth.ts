@@ -830,6 +830,8 @@ const scenes: Scenes = {
       ['frog', 'frog-freeze', 33, slope(33), 0.8],
       ['bird', 'swallow', 16, left(16), 1.0],
     ] as const
+    // 燕子本來朝右：往左飛去雪山先翻面（等一下溜下來再翻一次，剛好朝右）
+    b.m(mv(0.5, 'bird', 'flip'))
     for (const [id, pose, x, y, at] of tops) {
       b.m(to(r2(at - 0.45), id, 0.45, onto(id, pose, x, y), { ease: 'in' }))
       b.ps(at, id, pose)
