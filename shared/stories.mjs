@@ -1678,7 +1678,7 @@ export const STORIES = [
       { id: 'land', ask: '星星飛到＿上了！', options: [
         { char: '頭', emoji: 'hero:flydragon/dizzy', text: '是頭！飛龍看不到頭上的星星！', ok: true },
         { char: '糖', emoji: '🍭', text: '是糖！飛龍吃了星星，肚子一閃一閃！', ok: true },
-        { char: '蛋', emoji: 'prop:egg-crack', text: '是蛋！蛋裡有好多小星星！', ok: true },
+        { char: '蛋', emoji: 'prop:egg', text: '是蛋！蛋裡有好多小星星！', ok: true },
       ] },
     ],
   },

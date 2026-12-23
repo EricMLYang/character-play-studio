@@ -15,7 +15,7 @@ import CUSTOM_HEROES from './custom-heroes.json' with { type: 'json' }
 const BUILT_IN: Record<string, string[]> = {
   boomfrog: ['angry', 'back', 'blow', 'bow', 'cold', 'croak', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'know', 'kick', 'laugh', 'lift', 'listen', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'ready', 'scared', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sniff', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
   ironturtle: ['angry', 'back', 'balance', 'blow', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'know', 'kick', 'laugh', 'lift', 'listen', 'lookup', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'ready', 'scared', 'shell', 'show', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
-  alien: ['beam', 'dizzy', 'happy', 'idle', 'saucer', 'surprised'],
+  alien: ['beam', 'dizzy', 'empty', 'happy', 'idle', 'saucer', 'surprised'],
   astronaut: ['dizzy', 'float', 'happy', 'idle', 'salute', 'surprised'],
   // 大腳怪（2026-11-30，主角館的通用詞）：A、B 表跟大家同一套，C 表九格全是他的招牌（tiptoe 踮大腳偷溜、hide 蹲著遮眼「你看不到我」、sole 抬腳看腳底、
   // ouch 抱腳單腳跳喊痛、stomp 用力一跺（同共用的 stomp）、wiggle 坐著翹腳動腳趾、tickle 腳底被搔癢笑翻、blush 害羞拿圍巾遮臉、show 秀出大腳亮相）；

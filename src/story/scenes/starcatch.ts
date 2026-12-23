@@ -196,6 +196,8 @@ const STAR_W2: Vec = { x: 107, y: 26 }
 const SPOT = 68
 
 // —— 第二題的道具
+/** 星星飛進去以後蛋變成金色；裂開的兩半要同一個顏色 */
+const EGG_GLOW = 'brightness(1.35) saturate(1.3)'
 /** 大蛋（props egg，內容在 v 0.041～0.961）；裂開時切成上下兩半（切口播放器會畫成鋸齒），裂縫在 v 0.42 */
 const EGG_S = 40
 const EGG_CUT = 0.42
@@ -219,8 +221,8 @@ const CAST = (o: Over = {}): Actor[] => {
     { id: 'rock', emoji: 'prop:rock', x: ROCK.x, y: ROCK.y, size: BIG, pivot: 'center' },
     { id: 'candy', emoji: '🍭', x: SPOT, y: r1(77 - 0.42 * CANDY_S), size: CANDY_S, flip: true, hidden: true },
     { id: 'egg', emoji: 'prop:egg', x: EGG_X, y: r1(77 - 0.42 * EGG_S), size: EGG_S, hidden: true },
-    { id: 'eggbot', emoji: 'prop:egg', x: EGG_X, y: r1(77 - 0.42 * EGG_S), size: EGG_S, hidden: true, half: 'bottom', cut: EGG_CUT },
-    { id: 'eggtop', emoji: 'prop:egg', x: EGG_X, y: r1(77 - 0.42 * EGG_S), size: EGG_S, hidden: true, half: 'top', cut: EGG_CUT, pivot: 'center' },
+    { id: 'eggbot', emoji: 'prop:egg', x: EGG_X, y: r1(77 - 0.42 * EGG_S), size: EGG_S, hidden: true, tint: EGG_GLOW, half: 'bottom', cut: EGG_CUT },
+    { id: 'eggtop', emoji: 'prop:egg', x: EGG_X, y: r1(77 - 0.42 * EGG_S), size: EGG_S, hidden: true, tint: EGG_GLOW, half: 'top', cut: EGG_CUT, pivot: 'center' },
     { id: 'yang', emoji: Y('idle'), x: 104, y: GY, size: YS },
     { id: 'fd', emoji: F('fly'), x: 134, y: 24, size: S, hidden: true },
     /** 咬下去那一刻的棒棒糖：畫在飛龍前面（塞在嘴裡看得到） */
@@ -894,7 +896,7 @@ const scenes: Scenes = {
     const IN = 1.15
     b.m(to(IN, 'star', 0.3, { x: TOP.x, y: starY(TOP.y + 8, 0.3) }, { ease: 'in' }), mv(IN, 'star', 'scaleTo', { amount: 0.3, dur: 0.3, ease: 'in' }), mv(r2(IN + 0.3), 'star', 'vanish', { dur: 0.01 }))
     b.s(IN, 'gulp')
-    b.m(mv(r2(IN + 0.3), 'egg', 'tint', { filter: 'brightness(1.35) saturate(1.3)' }), mv(r2(IN + 0.3), 'egg', 'hop', { amount: 2, dur: 0.2 }))
+    b.m(mv(r2(IN + 0.3), 'egg', 'tint', { filter: EGG_GLOW }), mv(r2(IN + 0.3), 'egg', 'hop', { amount: 2, dur: 0.2 }))
     b.f({ at: r2(IN + 0.3), kind: 'burst', actor: 'egg', emoji: '✨', n: 5, dur: 0.5, scale: 0.7 })
     b.m(rideAs(1.5, 'hug'))
     for (const [i, t] of [1.6, 1.78, 1.94, 2.08].entries()) {
