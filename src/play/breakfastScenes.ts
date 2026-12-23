@@ -18,7 +18,8 @@ const pose = (at: number, actor: string, emoji: string): Move => ({ at, actor, d
 const go = (at: number, actor: string, x: number, y: number, dur: number, arc = 0): Move =>
   ({ at, actor, do: 'moveTo', to: { x, y }, dur, arc })
 const page = (actors: Actor[], moves: Move[], cues: Cue[], duration: number) =>
-  scene({ actors, moves: [hatUp, ...moves], cues, duration, bg: { top: '#ffd5a7', bottom: '#fff4cc', floor: '#c8956e', scenery: 'room' } })
+  // 四個角色從左站到右，固定全景；自動取景會追著冰塊跑，把人馬和火車切掉
+  scene({ actors, moves: [hatUp, ...moves], cues, duration, camera: [{ at: 0, do: 'zoom', dur: .01, amount: 1.1, to: { x: 45, y: 88 } }], bg: { top: '#ffd5a7', bottom: '#fff4cc', floor: '#c8956e', scenery: 'room' } })
 
 export const BREAKFAST_SCENES = {
   order: page(shop, [
