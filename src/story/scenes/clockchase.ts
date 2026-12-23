@@ -1,6 +1,7 @@
 import { scene } from '../scene'
 import { pressStack } from '../../anim/helpers'
 import type { Actor, Clip, Fx, Move, Vec } from '../../anim/clip'
+import { arcWave } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 小偷的肚子會叫：小鼠（hero:mouse）從桌上偷走大鐘，抱在肚子前躲進草叢；人馬機器人（hero:flyking）跳上火車衝鋒（hero:trainmachine，紅色的火車機器人）去追。
@@ -83,10 +84,8 @@ const rideTo = (at: number, x: number, dur: number, ease: Move['ease'] = 'inOut'
 /** 鐘在響：兩邊一圈一圈的「(」「)」；k 越大圈越多 */
 const RING = '#FFD23A'
 function ringing(at: number, k = 2, dur = 0.45, width = 2.2): Fx[] {
-  return [6, 10, 14].slice(0, k).flatMap((r, i) => [-1, 1].flatMap((side) => [false, true].map((low): Fx => ({
-    at: +(at + i * 0.06).toFixed(2), dur, kind: 'swoosh', actor: 'clock', dy: 5, to: { x: side * 999, y: 40 }, n: r, sweep: -25, low,
-    width: width * (1 - 0.25 * i), color: RING,
-  }))))
+  return [6, 10, 14].slice(0, k).flatMap((r, i) => ([-1, 1] as const).map((side) =>
+    arcWave(+(at + i * 0.06).toFixed(2), dur, (w) => w('clock'), side, r, width * (1 - 0.25 * i), RING)))
 }
 /** 鐘響時自己抖、跳 */
 const rattle = (at: number, dur: number, amount = 1): Move[] => [

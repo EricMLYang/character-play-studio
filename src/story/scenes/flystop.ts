@@ -1,5 +1,6 @@
 import { scene } from '../scene'
 import type { Actor, Clip, Move, Vec } from '../../anim/clip'
+import { tongue } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 飛龍飛太快：飛龍（hero:flydragon）的第一本故事。藍天、綠草地的小山丘，左邊一棵大樹（整本都在同一個地方，大樹是天上有多高的參照）。
@@ -423,7 +424,7 @@ const scenes: Scenes = {
     // 舌頭咻地黏住他的腳
     const LICK = 1.1
     b.m(mv(LICK, 'frog', 'scaleTo', { amount: r2(1 / 1.18), dur: 0.1 }), mv(LICK, 'frog', 'squash', { amount: -0.15, dur: 0.2 }))
-    b.f({ at: LICK, kind: 'line', actor: 'frog', dx: 3, dy: -3, to: FOOT1, color: TONGUE, width: 1.6, dur: 0.5 })
+    b.f(tongue(LICK, 0.5, (w) => { const p = w('frog'); return { x: p.x + 3, y: p.y - 3 } }, FOOT1, 1.7, TONGUE))
     b.s(LICK, 'slide')
     b.f({ at: 1.22, kind: 'burst', x: FOOT1.x, y: FOOT1.y, emoji: '✨', n: 4, dur: 0.35, scale: 0.6 })
     b.f({ at: 1.25, kind: 'pop', actor: 'fd', emoji: '❗', dur: 0.35 })
@@ -448,8 +449,9 @@ const scenes: Scenes = {
       b.m(dm(l.at, l.dur, l.fd.x, l.fd.y, { ease: 'linear' }), mv(l.at, 'frog', 'moveTo', { to: l.frog, dur: l.dur, ease: 'linear' }))
       b.m(mv(l.at, 'frog', 'tilt', { amount: i % 2 ? -18 : 18, dur: l.dur }))
     }
-    b.f({ at: r2(YANK - 0.02), kind: 'line', actor: 'fd', ...footR, target: 'frog', color: TONGUE, width: 1.6, dur: 0.5 })
-    b.f({ at: 1.92, kind: 'line', actor: 'fd', ...footL, target: 'frog', color: TONGUE, width: 1.6, dur: 1.03 })
+    const mouth = (w: (id: string) => Vec) => { const p = w('frog'); return { x: p.x, y: p.y - 1 } }
+    b.f(tongue(r2(YANK - 0.02), 0.5, mouth, (w) => { const p = w('fd'); return { x: p.x + footR.dx, y: p.y + footR.dy } }, 1.7, TONGUE))
+    b.f(tongue(1.92, 1.03, mouth, (w) => { const p = w('fd'); return { x: p.x + footL.dx, y: p.y + footL.dy } }, 1.7, TONGUE))
     b.s(2.3, 'whoosh')
     // 舌頭一鬆：青蛙啪地扁在地上
     const LET = 2.95

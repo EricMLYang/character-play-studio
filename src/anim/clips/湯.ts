@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { steam } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 湯（v2）：一大鍋熱湯擺在中間，上面幾道白白彎彎的熱氣一直往上飄。狗狗警長肚子好餓，湊過去鼓起臉「呼——」對著湯吹一口要喝——
@@ -33,28 +34,11 @@ const AWAY_K = 0.86
 const FRAME = { x: 25, y: 21 }
 const FRAME_K = 0.44
 
-const STEAM = '#FFFFFF'
 /** 臉漲紅（回馬槍：像燒開的水壺） */
 const RED = 'sepia(1) saturate(4) hue-rotate(-48deg)'
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[] }
 
-/**
- * 一道彎彎的熱氣（白色、粗、S 形）：兩段弧上下接起來，跟著 actor 走；每一輪 1 秒，慢慢擺一下再淡掉，兩輪錯開半拍，所以一直看得到。
- * (dx, dy) 是熱氣最下面那一點（相對 actor 頭頂），r 是彎的大小（整道高 1.64 × r），width 是粗細。（照「粥」的寫法）
- */
-function wisp(actor: string, from: number, to: number, dx: number, dy: number, r: number, width: number): Fx[] {
-  const out: Fx[] = []
-  for (const ph of [0, 1]) {
-    for (let t = from + ph * 0.5; t < to - 0.05; t += 1) {
-      const dur = Math.min(1, to - t)
-      const lift = ph * 0.22 * r
-      out.push({ at: t, dur, kind: 'swoosh', actor, dx: dx - r, dy: dy - lift, to: { x: 999, y: 0 }, n: r, sweep: 0, color: STEAM, width })
-      out.push({ at: t, dur, kind: 'swoosh', actor, dx: dx + 0.574 * r, dy: dy - 0.82 * r - lift, to: { x: -999, y: 0 }, n: r, sweep: 0, color: STEAM, width })
-    }
-  }
-  return out
-}
 /**
  * 鍋子上的熱氣：level 0～3，越燙越多、越高、越粗（0：兩道；1：三道；2：四道更高；3：語詞那一刻，四道最高）。
  * 熱氣從湯面往上冒（相對鍋子的頭頂）。
@@ -64,7 +48,7 @@ function potSteam(from: number, to: number, level: number): Fx[] {
   const r = [5.5, 7, 8.5, 9.5][level]
   const w = [2.6, 3, 3.4, 3.8][level]
   const xs = level === 0 ? [-6, 6] : level === 1 ? [-10, 0, 10] : [-13, -4.5, 4.5, 13]
-  return xs.flatMap((dx, i) => wisp('pot', from + i * 0.17, to, dx, STEAM_DY - (i % 2 ? 2 : 0), r, w))
+  return xs.flatMap((dx, i) => steam('pot', from + i * 0.17, to, dx, STEAM_DY - (i % 2 ? 2 : 0), r, w))
 }
 
 /** 警長移動（腳站在地上，dy 是離地多高） */
@@ -290,7 +274,7 @@ const clip: Clip = {
     // 熱氣從他頭上噴出來：兩邊一團一團往上噴＋頭上三道最高的熱氣
     { at: T4, dur: SHOCK + 0.1, kind: 'blow', actor: 'sheriff', emoji: 'prop:smoke', dy: 2, to: { x: SX - 26, y: 20 }, n: 5, scale: 1.5 },
     { at: T4, dur: SHOCK + 0.1, kind: 'blow', actor: 'sheriff', emoji: 'prop:smoke', dy: 2, to: { x: SX + 22, y: 20 }, n: 5, scale: 1.5 },
-    ...[-8, 0, 8].flatMap((dx, i) => wisp('sheriff', T4 + i * 0.08, L4 + 0.1, dx, 1, 7, 3)),
+    ...[-8, 0, 8].flatMap((dx, i) => steam('sheriff', T4 + i * 0.08, L4 + 0.1, dx, 1, 7, 3)),
     { at: L4 + RISE, dur: 0.6, kind: 'sweat', actor: 'sheriff', scale: 1.8 },
     { at: ANSWER, kind: 'burst', x: 62, y: 38, emoji: '🌟', n: 10, dur: 0.3 },
   ],

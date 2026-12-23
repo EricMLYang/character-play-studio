@@ -1,5 +1,6 @@
 import { scene } from '../scene'
 import type { Actor, Clip, Fx, Move, Vec } from '../../anim/clip'
+import { arcWave } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 人馬機器人大戰怪獸：森林裡一扇門，怪獸（年獸那一套 prop:nian）從右邊走來、一屁股坐在門口；小龍（hero:dino）從門後面擠出來，坐在旁邊。
@@ -71,10 +72,7 @@ const guards = (d = dino(), b = beast()) => [d, b, door]
 
 /** 吼的聲波：以嘴巴為中心、一圈一圈往左的「(」弧 */
 function rings(at: number, c: Vec, radii: number[], width: number, dur: number): Fx[] {
-  return radii.flatMap((r, i) => [false, true].map((low): Fx => ({
-    at: at + i * 0.06, dur, kind: 'swoosh', x: c.x, y: c.y, to: { x: c.x - 200, y: c.y }, n: r, sweep: -25, low,
-    width: width * (1 - 0.3 * (i / Math.max(1, radii.length - 1))), color: RING,
-  })))
+  return radii.map((r, i) => arcWave(at + i * 0.06, dur, c, -1, r, width * (1 - 0.3 * (i / Math.max(1, radii.length - 1))), RING))
 }
 
 /** 怪獸是道具圖，引擎不會幫他做等待的小動作：給幾個時間點，輪流歪頭、喘口氣 */

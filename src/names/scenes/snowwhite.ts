@@ -1,5 +1,6 @@
 // 演的是本尊：格林童話的白雪公主——咬了一口紅蘋果就倒下沉睡；搞笑版，不演壞皇后、毒、棺材、王子，她只是太貪吃、睡太熟。造型照 prop:snowwhite 那一套（原創：黑髮麻花辮、雪花髮夾、淺藍冬裝白毛邊），不照任何動畫電影的版本。
 import type { Camera, Cue, Fx, Move, Vec } from '../../anim/clip'
+import { arcWave } from '../../anim/shape'
 import { scene } from '../../story/scene'
 
 // 主軸笑點（一句話）：貪吃的白雪公主咬一口蘋果就睡著，動物們輪流來叫她，一隻比一隻大聲，她怎麼都叫不醒。
@@ -35,15 +36,7 @@ const APPLE_TINT = 'saturate(1.2) drop-shadow(0 0 1px #FFF6C8) drop-shadow(0 0 3
 
 /** 聲波：以嘴巴為中心、一圈一圈往右的「)」弧，一圈比一圈晚一點出來 */
 function rings(at: number, c: Vec, radii: number[], width: number, dur: number): Fx[] {
-  const fx: Fx[] = []
-  radii.forEach((r, i) => {
-    const t = at + i * 0.06
-    const w = width * (1 - 0.3 * (i / Math.max(1, radii.length - 1)))
-    for (const low of [false, true]) {
-      fx.push({ at: t, dur, kind: 'swoosh', x: c.x, y: c.y, to: { x: c.x + 200, y: c.y }, n: r, sweep: -25, low, width: w, color: RING })
-    }
-  })
-  return fx
+  return radii.map((r, i) => arcWave(at + i * 0.06, dur, c, 1, r, width * (1 - 0.3 * (i / Math.max(1, radii.length - 1))), RING))
 }
 
 /**

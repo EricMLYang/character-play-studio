@@ -1,6 +1,7 @@
 import { scene } from '../scene'
 import { castScale } from '../../anim/clip'
 import type { Actor, Clip, Ease, Move, Vec } from '../../anim/clip'
+import { cord } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 誰來拉車？：爸爸（hero:eric）開著天藍色的敞篷小車，載楊捷睿（hero:yang）去玩。鄉下的土路，晴天。
@@ -177,9 +178,10 @@ const seated = (g: G, dp: string, yp: string): Actor[] => [dad(dp, place(g, 'dad
 const standing = (dp: string, yp: string): Actor[] => [dad(dp, DAD_G, { flip: false }), yang(yp, YANG_G, { flip: false })]
 
 /** 繩子：從車頭的繩結拉到 who */
-const ROPE = '#8A5A2B'
+// 綁在身上哪裡：牛綁屁股、蟲綁尾巴（牠趴得很低）
+const TIE: Record<string, [number, number]> = { cow: [7, 0], bug: [4, 4.2] }
 const rope = (b: Bag, at: number, dur: number, who: string) => {
-  b.f({ at, kind: 'line', actor: 'knot', target: who, color: ROPE, width: 1.1, dur })
+  b.f(cord(at, dur, (w) => w('knot'), (w) => { const p = w(who), o = TIE[who] ?? [2, 1.5]; return { x: p.x + o[0], y: p.y + o[1] } }, (t) => 1.1 + 0.7 * Math.sin(t * 16)))
 }
 
 /** W1 等著的樣子：兩個人彎腰喘氣（各喘一下） */

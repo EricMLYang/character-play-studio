@@ -1,3 +1,4 @@
+import { headY } from './clip'
 import type { Fx, Shape, Vec } from './clip'
 
 // 色塊特效（fx 的 kind: 'shape'）用的小工具：把一串點接成平滑的路徑
@@ -43,6 +44,17 @@ export function rope(at: number, dur: number, pts: Vec[] | ((t: number, where: (
       ...(o.shine ? [{ d: smooth(p.map((q) => ({ x: q.x, y: q.y - width * 0.2 }))), stroke: o.shine, sw: width * 0.22, o: op * 0.8 }] : []),
     ]
   } }
+}
+
+/**
+ * 一條繩子，兩頭綁在兩個東西上（跟著它們動），中間垂 sag；拉緊就把 sag 調小。
+ * 比 kind: 'line' 像繩子：line 是一根直直的棍子，兩頭常常沒接到。
+ */
+export function cord(at: number, dur: number, from: (where: (id: string) => Vec, t: number) => Vec, to: (where: (id: string) => Vec, t: number) => Vec, sag: number | ((t: number) => number), width = 1.1, c: { color?: string; edge?: string; shine?: string } = {}): Fx {
+  return rope(at, dur, (t, where) => {
+    const a = from(where, t), b = to(where, t), s = typeof sag === 'function' ? sag(t) : sag
+    return [0, 0.25, 0.5, 0.75, 1].map((p) => ({ x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p + s * 4 * p * (1 - p) }))
+  }, c.color ?? '#C68A4E', width, { edge: c.edge ?? '#6B4020', edgeW: 0.7, shine: c.shine ?? '#F0C48A' })
 }
 
 /**
@@ -98,6 +110,19 @@ export function taper(pts: Vec[], w0: number, w1: number): string {
   const end = pts[N], back = pts[Math.max(0, N - 1)], l = Math.hypot(end.x - back.x, end.y - back.y) || 1
   const tip = { x: end.x + ((end.x - back.x) / l) * w1 * 0.7, y: end.y + ((end.y - back.y) / l) * w1 * 0.7 }
   return `${smooth([...side(1), tip, ...side(-1).reverse()])}Z`
+}
+
+/**
+ * 揮過去的一道弧。white（白色的風切）是兩頭尖、靠前面最寬的月牙；有顏色的（尾巴、手臂）是尾細頭粗、頭收圓。
+ */
+export function swipe(pts: Vec[], width: number, white: boolean): string {
+  const N = pts.length - 1
+  const side = (k: 1 | -1) => pts.map((p, i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(N, i + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1
+    const q = i / N, w = (white ? Math.sin(Math.PI * q ** 1.8) : (0.25 + 0.75 * q) * Math.min(1, ((1 - q) * N + 0.35) / 1.4)) * (width / 2) * k
+    return { x: p.x - ((b.y - a.y) / l) * w, y: p.y + ((b.x - a.x) / l) * w }
+  })
+  return `${smooth([...side(1), ...side(-1).reverse().slice(1)])}Z`
 }
 
 /**
@@ -220,4 +245,42 @@ export function sunRay(at: number, dur: number, from: Vec | ((where: (id: string
       { d: cone(0.34), fill: c.hi ?? '#FFF6C2', o: o * 0.85 },
     ]
   } }
+}
+
+/**
+ * 一圈聲波：以 c 為中心、往 dir（1 右、-1 左）那一側的一整片月牙，中間粗、兩頭尖。
+ * 以前用上下兩段 swoosh 拼，中間有一道接縫。
+ */
+export function arcWave(at: number, dur: number, c: Vec | ((where: (id: string) => Vec) => Vec), dir: 1 | -1, r: number, width: number, color: string): Fx {
+  return { at, dur, kind: 'shape', draw: (t, where) => {
+    const o = typeof c === 'function' ? c(where) : c, p = (t - at) / dur, R = r * (0.86 + 0.14 * Math.min(1, p / 0.3)), half = (54 * Math.PI) / 180
+    const side = (k: 1 | -1) => Array.from({ length: 13 }, (_, j) => {
+      const a = -half + (2 * half * j) / 12, q = R + (k * width * (0.18 + 0.82 * Math.sin((Math.PI * j) / 12))) / 2
+      return { x: o.x + dir * Math.cos(a) * q, y: o.y + Math.sin(a) * q }
+    })
+    const d = `${smooth([...side(1), ...side(-1).reverse()])}Z`, fade = Math.max(0, Math.min(1, p / 0.1, (1 - p) / 0.35))
+    return [{ d, stroke: '#3A2E5C', sw: 1.2, o: fade * 0.35 }, { d, fill: color, stroke: color, sw: 0.3, o: fade }]
+  } }
+}
+
+/**
+ * 一直冒的熱氣：一整條彎彎的白煙，兩頭尖、慢慢往上扭，跟著 actor 走。每一輪 1 秒，兩輪錯開半拍，所以一直看得到。
+ * (dx, dy) 是最下面那一點（相對 actor 頭頂）；r 是大小（整道高約 1.8 × r）；width 是最寬的地方。
+ */
+export function steam(actor: string, from: number, to: number, dx: number, dy: number, r: number, width: number): Fx[] {
+  const out: Fx[] = []
+  for (const ph of [0, 1]) for (let s = from + ph * 0.5; s < to - 0.05; s += 1) {
+    const at = s, dur = Math.min(1, to - s)
+    out.push({ at, dur, kind: 'shape', draw: (t, where) => {
+      const a = where(actor) as Parameters<typeof headY>[0] & Vec, x0 = a.x + dx, y0 = headY(a) + dy
+      const u = (t - at) / dur, up = r * 0.5 * u
+      const pts = Array.from({ length: 13 }, (_, i) => {
+        const p = i / 12
+        return { x: x0 + 0.3 * r * Math.sin(p * 6.2 + ph * 3.1 - u * 1.6) * (0.35 + p * 0.65), y: y0 - up - 1.8 * r * p }
+      })
+      const d = swipe(pts, width * 1.15, true), o = Math.max(0, Math.min(1, u / 0.2, (1 - u) / 0.35))
+      return [{ d, stroke: '#9DB8CC', sw: 0.8, o: o * 0.35 }, { d, fill: '#FFFFFF', o: o * 0.92 }]
+    } })
+  }
+  return out
 }

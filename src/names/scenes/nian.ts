@@ -1,5 +1,6 @@
 // 演的是本尊：過年的年獸——除夕夜跑來嚇人的怪獸，最怕紅色和鞭炮的聲音；搞笑版，兇得很好笑、其實很膽小，不演吃人。造型照 prop:nian 那一套（藍綠色長毛、黃鬃毛、頭上一支金角），不照任何改編作品。
 import type { Camera, Cue, Fx, Move, Vec } from '../../anim/clip'
+import { arcWave } from '../../anim/shape'
 import { scene } from '../../story/scene'
 
 // 主軸笑點（一句話）：年獸想嚇人，可是他一吼，就冒出紅色或很吵的東西反過來把他自己嚇到，一次比一次慘。
@@ -33,15 +34,7 @@ const LAN_ON = 'brightness(1.25) saturate(1.3) drop-shadow(0 0 2px #FFE08A) drop
 
 /** 聲波：以嘴巴為中心、一圈一圈往左的「(」弧，一圈比一圈晚一點出來 */
 function rings(at: number, c: Vec, radii: number[], width: number, dur: number): Fx[] {
-  const fx: Fx[] = []
-  radii.forEach((r, i) => {
-    const t = at + i * 0.06
-    const w = width * (1 - 0.3 * (i / Math.max(1, radii.length - 1)))
-    for (const low of [false, true]) {
-      fx.push({ at: t, dur, kind: 'swoosh', x: c.x, y: c.y, to: { x: c.x - 200, y: c.y }, n: r, sweep: -25, low, width: w, color: RING })
-    }
-  })
-  return fx
+  return radii.map((r, i) => arcWave(at + i * 0.06, dur, c, -1, r, width * (1 - 0.3 * (i / Math.max(1, radii.length - 1))), RING))
 }
 
 /**

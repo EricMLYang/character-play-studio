@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move } from '../clip'
 import { partColor } from '../parts'
+import { arcWave } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 呆（v2）：大熊貓坐在畫面正中間，眼睛瞪得圓圓的在發呆。楊捷睿想叫醒牠，用盡辦法、一次比一次吵：
@@ -42,7 +43,7 @@ const DX = BACK + 21
 const DY = 77 - 0.42 * DRUM
 
 /**
- * 一圈一圈往右擴散的聲波「)))」：每一圈是上下兩段弧（swoosh 一段正、一段 low）拼成，
+ * 一圈一圈往右擴散的聲波「)))」：每一圈是一整片月牙（arcWave），
  * 從 src 往外一圈接一圈冒出來，最外圈剛好打在熊貓身上（左半邊身體，不蓋臉）。
  */
 function waves(at: number, src: { x: number; y: number }, n: number, reach: number, width: number): Fx[] {
@@ -50,10 +51,7 @@ function waves(at: number, src: { x: number; y: number }, n: number, reach: numb
   for (let i = 0; i < n; i++) {
     const r = 6 + ((reach - 6) * i) / Math.max(1, n - 1)
     const t = at + 0.06 * i
-    // sweep -25：弧不轉、固定在正右方上下各 55°
-    for (const low of [false, true]) {
-      fx.push({ at: t, kind: 'swoosh', x: src.x, y: src.y, n: r, sweep: -25, dur: 0.4 - 0.03 * i, color: WAVE, width, low })
-    }
+    fx.push(arcWave(t, 0.4 - 0.03 * i, src, 1, r, width, WAVE))
   }
   return fx
 }

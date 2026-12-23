@@ -3,6 +3,7 @@ import { loadChar, type CharData } from '../play/Strokes'
 import { preloadVoice, say } from '../lib/audio'
 import * as sfx from '../lib/sfx'
 import Scenery, { FloorDecor, Foreground, Ground } from './Scenery'
+import { swipe } from './shape'
 import { EMOJI_3D } from './emoji3d'
 import { PROP_BOX } from './props'
 import { FLIP_3D } from './flip3d'
@@ -370,16 +371,12 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
                 strokeWidth={f.line.width} strokeLinecap="round" />
             </>}
             {f.wave && <path d="M0,4 q-2,-2 0,-4 q2,-2 0,-4" fill="none" stroke="#7BC74D" strokeWidth="1" strokeLinecap="round" />}
-            {/* 弧線（尾巴、揮棒）：深色描邊＋本色，尾端細、前端粗而圓頭（像一條甩過去的尾巴）；預設白色細線 */}
+            {/* 弧線：白色的風切是兩頭尖的月牙；有顏色的（尾巴、揮棒）描深色邊、尾細頭粗 */}
             {f.swoosh && (() => {
-              const { pts, color, width } = f.swoosh
-              const line = (ps: Vec[]) => ps.map((p) => `${p.x},${p.y}`).join(' ')
-              const front = pts.slice(Math.floor(pts.length * 0.45))
+              const { pts, color, width } = f.swoosh, white = /^#fff(fff)?$/i.test(color), d = swipe(pts, width, white)
               return <>
-                <polyline points={line(pts)} fill="none" stroke="#3A2E5C" strokeWidth={width * 0.7 + 1.4} strokeLinejoin="round" strokeLinecap="round" opacity=".35" />
-                <polyline points={line(front)} fill="none" stroke="#3A2E5C" strokeWidth={width + 1.4} strokeLinejoin="round" strokeLinecap="round" opacity=".35" />
-                <polyline points={line(pts)} fill="none" stroke={color} strokeWidth={width * 0.7} strokeLinejoin="round" strokeLinecap="round" />
-                <polyline points={line(front)} fill="none" stroke={color} strokeWidth={width} strokeLinejoin="round" strokeLinecap="round" />
+                <path d={d} fill={white ? '#7FA6C9' : '#3A2E5C'} stroke={white ? '#7FA6C9' : '#3A2E5C'} strokeWidth={white ? 0.7 : 1.3} strokeLinejoin="round" opacity={white ? 0.3 : 0.45} />
+                <path d={d} fill={color} stroke={color} strokeWidth=".2" strokeLinejoin="round" opacity={white ? 0.92 : 1} />
               </>
             })()}
             {f.bolt && <>

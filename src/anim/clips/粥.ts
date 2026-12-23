@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { steam } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 粥（v2）：晚上肚子好餓，一大碗白粥擺在中間，碗上兩道彎彎的熱氣一直冒。楊捷睿流著口水，舀起一大匙還在冒煙的粥就往嘴裡送——
@@ -49,7 +50,6 @@ const SILVER = 'grayscale(1) brightness(1.3) drop-shadow(0 0 0.6px #2E3440) drop
 const RED = [0, 1, 2, 3, 4, 5].map((l) => `sepia(1) saturate(${2.5 + 1.1 * l}) hue-rotate(-${44 + 2 * l}deg)`)
 /** 彈在半空中時身上剩的紅（一次比一次紅） */
 const PINK = ['saturate(1.25) hue-rotate(-6deg)', 'saturate(1.5) hue-rotate(-10deg)', 'saturate(1.8) hue-rotate(-14deg)']
-const STEAM = '#FFFFFF'
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[] }
 
@@ -61,31 +61,14 @@ function carry(at: number, dur: number, p: Vec, ease: Move['ease'] = 'inOut'): M
   ]
 }
 
-/**
- * 一道彎彎的熱氣（白色、粗、S 形）：兩段弧上下接起來，跟著 actor 走；每一輪 1 秒，慢慢擺一下再淡掉，兩輪錯開半拍，所以一直看得到。
- * (dx, dy) 是熱氣最下面那一點（相對 actor 頭頂），r 是彎的大小（整道高 1.64 × r），width 是粗細。
- */
-function wisp(actor: string, from: number, to: number, dx: number, dy: number, r: number, width: number): Fx[] {
-  const out: Fx[] = []
-  for (const ph of [0, 1]) {
-    for (let t = from + ph * 0.5; t < to - 0.05; t += 1) {
-      const dur = Math.min(1, to - t)
-      const lift = ph * 0.22 * r
-      // 下半段往右鼓、上半段往左鼓
-      out.push({ at: t, dur, kind: 'swoosh', actor, dx: dx - r, dy: dy - lift, to: { x: 999, y: 0 }, n: r, sweep: 0, color: STEAM, width })
-      out.push({ at: t, dur, kind: 'swoosh', actor, dx: dx + 0.574 * r, dy: dy - 0.82 * r - lift, to: { x: -999, y: 0 }, n: r, sweep: 0, color: STEAM, width })
-    }
-  }
-  return out
-}
 /** 碗上的兩道熱氣（相對碗的頭頂＝圖上熱氣的頂端） */
 const WISP_X = 6.5
 const bowlSteam = (from: number, to: number): Fx[] => [
-  ...wisp('bowl', from, to, -WISP_X, 9, 5.6, 2.3),
-  ...wisp('bowl', from, to, WISP_X, 9, 5.6, 2.3),
+  ...steam('bowl', from, to, -WISP_X, 9, 5.6, 2.3),
+  ...steam('bowl', from, to, WISP_X, 9, 5.6, 2.3),
 ]
 /** 匙上那一坨粥也在冒煙 */
-const scoopSteam = (from: number, to: number): Fx[] => wisp('scoop', from, to, 0, 3.5, 3.4, 1.7)
+const scoopSteam = (from: number, to: number): Fx[] => steam('scoop', from, to, 0, 3.5, 3.4, 1.7)
 
 /** 舀一匙：湯匙插進碗裡、一坨粥冒上來、舉起來（還在冒煙）。at 是插進去那一刻，回傳舉好的時間 */
 function scoop(at: number): { moves: Move[]; cues: Cue[]; ready: number } {

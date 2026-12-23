@@ -1,5 +1,6 @@
 import { scene } from '../scene'
 import type { Actor, Clip, Fx, Move, Vec } from '../../anim/clip'
+import { arcWave } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 年獸來了：過年的夜晚，門口掛著紅燈籠，楊捷睿開心地跳；年獸從右邊踮腳偷偷摸進來，站直、咧嘴一笑。
@@ -69,10 +70,7 @@ const ns = (at: number, pose: string): Move => ({ at, actor: 'nian', do: 'swap',
 
 /** 吼的聲波：以嘴巴為中心、一圈一圈往左的「(」弧 */
 function rings(at: number, c: Vec, radii: number[], width: number, dur: number): Fx[] {
-  return radii.flatMap((r, i) => [false, true].map((low): Fx => ({
-    at: at + i * 0.06, dur, kind: 'swoosh', x: c.x, y: c.y, to: { x: c.x - 200, y: c.y }, n: r, sweep: -25, low,
-    width: width * (1 - 0.3 * (i / Math.max(1, radii.length - 1))), color: RING,
-  })))
+  return radii.map((r, i) => arcWave(at + i * 0.06, dur, c, -1, r, width * (1 - 0.3 * (i / Math.max(1, radii.length - 1))), RING))
 }
 
 /** 燈籠輕輕晃（背景一直有一點點動） */

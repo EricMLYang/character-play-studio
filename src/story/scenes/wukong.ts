@@ -1,5 +1,6 @@
 import { scene } from '../scene'
 import type { Actor, Camera, Cue, Fx, Move, Vec } from '../../anim/clip'
+import { cord } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 孫悟空會變：豬八戒流著口水把一顆大桃子放在地上、走開，孫悟空踮腳溜進來抱著就啃。豬八戒哼著歌回來，
@@ -1010,7 +1011,7 @@ const scenes: Scenes = {
         { at: 2.15, kind: 'puff', actor: 'cloud2', dur: 0.5 },
         { at: 2.3, kind: 'sweat', actor: 'cloud2', dx: -14, dy: 10 },
         // 繩子：悟空拉著豬八戒那朵雲（演完以後還留著）
-        { at: PULL, kind: 'line', actor: 'wk', dx: 9, dy: 4, target: 'knot', color: '#8A5A2B', width: 1, dur: 30 },
+        cord(PULL, 30, (w) => { const p = w('wk'); return { x: p.x + 9, y: p.y + 4 } }, (w) => w('knot'), (t) => 1.2 + 0.5 * Math.sin(t * 9), 1),
         { at: PULL + 0.3, kind: 'sweat', actor: 'wk' },
         { at: PULL + 1.35, kind: 'sweat', actor: 'wk' },
         { at: PULL + 2.4, kind: 'sweat', actor: 'wk' },

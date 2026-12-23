@@ -1,6 +1,7 @@
 import { scene } from '../scene'
 import { castScale } from '../../anim/clip'
 import type { Actor, Clip, Ease, Move, Vec } from '../../anim/clip'
+import { tongue } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 小機器人好餓：小機器人（hero:bot）第一次主演。白天暖黃的廚房（room）：桌子在左、他站在中間偏右，右邊畫面外一扇紅門（豹那段鏡頭退遠才看得到）；
@@ -806,7 +807,7 @@ const scenes: Scenes = {
     const m0 = mouth()
     // 舌頭黏住蒼蠅：停在半空約半秒，鏡頭推近看清楚舌頭的尖端黏著蒼蠅（蒼蠅掙扎）
     const HOLD = 0.5
-    b.f({ at: LICK, dur: r2(HOLD + 0.2), kind: 'line', actor: 'hd', dx: r1(m0.x - cm.headAt().x), dy: r1(m0.y - cm.headAt().y), target: 'fly', color: '#FF7AA2', width: 1.8 })
+    b.f(tongue(LICK, r2(HOLD + 0.2), m0, (w) => w('fly'), 1.8, '#FF7AA2'))
     b.s(LICK, 'slide')
     b.m({ at: r2(LICK + 0.05), actor: 'fly', do: 'shake', amount: 1, dur: r2(HOLD - 0.05) })
     b.f({ at: r2(LICK + 0.05), kind: 'pop', actor: 'fly', emoji: '❗', scale: 0.7, dur: 0.4 })
