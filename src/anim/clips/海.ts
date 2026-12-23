@@ -351,7 +351,7 @@ const clip: Clip = {
     // 看不見的錨點：海面、浪、水花的線都掛在它身上（在 0,0，不會動）
     { id: 'water', emoji: '🟦', x: 0, y: 0, size: 1, hidden: true, float: true },
     { id: 'umbrella', emoji: '⛱️', x: UX, y: UY, size: US, pivot: 'center' },
-    { id: 'dolphin', emoji: '🐬', x: 142, y: 86, size: 26, hidden: true, float: true, pivot: 'center' },
+    { id: 'dolphin', emoji: 'prop:dolphin', x: 142, y: 86, size: 26, hidden: true, float: true, pivot: 'center' },
     { id: 'sheriff', emoji: 'hero:sheriff/walk', x: LIE, y: SY, size: SS },
     { id: 'fish', emoji: 'prop:fish', x: SPIT - 9, y: 60, size: 13, hidden: true, float: true },
   ],

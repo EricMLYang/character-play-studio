@@ -97,7 +97,7 @@ const clip: Clip = {
     { id: 'wall', emoji: '🧱', x: WX, y: 61, size: 38 },
     { id: 'flag', emoji: '🏁', x: FX, y: 66.5, size: 25 },
     // 蝸牛朝右爬（往終點；3D 圖的蝸牛本來就朝右）
-    { id: 'snail', emoji: '🐌', x: SNAIL0, y: SN, size: 34 },
+    { id: 'snail', emoji: 'prop:snail', x: SNAIL0, y: SN, size: 34 },
     // 衝進來時朝右，煞住以後轉回去朝左看蝸牛
     { id: 'mouse', emoji: 'hero:mouse/dash', x: SPOT, y: P, size: 28, hidden: true, flip: true },
   ],

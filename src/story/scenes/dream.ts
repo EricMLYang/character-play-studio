@@ -398,7 +398,7 @@ const scenes: Scenes = {
     actors: [
       pig('happy', { flip: true }),
       chest(true),
-      { id: 'snail', emoji: '🐌', x: -12, y: gy(SN), size: SN, flip: true, hidden: true },
+      { id: 'snail', emoji: 'prop:snail', x: -12, y: gy(SN), size: SN, flip: true, hidden: true },
     ],
     moves: [
       { at: 0.1, actor: 'pig', do: 'hop', amount: 2, dur: 0.25 },

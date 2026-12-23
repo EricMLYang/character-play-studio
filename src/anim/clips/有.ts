@@ -32,7 +32,7 @@ const TOSS = 0.25, FALL = 0.3
  */
 type Item = { emoji: string; size: number; up: { x: number; y: number }; arc: number }
 const APPLE: Item = { emoji: '🍎', size: 28, up: { x: 68, y: 44 }, arc: 8 }
-const WHALE: Item = { emoji: '🐳', size: 42, up: { x: 60, y: 50 }, arc: 4 }
+const WHALE: Item = { emoji: 'prop:whale', size: 42, up: { x: 60, y: 50 }, arc: 4 }
 const ELE: Item = { emoji: 'prop:elephant', size: 50, up: { x: 58, y: 54 }, arc: 3 }
 const ITEMS = [APPLE, WHALE, ELE]
 

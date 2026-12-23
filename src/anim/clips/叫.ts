@@ -9,10 +9,10 @@ const clip: Clip = {
   bg: { top: '#FFD7B5', bottom: '#FFF1D2', floor: '#A6CF73', scenery: 'hills' },
   actors: [
     { id: 'sun', emoji: '☀️', x: 14, y: 64, size: 17.5, hidden: true, float: true },
-    { id: 'rooster', emoji: '🐓', x: 36, y: 69.1, size: 18.8, hidden: true },
+    { id: 'rooster', emoji: 'prop:rooster', x: 36, y: 69.1, size: 18.8, hidden: true },
     { id: 'alarm', emoji: '⏰', x: 110, y: 72.8, size: 10, hidden: true },
-    { id: 'pig', emoji: 'prop:pig-red', x: 128, y: 68.6, size: 20 },
-    { id: 'cow', emoji: '🐄', x: 146, y: 68.6, size: 20 },
+    { id: 'pig', emoji: 'prop:pig-red-sleep', x: 128, y: 68.6, size: 20 },
+    { id: 'cow', emoji: 'prop:cow-stand', x: 146, y: 68.6, size: 20 },
   ],
   moves: [
     { at: 0, actor: 'sun', do: 'enter', from: { x: 14, y: 80 }, dur: 1.0 },
@@ -36,10 +36,13 @@ const clip: Clip = {
     { at: 6.7, actor: 'alarm', do: 'drop', dur: 0.6 },
     { at: 7.3, actor: 'alarm', do: 'shake', amount: 1.5, dur: 0.9 },
     { at: 7.3, actor: 'alarm', do: 'flash', dur: 0.9 },
+    // 鬧鐘一響嚇醒，按掉又睡回去
+    { at: 7.62, actor: 'pig', do: 'swap', emoji: 'prop:pig-red' },
     { at: 7.65, actor: 'pig', do: 'hop', amount: 14, dur: 0.5 },
     // 打哈欠，壓著鬧鐘繼續睡
     { at: 8.67, actor: 'pig', do: 'moveTo', to: { x: 122, y: 68.6 }, dur: 0.3 },
     { at: 8.89, actor: 'alarm', do: 'scaleTo', amount: 0.5, dur: 0.2 },
+    { at: 8.89, actor: 'pig', do: 'swap', emoji: 'prop:pig-red-sleep' },
     { at: 8.89, actor: 'pig', do: 'squash', amount: 0.25, dur: 0.3 },
     { at: 9.12, actor: 'rooster', do: 'rotateTo', amount: 90, dur: 0.3 },
     { at: 9.2, actor: 'cow', do: 'bounce', amount: 2, times: 3, dur: 0.7 },

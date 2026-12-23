@@ -8,10 +8,10 @@ const clip: Clip = {
   duration: 10,
   bg: { top: '#C8F5EC', bottom: '#6CC7C0', floor: '#D9C48E', scenery: 'ocean' },
   actors: [
-    { id: 'hippo', emoji: '🐳', x: 130, y: 52, size: 34, hidden: true, float: true },
-    { id: 'fish', emoji: '🐠', x: 40, y: 40, size: 11, hidden: true, float: true, flip: true },
-    { id: 'crab', emoji: '🦀', x: 30, y: 72, size: 12, hidden: true },
-    { id: 'puffer', emoji: '🐡', x: 60, y: 46, size: 11, hidden: true, float: true, flip: true },
+    { id: 'hippo', emoji: 'prop:whale', x: 130, y: 52, size: 34, hidden: true, float: true },
+    { id: 'fish', emoji: 'prop:fish', x: 40, y: 40, size: 11, hidden: true, float: true, flip: true },
+    { id: 'crab', emoji: 'prop:crab', x: 30, y: 72, size: 12, hidden: true },
+    { id: 'puffer', emoji: 'prop:puffer', x: 60, y: 46, size: 11, hidden: true, float: true, flip: true },
   ],
   moves: [
     { at: 0, actor: 'hippo', do: 'pop' },

@@ -178,7 +178,7 @@ const clip: Clip = {
     { at: T3 + HOLD + 0.35, actor: 'bunny', do: 'moveTo', to: { x: FAR, y: BY }, dur: 0.22, ease: 'in' },
     { at: T3 + HOLD + 0.57, actor: 'bunny', do: 'swap', emoji: 'hero:bunny/flat' },
     { at: T3 + HOLD + 0.57, actor: 'bunny', do: 'squash', amount: 0.4, dur: 0.3 },
-    ...reveal(T3 + 0.2, 2, '🦔', null),
+    ...reveal(T3 + 0.2, 2, 'prop:hedgehog', null),
     // 字框填滿、國字要回中央放大：箱子載著刺蝟跳到右邊畫面外讓開（國字放大的四周什麼都沒有），讓位以後再跳回來
     { at: 6.95, actor: 'box', do: 'moveTo', to: { x: OUT, y: BOXY }, dur: 0.3, ease: 'in' },
     { at: 6.95, actor: 'thing', do: 'moveTo', to: { x: OUT - 4, y: upY(2) }, dur: 0.3, ease: 'in' },

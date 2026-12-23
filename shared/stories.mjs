@@ -79,7 +79,7 @@ export const STORIES = [
       ] },
       { id: 'zoom', text: '機器人快跑！太快了！太快了！' },
       { id: 'slow', ask: '叫他＿！', options: [
-        { char: '慢', emoji: '🐌', text: '慢慢走，真乖。', ok: true },
+        { char: '慢', emoji: 'prop:snail', text: '慢慢走，真乖。', ok: true },
         { char: '快', emoji: 'hero:robot/fly', text: '太快了！他飛上天了！' },
         { char: '跳', emoji: '☁️', text: '他跳到雲上了！好高！' },
       ] },
@@ -132,7 +132,7 @@ export const STORIES = [
       { id: 'bag', text: '好多糖！他要回家了。' },
       { id: 'ride', ask: '他坐＿回家！', options: [
         { char: '車', emoji: 'hero:car/fast', text: '坐車回家，好快！', ok: true },
-        { char: '馬', emoji: '🐎', text: '馬跑太快了！糖都飛了！', ok: true },
+        { char: '馬', emoji: 'prop:horse', text: '馬跑太快了！糖都飛了！', ok: true },
         { char: '雲', emoji: 'prop:cloud-dark', text: '雲太高了！他好怕！' },
       ] },
       { id: 'home', text: '到家了。他累了，睡了。' },
@@ -209,7 +209,7 @@ export const STORIES = [
       ] },
       { id: 'up', text: '爸爸起來了！一起玩！' },
       { id: 'game', ask: '爸爸是大＿！', all: true, options: [
-        { char: '馬', emoji: '🐎', text: '爸爸是大馬！跑好快！' },
+        { char: '馬', emoji: 'prop:horse', text: '爸爸是大馬！跑好快！' },
         { char: '山', emoji: '⛰️', text: '爸爸是大山！爬上去了！' },
         { char: '熊', emoji: 'prop:bear', text: '爸爸是大熊！抱抱！' },
       ] },
@@ -2259,7 +2259,7 @@ export const STORIES = [
       { id: 'toss', text: '老鼠說，吃了這個，你就會飛！' },
       { id: 'fly', ask: '山羊吃了飛＿！', options: [
         { char: '機', emoji: '✈️', hint: '機，木字旁！', text: '他變飛機，頭在下面，帽子上來了！', ok: true },
-        { char: '蟲', emoji: '🪰', hint: '蟲，三個虫！', text: '飛蟲在肚子裡，山羊打到樹了！' },
+        { char: '蟲', emoji: 'prop:fly', hint: '蟲，三個虫！', text: '飛蟲在肚子裡，山羊打到樹了！' },
       ] },
       { id: 'throat', text: '帽子卡在這裡，上不來！' },
       { id: 'tickle', text: '老鼠說，笑一笑，帽子就上來！' },
@@ -2436,7 +2436,7 @@ export const STORIES = [
       { id: 'open', text: '門開了！誰在裡面睡？' },
       { id: 'baby', text: '三頭犬寶寶！他要和誰玩？' },
       { id: 'play', ask: '小偷是寶寶的＿！', options: [
-        { char: '馬', emoji: '🐎', hint: '馬，整個字一起來！', text: '小偷跑，寶寶叫，再來！', ok: true },
+        { char: '馬', emoji: 'prop:horse', hint: '馬，整個字一起來！', text: '小偷跑，寶寶叫，再來！', ok: true },
         { char: '球', emoji: '⚽', hint: '球，左邊王！', text: '大的丟，小的接！球在叫！', ok: true },
         { char: '糖', emoji: '🍬', hint: '糖，米字旁！', text: '一口，二口，三個頭一起親！', ok: true },
       ] },

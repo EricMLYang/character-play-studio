@@ -310,7 +310,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       wildBot,
-      { id: 'snail', emoji: '🐌', x: 118, y: 70, size: 12, hidden: true, flip: true },
+      { id: 'snail', emoji: 'prop:snail', x: 118, y: 70, size: 12, hidden: true, flip: true },
     ],
     moves: [
       { at: 0, actor: 'robot', do: 'shake', amount: 1.2, dur: 0.6 },
@@ -439,7 +439,7 @@ const scenes: Scenes = {
     duration: 5.0,
     bg: BG,
     actors: [
-      { id: 'snail', emoji: '🐌', x: 136, y: 70, size: 12 },
+      { id: 'snail', emoji: 'prop:snail', x: 136, y: 70, size: 12 },
       { id: 'robot', emoji: 'hero:robot/happy', x: 100, y: G, size: 24 },
       { id: 'flower', emoji: '🌷', x: 90, y: 62, size: 11, hidden: true, float: true },
     ],

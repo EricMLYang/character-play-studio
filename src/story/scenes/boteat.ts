@@ -834,7 +834,7 @@ const scenes: Scenes = {
       duration: r2(HIC + 1.45),
       bg: BG,
       actors: [...room(), bot('bow'), ...cm0(FROG, 'surprised', { x: X0, y: gyOf(FROG) }),
-        { id: 'fly', emoji: '🪰', x: 10, y: 20, size: 11, float: true, hidden: true }],
+        { id: 'fly', emoji: 'prop:fly', x: 10, y: 20, size: 11, float: true, hidden: true }],
       ...b.out(),
       camera: [start(CW), ...b.out().camera],
     })

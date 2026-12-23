@@ -330,7 +330,7 @@ const scenes: Scenes = {
       wait,
       { id: 'flower', emoji: '🌻', x: 110, y: 68.6, size: 20, hidden: true },
       { id: 'frog', emoji: 'prop:frog', x: 132, y: 69.4, size: 18, hidden: true },
-      { id: 'sq', emoji: '🐿️', x: 89, y: 71.5, size: 13, hidden: true },
+      { id: 'sq', emoji: 'prop:squirrel', x: 89, y: 71.5, size: 13, hidden: true },
       { id: 'bee', emoji: 'prop:bee', x: 116, y: 42, size: 12, hidden: true, float: true },
     ],
     moves: [
@@ -562,7 +562,7 @@ const scenes: Scenes = {
       { id: 'ele', emoji: 'prop:elephant', x: 136, y: 62.7, size: 34, hidden: true },
       { id: 'flower', emoji: '🌻', x: 114, y: 68.6, size: 20, hidden: true },
       { id: 'frog', emoji: 'prop:frog', x: 98, y: 69.4, size: 18, hidden: true },
-      { id: 'sq', emoji: '🐿️', x: 82, y: 71.5, size: 13, hidden: true },
+      { id: 'sq', emoji: 'prop:squirrel', x: 82, y: 71.5, size: 13, hidden: true },
       { ...wait, emoji: 'hero:rex/happy', x: 46 },
       { id: 'bee', emoji: 'prop:bee', x: 100, y: 38, size: 12, hidden: true, float: true },
     ],

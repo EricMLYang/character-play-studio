@@ -717,7 +717,7 @@ const scenes: Scenes = {
         house(), door(), knob(),
         { id: 'cat', emoji: 'prop:cat', ...CAT, size: CS, flip: true, hidden: true },
         { id: 'sm', emoji: SM('cry'), ...HOME, size: S },
-        { id: 'fly', emoji: '🪰', x: 140, y: 28, size: 7, float: true, hidden: true },
+        { id: 'fly', emoji: 'prop:fly', x: 140, y: 28, size: 7, float: true, hidden: true },
       ],
       moves: [
         { at: 0.05, actor: 'cat', do: 'enter', from: { x: -14, y: CG }, dur: 0.9, ease: 'out' },

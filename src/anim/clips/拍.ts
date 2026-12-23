@@ -124,7 +124,7 @@ const clip: Clip = {
   actors: [
     { id: 'flower', emoji: '🌻', x: FX, y: FY, size: FS },
     { id: 'bot', emoji: 'hero:bot/idle', x: BX, y: BY, size: BS, flip: true, hidden: true },
-    { id: 'mos', emoji: '🦟', x: 170, y: 30, size: MS, float: true },
+    { id: 'mos', emoji: 'prop:mosquito', x: 170, y: 30, size: MS, float: true },
   ],
   moves: [
     // 登場：走進來、抬頭看字框

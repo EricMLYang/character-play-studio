@@ -41,8 +41,8 @@ function treePt(u: number, v: number, deg = 0, s = 1, x = TX): Vec {
 
 /** 三個住戶：一次比一次大，各佔樹冠一個位置（鸚鵡左上、松鼠右邊、貓頭鷹樹頂）。y 是牠的中心 */
 const RES = [
-  { id: 'bird', emoji: '🦜', size: 12, u: 0.2, v: 0.17 },
-  { id: 'squirrel', emoji: '🐿️', size: 15, u: 0.81, v: 0.27 },
+  { id: 'bird', emoji: 'prop:bird', size: 12, u: 0.2, v: 0.17 },
+  { id: 'squirrel', emoji: 'prop:squirrel', size: 15, u: 0.81, v: 0.27 },
   { id: 'owl', emoji: 'prop:owl', size: 19, u: 0.53, v: 0.07 },
 ] as const
 /** 每來一個住戶，樹就再往右歪一點（累計的角度） */

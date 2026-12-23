@@ -9,9 +9,9 @@ const clip: Clip = {
   bg: { top: '#DDF3FF', bottom: '#FFE9C7', floor: '#E6C590', scenery: 'desert' },
   actors: [
     { id: 'cactus', emoji: '🌵', x: 30, y: 68, size: 21, hidden: true },
-    { id: 'panda', emoji: '🐼', x: 122, y: 68.5, size: 20, hidden: true },
+    { id: 'panda', emoji: 'prop:panda', x: 122, y: 68.5, size: 20, hidden: true },
     { id: 'balloon', emoji: '🎈', x: 80, y: 42, size: 15, hidden: true, float: true },
-    { id: 'hog', emoji: '🦔', x: 28, y: 70.5, size: 15, hidden: true, flip: true },
+    { id: 'hog', emoji: 'prop:hedgehog', x: 28, y: 70.5, size: 15, hidden: true, flip: true },
   ],
   moves: [
     { at: 0, actor: 'hog', do: 'enter', from: { x: -10, y: 70.5 }, dur: 0.7 },

@@ -9,7 +9,7 @@ const clip: Clip = {
   bg: { top: '#DDEEFF', bottom: '#F4F9FF', floor: '#C9DCEB', scenery: 'snow' },
   actors: [
     { id: 'ladder', emoji: '🪜', x: 47, y: 68.6, size: 20, hidden: true },
-    { id: 'judge', emoji: '🐧', x: 12, y: 71.2, size: 13.8, hidden: true },
+    { id: 'judge', emoji: 'prop:penguin', x: 12, y: 71.2, size: 13.8, hidden: true },
     { id: 'cup', emoji: '🍵', x: 30, y: 69.6, size: 17.5, hidden: true },
     { id: 'leaf1', emoji: '🍃', x: 45, y: 59, size: 8.8, hidden: true },
     { id: 'leaf2', emoji: '🍃', x: 45, y: 59, size: 8.8, hidden: true },

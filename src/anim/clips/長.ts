@@ -22,7 +22,7 @@ const X0 = 40
 const X1 = 80
 const X2 = 130
 const X4 = 54
-/** 長頸鹿（🦒 朝左，頭在左上）：語詞那一刻在畫面中間、最大 */
+/** 長頸鹿（prop:giraffe 朝左，頭在左上）：語詞那一刻在畫面中間、最大 */
 const GS = 40
 const GX = 82
 const GY = 77 - 0.42 * GS
@@ -111,7 +111,7 @@ const clip: Clip = {
   actors: [
     { id: 'hole', emoji: '🕳️', x: HOLE.x, y: HOLE.y, size: 16 },
     { id: 'snake', emoji: '🐍', x: HOLE.x, y: HOLE.y, size: SNS, hidden: true },
-    { id: 'giraffe', emoji: '🦒', x: GX, y: GY, size: GS, hidden: true },
+    { id: 'giraffe', emoji: 'prop:giraffe', x: GX, y: GY, size: GS, hidden: true },
     { id: 'yang', emoji: 'hero:yang/walk', x: X0, y: P, size: YS, hidden: true },
   ],
   moves: [

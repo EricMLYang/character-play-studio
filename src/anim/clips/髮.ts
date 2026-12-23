@@ -8,7 +8,7 @@ const clip: Clip = {
   duration: 10,
   bg: { top: '#E7E2FF', bottom: '#F6F1FF', floor: '#B7A5D8', scenery: 'room' },
   actors: [
-    { id: 'cat', emoji: '🐈', x: 72, y: 69.6, size: 17.5, hidden: true },
+    { id: 'cat', emoji: 'prop:cat', x: 72, y: 69.6, size: 17.5, hidden: true },
     { id: 'sci', emoji: '🧑‍🦲', x: 26, y: 68.6, size: 20, hidden: true },
     { id: 'balloon', emoji: '🎈', x: 40, y: 50, size: 12.5, hidden: true, float: true },
   ],

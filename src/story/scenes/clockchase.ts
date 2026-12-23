@@ -311,7 +311,7 @@ const scenes: Scenes = {
     duration: 7.4,
     bg: BG,
     actors: [table, ...wall, mouse(), clock(belly(MX)), bush, train(), horse(),
-      { id: 'snail', emoji: '🐌', x: 178, y: gy(11), size: 11, flip: true, hidden: true }],
+      { id: 'snail', emoji: 'prop:snail', x: 178, y: gy(11), size: 11, flip: true, hidden: true }],
     moves: [
       ts(0.1, 'sneak'),
       hs(0.15, 'listen'),

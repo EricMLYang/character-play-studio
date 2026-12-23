@@ -329,7 +329,7 @@ const scenes: Scenes = {
       duration: END,
       bg: BG,
       actors: [dad('hungry'), yang('listen'), { id: 'frog', emoji: 'prop:frog-jump', ...MOUTH, size: FS, float: true, flip: true, hidden: true },
-        { id: 'fly', emoji: '🪰', ...FLY, size: 7, float: true, hidden: true }, ...b.extra],
+        { id: 'fly', emoji: 'prop:fly', ...FLY, size: 7, float: true, hidden: true }, ...b.extra],
       ...b.out(),
     })
   })(),

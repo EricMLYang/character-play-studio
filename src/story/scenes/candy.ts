@@ -459,7 +459,7 @@ const scenes: Scenes = {
     duration: 5.3,
     bg: BG,
     actors: [
-      { id: 'horse', emoji: '🐎', x: HORSE.x, y: HORSE.y, size: HORSE.size, hidden: true },
+      { id: 'horse', emoji: 'prop:horse', x: HORSE.x, y: HORSE.y, size: HORSE.size, hidden: true },
       { id: 'jerry', emoji: `${J}tired`, x: HOME_X, y: G, size: 24, flip: true },
       { id: 'pump', emoji: '🎃', x: BAG_X, y: PUMP.y, size: PUMP.size * BIG },
       ...loot(BAG_X),

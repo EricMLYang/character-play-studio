@@ -451,7 +451,7 @@ const scenes: Scenes = {
   dirty: scene({
     duration: 5.8,
     bg: BG,
-    actors: [...DECO, bf('surprised'), ...MUDS({ hidden: true }), { id: 'fly', emoji: '🪰', x: BX - 22, y: 58, size: 5, float: true, hidden: true }],
+    actors: [...DECO, bf('surprised'), ...MUDS({ hidden: true }), { id: 'fly', emoji: 'prop:fly', x: BX - 22, y: 58, size: 5, float: true, hidden: true }],
     moves: [
       // 累得搖搖晃晃、腰垮下去
       { at: 0.15, actor: 'bf', do: 'tilt', amount: -8, dur: 0.4 },

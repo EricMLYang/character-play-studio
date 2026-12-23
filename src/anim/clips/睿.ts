@@ -86,7 +86,7 @@ const clip: Clip = {
   bg: { top: '#FFE3EC', bottom: '#FFF6E8', floor: '#E9C38F', scenery: 'room' },
   actors: [
     // 大猩猩畫在禮物後面：第四次才能一頭栽「進」盒子裡
-    { id: 'ape', emoji: '🦍', x: HOME, y: G, size: 28, pivot: 'center', flip: true },
+    { id: 'ape', emoji: 'prop:gorilla', x: HOME, y: G, size: 28, pivot: 'center', flip: true },
     { id: 'gift', emoji: 'prop:gift', x: BX, y: BOX, size: 34 },
     // 被拉開的蝴蝶結（打開那一刻從盒子上彈飛）
     { id: 'bow', emoji: '🎀', x: BX, y: 44, size: 14, hidden: true, float: true, tint: BOW },

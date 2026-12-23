@@ -656,7 +656,7 @@ const scenes: Scenes = {
           { at: 6.0, actor: 'yang', do: 'swap', emoji: 'hero:yang/know' },
         ],
         fx: [
-          { at: 0.1, kind: 'bubble', actor: 'dad', emoji: '🐎', scale: 1.3, dur: 0.9 },
+          { at: 0.1, kind: 'bubble', actor: 'dad', emoji: 'prop:horse', scale: 1.3, dur: 0.9 },
           ...legs.fx,
           { at: 2.95, kind: 'pop', actor: 'yang', emoji: '❗', dx: 2, dur: 0.35 },
           { at: 3.85, kind: 'burst', x: DAD_X, y: 70, emoji: '💨', n: 9, scale: 1.8, dur: 0.7 },
@@ -874,7 +874,7 @@ const scenes: Scenes = {
     ],
     fx: [
       { at: 0.15, kind: 'burst', actor: 'dad', emoji: '💦', n: 6, dy: -6, dur: 0.7 },
-      { at: 0.4, kind: 'bubble', actor: 'yang', emoji: '🐎', dur: 0.55 },
+      { at: 0.4, kind: 'bubble', actor: 'yang', emoji: 'prop:horse', dur: 0.55 },
       { at: 0.95, kind: 'bubble', actor: 'yang', emoji: '⛰️', dur: 0.55 },
       { at: 1.5, kind: 'bubble', actor: 'yang', emoji: 'prop:bear', dur: 0.55 },
       { at: 1.2, kind: 'sweat', actor: 'dad', dx: 4 },

@@ -1,0 +1,7 @@
+{
+  "about": "第六十九張（2026-12-24）：十二隻配角動物，都側面朝左（企鵝正面）：睡著的紅圍巾小豬、蝸牛、抱橡果的松鼠、刺蝟、蒼蠅、馬、河馬、綠頭鴨、企鵝、站著的乳牛、鱷魚、鯊魚。不是生圖，是照道具的粗框畫風寫的 SVG（同資料夾的 props-69.svg）轉出來的。用來換掉畫風不合的 emoji 動物；cow 是在跑的生氣乳牛，站著的用 cow-stand。",
+  "file": "props-69.png",
+  "key": "#FF00FF",
+  "grid": [3, 4],
+  "props": ["pig-red-sleep", "snail", "squirrel", "hedgehog", "fly", "horse", "hippo", "duck", "penguin", "cow-stand", "croc", "shark"]
+}

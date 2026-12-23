@@ -9,9 +9,9 @@ const clip: Clip = {
   bg: { top: '#F1F7E8', bottom: '#DCEBC8', floor: '#B98B5E', scenery: 'room' },
   actors: [
     { id: 'juice', emoji: '🧃', x: 41, y: 72.8, size: 10, hidden: true },
-    { id: 'owl', emoji: '🦉', x: 136, y: 70.2, size: 16.2, hidden: true },
+    { id: 'owl', emoji: 'prop:owl-stand', x: 136, y: 70.2, size: 16.2, hidden: true },
     { id: 'pot', emoji: '🪴', x: 8, y: 71.2, size: 13.8, hidden: true },
-    { id: 'bear', emoji: '🐻', x: 25, y: 69.1, size: 18.8, hidden: true },
+    { id: 'bear', emoji: 'prop:bear', x: 25, y: 69.1, size: 18.8, hidden: true },
     { id: 'pill', emoji: '💊', x: 33, y: 63, size: 6.2, hidden: true, float: true },
     { id: 'melon', emoji: '🥒', x: 122, y: 60, size: 11.2, hidden: true, float: true },
   ],

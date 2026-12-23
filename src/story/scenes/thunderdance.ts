@@ -526,7 +526,7 @@ const scenes: Scenes = {
     )
     b.f(
       // 慢：他頭上冒一隻蝸牛（他慢慢舉槌的時候就看得到）
-      { at: 0.12, kind: 'bubble', x: r1(TX - 6), y: 38, emoji: '🐌', scale: 1.3, dur: 1.3 },
+      { at: 0.12, kind: 'bubble', x: r1(TX - 6), y: 38, emoji: 'prop:snail', scale: 1.3, dur: 1.3 },
       { at: HIT1, kind: 'burst', ...FACE, emoji: '💥', n: 1, scale: 0.7, dur: 0.8 },
       { at: r2(HIT1 + 0.1), kind: 'zzz', x: r1(DRX - 4), y: r1(FACE.y - 10), emoji: '🎵', dur: 2.2 },
     )

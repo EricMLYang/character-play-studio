@@ -8,9 +8,9 @@ const clip: Clip = {
   duration: 10,
   bg: { top: '#BDEBFF', bottom: '#8FD3EA', floor: '#F0DDAA', scenery: 'ocean' },
   actors: [
-    { id: 'crab', emoji: '🦀', x: 44, y: 72, size: 12, hidden: true },
-    { id: 'fish', emoji: '🐠', x: 34, y: 40, size: 11, hidden: true, float: true, flip: true },
-    { id: 'shark', emoji: '🦈', x: 124, y: 44, size: 30, hidden: true, float: true },
+    { id: 'crab', emoji: 'prop:crab', x: 44, y: 72, size: 12, hidden: true },
+    { id: 'fish', emoji: 'prop:fish', x: 34, y: 40, size: 11, hidden: true, float: true, flip: true },
+    { id: 'shark', emoji: 'prop:shark', x: 124, y: 44, size: 30, hidden: true, float: true },
     { id: 'brush', emoji: '🪥', x: 114, y: 52, size: 12, hidden: true, float: true },
   ],
   moves: [

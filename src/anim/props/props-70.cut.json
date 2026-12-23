@@ -1,0 +1,7 @@
+{
+  "about": "第七十張（2026-12-24）：再十二隻配角動物，側面朝左（貓頭鷹正面、河豚圓滾滾）：睡著的鱷魚、站在地上睜眼的貓頭鷹、大猩猩、蚊子、噴水的鯨魚、河豚、孔雀、紅鶴、站著的天鵝、嘟嘟鳥、海豚、長頸鹿。不是生圖，是照道具的粗框畫風寫的 SVG（同資料夾的 props-70.svg）轉出來的。用來換掉識字動畫裡畫風不合的 emoji 動物。",
+  "file": "props-70.png",
+  "key": "#FF00FF",
+  "grid": [3, 4],
+  "props": ["croc-sleep", "owl-stand", "gorilla", "mosquito", "whale", "puffer", "peacock", "flamingo", "swan-stand", "dodo", "dolphin", "giraffe"]
+}

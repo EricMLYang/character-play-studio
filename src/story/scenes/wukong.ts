@@ -955,7 +955,7 @@ const scenes: Scenes = {
         wk('wukong-happy'),
         bj('bajie-full'),
         { id: 'knot', emoji: '🪢', x: BX + KNOT_DX, y: KNOT_Y, size: 7, float: true, hidden: true },
-        { id: 'snail', emoji: '🐌', x: 172, y: ground(SNAIL_S), size: SNAIL_S, hidden: true, tint: 'brightness(1.2) saturate(1.3)' },
+        { id: 'snail', emoji: 'prop:snail', x: 172, y: ground(SNAIL_S), size: SNAIL_S, hidden: true },
       ],
       moves: [
         { at: 0, dur: 0, actor: 'bj', do: 'stretchTo', amount: FAT_ALL },

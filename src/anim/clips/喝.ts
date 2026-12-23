@@ -127,7 +127,7 @@ const clip: Clip = {
     // 喝的東西（一杯水 → 水桶 → 浴缸 → 一杯水）
     { id: 'drink', emoji: 'prop:water', x: DX, y: DY, size: CUP },
     // 小鴨子：坐在浴缸的水上
-    { id: 'duck', emoji: '🦆', x: DX - 4, y: DY - 26, size: DUCK, hidden: true, pivot: 'center' },
+    { id: 'duck', emoji: 'prop:duck', x: DX - 4, y: DY - 26, size: DUCK, hidden: true, pivot: 'center' },
     // 花生的圖朝左，翻過來朝右：面向右邊的水
     { id: 'raccoon', emoji: 'hero:raccoon/walk', x: RX, y: P, size: RS, hidden: true, flip: true },
   ],

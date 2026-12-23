@@ -8,11 +8,11 @@ const clip: Clip = {
   duration: 10,
   bg: { top: '#FFE3F1', bottom: '#FFC9E3', floor: '#C77DAA', scenery: 'track' },
   actors: [
-    { id: 'peacock', emoji: '🦚', x: 44, y: 70.2, size: 16.2, hidden: true },
-    { id: 'flamingo', emoji: '🦩', x: 57, y: 70.2, size: 16.2, hidden: true },
-    { id: 'swan', emoji: '🦢', x: 70, y: 70.2, size: 16.2, hidden: true },
-    { id: 'dodo', emoji: '🦤', x: 126, y: 70.2, size: 16.2, hidden: true },
-    { id: 'judge', emoji: '🐒', x: 148, y: 71.2, size: 13.8, hidden: true },
+    { id: 'peacock', emoji: 'prop:peacock', x: 44, y: 70.2, size: 16.2, hidden: true },
+    { id: 'flamingo', emoji: 'prop:flamingo', x: 57, y: 70.2, size: 16.2, hidden: true },
+    { id: 'swan', emoji: 'prop:swan-stand', x: 70, y: 70.2, size: 16.2, hidden: true },
+    { id: 'dodo', emoji: 'prop:dodo', x: 126, y: 70.2, size: 16.2, hidden: true },
+    { id: 'judge', emoji: 'prop:monkey', x: 148, y: 71.2, size: 13.8, hidden: true },
     { id: 'crown', emoji: '👑', x: 126, y: 62, size: 8.8, hidden: true, float: true },
   ],
   moves: [
