@@ -37,7 +37,7 @@ export function partMovie(hero: string, base: string, char: string, again: boole
     add('clue', preview.icon, 91, 45, 24, .12)
     moves.push(act(.1, 'star', 'shake', .8, 1.4), act(.42, 'clue', 'bounce', 1.6, 11), hop(1))
   } else if (!char) {
-    const props: Record<string, string> = { 反: 'prop:moon-happy', 登: 'prop:cloud-sleep', 良: '🌊', 少: 'prop:sand-pile', 叚: 'prop:magic-hat', 工: 'prop:cloud-happy' }
+    const props: Record<string, string> = { 反: 'prop:moon-happy', 登: 'prop:cloud-sleep', 良: 'prop:dk-wave', 少: 'prop:sand-pile', 叚: 'prop:magic-hat', 工: 'prop:cloud-happy' }
     add('prop', props[base], 109, base === '少' ? 66 : 39, 36)
     pose(.1, hero === 'climbgoat' ? 'hungry' : hero === 'hippo' ? 'sit-look' : 'sneak')
     moves.push(act(.4, 'prop', 'bounce', 1.8, 7), hop(2), act(3, 'star', 'tilt', .75, 14))
@@ -149,13 +149,13 @@ export function partMovie(hero: string, base: string, char: string, again: boole
     }
   } else if (char === '浪') {
     add('crab', 'prop:crab-walk', 105, 65, 22)
-    add('wave', '🌊', 173, 67, 44)
+    add('wave', 'prop:dk-wave', 173, 63, 50)
     // 浪在背後，才看得出來是誰騎誰。
     cast.unshift(cast.pop()!)
     const top = again ? 'star' : 'crab'
     const bottom = again ? 'crab' : 'star'
     const x = again ? 105 : 48
-    const y = again ? 32 : 29
+    const y = again ? 32 : 34
     pose(.1, 'float')
     moves.push(move(.6, 'wave', x, 61, 1.9), move(1.35, top, x, y, 1.15, 21), move(1.35, bottom, x, 56, 1.15))
     cues.push(sound(.7, 'splash'), sound(1.35, 'boing'))

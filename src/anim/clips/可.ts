@@ -1,6 +1,6 @@
 import type { Build, Camera, Clip, Cue, Fx, Move } from '../clip'
 import { partColor } from '../parts'
-import { smooth, taper } from '../shape'
+import { smooth, waterSheet } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 可（v2）：兔子女孩很有禮貌，想跳水坑之前都先舉手、歪頭問（頭上冒 ❓）「可以嗎？」——豬探長想都不想，閉眼大方地比一個大大的 👌「可！」，
@@ -25,8 +25,6 @@ const PDY = 75
 /** 👌 每次都在同一個地方：他頭的左邊（臉前面），像他比出來的。pop 畫在錨點右上 6×scale，所以錨點往左下退 */
 const OKS = 3.4
 const OK = { x: 104 - 6 * OKS, y: 50 + 6 * OKS }
-/** 第 1、2 次潑過去的水柱（深藍粗線，在淺色天空上看得清楚） */
-const JET = '#2F7FD8'
 /** 被浪沖倒以後坐在那裡 */
 const WASH = 135
 
@@ -64,23 +62,16 @@ function splash(L: number, k: number, to: { x: number; y: number }) {
     { at: L + 0.02, kind: 'blow', x: PX + 6, y: PDY - 6, to, emoji: '💧', n: 5 + 2 * k, dur: 0.4 },
     { at: L + 0.25, kind: 'burst', x: to.x - 5 * k, y: to.y + 2 * k, emoji: '💦', n: 6, dur: 0.5, scale: Math.min(1.5 + 0.3 * k, 1.8) },
   )
-  // 一道道深藍的水柱從水坑潑到他身上（第 1 次低低地潑到腳、第 2 次潑滿半身）
-  const m = 3 + Math.min(k, 2)
-  g.fx.push({ at: L + 0.02, dur: 0.5, kind: 'shape', draw: (t) => {
-    const u = t - L - 0.02, o = Math.min(1, (0.5 - u) / 0.15)
-    return Array.from({ length: m }, (_, i) => {
-      const go = Math.min(1, (u - 0.02 * i) / 0.13)
-      if (go < 0.08) return []
-      const a = { x: PX + 3, y: PDY - 1 - i * 0.6 }, b = { x: to.x - 2, y: to.y + (i - (m - 1) / 2) * (3 + 2 * Math.min(k, 2)) }
-      // 每一道都往上拱一點，頭細尾粗
-      const pts = Array.from({ length: 15 }, (_, j) => {
-        const p = (go * j) / 14
-        return { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p - (7 - i) * 4 * p * (1 - p) }
-      })
-      return [{ d: taper(pts, 1.4, 2.2 + 0.6 * k), fill: '#6FBBF4', stroke: JET, sw: 0.6, o }]
-    }).flat()
-  } })
-  if (k >= 2) g.fx.push({ at: L + 0.02, kind: 'blow', x: PX + 4, y: PDY - 8, to: { x: GX - 8, y: to.y + 4 }, emoji: '🌊', n: 3, dur: 0.45, scale: 1.5 + 0.4 * (k - 2) })
+  // 一整片水從水坑潑到他身上（第 1 次低低地潑到腳、第 2 次潑滿半身），幾道疊在一起
+  const m = 2 + Math.min(k, 2)
+  g.fx.push(waterSheet(L + 0.02, 0.5, Array.from({ length: m }, (_, i) => {
+    const a = { x: PX + 3, y: PDY - 1 }, b = { x: to.x - 2, y: to.y + (i - (m - 1) / 2) * (3 + 1.4 * Math.min(k, 2)) }
+    return { w: 5 + 1.6 * k, pts: Array.from({ length: 15 }, (_, j) => {
+      const p = j / 14
+      return { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p - (8 - i) * 4 * p * (1 - p) }
+    }) }
+  }), 0.15))
+  if (k >= 2) g.fx.push({ at: L + 0.02, kind: 'blow', x: PX + 4, y: PDY - 8, to: { x: GX - 8, y: to.y + 4 }, emoji: 'prop:splash', n: 3, dur: 0.45, scale: 1.5 + 0.4 * (k - 2) })
   g.camera.push(
     { at: L, dur: 0.45, do: 'punch', amount: 0.08 + 0.04 * k, to: { x: (PX + GX) / 2, y: 56 } },
     { at: L, dur: 0.3 + 0.05 * k, do: 'shake', amount: 0.7 + 0.5 * k },

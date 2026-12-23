@@ -208,8 +208,8 @@ export function waterSheet(at: number, dur: number, paths: { pts: Vec[]; w: numb
       return k + 3 > n ? '' : smooth(shown.slice(k, k + 4).map((p) => ({ x: p.x + (i % 2 ? 0.2 : -0.2) * w, y: p.y })))
     })).filter(Boolean)
     return [
-      ...body(1).map((d) => ({ d, fill: '#3E97DD', o })),
-      ...body(0).map((d) => ({ d, fill: '#8FD6FF', o })),
+      // 併成一條路徑：變淡的時候重疊的地方才不會深一塊
+      ...(live.length ? [{ d: body(1).join(''), fill: '#3E97DD', o }, { d: body(0).join(''), fill: '#8FD6FF', o }] : []),
       ...flow.map((d) => ({ d, stroke: '#FFFFFF', sw: 0.7, o: o * 0.85 })),
     ]
   } }

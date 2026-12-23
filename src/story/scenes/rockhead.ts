@@ -767,7 +767,7 @@ const scenes: Scenes = {
         { at: 6.75, actor: 'gol', do: 'squash', amount: 0.08, dur: 0.25 },
       ],
       fx: [
-        { at: 0.15, kind: 'burst', x: RX, y: 66, emoji: '🌊', n: 5, dur: 0.6 },
+        { at: 0.15, kind: 'burst', x: RX, y: 66, emoji: 'prop:splash', n: 5, dur: 0.6 },
         { at: 0.3, kind: 'burst', ...FLOAT, emoji: '💦', n: 5, dur: 0.5 },
         { at: 1.15, kind: 'pop', x: DRIFT.x + 4, y: 44, emoji: '🎵', scale: 0.8, dur: 0.6 },
         { at: 1.6, kind: 'pop', actor: 'gol', emoji: '❓', dy: 6, dur: 0.7 },

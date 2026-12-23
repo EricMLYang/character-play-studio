@@ -563,7 +563,7 @@ const scenes: Scenes = {
         { at: 5.9, actor: 'bf', do: 'hop', amount: 2, dur: 0.25 },
       ],
       fx: [
-        { at: 0.15, kind: 'burst', x: RX, y: 64, emoji: '🌊', n: 5, dur: 0.6 },
+        { at: 0.15, kind: 'burst', x: RX, y: 64, emoji: 'prop:splash', n: 5, dur: 0.6 },
         { at: 0.85, kind: 'burst', x: SX - 6, y: 70, emoji: '💦', n: 7, dur: 0.6 },
         ...[1.05, 1.2, 1.35].map((at, i): Fx => ({ at, kind: 'burst', ...mudTo(i), emoji: '🫧', n: 4, scale: 0.6, dur: 0.6 })),
         ...kisses.map(([, at, , to]): Fx => ({ at: at + 0.38, kind: 'burst', x: to.x - 2, y: to.y - 3, emoji: '💗', n: 3, scale: 0.6, dur: 0.5 })),

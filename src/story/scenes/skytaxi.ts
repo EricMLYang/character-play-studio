@@ -949,7 +949,7 @@ scenes['land:川'] = (() => {
     actors: [NOMOON, river('river'), ...actors(), { id: 'fish', emoji: 'prop:fish', x: 62, y: r1(WATER + 1), size: 13, float: true, flip: true, hidden: true, pivot: 'center' }, river('riverF', { half: 'bottom', cut: 0.7 })],
     moves,
     fx: [
-      { at: 0.15, kind: 'burst', x: RX, y: 66, emoji: '🌊', n: 5, scale: 0.8, dur: 0.6 },
+      { at: 0.15, kind: 'burst', x: RX, y: 66, emoji: 'prop:splash', n: 5, scale: 0.8, dur: 0.6 },
       { at: 0.8, kind: 'burst', x: 66, y: 64, emoji: '💦', n: 7, scale: 1.0, dur: 0.6 },
       { at: 0.9, kind: 'burst', x: 100, y: 64, emoji: '💦', n: 7, scale: 1.0, dur: 0.6 },
       { at: 1.25, kind: 'burst', x: 62, y: 66, emoji: '🫧', n: 4, scale: 0.6, dur: 0.5 },
