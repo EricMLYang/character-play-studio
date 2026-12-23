@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, type CSSProperties } from 'react'
 import { FLOOR, type Scenery as Kind } from './clip'
 
 /**
@@ -6,11 +6,12 @@ import { FLOOR, type Scenery as Kind } from './clip'
  * 顏色從劇本的 bg 推出來（遠的東西混進天空色，近的東西比較飽和），所以每支配色不同但都有景深。
  * 不會動的部分用 memo 畫一次；會動的（雲、泡泡、雪、星星、螢火蟲）只看 t。
  */
-type Props = { kind?: Kind; t: number; floor: string; sky: string; bottom: string; uid: string; noMoon?: boolean; noSun?: boolean; noWindow?: boolean }
+type Props = { kind?: Kind; t: number; floor: string; sky: string; bottom: string; uid: string; noMoon?: boolean; noSun?: boolean; noWindow?: boolean; sunset?: number }
 
-export default function Scenery({ kind = 'hills', t, floor, sky, bottom, uid, noMoon, noSun, noWindow }: Props) {
+export default function Scenery({ kind = 'hills', t, floor, sky, bottom, uid, noMoon, noSun, noWindow, sunset = 0 }: Props) {
   const c = palette(floor, sky, bottom)
-  return <g aria-hidden>
+  // --sun：背景太陽的透明度（天黑、月亮出來時淡掉）。用 CSS 變數，太陽那一層不用重畫
+  return <g aria-hidden style={sunset ? { '--sun': 1 - sunset } as CSSProperties : undefined}>
     <SceneDefs uid={uid} c={c} />
     <StaticBack kind={kind} c={c} uid={uid} noMoon={noMoon} noSun={noSun || noWindow} />
     {MOVING_BACK[kind]?.(t, c, uid)}
@@ -134,7 +135,7 @@ function Clouds({ t, uid, o = 0.95 }: { t: number; uid: string; o?: number }) {
 }
 
 function Sun({ x, y, r = 6, uid }: { x: number; y: number; r?: number; uid: string }) {
-  return <g>
+  return <g style={{ opacity: 'var(--sun, 1)' }}>
     <circle cx={x} cy={y} r={r * 5} fill={`url(#sun${uid})`} />
     <circle cx={x} cy={y} r={r} fill="#FFFBE6" />
   </g>

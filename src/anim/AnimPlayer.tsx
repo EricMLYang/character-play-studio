@@ -53,6 +53,9 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
   // 月公公（prop:moon-*，故事屋「月公公下來了」）也算劇本自己的月亮：他掉下來以後天上不能還有一個
   const noMoon = useMemo(() => clip.actors.some((a) => /🌙|🌕|🌛|🌜|🌝|🌚|^prop:moon-/u.test(a.emoji)), [clip])
 
+  // 白天的佈景演到天黑、月亮出來：背景的太陽跟著變暗淡掉，天上才不會兩顆
+  const moonrise = useMemo(() => noMoon || clip.moves.some((m) => m.do === 'swap' && /🌙|🌕|🌛|🌜|🌝|🌚|^prop:moon-/u.test(m.emoji ?? '')), [clip, noMoon])
+
   // 時鐘：從目前的 t 接著播
   useEffect(() => {
     if (!playing) return
@@ -253,7 +256,7 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
         {/* 視差：背景只跟著鏡頭動一部分，推近、震動時才有景深 */}
         {/* 以畫面中心看到的那一點為準縮放，推近、平移時背景的邊才不會露出來 */}
         <g transform={`translate(${mid.x} ${mid.y}) scale(${(1 + (cam.z - 1) * 0.4) / cam.z}) translate(${-mid.x - cam.dx * 0.6} ${-mid.y - cam.dy * 0.6})`}>
-          <Scenery kind={clip.bg.scenery} t={t} floor={clip.bg.floor} sky={clip.bg.top} bottom={clip.bg.bottom} uid={uid} noMoon={noMoon} noSun={noSun} noWindow={noWindow} />
+          <Scenery kind={clip.bg.scenery} t={t} floor={clip.bg.floor} sky={clip.bg.top} bottom={clip.bg.bottom} uid={uid} noMoon={noMoon} noSun={noSun} noWindow={noWindow} sunset={moonrise ? Math.max(0, Math.min(1, dark / 0.3)) : 0} />
         </g>
         <Ground kind={clip.bg.scenery} floor={clip.bg.floor} sky={clip.bg.top} bottom={clip.bg.bottom} uid={uid} />
         <FloorDecor kind={clip.bg.scenery} t={t} />

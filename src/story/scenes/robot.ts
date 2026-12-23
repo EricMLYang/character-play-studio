@@ -1,4 +1,5 @@
 import { scene } from '../scene'
+import { waterJet } from '../../anim/shape'
 import type { Scenes } from './index'
 import type { Move } from '../../anim/clip'
 
@@ -146,12 +147,12 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       deadBot,
-      { id: 'pail', emoji: '🪣', x: X + 4, y: 26, size: 15, hidden: true, float: true, pivot: 'center' },
+      { id: 'pail', emoji: 'prop:bucket', x: X + 5, y: 24, size: 15, hidden: true, float: true, pivot: 'center' },
     ],
     moves: [
       { at: 0.15, actor: 'pail', do: 'pop', dur: 0.25 },
       { at: 0.5, actor: 'pail', do: 'rotateTo', amount: -140, dur: 0.25 },
-      { at: 1.1, actor: 'pail', do: 'moveTo', to: { x: 175, y: -10 }, dur: 0.5, ease: 'in' },
+      { at: 1.4, actor: 'pail', do: 'moveTo', to: { x: 175, y: -10 }, dur: 0.5, ease: 'in' },
       // 通電了一下（眼睛亮），然後短路
       { at: 1.05, actor: 'robot', do: 'tint', filter: '' },
       { at: 1.05, actor: 'robot', do: 'swap', emoji: 'hero:robot/surprised' },
@@ -170,7 +171,8 @@ const scenes: Scenes = {
       { at: 4.3, actor: 'robot', do: 'swap', emoji: 'hero:robot/broken' },
     ],
     fx: [
-      { at: 0.6, kind: 'rain', x: X, y: 34, emoji: '💧', n: 10, dur: 0.8 },
+      // 整桶水嘩啦倒在他頭上
+      waterJet(0.7, 0.7, { x: X - 0.5, y: 31 }, (where) => { const p = where('robot'); return { x: p.x, y: p.y - 7 } }, 6, { lift: 0 }),
       { at: 0.85, kind: 'burst', actor: 'robot', emoji: '💦', n: 8, dy: 6, dur: 0.6 },
       { at: 1.05, kind: 'burst', actor: 'robot', emoji: '⚡', n: 6, dur: 0.5 },
       { at: 1.45, kind: 'burst', actor: 'robot', emoji: '✨', n: 8, dur: 0.5 },
