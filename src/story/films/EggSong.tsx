@@ -15,13 +15,22 @@ function Shell({split,t,ice}:{split:number;t:number;ice:number}){
   </g>
 }
 
+/** 夜裡看得清楚的睡覺記號：三個由小到大往上飄的 Z（emoji 的 💤 是深藍色，在夜空上看不見） */
+function Zzz({x,y,s,t}:{x:number;y:number;s:number;t:number}){
+  return <At x={x} y={y} s={s}>{seq(3).map(i=><text key={i} x={-26*i} y={-30*i+6*sin(3*t+i)} fontSize={26+11*i} fontWeight="900" fill="#fff6c9" stroke={ink} strokeWidth="6" paintOrder="stroke">Z</text>)}</At>
+}
+/** 雪堆成的白頭髮：先畫外框再疊白球，看起來是一整團 */
+const CURLS:[number,number,number][]=[[-70,-82,19],[-42,-103,24],[0,-110,29],[42,-103,24],[70,-82,19]]
+
 export function EggSong({page,c,t,pulse,hits}:Shot){
   const {k,ease:e,span,arc:a}=timing(t)
   const nap=page==='sleep'||page==='lullaby'
   const split=page==='open'?e(1.5,1):Number(nap)
   const noise=page==='loud'?a(1.25,1.8):0
-  const bounce=page==='shake'?a(1,.73)+a(3,.73):0
-  const jump=page==='shake'?a(1.6,.86)+a(3.6,.86):0
+  const bounce=page==='shake'?a(1,.73)+a(3,.73):page==='pond'?.2*(a(2.3,.6)+a(4.8,.6)):0
+  // 雷吞下去，肚子鼓起來
+  const full=page==='swallow'?a(1.9,1.1)+.6*span(2.8,6.5):0
+  const jump=page==='shake'?a(1.6,.86)+a(3.6,.86):page==='pond'?.28*(a(1.5,.7)+a(4,.7)):page==='storm'?.2*(a(1.6,.6)+a(3.6,.6)):0
   const ice=c==='冰'?span(2.1,6.3):0
   const pillow=c==='雲'?e(2,1.35):Number(['swallow','belly','hold','loud','open'].includes(page)||nap)
   const lightning=page==='swallow'?e(1.42,1.48):0
@@ -42,29 +51,26 @@ export function EggSong({page,c,t,pulse,hits}:Shot){
     {thunder&&<Icon x={432-123*lightning} y={150+65*lightning} s={(1-lightning)*(83+30*sin(19*t))} r={-11}>⚡</Icon>}
     <ellipse cx="303" cy="339" rx="156" ry="29" fill="#36b58a" stroke="#145863" strokeWidth="6"/>
     <ellipse cx="582" cy="340" rx="100" ry="22" fill="#43c59a"/>
-    <At x={x} y={y} r={-43*noise-58*sleep} w={1+.13*glow+.09*laugh} h={1-.09*laugh+.04*sin(4*t)}>
-      <Actor name="frog" t={t} energy={Math.max(noise,pulse,croak,jump,glow)}/>
-      {sleep>.6&&<>
-        <rect x="-86" y="-75" width="171" height="50" rx="21" fill="#613386" stroke={ink} strokeWidth="5"/>
-        <path d="M-65 -55q20 24 43 0M16 -55q21 24 43 0" stroke="#fff" fill="none" strokeWidth="6"/>
-        <ellipse cy="5" rx={33+7*sin(t*4)} ry="23" fill="#5d2543" stroke={ink} strokeWidth="5"/>
-      </>}
+    <At x={x} y={y} r={-43*noise-58*sleep} w={1+.13*glow+.09*laugh+.17*full} h={1-.09*laugh+.04*sin(4*t)}>
+      <Actor name="frog" t={t} energy={Math.max(noise,pulse,croak,jump,glow,page==='swallow'?a(1.2,1.5):0)} sleep={sleep>.6}/>
       {page==='hush'&&<Icon x={0} y={5} s={74*e(1,.5)}>☝️</Icon>}
       {glow>0&&<Icon x={page==='belly'&&t>2&&t<3?-94:0} y={54} s={105*glow}>⚡</Icon>}
       {c==='抱'&&sides.map(s=><At key={s} x={s*65} y={40} w={s} r={60-65*e(1.9,.7)}>
         <path d="M0 0Q-5 32 -54 18" fill="none" stroke="#74cefa" strokeWidth="24" strokeLinecap="round"/>
       </At>)}
       {c==='打'&&<Icon x={112-68*a(2.19,.8)} y={40} s={86*span(1.9,3)}>👋</Icon>}
-      {c==='雪'&&seq(6).map(i=><circle key={i} cx={i*27-68} cy={-89+4*sin(i)} r={e(2.7,1.6)*29} fill="white"/>)}
+      {c==='雪'&&['#442544','#fff'].map((fill,layer)=>CURLS.map(([cx,cy,r],i)=><circle key={fill+i} cx={cx} cy={cy} r={e(2.5+.22*i,.8)*(r+(layer?0:5))} fill={fill}/>))}
     </At>
-    {nap&&<Icon x={163} y={145+18*sin(3*t)} s={74*sleep}>💤</Icon>}
+    {nap&&<Zzz x={196} y={196} s={sleep} t={t}/>}
+    {page==='hush'&&<Zzz x={560} y={176} s={.9*e(.5,.5)} t={t}/>}
     {pillow>0&&<At x={580} y={eggY+70} s={pillow}>{seq(5).map(i=><ellipse key={i} cx={i*40-80} cy={sin(i*2)*5} rx="45" ry="26" fill="#f8f6ff"/>)}</At>}
     <At x={580+ice*sin(t*44)*8} y={eggY-47*pulse} r={8*sin(6*t)+12*bounce}>
       {split>0&&<At x={0} y={-24*split-44*a(2,1.2)*Number(page==='open')} s={.56*split}><Actor name="frog" t={t} energy={pulse+Number(!!c)*.4}/></At>}
       <Shell t={t} split={split} ice={ice}/>
     </At>
     {noise>0&&<Icon x={468} y={257} s={151*noise}>💨</Icon>}
-    {c==='雨'&&seq(22).map(i=><ellipse key={i} cx={312+12*sin(i)} cy={((t*260+i*69)%267)} rx="5" ry="12" fill="#88faff"/>)}
+    {c==='雨'&&seq(40).map(i=><ellipse key={'r'+i} cx={(i*187)%800} cy={(t*260+i*61)%450} rx="3" ry="10" fill="#88faff" opacity=".55"/>)}
+    {c==='雨'&&seq(22).map(i=><ellipse key={i} cx={306+14*sin(i)} cy={((t*260+i*69)%262)} rx="5" ry="12" fill="#88faff"/>)}
     {c==='雪'&&seq(61).map(i=><circle key={i} cx={i*187%800+sin(t+i)*12} cy={(t*139+i*37)%450} r="6" fill="#fff"/>)}
     {c==='星'&&seq(3).map(i=>{const f=k(2.28+i*1.1,1.12);return <Icon key={i} x={546-f*233} y={111+f*163-75*sin(3.14*f)} r={360*f} s={66*(1-f)}>⭐</Icon>})}
     <Pop x={580} y={eggY} k={k(page==='loud'?1.25:page==='open'?1.65:30)}/>

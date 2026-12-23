@@ -206,7 +206,11 @@ export function FishBall({page:p,c,t,hits,pulse}:Shot){
     <path d="M0 346Q40 335 91 346T196 346T301 346T354 346V470H0Z" fill="#3cbad5" stroke="none"/>
     {seq(3).map(i=><path key={i} d={`M${67+i*91} ${349+5*sin(5*t+i)}q24 6 60 0`} fill="none" stroke="white" strokeWidth="5" strokeLinecap="round"/>)}
     {sad&&sides.map(d=><Art key={d} name="💧" x={226+d*23+19} y={280+(t*73+d*18)%65} size={34}/>)}
-    {(ice||shrimp||cry)&&<Art name={ice?'🧊':'🦐'} x={cry?147-210*e(.2,2):437-290*e(2.3,1.1)} y={cry?241+140*e(.2,2):244-113*a(2.3,1.1)+148*(ice?e(5.1,1):0)} size={cry?64*(1-e(.4,1.7)):64*e(2.16,.43)*(ice?1-e(5.5,.63):1)} r={ice?90*t:23*sin(t*6)}/>}
+    {ice&&<At x={437-290*e(2.3,1.1)} y={244-113*a(2.3,1.1)+148*e(5.1,1)} s={e(2.16,.43)*(1-e(5.5,.63))} r={90*t}>
+      <rect x="-31" y="-31" width="62" height="62" rx="12" fill="#e3fcff" stroke="#263974" strokeWidth="6"/>
+      <path d="M-15 12V-15H12M8 17h9v-9" fill="none" stroke="#69cdf2" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
+    </At>}
+    {(shrimp||cry)&&<Art name="🦐" x={cry?147-210*e(.2,2):437-290*e(2.3,1.1)} y={cry?241+140*e(.2,2):244-113*a(2.3,1.1)} size={cry?64*(1-e(.4,1.7)):64*e(2.16,.43)} r={23*sin(t*6)}/>}
     <Dragon x={dx} y={dy} size={235} pose={pose} r={pull*13-hop*11+(net?-65*span(.1,1.42,.68):0)} t={t} pulse={pulse} hits={hits}/>
     <Art name={'bunny/'+rabbit} x={rx} y={ry-pulse*23} size={192} r={nose?8*sin(6*t)*e(3.5,.5):0}/>
     {grab>0&&<path d={`M${dx-60} ${dy-9}${leg?`L${dx-18} ${dy+81}`:''}Q${(dx-60+gx)/2} ${gy+16} ${gx} ${gy}`} stroke="#ba2842" strokeWidth="6" fill="none"/>}

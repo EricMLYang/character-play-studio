@@ -54,9 +54,11 @@ export function NoseRun({page,c,t,pulse,hits}:Shot){
     {river&&<path d="M0 295Q322 274 301 342L0 390ZM800 302Q586 273 575 344L800 380Z" fill="#8dc659"/>}
     {page==='garden'&&<At x={462-75*e(.6,2)} y={241} r={14*sin(4*t)}><Bloom t={t}/></At>}
     {page==='wrong'&&<Icon x={593+76*a(3,1.4)} y={315} s={120*a(3,1.4)}>💨</Icon>}
-    <At x={x} y={y} r={fall*82+5*sin(3*t)-19*fire} w={1+.19*puff}>
+    <At x={x} y={y-34*puff} r={fall*82+5*sin(3*t)-19*fire} w={1+.19*puff}>
       {pig(1.03)}
-      {puff>0&&<ellipse cy="67" rx={42+88*puff} ry={29+63*puff} fill="#ffc0ac" stroke={ink} strokeWidth="6"/>}
+      {puff>0&&<><ellipse cy={72+22*puff} rx={42+84*puff} ry={24+46*puff} fill="#ffc0ac" stroke={ink} strokeWidth="6"/>
+        <ellipse cx={-48*puff} cy={62+8*puff} rx={26*puff} ry={11*puff} fill="#ffe3d6" transform="rotate(-24)"/>
+        <path d={`M-7 ${88+24*puff}q7 8 14 0`} fill="none" stroke={ink} strokeWidth="5" strokeLinecap="round"/></>}
       {hop>.75&&sides.map(s=><path key={s} transform={`scale(${s} 1)`} d="M44 -83Q110 -66 115 -145Q99 -101 48 -109Z" fill="#fff4ce" stroke={ink} strokeWidth="5"/>)}
     </At>
     {fall>0&&<Icon x={x+100} y={326} s={94*fall}>🪨</Icon>}

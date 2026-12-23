@@ -45,7 +45,7 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
   const front=['table','peek','wrap'].includes(page)
   const family=['share','filling'].includes(page)
   const blast=page==='blast'?e(1.1,1.2):0
-  const lift=c==='豆'?e(4.49,1.5):0
+  const lift=c==='豆'?e(4.49,1.5)*(1+.07*sin(4*t)):0
   const flight=page==='share'?1-e(1,1.1):blast+lift
   const sniff=c==='鼻'?a(1.85,3):0
   const bite=page==='bite'?a(1.38,2.7):0
@@ -55,7 +55,7 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
   const jaw=c==='牙'||page==='reveal'?(.3+.7*abs(sin(4*t)))*(1-reveal)*(c?e(2,.6):1):0
   const foot=c==='腳'?span(3.35,5.48):0
   const x=front?353:family?233:309+114*bite-62*jaw
-  const y=(front?337:247)-pulse*36-149*lift
+  const y=(front?337:247)-pulse*36-120*lift
   const sticky=c==='糖'?e(3.3,.58):0
   return <>
     <defs><linearGradient id={id} x2="0" y2="1"><stop stopColor="#dd6471"/><stop offset="1" stopColor="#ffdc84"/></linearGradient></defs>
@@ -71,7 +71,7 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
     </At>
     {['peek','wrap','count','sniff','blast','share','filling'].includes(page)&&
       <At x={front?636+282*(page==='peek'?1-e(1.3,1):0):family?432:395-46*sniff}
-        y={(front?278:family?136:120)+48*sniff-(family?113:345)*flight} s={front ? 1.16 : family ? .87 : 1} r={flight*360-8*sniff}>
+        y={(front?278:family?136:120)+48*sniff-(c==='豆'?26:345)*flight} s={front ? 1.16 : family ? .87 : 1} r={flight*360-8*sniff}>
         <Cat t={t} look={front?-13:page==='count'?12*sin((t-2)*3):0} mouth={sticky?0:abs(sin(4*t))}/>
         {c==='腳'&&<Icon x={-80} y={94+51*a(1.8,1.1)} s={86*span(1.8,3.3)}>🐾</Icon>}
       </At>}
@@ -87,7 +87,7 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
       {reveal>0&&<At x={0} y={-64*a(2.42,1.4)*Number(page==='reveal')} s={.68*reveal}><Cat t={t} look={-9} mouth={abs(sin(4*t))} small/></At>}
       <At x={0} y={49*reveal} s={1-reveal}><Wrapper t={t} jaw={jaw}/></At>
     </At>}
-    {family&&<At x={634} y={222-149*lift} s={.75}><Cat t={t} look={-8} mouth={1-sticky} small/></At>}
+    {family&&<At x={634} y={222-112*lift} s={.75}><Cat t={t} look={-8} mouth={1-sticky} small/></At>}
     {family&&<At x={427+(c==='蝦'?220*sin(3*t)*span(2,5):0)} y={270-(c==='蝦'?174*abs(sin(3*t))*span(2,5):0)} s={.67*(c&&c!=='蝦'?1-e(2.4,1):1)}><Wrapper t={t}/>{c&&<Icon x={0} y={-36} s={71}>{c==='糖'?'🍬':c==='蝦'?'🦐':'🫘'}</Icon>}</At>}
     {sticky>0&&<path d="M234 247Q339 356 432 181Q531 337 636 262" fill="none" stroke="#ff81b0" strokeWidth={16*sticky} strokeLinecap="round"/>}
     {c==='石'&&<><Icon x={424} y={234} s={86*span(2,5.6)}>🪨</Icon>{sides.map(s=><Icon key={s} x={x+s*60} y={195-112*abs(sin(4*t+s))} s={53*span(3,5.8)} r={360*t}>🦷</Icon>)}</>}

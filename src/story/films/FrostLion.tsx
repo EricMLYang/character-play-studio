@@ -18,6 +18,18 @@ export function Iceberg({x,y,s=1,r=0}:{x:number;y:number;s?:number;r?:number}){
     <path d="M-130 42Q-2 63 133 39" fill="none" stroke="#ddffff" strokeWidth="13" strokeLinecap="round"/>
   </At>
 }
+/** 大手套：黃色的 ✋ 貼在黃太陽上看不見，改畫白底藍邊 */
+function Mitt({x,y,s,r=0}:{x:number;y:number;s:number;r?:number}){
+  return <At x={x} y={y} s={s} r={r}>
+    <g fill="#f4fbff" stroke="#2b5fae" strokeWidth="6" strokeLinejoin="round">
+      <rect x="-50" y="2" width="42" height="22" rx="11" transform="rotate(32 -20 12)"/>
+      {seq(4).map(i=><rect key={i} x={-31+16*i} y={-46-(i===1||i===2?9:0)} width="17" height="56" rx="8"/>)}
+      <rect x="-32" y="-6" width="66" height="48" rx="20"/>
+    </g>
+    <rect x="-24" y="-10" width="50" height="22" fill="#f4fbff"/>
+    <rect x="-24" y="36" width="50" height="15" rx="7" fill="#ff8c4a" stroke="#2b5fae" strokeWidth="5"/>
+  </At>
+}
 function Flurry({x,y,amount,t}:{x:number;y:number;amount:number;t:number}){
   if(amount<=0)return null
   return <At x={x} y={y}>{seq(18).map(i=><At key={i} x={(i%6-2.5)*42*amount} y={-113*amount+((i*71+t*163)%190)} s={amount} r={90*t+i}>
@@ -46,21 +58,25 @@ export function IceWalk({page:p,c,t,hits,pulse}:Shot){
   const walk=slow?steps(2.45,1,4):0
   const slide=chase?e(.45,4.1):early?0:1
   const mx=hill?152:move?152+51*steps(.63,1.2,3):305-27*slide
-  const my=move?289-28*hops(.63,1.2,3):listen?289-25*a(.6,1):chase?289-17*hops(.4,.61,7):289
-  const bob=p==='growl'?15*sin(28*t)*(a(.65,1.25)+a(2.7,1.3)):p==='hungry'?12*sin(5*t):0
+  const my=hill?289-20*a(3,.7)-12*a(3.75,.5):move?289-28*hops(.63,1.2,3):listen?289-25*a(.6,1):chase?289-17*hops(.4,.61,7):289
+  const growl=p==='growl'?a(.65,1.25)+a(2.7,1.3)+a(4.8,1.2):0
+  const bob=growl*15*sin(28*t)
+  // 冰甲獅一樣一樣問，問到葉子冰山就一直點頭
+  const ask=p==='hungry'?['🍎','🍪','🍃'][Math.min(2,Math.floor(Math.max(0,t-.8)/1.25))]:''
+  const nod=ask==='🍃'&&t>3.7?17*Math.abs(sin(7*t)):0
   const feet=c==='腳'?span(2.1,5.54,.54):0
   const nose=c==='鼻'?span(2.12,5.54,.64):sniff?span(2.35,5.06,.56):0
   const show=sniff&&c==='葉'?e(4.08,1.48):reveal?1:0
   const lx=fast?622-200*skid:slow?622-23*walk:early?604:chase?604+18*slide:track?622:530
   const pose=track?t<1?'ready':t<1.9?'lift':t<3.9?'slam':'show'
-    :hill?'idle':move||listen||p==='growl'||sneeze>0?'surprised':fast?skid>.7?'dizzy':'ready'
+    :hill?t>3.3&&t<4.7?'surprised':'idle':move||listen||p==='growl'||sneeze>0?'surprised':fast?skid>.7?'dizzy':'ready'
     :slow?'ready':chase?'jump':p==='hungry'?'ready':c==='打'?t<3.4?'lift':t<4.65?'slam':'happy'
     :c==='抱'?'ready':c==='接'?'surprised':reveal?'happy':'idle'
-  const ly=259-(chase?38*hops(.4,.7,7):slow?13*hops(2.45,1,4):listen?29*a(1.45,.78):fast?64*a(2.85,1.38):c==='接'?19*hops(4.72,.74,3):0)
+  const ly=259-(chase?38*hops(.4,.7,7):slow?13*hops(2.45,1,4):listen?29*a(1.45,.78):p==='growl'?22*(a(1.05,.6)+a(3.1,.6)):fast?64*a(2.85,1.38):c==='接'?19*hops(4.72,.74,3):0)
   // 帽沿先遮住鐵甲龜，聞到葉子才露臉。最後帽子落到獅子頭上。
   const toss=hat?e(2.28,1.57):0
   const hatX=mix(mx,c==='抱'?448:lx,toss)+bob
-  let hatY=my-42*feet-93*show-77*a(2.28,1.57)*Number(hat)
+  let hatY=my+nod-42*feet-93*show-77*a(2.28,1.57)*Number(hat)
   if(hat)hatY=mix(196,c==='接'?ly-143:268,toss)-40*a(2.28,1.57)
   if(c==='打')hatY-=420*e(3.4,1.05)
   const foam=track?e(1.85,2.6):early||chase?0:1
@@ -72,8 +88,8 @@ export function IceWalk({page:p,c,t,hits,pulse}:Shot){
       <path d="M-68 -24L29 -33L73 -14L60 43L-53 41Z" fill="#b7f3ff" stroke="#edffff" strokeWidth="8"/>
       <path d="M-16 -9L-39 20M8 -6L-8 15" stroke="white" strokeWidth="6" strokeLinecap="round"/>
     </At>)}
-    {(peek||chase||speed)&&seq(4).map(i=><At key={i} x={mx-73+i*49} y={my+55-17*feet}
-      s={peek&&c==='腳'?span(2.2+.8*i,5.75,.33):chase||speed?1:0}>
+    {(hill||peek||chase||speed)&&seq(4).map(i=><At key={i} x={mx-73+i*49} y={my+55-17*feet}
+      s={peek&&c==='腳'?span(2.2+.8*i,5.75,.33):hill?span(2.95,4.15,.15):chase||speed?1:0}>
       <ellipse rx="19" ry="26" cy={chase?10*sin(13*t+i*3):1} fill="#62c791" stroke="#155469" strokeWidth="5"/>
     </At>)}
     {nose>0&&<At x={mx-138} y={308} s={nose}><ellipse rx="34" ry="23" fill="#71d397" stroke="#155469" strokeWidth="5"/>
@@ -82,6 +98,12 @@ export function IceWalk({page:p,c,t,hits,pulse}:Shot){
     <Lion x={lx} y={ly} t={t} pose={pose} hits={hits} pulse={pulse} r={fast?360*e(2.84,1.38):slow?6*sin(t*6):0}/>
     <Iceberg x={hatX} y={hatY} s={1-.28*show-(c==='抱'?.28*toss:0)}
       r={c==='打'?320*e(3.41,1):listen?6*a(1.5,.65):c==='接'?9*sin(8*t)*toss:0}/>
+    {growl>0&&seq(3).map(i=><path key={i} d={`M${mx-46+i*38} ${332+4*sin(20*t+i)}q10 -13 20 0t20 0`} stroke="#ff7a3d" strokeWidth="7" fill="none" strokeLinecap="round" opacity={growl}/>)}
+    {ask&&t>.8&&<At x={416} y={98} s={e(.8,.3)*(1+.12*a(.8+1.25*Math.min(2,Math.floor((t-.8)/1.25)),.4))}>
+      <path d="M34 34L82 74L62 22Z" fill="white" stroke={ink} strokeWidth="5" strokeLinejoin="round"/>
+      <ellipse rx="70" ry="50" fill="white" stroke={ink} strokeWidth="5"/><ellipse cx="42" cy="26" rx="20" ry="13" fill="white"/>
+      <Art name={ask} x={0} y={0} size={66}/>
+    </At>}
     {track&&<Pop x={531} y={342} k={k(1.89,.64)} color="#71efff"/>}
     {sniff&&<Art name={c==='花'?'🌸':'🍃'} x={103+64*e(2.5,1.74)-185*sneeze} y={297+10*sin(t*5)}
       size={84*span(2.16,4.23,.46)} r={18*sin(6*t)}/>}
@@ -146,7 +168,7 @@ export function SunIce({page:p,c,t,pulse,hits}:Shot){
     {heat&&seq(3).map(i=><Art key={i} name="💧" x={135+i*67} y={154+(t*96+i*39)%102} size={32}/>)}
     {drip&&seq(5).map(i=><Art key={i} name="💧" x={168+21*i} y={166+144*k(.45+.42*i,.87)} size={47*span(.4+.42*i,1.14+.42*i,.32)}/>)}
     {over>0&&<Art name="☁" x={sunX-410*(1-over)} y={104+6*sin(t*4)} size={292}/>}
-    {c==='手'&&<Art name="✋" x={mix(467,205,span(2.28,5.44,1.22))} y={mix(220,125,span(2.28,5.44,1.22))} size={67*span(2.16,6.3,.44)}/>}
+    {c==='手'&&<Mitt x={mix(467,207,span(2.28,5.44,1.22))} y={mix(220,128,span(2.28,5.44,1.22))} s={.72*span(2.16,6.3,.44)} r={8*sin(6*t)}/>}
     <path d="M0 274Q74 257 169 278T366 276L319 450H0Z" fill="#45b9e2"/>
     {idea||mirror?<ellipse cx="205" cy="350" rx={82*(idea?e(1.7,1.15):1)} ry={18+8*sin(t*4)} fill="#fff58f" opacity=".75"/>:null}
     {reflection>0&&<At x={sunX} y={350+8*sin(t*5)-hop*13} h={-.79} s={reflection*.83}>

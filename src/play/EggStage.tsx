@@ -12,7 +12,7 @@ const sides = [-1, 1]
 const ink = '#252350'
 type Pose = ReturnType<typeof eggPose>
 
-export function Thunder({ p, t, fear }: { p: Pose; t: number; fear: boolean }) {
+export function Thunder({ p, t, fear, sleep = false }: { p: Pose; t: number; fear: boolean; sleep?: boolean }) {
   const id = useId()
   return <g transform={`translate(${p.x} ${p.y}) rotate(${p.tilt})`}>
     <defs><radialGradient id={id} cx=".34" cy=".21" r=".84">
@@ -31,11 +31,12 @@ export function Thunder({ p, t, fear }: { p: Pose; t: number; fear: boolean }) {
       <path d="M-84 -9Q-81 -94 -28 -61L27 -61Q85 -95 85 -9C118 70 -117 70 -84 -9Z" fill={`url(#${id})`}/>
       <ellipse cy="25" rx="68" ry="27" fill="#fff2a2"/>
       {sides.map(s => <g key={s}>
-        <ellipse cx={s*44} cy="-25" rx="29" ry="32" fill="white"/>
+        <ellipse cx={s*44} cy="-25" rx="29" ry="32" fill={sleep ? '#6f9cf4' : 'white'}/>
+        {sleep && <path d={`M${s*44 - 18} -20q18 16 36 0`} fill="none" strokeWidth="6"/>}
         <path transform={`translate(${s*42} -55) rotate(${s*15 + p.stride*12})`} d="M-10 4L4 -40H27L12 -23H25L-5 8L1 -9Z" fill="#ffcd21" strokeWidth="3"/>
       </g>)}
-      <g transform="translate(0 -28)"><Eyes blink={t%2.4 > 2.27 || p.press > .86} look={fear ? -6 : 7} lift={p.leap} small/></g>
-      {fear || p.leap > .1 || p.spin % 1 !== 0 ? <ellipse cy="25" rx="17" ry={11 + abs(sin(t*12))*8} fill="#93274b"/> :
+      {!sleep && <g transform="translate(0 -28)"><Eyes blink={t%2.4 > 2.27 || p.press > .86} look={fear ? -6 : 7} lift={p.leap} small/></g>}
+      {sleep ? <ellipse cy="26" rx={22 + 5*sin(t*3)} ry={14 + 5*sin(t*3)} fill="#93274b"/> : fear || p.leap > .1 || p.spin % 1 !== 0 ? <ellipse cy="25" rx="17" ry={11 + abs(sin(t*12))*8} fill="#93274b"/> :
         <path d="M-25 19Q0 29 25 19Q0 54 -25 19Z" fill="#ff7d88"/>}
     </g>
     {sides.map(s => <g key={s} transform={`translate(${s*59} 22) scale(${s} 1) rotate(${p.stride*s*46 - 54*p.leap - 23*p.join})`}>
