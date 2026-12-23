@@ -66,11 +66,11 @@ const yang = (pose: string, x = YANG1, more: Partial<Actor> = {}): Actor => ({ i
 // ── 佈置 ──────────────────────────────────────────
 /** 氣球：左上三顆、右上兩顆（染成不同顏色） */
 const balloons: Actor[] = [
-  { id: 'bl1', emoji: '🎈', x: 40, y: 22, size: 12, float: true },
-  { id: 'bl2', emoji: '🎈', x: 49, y: 18, size: 12, float: true, tint: 'hue-rotate(200deg)' },
-  { id: 'bl3', emoji: '🎈', x: 57, y: 23, size: 11, float: true, tint: 'hue-rotate(60deg) brightness(1.1)' },
-  { id: 'bl4', emoji: '🎈', x: 104, y: 19, size: 12, float: true, tint: 'hue-rotate(270deg)' },
-  { id: 'bl5', emoji: '🎈', x: 113, y: 23, size: 11, float: true, tint: 'hue-rotate(110deg)' },
+  { id: 'bl1', emoji: '🎈', x: 40, y: 22, size: 12, float: true, deco: true },
+  { id: 'bl2', emoji: '🎈', x: 49, y: 18, size: 12, float: true, tint: 'hue-rotate(200deg)', deco: true },
+  { id: 'bl3', emoji: '🎈', x: 57, y: 23, size: 11, float: true, tint: 'hue-rotate(60deg) brightness(1.1)', deco: true },
+  { id: 'bl4', emoji: '🎈', x: 104, y: 19, size: 12, float: true, tint: 'hue-rotate(270deg)', deco: true },
+  { id: 'bl5', emoji: '🎈', x: 113, y: 23, size: 11, float: true, tint: 'hue-rotate(110deg)', deco: true },
 ]
 const BALLOON_IDS = balloons.map((b) => b.id)
 /** 氣球一直輕輕晃（每顆節奏不一樣） */
@@ -1222,7 +1222,7 @@ const scenes: Scenes = {
       { at: 3.0, kind: 'burst', x: BIG_X + 2, y: 52, emoji: '😰', n: 1, dur: 1.5, scale: 1.6 },
       { at: 4.0, kind: 'burst', x: BIG_X + 18, y: 38, emoji: '💦', n: 4, dur: 0.6, scale: 1.0 },
     ],
-    camera: [START, closeUp(0.9, 0.5, JUMP_VIEW, 1.3), holdWide(4.5, 0.6)],
+    camera: [START, closeUp(0.9, 0.5, JUMP_VIEW, 1.1), holdWide(4.5, 0.6)],
     cues: [
       { at: 0.4, sfx: 'boing' },
       { at: 1.05, sfx: 'clink' },
@@ -1394,7 +1394,7 @@ const scenes: Scenes = {
       { at: 4.0, kind: 'pop', actor: 'yang', emoji: '😱', dx: -8, dur: 0.6 },
       { at: 5.1, kind: 'burst', x: BIG_X - 10, y: 40, emoji: '💨', n: 1, dur: 0.5, scale: 1.2 },
     ],
-    camera: [START, closeUp(1.0, 0.4, KISS_VIEW, 1.3), holdWide(3.7, 0.4)],
+    camera: [START, closeUp(1.0, 0.4, KISS_VIEW, 1.1), holdWide(3.7, 0.4)],
     cues: [
       { at: 1.4, sfx: 'blip' },
       { at: 1.45, say: '陀螺親大陀螺。大陀螺臉紅了！' },

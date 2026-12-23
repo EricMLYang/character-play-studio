@@ -398,7 +398,7 @@ const scenes: Scenes = {
     camera: [
       ...fixed(),
       { at: 0.85, dur: 0.4, do: 'shake', amount: 1.4 },
-      zoom(1.0, 0.4, 2.6, 60.5, 72.7),
+      zoom(1.0, 0.4, 1.7, 92, 85),
       zoom(4.15, 0.3, 1.05, 80, 45),
       BASE(5.35, 0.4),
       { at: 5.95, dur: 0.3, do: 'shake', amount: 1 },

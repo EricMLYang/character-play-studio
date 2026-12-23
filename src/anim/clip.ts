@@ -27,6 +27,8 @@ export type Actor = {
   float?: boolean
   /** 畫在關燈的黑幕上面（黑暗中發亮的眼睛） */
   top?: boolean
+  /** 只是佈景（輕輕晃的燈籠、氣球、旁邊的房子）：會動也不算「在演」，自動取景不管它，才推得近真正在演的人 */
+  deco?: boolean
   /** CSS filter，例如把熊染黑：brightness(.45) */
   tint?: string
   /**
@@ -1350,11 +1352,12 @@ export function autoCamGrid(clip: Clip) {
   // 每一格要框住的範圍（左、右、上、下）；沒有要框的就是 NaN
   const box = [0, 1, 2, 3].map(() => new Float32Array(n).fill(NaN))
   const postAt = (i: number) => v2 || i * CAM_DT > done
+  const deco = new Set(clip.actors.filter((a) => a.deco).map((a) => a.id))
   for (let i = 0; i < n; i++) {
     if (banned[i]) continue
     const t = i * CAM_DT
     const post = postAt(i)
-    const all = baseActorsAt(clip, t).filter((a) => a.visible && a.o > 0.3 && a.size * a.s <= 50 && a.x > -8 && a.x < 168 && a.y > -15 && a.y < 100)
+    const all = baseActorsAt(clip, t).filter((a) => !deco.has(a.id) && a.visible && a.o > 0.3 && a.size * a.s <= 50 && a.x > -8 && a.x < 168 && a.y > -15 && a.y < 100)
     const busy = (id: string) => moves.some((m) => m.actor === id && m.at - 0.4 <= t && m.at + durOf(m) + 0.4 >= t)
       || (clip.fx ?? []).some((f) => (f.actor === id || f.target === id) && f.at - 0.2 <= t && f.at + (f.dur ?? FX_DUR[f.kind]) + 0.2 >= t)
     const act = all.filter((a) => busy(a.id))

@@ -144,6 +144,8 @@ const scenes: Scenes = {
     camera: frame(5.2),
     cues: [
       { at: 0.5, say: '夜晚，月公公在天上睡。' },
+      { at: 2.9, sfx: 'bubble' },
+      { at: 4.0, sfx: 'deflate' },
     ],
   }),
 
