@@ -150,7 +150,8 @@ export default function Scene({q,stage,pick=-1,branch=-1,strokes,preview}:SceneP
     </>}
     {finale && <>
       {Array.from({length:12},(_,i)=><Prop key={i} x={398+cos(i*1.7)*run*340} y={170+sin(i*2)*run*144} size={28+9*sin(t*4+i)}>✨</Prop>)}
-      <g transform={`translate(${400+223*run} ${162-69*run}) scale(${1-.61*run})`}>
+      {/* 字卡縮到右上的天空；追火車那關小豬跑在右邊，改縮到左上，不壓到耳朵 */}
+      <g transform={`translate(${400+(q.id==='express'?-215:223)*run} ${162-69*run}) scale(${1-.61*run})`}>
         <rect x="-88" y="-88" width="176" height="176" rx="32" fill="#fff9e9" stroke="#f6ba47" strokeWidth="9"/>
         {strokes?.length?<g transform="scale(.155 -.155) translate(-512 -388)" fill="none" stroke={ink} strokeWidth="60" strokeLinecap="round" strokeLinejoin="round">
           {strokes.map((s,i)=><polyline key={i} points={s.join(' ')}/>)}
