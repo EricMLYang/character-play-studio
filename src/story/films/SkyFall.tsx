@@ -1,5 +1,5 @@
 import {useId,type ReactNode} from 'react'
-import {Art,At,Pop,ink,sin,cos,abs,seq,sides,timing,type Shot,type Reel} from './ReelKit'
+import {Art,At,Gust,Pop,ink,sin,cos,abs,seq,sides,timing,type Shot,type Reel} from './ReelKit'
 import {Actor,Bitten,Puff,Shadow,Sweat} from './PullDoor'
 import {Daylight} from './FrostLion'
 import {rumble} from '../../lib/sfx'
@@ -221,7 +221,7 @@ function SkyFall({page:p,c,t,hits,pulse}:Shot){
       hero=<><Shadow x={hx+80*back1} rx={78} y={GROUND+3}/><Actor who="hercules" pose={t<3?'sneeze':t<4.4?'surprised':'scared'} x={hx+80*back1} y={GROUND-26*a(1.6,.5)-(t>3?26*abs(sin((t-3)*4.6)):0)} size={280} r={12*a(1.6,.8)+(t>3?6*sin((t-3)*3):0)}/></>
       H=mix(HELD,-460,boom*(2-boom));slope=.5*sin(boom*8)*(1-boom);sag=78+90*boom
       front.push(<Leaf key="f" x={hx-40-560*k(1.6,.8)} y={262-120*k(1.6,.8)} r={900*k(1.6,.8)} s={.8}/>,<Puff key="1" x={hx-120} y={300} k={k(1.6,.8)} n={11}/>)
-      front.push(<g key="l" opacity={span(1.6,2.7,.12)}>{seq(9).map(i=><path key={i} d={`M${hx-60-40*i%70} ${284+i*4-18}L${hx-300-i*24} ${120+i*42}`} stroke="#fff" strokeWidth="9" strokeLinecap="round" strokeDasharray="60 40" strokeDashoffset={-t*700}/>)}</g>)
+      front.push(<Gust key="l" x={hx-52} y={286} k={k(1.58,.62)} reach={430} spread={120}/>,<Gust key="l2" x={hx-52} y={286} k={k(1.95,.7)} reach={380} spread={84} drops={6}/>)
     }
     shake=11*span(1.6,2.6,.15)
     bx=632+70*(e(1.6,.4)-e(3.4,.8));br=22*span(1.65,3.2,.3)*sin(t*16);bpose=t<1.6?'scared':t<3.3?'flee':'surprised';by-=26*span(1.7,3.2,.3)+(t>3.4?20*abs(sin((t-3.4)*5.5)):0)

@@ -1,5 +1,5 @@
 import {useId, type ComponentType, type ReactNode} from 'react'
-import {flameJet} from '../../anim/shape'
+import {flameJet,swipe} from '../../anim/shape'
 
 export const ink='#442544'
 export const {sin,cos,PI,abs}=Math
@@ -64,6 +64,16 @@ export function Flame({x,y,to,width,reach,t}:{x:number;y:number;to:Point;width:n
   const s=5,fx=flameJet(-9,99,{x:x/s,y:y/s},{x:(x+(to[0]-x)*reach)/s,y:(y+(to[1]-y)*reach)/s},width*reach/s)
   if(reach<.05||!fx.draw)return null
   return <g transform={`scale(${s})`}>{fx.draw(t,()=>({x:0,y:0})).map((p,i)=><path key={i} d={p.d} fill={p.fill??'none'} stroke={p.stroke} strokeWidth={p.sw} strokeLinejoin="round" opacity={p.o}/>)}</g>
+}
+/** 打噴嚏、一口氣吹出去：幾股頭尖尾尖、會彎的風，夾著水珠。k 0→1 是吹出去多遠（不要畫成一根根白棍子） */
+export function Gust({x,y,k,reach=260,spread=110,drops=10}:{x:number;y:number;k:number;reach?:number;spread?:number;drops?:number}){
+  if(k<=0||k>=1)return null
+  const at=(u:number,lane:number)=>({x:x-reach*u,y:y+lane*spread*u**.8+14*sin(u*7+lane*4)})
+  return <g opacity={Math.min(1,(1-k)*2.5)}>
+    {seq(5).map(i=>{const lane=(i-2)/2,head=Math.min(1,k*1.9+i%2*.12),tail=Math.max(0,head-.62)
+      return <path key={i} d={swipe(seq(13).map(j=>at(tail+(head-tail)*j/12,lane)),i%2?15:22,true)} fill="#fff" stroke="#cfe9f7" strokeWidth="2" strokeLinejoin="round"/>})}
+    {seq(drops).map(i=>{const p=at(Math.min(1.25,k*(.8+i%4*.17)),(i*7%11-5)/4.4);return <circle key={'d'+i} cx={p.x} cy={p.y} r={5+i%3*3} fill="#9fdcff" stroke="#5fb6e6" strokeWidth="2"/>})}
+  </g>
 }
 export function Pop({x,y,k,color='#ffe64a'}:{x:number;y:number;k:number;color?:string}){
   if(k<=0||k>=1)return null

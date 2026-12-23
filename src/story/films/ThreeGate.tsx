@@ -1,5 +1,5 @@
 import {useId,type ReactNode} from 'react'
-import {At,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot,type Reel} from './ReelKit'
+import {At,Gust,Pop,timing,ink,sin,cos,abs,PI,sides,seq,type Shot,type Reel} from './ReelKit'
 import {achoo} from '../../lib/sfx'
 import {track,mix,clamp,R,lerp,toss,rot,smooth,limbEnd,Limb,Puff,Spark,Dizzy,Drop,Ask,Bark,Rumble,Snore,
   Dog,GroundShadow,DOG,HEADS,HS,hk,hf,faces,H,H3,aim,hpt,headOf,noseOf,mouthOf,mouthY,bellyAt,pant,neckCurve,wpt,FUR,FUR2,PINK,
@@ -648,7 +648,7 @@ function scene0(page:string,c:string,t:number):Out{
     const blow=k(3.9,.6)
     return {D,F,C,CF,crack:CR,front:<>
       {seq(3).map(i=><Bark key={i} x={mx-10} y={my-6} k={k(3.88+i*.12,.4)} s={1.6}/>)}
-      {blow>0&&blow<1&&seq(4).map(i=><path key={i} d={`M${mx-60-200*blow} ${my-30+i*22}h${-70}`} stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity={1-blow}/>)}
+      <Gust x={mx-24} y={my+4} k={blow} reach={250} spread={54} drops={4}/>
       {t>2.98&&t<3.5&&seq(3).map(i=>{const g=((t-2.98)*3+i*.33)%1;return <Drop key={i} x={fc[0]-30+i*30} y={fc[1]+10+30*g} s={.8}/>})}
       {t>4.55&&t<5.5&&<Dizzy x={cpt(C,0,-40,true)[0]} y={cpt(C,0,-40,true)[1]} t={t} s={.8}/>}
       <Puff x={C.x} y={404} k={k(4.55,.5)} s={.5} color="#fff4d6" edge="#e0c98a"/>
@@ -1024,7 +1024,7 @@ function scene0(page:string,c:string,t:number):Out{
       {t>3.86&&t<4.4&&HEADS.map((h,i)=>{const [x,y]=hpt(D,h,0,-44);return seq(4).map(j=>{const kk=k(3.86,.5);return <Flake key={h+j} x={x+(j-1.5)*30*kk*2} y={y-60*kk+90*kk*kk} s={.9*(1-kk)} r={j*40+kk*200}/>})})}
       {blast>0&&blast<1&&HEADS.map((h,i)=>{const [mx,my]=mouthOf(D,h);return <g key={h}>
         <Puff x={lerp(mx,200,blast)} y={lerp(my,300,blast)} k={blast} s={.55}/>
-        {seq(3).map(j=><path key={j} d={`M${mx-30-240*blast} ${my-20+j*20}h${-60}`} stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity={1-blast}/>)}</g>})}
+        <Gust x={mx-20} y={my} k={blast} reach={280} spread={34} drops={0}/></g>})}
       {pile>0&&<At x={78} y={414} s={pile}><path d="M-70 0Q-72 -40 -40 -56Q-10 -78 24 -60Q64 -50 70 0Z" fill="#fff" stroke="#9fc3ef" strokeWidth="5"/>
         <path d="M-40 -34Q-20 -46 0 -40M14 -48Q30 -50 44 -34" fill="none" stroke="#d6e6fb" strokeWidth="5"/></At>}
       <Puff x={84} y={380} k={k(5.6,.6)} s={.8} color="#fff" edge="#9fc3ef"/>
@@ -1060,7 +1060,7 @@ function scene0(page:string,c:string,t:number):Out{
     const CF=t<1.05?cf('grin','sly'):t<1.45?cf('shock','squeeze'):t<2.3?cf('strain','squeeze'):t<2.8?cf('shock','squeeze'):t<3.85?cf('puff','wide'):t<4.5?cf('shock','wide'):t<5.45?cf('grin','sly'):cf('grin','happy')
     const [mhx,mhy]=headOf(D,'M'), [lhx,lhy]=headOf(D,'L'), [rhx,rhy]=headOf(D,'R')
     const umb=1-.26*a(1.0,.35)-.26*a(2.3,.35)
-    const gust=(at:number,[x,y]:P)=>{const g=k(at,.45);return g>0&&g<1?seq(4).map(i=><path key={at+'_'+i} d={`M${x-20-120*g} ${y-10+i*18}h${-60}`} stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity={1-g}/>):null}
+    const gust=(at:number,[x,y]:P)=><Gust key={at} x={x+6} y={y+18} k={k(at,.5)} reach={210} spread={42} drops={0}/>
     return {D,F,C,CF,crack:CR,umb,swing:span(1.0,1.8,.2)+span(2.3,3.1,.2),front:<>
       <Snore x={rhx+30} y={rhy+20} t={t+9} s={.7}/>
       <Snore x={mhx-26} y={mhy+24} t={t+10} s={.8}/>
