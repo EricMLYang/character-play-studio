@@ -5,16 +5,21 @@ import type { Scenes } from './index'
 const bg = { top: '#ffcd87', bottom: '#fff2cc', floor: '#dfaa79', scenery: 'room' as const }
 const dad = (at: number, pose: string) => swap(at, 'dad', 'hero:eric/' + pose)
 const frog = (at: number, pose: string) => swap(at, 'frog', 'hero:boomfrog/' + pose)
-const asleep = [actor('dad', 'hero:eric/sleep', 65, 63, 33), actor('frog', 'hero:boomfrog/idle', 104, 66, 25)]
-const awake = [actor('dad', 'hero:eric/idle', 65, 63, 33), actor('frog', 'hero:boomfrog/flat', 104, 66, 25)]
+/** 牆上的窗戶，太陽在外面：整本都在，換頁才不會忽然不見 */
+const view = [
+  { ...actor('win', 'prop:window', 85, 30, 30), float: true, deco: true },
+  { ...actor('sun', 'prop:sun-happy', 85, 27, 9), float: true, deco: true },
+]
+const asleep = [...view, actor('dad', 'hero:eric/sleep', 65, 63, 33), actor('frog', 'hero:boomfrog/idle', 104, 66, 25)]
+const awake = [...view, actor('dad', 'hero:eric/idle', 65, 63, 33), actor('frog', 'hero:boomfrog/flat', 104, 66, 25)]
 const snore = { at: 2.9, kind: 'zzz' as const, actor: 'dad', dur: 1.3 }
 const bolts = { at: 1.1, kind: 'burst' as const, actor: 'frog', emoji: '⚡', n: 7 }
 
 export default {
   nap: scene({
-    bg, duration: 4.6, actors: [...asleep, { ...actor('sun', '🌞', 85, 45, 16), float: true }],
-    moves: [move(0.15, 'sun', 85, 25, 1.4), frog(0.9, 'point'), act(1.6, 'dad', 'squash', 1.5, -0.18),
-      act(2.3, 'sun', 'vanish', 0.5), frog(2.8, 'ponder'), frog(4.1, 'idle'),
+    bg, duration: 4.6, actors: asleep.map((a) => ({ ...a, ...(a.id === 'sun' ? { y: 38 } : {}), deco: false })),
+    moves: [move(0.15, 'sun', 85, 27, 1.4), frog(0.9, 'point'), act(1.6, 'dad', 'squash', 1.5, -0.18),
+      act(1.5, 'sun', 'spin', 1.2), frog(2.8, 'ponder'), frog(4.1, 'idle'),
       { at: 3.2, actor: 'frog', do: 'tilt', amount: -7, dur: 0.7 },
       { at: 3.3, actor: 'dad', do: 'squash', amount: -0.1, dur: 1.1 },
     ],
@@ -33,9 +38,10 @@ export default {
     cues: [{ at: 0.35, say: '雷蛙一叫，爸爸跳起來！' }, sound(1.1, 'rumble'), sound(1.4, 'boing'), sound(2.7, 'bonk')],
   }),
   'trick:吃': scene({
-    bg, duration: 4.5, actors: [...asleep, actor('food', '🥟', 42, 66, 16, true)],
-    moves: [act(0.1, 'food', 'pop', 0.35), dad(0.65, 'drool'), move(0.75, 'food', 60, 59, 0.9, 10),
-      dad(1.45, 'eat'), act(1.5, 'food', 'vanish', 0.35), act(1.9, 'dad', 'squash', 0.6, 0.22),
+    bg, duration: 4.5, actors: [...asleep, actor('food', 'prop:dumpling', 42, 66, 16, true)],
+    moves: [act(0.1, 'food', 'pop', 0.35), dad(0.65, 'drool'), move(0.75, 'food', 55, 64, 0.8, 8), act(0.75, 'food', 'scaleTo', 0.8, 0.6),
+      swap(1.6, 'food', 'prop:dumpling-bite'), act(1.6, 'dad', 'squash', 0.25, 0.12), act(1.85, 'food', 'scaleTo', 0.12, 0.7),
+      act(1.85, 'dad', 'squash', 0.25, 0.12), act(2.1, 'food', 'vanish', 0.1), dad(2.1, 'full'), act(2.1, 'dad', 'squash', 0.4, 0.2),
       dad(2.7, 'sleep'), frog(2.7, 'surprised'), frog(4.1, 'idle'),
       { at: 3.2, actor: 'dad', do: 'squash', amount: -0.1, dur: 1.1 },
       { at: 3.4, actor: 'frog', do: 'shake', amount: 0.7, dur: 0.4 },
@@ -43,11 +49,11 @@ export default {
     fx: [snore], cues: [{ at: 0.4, say: '爸爸吃一個餃子，再睡！' }, sound(0.15, 'plop'), sound(1.8, 'gulp')],
   }),
   'trick:跑': scene({
-    bg, duration: 4.4, actors: [...asleep, { ...actor('dream', '💭', 65, 37, 17, true), float: true }],
-    moves: [dad(0.2, 'dash'), act(0.25, 'dream', 'pop', 0.4), move(0.5, 'dad', 29, 63, 1),
-      move(0.95, 'dream', 29, 37, 1), { at: 1.5, actor: 'dad', do: 'flip' }, move(1.6, 'dad', 65, 63, 1.15),
-      move(2, 'dream', 105, 40, 1.15), { at: 2.8, actor: 'dad', do: 'flip' }, dad(2.8, 'sleep'),
-      frog(3, 'scared'), act(3.2, 'dream', 'vanish', 0.4), frog(4, 'idle')],
+    bg, duration: 4.4, actors: [...asleep, { ...actor('dream', '💭', 65, 37, 17, true), float: true }, { ...actor('food', 'prop:dumpling', 65, 35.5, 9, true), float: true }],
+    moves: [dad(0.2, 'dash'), act(0.25, 'dream', 'pop', 0.4), act(0.35, 'food', 'pop', 0.4), move(0.5, 'dad', 29, 63, 1),
+      move(0.95, 'dream', 29, 37, 1), move(0.95, 'food', 29, 35.5, 1), { at: 1.5, actor: 'dad', do: 'flip' }, move(1.6, 'dad', 65, 63, 1.15),
+      move(2, 'dream', 105, 40, 1.15), move(2, 'food', 105, 38.5, 1.15), { at: 2.8, actor: 'dad', do: 'flip' }, dad(2.8, 'sleep'),
+      frog(3, 'scared'), act(3.2, 'dream', 'vanish', 0.4), act(3.2, 'food', 'vanish', 0.4), frog(4, 'idle')],
     fx: [snore], cues: [{ at: 0.4, say: '爸爸跑了，夢也跑了！' }, sound(0.5, 'whoosh'), sound(2, 'slide'), sound(3.2, 'poof')],
   }),
   'trick:笑': scene({
