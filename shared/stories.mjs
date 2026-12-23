@@ -39,12 +39,12 @@ export const STORIES = [
       { id: 'snow', text: '下雪了，小豬好冷。' },
       { id: 'warm', ask: '給他＿！', options: [
         { char: '火', emoji: '🔥', text: '有火了，不冷了！', ok: true },
-        { char: '雪', emoji: '⛄', text: '太冷了！太冷了！' },
+        { char: '雪', emoji: 'prop:snowman', text: '太冷了！太冷了！' },
       ] },
       { id: 'hungry', text: '小豬想吃飯了。' },
       { id: 'food', ask: '給他＿！', options: [
         { char: '餅', emoji: '🍪', text: '好好吃的餅！', ok: true },
-        { char: '石', emoji: '🪨', text: '石不能吃！' },
+        { char: '石', emoji: 'prop:rock', text: '石不能吃！' },
       ] },
       { id: 'hug', text: '小豬笑了。他抱抱我！' },
     ],
@@ -56,13 +56,13 @@ export const STORIES = [
       { id: 'fly', text: '球飛上天了！' },
       { id: 'tree', text: '球在樹上了。他太矮了！' },
       { id: 'help', ask: '叫＿來！', options: [
-        { char: '象', emoji: '🐘', text: '象好高！象把球給他了！', ok: true },
-        { char: '龜', emoji: '🐢', text: '龜好慢！太慢了！' },
-        { char: '猴', emoji: '🐵', text: '猴想玩他的球！不給他！' },
+        { char: '象', emoji: 'prop:elephant', text: '象好高！象把球給他了！', ok: true },
+        { char: '龜', emoji: 'prop:turtle', text: '龜好慢！太慢了！' },
+        { char: '猴', emoji: 'prop:monkey', text: '猴想玩他的球！不給他！' },
       ] },
       { id: 'thanks', text: '楊捷睿笑了。他抱抱象。' },
       { id: 'again', ask: '象也想玩＿！', options: [
-        { char: '球', emoji: '🌙', text: '象打球！球飛上天了！', ok: true },
+        { char: '球', emoji: 'prop:moon-happy', text: '象打球！球飛上天了！', ok: true },
         { char: '水', emoji: '💦', text: '象給他水！好冷的水！', ok: true },
       ] },
     ],
@@ -80,7 +80,7 @@ export const STORIES = [
       { id: 'zoom', text: '機器人快跑！太快了！太快了！' },
       { id: 'slow', ask: '叫他＿！', options: [
         { char: '慢', emoji: '🐌', text: '慢慢走，真乖。', ok: true },
-        { char: '快', emoji: '🚀', text: '太快了！他飛上天了！' },
+        { char: '快', emoji: 'hero:robot/fly', text: '太快了！他飛上天了！' },
         { char: '跳', emoji: '☁️', text: '他跳到雲上了！好高！' },
       ] },
       { id: 'gift', text: '機器人給我花。他愛我。' },
@@ -91,9 +91,9 @@ export const STORIES = [
     pages: [
       { id: 'mouth', text: '小龍的嘴好大。他愛吃！' },
       { id: 'eat', ask: '他吃＿！', all: true, options: [
-        { char: '瓜', emoji: '🍉', text: '好甜的瓜！' },
-        { char: '辣', emoji: '🌶️', text: '好辣！嘴裡有火了！' },
-        { char: '蟲', emoji: '🐛', text: '蟲在他的嘴裡跳！' },
+        { char: '瓜', emoji: 'prop:watermelon', text: '好甜的瓜！' },
+        { char: '辣', emoji: 'prop:chili', text: '好辣！嘴裡有火了！' },
+        { char: '蟲', emoji: 'prop:caterpillar', text: '蟲在他的嘴裡跳！' },
       ] },
       { id: 'full', text: '小龍的肚子大大的。他累了。' },
       { id: 'night', text: '夜晚，蟲在他的肚子裡叫。' },
@@ -106,14 +106,14 @@ export const STORIES = [
       { id: 'scared', text: '超人好怕！' },
       { id: 'light', ask: '給他＿！', options: [
         { char: '燈', emoji: '💡', text: '有燈了，不怕了！', ok: true },
-        { char: '雷', emoji: '🌩️', text: '打雷了！好怕！好怕！' },
-        { char: '蛇', emoji: '🐍', text: '有蛇！快跑！' },
+        { char: '雷', emoji: '⛈️', text: '打雷了！好怕！好怕！' },
+        { char: '蛇', emoji: 'prop:snake-flower', text: '有蛇！快跑！' },
       ] },
       { id: 'shadow', text: '牆上有大大的黑熊！' },
       { id: 'kitten', text: '那不是熊。是小小的貓！' },
       { id: 'pet', ask: '小貓要＿！', options: [
         { char: '抱', emoji: '💗', text: '超人抱抱小貓。不怕了。', ok: true },
-        { char: '魚', emoji: '🐟', text: '小貓吃魚。超人也想吃！', ok: true },
+        { char: '魚', emoji: 'prop:fish', text: '小貓吃魚。超人也想吃！', ok: true },
       ] },
       { id: 'brave', text: '超人再也不怕黑了。' },
     ],
@@ -126,14 +126,14 @@ export const STORIES = [
       { id: 'door', text: '前面有一個大門。' },
       { id: 'who', ask: '門後是＿！', options: [
         { char: '姑', emoji: '🍬', text: '姑姑給他好多糖！', ok: true },
-        { char: '獅', emoji: '🦁', text: '是獅子！快跑！' },
-        { char: '熊', emoji: '🐻', text: '熊在睡。不要叫他！' },
+        { char: '獅', emoji: 'prop:lion-roar', text: '是獅子！快跑！' },
+        { char: '熊', emoji: 'prop:bear-roar', text: '熊在睡。不要叫他！' },
       ] },
       { id: 'bag', text: '好多糖！他要回家了。' },
       { id: 'ride', ask: '他坐＿回家！', options: [
-        { char: '車', emoji: '🚗', text: '坐車回家，好快！', ok: true },
+        { char: '車', emoji: 'hero:car/fast', text: '坐車回家，好快！', ok: true },
         { char: '馬', emoji: '🐎', text: '馬跑太快了！糖都飛了！', ok: true },
-        { char: '雲', emoji: '☁️', text: '雲太高了！他好怕！' },
+        { char: '雲', emoji: 'prop:cloud-dark', text: '雲太高了！他好怕！' },
       ] },
       { id: 'home', text: '到家了。他累了，睡了。' },
     ],
@@ -144,15 +144,15 @@ export const STORIES = [
       { id: 'table', text: '桌上有一個大蛋糕。' },
       { id: 'cat', text: '小老鼠想偷吃。貓在睡。' },
       { id: 'cross', ask: '他要＿過去！', options: [
-        { char: '爬', emoji: '🤫', text: '慢慢爬，貓沒聽到。', ok: true },
-        { char: '跑', emoji: '🙀', text: '貓聽到了！快回去！' },
-        { char: '跳', emoji: '🐾', text: '他跳到貓的頭上了！' },
+        { char: '爬', emoji: 'prop:cat-sit', text: '慢慢爬，貓沒聽到。', ok: true },
+        { char: '跑', emoji: 'prop:cat', text: '貓聽到了！快回去！' },
+        { char: '跳', emoji: 'prop:cat-push', text: '他跳到貓的頭上了！' },
       ] },
       { id: 'wake', text: '貓起來了！貓也想吃！' },
       { id: 'feed', ask: '給貓吃＿的！', options: [
-        { char: '甜', emoji: '🧁', text: '甜甜的蛋糕！貓笑了。', ok: true },
-        { char: '酸', emoji: '🍋', text: '好酸！貓的毛都起來了！' },
-        { char: '苦', emoji: '🤢', text: '好苦！貓的臉綠了！' },
+        { char: '甜', emoji: '🍰', text: '甜甜的蛋糕！貓笑了。', ok: true },
+        { char: '酸', emoji: 'prop:lemon-bite', text: '好酸！貓的毛都起來了！' },
+        { char: '苦', emoji: 'prop:tea', text: '好苦！貓的臉綠了！' },
       ] },
       { id: 'share', text: '貓和小老鼠一起吃蛋糕。' },
     ],
@@ -163,16 +163,16 @@ export const STORIES = [
       { id: 'beans', text: '小恐龍吃了好多豆。' },
       { id: 'belly', text: '他的肚子叫了。屁要來了！' },
       { id: 'blast', ask: '屁噴到＿了！', all: true, options: [
-        { char: '花', emoji: '🌸', text: '花聞到屁，不笑了！' },
-        { char: '蜂', emoji: '🐝', text: '蜂飛不起來了！' },
-        { char: '象', emoji: '🐘', text: '屁太大了！象飛上天了！' },
+        { char: '花', emoji: '🌻', text: '花聞到屁，不笑了！' },
+        { char: '蜂', emoji: 'prop:bee', text: '蜂飛不起來了！' },
+        { char: '象', emoji: 'prop:elephant', text: '屁太大了！象飛上天了！' },
       ] },
       { id: 'alone', text: '大家都怕他的屁。他哭了。' },
       { id: 'stuck', text: '小車沒電了，不會走。' },
       { id: 'push', ask: '小恐龍用＿推車！', options: [
-        { char: '屁', emoji: '🚀', text: '好大的屁！小車跑好快！', ok: true },
-        { char: '手', emoji: '✋', text: '用手推，車不走。' },
-        { char: '頭', emoji: '💫', text: '用頭推！頭上有星星！' },
+        { char: '屁', emoji: 'hero:car/fast', text: '好大的屁！小車跑好快！', ok: true },
+        { char: '手', emoji: 'hero:rex/push', text: '用手推，車不走。' },
+        { char: '頭', emoji: 'hero:rex/dizzy', text: '用頭推！頭上有星星！' },
       ] },
       { id: 'love', text: '大家都愛他的屁了！' },
     ],
@@ -183,15 +183,15 @@ export const STORIES = [
       { id: 'light', text: '夜晚，天上有光。' },
       { id: 'come', text: '外星人來了！他想玩。' },
       { id: 'grab', ask: '光把＿拉上去！', all: true, options: [
-        { char: '牛', emoji: '🐄', text: '牛飛上天了！牛在叫！' },
-        { char: '爸', emoji: '🧔', text: '爸爸飛上天了！爸爸好怕！' },
-        { char: '豬', emoji: '🐷', text: '小豬也上去了！他在笑！' },
+        { char: '牛', emoji: 'prop:cow-drink', text: '牛飛上天了！牛在叫！' },
+        { char: '爸', emoji: 'hero:eric/surprised', text: '爸爸飛上天了！爸爸好怕！' },
+        { char: '豬', emoji: 'hero:pig/giggle', text: '小豬也上去了！他在笑！' },
       ] },
       { id: 'heavy', text: '太多了！外星人飛不起來了！' },
       { id: 'gift', ask: '外星人給我＿！', options: [
         { char: '星', emoji: '⭐', text: '好美的星星！', ok: true },
-        { char: '蛋', emoji: '🐣', text: '蛋裡有小外星人！', ok: true },
-        { char: '石', emoji: '🌑', text: '是天上來的石！', ok: true },
+        { char: '蛋', emoji: 'prop:egg', text: '蛋裡有小外星人！', ok: true },
+        { char: '石', emoji: 'prop:rock', text: '是天上來的石！', ok: true },
       ] },
       { id: 'bye', text: '再見，外星人！' },
     ],
@@ -203,15 +203,15 @@ export const STORIES = [
       { id: 'sleep', text: '早上了。爸爸在睡。' },
       { id: 'want', text: '楊捷睿想玩。爸爸不起來！' },
       { id: 'wake', ask: '用＿叫他！', options: [
-        { char: '肉', emoji: '🍖', text: '爸爸聞到肉了。他起來了！', ok: true },
-        { char: '蛙', emoji: '🐸', text: '蛙在他的頭上叫。他沒聽到！' },
-        { char: '冰', emoji: '🧊', text: '好冰！爸爸跳到天上了！' },
+        { char: '肉', emoji: 'prop:meat', text: '爸爸聞到肉了。他起來了！', ok: true },
+        { char: '蛙', emoji: 'prop:frog-jump', text: '蛙在他的頭上叫。他沒聽到！' },
+        { char: '冰', emoji: 'prop:ice', text: '好冰！爸爸跳到天上了！' },
       ] },
       { id: 'up', text: '爸爸起來了！一起玩！' },
       { id: 'game', ask: '爸爸是大＿！', all: true, options: [
         { char: '馬', emoji: '🐎', text: '爸爸是大馬！跑好快！' },
         { char: '山', emoji: '⛰️', text: '爸爸是大山！爬上去了！' },
-        { char: '熊', emoji: '🐻', text: '爸爸是大熊！抱抱！' },
+        { char: '熊', emoji: 'prop:bear', text: '爸爸是大熊！抱抱！' },
       ] },
       { id: 'tired', text: '玩了好多。爸爸累了。' },
       { id: 'end', text: '爸爸睡了。楊捷睿也睡了。' },
@@ -225,9 +225,9 @@ export const STORIES = [
       { id: 'gone', text: '桌上的包子不見了！' },
       { id: 'clue', text: '豬偵探來了。小偷有大大的耳！' },
       { id: 'who', ask: '小偷是＿！', options: [
-        { char: '兔', emoji: '🐰', text: '是兔！兔的嘴裡有包子！', ok: true },
-        { char: '象', emoji: '🐘', text: '象太大了！門太小了！' },
-        { char: '蛇', emoji: '🐍', text: '不是蛇。蛇沒有耳！' },
+        { char: '兔', emoji: 'hero:bunny/eat', text: '是兔！兔的嘴裡有包子！', ok: true },
+        { char: '象', emoji: 'prop:elephant', text: '象太大了！門太小了！' },
+        { char: '蛇', emoji: 'prop:snake-flower', text: '不是蛇。蛇沒有耳！' },
       ] },
       { id: 'run', text: '兔跑了！跑好快！' },
       { id: 'throw', ask: '豬偵探丟＿！', options: [
@@ -248,12 +248,12 @@ export const STORIES = [
       { id: 'put', ask: '用＿打火！', options: [
         { char: '水', emoji: '💦', text: '水來了！火沒了！', ok: true },
         { char: '木', emoji: '🪵', text: '不能給火吃木！火大了！' },
-        { char: '茶', emoji: '🍵', text: '茶太少了！火在笑！' },
+        { char: '茶', emoji: 'prop:tea', text: '茶太少了！火在笑！' },
       ] },
       { id: 'more', text: '火沒了。他想再噴水！' },
       { id: 'spray', ask: '他噴＿！', all: true, options: [
-        { char: '龍', emoji: '🐉', text: '小龍不能噴火了！他哭了。' },
-        { char: '爸', emoji: '🍖', text: '爸爸的肉都是水了！' },
+        { char: '龍', emoji: 'hero:dino/surprised', text: '小龍不能噴火了！他哭了。' },
+        { char: '爸', emoji: 'prop:meat', text: '爸爸的肉都是水了！' },
         { char: '陽', emoji: '🌞', text: '太陽太高了！噴不到！' },
       ] },
       { id: 'wet', text: '大家都是水！消防車回家了。' },
@@ -268,13 +268,13 @@ export const STORIES = [
       { id: 'want', text: '楊捷睿想要媽媽笑。' },
       { id: 'give', ask: '給媽媽＿！', options: [
         { char: '花', emoji: '🌷', text: '媽媽聞到花，笑了！', ok: true },
-        { char: '蛇', emoji: '🐍', text: '有蛇！媽媽跳到爸爸的頭上！' },
-        { char: '冰', emoji: '🧊', text: '好冰！媽媽跳起來了！' },
+        { char: '蛇', emoji: 'prop:snake-flower', text: '有蛇！媽媽跳到爸爸的頭上！' },
+        { char: '冰', emoji: 'prop:ice', text: '好冰！媽媽跳起來了！' },
       ] },
       { id: 'eat', text: '媽媽想吃飯了。' },
       { id: 'dish', ask: '爸爸給媽媽＿的飯！', all: true, options: [
-        { char: '辣', emoji: '🌶️', text: '好辣！爸爸的嘴裡有火！' },
-        { char: '苦', emoji: '🥬', text: '好苦！大家的臉都綠了！' },
+        { char: '辣', emoji: 'prop:chili', text: '好辣！爸爸的嘴裡有火！' },
+        { char: '苦', emoji: 'prop:bokchoy', text: '好苦！大家的臉都綠了！' },
         { char: '甜', emoji: '🍰', text: '好甜！楊捷睿吃了好多！' },
       ] },
       { id: 'hug', text: '大家一起抱抱媽媽。' },
@@ -295,7 +295,7 @@ export const STORIES = [
       ] },
       { id: 'cry', text: '年獸哭了。他只是好餓。' },
       { id: 'feed', ask: '給他吃＿！', options: [
-        { char: '餃', emoji: '🥟', text: '好吃的餃子！年獸笑了！', ok: true },
+        { char: '餃', emoji: 'prop:dumpling-plate', text: '好吃的餃子！年獸笑了！', ok: true },
         { char: '糖', emoji: '🍭', text: '好甜的糖！他的嘴打不開了！' },
         { char: '燈', emoji: '🏮', text: '他吃了燈！肚子裡有光！' },
       ] },
@@ -311,15 +311,15 @@ export const STORIES = [
       { id: 'steal', text: '孫悟空偷吃豬八戒的果子。' },
       { id: 'back', text: '豬八戒回來了！快變！' },
       { id: 'hide', ask: '孫悟空變＿！', options: [
-        { char: '蟲', emoji: '🐛', text: '變小蟲了！豬八戒看不見他！', ok: true },
-        { char: '石', emoji: '🪨', text: '豬八戒坐在石上。他太胖了！' },
+        { char: '蟲', emoji: 'prop:caterpillar', text: '變小蟲了！豬八戒看不見他！', ok: true },
+        { char: '石', emoji: 'prop:rock', text: '豬八戒坐在石上。他太胖了！' },
         { char: '花', emoji: '🌸', text: '豬八戒聞花。花跑到鼻子裡了！' },
       ] },
       { id: 'hungry', text: '果子沒了。豬八戒好餓！' },
       { id: 'hair', ask: '猴毛變＿！', options: [
-        { char: '瓜', emoji: '🍉', text: '毛變大瓜了！豬八戒吃好多！', ok: true },
-        { char: '蜂', emoji: '🐝', text: '好多蜂！豬八戒快跑！' },
-        { char: '蟹', emoji: '🦀', text: '蟹拉他的鼻子！鼻子好大！' },
+        { char: '瓜', emoji: 'prop:watermelon', text: '毛變大瓜了！豬八戒吃好多！', ok: true },
+        { char: '蜂', emoji: 'prop:bee-sting', text: '好多蜂！豬八戒快跑！' },
+        { char: '蟹', emoji: 'prop:crab-pinch', text: '蟹拉他的鼻子！鼻子好大！' },
       ] },
       { id: 'full', text: '豬八戒吃太多了。他笑了。' },
       { id: 'cloud', text: '他們坐雲回家。雲飛好慢！' },
@@ -335,14 +335,14 @@ export const STORIES = [
       { id: 'cross', ask: '豬八戒＿過河！', options: [
         { char: '游', emoji: '🛟', text: '肚子大大的，游過去了！', ok: true },
         { char: '跳', emoji: '💦', text: '跳不過去！好多水！' },
-        { char: '走', emoji: '🐟', text: '走到水裡了！他不見了！' },
+        { char: '走', emoji: 'prop:fish', text: '走到水裡了！他不見了！' },
       ] },
       { id: 'eat', text: '到了！豬八戒吃瓜，吃了好多！' },
       { id: 'big', text: '肚子太大了！他游不回去了！' },
       { id: 'back', ask: '他坐＿過河！', options: [
-        { char: '瓜', emoji: '🍉', text: '坐在瓜皮上，過河了！', ok: true },
-        { char: '龜', emoji: '🐢', text: '龜太小了！龜起不來！' },
-        { char: '蝶', emoji: '🦋', text: '蝶拉不起來！蝶累了！' },
+        { char: '瓜', emoji: 'prop:watermelon-slice', text: '坐在瓜皮上，過河了！', ok: true },
+        { char: '龜', emoji: 'prop:turtle', text: '龜太小了！龜起不來！' },
+        { char: '蝶', emoji: 'prop:butterfly', text: '蝶拉不起來！蝶累了！' },
       ] },
       { id: 'home', text: '到家了。肚子叫了。他想再吃！' },
     ],
@@ -366,13 +366,13 @@ export const STORIES = [
       { id: 'win', text: '爸爸的陀螺不見了。爸爸哭了！' },
       { id: 'mom', text: '媽媽也要玩。媽媽的陀螺好大！' },
       { id: 'fight', ask: '叫陀螺＿！', options: [
-        { char: '跳', emoji: '👑', text: '跳到大陀螺的頭上了！大陀螺好怕！', ok: true },
+        { char: '跳', emoji: 'hero:yang/happy', text: '跳到大陀螺的頭上了！大陀螺好怕！', ok: true },
         { char: '打', emoji: '💥', text: '打不過！大陀螺太大了！' },
         { char: '親', emoji: '💋', text: '陀螺親大陀螺。大陀螺臉紅了！' },
       ] },
       { id: 'sky', text: '大陀螺飛上天，到蛋糕上了！' },
       { id: 'splat', ask: '蛋糕飛到＿的臉上！', all: true, options: [
-        { char: '爸', emoji: '👓', text: '爸爸看不見了！' },
+        { char: '爸', emoji: 'prop:cream-splat', text: '爸爸看不見了！' },
         { char: '媽', emoji: '🍓', text: '媽媽的頭上有蛋糕！好美！' },
         { char: '他', emoji: '😋', text: '他用嘴接到了！好好吃！' },
       ] },
@@ -386,13 +386,13 @@ export const STORIES = [
       { id: 'arena', text: '怪獸和小龍坐在門口。' },
       { id: 'charge', text: '人馬機器人來了！' },
       { id: 'duel', all: true, ask: '打＿！', options: [
-        { char: '龍', emoji: '🐉', text: '他打小龍，小龍睡了！' },
-        { char: '獸', emoji: '🐯', text: '怪獸坐好，他飛回去了！' },
+        { char: '龍', emoji: 'hero:dino/dizzy', text: '他打小龍，小龍睡了！' },
+        { char: '獸', emoji: 'hero:flyking/flat', text: '怪獸坐好，他飛回去了！' },
       ] },
       { id: 'idea', text: '楊捷睿來了，手上有根鳥毛！' },
       { id: 'tickle', ask: '摸摸＿！', options: [
         { char: '鼻', emoji: '👃', ok: true, text: '摸摸鼻子，怪獸笑到跳起來！' },
-        { char: '腳', emoji: '🦶', ok: true, text: '摸摸小腳，小龍笑到頭下腳上！' },
+        { char: '腳', emoji: 'prop:feather', ok: true, text: '摸摸小腳，小龍笑到頭下腳上！' },
       ] },
       { id: 'win', text: '怪獸跑了！他們大笑跑過門！' },
     ],
@@ -403,13 +403,13 @@ export const STORIES = [
       { id: 'theft', text: '小鼠偷了大鐘，抱在肚子前。' },
       { id: 'partners', text: '人馬機器人跳上火車！' },
       { id: 'speed', ask: '火車開＿了！', options: [
-        { char: '快', emoji: '🚂', text: '太快了！人馬的頭上有個包子！' },
-        { char: '慢', emoji: '🐢', ok: true, text: '慢慢開。聽！誰的肚子在叫？' },
+        { char: '快', emoji: 'prop:bao', text: '太快了！人馬的頭上有個包子！' },
+        { char: '慢', emoji: 'prop:turtle', ok: true, text: '慢慢開。聽！誰的肚子在叫？' },
       ] },
       { id: 'ring', text: '大鐘一叫，小鼠就跳！' },
       { id: 'catch', ask: '看＿接！', options: [
-        { char: '馬', ok: true, emoji: '🐭', text: '人馬抱小鼠，小鼠抱人馬！' },
-        { char: '車', ok: true, emoji: '⏰', text: '火車接到鐘，變大鐘車！' },
+        { char: '馬', ok: true, emoji: 'hero:flyking/hug', text: '人馬抱小鼠，小鼠抱人馬！' },
+        { char: '車', ok: true, emoji: 'prop:alarm-clock', text: '火車接到鐘，變大鐘車！' },
       ] },
       { id: 'home', text: '小鼠說對不起。鐘回家了，大家睡了。' },
       { id: 'alarm', text: '大鐘再叫！大家都跳起來！' },
@@ -422,7 +422,7 @@ export const STORIES = [
       { id: 'order', text: '蛋說，我要一個餅！' },
       { id: 'toss', ask: '用＿力！', options: [
         { char: '大', emoji: '💪', text: '餅飛上天，回來變帽子！' },
-        { char: '小', emoji: '🍳', ok: true, text: '小力一丟，火車接到餅！' },
+        { char: '小', emoji: 'prop:pancake', ok: true, text: '小力一丟，火車接到餅！' },
       ] },
       { id: 'pass', text: '火車說，人馬，你來接！' },
       { id: 'catch', ask: '用＿接！', options: [
@@ -445,7 +445,7 @@ export const STORIES = [
       { id: 'up', ask: '用＿回天上！', options: [
         { char: '弓', emoji: 'prop:bump', text: '月公公飛回來，打到他的頭！' },
         { char: '竹', emoji: 'prop:bamboo', text: '竹好高！月公公回到天上了！', ok: true },
-        { char: '岩', emoji: '🪨', text: '岩好高！岩都下來了！' },
+        { char: '岩', emoji: 'prop:rock', text: '岩好高！岩都下來了！' },
       ] },
       { id: 'gift', ask: '月公公給他＿的！', options: [
         { char: '吃', emoji: 'prop:mooncake', text: '是月餅！好好吃！', ok: true },
@@ -481,7 +481,7 @@ export const STORIES = [
     // 果、燕（角上有什麼：猴子爬上來吃光果子、燕子在角上做窩，兩個都要選過）與 林、耳（叫大家去哪裡：去耳裡，耳朵被塞到腫起來；
     // 去林裡才有真的樹）。最後林裡那棵最大的「樹」是鹿爸爸，大家都搬到他的角上去。
     // 「像、棵、做、搖、動、又、站」都不在字庫，所以句子用「頭上有樹」「有家了」。小鹿與鹿爸爸是道具圖（props-33），封面用小鹿
-    id: 'antler', title: '小鹿的角', hero: 'raccoon', cover: { idle: 'prop:deer', happy: 'prop:deer-happy' }, emoji: '🦌',
+    id: 'antler', title: '小鹿的角', hero: 'raccoon', cover: { idle: 'prop:deer', happy: 'prop:deer-happy' }, emoji: 'prop:deer',
     pages: [
       { id: 'wake', text: '早上了，小鹿起來了。' },
       { id: 'big', text: '角好大！小鹿的頭上有樹！' },
@@ -491,8 +491,8 @@ export const STORIES = [
       ] },
       { id: 'back', text: '大家都來了！小鹿好累！' },
       { id: 'go', ask: '大家去＿裡！', options: [
-        { char: '林', emoji: '🌳', text: '好多真的樹！大家都去了！', ok: true },
-        { char: '耳', emoji: '👂', text: '耳裡太多了！耳變大了！' },
+        { char: '林', emoji: 'prop:monkey', text: '好多真的樹！大家都去了！', ok: true },
+        { char: '耳', emoji: 'prop:deer-ear', text: '耳裡太多了！耳變大了！' },
       ] },
       { id: 'dad', text: '那不是樹！是鹿爸爸！' },
       { id: 'end', text: '大家都去爸爸的角上了！' },
@@ -533,12 +533,12 @@ export const STORIES = [
       { id: 'mouse', text: '只有小鼠沒有跑。' },
       { id: 'give', ask: '給大家＿！', options: [
         { char: '心', emoji: '💗', text: '一個大大的心！大家都來了！', ok: true },
-        { char: '聞', emoji: '💨', text: '小鼠聞到他的屁！飛走了！' },
+        { char: '聞', emoji: 'hero:mouse/stinky', text: '小鼠聞到他的屁！飛走了！' },
       ] },
       { id: 'want', text: '大家都想飛高高！' },
       { id: 'sit', ask: '大家坐在他的角＿！', options: [
-        { char: '上', emoji: '🌈', text: '坐在角上，好高好高！', ok: true },
-        { char: '尖', emoji: '💥', text: '角尖好尖！大家都飛上天了！' },
+        { char: '上', emoji: 'prop:bird', text: '坐在角上，好高好高！', ok: true },
+        { char: '尖', emoji: 'prop:turtle-shell', text: '角尖好尖！大家都飛上天了！' },
       ] },
       { id: 'hug', text: '大家都愛大怪獸！' },
       { id: 'end', text: '他抱大家，太大力了！' },
@@ -550,17 +550,17 @@ export const STORIES = [
     // 第一次（全部都要）：蛙跳到爸爸頭上甩不掉；蛇一出來爸爸嚇得跳到樹上。第二次（有目標）：星又亮又燙，爸爸丟回天上；
     // 再選蛙是一整群青蛙疊在爸爸頭上把他壓扁（全書最慘）。句子裡多放「爸爸」（他也常錯）。
     // 「邊、抓、撈、網、次、又、掉、出」都不在字庫，所以書名用「打魚」，第二次問「河裡有＿」
-    id: 'fishing', title: '爸爸去打魚', hero: 'eric', emoji: '🐟',
+    id: 'fishing', title: '爸爸去打魚', hero: 'eric', emoji: 'prop:fish',
     pages: [
       { id: 'go', text: '晚上，爸爸要打大魚！' },
       { id: 'catch', ask: '爸爸打到＿了！', all: true, options: [
-        { char: '蛙', emoji: '🐸', text: '是蛙！蛙跳到爸爸頭上！' },
-        { char: '蛇', emoji: '🐍', text: '是蛇！爸爸跳上樹了！' },
+        { char: '蛙', emoji: 'prop:frog-jump', text: '是蛙！蛙跳到爸爸頭上！' },
+        { char: '蛇', emoji: 'prop:snake-flower', text: '是蛇！爸爸跳上樹了！' },
       ] },
       { id: 'again', text: '沒有大魚。爸爸再打！' },
       { id: 'river', ask: '河裡有＿！', options: [
         { char: '星', emoji: '⭐', text: '是星！星好熱好熱！', ok: true },
-        { char: '蛙', emoji: 'prop:frog-wink', text: '好多蛙！都在爸爸頭上！' },
+        { char: '蛙', emoji: 'prop:frog-jump', text: '好多蛙！都在爸爸頭上！' },
       ] },
       { id: 'end', text: '大魚來了！大魚親爸爸！' },
     ],
@@ -570,7 +570,7 @@ export const STORIES = [
     // 跑到哪裡（全部都要）：衝進河裡，濕答答發抖、一條魚咬住尾巴；衝進一大杯茶裡，爬出來好苦、舌頭吐出來。
     // 又跑太快，啵一團煙，變什麼顏色（全部都要）：棕的，熊以為是自己的小熊，一把抱走；黑的，全身黑只剩亮亮的眼睛和牙，大家嚇跑。
     // 「豹」不當選項，但幾乎每一句都有。「色、點、斑、紋、停、濕」都不在字庫，所以句子用「好冷」「變回來了」。小豹與茶是道具圖（props-35）
-    id: 'leopard', title: '小豹跑好快', hero: 'mouse', cover: { idle: 'prop:leopard', happy: 'prop:leopard-happy' }, emoji: '🐆',
+    id: 'leopard', title: '小豹跑好快', hero: 'mouse', cover: { idle: 'prop:leopard', happy: 'prop:leopard-happy' }, emoji: 'prop:leopard',
     pages: [
       { id: 'run', text: '小豹跑好快！' },
       { id: 'fast', text: '太快了！小豹慢不下來！' },
@@ -594,13 +594,13 @@ export const STORIES = [
     pages: [
       { id: 'cry', text: '大魚哭了！牙不好！' },
       { id: 'in', ask: '牙裡有＿！', all: true, options: [
-        { char: '蟲', emoji: '🐛', text: '是蟲！蟲在吃糖！' },
+        { char: '蟲', emoji: 'prop:caterpillar', text: '是蟲！蟲在吃糖！' },
         { char: '蜂', emoji: 'prop:bee', text: '是蜂！小鼠大叫！' },
         { char: '龜', emoji: 'prop:turtle', text: '是龜！龜在牙上睡！' },
       ] },
       { id: 'pull', ask: '用＿拉牙！', options: [
-        { char: '車', emoji: '🚗', text: '是車！車把大魚拉走了！' },
-        { char: '機', emoji: '🤖', text: '是機器人！牙下來了！', ok: true },
+        { char: '車', emoji: 'hero:car/fast', text: '是車！車把大魚拉走了！' },
+        { char: '機', emoji: 'hero:robot/happy', text: '是機器人！牙下來了！', ok: true },
       ] },
       { id: 'end', text: '好大的牙！大魚笑了！' },
     ],
@@ -700,7 +700,7 @@ export const STORIES = [
       { id: 'home', text: '大力士回家了。' },
       { id: 'stuck', text: '門打不開！' },
       { id: 'try', ask: '他用＿開門！', all: true, options: [
-        { char: '腳', emoji: '🦶', text: '是腳！他的腳在門裡了！' },
+        { char: '腳', emoji: 'prop:door', text: '是腳！他的腳在門裡了！' },
         { char: '頭', emoji: 'prop:bump', text: '是頭！頭上有一個大包！' },
         { char: '牙', emoji: 'prop:knob', text: '是牙！門把在他的嘴裡！' },
       ] },
@@ -791,13 +791,13 @@ export const STORIES = [
       { id: 'night', text: '晚上，天好黑。大家都睡了。' },
       { id: 'step', text: '大腳怪想喝水。他的腳好大！' },
       { id: 'wake', ask: '＿起來了！', all: true, options: [
-        { char: '爸', emoji: '💤', text: '是爸爸！爸爸睡在大腳上！' },
-        { char: '媽', emoji: '🤫', text: '是媽媽！媽媽把他叫飛了！' },
+        { char: '爸', emoji: 'hero:eric/doze', text: '是爸爸！爸爸睡在大腳上！' },
+        { char: '媽', emoji: 'hero:three/blow', text: '是媽媽！媽媽把他叫飛了！' },
         { char: '燕', emoji: 'prop:nest', text: '是燕子！小燕子叫他媽媽！' },
       ] },
       { id: 'think', text: '他好怕。不能用腳走！' },
       { id: 'walk', ask: '他用＿走！', options: [
-        { char: '手', emoji: '🙌', text: '是手！手好小，大家都在睡。', ok: true },
+        { char: '手', emoji: 'hero:bigfoot/handstand', text: '是手！手好小，大家都在睡。', ok: true },
         { char: '膝', emoji: '🦵', text: '是膝！膝好紅！他大叫了！' },
         { char: '屁', emoji: 'prop:fart-cloud', text: '是屁！屁把他推走了！' },
       ] },
@@ -892,7 +892,7 @@ export const STORIES = [
       { id: 'stone', text: '大家都說，他是石頭！' },
       { id: 'sky', ask: '＿下來了！', options: [
         { char: '雨', emoji: 'prop:flower-big', text: '是雨！他的頭上開花了！', ok: true },
-        { char: '光', emoji: '☀️', text: '是光！大家都在他下面！' },
+        { char: '光', emoji: 'prop:sun-happy', text: '是光！大家都在他下面！' },
         { char: '葉', emoji: 'prop:leaf-pile', text: '是葉！石頭不見了！' },
       ] },
       { id: 'up', text: '他起來了！石頭會走！' },
@@ -905,8 +905,8 @@ export const STORIES = [
       { id: 'dark', text: '天黑了，家裡沒有電了！' },
       { id: 'come', text: '雷公飛來了！他有好多電！' },
       { id: 'give', ask: '他把電給＿！', all: true, options: [
-        { char: '機', emoji: '🤖', text: '是機器人！他跳跳跳！' },
-        { char: '車', emoji: '🚗', text: '是小車！小車跑太快了！' },
+        { char: '機', emoji: 'hero:bot/dizzy', text: '是機器人！他跳跳跳！' },
+        { char: '車', emoji: 'prop:car-blue', text: '是小車！小車跑太快了！' },
         { char: '燈', emoji: 'prop:bulb-on', text: '是燈！燈變大，變大，不見了！' },
       ] },
       { id: 'mess', text: '電太多了！頭髮飛起來了！' },
@@ -974,7 +974,7 @@ export const STORIES = [
     pages: [
       { id: 'show', text: '天馬會飛！大家都要上天！' },
       { id: 'ride', ask: '＿要上天！', all: true, options: [
-        { char: '豬', emoji: '🐷', text: '是小豬！天馬飛不起來！' },
+        { char: '豬', emoji: 'hero:pig/lift', text: '是小豬！天馬飛不起來！' },
         { char: '猴', emoji: 'prop:monkey-cover', text: '是猴子！天馬看不到了！' },
         { char: '豹', emoji: 'prop:leopard-wave', text: '是小豹！天馬太慢了！' },
       ] },
@@ -1014,7 +1014,7 @@ export const STORIES = [
       { id: 'under', ask: '下面是＿！', options: [
         { char: '金', emoji: 'prop:gold-radish', text: '是金！好大好大的金！', ok: true },
         { char: '牙', emoji: 'prop:big-tooth', text: '是牙！大怪獸的牙！', ok: true },
-        { char: '髮', emoji: 'prop:golem-head', text: '是頭髮！是石頭人的頭髮！', ok: true },
+        { char: '髮', emoji: 'hero:golem/surprised', text: '是頭髮！是石頭人的頭髮！', ok: true },
       ] },
       { id: 'end', text: '洞裡也有一個！大家再拉！' },
     ],
@@ -1046,8 +1046,8 @@ export const STORIES = [
       { id: 'fast', text: '太快了！他慢不下來！' },
       { id: 'slow', ask: '前面有＿！', options: [
         { char: '沙', emoji: 'prop:sand-pile', text: '是沙！他慢下來了！', ok: true },
-        { char: '冰', emoji: '🧊', text: '是冰！他快到飛起來了！' },
-        { char: '山', emoji: '⛰️', text: '是山！上山，下山，上山！' },
+        { char: '冰', emoji: 'prop:ice', text: '是冰！他快到飛起來了！' },
+        { char: '山', emoji: 'prop:mountain', text: '是山！上山，下山，上山！' },
       ] },
       { id: 'up', text: '他起來了，好好玩！' },
       { id: 'end', text: '大家也要玩！再來，再來！' },
@@ -1142,13 +1142,13 @@ export const STORIES = [
       { id: 'jump', ask: '雪人跳到＿裡了！', options: [
         { char: '茶', emoji: 'prop:tea', text: '是茶！好熱的茶！' },
         { char: '河', emoji: 'prop:carrot-nose', text: '是河！魚要他的鼻子！' },
-        { char: '冰', emoji: '🧊', text: '是冰！雪人變大了！', ok: true },
+        { char: '冰', emoji: 'prop:ice', text: '是冰！雪人變大了！', ok: true },
       ] },
       { id: 'help', text: '大家來了，給他好多雪！' },
       { id: 'more', ask: '雪人變＿了！', options: [
         { char: '高', emoji: 'prop:cloud-happy', text: '是高！雪人好高好高！', ok: true },
         { char: '短', emoji: 'prop:snowball', text: '是短！短短的，只有一個球！', ok: true },
-        { char: '灰', emoji: 'prop:rock', text: '是灰！雪人灰灰的，石頭人來抱他！', ok: true },
+        { char: '灰', emoji: 'hero:snowy/cough', text: '是灰！雪人灰灰的，石頭人來抱他！', ok: true },
       ] },
       { id: 'end', text: '太陽來了！雪人有傘，不怕了！' },
     ],
@@ -1177,8 +1177,8 @@ export const STORIES = [
       { id: 'thunder', text: '雷公說，不對，我最大！' },
       { id: 'vs', ask: '看誰的＿最大！', all: true, options: [
         { char: '足', emoji: 'prop:dk-boot', text: '是足！好大的足！' },
-        { char: '牙', emoji: '🦷', text: '是牙！好大的牙！' },
-        { char: '腦', emoji: '🧠', text: '是腦！腦大到飛起來了！' },
+        { char: '牙', emoji: 'hero:dragonking/fangs', text: '是牙！好大的牙！' },
+        { char: '腦', emoji: 'hero:thunder/bighead', text: '是腦！腦大到飛起來了！' },
       ] },
       { id: 'stare', text: '他們看來看去，不說話了！' },
       { id: 'end', ask: '他們一起大＿！', options: [
@@ -1294,7 +1294,7 @@ export const STORIES = [
       { id: 'shade', ask: '＿來了！', options: [
         { char: '傘', emoji: 'prop:umbrella', text: '是傘！雪人不熱了！', ok: true },
         { char: '茶', emoji: 'prop:tea', text: '是熱茶！他喝了，帽子飛了！' },
-        { char: '雲', emoji: '🌧️', text: '是雲！雲下雨了！雪人變水了！' },
+        { char: '雲', emoji: 'prop:cloud-dark', text: '是雲！雲下雨了！雪人變水了！' },
       ] },
       { id: 'end', text: '小兔子來了！鼻子不給你吃！' },
     ],
@@ -1324,7 +1324,7 @@ export const STORIES = [
       { id: 'gift', ask: '打開看，是＿！', all: true, options: [
         { char: '星', emoji: 'prop:star-snack', text: '是星星！星星在他的臉上！他看不見了！' },
         { char: '蝶', emoji: 'prop:butterfly', text: '是蝶！蝶在他鼻子上！蟹兵飛了！' },
-        { char: '蛙', emoji: 'prop:frog-wink', text: '是蛙！蛙跳到他的頭上了！' },
+        { char: '蛙', emoji: 'prop:frog-jump', text: '是蛙！蛙跳到他的頭上了！' },
       ] },
       { id: 'cake', text: '大蛋糕來了！上面有火！' },
       { id: 'puff', text: '他用力，火變大了！' },
@@ -1360,7 +1360,7 @@ export const STORIES = [
       { id: 'toss', text: '忍者的球飛到樹上了！' },
       { id: 'high', text: '好高！他跳，跳不上去！' },
       { id: 'climb', ask: '爬上＿！', options: [
-        { char: '竹', emoji: 'prop:bamboo', text: '是竹子！竹子變高，他上去了！', ok: true },
+        { char: '竹', emoji: 'prop:bamboo-shoot', text: '是竹子！竹子變高，他上去了！', ok: true },
         { char: '蛇', emoji: 'prop:snake-knot', text: '是蛇！蛇笑了，他們都下來了！' },
         { char: '牛', emoji: 'prop:cow-drink', text: '是牛！牛去吃草了，他下來了！' },
       ] },
@@ -1473,7 +1473,7 @@ export const STORIES = [
       { id: 'eyes', text: '好黑！那是誰的眼？他想看一看！' },
       { id: 'come', ask: '＿來了！', options: [
         { char: '月', emoji: 'prop:moon-happy', text: '有月光了！那是小鳥的眼！', ok: true },
-        { char: '豹', emoji: 'prop:leopard-black', text: '是豹！好黑，只看見眼和牙！' },
+        { char: '豹', emoji: 'prop:leopard-yawn', text: '是豹！好黑，只看見眼和牙！' },
         { char: '龜', emoji: 'prop:turtle-shell', text: '是龜！好慢！龜也怕黑！' },
       ] },
       { id: 'sleep', text: '有月光，他不怕了。他睡了。' },
@@ -1597,7 +1597,7 @@ export const STORIES = [
       { id: 'fill', ask: '楊捷睿偷偷包＿！', all: true, options: [
         { char: '糖', emoji: '🍬', text: '是糖！餃子閃閃的！' },
         { char: '果', emoji: '🍎', text: '是水果！餃子變大了！' },
-        { char: '蟲', emoji: 'prop:caterpillar-wave', text: '是蟲！餃子跑走了！' },
+        { char: '蟲', emoji: 'prop:caterpillar', text: '是蟲！餃子跑走了！' },
       ] },
       { id: 'cook', text: '餃子好了！爸爸吃一口！' },
       { id: 'hot', text: '好熱！好熱！爸爸的嘴裡有火！' },
@@ -1752,12 +1752,12 @@ export const STORIES = [
       { id: 'in', ask: '＿在河馬的嘴裡了！', all: true, options: [
         { char: '蛙', emoji: 'prop:frog-jump', text: '蛙在嘴裡跳來跳去！' },
         { char: '燕', emoji: 'prop:swallow', text: '燕子在大牙上玩！' },
-        { char: '豹', emoji: 'prop:leopard-happy', text: '豹太大了！屁屁在外面！' },
+        { char: '豹', emoji: 'prop:leopard-wet', text: '豹太大了！屁屁在外面！' },
       ] },
       { id: 'full', text: '雨不下了。大家在嘴裡睡了！' },
       { id: 'sneeze', text: '河馬一噴，大家都飛起來了！' },
       { id: 'land', ask: '大家飛到＿上了！', options: [
-        { char: '頭', emoji: 'hero:hippo/spout', text: '是頭！大家在河馬的頭上！', ok: true },
+        { char: '頭', emoji: 'hero:hippo/balance', text: '是頭！大家在河馬的頭上！', ok: true },
         { char: '車', emoji: 'prop:car-blue', text: '是車！河馬一坐，車變矮了！', ok: true },
         { char: '山', emoji: 'prop:mountain', text: '是山！大家回到河馬的嘴裡了！', ok: true },
       ] },
@@ -1796,7 +1796,7 @@ export const STORIES = [
       { id: 'clean', text: '河馬不黑了！他用嘴噴水，好好玩！' },
       { id: 'who', ask: '＿也要洗一洗！', options: [
         { char: '豹', emoji: 'prop:leopard-wet', text: '是豹！豹怕水，跳到河馬的頭上了！', ok: true },
-        { char: '爸', emoji: 'prop:dad-throw', text: '是爸爸！爸爸也跳到河裡了！', ok: true },
+        { char: '爸', emoji: 'hero:eric/jump', text: '是爸爸！爸爸也跳到河裡了！', ok: true },
         { char: '天', emoji: 'prop:cloud-happy', text: '是天！黑黑的雲變白了！', ok: true },
       ] },
     ],
@@ -1893,7 +1893,7 @@ export const STORIES = [
       { id: 'night', text: '晚上了，熊貓想睡，可是睡不了！' },
       { id: 'help', ask: '＿叫熊貓快睡！', all: true, options: [
         { char: '蛙', emoji: 'prop:frog-wink', text: '是蛙！蛙一唱，月公公也起來了！' },
-        { char: '媽', emoji: 'prop:mom-open', text: '是媽媽！媽媽拍一拍，熊貓飛起來了！' },
+        { char: '媽', emoji: 'prop:kiss-mark', text: '是媽媽！媽媽拍一拍，熊貓飛起來了！' },
         { char: '爸', emoji: 'prop:book-tent', text: '是爸爸！熊貓沒睡，爸爸睡了！' },
       ] },
       { id: 'tired', text: '大家都想睡了，熊貓的眼好大！' },
@@ -1951,14 +1951,14 @@ export const STORIES = [
       { id: 'call', text: '雷蛙大叫，打雷了！' },
       { id: 'try', ask: '用＿叫他！', all: true, options: [
         { char: '球', emoji: '⚽', text: '球跳三下，他也跳三下！' },
-        { char: '蜂', emoji: '🐝', text: '蜂飛到頭上，也睡了！' },
-        { char: '冰', emoji: '🧊', text: '冰冰的！他抱起來睡！' },
+        { char: '蜂', emoji: 'prop:bee', text: '蜂飛到頭上，也睡了！' },
+        { char: '冰', emoji: 'prop:ice', text: '冰冰的！他抱起來睡！' },
       ] },
       { id: 'nose', text: '熊貓沒起來，鼻子起來了！' },
       { id: 'food', ask: '他聞到＿了！', options: [
-        { char: '竹', emoji: '🎋', text: '竹子！熊貓跳起來吃！', ok: true },
-        { char: '茶', emoji: '🍵', text: '是茶！他坐起來喝，再睡！', ok: true },
-        { char: '屁', emoji: '💨', text: '是屁！熊貓跑了，雷蛙也跑了！', ok: true },
+        { char: '竹', emoji: 'prop:bamboo-clump', text: '竹子！熊貓跳起來吃！', ok: true },
+        { char: '茶', emoji: 'prop:tea', text: '是茶！他坐起來喝，再睡！', ok: true },
+        { char: '屁', emoji: 'prop:fart-cloud', text: '是屁！熊貓跑了，雷蛙也跑了！', ok: true },
       ] },
     ],
   },
@@ -1968,14 +1968,14 @@ export const STORIES = [
       { id: 'dry', text: '小花好熱，想喝水。' },
       { id: 'cloud', text: '雷蛙叫來小雲。' },
       { id: 'taste', ask: '給雲吃＿的！', options: [
-        { char: '酸', emoji: '🍋', text: '太酸了，雲變好小！' },
-        { char: '辣', emoji: '🌶️', text: '太辣了，下火雨了！' },
-        { char: '苦', emoji: '🥬', text: '好苦！雲哭了，下雨了！', ok: true },
+        { char: '酸', emoji: 'prop:lemon', text: '太酸了，雲變好小！' },
+        { char: '辣', emoji: 'prop:chili', text: '太辣了，下火雨了！' },
+        { char: '苦', emoji: 'prop:bokchoy', text: '好苦！雲哭了，下雨了！', ok: true },
       ] },
       { id: 'grow', text: '小花喝了水，變大花了！' },
       { id: 'gift', ask: '花裡有小＿！', options: [
-        { char: '蛙', emoji: '🐸', text: '小蛙一叫，雷蛙跳上天！', ok: true },
-        { char: '魚', emoji: '🐟', text: '小魚在天上游！', ok: true },
+        { char: '蛙', emoji: 'prop:frog', text: '小蛙一叫，雷蛙跳上天！', ok: true },
+        { char: '魚', emoji: 'prop:fish', text: '小魚在天上游！', ok: true },
         { char: '豬', emoji: '🐖', text: '小豬一坐，花變小了！', ok: true },
       ] },
     ],
@@ -1986,15 +1986,15 @@ export const STORIES = [
       { id: 'sky', text: '星星好高，誰能摸到？' },
       { id: 'hide', text: '鐵甲龜說，跳到我的甲上！' },
       { id: 'jump', ask: '小＿來跳！', options: [
-        { char: '象', emoji: '🐘', text: '小象沒飛，鐵甲龜飛了！' },
-        { char: '蛇', emoji: '🐍', text: '小蛇變一個球！' },
-        { char: '兔', emoji: '🐇', text: '小兔跳上去，拍到星星了！', ok: true },
+        { char: '象', emoji: 'prop:elephant', text: '小象沒飛，鐵甲龜飛了！' },
+        { char: '蛇', emoji: 'prop:snake-flower', text: '小蛇變一個球！' },
+        { char: '兔', emoji: 'prop:rabbit', text: '小兔跳上去，拍到星星了！', ok: true },
       ] },
       { id: 'fall', text: '星星落下來了！' },
       { id: 'catch', ask: '用＿來接！', options: [
-        { char: '頭', emoji: '🪖', text: '頭上一個星星，眼前三個！', ok: true },
+        { char: '頭', emoji: 'hero:ironturtle/dizzy', text: '頭上一個星星，眼前三個！', ok: true },
         { char: '傘', emoji: '☂️', text: '傘一開，星星飛回天上了！', ok: true },
-        { char: '嘴', emoji: '👄', text: '一口吃下去，肚子有光了！', ok: true },
+        { char: '嘴', emoji: 'hero:ironturtle/eat', text: '一口吃下去，肚子有光了！', ok: true },
       ] },
     ],
   },
@@ -2003,15 +2003,15 @@ export const STORIES = [
     pages: [
       { id: 'race', text: '豹跑好快，鐵甲龜好慢！' },
       { id: 'ride', ask: '鐵甲龜腳下有＿！', options: [
-        { char: '瓜', emoji: '🍉', text: '瓜跑了，鐵甲龜在後面跑！' },
-        { char: '蛋', emoji: '🥚', text: '蛋開了，小鳥跑最前面！' },
+        { char: '瓜', emoji: 'prop:watermelon', text: '瓜跑了，鐵甲龜在後面跑！' },
+        { char: '蛋', emoji: 'prop:egg-chick', text: '蛋開了，小鳥跑最前面！' },
         { char: '球', emoji: '⚽', text: '腳一推，球和龜一起飛！', ok: true },
       ] },
       { id: 'win', text: '鐵甲龜在最前面！太快了！' },
       { id: 'stop', text: '誰能拉他？' },
       { id: 'help', ask: '＿來了！', options: [
-        { char: '蟹', emoji: '🦀', text: '蟹一拉球，龜飛走了！', ok: true },
-        { char: '豹', emoji: '🐆', text: '豹跳上來，一起跑到最前面！', ok: true },
+        { char: '蟹', emoji: 'prop:crab-pinch', text: '蟹一拉球，龜飛走了！', ok: true },
+        { char: '豹', emoji: 'prop:leopard-run', text: '豹跳上來，一起跑到最前面！', ok: true },
         { char: '蛙', emoji: '⚡', text: '雷蛙一叫，龜就回頭跑！', ok: true },
       ] },
     ],
@@ -2022,32 +2022,32 @@ export const STORIES = [
       { id: 'nap', text: '太陽起來了，爸爸沒起來。' },
       { id: 'call', text: '雷蛙一叫，爸爸跳起來！' },
       { id: 'trick', ask: '爸爸一面睡，一面＿！', all: true, options: [
-        { char: '吃', emoji: '🥟', text: '爸爸吃一個餃子，再睡！' },
-        { char: '跑', emoji: '👟', text: '爸爸跑了，夢也跑了！' },
+        { char: '吃', emoji: 'prop:dumpling-bite', text: '爸爸吃一個餃子，再睡！' },
+        { char: '跑', emoji: 'hero:eric/dash', text: '爸爸跑了，夢也跑了！' },
         { char: '笑', emoji: '😂', text: '爸爸一笑，雷蛙也笑了！' },
       ] },
       { id: 'tired', text: '雷蛙好累，爸爸起來了！' },
       { id: 'turn', ask: '雷蛙也想＿！', options: [
-        { char: '睡', emoji: '💤', text: '雷蛙睡了，夢裡在打雷！', ok: true },
+        { char: '睡', emoji: 'hero:boomfrog/sleep', text: '雷蛙睡了，夢裡在打雷！', ok: true },
         { char: '叫', emoji: '⚡', text: '雷蛙一叫，爸爸飛上天！', ok: true },
-        { char: '跳', emoji: '🐸', text: '雷蛙跳到爸爸頭上睡！', ok: true },
+        { char: '跳', emoji: 'hero:boomfrog/ready', text: '雷蛙跳到爸爸頭上睡！', ok: true },
       ] },
     ],
   },
   {
-    id: 'goatride', title: '山羊爬上鐵甲龜', hero: 'climbgoat', emoji: '🐢',
+    id: 'goatride', title: '山羊爬上鐵甲龜', hero: 'climbgoat', emoji: 'prop:turtle',
     pages: [
       { id: 'hill', text: '山羊想爬小山。' },
       { id: 'up', text: '小山有頭！是鐵甲龜！' },
       { id: 'ride', ask: '鐵甲龜，好＿！', all: true, options: [
-        { char: '快', emoji: '💨', text: '太快了，山羊在後面！' },
-        { char: '慢', emoji: '🐌', text: '好慢，蟲都爬到前面了！' },
-        { char: '高', emoji: '☁️', text: '好高，山羊頭上有雲！' },
+        { char: '快', emoji: 'hero:climbgoat/surprised', text: '太快了，山羊在後面！' },
+        { char: '慢', emoji: 'prop:caterpillar', text: '好慢，蟲都爬到前面了！' },
+        { char: '高', emoji: 'prop:cloud-snack', text: '好高，山羊頭上有雲！' },
       ] },
       { id: 'ready', text: '山羊說，我也會！' },
       { id: 'show', ask: '山羊會＿！', options: [
-        { char: '飛', emoji: '🚀', text: '山羊飛上天，鐵甲龜也飛了！', ok: true },
-        { char: '爬', emoji: '🐐', text: '山羊爬上去，頭下腳上！', ok: true },
+        { char: '飛', emoji: 'hero:climbgoat/show', text: '山羊飛上天，鐵甲龜也飛了！', ok: true },
+        { char: '爬', emoji: 'hero:climbgoat/climb', text: '山羊爬上去，頭下腳上！', ok: true },
         { char: '丟', emoji: '⚽', text: '山羊丟球，球把山羊打飛了！', ok: true },
       ] },
     ],
@@ -2098,7 +2098,7 @@ export const STORIES = [
       { id: 'peek', text: '貓來了！大大的眼在看我！' },
       { id: 'wrap', ask: '小老鼠用什麼包？用＿！', all: true, options: [
         { char: '葉', emoji: '🍃', hint: '葉，草字頭！', text: '葉子包好，耳在外面！' },
-        { char: '菜', emoji: '🥬', hint: '菜，也有草字頭！', text: '菜包好，屁屁在外面！' },
+        { char: '菜', emoji: 'prop:bokchoy', hint: '菜，也有草字頭！', text: '菜包好，屁屁在外面！' },
       ] },
       { id: 'dough', text: '有了！白白的麵皮，包好！' },
       { id: 'count', text: '貓看了看，一，二。多了一個餃子？' },
@@ -2109,14 +2109,14 @@ export const STORIES = [
       { id: 'blast', text: '貓飛上天，桌上只有一個餃子。' },
       { id: 'bite', text: '小老鼠吃了一口。我的牙！' },
       { id: 'crack', ask: '餃子裡有＿！', options: [
-        { char: '石', emoji: '🪨', hint: '石，下面口！', text: '石頭？小老鼠的牙在跳！' },
+        { char: '石', emoji: 'prop:rock', hint: '石，下面口！', text: '石頭？小老鼠的牙在跳！' },
         { char: '牙', emoji: '🦷', hint: '牙，一起跳！', text: '牙！餃子也想吃小老鼠！', ok: true },
       ] },
       { id: 'reveal', text: '尖尖的耳，一個大嘴。是小貓！' },
       { id: 'hungry', text: '我也好餓！我也來偷吃！' },
       { id: 'share', text: '大貓回來了。小偷們，一起包！' },
       { id: 'filling', ask: '今天包＿！', options: [
-        { char: '蝦', emoji: '🦐', hint: '蝦，左邊虫！', text: '蝦餃一跳，三個嘴都沒接到！', ok: true },
+        { char: '蝦', emoji: 'prop:shrimp', hint: '蝦，左邊虫！', text: '蝦餃一跳，三個嘴都沒接到！', ok: true },
         { char: '糖', emoji: '🍬', hint: '糖，米字旁！', text: '糖餃好甜！三個嘴都打不開！', ok: true },
         { char: '豆', emoji: '🫘', hint: '豆，一起飛！', text: '豆餃一個屁！大家都上天了！', ok: true },
       ] },
@@ -2165,7 +2165,7 @@ export const STORIES = [
       ] },
       { id: 'stop', text: '到了河口，鼻子不走了。' },
       { id: 'bait', ask: '給鼻子聞＿！', options: [
-        { char: '辣', emoji: '🌶️', hint: '辣，右邊束！', text: '好辣！鼻子噴火了！' },
+        { char: '辣', emoji: 'prop:chili', hint: '辣，右邊束！', text: '好辣！鼻子噴火了！' },
         { char: '花', emoji: '🌸', hint: '花，草字頭！', text: '鼻子對花說，你也想回家？', ok: true },
       ] },
       { id: 'lost', text: '小花在水上，媽媽在那頭。' },
@@ -2185,19 +2185,19 @@ export const STORIES = [
     ],
   },
   {
-    id: 'lionhair', reelCover: true, title: '獅子的頭髮飛了', hero: 'bigfoot', emoji: '🦁',
+    id: 'lionhair', reelCover: true, title: '獅子的頭髮飛了', hero: 'bigfoot', emoji: 'prop:lion',
     pages: [
       { id: 'proud', text: '獅子最愛他的頭髮，好大好美！' },
       { id: 'sneeze', text: '鼻子一噴，頭髮飛到天上去了！' },
       { id: 'cat', text: '沒有頭髮，老鼠笑他是大貓！' },
       { id: 'fake', ask: '＿爬上獅子的頭！', all: true, options: [
         { char: '蛇', emoji: '🐍', hint: '蛇，虫字旁！', text: '蛇頭髮打他的臉，好怕！' },
-        { char: '蜂', emoji: '🐝', hint: '蜂，虫字旁！', text: '蜂頭髮！他的頭變大，飛起來了！' },
+        { char: '蜂', emoji: 'prop:bee', hint: '蜂，虫字旁！', text: '蜂頭髮！他的頭變大，飛起來了！' },
       ] },
       { id: 'spot', text: '看！頭髮在樹上，好高！' },
       { id: 'lift', ask: '＿拉他飛上去！', options: [
         { char: '雲', emoji: '☁️', hint: '雲，雨字頭！', text: '雲變雨了，獅子也下來了！' },
-        { char: '燕', emoji: '🐦', hint: '燕，下面四點！', text: '燕子拉一拉，他飛上去了！', ok: true },
+        { char: '燕', emoji: 'prop:swallow', hint: '燕，下面四點！', text: '燕子拉一拉，他飛上去了！', ok: true },
       ] },
       { id: 'nest', text: '頭髮裡有什麼？小燕子！' },
       { id: 'give', text: '獅子說，頭髮給你們！' },
@@ -2246,14 +2246,14 @@ export const STORIES = [
     //   蝶（肚子裡飛，笑到打滾）、球（整隻變球彈）、星（肚子發光飄起來）、冰（變冰塊）、電（看到骨頭、毛炸成一大團）。
     // 「出、吐、進、掉、停、站、巴、成、又、像」都不在字庫：說「帽子回來」不說吐出來、「到了嘴裡」不說嘴巴。
     // 辣的部件沿用別本已指定的筆畫（StoryReel 的 pieces）：右邊束。蟲是三個虫一起飛。
-    id: 'goateat', reelCover: true, title: '山羊什麼都吃', hero: 'climbgoat', emoji: '🐐',
+    id: 'goateat', reelCover: true, title: '山羊什麼都吃', hero: 'climbgoat', emoji: 'prop:goat',
     pages: [
       { id: 'eat', text: '山羊什麼都吃，花也吃！' },
       { id: 'hat', text: '老鼠的帽子，他也一口吃了！' },
       { id: 'cry', text: '帽子在肚子裡！老鼠哭了。' },
       { id: 'taste', ask: '山羊吃到＿的！', all: true, options: [
         { char: '苦', emoji: '🥒', hint: '苦，草字頭！', text: '好苦！他噴了花和草，沒有帽子！' },
-        { char: '辣', emoji: '🌶️', hint: '辣，右邊束！', text: '好辣！山羊的頭在叫！' },
+        { char: '辣', emoji: 'prop:chili', hint: '辣，右邊束！', text: '好辣！山羊的頭在叫！' },
       ] },
       { id: 'idea', text: '頭在下面，帽子就回來了！' },
       { id: 'toss', text: '老鼠說，吃了這個，你就會飛！' },
@@ -2264,7 +2264,7 @@ export const STORIES = [
       { id: 'throat', text: '帽子卡在這裡，上不來！' },
       { id: 'tickle', text: '老鼠說，笑一笑，帽子就上來！' },
       { id: 'laugh', ask: '山羊一口吃了＿！', options: [
-        { char: '蝶', emoji: '🦋', hint: '蝶，虫字旁！', text: '蝶在肚子裡飛，山羊笑了！', ok: true },
+        { char: '蝶', emoji: 'prop:butterfly', hint: '蝶，虫字旁！', text: '蝶在肚子裡飛，山羊笑了！', ok: true },
         { char: '球', emoji: '⚽', hint: '球，左邊王！', text: '球在肚子裡，山羊跳跳跳！' },
       ] },
       { id: 'mouth', text: '帽子到了嘴裡，可是太大了！' },
@@ -2339,8 +2339,8 @@ export const STORIES = [
       { id: 'moon', text: '月公公想上天，可是天不黑！' },
       { id: 'sleepy', text: '大家都想睡，太陽在山上跳！' },
       { id: 'pull', ask: '＿拉太陽下山！', all: true, options: [
-        { char: '牛', emoji: '🐄', hint: '牛，整個字一起來！', text: '牛用力拉，牛飛上天了！' },
-        { char: '龜', emoji: '🐢', hint: '龜，整個字跳出來！', text: '龜用力拉，龜的家飛走了！' },
+        { char: '牛', emoji: 'prop:cow', hint: '牛，整個字一起來！', text: '牛用力拉，牛飛上天了！' },
+        { char: '龜', emoji: 'prop:turtle', hint: '龜，整個字跳出來！', text: '龜用力拉，龜的家飛走了！' },
       ] },
       { id: 'cling', text: '太陽說，我不要下山！' },
       { id: 'peek', text: '山下好黑，太陽怕黑！' },
@@ -2351,15 +2351,15 @@ export const STORIES = [
       { id: 'still', text: '太陽不怕了，可是不想睡！' },
       { id: 'call', text: '月公公說，熊來抱你！' },
       { id: 'hug', ask: '＿熊和太陽一起睡！', options: [
-        { char: '棕', emoji: '🐻', hint: '棕，木字旁！', text: '棕熊抱一抱，太陽想睡了！', ok: true },
-        { char: '黑', emoji: '🐻‍⬛', hint: '黑，下面四點！', text: '黑熊好黑！太陽怕到跳起來！' },
+        { char: '棕', emoji: 'prop:bear', hint: '棕，木字旁！', text: '棕熊抱一抱，太陽想睡了！', ok: true },
+        { char: '黑', emoji: 'prop:bear-black', hint: '黑，下面四點！', text: '黑熊好黑！太陽怕到跳起來！' },
       ] },
       { id: 'yawn', text: '太陽想睡了，天黑了！' },
       { id: 'up', text: '月公公上天了！太陽在山下睡。' },
       { id: 'dream', ask: '太陽夢見＿！', options: [
         { char: '餅', emoji: '🍪', hint: '餅，食字旁！', text: '太陽在夢裡吃餅，吃到月公公了！', ok: true },
         { char: '球', emoji: '⚽', hint: '球，左邊王！', text: '太陽在夢裡打球，熊飛上天了！', ok: true },
-        { char: '蟹', emoji: '🦀', hint: '蟹，下面虫！', text: '太陽在夢裡變蟹了，走來走去！', ok: true },
+        { char: '蟹', emoji: 'prop:crab', hint: '蟹，下面虫！', text: '太陽在夢裡變蟹了，走來走去！', ok: true },
       ] },
     ],
   },
@@ -2378,13 +2378,13 @@ export const STORIES = [
       { id: 'bun', text: '一個包子！我的！我的！我的！' },
       { id: 'bonk', text: '頭打到頭！誰看見包子了？' },
       { id: 'sneak', ask: '愛吃的頭一口吃了＿！', all: true, options: [
-        { char: '蛙', emoji: '🐸', hint: '蛙，虫字旁！', text: '愛叫的頭一開口，蛙就跳了！' },
+        { char: '蛙', emoji: 'prop:frog', hint: '蛙，虫字旁！', text: '愛叫的頭一開口，蛙就跳了！' },
         { char: '蛋', emoji: '🐣', hint: '蛋，下面虫！', text: '蛋開了！愛睡的頭嘴裡有鳥！' },
       ] },
       { id: 'boss', text: '愛叫的頭說，聽我的！' },
       { id: 'big', text: '我是老大，我的嘴最大！' },
       { id: 'biggest', ask: '老大說，我要吃不會走的＿！', options: [
-        { char: '象', emoji: '🐘', hint: '象，整個字一起來！', text: '不好！肚子裡的大象要走了！' },
+        { char: '象', emoji: 'prop:elephant', hint: '象，整個字一起來！', text: '不好！肚子裡的大象要走了！' },
         { char: '餅', emoji: '🍪', hint: '餅，食字旁！', text: '一口！好大的餅不見了！', ok: true },
       ] },
       { id: 'thirsty', text: '一個頭吃餅，三個頭要水！' },
@@ -2418,8 +2418,8 @@ export const STORIES = [
       { id: 'brag', text: '小偷說，有寶！我最會偷！' },
       { id: 'spot', text: '三個頭，六隻眼，都在看我！' },
       { id: 'look', ask: '小偷說，看！＿子！', all: true, options: [
-        { char: '燕', emoji: '🐦', hint: '燕，下面四點！', text: '三個頭看燕子，一起打到小偷了！' },
-        { char: '豹', emoji: '🐆', hint: '豹，整個字一起來！', text: '豹子好快！三頭犬一坐，小偷不見了！' },
+        { char: '燕', emoji: 'prop:swallow', hint: '燕，下面四點！', text: '三個頭看燕子，一起打到小偷了！' },
+        { char: '豹', emoji: 'prop:leopard', hint: '豹，整個字一起來！', text: '豹子好快！三頭犬一坐，小偷不見了！' },
       ] },
       { id: 'tired', text: '三頭犬好累，愛睡的頭想睡了。' },
       { id: 'plan', text: '小偷想，叫他們一起睡！' },
@@ -2449,8 +2449,8 @@ export const STORIES = [
       { id: 'rise', text: '小豬沒丟球，球把小豬拉上天了！' },
       { id: 'help', text: '小豬叫，誰能拉我下來？' },
       { id: 'leap', ask: '小＿跳起來了！', all: true, options: [
-        { char: '蛙', emoji: '🐸', hint: '蛙，虫字旁！', text: '小蛙一跳，親到小豬的腳！' },
-        { char: '兔', emoji: '🐰', hint: '兔，整個字一起來！', text: '小兔沒拉到小豬，大耳打到臉！' },
+        { char: '蛙', emoji: 'prop:frog', hint: '蛙，虫字旁！', text: '小蛙一跳，親到小豬的腳！' },
+        { char: '兔', emoji: 'prop:rabbit', hint: '兔，整個字一起來！', text: '小兔沒拉到小豬，大耳打到臉！' },
       ] },
       { id: 'rush', text: '雷弓王來了！他有一把金弓！' },
       { id: 'aim', text: '一拉，弓上有了雷光！' },
@@ -2518,7 +2518,7 @@ export const STORIES = [
       { id: 'race', text: '電光豹跑到山上，小黑也到了！' },
       { id: 'plan', text: '電光豹想，我要偷偷跑走！' },
       { id: 'hide', ask: '叫＿飛到太陽前面！', options: [
-        { char: '蝶', emoji: '🦋', hint: '蝶，虫字旁！', text: '蝶太小了！太陽的鼻子不見了！' },
+        { char: '蝶', emoji: 'prop:butterfly', hint: '蝶，虫字旁！', text: '蝶太小了！太陽的鼻子不見了！' },
         { char: '雲', emoji: '☁️', hint: '雲，雨字頭！', text: '大雲來了，小黑不見了！', ok: true },
       ] },
       { id: 'alone', text: '跑，跑，跑，沒有人和他玩了。' },
@@ -2549,14 +2549,14 @@ export const STORIES = [
       { id: 'river', text: '包子飛到河上！' },
       { id: 'drop', text: '不好！小兔要吃包子，不要喝湯！' },
       { id: 'save', ask: '快把＿丟到包子下面！', options: [
-        { char: '石', emoji: '🪨', hint: '石，下面口！', text: '石頭一下水，電光豹洗了臉！' },
+        { char: '石', emoji: 'prop:rock', hint: '石，下面口！', text: '石頭一下水，電光豹洗了臉！' },
         { char: '葉', emoji: '🍃', hint: '葉，草字頭！', text: '葉子在水上，包子坐上去了！', ok: true },
       ] },
       { id: 'boat', text: '包子在水上，電光豹在草上跑。' },
       { id: 'bank', text: '小兔在前面！用風推葉子！' },
       { id: 'pace', ask: '電光豹說，我要＿跑！', options: [
         { char: '快', emoji: '⚡', hint: '快，豎心旁！', text: '跑太快，大風把葉子推回來了！' },
-        { char: '慢', emoji: '🐢', hint: '慢，豎心旁！', text: '慢慢跑，葉子也慢慢到家了。', ok: true },
+        { char: '慢', emoji: 'prop:turtle', hint: '慢，豎心旁！', text: '慢慢跑，葉子也慢慢到家了。', ok: true },
       ] },
       { id: 'finish', text: '包子到了！電光豹在後面！' },
       { id: 'missing', text: '小兔一看，葉子上什麼都沒有！' },
@@ -2580,7 +2580,7 @@ export const STORIES = [
       { id: 'shy', text: '小星星說，天太高，我怕！' },
       { id: 'step', text: '星弓龍說，飛到我的膝頭就好。' },
       { id: 'ride', ask: '小星星坐上＿。', options: [
-        { char: '石', emoji: '🪨', hint: '石，下面口！', text: '石頭不會飛。小草不見了！' },
+        { char: '石', emoji: 'prop:rock', hint: '石，下面口！', text: '石頭不會飛。小草不見了！' },
         { char: '雲', emoji: '☁️', hint: '雲，雨字頭！', text: '小雲飛到他的膝頭！', ok: true },
       ] },
       { id: 'look', text: '再高！再高！我看見你的鼻子了！' },
@@ -2599,7 +2599,7 @@ export const STORIES = [
     ],
   },
   {
-    id: 'fishball', reelCover: true, title: '誰在拉我的球', hero: 'skyshot', emoji: '🐟',
+    id: 'fishball', reelCover: true, title: '誰在拉我的球', hero: 'skyshot', emoji: 'prop:fish',
     pages: [
       { id: 'bounce', text: '小兔的紅球跳到河裡了！' },
       { id: 'thread', text: '星弓龍的弓上有個小紅手。' },
@@ -2612,7 +2612,7 @@ export const STORIES = [
       { id: 'catch', text: '大魚不開口，球回不來！' },
       { id: 'trade', ask: '給大魚吃＿！', options: [
         { char: '冰', emoji: '🧊', hint: '冰，左邊兩點！', text: '好冷！大魚和球一起跳！' },
-        { char: '蝦', emoji: '🦐', hint: '蝦，虫字旁！', text: '大魚一開口，紅球回來了！', ok: true },
+        { char: '蝦', emoji: 'prop:shrimp', hint: '蝦，虫字旁！', text: '大魚一開口，紅球回來了！', ok: true },
       ] },
       { id: 'cry', text: '大魚不吃蝦。大魚哭了。' },
       { id: 'guess', text: '小兔說，你也想玩球？' },
@@ -2643,7 +2643,7 @@ export const STORIES = [
       { id: 'track', text: '冰甲獅一打，河上都是冰。' },
       { id: 'speed', ask: '在冰上＿走！', options: [
         { char: '快', emoji: '💨', hint: '快，豎心旁！', text: '太快了！腳在天上，頭在冰上！' },
-        { char: '慢', emoji: '🐢', hint: '慢，豎心旁！', text: '慢慢走，就到冰山後面了！', ok: true },
+        { char: '慢', emoji: 'prop:turtle', hint: '慢，豎心旁！', text: '慢慢走，就到冰山後面了！', ok: true },
       ] },
       { id: 'growl', text: '冰山的肚子在叫！' },
       { id: 'hungry', text: '冰甲獅問，你餓了是不是？' },
@@ -2732,7 +2732,7 @@ export const STORIES = [
       { id: 'hold', text: '大力神用手推天！' },
       { id: 'stay', text: '天太大了，他走不開！' },
       { id: 'nose', ask: '＿來鼻子上玩！', all: true, options: [
-        { char: '蟲', emoji: '🐛', hint: '蟲，三個虫！', text: '小蟲在鼻子上跳，他沒有手！' },
+        { char: '蟲', emoji: 'prop:caterpillar', hint: '蟲，三個虫！', text: '小蟲在鼻子上跳，他沒有手！' },
         { char: '鳥', emoji: '🥚', hint: '鳥，整個字一起來！', text: '小鳥在鼻子上生了一個蛋！' },
       ] },
       { id: 'red', text: '鼻子好紅，快要噴了！' },
@@ -2744,7 +2744,7 @@ export const STORIES = [
       { id: 'achoo', text: '一噴！葉子飛了，天也飛了！' },
       { id: 'nosky', text: '沒有天了！太陽坐在草上！' },
       { id: 'bring', ask: '快把天＿下來！', options: [
-        { char: '推', emoji: '🗻', hint: '推，提手旁！', text: '一推，天跑到山上了！' },
+        { char: '推', emoji: 'prop:mountain', hint: '推，提手旁！', text: '一推，天跑到山上了！' },
         { char: '拉', emoji: '🌤️', hint: '拉，右邊立！', text: '一拉，天下來了！', ok: true },
       ] },
       { id: 'stars', text: '星星不想走，在小兔頭上玩！' },

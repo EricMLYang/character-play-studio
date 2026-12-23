@@ -1,6 +1,6 @@
 import {useId} from 'react'
 import {Mouse} from '../../play/bonus/shows/cake'
-import {At,Icon,Pop,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
+import {At,Art,Icon,Pop,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
 import {crack} from '../../lib/sfx'
 
 function Cat({t,look,mouth,small=false}:{t:number;look:number;mouth:number;small?:boolean}){
@@ -88,9 +88,9 @@ export function BunThief({page,c,t,pulse,hits}:Shot){
       <At x={0} y={49*reveal} s={1-reveal}><Wrapper t={t} jaw={jaw}/></At>
     </At>}
     {family&&<At x={634} y={222-112*lift} s={.75}><Cat t={t} look={-8} mouth={1-sticky} small/></At>}
-    {family&&<At x={427+(c==='蝦'?220*sin(3*t)*span(2,5):0)} y={270-(c==='蝦'?174*abs(sin(3*t))*span(2,5):0)} s={.67*(c&&c!=='蝦'?1-e(2.4,1):1)}><Wrapper t={t}/>{c&&<Icon x={0} y={-36} s={71}>{c==='糖'?'🍬':c==='蝦'?'🦐':'🫘'}</Icon>}</At>}
+    {family&&<At x={427+(c==='蝦'?220*sin(3*t)*span(2,5):0)} y={270-(c==='蝦'?174*abs(sin(3*t))*span(2,5):0)} s={.67*(c&&c!=='蝦'?1-e(2.4,1):1)}><Wrapper t={t}/>{c==='蝦'?<Art name="prop:shrimp" x={0} y={-36} size={88}/>:c&&<Icon x={0} y={-36} s={71}>{c==='糖'?'🍬':'🫘'}</Icon>}</At>}
     {sticky>0&&<path d="M234 247Q339 356 432 181Q531 337 636 262" fill="none" stroke="#ff81b0" strokeWidth={16*sticky} strokeLinecap="round"/>}
-    {c==='石'&&<><Icon x={424} y={234} s={86*span(2,5.6)}>🪨</Icon>{sides.map(s=><Icon key={s} x={x+s*60} y={195-112*abs(sin(4*t+s))} s={53*span(3,5.8)} r={360*t}>🦷</Icon>)}</>}
+    {c==='石'&&<><Art name="prop:rock" x={424} y={234} size={96*span(2,5.6)}/>{sides.map(s=><Icon key={s} x={x+s*60} y={195-112*abs(sin(4*t+s))} s={53*span(3,5.8)} r={360*t}>🦷</Icon>)}</>}
     {page==='hungry'&&sides.map(s=><Icon key={s} x={407+s*108} y={277} s={60*a(s===1?1.4:2.9,1)}>⚡</Icon>)}
     {(c==='鼻'||page==='blast'||lift>0)&&<Icon x={345} y={206+118*lift} s={130*(c==='鼻'?a(4.55,1.72):page==='blast'?a(1,1.6):lift)}>💨</Icon>}
     <Pop x={x} y={y} k={k(page==='bite'?2.67:page==='dough'?2.49:30)}/>

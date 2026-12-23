@@ -121,7 +121,7 @@ export function BlackPaw({page,c,t,pulse,hits}:Shot){
     {race&&<path d={`M0 390Q500 ${390-(386-feet)*2.2} 820 390V450H0Z`} fill="#d67b50"/>}
     {night<1&&covered<1&&<g opacity={1-night}><Sun x={sunX} y={sunY} r={6*sin(t*2)+21*a(5,.45)*(c==='蝶'?1:0)}/></g>}
     {c==='蝶'&&<At x={mix(357,sunX,e(2.5,.9))+160*e(5.1,.8)} y={mix(147,111,e(2.5,.9))-64*a(2.5,.9)-100*e(5.1,.8)} w={.72+.27*sin(18*t)}>
-      <Art name="🦋" x={0} y={0} size={78}/>
+      <Art name="prop:butterfly" x={0} y={0} size={78}/>
     </At>}
     {(c==='雲'||alone)&&<Art name="☁" x={alone?637:mix(386,637,e(2.2,1.65))} y={110} size={alone?286:151+135*e(2.2,1.65)}/>}
     {c==='星'&&<Art name="⭐" x={616} y={150} size={77+22*sin(t*5.7)} r={t*18}/>}
@@ -294,7 +294,7 @@ export function FastBun({page,c,t,pulse,hits}:Shot){
     </>}
     {water&&<River t={t} scroll={scroll}/>}
     {save&&t<3.1&&<At x={mix(433,leafX,e(2.25,.85))} y={mix(233,leafY,e(2.25,.85))-50*a(2.25,.85)} r={360*e(2.25,.85)}>
-      {c==='石'?<Art name="🪨" x={0} y={0} size={88}/>:<Leaf x={0} y={0} r={0}/>}
+      {c==='石'?<Art name="prop:rock" x={0} y={0} size={88}/>:<Leaf x={0} y={0} r={0}/>}
     </At>}
     {leaf&&(!save||t>=3.1)&&<Leaf x={leafX} y={leafY} r={bob+(finish?23*a(5,.5):0)}/>}
     {fast&&t>5.55&&<Splash x={leafX} t={t-5.55}/>}

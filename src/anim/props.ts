@@ -37,6 +37,7 @@ export const PROP_BOX: Record<string, readonly [number, number, number, number]>
   'barbell': [0.039, 0.623, 0.959, 0.959],
   'basket-lid': [0.039, 0.424, 0.959, 0.959],
   'bean-sack': [0.039, 0.326, 0.959, 0.961],
+  'bear-black': [0.178, 0.041, 0.82, 0.961],
   'bear-chew': [0.207, 0.068, 0.795, 0.961],
   'bear-full': [0.105, 0.076, 0.893, 0.961],
   'bear-gape': [0.191, 0.055, 0.809, 0.961],

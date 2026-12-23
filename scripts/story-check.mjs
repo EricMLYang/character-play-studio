@@ -89,8 +89,19 @@ export async function sceneProblems(story, scenes) {
       if (e.startsWith('hero:')) {
         const [hero, pose] = e.slice(5).split('/')
         if (!POSES[hero]?.includes(pose)) errors.push(`${where}：沒有這張主角圖 ${e}`)
+      } else if (e.startsWith('prop:')) {
+        if (!fs.existsSync(path.join(ROOT, 'public/props', `${e.slice(5)}.png`))) errors.push(`${where}：沒有道具圖 ${e}（public/props/）`)
       } else if (/[🧒👦👧👶]/u.test(e)) errors.push(`${where}：不能用兒童 emoji（${e}）`)
     }
+  }
+
+  // 貼紙：選過以後貼在卡片上、收進貼紙簿的那張圖，要是他剛剛在戲裡看到的東西（換了道具圖，貼紙也要跟著換）
+  const bare = (e) => e?.replace(/\uFE0F/g, '')
+  for (const page of story.pages.filter(isChoice)) for (const o of page.options) {
+    const clip = scenes[beatOf(page, o)]
+    if (!clip || clip.film) continue
+    const shown = new Set([...clip.actors, ...clip.moves, ...(clip.fx ?? [])].map((x) => bare(x.emoji)))
+    if (!shown.has(bare(o.emoji))) warnings.push(`${story.id}/${beatOf(page, o)}：貼紙 ${o.emoji} 在這段戲裡沒出現過`)
   }
 
   // 接戲：上一段的結尾 → 下一段的開頭，同一個 id 的角色要在同一個地方、同樣在不在場

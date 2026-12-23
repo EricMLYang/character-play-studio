@@ -1,0 +1,7 @@
+{
+  "about": "第六十七張（2026-12-24）：只有一格的黑熊，是把現成的棕熊（props-4 的 bear）在本機調成黑毛，姿勢、大小跟 bear 一樣，同 size 可以 swap。黑熊的 emoji（🐻‍⬛）沒有 3D 圖，畫面上會變成「熊＋黑方塊」，一律用這張。",
+  "file": "props-67.png",
+  "key": "#FF00FF",
+  "grid": [1, 1],
+  "props": ["bear-black"]
+}

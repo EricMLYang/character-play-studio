@@ -151,7 +151,7 @@ function SkyFall({page:p,c,t,hits,pulse}:Shot){
     if(c==='蟲'){
       const blow=span(4.7,5.4,.2), side=t>2.9?20*sin((t-2.9)*2.55):0
       const y=t<2.05?999:t<2.9?mix(-150,-15,inn)-40*a(2.05,.85):-15-30*hop-22*blow
-      if(t>2.05)onNose=<At x={mix(170,0,inn)+side} y={y} r={14*sin(t*8)}><Art name="🐛" x={0} y={0} size={50}/></At>
+      if(t>2.05)onNose=<At x={mix(170,0,inn)+side} y={y} r={14*sin(t*8)}><Art name="prop:caterpillar" x={0} y={0} size={50}/></At>
       face={look:t<2.2?[.4*sin(t*2),-.6]:[side/30-.1,.75-.5*hop],nose:1.2-.3*land*(t>2.9?1:0),red:e(3,3)*.6,mouth:blow>.3?'blow':t>3?'wobble':'grin'}
       r=2.5*sin(t*13)*span(3,7,.4)
       if(blow>.05)front.push(<g key="b" opacity={blow}>{seq(3).map(i=><path key={i} d={`M${hx-30-((t*160+i*16)%46)} ${284-i*9}q-9 -7 -18 0`} stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round"/>)}</g>)

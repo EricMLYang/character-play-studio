@@ -45,7 +45,8 @@ export function At({x,y,s=1,r=0,w=1,h=1,children}:{x:number;y:number;s?:number;r
   return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s*w} ${s*h})`}>{children}</g>
 }
 export function Art({name,x,y,size,r=0,flip=false}:{name:string;x:number;y:number;size:number;r?:number;flip?:boolean}){
-  const href=name.includes('/')?'/hero/'+name+'.png':'/emoji3d/'+name.codePointAt(0)!.toString(16)+'.png'
+  // 主角「id/姿勢」、道具「prop:名字」、其餘是 emoji
+  const href=name.startsWith('prop:')?'/props/'+name.slice(5)+'.png':name.includes('/')?'/hero/'+name+'.png':'/emoji3d/'+name.codePointAt(0)!.toString(16)+'.png'
   return <At x={x} y={y} r={r} w={flip?-1:1}>
     <image href={href} x={-size/2} y={-size/2} width={size} height={size}/>
   </At>

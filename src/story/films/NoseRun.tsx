@@ -1,5 +1,5 @@
 import {Pig} from '../../play/bonus/Pig'
-import {At,Icon,Pop,World,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
+import {At,Art,Icon,Pop,World,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
 import {achoo} from '../../lib/sfx'
 
 function Snout({feet,t}:{feet:boolean;t:number}){
@@ -61,11 +61,11 @@ export function NoseRun({page,c,t,pulse,hits}:Shot){
         <path d={`M-7 ${88+24*puff}q7 8 14 0`} fill="none" stroke={ink} strokeWidth="5" strokeLinecap="round"/></>}
       {hop>.75&&sides.map(s=><path key={s} transform={`scale(${s} 1)`} d="M44 -83Q110 -66 115 -145Q99 -101 48 -109Z" fill="#fff4ce" stroke={ink} strokeWidth="5"/>)}
     </At>
-    {fall>0&&<Icon x={x+100} y={326} s={94*fall}>🪨</Icon>}
+    {fall>0&&<Art name="prop:rock" x={x+100} y={326} size={94*fall}/>}
     {launch>0&&<At x={nx} y={ny-22*pulse} r={angle+12*pulse} s={1+.4*launch+.2*pulse}>
       <Snout feet={!back&&!boat&&page!=='sneeze'&&(page!=='feet'||t>1.8)} t={t}/>
     </At>}
-    {c==='辣'&&<Icon x={560-122*e(1.5,.8)} y={277} s={92*span(1.45,2.26)}>🌶️</Icon>}
+    {c==='辣'&&<Art name="prop:chili" x={560-122*e(1.5,.8)} y={277} size={92*span(1.45,2.26)}/>}
     {fire>0&&seq(6).map(i=><Icon key={i} x={475+i*49} y={262-i*19+12*sin(t*15+i)} s={fire*(68+i*9)} r={67}>🔥</Icon>)}
     {(c==='花'||['lost','boat','paddle','kiss'].includes(page))&&<>
       <At x={542-84*boat+122*catchUp} y={358-59*boat-61*catchUp+7*sin(t*4)-42*a(2.9,1)*Number(page==='kiss')} s={.88} r={12*sin(4*t)}><Bloom t={t}/></At>

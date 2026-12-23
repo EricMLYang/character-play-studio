@@ -175,7 +175,7 @@ export function SunIce({page:p,c,t,pulse,hits}:Shot){
       <Daylight x={0} y={0} open={mirror?1:mouth} cold={chill} sleep={sleep} t={t}/>
     </At>}
     {seq(6).map(i=><path key={i} d={`M${(i*134+18*sin(t*3+i))%301} ${302+i*24}q30 7 69 0`} fill="none" stroke="white" strokeWidth="4" opacity=".43"/>)}
-    {sleep&&<><Art name="🐟" x={81} y={381} size={93}/><Art name="💤" x={84} y={296} size={62}/><Art name="💤" x={330} y={86} size={75}/></>}
+    {sleep&&<><Art name="prop:fish" x={81} y={381} size={93}/><Art name="💤" x={84} y={296} size={62}/><Art name="💤" x={330} y={86} size={75}/></>}
     {c==='星'&&<Art name="🌟" x={205} y={352-423*e(4.65,1.64)} size={105*e(2.18,.65)} r={24*sin(4*t)}/>}
     <Lion x={603} y={258-21*hop} t={t} pulse={pulse} hits={hits} pose={pose} r={taste?7*sin(7*t):0}/>
     {(crush||heat)&&<Iceberg x={415} y={322} s={heat?.75:.75*(1-e(1.95,.34))}/>}

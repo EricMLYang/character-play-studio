@@ -95,7 +95,7 @@ export function ShyStar({page:p,c,t,hits,pulse}:Shot){
       <path d="M-57 0L-12 -15L-21 -4H56L80 -17L70 0L80 17L56 4H-21L-12 15Z" fill="#fff28b" stroke="#da6c29" strokeWidth="3"/>
     </At>}
     {ride&&<At x={382} y={370} h={1-stone}><path d="M0 0Q-30 -9 -29 -32Q-6 -31 0 0Q0 -40 27 -39Q25 -8 0 0" fill="#439752"/></At>}
-    {stone>0&&<Art name="🪨" x={382} y={350} size={91*stone}/>}
+    {stone>0&&<Art name="prop:rock" x={382} y={350} size={91*stone}/>}
     {cloud>0&&<Art name="☁" x={x} y={y+41} size={150*cloud}/>}
     {!(start||aim||count||home)&&<Star x={x+((p==='shy'||p==='stuck')?5*sin(22*t):0)} y={y+4*sin(4*t)-pulse*25} s={seek?e(2.12,.43)*.86:.86} shy={p==='shy'||p==='step'||p==='stuck'||shade>0} r={seek?12*sin(8*t):5*sin(3*t)}/>}
     {seek&&<Pop x={x} y={y} k={k(2.18,.75)}/>}
@@ -210,7 +210,7 @@ export function FishBall({page:p,c,t,hits,pulse}:Shot){
       <rect x="-31" y="-31" width="62" height="62" rx="12" fill="#e3fcff" stroke="#263974" strokeWidth="6"/>
       <path d="M-15 12V-15H12M8 17h9v-9" fill="none" stroke="#69cdf2" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
     </At>}
-    {(shrimp||cry)&&<Art name="🦐" x={cry?147-210*e(.2,2):437-290*e(2.3,1.1)} y={cry?241+140*e(.2,2):244-113*a(2.3,1.1)} size={cry?64*(1-e(.4,1.7)):64*e(2.16,.43)} r={23*sin(t*6)}/>}
+    {(shrimp||cry)&&<Art name="prop:shrimp" x={cry?147-210*e(.2,2):437-290*e(2.3,1.1)} y={cry?241+140*e(.2,2):244-113*a(2.3,1.1)} size={cry?64*(1-e(.4,1.7)):64*e(2.16,.43)} r={23*sin(t*6)}/>}
     <Dragon x={dx} y={dy} size={235} pose={pose} r={pull*13-hop*11+(net?-65*span(.1,1.42,.68):0)} t={t} pulse={pulse} hits={hits}/>
     <Art name={'bunny/'+rabbit} x={rx} y={ry-pulse*23} size={192} r={nose?8*sin(6*t)*e(3.5,.5):0}/>
     {grab>0&&<path d={`M${dx-60} ${dy-9}${leg?`L${dx-18} ${dy+81}`:''}Q${(dx-60+gx)/2} ${gy+16} ${gx} ${gy}`} stroke="#ba2842" strokeWidth="6" fill="none"/>}
