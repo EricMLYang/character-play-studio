@@ -425,6 +425,8 @@ const scenes: Scenes = {
     b.m(ns(UP, 'dizzy'), { at: UP, actor: 'ni', do: 'hop', amount: 2, dur: 0.2 })
     const BACK = r2(UP + 0.4)
     b.m(ns(BACK, 'walk'), { at: BACK, actor: 'ni', do: 'moveTo', to: { x: WX, y: gy(S) }, dur: 0.4, ease: 'out' })
+    // 往右走要翻面，站定再轉回來
+    b.m({ at: BACK, actor: 'ni', do: 'flip' }, { at: r2(BACK + 0.39), actor: 'ni', do: 'flip' })
     b.m(ns(r2(BACK + 0.4), 'point'), { at: r2(BACK + 0.45), actor: 'ni', do: 'tilt', amount: 6, dur: 0.3 })
     b.say(1.1, '是蛇！蛇笑了，他們都下來了！')
     return scene({

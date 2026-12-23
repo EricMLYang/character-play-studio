@@ -297,7 +297,7 @@ const scenes: Scenes = {
       duration: 5.6,
       bg: BG,
       actors: [...SET(false), bulb(false, { hidden: true }), dad('listen', { x: DADL, flip: false }), yang('point', { flip: false }), car(),
-        th('fly', { ...from, hidden: true }), bot(), boltA(), faceA({ x: WIN.x, y: r1(WIN.y + 1), size: sizeFor(11) })],
+        th('fly', { ...from, hidden: true, flip: true }), bot(), boltA(), faceA({ x: WIN.x, y: r1(WIN.y + 1), size: sizeFor(11) })],
       moves: [
         // 砰！窗戶打開
         { at: 0.2, actor: 'face', do: 'vanish', dur: 0.08 },
@@ -309,6 +309,7 @@ const scenes: Scenes = {
         { at: 0.3, actor: 'th', do: 'moveTo', to: { x: 100, y: 40 }, dur: 0.75, ease: 'out', arc: 2 },
         { at: 0.3, actor: 'th', do: 'scaleTo', amount: r2(1 / 0.45), dur: 0.75, ease: 'out' },
         { at: 1.05, actor: 'th', do: 'moveTo', to: HOME, dur: 0.22, ease: 'in' },
+        { at: 1.05, actor: 'th', do: 'flip' }, // 從左邊的窗戶往右飛進來，落地才轉身看他們
         ts(1.27, 'show'),
         { at: 1.35, actor: 'th', do: 'hop', amount: 3, dur: 0.3 },
         // 嚇一跳、轉身看他

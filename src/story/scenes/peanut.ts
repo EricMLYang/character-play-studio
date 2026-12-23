@@ -514,6 +514,7 @@ const scenes: Scenes = {
     cues: [
       { at: 0.1, sfx: 'rumble' },
       { at: 1.0, sfx: 'boing' },
+      { at: 1.4, sfx: 'bonk' },
       { at: 1.6, say: '他大叫，是花生！花生！' },
       { at: 2.9, sfx: 'bonk' },
       { at: 3.3, sfx: 'bonk' },

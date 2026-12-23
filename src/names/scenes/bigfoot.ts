@@ -30,6 +30,8 @@ const aim = (c: Vec, z: number): Vec => ({ x: (z * c.x - MID.x) / (z - 1), y: (z
 function sneak(at: number, from: number, to: number, n: number, step: number) {
   const moves: Move[] = [
     { at, actor: 'bf', do: 'swap', emoji: 'hero:bigfoot/tiptoe', half: 'whole' },
+    // 往右溜要翻面，不然是倒著走；到了再翻回來
+    ...(to > from ? [{ at, actor: 'bf', do: 'flip' }, { at: at + n * step - 0.01, actor: 'bf', do: 'flip' }] as Move[] : []),
   ]
   const fx: Fx[] = []
   const camera: Camera[] = []
