@@ -347,6 +347,16 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
                 {rings.map((r, i) => <line key={i} x1={r.x - nx} y1={r.y - ny} x2={r.x + nx} y2={r.y + ny} stroke="#3E4250" strokeWidth={0.5} strokeLinecap="round" />)}
               </>
             })()}
+            {/* 會變形的色塊（海、浪、土、洞）：漸層照舞台座標上到下 */}
+            {f.shapes?.map((q, i) => {
+              const id = `${uid}sh${f.key}-${i}`
+              return <g key={i} opacity={q.o ?? 1}>
+                {q.fill2 && <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={q.y0 ?? 0} y2={q.y1 ?? 90}>
+                  <stop offset="0" stopColor={q.fill} /><stop offset="1" stopColor={q.fill2} />
+                </linearGradient>}
+                <path d={q.d} fill={q.fill2 ? `url(#${id})` : q.fill ?? 'none'} stroke={q.stroke} strokeWidth={q.sw} strokeLinecap="round" strokeLinejoin="round" />
+              </g>
+            })}
             {f.beam && <polygon points={f.beam.map((q) => `${q.x},${q.y}`).join(' ')} fill="#FFF27A" opacity=".45" />}
             {f.line && <>
               <line x1={f.line.from.x} y1={f.line.from.y} x2={f.line.to.x} y2={f.line.to.y} stroke={f.line.color}

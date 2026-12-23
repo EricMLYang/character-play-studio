@@ -1,6 +1,7 @@
-import type { Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
+import type { Camera, Clip, Cue, Fx, Move, Shape, Vec } from '../clip'
 import { easeBy } from '../clip'
 import { partColor } from '../parts'
+import { dots, smooth } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 洞（v2）：越挖越深。畫面下半是土的剖面（上緣是地面線），洞是土裡一條黑黑的直井，看得出有多深。
@@ -79,7 +80,6 @@ const ASK_AT: Vec = { x: XR, y: 74 - 0.42 * S + 3 }
 
 const clamp01 = (p: number) => Math.max(0, Math.min(1, p))
 const ease = easeBy('inOut')
-const q = (v: number) => Math.round(v * 20) / 20
 
 /** 照關鍵格內插（inOut） */
 function keyed(keys: [number, number][], t: number) {
@@ -129,132 +129,43 @@ const MOUND_KEYS: [number, number][] = [
 ]
 const moundAt = (t: number) => keyed(MOUND_KEYS, t)
 
-// ---- 土的剖面、洞、土堆：一排一排的粗線疊起來（掛在看不見的錨點上，錨點在 0,0，dx／dy 就是舞台座標） ----
-type Line = { a: Vec; b: Vec; color: string; width: number }
-const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
-function mix(a: string, b: string, k: number) {
-  const A = hex(a), B = hex(b)
-  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join('')
-}
-const ROW = 2.3
-const ROW_W = 3.1
-/** 每排的高度釘在固定的格子上：地面往下讓位時，上面幾排直接收掉、不跟著移動（線效果換格會從左邊長出來，看起來會拖影） */
-const rowYs = (from: number, to: number) => {
-  const ys: [number, number][] = []
-  for (let i = 0; GY + 1.55 + i * ROW < 92.5; i++) {
-    const y = q(GY + 1.55 + i * ROW)
-    if (y > from && y <= to) ys.push([i, y])
-  }
-  return ys
-}
+// ---- 土的剖面、洞、土堆：平滑的色塊（fx 的 shape），每一刻照地面高度、洞深、土堆高算出來 ----
 /** 土裡的小石頭（x、離地面多深） */
 const PEBBLES: [number, number][] = [[14, 9], [36, 22], [52, 12], [150, 8], [128, 27], [8, 30], [60, 33], [146, 38], [118, 14]]
 
-function soilFrame(t: number): Map<string, Line> {
-  const out = new Map<string, Line>()
-  const g = q(groundAt(t))
-  for (const [i, y] of rowYs(g + 2.2, 92.5)) {
-    const color = mix('#E0BC86', '#B98B57', clamp01((y - GY) / 34))
-    for (let j = 0; j < 18; j++) out.set(`r${i}-${j}`, { a: { x: -10 + j * 10, y }, b: { x: j * 10, y }, color, width: ROW_W })
-  }
-  return out
-}
-function pebbleFrame(t: number): Map<string, Line> {
-  const out = new Map<string, Line>()
-  const g = q(groundAt(t))
-  PEBBLES.forEach(([x, d], i) => {
-    if (g + d < 91) out.set(`s${i}`, { a: { x, y: q(g + d) }, b: { x: x + 1.6, y: q(g + d - 0.3) }, color: '#9C8C7C', width: 2 })
-  })
-  return out
-}
-/** 洞：黑黑的直井，底部圓圓的；一排一排的黑線疊起來 */
-function holeFrame(t: number): Map<string, Line> {
-  const out = new Map<string, Line>()
-  const g = q(groundAt(t))
-  const D = depthAt(t)
-  if (D <= 0) return out
-  const R = Math.min(HW, D)
-  for (let i = 0; GY + 1.2 + i * 1.15 < 92.5; i++) {
-    const y = q(GY + 1.2 + i * 1.15)
-    if (y <= g + 0.5 || y > g + D) continue
-    const d = y - g
-    const u = d > D - R ? (d - (D - R)) / R : 0
-    const hw = q(HW * Math.sqrt(Math.max(0, 1 - u * u)) - 1)
-    if (hw < 1) continue
-    out.set(`h${i}`, { a: { x: XH - hw, y }, b: { x: XH + hw, y }, color: '#1B120C', width: 2.2 })
-  }
-  return out
-}
-/** 土堆：洞的左邊，一排一排越上面越窄 */
-function moundFrame(t: number): Map<string, Line> {
-  const out = new Map<string, Line>()
-  const g = q(groundAt(t))
-  const h = moundAt(t)
-  if (h < 0.5) return out
-  for (let i = 0; i < 8; i++) {
-    const up = 0.6 + i * 2
-    if (up > h) break
-    const hw = q(MHW * Math.sqrt(Math.max(0, 1 - (up / (h + 1)) ** 2)))
-    const y = q(g - up)
-    if (y > 91 || hw < 1.5) continue
-    out.set(`m${i}`, { a: { x: MX - hw, y }, b: { x: MX + hw, y }, color: mix('#B98B57', '#9A6B3C', i / 6), width: ROW_W })
-  }
-  return out
-}
-/** 地面線：最上面一排土＋一條綠綠的草皮（用 tube：不會長出來也不會淡掉，移動時不拖影）；洞口那一段斷開 */
-function grassFrame(t: number, part: 'top' | 'grass'): Map<string, Line> {
-  const out = new Map<string, Line>()
-  const g = q(groundAt(t))
-  if (g > 91) return out
-  const open = depthAt(t) > 0
-  const spans: [number, number][] = open ? [[-12, XH - HW], [XH + HW, 172]] : [[-12, 172]]
-  spans.forEach(([a, b], i) => {
-    if (part === 'top') out.set(`top${i}`, { a: { x: a, y: q(g + 1.9) }, b: { x: b, y: q(g + 1.9) }, color: '#E0BC86', width: 3.2 })
-    else out.set(`grass${i}`, { a: { x: a, y: q(g) }, b: { x: b, y: q(g) }, color: '#5BAA3C', width: 1.8 })
-  })
-  return out
-}
+const EDGE = '#5E4526'
 
-const STEP = 0.04
-/** 每 STEP 取一格（取那一格中間的時間），前後格一樣的合成一段 */
-function sampled<S>(end: number, frame: (t: number) => Map<string, S>, same: (p: S, s: S) => boolean, emit: (s: S, at: number, dur: number, last: boolean) => Fx): Fx[] {
-  const fx: Fx[] = []
-  const open = new Map<string, { seg: S; at: number }>()
-  const close = (key: string, t: number, last: boolean) => {
-    const o = open.get(key)!
-    fx.push(emit(o.seg, o.at, t - o.at, last))
-    open.delete(key)
+function groundShapes(t: number): Shape[] {
+  const g = groundAt(t), D = depthAt(t), h = moundAt(t)
+  const out: Shape[] = []
+  // 土堆：洞的左邊，圓圓的一堆，邊緣有點不平
+  if (h > 0.5) {
+    const N = 12
+    const top = Array.from({ length: N + 1 }, (_, i) => {
+      const u = -1 + (2 * i) / N
+      return { x: MX + u * MHW, y: g - (h + 1) * Math.sqrt(Math.max(0, 1 - u * u)) * (0.94 + 0.06 * Math.sin(i * 2.6)) }
+    })
+    out.push({ d: `${smooth(top)}L${MX + MHW} ${g + 1}L${MX - MHW} ${g + 1}Z`, fill: '#B98149', fill2: '#8E6034', y0: g - h - 1, y1: g, stroke: EDGE, sw: 0.7 })
+    out.push({ d: dots([[-6, 0.35], [1, 0.62], [6, 0.3], [-1, 0.2]].map(([x, k]) => ({ x: MX + x, y: g - h * k - 0.6, r: 0.7 }))), fill: '#7A5029', o: 0.7 })
   }
-  for (let n = 0; n * STEP < end - 1e-6; n++) {
-    const t = +(n * STEP).toFixed(3)
-    const frame0 = frame(t + STEP / 2)
-    for (const key of [...open.keys()]) {
-      const now = frame0.get(key)
-      if (!now || !same(now, open.get(key)!.seg)) close(key, t, false)
-    }
-    for (const [key, seg] of frame0) if (!open.has(key)) open.set(key, { seg, at: t })
+  // 土的剖面：上面淺、下面深，裡面有小石頭
+  out.push({ d: `M-22 ${g}H182V114H-22Z`, fill: '#E0BC86', fill2: '#B07F4B', y0: g, y1: g + 44 })
+  for (const [x, d] of PEBBLES) {
+    out.push({ d: `M${x} ${g + d}q1.6 -1.9 3.4 -.4q1.2 1.6 -.6 2.3q-2.6 .7 -2.8 -1.9Z`, fill: '#A08A70', stroke: '#86704F', sw: 0.35 })
   }
-  for (const key of [...open.keys()]) close(key, end, true)
-  return fx
+  // 草皮：洞口那一段斷開
+  const spans = D > 0 ? [[-22, XH - HW], [XH + HW, 182]] : [[-22, 182]]
+  for (const [a, b] of spans) {
+    out.push({ d: `M${a} ${g - 1}H${b}V${g + 1.6}${Array.from({ length: Math.round((b - a) / 4) }, (_, i, all = Math.round((b - a) / 4)) => `q${-(b - a) / all / 2} 1.8 ${-(b - a) / all} 0`).join('')}Z`, fill: '#6BBE45', fill2: '#4E9A33', y0: g - 1, y1: g + 2.5, stroke: '#3F6E2C', sw: 0.5 })
+  }
+  // 洞：黑黑的直井，底部圓圓的，邊緣一圈深色的土
+  if (D > 0) {
+    const R = Math.min(HW, D), y = g + D - R
+    const d = `M${XH - HW} ${g - 1.2}V${y}A${HW} ${R} 0 0 0 ${XH + HW} ${y}V${g - 1.2}Z`
+    out.push({ d, fill: '#2B1C12', fill2: '#140C07', y0: g, y1: g + 34, stroke: EDGE, sw: 1.1 })
+  }
+  return out
 }
-const sameV = (a: Vec, b: Vec) => a.x === b.x && a.y === b.y
-const sameL = (p: Line, s: Line) => sameV(p.a, s.a) && sameV(p.b, s.b) && p.width === s.width && p.color === s.color
-const lineFx = (s: Line, at: number, dur: number, last: boolean): Fx => ({
-  // 一開場就在（線效果前 0.12 秒會從左邊長出來，提早開始）；換格時跟下一段疊 0.12 秒，不會閃
-  at: at === 0 ? -0.15 : at, dur: dur + (at === 0 ? 0.15 : 0) + (last ? 0 : 0.12),
-  kind: 'line', actor: 'soil', dx: s.a.x, dy: s.a.y, to: s.b, color: s.color, width: s.width,
-})
-const tubeFx = (s: Line, at: number, dur: number): Fx => ({ at, dur: dur + 0.002, kind: 'tube', actor: 'soil', dx: s.a.x, dy: s.a.y, to: s.b, color: s.color, width: s.width, n: 999 })
-
-// 畫的順序：土 → 小石頭 → 洞 → 土堆 → 最上面一排土 → 草皮
-const groundFx: Fx[] = [
-  ...sampled(ASK, soilFrame, sameL, lineFx),
-  ...sampled(ASK, pebbleFrame, sameL, lineFx),
-  ...sampled(ASK, holeFrame, sameL, lineFx),
-  ...sampled(ASK, moundFrame, sameL, lineFx),
-  ...sampled(ASK, (t) => grassFrame(t, 'top'), sameL, tubeFx),
-  ...sampled(ASK, (t) => grassFrame(t, 'grass'), sameL, tubeFx),
-]
 
 // ---- 十字鎬：舉高時立在頭頂上（柄朝下），鑿下去時鎬頭打進洞裡 ----
 /** 舉高的位置：頭頂上；人整個在洞裡時，鎬尖從洞口冒出來 */
@@ -324,8 +235,6 @@ const clip: Clip = {
   // 淺藍的天；土是淺淺的土黃色，黑黑的洞跳得出來
   bg: { top: '#BFE3FF', bottom: '#EEF8FF', floor: '#A9D47A', scenery: 'hills' },
   actors: [
-    // 看不見的錨點：土、洞、土堆的線都掛在它身上（在 0,0，不會動）
-    { id: 'soil', emoji: '🟫', x: 0, y: 0, size: 1, hidden: true, float: true },
     // 十字鎬畫在他後面：舉高時柄藏在頭後面
     { id: 'pick', emoji: '⛏️', x: XH, y: GY - 30, size: PK, hidden: true, float: true, pivot: 'center' },
     { id: 'rex', emoji: 'hero:rex/walk', x: XH, y: ry(GY), size: S },
@@ -417,7 +326,7 @@ const clip: Clip = {
     { at: 14.3, dur: 0.5, do: 'pulse' },
   ],
   fx: [
-    ...groundFx,
+    { at: 0, dur: ASK, kind: 'shape', draw: groundShapes },
     ...g1.fx,
     ...g2.fx,
     { at: PAUSE + 0.15, kind: 'sweat', actor: 'rex', dx: -9, dur: 0.6 },

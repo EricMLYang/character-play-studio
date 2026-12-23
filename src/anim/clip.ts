@@ -146,7 +146,7 @@ export type GlyphPart = { strokes: number[]; to: Vec; r?: number }
 export type Fx = {
   at: number
   dur?: number
-  kind: 'burst' | 'dizzy' | 'bubble' | 'sweat' | 'puff' | 'zzz' | 'pop' | 'rain' | 'zap' | 'fountain' | 'stink' | 'line' | 'beam' | 'blow' | 'swoosh' | 'tube'
+  kind: 'burst' | 'dizzy' | 'bubble' | 'sweat' | 'puff' | 'zzz' | 'pop' | 'rain' | 'zap' | 'fountain' | 'stink' | 'line' | 'beam' | 'blow' | 'swoosh' | 'tube' | 'shape'
   actor?: string
   /** zap／line 打到誰 */
   target?: string
@@ -170,7 +170,12 @@ export type Fx = {
   windup?: number
   /** swoosh 上下顛倒：從下面（後下方）往前甩，像踢腿、下勾拳。中心用 dx／dy 對到屁股 */
   low?: boolean
+  /** shape：t 秒那一刻要畫的色塊（舞台座標，畫在角色前面）。大片的水、土、洞用這個，不要拿粗線一排一排疊（邊緣會有階梯和光暈） */
+  draw?: (t: number) => Shape[]
 }
+
+/** 一塊色塊：d 是 SVG 路徑。給 fill2 就是上（y0）到下（y1）的漸層；只給 stroke 就是一條線 */
+export type Shape = { d: string; fill?: string; fill2?: string; y0?: number; y1?: number; stroke?: string; sw?: number; o?: number }
 
 /**
  * 鏡頭。做完就回原狀：punch 往某一點推近再退回（笑點用）、shake 震一下（撞到、打雷）。
@@ -981,10 +986,10 @@ export function glyphAt(clip: Clip, t: number) {
 // ---------- 漫畫效果 ----------
 export const FLOOR = 74
 
-export type FxItem = { key: string; emoji?: string; bubble?: boolean; bolt?: Vec[]; wave?: boolean; swoosh?: { pts: Vec[]; color: string; width: number };
+export type FxItem = { key: string; shapes?: Shape[]; emoji?: string; bubble?: boolean; bolt?: Vec[]; wave?: boolean; swoosh?: { pts: Vec[]; color: string; width: number };
   line?: { from: Vec; to: Vec; color: string; width: number }; tube?: { from: Vec; to: Vec; color: string; width: number; rings: Vec[] }; beam?: Vec[]; x: number; y: number; size: number; o: number; s: number; r: number }
 
-const FX_DUR: Record<Fx['kind'], number> = { burst: 0.6, dizzy: 1.2, bubble: 1, sweat: 0.7, puff: 0.5, zzz: 1.6, pop: 0.8, rain: 0.8, zap: 0.35, fountain: 1, stink: 1.6, line: 0.5, tube: 1, beam: 1, blow: 0.6, swoosh: 0.35 }
+const FX_DUR: Record<Fx['kind'], number> = { burst: 0.6, dizzy: 1.2, bubble: 1, sweat: 0.7, puff: 0.5, zzz: 1.6, pop: 0.8, rain: 0.8, zap: 0.35, fountain: 1, stink: 1.6, line: 0.5, tube: 1, shape: 1, beam: 1, blow: 0.6, swoosh: 0.35 }
 
 export function fxAt(clip: Clip, t: number): FxItem[] {
   const out: FxItem[] = []
@@ -1143,6 +1148,9 @@ export function fxAt(clip: Clip, t: number): FxItem[] {
         }
         break
       }
+      case 'shape':
+        if (f.draw) out.push({ key: key(0), shapes: f.draw(t), x: 0, y: 0, size: 0, o: 1, s: 1, r: 0 })
+        break
       case 'swoosh': {
         // 一段固定長度的弧（像一條尾巴）：預備時往反方向翹起來停住、微微抖，然後在剩下時間的前一半甩到對方那一側，停一下淡掉
         const b = f.target ? actors.get(f.target) : undefined

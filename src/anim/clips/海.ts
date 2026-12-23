@@ -1,4 +1,5 @@
-import type { Build, Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
+import type { Build, Camera, Clip, Cue, Fx, Move, Shape, Vec } from '../clip'
+import { smooth } from '../shape'
 import { partColor } from '../parts'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
@@ -32,30 +33,19 @@ const UY = 77 - 0.42 * US
 const PARK_AT: Vec = { x: 30, y: 20 }
 const PARK_K = 0.5
 
-// ---- 海：一排一排的藍色粗線疊成一大片海面（掛在看不見的錨點上，錨點在 0,0，dx／dy 就是舞台座標） ----
+// ---- 海：一整片平滑的色塊（fx 的 shape），每一刻照海岸線和浪頭的位置算出邊緣 ----
 
 /** 海平線 */
 const HORIZON = 58
-/** 海面的每一排（由上往下） */
-const ROWS = Array.from({ length: 15 }, (_, i) => HORIZON + 0.6 + i * 2.3)
-/** 海岸線：每一排的海從這個 x 開始往右（斜的：遠的海岸在右邊，近的在左邊） */
+/** 海岸線：這個高度的海從這個 x 開始往右（斜的：遠的海岸在右邊，近的在左邊） */
 const shore = (y: number) => 113 - (y - HORIZON) * 0.5
 /** 地板那一排的海岸 */
 const SHORE_F = shore(74)
-const ROW_W = 3.1
 
-const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
-function mix(a: string, b: string, k: number) {
-  const A = hex(a), B = hex(b)
-  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join('')
-}
-/** 上面淺、下面深的藍 */
-const rowColor = (y: number) => mix('#5CB9F4', '#1A64C8', Math.max(0, Math.min(1, (y - HORIZON) / 33)))
 const FOAM = '#FFFFFF'
 
 const ease = (p: number) => p * p * (3 - 2 * p)
 const easeOut = (p: number) => 1 - (1 - p) * (1 - p)
-const clamp01 = (p: number) => Math.max(0, Math.min(1, p))
 
 /**
  * 一道浪：T 是浪頭打到他的那一刻。先在海岸湧起來（rise）、衝上沙灘（rush）到 reach，
@@ -76,10 +66,8 @@ function surgeAt(s: Surge, t: number): { f: number; h: number } | null {
   return { f: s.reach + s.over + (SHORE_F - s.reach - s.over) * p, h: s.H * 0.45 * (1 - p) }
 }
 
-/** 浪頭的前緣：比地板高的排往前（左）倒一點（浪頭捲過來），比地板低的排往後一點（近的沙灘） */
+/** 浪頭的前緣：比地板高的地方往前（左）倒一點（浪頭捲過來），比地板低的往後一點（近的沙灘） */
 const frontAt = (f: number, y: number) => (y < 74 ? f - (74 - y) * 0.32 : f + (y - 74) * 0.55)
-
-type Seg = { a: Vec; b: Vec; color: string; width: number }
 
 /** 海岸線往右退多少（負的是漲潮往左），照時間的關鍵格內插 */
 function tideAt(keys: [number, number][], t: number) {
@@ -93,81 +81,43 @@ function tideAt(keys: [number, number][], t: number) {
   return keys[keys.length - 1][1]
 }
 
-/** 某一刻整片海的樣子（一組線段，每段有自己的名字，前後格一樣就合併成一段） */
-function seaFrame(t: number, surges: Surge[], tide: [number, number][]): Map<string, Seg> {
-  const out = new Map<string, Seg>()
+/** 某一刻整片海的樣子：左邊緣（海岸線＋浪頭）由上往下一串點，右邊一路到畫面外 */
+function seaShapes(t: number, surges: Surge[], tide: [number, number][]): Shape[] {
   const off = tideAt(tide, t)
   const live = surges.map((s) => surgeAt(s, t)).find((v) => v)
-  const fronts: Vec[] = []
-  ROWS.forEach((y, i) => {
-    let x0 = shore(y) + off
-    if (live && y >= 74 - live.h) {
-      const fx = frontAt(live.f, y)
-      if (fx < x0) { x0 = fx; fronts.push({ x: fx, y }) }
-    }
-    x0 = Math.max(x0, -8)
-    if (x0 < 172) out.set(`r${i}`, { a: { x: x0, y }, b: { x: 176, y }, color: rowColor(y), width: ROW_W })
-  })
-  // 浪頭比海平線還高：海站起來變成一道牆（上面那幾排避開左上角的字框）
-  if (live && live.h > 74 - HORIZON) {
-    for (let j = 1; HORIZON + 0.6 - j * 2.3 >= 74 - live.h; j++) {
-      const y = HORIZON + 0.6 - j * 2.3
-      let x0 = frontAt(live.f, y)
-      if (y < 44) x0 = Math.max(x0, 56)
-      x0 = Math.max(x0, -8)
-      out.set(`w${j}`, { a: { x: x0, y }, b: { x: 176, y }, color: mix('#7CCBF7', '#5CB9F4', clamp01((y - 30) / 28)), width: ROW_W })
-      fronts.unshift({ x: x0, y })
-    }
+  const coast = (y: number) => shore(y) + off
+  const wall = live && live.h > 74 - HORIZON
+  const top = live ? 74 - live.h : 99
+  const edge: Vec[] = []
+  if (!wall) for (let y = HORIZON; y < Math.min(top, 94); y += 2) edge.push({ x: coast(y), y })
+  if (live) {
+    // 浪頭最上面圓圓的往前翻，左上角的字框那一塊讓開
+    const lip = Math.min(3, live.h * 0.25)
+    const at = (y: number) => Math.max(Math.min(frontAt(live.f, y), coast(y)), y < 44 ? 56 : -12)
+    if (wall) edge.push({ x: 182, y: top }, { x: at(top) + 14, y: top }, { x: at(top) + 5, y: top + 0.2 })
+    else edge.push({ x: Math.min(coast(top), at(top) + 8 + live.h * 0.6), y: top - 0.4 }, { x: at(top) + 4, y: top - 0.2 })
+    edge.push({ x: at(top + lip) - lip * 0.5, y: top + lip })
+    for (let y = top + lip * 2 + 1; y < 94; y += 2.5) edge.push({ x: at(y) + (y < 74 ? Math.sin(((y - top) / live.h) * Math.PI) * lip * 0.8 : 0), y })
   }
-  if (live && fronts.length) {
-    // 浪頭的白色浪花：沿著前緣一條、最上面一大條
-    fronts.sort((p, q) => p.y - q.y)
-    for (let i = 0; i < fronts.length - 1; i++) out.set(`f${i}`, { a: fronts[i], b: fronts[i + 1], color: FOAM, width: 1.5 })
-    const top = fronts[0]
-    out.set('crest', { a: { x: top.x - 1, y: top.y - 1 }, b: { x: Math.min(176, top.x + 8 + live.h * 0.5), y: top.y - 1.2 }, color: FOAM, width: 2 })
-  } else {
-    // 平常：沿著海岸一條白白的浪花
-    ROWS.forEach((y, i) => {
-      if (i === ROWS.length - 1) return
-      const a = { x: shore(y) + off, y }, b = { x: shore(ROWS[i + 1]) + off, y: ROWS[i + 1] }
-      if (a.x < 172) out.set(`s${i}`, { a, b, color: FOAM, width: 1.1 })
-    })
-  }
-  // 海平線一條白光、海面上幾道慢慢漂的白色小浪
-  const h0 = Math.max(shore(HORIZON) + off, live && live.h > 74 - HORIZON ? 176 : -8)
-  if (h0 < 170) out.set('hz', { a: { x: h0, y: HORIZON - 0.6 }, b: { x: 176, y: HORIZON - 0.6 }, color: '#E8F7FF', width: 0.8 })
+  // 浪花邊會輕輕起伏，不是一條死板的直線
+  const rim = edge.map((p) => ({ x: p.x + (p.x > 170 ? 0 : Math.sin(p.y * 0.55 + t * 5) * 0.7), y: p.y }))
+  const last = rim[rim.length - 1]
+  const line = smooth(rim)
+  const y0 = wall ? top : HORIZON
+  const out: Shape[] = [{ d: `${line}L${last.x} 114L184 114L184 ${rim[0].y}Z`, fill: wall ? '#7CCBF7' : '#5CB9F4', fill2: '#1A64C8', y0, y1: 91 }]
+  // 海平線一條白光
+  if (!wall) out.push({ d: `M${coast(HORIZON)} ${HORIZON}L184 ${HORIZON}`, stroke: '#E8F7FF', sw: 0.8 })
+  // 邊緣的浪花：裡面一道淡淡的、外面一道白白的
+  out.push({ d: smooth(rim.map((p) => ({ x: p.x + 3.4, y: p.y + 1.6 }))), stroke: FOAM, sw: 1.2, o: 0.35 })
+  out.push({ d: line, stroke: FOAM, sw: live ? 2.2 : 1.6 })
+  // 海面上幾道慢慢漂的小波紋
   for (let i = 0; i < 12; i++) {
-    const y = ROWS[1 + ((i * 5) % 13)]
-    const x = 100 + ((i * 29 + Math.floor(t * 10) * 0.6) % 66)
-    const edge = (live && y >= 74 - live.h ? Math.min(frontAt(live.f, y), shore(y) + off) : shore(y) + off) + 4
-    if (x > edge && x < 166) out.set(`d${i}`, { a: { x, y: y - 0.6 }, b: { x: x + 4.5, y: y - 0.6 }, color: '#D8F1FF', width: 0.8 })
+    const y = HORIZON + 3 + ((i * 5) % 13) * 2.3
+    const x = 100 + ((i * 29 + t * 6) % 66)
+    const from = (live && y >= top ? Math.min(frontAt(live.f, y), coast(y)) : coast(y)) + 6
+    if (x > from && x < 166) out.push({ d: `M${x.toFixed(2)} ${y}q1.2 -1.1 2.4 0t2.4 0`, stroke: '#D8F1FF', sw: 0.7, o: 0.8 * Math.min(1, (x - from) / 4, (166 - x) / 4) })
   }
   return out
-}
-
-/** 把整支的海每 0.05 秒取一格，前後格一樣的線段合成一段，變成一串 line 效果 */
-function seaFx(end: number, surges: Surge[], tide: [number, number][]): Fx[] {
-  const fx: Fx[] = []
-  const open = new Map<string, { seg: Seg; at: number }>()
-  const same = (p: Seg, q: Seg) => Math.abs(p.a.x - q.a.x) < 0.05 && Math.abs(p.a.y - q.a.y) < 0.05 && Math.abs(p.b.x - q.b.x) < 0.05 && Math.abs(p.b.y - q.b.y) < 0.05 && p.color === q.color && p.width === q.width
-  const close = (key: string, t: number, last: boolean) => {
-    const o = open.get(key)!
-    // 多留 0.12 秒跟下一段疊在一起，換段的時候不會閃
-    fx.push({ at: o.at, dur: t - o.at + (last ? 0 : 0.12), kind: 'line', actor: 'water', dx: o.seg.a.x, dy: o.seg.a.y, to: o.seg.b, color: o.seg.color, width: o.seg.width })
-    open.delete(key)
-  }
-  const STEP = 0.05
-  for (let n = 0; n * STEP < end - 1e-6; n++) {
-    const t = +(n * STEP).toFixed(3)
-    const frame = seaFrame(t, surges, tide)
-    for (const key of [...open.keys()]) {
-      const now = frame.get(key)
-      if (!now || !same(now, open.get(key)!.seg)) close(key, t, false)
-    }
-    for (const [key, seg] of frame) if (!open.has(key)) open.set(key, { seg, at: t })
-  }
-  for (const key of [...open.keys()]) close(key, end, true)
-  return fx
 }
 
 // ---- 時間表 ----
@@ -288,28 +238,34 @@ for (const dt of [0.7, 0.5, 0.3]) g3.fx.push({ at: W3 - dt, kind: 'burst', x: 12
 const DROP: Vec = { x: 87, y: 70 }
 const HEAD4: Vec = { x: FAR - 4, y: 50 }
 function sheet(at: number): Fx[] {
-  const out: Fx[] = []
   const arcs = [
     { apex: 28, land: { x: HEAD4.x + 2, y: 46 }, w: 4.6 },
     { apex: 32, land: { x: HEAD4.x - 6, y: 50 }, w: 3.8 },
     { apex: 34, land: { x: HEAD4.x + 9, y: 52 }, w: 3.2 },
   ]
-  const N = 10
-  for (const [j, a] of arcs.entries()) {
-    const pts = Array.from({ length: N + 1 }, (_, i) => {
-      const s = i / N
-      const x = DROP.x + (a.land.x - DROP.x) * s
-      const y = DROP.y + (a.land.y - DROP.y) * s - 4 * (DROP.y - a.apex) * s * (1 - s) * (1 + 0.15 * s)
-      return { x, y }
-    })
-    for (let i = 0; i < N; i++) {
-      // 水從落水的地方往上噴、一段一段長過去
-      const t = at + j * 0.03 + i * 0.022
-      out.push({ at: t, dur: at + 0.5 - t, kind: 'line', actor: 'water', dx: pts[i].x, dy: pts[i].y, to: pts[i + 1], color: '#3D9BEA', width: a.w })
-      if (i % 2 === 0) out.push({ at: t, dur: at + 0.5 - t, kind: 'line', actor: 'water', dx: pts[i].x, dy: pts[i].y, to: pts[i + 1], color: '#D8F1FF', width: a.w * 0.35 })
+  const N = 14, DUR = 0.55
+  const paths = arcs.map((a) => Array.from({ length: N + 1 }, (_, i) => {
+    const s = i / N
+    return {
+      x: DROP.x + (a.land.x - DROP.x) * s,
+      y: DROP.y + (a.land.y - DROP.y) * s - 4 * (DROP.y - a.apex) * s * (1 - s) * (1 + 0.15 * s),
     }
-  }
-  return out
+  }))
+  return [{
+    at, dur: DUR, kind: 'shape',
+    draw: (t) => {
+      // 水從落水的地方往上噴、一路長過去，最後 0.15 秒淡掉
+      const o = Math.min(1, (at + DUR - t) / 0.15)
+      const parts = arcs.map((a, j) => {
+        const n = Math.min(N, Math.floor(((t - at - j * 0.03) / 0.24) * N))
+        return { w: a.w, d: n < 1 ? '' : smooth(paths[j].slice(0, n + 1)) }
+      }).filter((p) => p.d)
+      return [
+        ...parts.map((p) => ({ d: p.d, stroke: '#3D9BEA', sw: p.w * 1.35, o })),
+        ...parts.map((p) => ({ d: p.d, stroke: '#D8F1FF', sw: p.w * 0.35, o })),
+      ]
+    },
+  }]
 }
 const g4 = hit(SPLASH, 3, { x: HEAD4.x + 8, y: 48 })
 g4.moves.push(
@@ -348,8 +304,6 @@ const clip: Clip = {
   // 淺藍的天、金黃的沙灘：右邊一大片藍色的海跳得出來
   bg: { top: '#BCE4FF', bottom: '#EAF7FF', floor: '#F2DCA2', scenery: 'sea' },
   actors: [
-    // 看不見的錨點：海面、浪、水花的線都掛在它身上（在 0,0，不會動）
-    { id: 'water', emoji: '🟦', x: 0, y: 0, size: 1, hidden: true, float: true },
     { id: 'umbrella', emoji: '⛱️', x: UX, y: UY, size: US, pivot: 'center' },
     { id: 'dolphin', emoji: 'prop:dolphin', x: 142, y: 86, size: 26, hidden: true, float: true, pivot: 'center' },
     { id: 'sheriff', emoji: 'hero:sheriff/walk', x: LIE, y: SY, size: SS },
@@ -418,7 +372,7 @@ const clip: Clip = {
     { at: 14.3, dur: 0.5, do: 'pulse' },
   ],
   fx: [
-    ...seaFx(ASK, SURGES, TIDE),
+    { at: 0, dur: ASK, kind: 'shape', draw: (t) => seaShapes(t, SURGES, TIDE) },
     ...g1.fx,
     ...g2.fx,
     { at: SUSPECT + 0.05, kind: 'pop', actor: 'sheriff', emoji: '❓', dx: -8 },

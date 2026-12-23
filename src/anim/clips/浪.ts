@@ -1,4 +1,5 @@
-import type { Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
+import type { Camera, Clip, Cue, Fx, Move, Shape, Vec } from '../clip'
+import { dots, smooth } from '../shape'
 import { partColor } from '../parts'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
@@ -39,15 +40,9 @@ const easeOut = (p: number) => 1 - (1 - p) * (1 - p)
 const clamp01 = (p: number) => Math.max(0, Math.min(1, p))
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p
 
-const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
-function mix(a: string, b: string, k: number) {
-  const A = hex(a), B = hex(b)
-  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join('')
-}
-/** 海的藍（地板色）、浪頂的淺藍、捲起來的浪頭 */
+/** 海的藍（地板色）、浪頂的淺藍 */
 const SEA = '#2A82D6'
 const TOP = '#66C8F6'
-const LIP = '#46AEEC'
 const FOAM = '#FFFFFF'
 
 // ---- 時間表 ----
@@ -83,7 +78,7 @@ const ASK_SAY = ASK + 0.1
 const ANSWER = ASK_SAY + 2.55
 const ASK_AT: Vec = { x: 122, y: S - FOOT + 3 }
 
-// ---- 浪：一道一道橫的藍色粗線疊成浪身，浪頭是一段往前捲的弧，頂上一排白色浪花（都掛在看不見的錨點 water 上，錨點在 0,0） ----
+// ---- 浪：平滑的色塊（fx 的 shape）。浪身是一座山形，浪頭是一段往前捲的弧，頂上一團一團的白浪花 ----
 
 /** 一道浪的關鍵格：[時間, 浪頂的 x, 浪高, 捲得多厲害 0～1]。浪頭朝左（浪從右邊、她的後面捲過來） */
 type Key = [number, number, number, number]
@@ -126,9 +121,6 @@ function heightAt(w: Wave, x: number) {
 }
 /** 海面（有浪就是浪的表面）在 x 這一點的 y */
 const surfY = (x: number, t: number) => S - Math.max(0, ...wavesAt(t).map((w) => heightAt(w, x)))
-/** 高度 h 那一排，浪從浪頂往前／往後各延伸多遠 */
-const spanAt = (w: Wave, h: number, W: number) => (W / Math.PI) * Math.acos(Math.max(-1, Math.min(1, (2 * h) / w.H - 1)))
-
 /** 捲起來的浪頭：圓心、半徑、起點角度、捲多少度 */
 function lipOf(w: Wave) {
   const R = 0.26 * w.H + 1.5
@@ -141,84 +133,53 @@ function lipOf(w: Wave) {
 /** 浪頭的尖端 */
 const lipTip = (w: Wave) => lipOf(w).at(1)
 
-type Seg = { a: Vec; b: Vec; color: string; width: number }
-
-/** 某一刻所有浪的樣子（一組線段，每段有自己的名字，前後格一樣就合併成一段） */
-function waveFrame(t: number): Map<string, Seg> {
-  const out = new Map<string, Seg>()
-  WAVES.forEach((keys, wi) => {
-    const w = waveAt(keys, t)
-    if (!w) return
-    // 浪身：由下往上一排一排，下面跟海一樣藍、上面淺
-    const ROW = 1.9
-    for (let i = 0; ; i++) {
-      const y = S - 0.4 - i * ROW
-      const h = S - y
-      if (h > w.H - 0.6) break
-      const x0 = Math.max(-8, w.cx - spanAt(w, h, frontW(w.H)))
-      const x1 = Math.min(176, w.cx + spanAt(w, h, backW(w.H)))
-      if (x1 - x0 > 0.3) out.set(`${wi}r${i}`, { a: { x: x0, y }, b: { x: x1, y }, color: mix(SEA, TOP, h / Math.max(w.H, 1)), width: 2.7 })
+/** 某一刻所有浪的樣子 */
+function waveShapes(t: number): Shape[] {
+  const out: Shape[] = []
+  for (const w of wavesAt(t)) {
+    const y0 = S - w.H, grad = { fill: TOP, fill2: SEA, y0, y1: S }
+    const L = w.cx - frontW(w.H), Rt = w.cx + backW(w.H)
+    // 浪身：前面（左）陡、後面（右）緩
+    const body: Vec[] = []
+    for (let i = 0; i <= 10; i++) { const x = L + ((w.cx - L) * i) / 10; body.push({ x, y: S - heightAt(w, x) }) }
+    for (let i = 1; i <= 14; i++) { const x = w.cx + ((Rt - w.cx) * i) / 14; body.push({ x, y: S - heightAt(w, x) }) }
+    out.push({ d: `${smooth(body)}L${Rt} ${S + 0.6}L${L} ${S + 0.6}Z`, ...grad })
+    // 浪背上兩道淺淺的水紋，看得出浪在捲
+    for (const k of [0.72, 0.45]) {
+      const line: Vec[] = []
+      for (let i = 0; i <= 8; i++) { const x = w.cx + backW(w.H) * (0.04 + 0.075 * i); line.push({ x, y: S - heightAt(w, x) * k }) }
+      out.push({ d: smooth(line), stroke: '#C9EDFF', sw: Math.max(0.5, w.H * 0.022), o: 0.55 })
     }
     // 浪頭：一段往前（左）捲下來的弧，根部粗、尖端細
     const lip = lipOf(w)
-    const N = 8
-    const lw = (k: number) => Math.max(1.2, lip.R * (0.6 - 0.32 * k))
-    for (let i = 0; i < N; i++) {
-      out.set(`${wi}l${i}`, { a: lip.at(i / N), b: lip.at((i + 1) / N), color: i < 2 ? mix(LIP, TOP, 0.5) : LIP, width: lw(i / N) })
-    }
-    // 頂上一排白色浪花：沿著浪頭的外緣，再往浪背延伸一小段
-    const dot = Math.max(1.4, Math.min(4.2, 0.075 * w.H + 1))
-    const dots: Vec[] = []
+    const N = 12
+    const lw = (k: number) => lip.R * (0.62 - 0.46 * k)
+    const ring = (side: 1 | -1) => Array.from({ length: N + 1 }, (_, i) => lip.at(i / N, lip.R + (side * lw(i / N)) / 2))
+    out.push({ d: `${smooth(ring(1))}${smooth(ring(-1).reverse(), 'L')}Z`, ...grad })
+    // 白浪花：沿著浪頭的外緣，再往浪背延伸一小段；大小不一、疊成一團
+    const r = Math.max(0.8, Math.min(2.5, 0.036 * w.H + 0.5))
+    const foam: (Vec & { r: number })[] = []
     const arc = (70 + 170 * w.curl) * (Math.PI / 180) * lip.R
-    const n = Math.max(3, Math.round(arc / (dot * 1.15)))
-    for (let i = 0; i <= n; i++) {
-      const k = i / n
-      dots.push(lip.at(k, lip.R + lw(k) / 2 - dot * 0.25))
-    }
-    const back = backW(w.H) * 0.22
-    for (let d = dot; d < back; d += dot * 1.2) dots.push({ x: w.cx + d, y: S - heightAt(w, w.cx + d) - 0.2 })
-    dots.forEach((p, i) => out.set(`${wi}f${i}`, { a: p, b: { x: p.x + 0.3, y: p.y }, color: FOAM, width: dot }))
-    const tip = lipTip(w)
-    out.set(`${wi}tip`, { a: tip, b: { x: tip.x + 0.3, y: tip.y }, color: FOAM, width: dot * 1.3 })
-  })
+    const n = Math.max(4, Math.round(arc / (r * 1.1)))
+    const puff = (i: number) => r * (0.85 + 0.3 * Math.sin(i * 2.4 + t * 7))
+    for (let i = 0; i <= n; i++) { const k = i / n; foam.push({ ...lip.at(k, lip.R + lw(k) / 2 - r * 0.35), r: puff(i) }) }
+    const back = backW(w.H) * 0.26
+    for (let d = r, i = 1; d < back; d += r * 1.1, i++) foam.push({ x: w.cx + d, y: S - heightAt(w, w.cx + d) + r * 0.2, r: puff(-i) * (1 - (0.6 * d) / back) })
+    foam.push({ ...lipTip(w), r: r * 1.35 })
+    out.push({ d: dots(foam), fill: FOAM })
+  }
   // 第 4 次：浪頭尖端滴下一小團白浪花，輕輕拍在她頭上
   if (t >= PAT - 0.3 && t <= PAT + 0.04) {
-    const w = waveAt(WAVES[4], PAT)!
-    const tip = lipTip(w)
+    const tip = lipTip(waveAt(WAVES[4], PAT)!)
     const p = clamp01((t - PAT + 0.3) / 0.3)
     const head = { x: X + 1, y: S - BS * 0.7 }
     const q = { x: lerp(tip.x, head.x, p), y: lerp(tip.y, head.y, p * p) }
-    out.set('drip', { a: q, b: { x: q.x + 0.4, y: q.y }, color: FOAM, width: 6.5 })
+    out.push({ d: dots([{ ...q, r: 2.8 }, { x: q.x - 2.4, y: q.y + 0.8, r: 1.9 }, { x: q.x + 2.4, y: q.y + 0.6, r: 2 }, { x: q.x + 0.3, y: q.y - 2.2, r: 1.8 }]), fill: FOAM })
   }
   return out
 }
 
-/** 把整支的浪每 0.05 秒取一格，前後格一樣的線段合成一段，變成一串 line 效果 */
-function waveFx(end: number): Fx[] {
-  const fx: Fx[] = []
-  const open = new Map<string, { seg: Seg; at: number }>()
-  const same = (p: Seg, q: Seg) => Math.abs(p.a.x - q.a.x) < 0.05 && Math.abs(p.a.y - q.a.y) < 0.05 && Math.abs(p.b.x - q.b.x) < 0.05 && Math.abs(p.b.y - q.b.y) < 0.05 && p.color === q.color && Math.abs(p.width - q.width) < 0.02
-  const close = (key: string, t: number, last: boolean) => {
-    const o = open.get(key)!
-    // 多留 0.12 秒跟下一段疊在一起，換段的時候不會閃
-    fx.push({ at: o.at, dur: t - o.at + (last ? 0 : 0.12), kind: 'line', actor: 'water', dx: o.seg.a.x, dy: o.seg.a.y, to: o.seg.b, color: o.seg.color, width: o.seg.width })
-    open.delete(key)
-  }
-  const STEP = 0.05
-  for (let n = 0; n * STEP < end - 1e-6; n++) {
-    const t = +(n * STEP).toFixed(3)
-    const frame = waveFrame(t)
-    for (const key of [...open.keys()]) {
-      const now = frame.get(key)
-      if (!now || !same(now, open.get(key)!.seg)) close(key, t, !now)
-    }
-    for (const [key, seg] of frame) if (!open.has(key)) open.set(key, { seg, at: t })
-  }
-  for (const key of [...open.keys()]) close(key, end, true)
-  return fx
-}
-
-// ---- 她的腳底、衝浪板：照時間算位置，每 0.05 秒取一格變成一串 moveTo ----
+// ---- 她的腳底、衝浪板：照時間算位置（她的腳底每 0.05 秒取一格變成一串 moveTo） ----
 
 /** 她的腳底在哪 */
 function feetAt(t: number): Vec {
@@ -363,10 +324,12 @@ const g4: Gag = {
 }
 
 const TRACK_END = ASK - 0.02
-const BOARD_FX = (at: number, dur: number): Fx[] => [
-  { at, dur, kind: 'line', actor: 'tail', target: 'nose', color: '#F57C00', width: 3 },
-  { at, dur, kind: 'line', actor: 'tail', target: 'nose', color: '#FFFFFF', width: 0.7 },
-]
+/** 衝浪板：橘色的板子、深色的邊、中間一條白線 */
+const boardShapes = (t: number): Shape[] => {
+  const a = endAt(1)(t), b = endAt(-1)(t)
+  const d = `M${a.x.toFixed(2)} ${a.y.toFixed(2)}L${b.x.toFixed(2)} ${b.y.toFixed(2)}`
+  return [{ d, stroke: '#8A3F00', sw: 4 }, { d, stroke: '#F98A1C', sw: 2.9 }, { d, stroke: '#FFFFFF', sw: 0.7 }]
+}
 
 const clip: Clip = {
   format: 2,
@@ -376,17 +339,10 @@ const clip: Clip = {
   // 淺藍的天、藍色的海（地板就是海面）
   bg: { top: '#BCE4FF', bottom: '#EAF7FF', floor: SEA, scenery: 'sea' },
   actors: [
-    // 看不見的錨點：浪的線都掛在它身上（在 0,0，不會動）
-    { id: 'water', emoji: '🟦', x: 0, y: 0, size: 1, hidden: true, float: true },
-    // 衝浪板的兩頭（看不見），板子是從 tail 拉到 nose 的一條粗線
-    { id: 'tail', emoji: '🟧', x: endAt(1)(0).x, y: endAt(1)(0).y, size: 1, hidden: true, float: true },
-    { id: 'nose', emoji: '🟧', x: endAt(-1)(0).x, y: endAt(-1)(0).y, size: 1, hidden: true, float: true },
     { id: 'bunny', emoji: 'hero:bunny/hug', x: bunnyAt(0).x, y: bunnyAt(0).y, size: BS, float: true },
   ],
   moves: [
     ...track('bunny', bunnyAt, TRACK_END),
-    ...track('tail', endAt(1), TRACK_END),
-    ...track('nose', endAt(-1), TRACK_END),
     // 開場：踩著板子滑進來，抬頭指著字框「浪」，張開雙手站穩
     { at: 0.65, actor: 'bunny', do: 'swap', emoji: 'hero:bunny/point' },
     { at: 1.15, actor: 'bunny', do: 'swap', emoji: 'hero:bunny/hug' },
@@ -442,9 +398,9 @@ const clip: Clip = {
     { at: 14.3, dur: 0.5, do: 'pulse' },
   ],
   fx: [
-    ...waveFx(ASK - 0.05),
+    { at: 0, dur: ASK - 0.05, kind: 'shape', draw: waveShapes },
     // 衝浪板（畫在浪上面）：開場滑進來到問他之前
-    ...BOARD_FX(0, ASK - 0.03),
+    { at: 0, dur: ASK - 0.03, kind: 'shape', draw: boardShapes },
     ...g1.fx,
     ...g2.fx,
     ...g3.fx,
