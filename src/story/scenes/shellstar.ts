@@ -86,7 +86,7 @@ export default {
   'catch:嘴': scene({
     bg, duration: 4.5, actors: [...falling, { ...actor('glow', '🌟', 81, 68, 9, true), float: true, pivot: 'center' as const }],
     moves: [turtle(0.15, 'eat'), move(0.35, 'star', 77, 58, 0.8), act(0.85, 'star', 'vanish', 0.35),
-      act(1.2, 'turtle', 'squash', 0.6, 0.35), turtle(1.9, 'surprised'), act(2, 'glow', 'pop', 0.6), act(2.6, 'glow', 'spin', 1.6)],
+      act(1.2, 'turtle', 'squash', 0.6, 0.35), turtle(1.9, 'surprised'), turtle(3.1, 'laugh'), act(2, 'glow', 'pop', 0.6), act(2.6, 'glow', 'spin', 1.6)],
     fx: [{ at: 2.5, kind: 'burst', actor: 'glow', emoji: '✨', n: 10 }],
     cues: [{ at: 0.4, say: '一口吃下去，肚子有光了！' }, sound(1.1, 'gulp'), sound(2.2, 'clink')],
   }),

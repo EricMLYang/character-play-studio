@@ -277,6 +277,9 @@ const scenes: Scenes = {
       // 腳底在畫面下緣外面，整張臉剛好在正中間（放大是從腳底往上長）
       { at: 1.9, actor: 'pig', do: 'swap', emoji: 'hero:pig/happy' },
       { at: 2.2, actor: 'pig', do: 'swap', emoji: 'hero:pig/hug' },
+      // 自己抱著也害羞，摀嘴偷笑一下
+      { at: 3.6, actor: 'pig', do: 'swap', emoji: 'hero:pig/giggle' },
+      { at: 4.2, actor: 'pig', do: 'swap', emoji: 'hero:pig/hug' },
       { at: 2.2, actor: 'pig', do: 'moveTo', to: { x: 80, y: 76 }, dur: 0.5, ease: 'back' },
       { at: 2.2, actor: 'pig', do: 'scaleTo', amount: 2.3, dur: 0.5, ease: 'back' },
       { at: 2.9, actor: 'pig', do: 'tilt', amount: -8, dur: 0.5 },

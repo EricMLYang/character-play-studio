@@ -983,6 +983,10 @@ const scenes: Scenes = {
         { at: 3.25, actor: 'mom', do: 'rotateTo', amount: 8, dur: 1.2 },
         // 楊捷睿抬頭看她，偷笑「噓」
         { at: 3.3, actor: 'yang', do: 'swap', emoji: 'hero:yang/giggle' },
+        // 爸爸也看到媽媽睡著了，跟著偷笑；孩子抱回去
+        { at: 5.2, actor: 'dad', do: 'swap', emoji: 'hero:eric/giggle' },
+        { at: 5.5, actor: 'yang', do: 'swap', emoji: 'hero:yang/hug' },
+        { at: 6.3, actor: 'dad', do: 'swap', emoji: 'hero:eric/hug' },
         { at: 3.35, actor: 'yang', do: 'tilt', amount: -8, dur: 0.6 },
         // 爸爸輕輕拍她的背
         { at: 3.6, actor: 'pat', do: 'pop', dur: 0.2 },

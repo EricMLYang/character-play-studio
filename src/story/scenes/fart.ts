@@ -361,7 +361,10 @@ const scenes: Scenes = {
       { at: 2.9, actor: 'rex', do: 'swap', emoji: 'hero:rex/reach' },
       // 一個人，大哭
       { at: 3.6, actor: 'rex', do: 'swap', emoji: 'hero:rex/cry' },
-      ...[3.9, 4.6, 5.3, 6.0, 6.6].map((at) => ({ at, actor: 'rex', do: 'squash' as const, amount: 0.15, dur: 0.3 })),
+      ...[3.9, 4.6, 5.5, 6.0, 6.6].map((at) => ({ at, actor: 'rex', do: 'squash' as const, amount: 0.15, dur: 0.3 })),
+      // 哭到沒力，喘一口氣，再哭
+      { at: 4.95, actor: 'rex', do: 'swap', emoji: 'hero:rex/tired' },
+      { at: 5.45, actor: 'rex', do: 'swap', emoji: 'hero:rex/cry' },
     ],
     fx: [
       { at: 0.3, kind: 'stink', actor: 'rex', dx: 8, dy: 2, dur: 3.2 },
@@ -372,7 +375,7 @@ const scenes: Scenes = {
       { at: 2.24, kind: 'pop', actor: 'frog', emoji: '🤢', dur: 0.6 },
       { at: 2.35, kind: 'sweat', actor: 'rex' },
       { at: 3.7, kind: 'fountain', actor: 'rex', emoji: '💧', dur: 1.4 },
-      { at: 5.2, kind: 'fountain', actor: 'rex', emoji: '💧', dur: 1.4 },
+      { at: 5.5, kind: 'fountain', actor: 'rex', emoji: '💧', dur: 1.3 },
     ],
     cues: [
       { at: 0.4, sfx: 'boing' },
