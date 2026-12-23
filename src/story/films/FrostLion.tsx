@@ -5,8 +5,8 @@ import {clink,boing} from '../../lib/sfx'
 const spots:Record<string,Point>={
   腳:[310,353],鼻:[443,311],快:[624,360],慢:[624,360],花:[128,296],葉:[128,296],
   抱:[504,287],打:[467,257],接:[561,164],
-  糖:[387,245],豆:[387,245],手:[209,117],雲:[208,119],星:[199,351],陽:[199,351],
-  笑:[209,114],睡:[205,89],飛:[214,151],
+  糖:[387,245],豆:[387,245],手:[264,117],雲:[263,119],星:[254,351],陽:[254,351],
+  笑:[264,114],睡:[260,89],飛:[269,151],
 }
 const mix=(a:number,b:number,u:number)=>a+(b-a)*u
 export function Iceberg({x,y,s=1,r=0}:{x:number;y:number;s?:number;r?:number}){
@@ -157,6 +157,9 @@ export function Dessert({x,y,s=1,flavor='',t=0}:{x:number;y:number;s?:number;fla
     })}
   </At>
 }
+
+/** 太陽和他在河裡的影子都對著這條直線 */
+const HOME=262
 export function SunIce({page:p,c,t,pulse,hits}:Shot){
   const {ease:e,arc:a,k,span}=timing(t)
   const heat=p==='heat',crush=p==='crush',flavor=p==='flavor',toss=p==='toss',drip=p==='drip'
@@ -176,12 +179,13 @@ export function SunIce({page:p,c,t,pulse,hits}:Shot){
   // 想吃冰：整個往前湊，大叫三聲；被雲擋住就從兩邊探頭找
   const shout=p==='treat'?a(1,.7)+a(2.2,.7)+a(3.8,.7):0
   const search=dark?Math.sin(1.7*(t-.6))*e(.4,.8):0
-  const sunX=207+34*shout+112*search+(fly?240*span(2.36,5,1.39):0)+(chill?7*sin(26*t):0)
+  // 站在字卡（右緣 177）右邊：選完字、太陽笑開的時候臉才不會被蓋住
+  const sunX=HOME+34*shout+112*search+(fly?84*span(2.36,5,1.39):0)+(chill?7*sin(26*t):0)
   const sunY=123+14*shout+5*sin(t*3)-(flavor&&c==='豆'?24*Math.abs(sin(3.57*t))*span(2.3,5.4,.3):0)-22*hop
   const mouth=shout>0?.35+.75*shout:sleep?0:chill?.16:drip?1-e(2.1,1.45):c==='笑'?.75+.23*sin(10*t):toss||sip?1:flavor?e(3.2,1.1):.23+.2*sin(6*t)
   const reflection=mirror&&c==='陽'?e(2.28,1.02):sip||taste||end?1:0
   const push=toss?e(1.8,1.68):0
-  const foodX=toss?mix(396,216,push):drip?216:sip?mix(420,sunX,e(.55,2.64)):397
+  const foodX=toss?mix(396,HOME+9,push):drip?HOME+9:sip?mix(420,sunX,e(.55,2.64)):shade||dark||idea||mirror?420:397
   const foodY=toss?mix(303,210,push)-119*a(1.8,1.68):drip?211:sip?mix(272,349,e(.55,2.64))-55*a(.56,2.53):303
   const bowl=crush?e(2,.55):p==='treat'||flavor?1:toss?1-.45*push:drip?.55*(1-e(.5,1.94))
     :shade&&c==='雲'?e(4.16,.85):dark||idea||mirror?1:sip?1-e(.6,2.56)*.42-e(3.17,.65)*.58:0
@@ -193,25 +197,25 @@ export function SunIce({page:p,c,t,pulse,hits}:Shot){
     <path d="M400 331Q528 272 800 300V450H347Z" fill="#94d965" stroke="#69b564" strokeWidth="6"/>
     <Daylight x={sunX} y={sunY} red={heat} cold={chill} sleep={sleep} open={mouth} mood={face} t={t}/>
     {shout>0&&seq(3).map(i=>{const u=(t*1.6+i/3)%1;return <path key={i} d={`M${sunX+78+70*u} ${132+40*u}q${16+10*u} 22 ${-4-6*u} ${44+20*u}`} fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity={(1-u)*shout}/>})}
-    {heat&&seq(3).map(i=><Art key={i} name="💧" x={135+i*67} y={154+(t*96+i*39)%102} size={32}/>)}
-    {drip&&seq(5).map(i=><Art key={i} name="💧" x={168+21*i} y={166+144*k(.45+.42*i,.87)} size={47*span(.4+.42*i,1.14+.42*i,.32)}/>)}
-    {over>0&&<Art name="☁" x={207-410*(1-over)} y={104+6*sin(t*4)} size={292}/>}
-    {c==='手'&&<Mitt x={mix(467,207,span(2.28,5.44,1.22))} y={mix(220,128,span(2.28,5.44,1.22))} s={.72*span(2.16,6.3,.44)} r={8*sin(6*t)}/>}
+    {heat&&seq(3).map(i=><Art key={i} name="💧" x={HOME-72+i*67} y={154+(t*96+i*39)%102} size={32}/>)}
+    {drip&&seq(5).map(i=><Art key={i} name="💧" x={HOME-39+21*i} y={166+144*k(.45+.42*i,.87)} size={47*span(.4+.42*i,1.14+.42*i,.32)}/>)}
+    {over>0&&<Art name="☁" x={HOME-465*(1-over)} y={104+6*sin(t*4)} size={292}/>}
+    {c==='手'&&<Mitt x={mix(467,HOME,span(2.28,5.44,1.22))} y={mix(220,128,span(2.28,5.44,1.22))} s={.72*span(2.16,6.3,.44)} r={8*sin(6*t)}/>}
     <path d="M0 274Q74 257 169 278T366 276L319 450H0Z" fill="#45b9e2"/>
-    {idea||mirror?<ellipse cx="205" cy="350" rx={82*(idea?e(1.7,1.15):1)} ry={18+8*sin(t*4)} fill="#fff58f" opacity=".75"/>:null}
+    {idea||mirror?<ellipse cx={HOME} cy="350" rx={82*(idea?e(1.7,1.15):1)} ry={18+8*sin(t*4)} fill="#fff58f" opacity=".75"/>:null}
     {reflection>0&&<At x={sunX} y={350+8*sin(t*5)-hop*13} h={-.79} s={reflection*.83}>
       <Daylight x={0} y={0} open={mirror?1:mouth} cold={chill} sleep={sleep} mood={mirror?undefined:face} t={t}/>
     </At>}
     {seq(6).map(i=><path key={i} d={`M${(i*134+18*sin(t*3+i))%301} ${302+i*24}q30 7 69 0`} fill="none" stroke="white" strokeWidth="4" opacity=".43"/>)}
-    {sleep&&<><Art name="prop:fish" x={81} y={381} size={93}/>{/* 蓋上眼皮，小魚才是真的睡了 */}<circle cx="54" cy="396" r="6" fill="#8fb4e8"/><path d="M49 396q5 6 11 0" fill="none" stroke={ink} strokeWidth="2.4" strokeLinecap="round"/><Zzz x={98} y={336} s={.7} t={t}/><Zzz x={336} y={108} s={.95} t={t+1}/></>}
-    {c==='星'&&<Art name="🌟" x={205} y={352-423*e(4.65,1.64)} size={105*e(2.18,.65)} r={24*sin(4*t)}/>}
+    {sleep&&<><Art name="prop:fish" x={81} y={381} size={93}/>{/* 蓋上眼皮，小魚才是真的睡了 */}<circle cx="54" cy="396" r="6" fill="#8fb4e8"/><path d="M49 396q5 6 11 0" fill="none" stroke={ink} strokeWidth="2.4" strokeLinecap="round"/><Zzz x={98} y={336} s={.7} t={t}/><Zzz x={HOME+129} y={108} s={.95} t={t+1}/></>}
+    {c==='星'&&<Art name="🌟" x={HOME} y={352-423*e(4.65,1.64)} size={105*e(2.18,.65)} r={24*sin(4*t)}/>}
     <Lion x={603} y={258-21*hop} t={t} pulse={pulse} hits={hits} pose={pose} r={taste?7*sin(7*t):0}/>
     {(crush||heat)&&<Iceberg x={415} y={322} s={heat?.75:.75*(1-e(1.95,.34))}/>}
     {bowl>0&&<Dessert x={foodX} y={foodY-pulse*24} s={bowl} flavor={flavor?c:toss||drip?'mix':''} t={flavor?t:7}/>}
-    {shade&&c==='雲'&&<Flurry x={396} y={252} t={t} amount={span(4.05,4.9,.35)}/>}
+    {shade&&c==='雲'&&<Flurry x={419} y={252} t={t} amount={span(4.05,4.9,.35)}/>}
     {crush&&<Flurry x={399} y={249} t={t} amount={span(1.99,3.15,.45)}/>}
     {hit&&<Pop x={466} y={299} k={k(crush?2:1.8,.7)}/>}
-    {sip&&<Pop x={207} y={353} k={k(3.56,.86)}/>}
+    {sip&&<Pop x={HOME} y={353} k={k(3.56,.86)}/>}
     {hop>0&&sides.map(d=><Art key={d} name="💧" x={sunX+102*d} y={322-hop*79} size={52*hop}/>)}
   </>
 }
