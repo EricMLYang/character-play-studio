@@ -19,12 +19,12 @@ const MS = 38
 const MY = 77 - 0.42 * MS
 /** 每次都站在同一個地方吃（畫面中間偏右；字框讓到左上，他變多寬都不會疊到字） */
 const MX = 96
-/** 一次比一次寬（累乘後的總寬度倍率）；高度只多一點點，所以是「變寬變圓」，不是變大 */
-const WIDE = [1.45, 1.95, 2.5, 3.1]
-const TALL = [1.0, 1.03, 1.06, 1.1]
+/** 一次比一次圓（累乘後的總倍率）：寬比高多一點，最多寬到高的一倍半——只拉寬的話臉會被扯扁，看起來是壓扁不是胖 */
+const WIDE = [1.32, 1.65, 2.05, 2.45]
+const TALL = [1.08, 1.2, 1.38, 1.6]
 /** 問他的時候（從畫面外走回來）還是圓圓的 */
-const ASK_WIDE = 2.2
-const ASK_TALL = 1.03
+const ASK_WIDE = 1.75
+const ASK_TALL = 1.2
 /** 起司：天上掉下來，接在他胸前 */
 const CS = 16
 const CATCH: Vec = { x: MX + 3, y: 50 }
@@ -71,6 +71,8 @@ function pop(at: number, k: number): Gag {
     // 啵！
     { at, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/surprised' },
     ...grow(at, 0.24, w0, h0, WIDE[k], TALL[k]),
+    // 傻眼完，大大的肚子就跑出來了
+    { at: at + 0.3, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/full' },
   ]
   const fx: Fx[] = [
     { at, kind: 'burst', x: MX - half - 3, y: MY + 2, n: 1, dur: 0.4, scale: 1.1 + 0.3 * k },
@@ -140,8 +142,8 @@ const ANSWER = ASK_SAY + 2.48
 /** 問他時他站的地方（右前方，國字讓到左邊） */
 const ASK_AT: Vec = { x: 120, y: MY + 3 }
 /** 回馬槍：伸手擋的那隻手、大笑的嘴 */
-const HAND: Vec = { x: MX + 0.36 * MS * WIDE[2], y: 52 }
-const MOUTH: Vec = { x: MX + 4, y: 55 }
+const HAND: Vec = { x: MX + 0.36 * MS * WIDE[2], y: 47 }
+const MOUTH: Vec = { x: MX + 4, y: 48 }
 
 const builds: Build[] = [
   // 啵！從撐開的肚子彈出來：⺼
@@ -172,7 +174,6 @@ const clip: Clip = {
     // 第 1 次：接住、吞下去、啵！圓一點點，得意地摸摸肚子
     ...catchCheese(P1 - 0.45),
     ...g1.moves,
-    { at: P1 + HOLD + 0.05, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/smug' },
     { at: P1 + HOLD + 0.1, actor: 'mouse', do: 'tilt', amount: -6, dur: 0.35 },
     // 第 2 次：圓到站不穩，左搖右晃
     ...catchCheese(P2 - 0.45),

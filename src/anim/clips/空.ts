@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move } from '../clip'
 import { partColor } from '../parts'
+import { flameJet } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 空（v2）：一板一眼的小機器人想飛上天空。他背上綁著一支小火箭，每次蹲低、「咻——」一點火就往上衝，火焰拖出一條長長的線，
@@ -39,8 +40,12 @@ function both(at: number, dur: number, x: number, y: number, ease?: Move['ease']
   ]
 }
 
+/** 火箭屁股噴出來的火：跟著火箭往上，碰到地面就停 */
+const flame = (at: number, dur: number, width: number): Fx =>
+  flameJet(at, dur, (w) => ({ x: w('rocket').x, y: w('rocket').y + 6 }), (w) => ({ x: w('rocket').x, y: Math.min(78, w('rocket').y + 34) }), width)
+
 /**
- * 「蹲—咻—噗—咚」：他蹲低（預備）→ 點火「咻——」往上衝，火焰從火箭屁股拉一條線到地上（看得出飛多高）→
+ * 「蹲—咻—噗—咚」：他蹲低（預備）→ 點火「咻——」往上衝，火箭屁股噴一大把火→
  * 最高點火箭「噗」地冒一團煙熄火，他傻眼停 HOLD 秒 → 掉下來，落地 💥＋鏡頭推近＋震，火箭摔到旁邊。
  * k 是第幾次，at 是到最高點（熄火）那一刻，top 是飛到的 y，rise 是往上衝多久。
  * 第 3 次（k 2）不熄火、直接衝出畫面頂端，掉下來另外寫。
@@ -60,7 +65,7 @@ function fly(at: number, k: number, top: number, rise: number) {
   const fx: Fx[] = [
     // 點火：地上冒一團火，火焰拖一條線到地上
     { at: go, kind: 'burst', x: X + RDX, y: 70, emoji: '🔥', n: 1, dur: 0.35, scale: 1.1 + 0.25 * k },
-    { at: go, kind: 'line', actor: 'rocket', dy: 6, to: { x: X + RDX, y: 75 }, color: '#FF8A1E', width: 2.2 + 0.6 * k, dur: rise + 0.12 },
+    flame(go, rise + 0.12, 5 + k),
   ]
   const cues: Cue[] = [{ at: go, sfx: 'whoosh' }]
   const camera: Camera[] = []
@@ -260,7 +265,7 @@ const clip: Clip = {
     { at: SPLAT + 0.2, kind: 'dizzy', actor: 'bot', dur: 0.55 },
     // 回馬槍：最大的火
     { at: GO4, kind: 'burst', x: X + RDX, y: 69, emoji: '🔥', n: 1, dur: 0.4, scale: 2 },
-    { at: GO4, kind: 'line', actor: 'rocket', dy: 6, to: { x: X + RDX, y: 75 }, color: '#FF8A1E', width: 4.4, dur: 0.5 },
+    flame(GO4, 0.5, 8),
     // 太空：星星和月亮
     { at: SPACE - 0.1, kind: 'pop', x: 106, y: 44, emoji: '🌙', dur: 1.25, scale: 3.2 },
     { at: SPACE - 0.05, kind: 'pop', x: 52, y: 56, emoji: '⭐', dur: 1.2, scale: 1.2 },

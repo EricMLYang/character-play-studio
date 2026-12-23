@@ -216,9 +216,9 @@ export function waterSheet(at: number, dur: number, paths: { pts: Vec[]; w: numb
 }
 
 /** 噴火：從嘴巴往外越噴越寬，外橘內黃、邊邊一直跳 */
-export function flameJet(at: number, dur: number, from: Vec | ((where: (id: string) => Vec) => Vec), to: Vec, width: number): Fx {
+export function flameJet(at: number, dur: number, from: Vec | ((where: (id: string) => Vec) => Vec), dest: Vec | ((where: (id: string) => Vec) => Vec), width: number): Fx {
   return { at, dur, kind: 'shape', draw: (t, where) => {
-    const a = typeof from === 'function' ? from(where) : from, u = t - at
+    const a = typeof from === 'function' ? from(where) : from, to = typeof dest === 'function' ? dest(where) : dest, u = t - at
     const go = Math.min(1, u / 0.18), o = Math.min(1, (at + dur - t) / 0.12), N = 16
     if (go < 0.08) return []
     const L = Math.hypot(to.x - a.x, to.y - a.y) || 1, nx = -(to.y - a.y) / L, ny = (to.x - a.x) / L
