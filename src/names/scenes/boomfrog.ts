@@ -18,6 +18,8 @@ export default scene({
     act(5.3, 'frog', 'spin', 1), frog(6.3, 'dizzy'), act(6.3, 'frog', 'squash', 0.5, 0.4),
     act(6.9, 'cloud', 'vanish', 0.5), frog(7.3, 'happy'), move(7.3, 'frog', 80, 64, 0.7, 12),
     frog(8, 'show'), act(8, 'frog', 'scaleTo', 0.35, 1.45),
+    // 結尾不停住：又忍不住小小叫一聲
+    frog(9.05, 'croak'), act(9.05, 'frog', 'shake', 0.4, 0.8), frog(9.5, 'smug'), act(9.5, 'frog', 'squash', 0.35, 0.12),
   ],
   fx: [
     { at: 1.9, kind: 'burst', actor: 'frog', emoji: '⚡', n: 4 },
@@ -29,5 +31,5 @@ export default scene({
   lights: [{ at: 5.3, level: -0.32, dur: 0.4 }, { at: 5.7, level: 0, dur: 0.25 }],
   camera: [{ at: 5.3, do: 'shake', dur: 0.45, amount: 2 }, { at: 7.6, do: 'zoom', amount: 1.35, to: { x: 80, y: 49 }, dur: 0.7 }],
   cues: [sound(0.4, 'boing'), sound(1.2, 'plop'), sound(1.9, 'hic'), sound(3.6, 'rumble'),
-    sound(5.3, 'crack'), sound(6.3, 'bonk'), sound(8, 'cheer'), { at: 8.35, say: '雷蛙' }],
+    sound(5.3, 'crack'), sound(6.3, 'bonk'), sound(8, 'cheer'), { at: 8.35, say: '雷蛙' }, sound(9.15, 'hic')],
 })

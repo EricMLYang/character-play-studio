@@ -238,7 +238,7 @@ const scenes: Scenes = {
       { ...flames[1], ...F2, hidden: true },
       { ...flames[2], hidden: true },
       { ...flames[3], ...faceAt(0.5), hidden: true },
-      { id: 'bird', emoji: '🐦', x: 108, y: 44, size: 10, float: true },
+      { id: 'bird', emoji: 'prop:bird', x: 108, y: 44, size: 10, float: true },
     ],
     moves: [
       { at: 0.3, actor: 'bird', do: 'hop', amount: 2, dur: 0.25 },

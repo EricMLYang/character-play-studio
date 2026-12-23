@@ -294,7 +294,7 @@ const clip: Clip = {
     { id: 'pig', emoji: 'hero:pig/walk', x: X, y: Y, size: S, hidden: true },
     { id: 'panda', emoji: 'prop:panda', x: X, y: 10, size: PANDA, hidden: true, float: true },
     { id: 'monkey', emoji: 'prop:monkey', x: -14, y: 60, size: MONKEY, hidden: true, float: true, flip: true },
-    { id: 'bird', emoji: '🐦', x: 150, y: 14, size: BIRD, hidden: true, float: true },
+    { id: 'bird', emoji: 'prop:bird', x: 150, y: 14, size: BIRD, hidden: true, float: true },
   ],
   moves: [
     { at: 0, actor: 'pig', do: 'enter', from: { x: 185, y: Y }, dur: 0.5, ease: 'out' },

@@ -1125,7 +1125,7 @@ const scenes: Scenes = {
         { at: 0.6, kind: 'pop', actor: 'bf', emoji: '❗', dx: -16, dur: 0.35 },
         { at: 1.0, kind: 'burst', ...on(SWIMX, G, 0.15, 0.3), emoji: '💨', n: 7, scale: 1.3, dur: 0.7 },
         { at: 1.15, kind: 'puff', x: FX, y: 70, dur: 0.6 },
-        { at: 1.3, kind: 'burst', x: 118, y: 28, emoji: '🐦', n: 6, scale: 0.9, dur: 0.9 },
+        { at: 1.3, kind: 'burst', x: 118, y: 28, emoji: 'prop:bird', n: 6, scale: 0.9, dur: 0.9 },
         { at: 1.35, kind: 'rain', x: 118, y: 30, emoji: '🍃', n: 5, dur: 1.0 },
         { at: 1.4, kind: 'pop', actor: 'dad', emoji: '❗', dur: 0.6 },
         { at: 1.55, kind: 'pop', actor: 'mom', emoji: '❗', dur: 0.6 },

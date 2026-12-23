@@ -352,7 +352,7 @@ const scenes: Scenes = {
       { at: 6.75, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/hungry' },
     ],
     fx: [
-      { at: 0.3, kind: 'pop', actor: 'train', emoji: '🐢', dx: -20, dy: 8, dur: 1.6, scale: 1.6 },
+      { at: 0.3, kind: 'pop', actor: 'train', emoji: 'prop:turtle', dx: -20, dy: 8, dur: 1.6, scale: 1.6 },
       ...ringing(1.95, 1, 0.4, 1.6),
       { at: 2.0, kind: 'pop', actor: 'horse', emoji: '❗', dur: 0.5 },
       ...ringing(2.75, 2, 0.45, 1.8),

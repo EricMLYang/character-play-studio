@@ -159,7 +159,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       deer('deer-sleep'),
-      { id: 'tweet', emoji: '🐦', x: -10, y: 20, size: 8, float: true, flip: true },
+      { id: 'tweet', emoji: 'prop:bird', x: -10, y: 20, size: 8, float: true, flip: true },
     ],
     moves: [
       { at: 0.1, actor: 'deer', do: 'squash', amount: -0.05, dur: 0.8 },
@@ -208,7 +208,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       deer(),
-      { id: 'tweet', emoji: '🐦', x: 176, y: 14, size: 8, float: true, hidden: true },
+      { id: 'tweet', emoji: 'prop:bird', x: 176, y: 14, size: 8, float: true, hidden: true },
     ],
     moves: [
       { at: 0.4, actor: 'tweet', do: 'enter', from: { x: 176, y: 14 }, dur: 0.01 },

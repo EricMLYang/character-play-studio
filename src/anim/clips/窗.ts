@@ -217,7 +217,7 @@ const clip: Clip = {
     { id: 'window', emoji: 'prop:window', x: WIN.x, y: WIN.y, size: WS, float: true },
     { id: 'sheriff', emoji: 'hero:sheriff/walk', x: STAND, y: SY, size: SS, flip: true, hidden: true },
     { id: 'sponge', emoji: '🧽', ...hand(STAND, true), size: 9, float: true, hidden: true, pivot: 'center' },
-    { id: 'bird', emoji: '🐦', x: BIRD_IN.x, y: BIRD_IN.y, size: 12, float: true, hidden: true },
+    { id: 'bird', emoji: 'prop:bird', x: BIRD_IN.x, y: BIRD_IN.y, size: 12, float: true, hidden: true },
   ],
   moves: [
     { at: 0, actor: 'wall', do: 'stretchTo', amount: WALL_K, dur: 0.001 },

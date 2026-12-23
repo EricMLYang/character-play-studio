@@ -87,7 +87,7 @@ const clip: Clip = {
     { id: 'dino', emoji: 'hero:dino/idle', x: 190, y: D, size: 46, hidden: true },
     // 姿勢圖朝左，翻過來面向右邊（垂下來的蜘蛛、問他時的字）
     { id: 'sheriff', emoji: 'hero:sheriff/idle', x: HOME, y: P, size: 24, hidden: true, flip: true },
-    { id: 'spider', emoji: '🕷️', x: SX, y: -12, size: 10, hidden: true, float: true },
+    { id: 'spider', emoji: 'prop:spider', x: SX, y: -12, size: 10, hidden: true, float: true },
   ],
   moves: [
     // 警長吹著哨子登場：指著上面的字框，敬禮，得意——我才不怕！

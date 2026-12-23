@@ -612,3 +612,5 @@ props-65 要注意（九格清單在 `scripts/sheets/props-65.txt`，2026-12-17 
 - `boulder` 撐滿（v 0.18～0.96），底部平、放在地上就是一顆大石頭；大力神舉起來用 `moveTo` 到頭頂上方、要滾就 `pivot: 'center'`。
 - `big-bone` 很扁（v 0.44～0.96），骨頭的桿子在 v 0.62～0.80、紅蝴蝶結蓋在正中間：叼在嘴裡就把桿子疊在嘴上（`cerberus.ts` 的 `inMouths()`）；size 22 跟 size 46 的三頭犬配起來剛好。
 - `rainbow-bridge` 是一道拱，頂在 v 0.39，兩端的雲在 v 0.75～0.96：放在地上兩朵雲就是橋墩；要讓角色「走上橋」，拱頂的高度是 y − (0.5 − 0.39) × size，左右兩邊照圓弧往下。
+
+props-66 只有一格（2026-12-24，`bird`）：不是生圖，是 `assets/prop-sheets/props-66.svg` 轉成的，要改就改 SVG、用瀏覽器截成 1024×1024 再 `npm run prop:cut -- props-66`。畫風照 `chick`：粗黑框、大眼睛、朝左；腳在 v 0.96，站在別人頭上、鼻子上時用腳底對齊。

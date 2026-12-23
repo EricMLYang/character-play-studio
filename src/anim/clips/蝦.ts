@@ -24,7 +24,7 @@ const MID = 84
 const BIG = 1.15
 /** 撲空以後傻眼停多久，才彈走 */
 const HOLD = 0.45
-/** 蝦尾巴的顏色（跟 3D 的蝦同色） */
+/** 蝦尾巴的顏色（跟蝦同色） */
 const TAIL = '#F2662E'
 
 /**
@@ -93,7 +93,7 @@ const clip: Clip = {
     // 姿勢圖朝左，翻過來面向右邊的大蝦（問他時也面向右邊的字）
     { id: 'mouse', emoji: 'hero:mouse/idle', x: HOME, y: P, size: 24, hidden: true, flip: true },
     // 大蝦朝左（看著小老鼠），畫在他前面：第四次坐在他身上
-    { id: 'shrimp', emoji: '🦐', x: SX, y: S, size: 36 },
+    { id: 'shrimp', emoji: 'prop:shrimp', x: SX, y: S, size: 36 },
   ],
   moves: [
     // 小老鼠衝進來，擺忍者架式：看我抓到牠！

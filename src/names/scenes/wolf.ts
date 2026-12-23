@@ -131,6 +131,11 @@ export default scene({
     { at: LAND + 0.1, actor: 'pig', do: 'hop', amount: 2, dur: 0.3 },
     // 亮相：坐穩了，叉腰壞笑（我本來就要上來的）
     { at: POSE, actor: 'wolf', do: 'swap', emoji: 'prop:wolf' },
+    // 結尾不停住：站在屋頂上叫一聲，屋裡的小豬跟著跳
+    { at: POSE + 1, actor: 'wolf', do: 'swap', emoji: 'prop:wolf-howl' },
+    { at: POSE + 1, actor: 'wolf', do: 'squash', amount: -0.12, dur: 0.5 },
+    { at: POSE + 1.1, actor: 'pig', do: 'hop', amount: 2, dur: 0.3 },
+    { at: POSE + 1.6, actor: 'wolf', do: 'swap', emoji: 'prop:wolf' },
     { at: POSE, actor: 'wolf', do: 'scaleTo', amount: 1.12, dur: 0.3, ease: 'back' },
   ],
   fx: [
@@ -161,8 +166,8 @@ export default scene({
     { at: B3, dur: 0.35, do: 'shake', amount: 1.2 },
     { at: LAND, dur: 0.35, do: 'shake', amount: 1.4 },
     // 亮相：推近屋頂上的他
-    // 鏡頭是「以 to 為定點推近」：(0, 20) 讓視野落在 x 0～110、y 6～68，屋頂上的他整隻在裡面
-    { at: LAND + 0.2, dur: 0.5, do: 'zoom', amount: 1.45, to: { x: 0, y: 20 } },
+    // 鏡頭是「以 to 為定點推近」：(0, 4) 讓視野落在 x 0～123、y 1～70，屋頂上的他連耳朵、仰頭叫都在裡面
+    { at: LAND + 0.2, dur: 0.5, do: 'zoom', amount: 1.3, to: { x: 0, y: 4 } },
   ],
   lights: [
     { at: B3, dur: 0.05, level: -0.3 },

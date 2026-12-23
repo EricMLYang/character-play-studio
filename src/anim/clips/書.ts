@@ -130,7 +130,7 @@ const clip: Clip = {
     // 跳出來的東西畫在書後面：下半身被書頁擋住＝從書裡冒出來
     { id: 'frog', emoji: 'prop:frog', x: BX, y: propY(FEET, FROG), size: FROG, hidden: true },
     { id: 'bear', emoji: 'prop:bear-roar', x: BX, y: propY(FEET, BEAR), size: BEAR, hidden: true },
-    { id: 'dino', emoji: '🦖', x: BX, y: dinoY(FEET), size: DINO, hidden: true },
+    { id: 'dino', emoji: 'prop:trex', x: BX, y: dinoY(FEET), size: DINO, hidden: true },
     { id: 'book', emoji: '📘', x: BX, y: BY, size: BOOK },
     // 新的小老鼠圖朝左，翻過來朝右：面向書
     { id: 'mouse', emoji: 'hero:mouse/dash', x: STAND, y: P, size: M, hidden: true, flip: true },

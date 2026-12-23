@@ -810,7 +810,7 @@ const scenes: Scenes = {
       { at: 5.7, actor: 'dad', do: 'squash', amount: 0.07, dur: 0.5 },
     ],
     fx: [
-      { at: 0.1, kind: 'bubble', actor: 'dad', emoji: '🐻', scale: 1.3, dur: 0.9 },
+      { at: 0.1, kind: 'bubble', actor: 'dad', emoji: 'prop:bear', scale: 1.3, dur: 0.9 },
       { at: 0.2, kind: 'blow', actor: 'dad', dx: -6, dy: 8, target: 'yang', emoji: '💢', n: 3, dur: 0.6 },
       { at: 0.4, kind: 'sweat', actor: 'yang' },
       { at: 0.85, kind: 'puff', actor: 'yang', dur: 0.4 },
@@ -876,7 +876,7 @@ const scenes: Scenes = {
       { at: 0.15, kind: 'burst', actor: 'dad', emoji: '💦', n: 6, dy: -6, dur: 0.7 },
       { at: 0.4, kind: 'bubble', actor: 'yang', emoji: '🐎', dur: 0.55 },
       { at: 0.95, kind: 'bubble', actor: 'yang', emoji: '⛰️', dur: 0.55 },
-      { at: 1.5, kind: 'bubble', actor: 'yang', emoji: '🐻', dur: 0.55 },
+      { at: 1.5, kind: 'bubble', actor: 'yang', emoji: 'prop:bear', dur: 0.55 },
       { at: 1.2, kind: 'sweat', actor: 'dad', dx: 4 },
       { at: 2.6, kind: 'zzz', actor: 'dad', emoji: '💤', dx: 2, scale: 0.9, dur: 3.0 },
       { at: 4.85, kind: 'burst', x: SNOT.x - 3, y: SNOT.y - 2, emoji: '💧', n: 5, scale: 0.7, dur: 0.45 },

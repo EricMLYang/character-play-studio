@@ -293,7 +293,7 @@ const CHICK = { x: BX, y: 77 - 0.42 * 20 - 10 }
 moves.push(
   { at: P4, actor: 'egg', do: 'swap', half: 'top', cut: 0.45 },
   { at: P4 - 0.02, dur: 0.01, actor: 'shell', do: 'moveTo', to: { x: BX, y: CHICK.y + 6 } },
-  { at: P4 - 0.015, actor: 'shell', do: 'swap', emoji: '🐥', half: 'whole' },
+  { at: P4 - 0.015, actor: 'shell', do: 'swap', emoji: 'prop:chick', half: 'whole' },
   { at: P4 - 0.015, actor: 'shell', do: 'tint', filter: '' },
   { at: P4, dur: 0.2, actor: 'shell', do: 'pop' },
   { at: P4, dur: 0.18, actor: 'shell', do: 'moveTo', to: CHICK, ease: 'back' },

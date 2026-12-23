@@ -484,7 +484,7 @@ const scenes: Scenes = {
         wool(3.2, { x: TX - 6, y: 58 }, 6, 0.5),
         { at: 3.4, kind: 'pop', x: SX - 8, y: 52, emoji: '😳', scale: 0.9, dur: 0.8 },
         { at: 3.6, kind: 'burst', x: 40, y: 58, emoji: '😆', n: 3, dur: 0.7 },
-        { at: 3.85, kind: 'pop', actor: 'th', emoji: '🐑', dy: 6, scale: 1.1, dur: 0.8 },
+        { at: 3.85, kind: 'pop', actor: 'th', emoji: 'prop:sheep', dy: 6, scale: 1.1, dur: 0.8 },
         { at: 4.85, kind: 'sweat', actor: 'th', dur: 0.5 },
         { at: 5.25, kind: 'burst', x: HX, y: 62, emoji: 'prop:smoke', n: 1, scale: 1.6, dur: 0.4 },
         wool(5.25, { x: HX, y: 58 }, 7, 0.6),

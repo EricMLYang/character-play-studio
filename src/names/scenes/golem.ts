@@ -116,7 +116,7 @@ export default scene({
     { id: 'daisy', emoji: '🌼', x: 40, y: 77 - 0.42 * 7, size: 7 },
     { id: 'g', emoji: 'hero:golem/ball', x: 178, y: G, size: S },
     { id: 'feather', emoji: '🪶', x: HEAD_SMUG.x, y: HEAD_SMUG.y, size: 9, hidden: true, float: true, pivot: 'center' },
-    { id: 'bird', emoji: '🐦', x: -10, y: 30, size: BS, flip: true, float: true },
+    { id: 'bird', emoji: 'prop:bird', x: -10, y: 30, size: BS, flip: true, float: true },
   ],
   moves: [
     // 開場：縮成一顆大圓石從右邊滾進來，碰！停住，打開變成人

@@ -237,7 +237,7 @@ const clip: Clip = {
   char: '弟',
   meta: { theme: '膽小的弟弟', cast: '小恐龍＋恐龍姐姐＋小貓、蝴蝶、落葉、大熊', gags: ['膽小的小恐龍弟弟，左邊每冒出一樣小東西就「哇！」咻地躲到恐龍姐姐背後只露半張臉發抖，姐姐遮嘴笑、彎腰指給他看，東西一次比一次小、他躲得一次比一次誇張（小貓→躲在腰後面；蝴蝶→跳到背上；停一拍東張西望，一片落葉停在頭上→整個爬到姐姐頭上）；回馬槍是第四次反過來：真的大熊來了，姐姐先嚇得躲到他背後，他撞上姐姐彈回最前面，腿發抖、吸一口氣仰頭大吼，大熊嚇跑、連姐姐都嚇跑，他自己也腿軟坐下'] },
   duration: 15,
-  // 晴天的草地：綠色的恐龍姐弟、橘色的小貓與落葉、藍色的蝴蝶、棕色的大熊在淡黃天空上都看得清楚
+  // 晴天的草地：綠色的恐龍姐弟、灰色的小貓、橘色的落葉、藍色的蝴蝶、棕色的大熊在淡黃天空上都看得清楚
   bg: { top: '#FFF3D6', bottom: '#FFFCF0', floor: '#C3E3A2', scenery: 'hills' },
   actors: [
     // 回馬槍時躲在弟弟背後的姐姐（畫在弟弟後面）
@@ -245,7 +245,7 @@ const clip: Clip = {
     { id: 'rex', emoji: 'hero:rex/idle', x: RX, y: RY, size: RS },
     { id: 'sis', emoji: 'prop:sis', x: SX, y: SY, size: SS },
     // 小貓（回馬槍換成大熊）
-    { id: 'thing', emoji: '🐈', x: -22, y: CAT_Y, size: CAT_S, flip: true },
+    { id: 'thing', emoji: 'prop:cat', x: -22, y: CAT_Y, size: CAT_S, flip: true },
     // 蝴蝶、落葉（飄在空中）
     { id: 'fly', emoji: 'prop:butterfly', x: -20, y: 50, size: 23, float: true },
   ],

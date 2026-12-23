@@ -422,7 +422,7 @@ const scenes: Scenes = {
       ...friends(),
       mouse('happy'),
       mon('happy'),
-      { id: 'bird', emoji: '🐦', x: -12, y: 26, size: 8, float: true, flip: true, hidden: true },
+      { id: 'bird', emoji: 'prop:bird', x: -12, y: 26, size: 8, float: true, flip: true, hidden: true },
     ],
     moves: [
       { at: 0.2, actor: 'bird', do: 'enter', from: { x: -12, y: 26 }, dur: 0.01 },
@@ -459,7 +459,7 @@ const scenes: Scenes = {
       ...friends(),
       mouse('point'),
       mon('idle'),
-      { id: 'bird', emoji: '🐦', x: -12, y: 20, size: 8, float: true, flip: true, hidden: true },
+      { id: 'bird', emoji: 'prop:bird', x: -12, y: 20, size: 8, float: true, flip: true, hidden: true },
     ],
     moves: [
       ms(0.15, 'happy'),

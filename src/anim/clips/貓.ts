@@ -13,15 +13,15 @@ const B = 71.1 // 草叢、稻田（size 14）
 const REACH = 104
 /** 第四次：大貓走到正中間蹭他以後，他站的地方 */
 const REACH4 = 62
-/** 尾巴的顏色（跟 3D 的橘貓同色） */
-const TAIL = '#F08A2C'
+/** 尾巴的顏色（跟灰貓同色） */
+const TAIL = '#7C7F87'
 /** 打中以後傻眼停多久，才開始飛 */
 const HOLD = 0.45
 /** 尾巴先翹起來停多久（預備） */
 const WIND = 0.2
 
 /**
- * 尾巴「啪」：尾巴往反方向翹起來停一下（預備）→ 一條橘色的尾巴甩過去 → 打中那一刻 💥＋鏡頭推近＋震＋同一個音效，
+ * 尾巴「啪」：尾巴往反方向翹起來停一下（預備）→ 一條灰色的尾巴甩過去 → 打中那一刻 💥＋鏡頭推近＋震＋同一個音效，
  * 豬探長傻眼停 HOLD 秒（看得見臉）才飛出去。k 是第幾次（越後面越大），sweep 是尾巴甩多大圈，x 是他站的地方。
  */
 function swat(at: number, k: number, sweep = 110, x = REACH) {
@@ -66,7 +66,7 @@ const clip: Clip = {
   actors: [
     { id: 'bush', emoji: '🌿', x: 14, y: B, size: 14 },
     { id: 'field', emoji: '🌾', x: 32, y: B, size: 14 },
-    { id: 'cat', emoji: '🐈', x: 124, y: C, size: 34, flip: true },
+    { id: 'cat', emoji: 'prop:cat', x: 124, y: C, size: 34, flip: true },
     // 新的豬探長圖朝左，翻過來朝右：伸手（reach）才是伸向右邊的大貓，最後也是朝右指著字
     { id: 'pig', emoji: 'hero:pig/idle', x: 84, y: P, size: 24, hidden: true, flip: true },
   ],

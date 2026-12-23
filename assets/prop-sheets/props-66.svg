@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="background:#FF00FF" width="1024" height="1024" viewBox="0 0 512 512" stroke="#17131c" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#5bb9ff"/><stop offset="1" stop-color="#2f86e6"/></linearGradient></defs>
+<!-- 尾巴 -->
+<path d="M368 318L484 262Q500 262 492 280L470 306L486 318Q490 332 470 336L380 372Z" fill="#2468bd"/>
+<!-- 腳 -->
+<g fill="none" stroke-width="24"><path d="M222 418V470M286 418V470"/><path d="M190 482L222 468L240 486M254 482L286 468L304 486"/></g>
+<g fill="none" stroke="#ff9d2e" stroke-width="11"><path d="M222 418V470M286 418V470"/><path d="M190 482L222 468L240 486M254 482L286 468L304 486"/></g>
+<!-- 頭毛 -->
+<path d="M196 64Q206 20 244 22Q232 40 240 52Q258 32 284 44Q262 54 262 76Z" fill="#2f86e6"/>
+<!-- 身體 -->
+<path d="M96 190C92 104 160 54 230 58C312 62 344 124 352 194C396 236 416 300 388 354C358 414 292 434 238 430C158 426 108 372 106 300C104 262 98 232 96 190Z" fill="url(#g)"/>
+<path d="M118 262C150 296 214 292 244 316C274 344 270 398 236 422C166 418 118 372 116 306C115 288 116 274 118 262Z" fill="#fff3d6" stroke="none"/>
+<path d="M96 190C92 104 160 54 230 58C312 62 344 124 352 194C396 236 416 300 388 354C358 414 292 434 238 430C158 426 108 372 106 300C104 262 98 232 96 190Z" fill="none"/>
+<path d="M136 128Q160 88 204 82" stroke="#bfe6ff" stroke-width="12" fill="none"/>
+<!-- 翅膀 -->
+<path d="M262 256Q340 226 396 292Q408 312 388 318Q392 340 366 342Q360 364 330 358Q270 344 262 256Z" fill="#2468bd"/>
+<path d="M300 288Q332 292 352 312M296 312Q316 326 334 330" fill="none" stroke="#7cc6ff" stroke-width="9"/>
+<!-- 嘴 -->
+<path d="M106 188L38 210Q30 216 40 222L110 236Q126 212 106 188Z" fill="#ffb327"/><path d="M46 216L104 212" fill="none" stroke-width="8"/>
+<!-- 眼睛、腮紅 -->
+<ellipse cx="180" cy="172" rx="36" ry="42" fill="#fff" stroke-width="10"/><ellipse cx="168" cy="176" rx="20" ry="27" fill="#17131c" stroke="none"/><circle cx="162" cy="164" r="8" fill="#fff" stroke="none"/>
+<ellipse cx="202" cy="240" rx="25" ry="15" fill="#ff8f9c" stroke="none"/>
+</svg>

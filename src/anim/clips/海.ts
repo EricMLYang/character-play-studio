@@ -353,7 +353,7 @@ const clip: Clip = {
     { id: 'umbrella', emoji: '⛱️', x: UX, y: UY, size: US, pivot: 'center' },
     { id: 'dolphin', emoji: '🐬', x: 142, y: 86, size: 26, hidden: true, float: true, pivot: 'center' },
     { id: 'sheriff', emoji: 'hero:sheriff/walk', x: LIE, y: SY, size: SS },
-    { id: 'fish', emoji: '🐟', x: SPIT - 9, y: 60, size: 13, hidden: true, float: true },
+    { id: 'fish', emoji: 'prop:fish', x: SPIT - 9, y: 60, size: 13, hidden: true, float: true },
   ],
   moves: [
     // 開場：走進來，抬頭指著字框「海」，躺下來曬太陽

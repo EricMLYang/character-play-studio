@@ -31,8 +31,6 @@ const MID = { x: 80, y: 45 }
 /** zoom 的 to 是不動的定點：要讓畫面中心落在 c、推到 z 倍，定點要放這裡（引擎還會再夾在背景裡） */
 const aim = (c: Vec, z: number): Vec => ({ x: (z * c.x - MID.x) / (z - 1), y: (z * c.y - MID.y) / (z - 1) })
 const RING = '#FF7A12' // 聲波（綠樹林、淺藍天上都看得清楚）
-// 小鳥在樹林裡要看得見：白描邊＋一點光暈
-const BIRD_TINT = 'saturate(1.2) drop-shadow(0 0 1px #FFFFFF) drop-shadow(0 0 2.5px #FFFFFF)'
 const APPLE_TINT = 'saturate(1.2) drop-shadow(0 0 1px #FFF6C8) drop-shadow(0 0 3px #FFE07A)'
 
 /** 聲波：以嘴巴為中心、一圈一圈往右的「)」弧，一圈比一圈晚一點出來 */
@@ -139,7 +137,7 @@ export default scene({
     { id: 'sw', emoji: 'prop:snowwhite-happy', x: 62, y: G, size: S, flip: true },
     { id: 'snore', emoji: '🫧', x: nose(SX).x, y: nose(SX).y, size: 3, hidden: true, float: true },
     { id: 'feather', emoji: 'prop:feather', x: RX2, y: RG - 6, size: 10, hidden: true, float: true, pivot: 'center' },
-    { id: 'bird', emoji: '🐦', x: 24, y: 22, size: B, flip: true, tint: BIRD_TINT },
+    { id: 'bird', emoji: 'prop:bird', x: 24, y: 22, size: B, flip: true },
     { id: 'chunk', emoji: '🍎', x: MOUTH_UP.x, y: MOUTH_UP.y, size: 6, hidden: true, float: true, pivot: 'center' },
   ],
   moves: [

@@ -3,7 +3,7 @@ import type { Camera, Cue, Fx, Move } from '../../anim/clip'
 import { pressStack } from '../../anim/helpers'
 import { scene } from '../../story/scene'
 
-// 主軸笑點（一句話）：小黑貓揹著一大袋偷來的骨頭想跑，狗警長一把抓住布袋往後拉——袋子越拉越長、「嘩啦」掉出骨頭，手一滑袋子「啵」地彈回去，
+// 主軸笑點（一句話）：小偷貓揹著一大袋偷來的骨頭想跑，狗警長一把抓住布袋往後拉——袋子越拉越長、「嘩啦」掉出骨頭，手一滑袋子「啵」地彈回去，
 // 一次比一次拉得長、掉得多（一根 → 三根 → 一大堆）。同一個動作（貓要跑、警長撲上去抓、往後拉、骨頭掉出來、跌坐）、同一串音效做三次；
 // 第三次前停一拍：布袋被拉得好長好長，兩邊都在抖。回馬槍：第三次袋子倒空了、彈回去的力氣太大，翻過去「噗」一聲把小偷整隻套進袋子裡，
 // 只剩頭露在袋口。警長爬起來，警燈閃閃、敬禮：「拉布拉多警長」。
@@ -12,17 +12,17 @@ const DY = 77 - 0.42 * S // 站在地上的 y
 const DX = 52 // 狗警長平常站的地方
 const GRAB = 68 // 撲上去抓布袋的地方
 const SIREN = 11 // 警燈的 size
-const C = 26 // 小黑貓的 size
+const C = 34 // 小偷貓的 size
 const CY = 77 - 0.42 * C
-const CX = 104 // 小黑貓每次要跑的起點
+const CX = 104 // 小偷貓每次要跑的起點
 const RUN = 6 // 貓往前衝多遠（衝不動）
 const BAG = 24 // 布袋的 size
-const BDX = -7 // 布袋揹在貓背上（貓朝右，背在左邊）
-const BDY = -13
-const BAG_HALF = 0.37 * BAG // 布袋圖的半寬
+const BDX = -12 // 布袋揹在貓背上（貓朝右，背在左邊）
+const BDY = -7
+const BAG_HALF = 0.35 * BAG // 布袋圖的半寬
 const BONE = 15
 const BY = 77 - 0.42 * BONE
-const BIG = 32 // 套住貓以後的布袋
+const BIG = 36 // 套住貓以後的布袋
 
 /** 警長每個姿勢的帽頂（圖朝左時，帽頂中心離圖中線幾 px、離圖頂幾 px，512 的圖） */
 const HEAD: Record<string, [number, number]> = {
@@ -48,7 +48,9 @@ function dog(at: number, s: DogStep) {
 /** 警長跳一下／抖一下，警燈照抄 */
 const dogAlso = (m: Move): Move[] => [m, { ...m, actor: 'siren' }]
 
-/** 小黑貓走到 x，布袋揹在背上一起走 */
+const face = (at: number, pose: string): Move => ({ at, actor: 'cat', do: 'swap', emoji: `hero:burglar/${pose}` })
+
+/** 小偷貓走到 x，布袋揹在背上一起走 */
 const cat = (at: number, x: number, dur: number, ease?: Move['ease']): Move[] => [
   { at, actor: 'cat', do: 'moveTo', to: { x, y: CY }, dur, ease },
   { at, actor: 'bag', do: 'moveTo', to: { x: x + BDX, y: CY + BDY }, dur, ease },
@@ -77,7 +79,7 @@ function yank(y: number, k: number, pull: number) {
   const moves: Move[] = []
   // 貓蹲一下、往前衝
   moves.push({ at: g - 0.5, actor: 'cat', do: 'squash', amount: -0.15, dur: 0.15 })
-  moves.push(...cat(g - 0.35, CX + RUN, 0.35, 'in'))
+  moves.push(face(g - 0.35, 'dash'), ...cat(g - 0.35, CX + RUN, 0.35, 'in'), face(g + 0.05, 'runhold'), face(y + 0.05, k < 2 ? 'surprised' : 'scared'))
   // 警長撲上去抓住
   dog(g - 0.35, { pose: 'dash', to: { x: GRAB, y: DY }, dur: 0.3, ease: 'in', anticipate: 3 })
   dog(g, { pose: 'pull' })
@@ -132,26 +134,22 @@ function yank(y: number, k: number, pull: number) {
 }
 
 const Y1 = 1.85, Y2 = 3.85, Y3 = 6.5
-// 回馬槍：第三次袋子倒空了，彈回去的力氣太大——翻過去把小黑貓整隻套進去
+// 回馬槍：第三次袋子倒空了，彈回去的力氣太大——翻過去把小偷貓整隻套進去
 const SWAL = Y3 + 0.15
 const FLY = SWAL + 0.12
 const IN = FLY + 0.4
 const CAT3 = CX + RUN + 0 // 第三次貓站的地方（袋子從頭上套下來）
 const SACK_DX = 2 // 套下來時袋子蓋住整個頭，只露出腳和尾巴
-const SACK_Y = 77 - 0.42 * BIG - 4 // 袋子底下露出四隻腳
+const SACK_Y = 77 - 0.42 * BIG - 4 // 袋子底下露出兩隻腳
 const PEEK = IN + 0.75 // 停一拍（腳在袋子底下亂踢）以後，頭從袋口冒出來
-// 從袋口冒出來的頭：🐈‍⬛ 的臉太小看不清楚，改用 🙀 染成同一個深紫色（白眼睛留著），傻眼雙手捧臉
-const FACE = 19
-const FACE_Y = SACK_Y - 19
-const FACE_TINT = 'hue-rotate(225deg) saturate(2.2) brightness(0.62) contrast(1.6)'
+const FACE = 46 // 頭冒出來以後：現成的「裝在布袋裡」那張圖，袋子大小跟剛才套下來的接得上
 /** 裝在袋子裡的貓跟袋子一起跳一下 */
 const sackHop = (at: number): Move[] => [
   { at, actor: 'face', do: 'hop', amount: 3, dur: 0.3 },
-  { at, actor: 'sack', do: 'hop', amount: 3, dur: 0.3 },
 ]
 const POSE = 8.4
 
-// 開場：小黑貓揹著布袋偷偷溜，警長亮著警燈衝進來
+// 開場：小偷貓揹著布袋偷偷溜，警長亮著警燈衝進來
 dog(0, { pose: 'dash', to: { x: DX, y: DY }, dur: 0.5, ease: 'out' })
 dog(0.6, { pose: 'surprised' })
 const y1 = yank(Y1, 0, 0.45)
@@ -175,10 +173,10 @@ export default scene({
     { id: 'bush', emoji: '🌳', x: 10, y: 63, size: 30 },
     ...PILE.map((_, i) => ({ id: `b${i}`, emoji: 'prop:bone', x: 90, y: 50, size: BONE, hidden: true })),
     // 布袋揹在背後（畫在貓後面）；套住貓的那一個畫在貓前面
-    { id: 'bag', emoji: '💰', x: CX - 24 + BDX, y: CY + BDY, size: BAG, float: true },
-    { id: 'cat', emoji: '🐈‍⬛', x: CX - 24, y: CY, size: C, flip: true },
-    { id: 'face', emoji: '🙀', x: 112, y: 40, size: FACE, tint: FACE_TINT, hidden: true },
-    { id: 'sack', emoji: '💰', x: 86, y: CY + BDY, size: BAG, float: true, pivot: 'center', hidden: true },
+    { id: 'bag', emoji: 'prop:sack', x: CX - 24 + BDX, y: CY + BDY, size: BAG, float: true },
+    { id: 'cat', emoji: 'hero:burglar/dash', x: CX - 24, y: CY, size: C, flip: true },
+    { id: 'face', emoji: 'hero:burglar/insack', x: CAT3 + SACK_DX, y: 77 - 0.42 * FACE, size: FACE, hidden: true },
+    { id: 'sack', emoji: 'prop:sack', x: 86, y: CY + BDY, size: BAG, float: true, pivot: 'center', hidden: true },
     { id: 'dog', emoji: 'hero:sheriff/dash', x: -24, y: DY, size: S, flip: true },
     { id: 'siren', emoji: '🚨', ...head('dash', -24, DY), size: SIREN, float: true },
   ],
@@ -187,6 +185,7 @@ export default scene({
     // 開場：貓揹著布袋溜進來，看到警燈嚇一跳
     ...cat(0.05, CX, 0.6, 'out'),
     { at: 0.1, actor: 'siren', do: 'flash', dur: 0.8 },
+    face(0.7, 'surprised'),
     { at: 0.75, actor: 'cat', do: 'hop', amount: 4, dur: 0.3 },
     { at: 0.75, actor: 'bag', do: 'hop', amount: 4, dur: 0.3 },
     ...y1.moves,
@@ -195,7 +194,7 @@ export default scene({
     ...cat(y2.end, CX, 0.3),
     // 第三次：停一拍拉得好長好長，嘩啦一大堆
     ...y3.moves,
-    // 回馬槍：空袋子縮回來、翻一圈飛過去，從頭上把貓整隻套住，只剩四隻腳在外面
+    // 回馬槍：空袋子縮回來、翻一圈飛過去，從頭上把貓整隻套住，只剩兩隻腳在外面
     { at: SWAL, actor: 'bag', do: 'stretchTo', amount: 1 / 2.4, dur: 0.12 },
     { at: SWAL, actor: 'bag', do: 'scaleTo', amount: 1 / 1.3, dur: 0.12 },
     { at: FLY - 0.01, actor: 'sack', do: 'moveTo', to: { x: 86, y: CY + BDY + 1 }, dur: 0.01 },
@@ -206,16 +205,15 @@ export default scene({
     { at: FLY, actor: 'sack', do: 'spin', times: 1, dur: 0.4, pivot: 'center' },
     { at: IN, actor: 'sack', do: 'squash', amount: 0.3, dur: 0.3 },
     { at: IN, actor: 'cat', do: 'squash', amount: 0.2, dur: 0.3 },
-    // 套著袋子看不到路，四隻腳亂走：往左撞一下、往右撞一下
+    // 套著袋子看不到路，兩隻腳亂走：往左撞一下、往右撞一下
     // 停一拍：整隻被套住，只剩腳在底下亂踢、袋子一直抖
     { at: IN + 0.3, actor: 'sack', do: 'shake', amount: 1.2, dur: PEEK - IN - 0.35 },
     { at: IN + 0.3, actor: 'cat', do: 'shake', amount: 1.2, dur: PEEK - IN - 0.35 },
     // 噗！頭從袋口鑽出來，一臉暈：小偷被自己的袋子裝起來了
     { at: PEEK, actor: 'cat', do: 'vanish', dur: 0.05 },
-    { at: PEEK - 0.01, actor: 'face', do: 'moveTo', to: { x: CAT3 + SACK_DX, y: FACE_Y + 9 }, dur: 0.01 },
+    { at: PEEK, actor: 'sack', do: 'vanish', dur: 0.05 },
     { at: PEEK, actor: 'face', do: 'pop', dur: 0.05 },
-    { at: PEEK, actor: 'face', do: 'moveTo', to: { x: CAT3 + SACK_DX, y: FACE_Y }, dur: 0.25, ease: 'back' },
-    { at: PEEK, actor: 'sack', do: 'squash', amount: -0.12, dur: 0.25 },
+    { at: PEEK, actor: 'face', do: 'squash', amount: -0.25, dur: 0.35 },
     ...salute,
     ...sackHop(POSE + 0.55),
     ...sackHop(POSE + 1.15),

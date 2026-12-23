@@ -226,7 +226,7 @@ const scenes: Scenes = {
     b.f({ at: r2(IN + 0.35), kind: 'burst', actor: 'fish', emoji: '✨', n: 6, scale: 0.9, dur: 0.6 })
     // 想著魚、流口水
     b.m(cs(r2(IN + 0.7), 'happy'), { at: r2(IN + 0.7), actor: 'cat', do: 'hop', amount: 4, dur: 0.3 })
-    b.f({ at: r2(IN + 0.75), kind: 'bubble', actor: 'cat', emoji: '🐟', scale: 1.4, dur: 1.3, dx: 10, dy: 9 })
+    b.f({ at: r2(IN + 0.75), kind: 'bubble', actor: 'cat', emoji: 'prop:fish', scale: 1.4, dur: 1.3, dx: 13, dy: 16 })
     b.s(r2(IN + 0.7), 'gulp')
     // 伸手搆
     b.m(cs(r2(IN + 1.6), 'reach'), { at: r2(IN + 1.6), actor: 'cat', do: 'tilt', amount: 8, dur: 0.4 })

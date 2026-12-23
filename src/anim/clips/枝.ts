@@ -261,7 +261,7 @@ const clip: Clip = {
     { id: 'leaf', emoji: '🌿', x: pose(0).leaf.x, y: pose(0).leaf.y, size: LS, float: true, pivot: 'center' },
     { id: 'yang', emoji: 'hero:yang/walk', x: YX, y: YP, size: YS, hidden: true },
     // 小鳥和貓是同一個角色換圖（底子是比較大的貓；小鳥那段縮成 BIRD_K 倍）
-    { id: 'pet', emoji: '🐦', x: s1.x, y: s1.y, size: RIDERS[1].size, hidden: true, float: true },
+    { id: 'pet', emoji: 'prop:bird', x: s1.x, y: s1.y, size: RIDERS[1].size, hidden: true, float: true },
   ],
   moves: [
     // 開場：他走進來，抬頭指著右上的字框：枝！
@@ -279,7 +279,7 @@ const clip: Clip = {
     // 第 2 次：貓從右邊走進來、蹲低、跳上尖端
     // 小鳥飛出畫面以後，換成貓：從樹冠裡探出來、蹲低、跳上尖端
     { at: L2 - 0.62, dur: 0.01, actor: 'pet', do: 'vanish' },
-    { at: L2 - 0.61, actor: 'pet', do: 'swap', emoji: '🐈' },
+    { at: L2 - 0.61, actor: 'pet', do: 'swap', emoji: 'prop:cat' },
     { at: L2 - 0.61, dur: 0.01, actor: 'pet', do: 'moveTo', to: CAT_CROWN },
     { at: L2 - 0.6, dur: 0.25, actor: 'pet', do: 'pop' },
     { at: L2 - 0.59, dur: 0.01, actor: 'pet', do: 'scaleTo', amount: 1 / BIRD_K },

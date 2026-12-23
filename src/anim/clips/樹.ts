@@ -43,7 +43,7 @@ function treePt(u: number, v: number, deg = 0, s = 1, x = TX): Vec {
 const RES = [
   { id: 'bird', emoji: '🦜', size: 12, u: 0.2, v: 0.17 },
   { id: 'squirrel', emoji: '🐿️', size: 15, u: 0.81, v: 0.27 },
-  { id: 'owl', emoji: '🦉', size: 19, u: 0.53, v: 0.07 },
+  { id: 'owl', emoji: 'prop:owl', size: 19, u: 0.53, v: 0.07 },
 ] as const
 /** 每來一個住戶，樹就再往右歪一點（累計的角度） */
 const LEAN = [5, 11, 18]

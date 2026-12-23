@@ -144,7 +144,7 @@ const clip: Clip = {
     // 她手上的 🖐️（畫在箱子後面：伸進去就被前板擋住）
     { id: 'hand', emoji: '🖐️', x: HAND.x, y: HAND.y, size: 18, float: true, hidden: true },
     // 藏在箱子裡、摸到的東西（小雞→章魚→刺蝟，同一個角色換圖）
-    { id: 'thing', emoji: '🐥', x: TX, y: HIDE, size: CHICK, float: true, hidden: true },
+    { id: 'thing', emoji: 'prop:chick', x: TX, y: HIDE, size: CHICK, float: true, hidden: true },
     { id: 'box', emoji: 'prop:box', x: BX, y: BOXY, size: BS },
     // 回馬槍的超大手（手掌朝下，畫在最前面：從箱口冒出來，蓋在她頭上）
     { id: 'big', emoji: '🫳', x: TX, y: 40, size: 28, float: true, hidden: true },

@@ -13,8 +13,8 @@ import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 // 刻意不跟「肩」（東西停到肩膀上、最後小鳥一停就垮）撞：這支是他主動把東西掛到鹿角上、被壓的是鹿，回馬槍是鹿把東西甩回去。
 // 鹿、鹿、鹿角、這是什麼字？、鹿
 
-/** 大鹿（右邊，3D 圖朝左、鹿角在左上）：畫面上最大的東西 */
-const DS = 44
+/** 大鹿（右邊，道具圖 prop:deer-dad 朝左、鹿角在上半）：畫面上最大的東西 */
+const DS = 48
 const DY = 77 - 0.42 * DS
 const DX = 120
 /** 國字回中央放大那一秒，鹿被壓得踉蹌退出畫面右邊（不卡一半在邊上），讓位後再走回來 */
@@ -35,14 +35,14 @@ const PX = 24
 
 type Item = { id: string; size: number; spot: Vec; pile: Vec }
 /**
- * 三樣東西：一次比一次大、一次比一次重。spot 是掛上去以後東西中心在 3D 鹿圖裡的比例：
- * 鹿角在 x 0.14–0.45、y 0.07–0.2，鹿臉在 x 0.09–0.39、y 0.2–0.39；東西全部掛在後面那支角往後垂、一個一個往後排，
+ * 三樣東西：一次比一次大、一次比一次重。spot 是掛上去以後東西中心在鹿圖裡的比例：
+ * 鹿角在 x 0.16–0.62、y 0.05–0.37，鹿臉在 x 0.3–0.5、y 0.35–0.55；東西全部掛在後面那支角往後垂、一個一個往後排，
  * 圍巾、書包畫在鹿後面（鹿角、鹿臉每一格都整個露出來），水桶最大、垂在鹿背上（畫在前面，最後才倒扣在他頭上）。
  */
 const ITEMS: Item[] = [
-  { id: 'scarf', size: 13, spot: { x: 0.53, y: 0.09 }, pile: { x: PX, y: 42 } },
-  { id: 'bag', size: 15, spot: { x: 0.7, y: 0.2 }, pile: { x: PX, y: 54.8 } },
-  { id: 'bucket', size: 17, spot: { x: 0.9, y: 0.28 }, pile: { x: PX, y: 77 - 0.42 * 17 } },
+  { id: 'scarf', size: 13, spot: { x: 0.62, y: 0.12 }, pile: { x: PX, y: 42 } },
+  { id: 'bag', size: 15, spot: { x: 0.72, y: 0.31 }, pile: { x: PX, y: 54.8 } },
+  { id: 'bucket', size: 17, spot: { x: 0.84, y: 0.45 }, pile: { x: PX, y: 77 - 0.42 * 17 } },
 ]
 
 /** 鹿轉了 r 度、站在 x 的時候，圖裡比例 (u, v) 那一點在舞台上的位置（以腳底為支點，跟播放器一樣） */
@@ -60,7 +60,7 @@ function hung(it: Item, r: number, x = DX): Vec {
 /** 舉在他頭上時的中心 */
 const held = (it: Item, x = HX): Vec => ({ x, y: 47 - 0.45 * it.size })
 /** 鹿角正中間（語詞那一刻亮的地方） */
-const antler = (r: number, x = DX) => deerPoint(0.3, 0.12, r, x)
+const antler = (r: number, x = DX) => deerPoint(0.38, 0.2, r, x)
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; lights: Light[]; builds: Build[] }
 
@@ -101,7 +101,7 @@ function hang(at: number, k: number, wait: number, strokes: number[], from: (r: 
     // 💥 每次都在掛上去的那一點，一次比一次大
     { at, kind: 'burst', x: p.x, y: p.y, n: 1, dur: 0.4, scale: 1.4 + 0.4 * k },
     // 鹿冒汗：一次比一次多
-    { at: at + 0.25, kind: 'burst', x: deerPoint(0.12, 0.3, r1).x - 2, y: deerPoint(0.12, 0.3, r1).y - 4, emoji: '💦', n: 2 + 2 * k, dur: 0.5, scale: 1 + 0.2 * k },
+    { at: at + 0.25, kind: 'burst', x: deerPoint(0.28, 0.42, r1).x - 2, y: deerPoint(0.28, 0.42, r1).y - 4, emoji: '💦', n: 2 + 2 * k, dur: 0.5, scale: 1 + 0.2 * k },
   ]
   const camera: Camera[] = [
     { at, dur: 0.45, do: 'punch', amount: 0.1 + 0.06 * k, to: { x: p.x - 6, y: p.y + 6 } },
@@ -123,7 +123,7 @@ const H1 = 2.15, H2 = 3.85, H3 = 6.05, H4 = 9.65
 // 第 1 次：紅圍巾，广從鹿角上彈出來
 const g1 = hang(H1, 0, 0, [0, 1, 2], (r) => antler(r))
 // 第 2 次：書包，中間那塊從鹿頭彈出來
-const g2 = hang(H2, 1, 0, [3, 4, 5, 6], (r) => deerPoint(0.2, 0.32, r))
+const g2 = hang(H2, 1, 0, [3, 4, 5, 6], (r) => deerPoint(0.38, 0.45, r))
 // 第 3 次：先停一拍——一大桶水，下面的比從鹿腳彈出來
 const g3 = hang(H3, 2, 0.45, [7, 8, 9, 10], () => ({ x: DX - 2, y: 70 }))
 
@@ -145,7 +145,7 @@ const clip: Clip = {
     { id: 'scarf', emoji: '🧣', x: ITEMS[0].pile.x, y: ITEMS[0].pile.y, size: ITEMS[0].size, float: true, pivot: 'center' },
     // 書包原本是藍色，跟水桶撞色：轉成紫色
     { id: 'bag', emoji: 'prop:backpack', x: ITEMS[1].pile.x, y: ITEMS[1].pile.y, size: ITEMS[1].size, float: true, pivot: 'center', tint: 'hue-rotate(65deg) saturate(1.2)' },
-    { id: 'deer', emoji: '🦌', x: DX, y: DY, size: DS },
+    { id: 'deer', emoji: 'prop:deer-dad', x: DX, y: DY, size: DS },
     { id: 'jerry', emoji: 'hero:jerry/idle', x: HX, y: JY, size: JS, flip: true, hidden: true },
     // 水桶畫在最前面：掛上去垂在鹿背上，最後倒扣在他的帽子上
     { id: 'bucket', emoji: 'prop:bucket', x: ITEMS[2].pile.x, y: ITEMS[2].pile.y, size: ITEMS[2].size, pivot: 'center' },

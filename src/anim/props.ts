@@ -58,6 +58,7 @@ export const PROP_BOX: Record<string, readonly [number, number, number, number]>
   'big-drum-broken': [0.088, 0.043, 0.908, 0.961],
   'big-drum': [0.105, 0.191, 0.891, 0.959],
   'big-tooth': [0.113, 0.041, 0.887, 0.961],
+  'bird': [0.049, 0.041, 0.951, 0.961],
   'birthday-cake': [0.039, 0.055, 0.959, 0.961],
   'bittermelon-bite': [0.061, 0.496, 0.936, 0.959],
   'bittermelon': [0.039, 0.523, 0.959, 0.961],

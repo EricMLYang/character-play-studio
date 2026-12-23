@@ -32,7 +32,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       deadBot,
-      { id: 'bird', emoji: '🐦', x: 82, y: 49, size: 10, hidden: true, flip: true, float: true },
+      { id: 'bird', emoji: 'prop:bird', x: 82, y: 49, size: 10, hidden: true, flip: true, float: true },
     ],
     moves: [
       { at: 0.3, actor: 'robot', do: 'squash', amount: 0.12, dur: 0.4 },
@@ -209,7 +209,7 @@ const scenes: Scenes = {
     actors: [
       deadBot,
       { id: 'rice', emoji: '🍚', x: 60, y: 69, size: 12, hidden: true, float: true, pivot: 'center' },
-      { id: 'bird', emoji: '🐦', x: 82, y: 37, size: 10, hidden: true, flip: true, float: true },
+      { id: 'bird', emoji: 'prop:bird', x: 82, y: 37, size: 10, hidden: true, flip: true, float: true },
     ],
     moves: [
       { at: 0.2, actor: 'rice', do: 'drop', dur: 0.45 },

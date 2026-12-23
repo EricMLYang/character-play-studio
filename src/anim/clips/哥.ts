@@ -228,7 +228,7 @@ const clip: Clip = {
   actors: [
     { id: 'ball', emoji: '⚽', x: FOOT, y: BALL_Y, size: BS, pivot: 'center' },
     { id: 'bro', emoji: 'prop:bro-run', x: OFF, y: RY, size: RS },
-    { id: 'pet', emoji: '🐈', x: OFF + 20, y: PET_Y, size: PS },
+    { id: 'pet', emoji: 'prop:cat', x: OFF + 20, y: PET_Y, size: PS },
     { id: 'bunny', emoji: 'hero:bunny/idle', x: BX, y: BY, size: SB, flip: true },
   ],
   moves: [

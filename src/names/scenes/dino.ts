@@ -99,7 +99,7 @@ export default scene({
     { id: 'palm', emoji: '🌴', x: 8, y: 77 - 0.42 * 40, size: 40 },
     { id: 'tiger', emoji: 'prop:tiger', x: BUSH, y: gy(TS), size: TS, flip: true, hidden: true },
     { id: 'lion', emoji: 'prop:lion', x: BUSH, y: gy(LS), size: LS, flip: true, hidden: true, pivot: 'center' },
-    { id: 'chick', emoji: '🐤', x: BUSH, y: gy(CS), size: CS, flip: true, hidden: true },
+    { id: 'chick', emoji: 'prop:chick', x: BUSH, y: gy(CS), size: CS, flip: true, hidden: true },
     { id: 'bush', emoji: 'prop:bush', x: BUSH, y: gy(BS), size: BS },
     { id: 'dino', emoji: 'hero:dino/happy', x: EX, y: IN_EGG, size: S, hidden: true },
     { id: 'eggB', emoji: 'prop:egg', x: EX, y: EY, size: ES, half: 'bottom', cut: 0.58 },

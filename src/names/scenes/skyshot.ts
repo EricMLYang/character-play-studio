@@ -44,6 +44,8 @@ export default scene({
     {actor:'dragon',at:6.83,do:'hop',amount:5,dur:.42},
     pose(7.4,'show'),fly('dragon',7.4,82,53,.43,5),
     {actor:'dragon',at:8.72,do:'hop',amount:3,dur:.35},
+    // 結尾不停住：再擺一次姿勢
+    {actor:'dragon',at:9.95,do:'hop',amount:5,dur:.4},{actor:'dragon',at:10.4,do:'squash',amount:.12,dur:.35},
   ],
   fx:[
     {at:2.25,kind:'puff',x:132,y:76,n:6,dur:.5},

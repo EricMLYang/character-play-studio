@@ -25,14 +25,19 @@ export default scene({
     pose(6.86,'dizzy'),{actor:'lion',at:6.9,do:'squash',amount:.22,dur:.28},
     pose(8,'happy'),{at:8,actor:'lion',do:'hop',amount:5,dur:.48},
     pose(8.94,'show'),
+    // 結尾不停住：剛才滑走的那顆小冰塊掉回頭上
+    {actor:'tiny',at:8.6,do:'moveTo',to:{x:77,y:-8},dur:.01},{actor:'tiny',at:9.65,do:'moveTo',to:{x:74,y:36},dur:.34,ease:'in'},
+    {actor:'tiny',at:9.99,do:'hop',amount:6,dur:.3},{actor:'lion',at:9.99,do:'squash',amount:.16,dur:.35},pose(10,'surprised'),pose(10.42,'happy'),
   ],
   fx:[...hills.map(h=>snow(h.at,h.x)),...hills.map((h,i)=>snow(4.32+i*.46,h.x)),
     {at:6.96,kind:'dizzy',actor:'lion',dur:.88},
     {at:8.96,kind:'burst',actor:'lion',dy:-6,emoji:'✨',n:9,dur:1,scale:1.1}],
+  // 大鎚砸下去、冰塊砸到頭：白光閃一下
+  lights:[{at:1.73,dur:.05,level:-.3},{at:1.78,dur:.3,level:0},{at:9.99,dur:.05,level:-.2},{at:10.04,dur:.25,level:0}],
   camera:[{at:-.3,dur:0,do:'zoom',amount:1.01,to:{x:80,y:45}},{at:1.75,dur:.26,do:'shake',amount:1.6},
     {at:8.3,dur:.64,do:'zoom',amount:1.27,to:{x:50,y:59}}],
   cues:[{at:.46,sfx:'tap'},{at:1,sfx:'whoosh'},{at:1.73,sfx:'crack'},
     ...hills.map(h=>({at:h.at,sfx:'clink' as const})),{at:3.86,sfx:'boing'},
     ...hills.map((_,i)=>({at:4.32+i*.46,sfx:'poof' as const})),
-    {at:5.97,sfx:'slide'},{at:6.9,sfx:'bonk'},{at:8,sfx:'boing'},{at:8.95,sfx:'cheer'},{at:9.32,say:'冰甲獅'}],
+    {at:5.97,sfx:'slide'},{at:6.9,sfx:'bonk'},{at:8,sfx:'boing'},{at:8.95,sfx:'cheer'},{at:9.32,say:'冰甲獅'},{at:9.99,sfx:'bonk'}],
 })

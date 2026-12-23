@@ -104,7 +104,7 @@ export default scene({
     { id: 'tree', emoji: 'prop:tree', x: 144, y: 77 - 0.42 * 44, size: 44 },
     { id: 'tramp', emoji: 'prop:trampoline', x: TX, y: TY, size: TS },
     { id: 'mon', emoji: 'hero:monster/idle', x: 150, y: GY, size: S },
-    { id: 'chick', emoji: '🐥', x: CX, y: CY, size: CS, pivot: 'center' },
+    { id: 'chick', emoji: 'prop:chick', x: CX, y: CY, size: CS, pivot: 'center' },
   ],
   moves: [
     // 開場：小雞自己在彈簧床上小小地彈；大怪獸走過來，好想玩

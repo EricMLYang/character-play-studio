@@ -176,7 +176,7 @@ const clip: Clip = {
   bg: { top: '#FFF3D6', bottom: '#FFFAEE', floor: '#B9E3A8', scenery: 'hills' },
   actors: [
     { id: 'bot', emoji: 'hero:bot/dash', x: BX, y: BY, size: BS, flip: true, hidden: true },
-    ...CHICKS.map((id, i) => ({ id, emoji: '🐥', x: slot(i), y: KY, size: KS, pivot: 'center' as const })),
+    ...CHICKS.map((id, i) => ({ id, emoji: 'prop:chick', x: slot(i), y: KY, size: KS, pivot: 'center' as const })),
     { id: 'cam', emoji: '📷', x: HAND.x, y: HAND.y + 4, size: CAM, float: true, hidden: true },
   ],
   moves: [
