@@ -104,7 +104,7 @@ const door: Actor = { id: 'door', emoji: '🚪', x: DOOR_X, y: gy(34), size: 34 
 const table: Actor = { id: 'table', emoji: 'prop:table', x: BX, y: gy(BS), size: BS }
 const pan = (at: Vec = PAN_HAND, more: Partial<Actor> = {}): Actor => ({ id: 'pan', emoji: 'prop:pan', ...at, size: PS, float: true, ...more })
 const cake = (at: Vec, more: Partial<Actor> = {}): Actor => ({ id: 'cake', emoji: 'prop:pancake', ...at, size: CS, float: true, pivot: 'center', ...more })
-const egg = (at: Vec = EGG, more: Partial<Actor> = {}): Actor => ({ id: 'egg', emoji: '🥚', ...at, size: ES, float: true, ...more })
+const egg = (at: Vec = EGG, more: Partial<Actor> = {}): Actor => ({ id: 'egg', emoji: 'prop:egg', ...at, size: ES, float: true, ...more })
 const horse = (pose = 'reach', x = HX, more: Partial<Actor> = {}): Actor => ({ id: 'horse', emoji: H(pose), x, y: HG, size: HS, flip: true, ...more })
 const train = (pose = 'idle', x = TX, more: Partial<Actor> = {}): Actor => ({ id: 'train', emoji: T(pose), x, y: TG, size: TS, ...more })
 
@@ -636,13 +636,13 @@ const scenes: Scenes = {
       door, table, pan(PAN_FLOOR), horse('peek'), train('peek'), cake(CAKE_TABLE),
       { id: 'bird', emoji: 'prop:chick', x: EGG.x, y: BIRD_Y, size: BIRD, hidden: true, top: true, float: true },
       egg(EGG, { top: true }),
-      { id: 'lid', emoji: '🥚', ...EGG, size: ES, half: 'top', hidden: true, float: true, pivot: 'center' },
+      { id: 'lid', emoji: 'prop:egg', ...EGG, size: ES, half: 'top', hidden: true, float: true, pivot: 'center' },
     ],
     moves: [
       flat(0),
       ...[0, 0.15, 0.3].map((at, i): Move => ({ at, actor: 'egg', do: 'tilt', amount: i % 2 ? -18 : 18, dur: 0.15 })),
       // 喀！上面那一半飛走，跳出小鳥
-      { at: 0.5, actor: 'egg', do: 'swap', emoji: '🥚', half: 'bottom' },
+      { at: 0.5, actor: 'egg', do: 'swap', emoji: 'prop:egg', half: 'bottom' },
       { at: 0.5, actor: 'lid', do: 'pop', dur: 0.01 },
       to(0.5, 'lid', { x: 124, y: -20 }, 0.6, 10, { ease: 'out' }),
       { at: 0.5, actor: 'lid', do: 'spin', times: 2, dur: 0.6 },

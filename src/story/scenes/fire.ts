@@ -487,7 +487,7 @@ const scenes: Scenes = {
         actors: [
           tree, ladder, ...flames, ...parked,
           dogAt('idle', W1_X),
-          { id: 'tea', emoji: '🍵', x: W1_X + 7, y: 63, size: 7, hidden: true, float: true, pivot: 'center' as const },
+          { id: 'tea', emoji: 'prop:tea', x: W1_X + 7, y: 63, size: 7, hidden: true, float: true, pivot: 'center' as const },
           { id: 'drip', emoji: '💧', ...CUP, size: 5, hidden: true, float: true },
         ],
         moves: [

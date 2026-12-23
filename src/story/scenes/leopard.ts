@@ -39,8 +39,8 @@ const BASE = (at: number, dur = 0.5): Cam => zoom(at, dur, 1.3, 84, 50)
 const baseFrame = (duration: number): Cam[] => [BASE(-0.3, 0.01), BASE(duration - 0.8)]
 
 // —— W2 的煙
-const CLOUD: Actor = { id: 'cloud', emoji: '☁️', x: LX, y: gy(40) + 2, size: 40, float: true }
-const EYES: Actor = { id: 'eyes', emoji: '👀', x: LX - 4, y: 52, size: 14, float: true }
+const CLOUD: Actor = { id: 'cloud', emoji: 'prop:cloud-snack', x: LX, y: gy(40) + 2, size: 40, float: true }
+const EYES: Actor = { id: 'eyes', emoji: 'prop:eyes', x: LX - 4, y: 50, size: 16, float: true }
 /** 煙一鼓一鼓、眼睛左看右看（W2 等著的樣子） */
 const puffing = (times: number[]): Move[] => times.flatMap((at, i): Move[] => [
   { at, actor: 'cloud', do: 'squash', amount: i % 2 ? -0.1 : 0.12, dur: 0.4 },

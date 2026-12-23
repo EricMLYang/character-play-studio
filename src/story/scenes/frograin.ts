@@ -39,7 +39,7 @@ export default {
     cues: [{ at: 0.8, say: '太酸了，雲變好小！' }, sound(1, 'gulp'), sound(1.5, 'deflate'), sound(3.1, 'boing')],
   }),
   'taste:辣': scene({
-    bg, duration: 4.4, actors: meal('🌶️'),
+    bg, duration: 4.4, actors: meal('prop:chili'),
     moves: [...taste('spicy'), swap(1.2, 'cloud', 'prop:cloud-scared'), swap(3.7, 'cloud', 'prop:cloud-happy'), act(1.4, 'frog', 'bounce', 2, 12), act(1.7, 'flower', 'shake', 1.7, 1)],
     fx: [{ at: 1.5, kind: 'rain', x: 62, y: 32, emoji: '🔥', n: 12, dur: 2.1 }],
     cues: [{ at: 0.8, say: '太辣了，下火雨了！' }, sound(1, 'gulp'), sound(1.6, 'crack'), sound(2.4, 'boing')],

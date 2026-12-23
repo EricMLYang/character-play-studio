@@ -48,7 +48,7 @@ export default {
     cues: [{ at: 0.4, say: '好慢，蟲都爬到前面了！' }, sound(0.2, 'plop'), sound(1.8, 'blip'), sound(3.2, 'poof')],
   }),
   'ride:高': scene({
-    bg, duration: 4.4, actors: [...riding, { ...actor('cloud', '☁️', 74, 18, 19, true), float: true }],
+    bg, duration: 4.4, actors: [...riding, { ...actor('cloud', 'prop:cloud-snack', 74, 18, 19, true), float: true }],
     moves: [act(0.1, 'cloud', 'pop', 0.45), ...ride(0.5, 74, 2.4, 12), goat(1.4, 'surprised'),
       move(1.7, 'cloud', 74, 33, 1.2), act(2.9, 'turtle', 'squash', 0.35, 0.25), goat(3.15, 'bleat'),
       move(3.2, 'cloud', 111, 22, 0.65), act(3.8, 'cloud', 'vanish', 0.4), goat(4, 'perch')],

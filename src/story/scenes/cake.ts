@@ -468,7 +468,7 @@ const scenes: Scenes = {
     actors: [
       table, cake, standingCat,
       { id: 'mouse', emoji: 'hero:mouse/scared', x: ON_TABLE.x, y: ON_TABLE.y, size: 24 },
-      { id: 'tea', emoji: '🍵', x: 104, y: 43, size: 12, hidden: true },
+      { id: 'tea', emoji: 'prop:tea', x: 104, y: 43, size: 12, hidden: true },
     ],
     moves: [
       { at: 0.2, actor: 'tea', do: 'pop', dur: 0.3 },

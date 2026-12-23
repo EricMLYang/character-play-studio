@@ -635,7 +635,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       ...w3(),
-      { id: 'chili', emoji: '🌶️', ...TOP, size: 9, hidden: true, float: true },
+      { id: 'chili', emoji: 'prop:chili', ...TOP, size: 9, hidden: true, float: true },
       { id: 'flame', emoji: '🔥', x: 131, y: 53, size: 12, hidden: true, float: true, pivot: 'center' },
     ],
     moves: [
@@ -731,7 +731,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       ...w3(),
-      { id: 'veg', emoji: '🥬', ...TOP, size: 9, hidden: true, float: true, pivot: 'center' },
+      { id: 'veg', emoji: 'prop:bokchoy', ...TOP, size: 9, hidden: true, float: true, pivot: 'center' },
       ...(['s1', 's2', 's3'] as const).map((id): Actor => ({ id, emoji: '🥄', x: BOWL.x, y: BOWL.y - 2, size: 9, hidden: true, float: true })),
     ],
     moves: (() => {

@@ -112,7 +112,7 @@ const scenes: Scenes = {
     actors: [
       tree,
       wait,
-      { id: 'chili', emoji: '🌶️', x: 70, y: 69, size: 13, hidden: true, pivot: 'center' },
+      { id: 'chili', emoji: 'prop:chili', x: 70, y: 69, size: 13, hidden: true, pivot: 'center' },
       { id: 'f1', emoji: '🔥', x: MOUTH.x - 4, y: MOUTH.y, size: 12, hidden: true, float: true, pivot: 'center' },
       { id: 'f2', emoji: '🔥', x: MOUTH.x - 4, y: MOUTH.y, size: 12, hidden: true, float: true, pivot: 'center' },
       { id: 'f3', emoji: '🔥', x: MOUTH.x - 4, y: MOUTH.y, size: 12, hidden: true, float: true, pivot: 'center' },

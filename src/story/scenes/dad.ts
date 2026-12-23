@@ -688,7 +688,7 @@ const scenes: Scenes = {
     actors: [
       ...room,
       // 雲畫在爸爸後面：從頭後面露出來，像山頂的雲
-      { id: 'cloud', emoji: '☁️', x: 105, y: 36, size: 12, hidden: true, float: true },
+      { id: 'cloud', emoji: 'prop:cloud-snack', x: 105, y: 36, size: 12, hidden: true, float: true },
       standingDad(),
       yangAt('know'),
       { id: 'flag', emoji: '🚩', x: 99, y: 29, size: 10, hidden: true, float: true },

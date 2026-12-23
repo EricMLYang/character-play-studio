@@ -384,7 +384,7 @@ const scenes: Scenes = {
     duration: 6.0,
     bg: BG,
     actors: [
-      { id: 'cloud', emoji: '☁️', x: X, y: 38, size: 30, hidden: true, float: true },
+      { id: 'cloud', emoji: 'prop:cloud-snack', x: X, y: 38, size: 30, hidden: true, float: true },
       wildBot,
     ],
     moves: [

@@ -468,7 +468,7 @@ const scenes: Scenes = {
       pig('happy', { flip: true }),
       chest(true),
       { id: 'coin', emoji: '🪙', x: MOUTH_C.x, y: MOUTH_C.y, size: 6, float: true, pivot: 'center', hidden: true },
-      ...CLOUDS.map((c) => ({ id: c.id, emoji: '☁️', x: c.x, y: -14, size: c.size, float: true, pivot: 'center' as const, hidden: true })),
+      ...CLOUDS.map((c) => ({ id: c.id, emoji: 'prop:cloud-snack', x: c.x, y: -14, size: c.size, float: true, pivot: 'center' as const, hidden: true })),
     ],
     moves: [
       // 咕嚕咕嚕
