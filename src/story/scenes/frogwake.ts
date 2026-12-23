@@ -68,9 +68,13 @@ export default {
   'food:竹': scene({
     bg, duration: 4.3, actors: [...pair, actor('bamboo', 'prop:bamboo-clump', 44, 63, 25, true)],
     moves: [act(0.1, 'bamboo', 'pop', 0.4), panda(0.6, 'wake'), act(0.8, 'panda', 'hop', 1, 24),
-      panda(1.8, 'munch'), act(1.9, 'bamboo', 'vanish', 0.8), frog(2.5, 'laugh'), act(2.6, 'frog', 'bounce', 1.3, 6)],
-    fx: [{ at: 2.1, kind: 'burst', actor: 'bamboo', emoji: '🍃' }],
-    cues: [{ at: 0.4, say: '竹子！熊貓跳起來吃！' }, sound(0.8, 'boing'), sound(2.2, 'gulp')],
+      panda(1.8, 'munch'),
+      // 拿到嘴邊，一口一口變短
+      swap(1.8, 'bamboo', 'prop:bamboo'), move(1.8, 'bamboo', 50, 65, 0.25), act(1.8, 'bamboo', 'rotateTo', 0.25, 12),
+      ...[2.2, 2.65, 3.1].flatMap(at => [act(at, 'bamboo', 'scaleTo', 0.12, 0.7), act(at, 'panda', 'squash', 0.25, 0.1)]),
+      act(3.5, 'bamboo', 'vanish', 0.12), frog(2.5, 'laugh'), act(2.6, 'frog', 'bounce', 1.3, 6)],
+    fx: [2.2, 2.65, 3.1].map(at => ({ at, kind: 'burst' as const, actor: 'bamboo', emoji: '🍃', n: 3, dur: 0.4, scale: 0.6 })),
+    cues: [{ at: 0.4, say: '竹子！熊貓跳起來吃！' }, sound(0.8, 'boing'), sound(2.2, 'tap'), sound(2.65, 'tap'), sound(3.1, 'tap'), sound(3.5, 'gulp')],
   }),
   'food:茶': scene({
     bg, duration: 4.8, actors: [...pair, actor('tea', 'prop:tea', 43, 69, 14, true)],
