@@ -1,4 +1,4 @@
-import {Art,At,Pop,World,ink,seq,sides,sin,cos,PI,timing,type Shot,type Reel} from './ReelKit'
+import {Art,At,Pop,World,Zzz,ink,seq,sides,sin,cos,PI,timing,type Shot,type Reel} from './ReelKit'
 import {clink,boing} from '../../lib/sfx'
 
 const starSpots:Record<string,[number,number]>={
@@ -27,9 +27,14 @@ export function Star({x,y,r=0,s=1,shy=false}:{x:number;y:number;r?:number;s?:num
     <path d={shy?'M-6 15Q0 7 6 15':'M-7 10Q0 21 7 10'} stroke={ink} strokeWidth="4" strokeLinecap="round" fill="none"/>
   </At>
 }
-function Dragon({x,y,pose,size=260,r=0,pulse,hits,t}:{x:number;y:number;pose:string;size?:number;r?:number}&Pick<Shot,'pulse'|'hits'|'t'>){
+function Dragon({x,y,pose,size=260,r=0,pulse,hits,t,nap=false}:{x:number;y:number;pose:string;size?:number;r?:number;nap?:boolean}&Pick<Shot,'pulse'|'hits'|'t'>){
   return <>
     <Art name={'skyshot/'+pose} x={x} y={y-26*pulse-2*sin(t*3)} size={size} r={r+8*pulse*sin(7*t)+1.2*sin(3*t)}/>
+    {/* 牠沒有睡覺的圖：在 ready 那張的眼睛上蓋眼皮（座標是 512 原圖的） */}
+    {nap&&<At x={x} y={y-26*pulse-2*sin(t*3)} r={r+8*pulse*sin(7*t)+1.2*sin(3*t)} s={size/512}><g transform="translate(-256 -256)" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M205 322Q222 306 237 307L239 316Q236 334 220 334Q206 333 204 325Z" fill="#4a3a8c"/><path d="M203 323Q219 341 239 317" fill="none" stroke="#17102e" strokeWidth="4.5"/>
+      <path d="M166 309L181 318L181 327L171 330Q165 322 166 309Z" fill="#4a3a8c"/><path d="M167 319Q172 332 182 324" fill="none" stroke="#17102e" strokeWidth="4"/>
+    </g></At>}
     {pulse>0&&hits%3===0&&seq(6).map(i=><Star key={i} x={x+126*cos(t+i*PI/3)} y={y-29+108*sin(t+i*PI/3)} s={pulse*.4} r={i*60}/>)}
   </>
 }
@@ -87,8 +92,8 @@ export function ShyStar({page:p,c,t,hits,pulse}:Shot){
       </g>
     })}
     <rect width="800" height="450" fill="#140d37" opacity={dim}/>
-    <Dragon x={dx} y={dy} pose={pose} t={t} pulse={pulse} hits={hits} size={jump||fly?260-70*catchUp:260} r={sleep?-29*e(2.5,.8):p==='step'?7*a(1,2):0}/>
-    {sleep&&<Art name="💤" x={615} y={185+8*sin(3*t)} size={77*e(3,.6)}/>}
+    <Dragon x={dx} y={dy} pose={pose} nap={sleep&&t>3} t={t} pulse={pulse} hits={hits} size={jump||fly?260-70*catchUp:260} r={sleep?-29*e(2.5,.8):p==='step'?7*a(1,2):0}/>
+    {sleep&&<Zzz x={600} y={196} s={1.15*e(3,.6)} t={t}/>}
     {p==='step'&&<Pop x={568} y={315} k={k(3.12,.96)}/>}
     {aim&&t>=2.8&&<At x={570-249*(t-2.8)} y={124}>
       <path d="M120 0H0" stroke="#ff7823" strokeWidth="12"/><path d="M107 0H0" stroke="#ffeb60" strokeWidth="6"/>

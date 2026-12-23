@@ -1,5 +1,5 @@
 import {useId} from 'react'
-import {Art,At,Pop,ink,seq,sides,sin,cos,abs,PI,timing,type Shot,type Reel,type Point} from './ReelKit'
+import {Art,At,Pop,Zzz,ink,seq,sides,sin,cos,abs,PI,timing,type Shot,type Reel,type Point} from './ReelKit'
 import {boing,burp} from '../../lib/sfx'
 
 // 兩本書的選字沒有重複。部件飛到手、腳、燈、葉片等實際落點。
@@ -134,7 +134,7 @@ export function BlackPaw({page,c,t,pulse,hits}:Shot){
     <Shadow x={x} feet={feet} offset={side*distance*shadow} pose={pose} lift={lift} tilt={tilt} opacity={shadow}/>
     {other>0&&<Shadow x={x} feet={feet} offset={-distance*other} pose={pose} lift={lift} tilt={tilt} opacity={other}/>}
     <At x={x} y={feet-lift} w={2-breath(t)} h={breath(t)}><Art name={'comet/'+pose} x={0} y={-113} size={248} r={tilt} flip={pose==='reach'}/></At>
-    {c==='睡'&&t>3.5&&[-1,0,1].map(i=><Art key={i} name="💤" x={x+i*204} y={123+10*sin(t*3+i)} size={61}/>)}
+    {c==='睡'&&t>3.5&&[-1,0,1].map(i=><Zzz key={i} x={x+i*204+18} y={146} s={.72} t={t+i}/>)}
     {c==='飛'&&t>5.8&&<Sparkles x={x} y={275} t={t}/>}
     {page==='spot'&&<Pop x={300} y={310} k={k(.6,.55)}/>}
     {page==='double'&&<Pop x={180} y={270} k={k(3.2,.5)}/>}

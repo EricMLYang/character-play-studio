@@ -1,5 +1,5 @@
 import {Actor} from '../../play/gag/Actor'
-import {At,Icon,Pop,World,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
+import {At,Icon,Pop,World,Zzz,timing,ink,sin,abs,sides,seq,type Shot,type Reel} from './ReelKit'
 import {toot} from '../../lib/sfx'
 
 function Shell({split,t,ice}:{split:number;t:number;ice:number}){
@@ -15,10 +15,6 @@ function Shell({split,t,ice}:{split:number;t:number;ice:number}){
   </g>
 }
 
-/** 夜裡看得清楚的睡覺記號：三個由小到大往上飄的 Z（emoji 的 💤 是深藍色，在夜空上看不見） */
-function Zzz({x,y,s,t}:{x:number;y:number;s:number;t:number}){
-  return <At x={x} y={y} s={s}>{seq(3).map(i=><text key={i} x={-26*i} y={-30*i+6*sin(3*t+i)} fontSize={26+11*i} fontWeight="900" fill="#fff6c9" stroke={ink} strokeWidth="6" paintOrder="stroke">Z</text>)}</At>
-}
 /** 雪堆成的白頭髮：先畫外框再疊白球，看起來是一整團 */
 const CURLS:[number,number,number][]=[[-70,-82,19],[-42,-103,24],[0,-110,29],[42,-103,24],[70,-82,19]]
 

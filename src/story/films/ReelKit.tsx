@@ -54,6 +54,10 @@ export function Art({name,x,y,size,r=0,flip=false}:{name:string;x:number;y:numbe
 export function Icon({x,y,s,r=0,children}:{x:number;y:number;s:number;r?:number;children:string}){
   return <At x={x} y={y} r={r}><text textAnchor="middle" y={s*.33} fontSize={s}>{children}</text></At>
 }
+/** 夜裡看得清楚的睡覺記號：三個由小到大往上飄的 Z（emoji 的 💤 是深藍色，在夜空上看不見） */
+export function Zzz({x,y,s,t}:{x:number;y:number;s:number;t:number}){
+  return <At x={x} y={y} s={s}>{seq(3).map(i=><text key={i} x={-26*i} y={-30*i+6*sin(3*t+i)} fontSize={26+11*i} fontWeight="900" fill="#fff6c9" stroke={ink} strokeWidth="6" paintOrder="stroke">Z</text>)}</At>
+}
 export function Pop({x,y,k,color='#ffe64a'}:{x:number;y:number;k:number;color?:string}){
   if(k<=0||k>=1)return null
   return <At x={x} y={y} r={k*34}>{seq(12).map(i=><At key={i} x={0} y={0} r={30*i}>
