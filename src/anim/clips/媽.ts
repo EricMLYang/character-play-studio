@@ -8,8 +8,8 @@ import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 // 一朵壞壞的烏雲只下在他頭上，淋成落湯雞、縮成一團發抖（馬的上半從愛心裡飛出來）→ 好了，原地轉一圈 →
 // 先停一拍：烏雲鼓起來「轟隆隆」，他抬頭看雲、再看媽媽，媽媽已經先蹲好張開手了——「轟！」閃電打在他旁邊，
 // 嚇得整個人變白、發抖（四點從愛心裡飛出來）→ 抱完「叮」，整個人發光、跳好高，把烏雲嚇跑。
-// 回馬槍（第四次）：發光的他在媽媽身邊蹦來蹦去，媽媽擦汗、累得一屁股坐在地上。他喊「媽媽！」跑過去，這次換他抱媽媽——
-// 「啾！」愛心冒出來，「叮！」媽媽一下子站起來、滿血復活，把他舉起來轉圈圈。她揮揮手回去煮飯，他揮手說掰掰。
+// 回馬槍（第四次）：發光的他在媽媽身邊蹦來蹦去，媽媽擦汗、累得彎著腰直喘。他喊「媽媽！」跑過去，這次換他抱媽媽——
+// 「啾！」愛心冒出來，「叮！」媽媽一下子挺起來、滿血復活，把他舉起來轉圈圈。她揮揮手回去煮飯，他揮手說掰掰。
 // 最後畫面暗下來只剩「媽」，楊捷睿問「這是什麼字？」，手放耳邊等他回答，再跳起來指著字說「媽！」，然後退場只留字。
 // 刻意不跟「姑」（姑姑衝過來親、他想躲）、「爸」（舉高高）、「哭」（越逗越哭）、「怕」（嚇白跳起來）、「雷」（被雷打到充電）撞：
 // 這支的主軸是「抱一下就好了」，慘事只是讓他跑向媽媽的原因；嚇白只是第三次的慘事，被抱一下就好。
@@ -20,7 +20,7 @@ const S = 34
 const P = 77 - 0.42 * S
 /** 每次出事的地方（都在同一個地方） */
 const LX = 36
-/** 媽媽（道具圖 prop:mom*，朝左）：畫面正中偏右、最大 */
+/** 媽媽（hero:three，朝左，跟故事裡同一個人）：畫面正中偏右、最大 */
 const MS = 54
 const MY = 77 - 0.42 * MS
 const MX = 94
@@ -65,18 +65,18 @@ function hug(T: number, k: number, opened = T - RUN - 0.08): Gag {
   const D = T + HOLD
   const g: Gag = { moves: [], fx: [], camera: [], cues: [] }
   g.moves.push(
-    { at: opened, actor: 'mom', do: 'swap', emoji: 'prop:mom-open' },
+    { at: opened, actor: 'mom', do: 'swap', emoji: 'hero:three/hug' },
     { at: T - RUN, actor: 'yang', do: 'swap', emoji: 'hero:yang/dash' },
     { at: T - RUN, dur: RUN, actor: 'yang', do: 'moveTo', to: { x: HX, y: P }, ease: 'in' },
     // 抱住
-    { at: T, actor: 'mom', do: 'swap', emoji: 'prop:mom-hug' },
+    { at: T, actor: 'mom', do: 'swap', emoji: 'hero:three/laugh' },
     { at: T, actor: 'yang', do: 'swap', emoji: 'hero:yang/hug' },
     { at: T, dur: 0.3, actor: 'mom', do: 'squash', amount: 0.08 + 0.03 * k },
     { at: T + 0.1, dur: HOLD - 0.15, actor: 'mom', do: 'tilt', amount: -5 },
     // 叮！好了
     { at: D, actor: 'yang', do: 'swap', emoji: 'hero:yang/happy' },
     { at: D, actor: 'yang', do: 'tint', filter: k >= 2 ? GLOW : '' },
-    { at: D, actor: 'mom', do: 'swap', emoji: 'prop:mom' },
+    { at: D, actor: 'mom', do: 'swap', emoji: 'hero:three/idle' },
   )
   g.fx.push(
     // 愛心：一顆大的＋一圈小的，一次比一次多、比一次大
@@ -151,7 +151,7 @@ const ANSWER = 13.6
 /** 問他的時候他放大一點 */
 const ASK_S = 1.15
 /** 國字回中央時兩個人站的地方 */
-const SIDE_Y = 16, SIDE_M = 143
+const SIDE_Y = 16, SIDE_M = 146
 /** 舉起來時他坐在媽媽伸出去的雙手上（mom-open 的雙手在圖的 u 0.16～0.35、v 0.4～0.5） */
 const HANDS_L = { x: MX - 21, y: MY - 0.47 * S + 2 }
 const HANDS_R = { x: MX + 21, y: HANDS_L.y }
@@ -159,13 +159,13 @@ const HANDS_R = { x: MX + 21, y: HANDS_L.y }
 const clip: Clip = {
   format: 2,
   char: '媽',
-  meta: { theme: '媽媽的抱抱', cast: '楊捷睿＋媽媽＋石頭＋烏雲', gags: ['楊捷睿每次出事就哭著跑向媽媽，媽媽張開雙手一把抱住「啾」、愛心冒出來，「叮」他立刻好了、比原來還有精神，一次比一次慘、抱完一次比一次有精神（跌倒→蹦蹦跳；被烏雲淋成落湯雞→原地轉一圈；先停一拍，被閃電嚇白→發光跳好高把烏雲嚇跑）；回馬槍是第四次換媽媽累得坐在地上，他跑過去抱媽媽，「叮」媽媽滿血復活、把他舉起來轉圈'] },
+  meta: { theme: '媽媽的抱抱', cast: '楊捷睿＋媽媽＋石頭＋烏雲', gags: ['楊捷睿每次出事就哭著跑向媽媽，媽媽張開雙手一把抱住「啾」、愛心冒出來，「叮」他立刻好了、比原來還有精神，一次比一次慘、抱完一次比一次有精神（跌倒→蹦蹦跳；被烏雲淋成落湯雞→原地轉一圈；先停一拍，被閃電嚇白→發光跳好高把烏雲嚇跑）；回馬槍是第四次換媽媽累得彎著腰直喘，他跑過去抱媽媽，「叮」媽媽滿血復活、把他舉起來轉圈'] },
   duration: 15,
   // 樹林邊的草地（太陽在左上、被烏雲擋住；右上角的天空是素的）：紅外套的他、綠圍裙的媽媽在淡藍天空上都跳得出來
   bg: { top: '#D6ECFF', bottom: '#F4FAFF', floor: '#BFE3A0', scenery: 'forest' },
   actors: [
     { id: 'rock', emoji: 'prop:rock', x: RX, y: RY, size: RS },
-    { id: 'mom', emoji: 'prop:mom', x: MX, y: MY, size: MS },
+    { id: 'mom', emoji: 'hero:three/idle', x: MX, y: MY, size: MS },
     { id: 'yang', emoji: 'hero:yang/walk', x: LX - 10, y: P, size: S, hidden: true, flip: true },
     { id: 'cloud', emoji: 'prop:cloud-dark', x: -30, y: CLOUD.y, size: CS, float: true },
   ],
@@ -228,11 +228,11 @@ const clip: Clip = {
     { at: D3 + 0.1, dur: 0.4, actor: 'cloud', do: 'moveTo', to: { x: -40, y: 8 }, ease: 'in' },
     // 國字放大到中間：媽媽退到右邊
     { at: D3, dur: 0.32, actor: 'mom', do: 'moveTo', to: { x: SIDE_M, y: MY } },
-    // 回馬槍：媽媽回到中間；發光的他在她身邊蹦來蹦去，媽媽擦汗，累得一屁股坐在地上
+    // 回馬槍：媽媽回到中間；發光的他在她身邊蹦來蹦去，媽媽擦汗，累得彎著腰直喘
     { at: PARK + 0.3, dur: 0.3, actor: 'mom', do: 'moveTo', to: { x: MX, y: MY } },
     { at: PARK + 0.05, dur: 0.3, actor: 'yang', do: 'moveTo', to: { x: 50, y: P }, arc: 10 },
     { at: PARK + 0.38, dur: 0.25, actor: 'yang', do: 'moveTo', to: { x: 40, y: P }, arc: 8 },
-    { at: TIRED, actor: 'mom', do: 'swap', emoji: 'prop:mom-tired' },
+    { at: TIRED, actor: 'mom', do: 'swap', emoji: 'hero:three/tired' },
     { at: TIRED, dur: 0.3, actor: 'mom', do: 'squash', amount: 0.2 },
     { at: TIRED + 0.15, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
     // 媽媽！跑過去，這次換他抱媽媽
@@ -241,14 +241,14 @@ const clip: Clip = {
     { at: H4, actor: 'yang', do: 'swap', emoji: 'hero:yang/hug' },
     { at: H4, dur: 0.3, actor: 'yang', do: 'squash', amount: 0.12 },
     { at: H4 + 0.1, dur: HOLD - 0.15, actor: 'yang', do: 'tilt', amount: 6 },
-    // 叮！媽媽一下子站起來、滿血復活
-    { at: D4, actor: 'mom', do: 'swap', emoji: 'prop:mom' },
+    // 叮！媽媽一下子挺起來、滿血復活
+    { at: D4, actor: 'mom', do: 'swap', emoji: 'hero:three/idle' },
     { at: D4, actor: 'mom', do: 'tint', filter: GLOW },
     { at: D4, dur: 0.2, actor: 'mom', do: 'hop', amount: 4 },
     { at: D4, actor: 'yang', do: 'swap', emoji: 'hero:yang/happy' },
     { at: D4, actor: 'yang', do: 'tint', filter: '' },
     // 把他舉起來轉圈圈：他坐在媽媽伸出去的雙手上，媽媽一轉身，他就到另一邊
-    { at: LIFT, actor: 'mom', do: 'swap', emoji: 'prop:mom-open' },
+    { at: LIFT, actor: 'mom', do: 'swap', emoji: 'hero:three/hug' },
     { at: LIFT, dur: 0.15, actor: 'yang', do: 'moveTo', to: HANDS_L, ease: 'out' },
     { at: LIFT + 0.18, dur: 0.01, actor: 'mom', do: 'flip' },
     { at: LIFT + 0.18, dur: 0.01, actor: 'yang', do: 'moveTo', to: HANDS_R },
@@ -259,7 +259,7 @@ const clip: Clip = {
     { at: LIFT + 0.36, actor: 'yang', do: 'swap', emoji: 'hero:yang/laugh' },
     // 放下來；媽媽揮揮手、轉身走回右邊，他揮手說掰掰
     { at: DOWN, dur: 0.28, actor: 'yang', do: 'moveTo', to: { x: 40, y: P }, arc: 8 },
-    { at: DOWN, actor: 'mom', do: 'swap', emoji: 'prop:mom' },
+    { at: DOWN, actor: 'mom', do: 'swap', emoji: 'hero:three/idle' },
     { at: DOWN, actor: 'mom', do: 'tint', filter: '' },
     { at: BYE + 0.05, dur: 0.01, actor: 'mom', do: 'flip' },
     { at: BYE + 0.07, dur: ASK - BYE - 0.15, actor: 'mom', do: 'moveTo', to: { x: 190, y: MY }, ease: 'linear' },

@@ -7,7 +7,7 @@ import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 // 拋過爸爸頭頂（父的兩點從飛在半空的他身上飛出來）→ 拋到畫面頂、頭都出去了（父的交叉從爸爸接住的大手上飛出來）→
 // 先停一拍：爸爸盯著上面、蹲馬步、用力憋氣發抖——拋出畫面頂，安靜一拍……「咻——」掉回來，接住那一下爸爸被壓得一沉（巴從落下來的他身上飛出來）。
 // 語詞那一刻爸爸站在正中間，他抱著爸爸：「爸爸」。
-// 回馬槍（第四次）：同樣伸手、拋出畫面——這次爸爸得意地秀起肌肉、閉著眼睛，忘了接！一抬頭嚇一跳——
+// 回馬槍（第四次）：同樣伸手、拋出畫面——這次爸爸得意地叉起腰、閉著眼睛，忘了接！一抬頭嚇一跳——
 // 他「咚」地剛好落在爸爸肩膀上騎著，兩個人一起大笑。他跳下來，爸爸揮揮手走出去。
 // 最後畫面暗下來只剩「爸」，楊捷睿問「這是什麼字？」，手放耳邊等他回答，再跳起來指著字說「爸！」，然後退場只留字。
 // 爸、爸、爸爸、這是什麼字？、爸
@@ -16,7 +16,7 @@ import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 const S = 34
 const P = 77 - 0.42 * S
 const YX = 52
-/** 爸爸（道具圖 prop:dad*，朝左）：畫面正中間、最大 */
+/** 爸爸（hero:eric，朝左，跟故事裡同一個人）：畫面正中間、最大 */
 const DS = 52
 const DY = 77 - 0.42 * DS
 const DX = 88
@@ -44,13 +44,13 @@ function toss(T: number, k: number, peak: number, up: number, fromGround: boolea
   g.moves.push(
     { at: T - 0.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/reach' },
     { at: T - 0.6, actor: 'yang', do: 'hop', amount: 2, dur: 0.22 },
-    { at: T - 0.35, actor: 'dad', do: 'swap', emoji: 'prop:dad-catch' },
+    { at: T - 0.35, actor: 'dad', do: 'swap', emoji: 'hero:eric/hug' },
     fromGround
       ? { at: T - 0.35, dur: 0.22, actor: 'yang', do: 'moveTo', to: { x: HX, y: HY }, arc: 5 }
       : { at: T - 0.35, dur: 0.2, actor: 'yang', do: 'moveTo', to: { x: HX, y: HY + 2.5 } },
     { at: T - 0.3, dur: 0.3, actor: 'dad', do: 'squash', amount: 0.1 + 0.04 * k },
     // 拋！
-    { at: T, actor: 'dad', do: 'swap', emoji: 'prop:dad-throw' },
+    { at: T, actor: 'dad', do: 'swap', emoji: 'hero:eric/happy' },
     { at: T, dur: 0.25, actor: 'dad', do: 'squash', amount: -0.12 },
     { at: T, actor: 'yang', do: 'swap', emoji: 'hero:yang/jump' },
     { at: T, dur: up, actor: 'yang', do: 'moveTo', to: { x: AIR, y: peak }, ease: 'out' },
@@ -63,7 +63,7 @@ function toss(T: number, k: number, peak: number, up: number, fromGround: boolea
 function fall(F: number, k: number, down: number) {
   const C = F + down
   g.moves.push(
-    { at: F - 0.15, actor: 'dad', do: 'swap', emoji: 'prop:dad-catch' },
+    { at: F - 0.15, actor: 'dad', do: 'swap', emoji: 'hero:eric/hug' },
     { at: F, dur: down, actor: 'yang', do: 'moveTo', to: { x: HX, y: HY }, ease: 'in' },
     { at: C, dur: 0.3 + 0.12 * k, actor: 'dad', do: 'squash', amount: 0.12 + 0.12 * k },
     { at: C, dur: 0.25, actor: 'yang', do: 'squash', amount: 0.2 },
@@ -105,7 +105,7 @@ const ASIDE = C3 + 0.3
 const HOME = C3 + 0.5
 const PARK = 7.6
 const WORD = 8.2
-// 回馬槍：同樣伸手、拋出畫面——爸爸秀肌肉忘了接
+// 回馬槍：同樣伸手、拋出畫面——爸爸叉腰得意忘了接
 const T4 = 9.15
 const P4 = toss(T4, 3, -55, 0.3, true)
 const FLEX = P4 + 0.05
@@ -123,13 +123,13 @@ const SIDE_Y = 15, SIDE_D = 141
 const clip: Clip = {
   format: 2,
   char: '爸',
-  meta: { theme: '爸爸舉高高', cast: '楊捷睿＋爸爸', gags: ['楊捷睿每次伸手，爸爸就把他往天上一拋、穩穩接住，一次比一次高（過頭頂→頭飛出畫面頂→停一拍蹲馬步憋氣，整個人飛出畫面、安靜一拍才掉回來，接得爸爸一沉）；回馬槍是第四次拋出去以後爸爸得意地秀肌肉忘了接，一抬頭嚇一跳，他剛好咚地落在爸爸肩膀上騎著，兩個人一起大笑'] },
+  meta: { theme: '爸爸舉高高', cast: '楊捷睿＋爸爸', gags: ['楊捷睿每次伸手，爸爸就把他往天上一拋、穩穩接住，一次比一次高（過頭頂→頭飛出畫面頂→停一拍蹲馬步憋氣，整個人飛出畫面、安靜一拍才掉回來，接得爸爸一沉）；回馬槍是第四次拋出去以後爸爸得意地叉腰忘了接，一抬頭嚇一跳，他剛好咚地落在爸爸肩膀上騎著，兩個人一起大笑'] },
   duration: 15,
   // 晴天的草地公園：天藍 Polo 衫、紅外套的他在淡藍天空上都跳得出來
   bg: { top: '#D6ECFF', bottom: '#F4FAFF', floor: '#BFE3A0', scenery: 'hills' },
   actors: [
     { id: 'ride', emoji: 'hero:yang/jump', x: RIDE.x, y: RIDE.y, size: S, hidden: true, flip: true },
-    { id: 'dad', emoji: 'prop:dad', x: DX, y: DY, size: DS },
+    { id: 'dad', emoji: 'hero:eric/idle', x: DX, y: DY, size: DS },
     { id: 'yang', emoji: 'hero:yang/dash', x: YX, y: P, size: S, hidden: true, flip: true },
   ],
   moves: [
@@ -144,13 +144,13 @@ const clip: Clip = {
     { at: C2 + 0.4, actor: 'yang', do: 'swap', emoji: 'hero:yang/happy' },
     { at: CHARGE, dur: 0.7, actor: 'dad', do: 'squash', amount: 0.14 },
     // 飛出畫面以後：爸爸蹲好、雙手準備、盯著上面等
-    { at: P3 + 0.1, actor: 'dad', do: 'swap', emoji: 'prop:dad-catch' },
+    { at: P3 + 0.1, actor: 'dad', do: 'swap', emoji: 'hero:eric/hug' },
     { at: CHARGE + 0.1, dur: 0.6, actor: 'dad', do: 'shake', amount: 0.8 },
     ...g.moves.filter((m) => m.at >= C2 + 0.01 && m.at < C3 + 0.01),
     // 國字放大到中間：他從手上跳下來讓到左邊，爸爸退到右邊
     { at: ASIDE, actor: 'yang', do: 'swap', emoji: 'hero:yang/happy' },
     { at: ASIDE, dur: 0.35, actor: 'yang', do: 'moveTo', to: { x: SIDE_Y, y: P }, arc: 8 },
-    { at: ASIDE, actor: 'dad', do: 'swap', emoji: 'prop:dad' },
+    { at: ASIDE, actor: 'dad', do: 'swap', emoji: 'hero:eric/idle' },
     { at: ASIDE, dur: 0.4, actor: 'dad', do: 'moveTo', to: { x: SIDE_D, y: DY } },
     // 語詞那一刻：爸爸回到正中間，他跑過去抱住爸爸——爸爸
     { at: PARK, dur: 0.45, actor: 'dad', do: 'moveTo', to: { x: DX, y: DY } },
@@ -161,20 +161,20 @@ const clip: Clip = {
     { at: WORD, dur: 0.3, actor: 'dad', do: 'hop', amount: 2 },
     // 回馬槍：同樣伸手、拋出畫面
     ...g.moves.filter((m) => m.at >= WORD + 0.2),
-    // 爸爸得意地秀肌肉、閉眼——忘了接
-    { at: FLEX, actor: 'dad', do: 'swap', emoji: 'prop:dad-flex' },
+    // 爸爸得意地叉腰、閉眼——忘了接
+    { at: FLEX, actor: 'dad', do: 'swap', emoji: 'hero:eric/smug' },
     { at: FLEX + 0.1, dur: 0.3, actor: 'dad', do: 'hop', amount: 1.5 },
     // 「咻——」他掉下來（換成畫在爸爸後面的 ride，掉下來時不會蓋住爸爸的臉），爸爸一抬頭嚇一跳
     { at: SHOCK - 0.25, dur: 0.01, actor: 'yang', do: 'vanish' },
     { at: SHOCK - 0.25, dur: 0.01, actor: 'ride', do: 'moveTo', to: { x: RIDE.x, y: -30 } },
     { at: SHOCK - 0.24, dur: 0.01, actor: 'ride', do: 'pop' },
     { at: SHOCK - 0.23, dur: LAND - SHOCK + 0.23, actor: 'ride', do: 'moveTo', to: RIDE, ease: 'in' },
-    { at: SHOCK, actor: 'dad', do: 'swap', emoji: 'prop:dad-shock' },
+    { at: SHOCK, actor: 'dad', do: 'swap', emoji: 'hero:eric/surprised' },
     // 「咚」剛好落在爸爸肩膀上騎著
     { at: LAND, dur: 0.35, actor: 'dad', do: 'squash', amount: 0.25 },
     { at: LAND, dur: 0.25, actor: 'ride', do: 'squash', amount: 0.25 },
     // 兩個人一起大笑
-    { at: LAUGH, actor: 'dad', do: 'swap', emoji: 'prop:dad-throw' },
+    { at: LAUGH, actor: 'dad', do: 'swap', emoji: 'hero:eric/happy' },
     { at: LAUGH, actor: 'ride', do: 'swap', emoji: 'hero:yang/happy' },
     { at: LAUGH, dur: 0.25, actor: 'dad', do: 'hop', amount: 2 },
     { at: LAUGH, dur: 0.25, actor: 'ride', do: 'hop', amount: 2 },
@@ -184,7 +184,7 @@ const clip: Clip = {
     { at: BYE, dur: 0.01, actor: 'yang', do: 'moveTo', to: { x: RIDE.x - 8, y: RIDE.y - 4 } },
     { at: BYE + 0.01, dur: 0.01, actor: 'yang', do: 'pop' },
     { at: BYE + 0.02, dur: 0.28, actor: 'yang', do: 'moveTo', to: { x: 40, y: P }, arc: 10 },
-    { at: BYE, actor: 'dad', do: 'swap', emoji: 'prop:dad' },
+    { at: BYE, actor: 'dad', do: 'swap', emoji: 'hero:eric/idle' },
     { at: BYE, dur: 0.01, actor: 'dad', do: 'flip' },
     { at: BYE + 0.02, dur: ASK - BYE - 0.06, actor: 'dad', do: 'moveTo', to: { x: 205, y: DY }, ease: 'in' },
     { at: BYE + 0.3, actor: 'yang', do: 'swap', emoji: 'hero:yang/wave' },
@@ -227,7 +227,7 @@ const clip: Clip = {
     { at: P3 + 0.15, kind: 'pop', actor: 'dad', emoji: '❓', dx: 14, dy: 2, dur: 0.5, scale: 1.8 },
     // 語詞那一刻：好愛爸爸
     { at: WORD, kind: 'burst', x: 68, y: 34, emoji: '💖', n: 1, dur: 0.5, scale: 1.6 },
-    // 秀肌肉亮晶晶（強調線畫在圖上）
+    // 得意得亮晶晶
     { at: FLEX + 0.05, kind: 'burst', x: DX - 22, y: 28, emoji: '✨', n: 5, dur: 0.45, scale: 1.3 },
     // 咚！落在肩膀上：💥 在右上方，不蓋臉
     { at: LAND, kind: 'burst', x: DX + 22, y: 22, n: 1, dur: 0.4, scale: 2.2 },
