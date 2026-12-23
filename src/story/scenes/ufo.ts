@@ -26,8 +26,8 @@ const ABOVE = { x: 80, y: 17 }
 const LAND = { x: 64, y: 58.5 }
 /** 從地上的飛碟裡冒出來／跳進去的那一點 */
 const HATCH = { x: 64, y: 50 }
-/** 飛碟裡沒有人：只畫下面的盤子 */
-const EMPTY = { half: 'bottom' as const, cut: 0.62 }
+/** 飛碟裡沒有人：玻璃罩裡只剩座位（跟 saucer 同一個盤子、同樣大小，換過去不會跳） */
+const EMPTY = { emoji: 'hero:alien/empty' }
 const ufo = { id: 'ufo', emoji: 'hero:alien/saucer', ...UFO, size: 44, float: true, pivot: 'center' as const }
 const landed = { ...ufo, ...LAND, ...EMPTY }
 /** 掉到地上以後外星人站的位置 */
@@ -115,7 +115,7 @@ const scenes: Scenes = {
     actors: [house, tree, ufo, { id: 'alien', emoji: 'hero:alien/happy', ...IN, size: 24, hidden: true }],
     moves: [
       { at: 0, actor: 'alien', do: 'scaleTo', amount: 0.6, dur: 0 },
-      { at: 0.35, actor: 'ufo', do: 'swap', emoji: 'hero:alien/saucer', ...EMPTY },
+      { at: 0.35, actor: 'ufo', do: 'swap', ...EMPTY },
       { at: 0.35, actor: 'alien', do: 'pop', dur: 0.2 },
       { at: 0.45, actor: 'alien', do: 'moveTo', to: { x: 80, y: G }, dur: 1.1, ease: 'out' },
       { at: 0.45, actor: 'alien', do: 'scaleTo', amount: 1 / 0.6, dur: 1.1, ease: 'out' },
@@ -133,7 +133,7 @@ const scenes: Scenes = {
       { at: 5.3, actor: 'alien', do: 'moveTo', to: IN, dur: 0.7, ease: 'in' },
       { at: 5.3, actor: 'alien', do: 'scaleTo', amount: 0.6, dur: 0.7, ease: 'in' },
       { at: 5.92, actor: 'alien', do: 'vanish', dur: 0.06 },
-      { at: 6.0, actor: 'ufo', do: 'swap', emoji: 'hero:alien/saucer', half: 'whole' },
+      { at: 6.0, actor: 'ufo', do: 'swap', emoji: 'hero:alien/saucer' },
     ],
     fx: [
       ...beam(0.2, 1.6),
@@ -330,7 +330,7 @@ const scenes: Scenes = {
       { at: 5.3, actor: 'cow', do: 'moveTo', to: { x: -34, y: CG }, dur: 1.4, ease: 'in' },
       { at: 5.3, actor: 'pig', do: 'moveTo', to: { x: -34, y: 47 }, dur: 1.4, ease: 'in' },
       // 外星人爬出來：頭暈坐在地上，站起來不好意思
-      { at: 5.9, actor: 'ufo', do: 'swap', emoji: 'hero:alien/saucer', ...EMPTY },
+      { at: 5.9, actor: 'ufo', do: 'swap', ...EMPTY },
       { at: 5.9, actor: 'alien', do: 'pop', dur: 0.15 },
       { at: 5.95, actor: 'alien', do: 'moveTo', to: { x: AX, y: G }, arc: 10, dur: 0.5 },
       { at: 6.9, actor: 'alien', do: 'swap', emoji: 'hero:alien/idle' },
@@ -535,7 +535,7 @@ const scenes: Scenes = {
       { at: 1.9, actor: 'alien', do: 'moveTo', to: HATCH, arc: 12, dur: 0.5 },
       { at: 1.9, actor: 'alien', do: 'scaleTo', amount: 0.6, dur: 0.5 },
       { at: 2.4, actor: 'alien', do: 'vanish', dur: 0.08 },
-      { at: 2.4, actor: 'ufo', do: 'swap', emoji: 'hero:alien/saucer', half: 'whole' },
+      { at: 2.4, actor: 'ufo', do: 'swap', emoji: 'hero:alien/saucer' },
       // 升空、左右搖一搖、咻地飛遠
       { at: 2.8, actor: 'ufo', do: 'moveTo', to: UFO, dur: 0.9, ease: 'out' },
       { at: 3.75, actor: 'ufo', do: 'tilt', amount: -14, dur: 0.35 },

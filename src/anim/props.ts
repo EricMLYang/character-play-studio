@@ -473,6 +473,8 @@ export const PROP_BOX: Record<string, readonly [number, number, number, number]>
   'rice-sack': [0.047, 0.041, 0.951, 0.959],
   'rice': [0.074, 0.043, 0.924, 0.959],
   'ripple': [0.039, 0.477, 0.959, 0.961],
+  'river-far': [0.039, 0.672, 0.959, 0.961],
+  'river-near': [0.039, 0.514, 0.959, 0.961],
   'river-side': [0.039, 0.732, 0.957, 0.961],
   'river': [0.041, 0.49, 0.957, 0.961],
   'riverbed': [0.039, 0.59, 0.957, 0.959],

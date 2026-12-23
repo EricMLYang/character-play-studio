@@ -12,9 +12,9 @@ import type { Scenes } from './index'
 // 到家肚子「咻」地消下去，馬上又咕嚕叫；回頭看到對面還剩一顆瓜，又跳進瓜皮船，往對面划回去（定格）。
 //
 // 河是自己搭的（引擎沒有河的背景）：
-// - 前面那一塊水：一個拉寬的 🟦（river），畫在所有角色的「前面」，水面在 y 76；角色走進河裡、浮在水上，
+// - 前面那一塊水：prop:river-near（river），畫在所有角色的「前面」，水面在 y 76；角色走進河裡、浮在水上，
 //   水面以下那一截自然被水蓋住（不用 half／cut）。水裡幾道白色水紋（line）一閃一閃地流。
-// - 遠處的河：十八條扁扁的 🟦 長條（far），畫在角色「後面」，越遠越窄越淡、彎彎地流進山坡裡，一看就是一條河。
+// - 遠處的河：prop:river-far（far），畫在角色「後面」，彎彎地流進山坡裡，一看就是一條河。
 // - 兩岸的邊：岸邊各一顆石頭、一叢草，蓋住水塊的圓角。左岸 x 0～50 是家，河 x 50～104，右岸 x 104～160 有一堆西瓜。
 //
 // 豬八戒的圖（prop:bajie*）沒翻是朝右；size 40（S），站在地上 y = 60.2（G）。他是道具圖，引擎不會幫他踩步伐、
@@ -36,38 +36,19 @@ const BG = { top: '#7CC8F2', bottom: '#DDF3FF', floor: '#93CF6B', scenery: 'hill
 
 // ---- 河 ----
 const RIVER_X = 77
-/** 前面那塊水的 y（拉寬以後水面在 76） */
-const RIVER_Y = 90.4
+/** 前面那塊水的 y（水面在 76、往下蓋到畫面外） */
+const RIVER_Y = 74
 /** 水面 */
 const SURF = 76
-const TINT = 'hue-rotate(-12deg) saturate(1.15) brightness(1.12)'
-/** 遠處的河：一條一條扁扁的藍色長條，越遠越窄、越淡，彎彎地流進山坡裡 */
-const FAR_N = 18
-const farStrip = (i: number) => {
-  const q = i / (FAR_N - 1)
-  const w = 53 - 45 * q ** 0.8, h = 1.8, bottom = 76.6 - 0.8 * i
-  return { w, h, bottom, x: RIVER_X + 6 * Math.sin(q * 3.4), k: Math.sqrt(w * h) / 29.9, a: Math.sqrt(w / h) }
-}
-const far: Actor[] = Array.from({ length: FAR_N }, (_, i) => {
-  const f = farStrip(i)
-  return { id: `far${i}`, emoji: '🟦', x: r2(f.x), y: r2(f.bottom - 0.42 * 34), size: 34, float: true,
-    tint: `hue-rotate(-14deg) saturate(${r2(1 - 0.45 * i / FAR_N)}) brightness(${r2(1.2 + 0.3 * i / FAR_N)})` }
-})
+/** 遠處的河：從水邊彎彎地流進山坡裡 */
+const far: Actor[] = [{ id: 'far', emoji: 'prop:river-far', x: RIVER_X, y: 51.1, size: 57.6, float: true }]
 /** 前面的水（畫在角色前面）與兩岸的石頭、草 */
 const front: Actor[] = [
-  { id: 'river', emoji: '🟦', x: RIVER_X, y: RIVER_Y, size: 46, float: true, tint: TINT },
+  { id: 'river', emoji: 'prop:river-near', x: RIVER_X, y: RIVER_Y, size: 58.4, float: true },
   { id: 'bank0', emoji: 'prop:rock', x: 48, y: 80, size: 9, tint: 'brightness(.85) sepia(.35)' },
   { id: 'bank1', emoji: '🌿', x: 51, y: 85, size: 10 },
   { id: 'bank2', emoji: 'prop:rock', x: 106, y: 81, size: 10, flip: true, tint: 'brightness(.85) sepia(.35)' },
   { id: 'bank3', emoji: '🌿', x: 103, y: 86.5, size: 9, flip: true },
-]
-/** 河一開始就要是拉好的樣子（0 秒、0 長度的 scaleTo／stretchTo） */
-const riverSet: Move[] = [
-  { at: 0, actor: 'river', do: 'stretchTo', amount: 1.2, dur: 0 },
-  ...Array.from({ length: FAR_N }, (_, i): Move[] => {
-    const f = farStrip(i)
-    return [{ at: 0, actor: `far${i}`, do: 'scaleTo', amount: r2(f.k), dur: 0 }, { at: 0, actor: `far${i}`, do: 'stretchTo', amount: r2(f.a), dur: 0 }]
-  }).flat(),
 ]
 /** 水紋：固定的幾道一直在（等他選的時候也在），另外幾道一閃一閃地往右流 */
 const dash = (at: number, dur: number, x: number, y: number, l: number): Fx =>
@@ -204,7 +185,6 @@ const hungry = (() => {
     bg: BG,
     actors: stage([...pile, bj('bajie', 10)]),
     moves: [
-      ...riverSet,
       ...walk(0, W1X - 4, 0.9),
       ...r.moves,
       { at: 1.15, actor: 'bj', do: 'swap', emoji: 'prop:bajie-shock' },
@@ -245,7 +225,6 @@ const river = (() => {
     bg: BG,
     actors: stage([...pile, bj('bajie', W1X - 2), { id: 'fish', emoji: 'prop:fish', x: 60, y: 84, size: 12, hidden: true, float: true }]),
     moves: [
-      ...riverSet,
       { at: 0.1, actor: 'bj', do: 'tilt', amount: -8, dur: 0.3 },
       { at: 0.4, actor: 'bj', do: 'swap', emoji: 'prop:bajie-shock' },
       { at: 0.4, actor: 'bj', do: 'hop', amount: 4, dur: 0.3 },
@@ -305,7 +284,6 @@ const crossSwim = (() => {
     bg: BG,
     actors: w1Actors(),
     moves: [
-      ...riverSet,
       { at: 0, actor: 'bj', do: 'squash', amount: 0.22, dur: IN },
       // 噗通：仰躺著跳下去
       { at: IN, actor: 'bj', do: 'swap', emoji: 'prop:bajie-full' },
@@ -359,7 +337,6 @@ const crossJump = (() => {
     bg: BG,
     actors: w1Actors([{ id: 'fish', emoji: 'prop:fish', x: MX, y: 50, size: 10, hidden: true, flip: true, float: true }]),
     moves: [
-      ...riverSet,
       // 退後
       { at: BACK, actor: 'bj', do: 'swap', emoji: 'prop:bajie-angry' },
       ...walk(BACK + 0.1, 16, 0.6),
@@ -455,7 +432,6 @@ const crossWalk = (() => {
     actors: w1Actors([{ id: 'fish2', emoji: 'prop:fish', x: UX + 8, y: 84, size: 10, hidden: true, float: true }],
       [{ id: 'fish', emoji: 'prop:fish', x: 104, y: 79, size: 12, hidden: true, float: true }]),
     moves: [
-      ...riverSet,
       ...steps,
       // 只剩帽子：在水底一路往右走到河中間（帽子一顛一顛）
       ...walk(HAT, MIDX, STOP - HAT, HAT_Y, 1.2),
@@ -577,7 +553,7 @@ const eat = (() => {
     duration: D,
     bg: BG,
     actors: stage([...pile, rindAt({ x: E1X + 4, y: 50 }, true), bj('bajie', E1X)]),
-    moves: [...riverSet, ...moves],
+    moves: [...moves],
     fx: [...riverFx(D), ...fx],
     camera: [right(-0.3, 0.01), lying(FALL - 0.4, 0.6)],
     cues,
@@ -596,7 +572,6 @@ const big = (() => {
     bg: BG,
     actors: stage([...pileAfter, rindAt(RIND_W2), bj('bajie-full', W2X, G, true)]),
     moves: [
-      ...riverSet,
       // 承接上一頁：已經放大到 FULL 倍
       { at: 0, actor: 'bj', do: 'scaleTo', amount: FULL, dur: 0 },
       { at: 0.2, actor: 'bj', do: 'scaleTo', amount: r2(BIG / FULL), dur: 0.5, ease: 'elastic' },
@@ -649,7 +624,7 @@ const big = (() => {
 })()
 
 /** W2：右岸躺著、肚子超大，瓜皮浮在水邊，只剩一顆瓜。after 是畫在他前面的 */
-const w2Moves = (D: number): Move[] => [...riverSet, { at: 0, actor: 'bj', do: 'scaleTo', amount: BIG, dur: 0 }, ...bob(0, D, 'rind', 0.5)]
+const w2Moves = (D: number): Move[] => [{ at: 0, actor: 'bj', do: 'scaleTo', amount: BIG, dur: 0 }, ...bob(0, D, 'rind', 0.5)]
 const w2Actors = (after: Actor[] = [], top: Actor[] = []) => stage([...pileAfter, rindAt(RIND_W2), bj('bajie-full', W2X, G, true), ...after], top)
 
 // 6a. 瓜（往下走）：瓜皮一閃，他想到了，肚子一彈跳進瓜皮裡，瓜皮變成小船，一路漂回家，靠岸滾上岸
@@ -667,7 +642,6 @@ const backMelon = (() => {
     // 坐進瓜皮裡：瓜皮畫在他前面
     actors: stage([...pileAfter, bj('bajie-full', W2X, G, true), rindAt(RIND_W2)]),
     moves: [
-      ...riverSet,
       { at: 0, actor: 'bj', do: 'scaleTo', amount: BIG, dur: 0 },
       { at: 0.15, actor: 'rind', do: 'hop', amount: 3, dur: 0.3 },
       { at: 0.4, actor: 'bj', do: 'hop', amount: 2, dur: 0.25 },
@@ -916,7 +890,6 @@ const home = (() => {
     bg: BG,
     actors: stage([...pileAfter, bj('bajie-full', HOME_X, G, true), rindAt({ x: BOAT_X, y: RIND_Y })]),
     moves: [
-      ...riverSet,
       { at: 0, actor: 'bj', do: 'scaleTo', amount: BIG, dur: 0 },
       ...bob(0, GO, 'rind', 0.4),
       // 肚子咻地消下去，站起來
