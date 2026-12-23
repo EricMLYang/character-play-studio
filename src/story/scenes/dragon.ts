@@ -305,7 +305,7 @@ const scenes: Scenes = {
       tree,
       { ...wait, x: LIE, emoji: 'hero:dino/doze' },
       { id: 'moon', emoji: '🌙', x: 122, y: 25, size: 12, hidden: true, float: true, top: true },
-      ...(['🎵', '🎶', '🎵'] as const).map((emoji, i) => ({ id: `n${i}`, emoji, ...BELLY, size: 9, hidden: true, float: true, top: true })),
+      ...(['🎵', '🎶', '🎵'] as const).map((emoji, i) => ({ id: `n${i}`, emoji, ...BELLY, size: 9, hidden: true, float: true, top: true, tint: 'invert(1) sepia(.6) saturate(3)' })),
       { id: 'bug', emoji: 'prop:caterpillar', ...MOUTH_UP, size: 10, hidden: true, top: true, flip: true },
     ],
     moves: [
