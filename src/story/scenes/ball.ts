@@ -16,7 +16,7 @@ const ON_HEAD = 56.5
 const ball = (x: number, y: number, hidden = false) => ({ id: 'ball', emoji: '⚽', x, y, size: 10, pivot: 'center' as const, hidden })
 /** 大象：從右邊走進來以後站在樹下 */
 const ELE = { x: 122, y: 56.8 }
-const elephant = (hidden = false) => ({ id: 'ele', emoji: '🐘', x: ELE.x, y: ELE.y, size: 48, hidden })
+const elephant = (hidden = false) => ({ id: 'ele', emoji: 'prop:elephant', x: ELE.x, y: ELE.y, size: 48, hidden })
 /** 抱完大象以後他站的地方（球還頂在頭上） */
 const HUG_X = 92
 
@@ -25,16 +25,19 @@ const scenes: Scenes = {
   play: scene({
     duration: 4.6,
     bg: BG,
-    actors: [tree, { id: 'yang', emoji: 'hero:yang/happy', x: 66, y: G, size: 24, hidden: true }, ball(78, BALL_Y, true)],
+    actors: [tree, { id: 'yang', emoji: 'hero:yang/dash', x: 66, y: G, size: 24, flip: true, hidden: true }, ball(78, BALL_Y, true)],
     moves: [
       { at: 0, actor: 'yang', do: 'enter', from: { x: -16, y: G }, dur: 1.0, ease: 'out' },
       { at: 0, actor: 'ball', do: 'enter', from: { x: -4, y: BALL_Y }, dur: 1.0, ease: 'out' },
       { at: 0, actor: 'ball', do: 'rotateTo', amount: 720, dur: 1.0, ease: 'out' },
       // 挑球
+      { at: 1.0, actor: 'yang', do: 'swap', emoji: 'hero:yang/happy' },
       { at: 1.15, actor: 'yang', do: 'squash', amount: 0.2, dur: 0.25 },
+      { at: 1.2, actor: 'yang', do: 'swap', emoji: 'hero:yang/kick' },
       { at: 1.2, actor: 'ball', do: 'hop', amount: 16, dur: 0.5 },
       { at: 1.2, actor: 'ball', do: 'spin', times: 1, dur: 0.5 },
       { at: 1.75, actor: 'ball', do: 'moveTo', to: { x: 66, y: ON_HEAD }, arc: 10, dur: 0.45, ease: 'out' },
+      { at: 1.8, actor: 'yang', do: 'swap', emoji: 'hero:yang/lift' },
       { at: 2.15, actor: 'yang', do: 'squash', amount: 0.15, dur: 0.2 },
       // 頂在頭上彈兩下
       { at: 2.3, actor: 'ball', do: 'bounce', amount: 7, times: 2, dur: 0.8 },
@@ -43,6 +46,7 @@ const scenes: Scenes = {
       // 滾下來回到腳邊
       { at: 3.25, actor: 'ball', do: 'moveTo', to: { x: 80, y: BALL_Y }, arc: 4, dur: 0.45, ease: 'in' },
       { at: 3.25, actor: 'ball', do: 'rotateTo', amount: 360, dur: 0.6 },
+      { at: 3.3, actor: 'yang', do: 'swap', emoji: 'hero:yang/happy' },
       { at: 3.8, actor: 'yang', do: 'hop', amount: 4, dur: 0.35 },
     ],
     fx: [
@@ -61,17 +65,20 @@ const scenes: Scenes = {
   fly: scene({
     duration: 3.8,
     bg: BG,
-    actors: [tree, { id: 'yang', emoji: 'hero:yang/happy', x: 66, y: G, size: 24 }, ball(80, BALL_Y)],
+    actors: [tree, { id: 'yang', emoji: 'hero:yang/happy', x: 66, y: G, size: 24, flip: true }, ball(80, BALL_Y)],
     moves: [
       { at: 0.15, actor: 'yang', do: 'moveTo', to: { x: 60, y: G }, dur: 0.35 },
       { at: 0.35, actor: 'yang', do: 'squash', amount: -0.2, dur: 0.25 },
+      { at: 0.55, actor: 'yang', do: 'swap', emoji: 'hero:yang/kick' },
       { at: 0.55, actor: 'yang', do: 'moveTo', to: { x: 72, y: G }, dur: 0.2, ease: 'in' },
       { at: 0.75, actor: 'ball', do: 'moveTo', to: { x: 128, y: -22 }, dur: 0.6, ease: 'out' },
       { at: 0.75, actor: 'ball', do: 'spin', times: 4, dur: 0.6 },
-      { at: 0.8, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
+      { at: 0.95, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
       { at: 0.85, actor: 'yang', do: 'hop', amount: 5, dur: 0.35 },
       // 追過去，抬頭找
+      { at: 1.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/dash' },
       { at: 1.6, actor: 'yang', do: 'moveTo', to: { x: 88, y: G }, dur: 0.6 },
+      { at: 2.2, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
       { at: 2.3, actor: 'yang', do: 'hop', amount: 3, dur: 0.3 },
       { at: 2.35, actor: 'yang', do: 'tilt', amount: -10, dur: 0.5 },
       { at: 2.95, actor: 'yang', do: 'hop', amount: 3, dur: 0.3 },
@@ -93,7 +100,7 @@ const scenes: Scenes = {
   tree: scene({
     duration: 6.2,
     bg: BG,
-    actors: [tree, { id: 'yang', emoji: 'hero:yang/surprised', x: 88, y: G, size: 24 }, ball(128, -22)],
+    actors: [tree, { id: 'yang', emoji: 'hero:yang/surprised', x: 88, y: G, size: 24, flip: true }, ball(128, -22)],
     moves: [
       { at: 0.2, actor: 'ball', do: 'moveTo', to: STUCK, dur: 0.5, ease: 'in' },
       { at: 0.2, actor: 'ball', do: 'spin', times: 2, dur: 0.5 },
@@ -101,17 +108,21 @@ const scenes: Scenes = {
       { at: 0.7, actor: 'ball', do: 'shake', amount: 0.8, dur: 0.5 },
       { at: 0.75, actor: 'yang', do: 'hop', amount: 4, dur: 0.3 },
       // 跑到樹下，跳三下
+      { at: 1.3, actor: 'yang', do: 'swap', emoji: 'hero:yang/dash' },
       { at: 1.3, actor: 'yang', do: 'moveTo', to: { x: 100, y: G }, dur: 0.5 },
+      { at: 1.8, actor: 'yang', do: 'swap', emoji: 'hero:yang/reach' },
       { at: 1.9, actor: 'yang', do: 'squash', amount: 0.2, dur: 0.2 },
       { at: 2.1, actor: 'yang', do: 'hop', amount: 3.5, dur: 0.45 },
+      { at: 2.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/lift' },
       { at: 2.7, actor: 'yang', do: 'squash', amount: 0.3, dur: 0.25 },
       { at: 2.95, actor: 'yang', do: 'hop', amount: 5, dur: 0.5 },
-      { at: 3.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
+      { at: 3.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/angry' },
       { at: 3.6, actor: 'yang', do: 'squash', amount: 0.4, dur: 0.3 },
+      { at: 3.9, actor: 'yang', do: 'swap', emoji: 'hero:yang/jump' },
       { at: 3.9, actor: 'yang', do: 'hop', amount: 6.5, dur: 0.55 },
       // 喘一口氣，退回來想辦法
-      { at: 4.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/dizzy' },
-      { at: 5.1, actor: 'yang', do: 'swap', emoji: 'hero:yang/think' },
+      { at: 4.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/tired' },
+      { at: 5.1, actor: 'yang', do: 'swap', emoji: 'hero:yang/ponder' },
       { at: 5.25, actor: 'yang', do: 'moveTo', to: { x: 78, y: G }, dur: 0.55 },
     ],
     fx: [
@@ -135,7 +146,7 @@ const scenes: Scenes = {
   'help:象': scene({
     duration: 6.2,
     bg: BG,
-    actors: [tree, elephant(true), { id: 'yang', emoji: 'hero:yang/think', x: 78, y: G, size: 24 }, ball(STUCK.x, STUCK.y)],
+    actors: [tree, elephant(true), { id: 'yang', emoji: 'hero:yang/ponder', x: 78, y: G, size: 24, flip: true }, ball(STUCK.x, STUCK.y)],
     moves: [
       { at: 0.05, actor: 'ele', do: 'enter', from: { x: 185, y: ELE.y }, dur: 1.0, ease: 'out' },
       { at: 0.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
@@ -144,16 +155,22 @@ const scenes: Scenes = {
       { at: 1.2, actor: 'ele', do: 'squash', amount: -0.15, dur: 0.6 },
       { at: 1.2, actor: 'ele', do: 'hop', amount: 4, dur: 0.6 },
       { at: 1.45, actor: 'ball', do: 'moveTo', to: { x: 112, y: 28 }, arc: 6, dur: 0.4 },
+      { at: 2.0, actor: 'ele', do: 'swap', emoji: 'prop:elephant-laugh' },
       { at: 2.0, actor: 'ball', do: 'bounce', amount: 6, times: 2, dur: 0.8 },
       { at: 2.0, actor: 'ele', do: 'hop', amount: 2, dur: 0.3 },
       { at: 2.4, actor: 'ele', do: 'hop', amount: 2, dur: 0.3 },
       // 一甩：球飛過來，剛好停在他頭上
+      { at: 2.9, actor: 'ele', do: 'swap', emoji: 'prop:elephant' },
       { at: 2.95, actor: 'ele', do: 'tilt', amount: -14, dur: 0.5 },
       { at: 3.05, actor: 'ball', do: 'moveTo', to: { x: 78, y: ON_HEAD }, arc: 10, dur: 0.5, ease: 'out' },
       { at: 3.05, actor: 'ball', do: 'rotateTo', amount: -360, dur: 0.5 },
       { at: 3.55, actor: 'yang', do: 'squash', amount: 0.25, dur: 0.25 },
       { at: 3.6, actor: 'ball', do: 'squash', amount: 0.2, dur: 0.25 },
       { at: 3.9, actor: 'yang', do: 'swap', emoji: 'hero:yang/happy' },
+      { at: 4.1, actor: 'ele', do: 'swap', emoji: 'prop:elephant-laugh' },
+      { at: 4.5, actor: 'ele', do: 'hop', amount: 3, dur: 0.4 },
+      { at: 5.35, actor: 'ele', do: 'hop', amount: 2, dur: 0.5 },
+      { at: 5.7, actor: 'ele', do: 'swap', emoji: 'prop:elephant' },
       { at: 4.4, actor: 'yang', do: 'hop', amount: 4, dur: 0.4 },
       { at: 4.4, actor: 'ball', do: 'hop', amount: 4, dur: 0.4 },
       { at: 4.95, actor: 'yang', do: 'hop', amount: 4, dur: 0.4 },
@@ -163,7 +180,6 @@ const scenes: Scenes = {
       { at: 0.65, kind: 'pop', actor: 'yang', emoji: '❗', dur: 0.6 },
       { at: 1.45, kind: 'burst', x: STUCK.x + 4, y: STUCK.y, emoji: '🍃', n: 6, dur: 0.7 },
       { at: 3.6, kind: 'burst', actor: 'ball', emoji: '✨', n: 6, dur: 0.7 },
-      { at: 4.0, kind: 'pop', actor: 'ele', emoji: '😊', dx: -8, dur: 1.4 },
       { at: 4.4, kind: 'burst', actor: 'yang', emoji: '💗', n: 6, dy: 4, dur: 0.9 },
     ],
     cues: [
@@ -182,21 +198,23 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       tree,
-      { id: 'turtle', emoji: '🐢', x: 26, y: 70.3, size: 16, flip: true, hidden: true },
-      { id: 'yang', emoji: 'hero:yang/think', x: 78, y: G, size: 24 },
+      { id: 'turtle', emoji: 'prop:turtle', x: 26, y: 70.3, size: 16, flip: true, hidden: true },
+      { id: 'yang', emoji: 'hero:yang/ponder', x: 78, y: G, size: 24, flip: true },
       ball(STUCK.x, STUCK.y),
-      { id: 'spider', emoji: '🕷️', x: 78, y: 51, size: 8, float: true, hidden: true },
+      { id: 'spider', emoji: 'prop:spider', x: 78, y: 51, size: 8, float: true, hidden: true },
     ],
     moves: [
       { at: 0.05, actor: 'turtle', do: 'enter', from: { x: -12, y: 70.3 }, dur: 1.0, ease: 'linear' },
       { at: 0.5, actor: 'yang', do: 'swap', emoji: 'hero:yang/happy' },
+      { at: 0.45, actor: 'yang', do: 'flip' },
       { at: 0.55, actor: 'yang', do: 'hop', amount: 5, dur: 0.35 },
       { at: 0.95, actor: 'yang', do: 'hop', amount: 5, dur: 0.35 },
       // 慢……慢……
       { at: 1.1, actor: 'turtle', do: 'moveTo', to: { x: 36, y: 70.3 }, dur: 3.6, ease: 'linear' },
       { at: 1.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/idle' },
+      { at: 1.7, actor: 'yang', do: 'swap', emoji: 'hero:yang/tired' },
       // 等到坐下來睡著
-      { at: 2.4, actor: 'yang', do: 'swap', emoji: 'hero:yang/dizzy' },
+      { at: 2.4, actor: 'yang', do: 'swap', emoji: 'hero:yang/doze' },
       { at: 2.6, actor: 'spider', do: 'enter', from: { x: 78, y: -12 }, dur: 1.0, ease: 'out' },
       // 蜘蛛碰到頭：嚇醒跳起來
       { at: 3.75, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
@@ -204,20 +222,22 @@ const scenes: Scenes = {
       { at: 3.8, actor: 'yang', do: 'shake', amount: 1.5, dur: 0.5 },
       { at: 3.85, actor: 'spider', do: 'moveTo', to: { x: 78, y: -15 }, dur: 0.4, ease: 'in' },
       // 跑過去推一把：龜咻一聲倒退衝出去
-      { at: 4.5, actor: 'yang', do: 'swap', emoji: 'hero:yang/think' },
+      { at: 4.5, actor: 'yang', do: 'swap', emoji: 'hero:yang/dash' },
       { at: 4.7, actor: 'yang', do: 'moveTo', to: { x: 52, y: G }, dur: 0.5, ease: 'in' },
+      { at: 5.2, actor: 'yang', do: 'swap', emoji: 'hero:yang/push' },
       { at: 5.25, actor: 'yang', do: 'squash', amount: -0.2, dur: 0.25 },
+      { at: 5.3, actor: 'turtle', do: 'swap', emoji: 'prop:turtle-shell' },
       { at: 5.35, actor: 'turtle', do: 'moveTo', to: { x: -28, y: 70.3 }, dur: 0.35, ease: 'in' },
       { at: 5.35, actor: 'turtle', do: 'spin', times: 2, dur: 0.35, pivot: 'center' },
-      { at: 5.4, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
+      { at: 5.5, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
       { at: 5.45, actor: 'yang', do: 'hop', amount: 4, dur: 0.3 },
       // 呆了一下，回到樹下
-      { at: 6.3, actor: 'yang', do: 'swap', emoji: 'hero:yang/think' },
+      { at: 6.3, actor: 'yang', do: 'swap', emoji: 'hero:yang/ponder' },
+      { at: 6.35, actor: 'yang', do: 'flip' },
       { at: 6.4, actor: 'yang', do: 'moveTo', to: { x: 78, y: G }, dur: 0.7 },
     ],
     fx: [
       { at: 0.55, kind: 'pop', actor: 'yang', emoji: '❗', dur: 0.6 },
-      { at: 1.7, kind: 'pop', actor: 'yang', emoji: '😑', dur: 0.8 },
       { at: 2.0, kind: 'sweat', actor: 'turtle' },
       { at: 2.5, kind: 'zzz', actor: 'yang', dur: 1.2 },
       { at: 2.6, kind: 'line', actor: 'spider', to: { x: 78, y: -14 }, dur: 1.65 },
@@ -240,8 +260,8 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       tree,
-      { id: 'monkey', emoji: '🐒', x: 116, y: 42, size: 18, float: true, hidden: true },
-      { id: 'yang', emoji: 'hero:yang/think', x: 78, y: G, size: 24 },
+      { id: 'monkey', emoji: 'prop:monkey', x: 116, y: 42, size: 18, float: true, hidden: true },
+      { id: 'yang', emoji: 'hero:yang/ponder', x: 78, y: G, size: 24, flip: true },
       ball(STUCK.x, STUCK.y),
     ],
     moves: [
@@ -251,35 +271,40 @@ const scenes: Scenes = {
       { at: 0.75, actor: 'yang', do: 'hop', amount: 4, dur: 0.3 },
       // 搶球，頂在自己頭上玩
       { at: 0.9, actor: 'ball', do: 'moveTo', to: { x: 116, y: 30 }, arc: 6, dur: 0.4, ease: 'out' },
+      { at: 1.35, actor: 'monkey', do: 'swap', emoji: 'prop:monkey-ride' },
       { at: 1.4, actor: 'ball', do: 'bounce', amount: 6, times: 3, dur: 1.0 },
       { at: 1.4, actor: 'monkey', do: 'bounce', amount: 2, times: 3, dur: 1.0 },
-      { at: 1.4, actor: 'yang', do: 'swap', emoji: 'hero:yang/happy' },
+      { at: 1.4, actor: 'yang', do: 'swap', emoji: 'hero:yang/laugh' },
       // 他跳起來要，猴子轉過身去不給
+      { at: 2.45, actor: 'yang', do: 'swap', emoji: 'hero:yang/reach' },
+      { at: 2.7, actor: 'monkey', do: 'swap', emoji: 'prop:monkey' },
       { at: 2.5, actor: 'yang', do: 'hop', amount: 6, dur: 0.4 },
       { at: 2.8, actor: 'monkey', do: 'flip' },
       { at: 2.8, actor: 'ball', do: 'moveTo', to: { x: 120, y: 33 }, dur: 0.2 },
-      { at: 2.9, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
+      { at: 2.9, actor: 'yang', do: 'swap', emoji: 'hero:yang/angry' },
       // 轉回來，把球垂下來逗他：他一撲，球又拉回去
       { at: 3.6, actor: 'monkey', do: 'flip' },
       { at: 3.7, actor: 'ball', do: 'moveTo', to: { x: 96, y: 46 }, dur: 0.5 },
+      { at: 4.05, actor: 'yang', do: 'swap', emoji: 'hero:yang/jump' },
       { at: 4.1, actor: 'yang', do: 'moveTo', to: { x: 90, y: G }, arc: 12, dur: 0.5, ease: 'out', anticipate: 3 },
       { at: 4.3, actor: 'ball', do: 'moveTo', to: { x: 116, y: 30 }, dur: 0.2, ease: 'out' },
-      { at: 4.65, actor: 'yang', do: 'swap', emoji: 'hero:yang/dizzy' },
+      { at: 4.65, actor: 'yang', do: 'swap', emoji: 'hero:yang/fall' },
+      { at: 4.5, actor: 'monkey', do: 'swap', emoji: 'prop:monkey-laugh' },
       { at: 4.7, actor: 'monkey', do: 'bounce', amount: 3, times: 3, dur: 0.9 },
       // 砸他頭，彈回樹上，猴子溜走
       { at: 5.4, actor: 'ball', do: 'moveTo', to: { x: 90, y: 60 }, arc: 4, dur: 0.3, ease: 'in' },
+      { at: 5.7, actor: 'yang', do: 'swap', emoji: 'hero:yang/dizzy' },
       { at: 5.7, actor: 'yang', do: 'squash', amount: 0.35, dur: 0.3 },
       { at: 5.72, actor: 'ball', do: 'moveTo', to: STUCK, arc: 12, dur: 0.5, ease: 'out' },
       { at: 5.72, actor: 'ball', do: 'spin', times: 2, dur: 0.5 },
       { at: 5.9, actor: 'monkey', do: 'moveTo', to: { x: 178, y: 26 }, arc: 8, dur: 0.6, ease: 'in' },
-      { at: 6.55, actor: 'yang', do: 'swap', emoji: 'hero:yang/think' },
+      { at: 6.55, actor: 'yang', do: 'swap', emoji: 'hero:yang/ponder' },
       { at: 6.65, actor: 'yang', do: 'moveTo', to: { x: 78, y: G }, dur: 0.55 },
     ],
     fx: [
       { at: 0.75, kind: 'pop', actor: 'yang', emoji: '❗', dur: 0.5 },
       { at: 1.5, kind: 'pop', actor: 'monkey', emoji: '🎵', dx: 4, dur: 0.9 },
       { at: 3.0, kind: 'pop', actor: 'yang', emoji: '💢', dur: 0.7 },
-      { at: 4.6, kind: 'pop', actor: 'monkey', emoji: '😆', dx: 4, dur: 1.0 },
       { at: 4.7, kind: 'sweat', actor: 'yang' },
       { at: 5.7, kind: 'burst', actor: 'yang', n: 1, dur: 0.4 },
       { at: 5.8, kind: 'dizzy', actor: 'yang', dur: 0.8 },
@@ -299,28 +324,31 @@ const scenes: Scenes = {
   thanks: scene({
     duration: 5.0,
     bg: BG,
-    actors: [tree, elephant(), { id: 'yang', emoji: 'hero:yang/happy', x: 78, y: G, size: 24 }, ball(78, ON_HEAD)],
+    actors: [tree, elephant(), { id: 'yang', emoji: 'hero:yang/happy', x: 78, y: G, size: 24, flip: true }, ball(78, ON_HEAD)],
     moves: [
       { at: 0.2, actor: 'yang', do: 'hop', amount: 4, dur: 0.35 },
       { at: 0.2, actor: 'ball', do: 'hop', amount: 4, dur: 0.35 },
       { at: 0.65, actor: 'yang', do: 'hop', amount: 4, dur: 0.35 },
       { at: 0.65, actor: 'ball', do: 'hop', amount: 4, dur: 0.35 },
+      { at: 1.4, actor: 'yang', do: 'swap', emoji: 'hero:yang/walk' },
       { at: 1.4, actor: 'yang', do: 'moveTo', to: { x: HUG_X, y: G }, dur: 0.7 },
       { at: 1.4, actor: 'ball', do: 'moveTo', to: { x: HUG_X, y: ON_HEAD }, dur: 0.7 },
       // 抱住：兩個一起往對方靠
+      { at: 2.1, actor: 'yang', do: 'swap', emoji: 'hero:yang/hug' },
+      { at: 2.3, actor: 'ele', do: 'swap', emoji: 'prop:elephant-laugh' },
       { at: 2.2, actor: 'yang', do: 'tilt', amount: 10, dur: 1.2 },
       { at: 2.2, actor: 'ele', do: 'tilt', amount: -8, dur: 1.2 },
       { at: 3.5, actor: 'ele', do: 'squash', amount: 0.12, dur: 0.4 },
       { at: 3.5, actor: 'yang', do: 'squash', amount: 0.12, dur: 0.4 },
+      { at: 3.9, actor: 'ele', do: 'swap', emoji: 'prop:elephant' },
+      { at: 4.0, actor: 'yang', do: 'swap', emoji: 'hero:yang/happy' },
       { at: 4.2, actor: 'yang', do: 'hop', amount: 3, dur: 0.35 },
       { at: 4.2, actor: 'ball', do: 'hop', amount: 3, dur: 0.35 },
       { at: 4.3, actor: 'ele', do: 'hop', amount: 2, dur: 0.35 },
     ],
     fx: [
-      { at: 0.3, kind: 'pop', actor: 'yang', emoji: '😆', dx: -14, dur: 1.0 },
       { at: 2.3, kind: 'burst', x: 104, y: 46, emoji: '💗', n: 8, dur: 1.1 },
       { at: 3.4, kind: 'burst', x: 104, y: 42, emoji: '💖', n: 8, dur: 1.1 },
-      { at: 2.5, kind: 'pop', actor: 'ele', emoji: '😊', dx: 2, dur: 1.6 },
     ],
     cues: [
       { at: 0.4, say: '楊捷睿笑了。他抱抱象。' },
@@ -332,9 +360,10 @@ const scenes: Scenes = {
   'again:球': scene({
     duration: 6.0,
     bg: BG,
-    actors: [tree, elephant(), { id: 'yang', emoji: 'hero:yang/happy', x: HUG_X, y: G, size: 24 }, ball(HUG_X, ON_HEAD)],
+    actors: [tree, elephant(), { id: 'yang', emoji: 'hero:yang/happy', x: HUG_X, y: G, size: 24, flip: true }, ball(HUG_X, ON_HEAD)],
     moves: [
       { at: 0.2, actor: 'ele', do: 'squash', amount: -0.2, dur: 0.3 },
+      { at: 0.45, actor: 'ele', do: 'swap', emoji: 'prop:elephant-dance' },
       { at: 0.5, actor: 'ele', do: 'tilt', amount: -18, dur: 0.35 },
       { at: 0.5, actor: 'ele', do: 'hop', amount: 3, dur: 0.35 },
       { at: 0.6, actor: 'ball', do: 'moveTo', to: { x: 58, y: 24 }, dur: 0.7, ease: 'out' },
@@ -345,14 +374,21 @@ const scenes: Scenes = {
       { at: 0.75, actor: 'yang', do: 'moveTo', to: { x: 84, y: G }, dur: 0.4, ease: 'out' },
       // 一起抬頭看：天黑了，球變成月亮
       { at: 1.6, actor: 'ball', do: 'shake', amount: 0.6, dur: 0.6 },
-      { at: 2.4, actor: 'ball', do: 'swap', emoji: '🌙' },
-      { at: 2.4, actor: 'ball', do: 'scaleTo', amount: 2.6, dur: 0.5, ease: 'back' },
+      { at: 2.4, actor: 'ball', do: 'swap', emoji: 'prop:moon-happy' },
+      { at: 2.4, actor: 'ball', do: 'scaleTo', amount: 3.2, dur: 0.5, ease: 'back' },
       { at: 3.1, actor: 'ball', do: 'tilt', amount: 12, dur: 0.8 },
       { at: 3.0, actor: 'yang', do: 'swap', emoji: 'hero:yang/happy' },
+      { at: 1.5, actor: 'ele', do: 'swap', emoji: 'prop:elephant' },
+      { at: 3.0, actor: 'ele', do: 'swap', emoji: 'prop:elephant-laugh' },
       { at: 3.2, actor: 'yang', do: 'hop', amount: 6, dur: 0.4 },
       { at: 3.2, actor: 'ele', do: 'hop', amount: 3, dur: 0.4 },
       { at: 3.8, actor: 'yang', do: 'hop', amount: 6, dur: 0.4 },
       { at: 3.8, actor: 'ele', do: 'hop', amount: 3, dur: 0.4 },
+      { at: 4.2, actor: 'yang', do: 'swap', emoji: 'hero:yang/jump' },
+      { at: 4.9, actor: 'yang', do: 'swap', emoji: 'hero:yang/point' },
+      { at: 5.0, actor: 'yang', do: 'hop', amount: 3, dur: 0.35 },
+      { at: 5.2, actor: 'ball', do: 'tilt', amount: -12, dur: 0.7 },
+      { at: 5.2, actor: 'ele', do: 'hop', amount: 2, dur: 0.5 },
       { at: 4.4, actor: 'yang', do: 'hop', amount: 6, dur: 0.4 },
     ],
     fx: [
@@ -362,7 +398,7 @@ const scenes: Scenes = {
       { at: 2.8, kind: 'burst', x: 80, y: 18, emoji: '⭐', n: 6, dur: 1.4 },
       { at: 3.2, kind: 'burst', actor: 'yang', emoji: '⭐', n: 6, dur: 0.9 },
     ],
-    lights: [{ at: 1.8, dur: 0.8, level: 0.5 }],
+    lights: [{ at: 1.8, dur: 0.8, level: 0.34 }],
     // 月亮在左上角：鏡頭退開一點把天空也框進來
     camera: [
       { at: 0.6, dur: 0.3, do: 'shake', amount: 1 },
@@ -380,9 +416,11 @@ const scenes: Scenes = {
   'again:水': scene({
     duration: 6.0,
     bg: BG,
-    actors: [tree, elephant(), { id: 'yang', emoji: 'hero:yang/happy', x: HUG_X, y: G, size: 24 }, ball(HUG_X, ON_HEAD)],
+    actors: [tree, elephant(), { id: 'yang', emoji: 'hero:yang/happy', x: HUG_X, y: G, size: 24, flip: true }, ball(HUG_X, ON_HEAD)],
     moves: [
       { at: 0.2, actor: 'ele', do: 'squash', amount: -0.25, dur: 0.5 },
+      { at: 0.2, actor: 'ele', do: 'swap', emoji: 'prop:elephant-suck' },
+      { at: 0.75, actor: 'ele', do: 'swap', emoji: 'prop:elephant-spray' },
       { at: 0.75, actor: 'ele', do: 'tilt', amount: -10, dur: 1.4 },
       { at: 0.8, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
       { at: 0.85, actor: 'yang', do: 'moveTo', to: { x: 74, y: G }, dur: 0.8, ease: 'out' },
@@ -390,27 +428,29 @@ const scenes: Scenes = {
       { at: 0.85, actor: 'ball', do: 'rotateTo', amount: -540, dur: 0.9 },
       { at: 1.0, actor: 'yang', do: 'shake', amount: 1.2, dur: 1.0 },
       // 好冷：抖、抖得更厲害、打噴嚏
+      { at: 2.25, actor: 'yang', do: 'swap', emoji: 'hero:yang/cold' },
+      { at: 2.3, actor: 'ele', do: 'swap', emoji: 'prop:elephant' },
       { at: 2.3, actor: 'yang', do: 'shake', amount: 2.2, dur: 1.2 },
       { at: 3.6, actor: 'yang', do: 'squash', amount: -0.3, dur: 0.35 },
+      { at: 3.8, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
       { at: 3.95, actor: 'yang', do: 'squash', amount: 0.45, dur: 0.3 },
-      { at: 3.95, actor: 'yang', do: 'swap', emoji: 'hero:yang/dizzy' },
+      { at: 3.95, actor: 'yang', do: 'swap', emoji: 'hero:yang/sneeze' },
+      { at: 3.95, actor: 'ele', do: 'swap', emoji: 'prop:elephant-laugh' },
       { at: 4.0, actor: 'ele', do: 'hop', amount: 3, dur: 0.35 },
       { at: 4.4, actor: 'ele', do: 'hop', amount: 3, dur: 0.35 },
-      { at: 4.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/surprised' },
+      { at: 4.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/cold' },
       { at: 4.65, actor: 'yang', do: 'shake', amount: 1.2, dur: 0.5 },
       // 回馬槍：再噴一下
+      { at: 4.95, actor: 'ele', do: 'swap', emoji: 'prop:elephant-spray' },
       { at: 5.0, actor: 'ele', do: 'tilt', amount: -8, dur: 0.6 },
       { at: 5.1, actor: 'yang', do: 'hop', amount: 6, dur: 0.4 },
     ],
     fx: [
-      { at: 0.25, kind: 'pop', actor: 'ele', emoji: '💧', dx: -8, dur: 0.6 },
       { at: 0.8, kind: 'line', actor: 'ele', dx: -17, dy: 4, target: 'yang', color: '#5DB8F5', width: 3, dur: 1.4 },
       { at: 0.9, kind: 'burst', actor: 'yang', emoji: '💦', n: 8, dy: 10, dur: 0.8 },
       { at: 1.6, kind: 'burst', actor: 'yang', emoji: '💦', n: 8, dy: 10, dur: 0.8 },
       { at: 2.2, kind: 'rain', actor: 'yang', emoji: '💧', n: 6, dur: 1.6 },
-      { at: 2.4, kind: 'pop', actor: 'yang', emoji: '🥶', dur: 1.4 },
       { at: 3.95, kind: 'burst', actor: 'yang', emoji: '💦', n: 8, dy: 8, dur: 0.7 },
-      { at: 4.0, kind: 'pop', actor: 'ele', emoji: '😆', dx: -8, dur: 1.4 },
       { at: 5.0, kind: 'line', actor: 'ele', dx: -17, dy: 4, target: 'yang', color: '#5DB8F5', width: 3, dur: 0.5 },
       { at: 5.1, kind: 'burst', actor: 'yang', emoji: '💦', n: 8, dy: 10, dur: 0.7 },
     ],

@@ -137,7 +137,6 @@ const scenes: Scenes = {
         { at: 2.95, kind: 'sweat', actor: 'mouse', dur: 0.7 },
         { at: 3.75, kind: 'puff', x: 86, y: 75, dur: 0.5 },
         { at: 3.75, kind: 'puff', x: 106, y: 75, dur: 0.5 },
-        { at: 4.4, kind: 'pop', actor: 'mouse', emoji: '😱', dur: 0.7 },
         { at: 4.7, kind: 'burst', actor: 'bf', emoji: '💗', n: 4, dur: 0.7 },
       ],
       camera: [
@@ -423,7 +422,6 @@ const scenes: Scenes = {
         { at: 0.2, kind: 'pop', actor: 'turtle', emoji: '💢', dur: 0.6 },
         { at: 0.6, kind: 'pop', actor: 'bf', emoji: '❓', dur: 0.6 },
         { at: 1.95, kind: 'pop', actor: 'turtle', emoji: '💢', dx: -6, dur: 0.6 },
-        { at: 2.3, kind: 'pop', actor: 'bf', emoji: '😆', dx: -8, dur: 0.6 },
         ...[2.35, 2.45, 2.55, 2.65].map((at, i): Fx => ({ at, kind: 'puff', x: STEP - 8 - i * 16, y: 74, dur: 0.5 })),
         ...[3.05, 3.2, 3.35, 3.5].map((at, i): Fx => ({ at, kind: 'puff', x: 150 - i * 12, y: 74, dur: 0.5 })),
         { at: 2.95, kind: 'pop', x: 70, y: 40, emoji: '❗', dur: 0.4 },
@@ -567,7 +565,6 @@ const scenes: Scenes = {
         { at: 0.85, kind: 'burst', x: SX - 6, y: 70, emoji: '💦', n: 7, dur: 0.6 },
         ...[1.05, 1.2, 1.35].map((at, i): Fx => ({ at, kind: 'burst', ...mudTo(i), emoji: '🫧', n: 4, scale: 0.6, dur: 0.6 })),
         ...kisses.map(([, at, , to]): Fx => ({ at: at + 0.38, kind: 'burst', x: to.x - 2, y: to.y - 3, emoji: '💗', n: 3, scale: 0.6, dur: 0.5 })),
-        { at: 1.75, kind: 'pop', actor: 'bf', emoji: '😆', dx: -10, dur: 0.8 },
         { at: 2.8, kind: 'burst', actor: 'bf', emoji: '🎵', n: 4, dy: 4, dur: 0.8 },
         { at: 3.5, kind: 'burst', actor: 'bf', emoji: '😆', n: 3, dy: 4, dur: 0.8 },
         { at: 4.85, kind: 'burst', ...on(SX, G, 0.2, 0.55), emoji: '✨', n: 8, dur: 0.8 },

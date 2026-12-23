@@ -334,6 +334,7 @@ const scenes: Scenes = {
     moves: [
       { at: 0.2, actor: 'rex', do: 'swap', emoji: 'hero:rex/happy' },
       { at: 0.25, actor: 'rex', do: 'hop', amount: 5, dur: 0.35 },
+      { at: 0.3, actor: 'rex', do: 'swap', emoji: 'hero:rex/smug' },
       // 朋友們來了
       { at: 0.4, actor: 'flower', do: 'pop', dur: 0.35 },
       { at: 0.4, actor: 'sq', do: 'enter', from: { x: 176, y: 71.5 }, dur: 0.8, ease: 'out' },
@@ -361,7 +362,6 @@ const scenes: Scenes = {
       ...[3.9, 4.6, 5.3, 6.0, 6.6].map((at) => ({ at, actor: 'rex', do: 'squash' as const, amount: 0.15, dur: 0.3 })),
     ],
     fx: [
-      { at: 0.3, kind: 'pop', actor: 'rex', emoji: '😌', dx: -14, dur: 0.9 },
       { at: 0.3, kind: 'stink', actor: 'rex', dx: 8, dy: 2, dur: 3.2 },
       { at: 1.3, kind: 'pop', actor: 'rex', emoji: '💗', dur: 0.7 },
       { at: 2.0, kind: 'pop', actor: 'sq', emoji: '🤢', dur: 0.7 },
@@ -446,7 +446,6 @@ const scenes: Scenes = {
       { at: 0.6, kind: 'pop', actor: 'rex', emoji: '💢', dx: -14, dur: 1.4 },
       { at: 1.6, kind: 'pop', actor: 'car', emoji: '😑', dx: 6, dy: 4, dur: 1.6 },
       { at: 2.5, kind: 'sweat', actor: 'rex' },
-      { at: 2.6, kind: 'pop', actor: 'rex', emoji: '😮‍💨', dx: -14, dur: 1.4 },
     ],
     cues: [
       { at: 0.6, say: '用手推，車不走。' },
@@ -482,7 +481,6 @@ const scenes: Scenes = {
     ],
     fx: [
       ...[0.85, 1.1].map((at) => ({ at, kind: 'puff' as const, actor: 'rex', dur: 0.4 })),
-      { at: 0.9, kind: 'pop', actor: 'rex', emoji: '😤', dx: -14, dur: 0.6 },
       { at: 1.75, kind: 'burst', x: 92, y: 56, n: 1, dur: 0.45 },
       { at: 2.0, kind: 'dizzy', actor: 'rex', emoji: '⭐', dur: 2.5 },
       { at: 2.3, kind: 'pop', actor: 'car', emoji: '😆', dx: 6, dy: 4, dur: 1.4 },
@@ -593,7 +591,6 @@ const scenes: Scenes = {
       { at: 1.4, kind: 'pop', actor: 'car', emoji: '📯', dx: 6, dy: 4, dur: 0.6 },
       { at: 1.9, kind: 'burst', x: 100, y: 36, emoji: '🎉', n: 8, dur: 1.0 },
       { at: 2.2, kind: 'burst', actor: 'rex', emoji: '💖', n: 8, dur: 1.0 },
-      { at: 2.5, kind: 'pop', actor: 'rex', emoji: '😎', dx: -14, dur: 0.8 },
       { at: 4.6, kind: 'pop', actor: 'frog', emoji: '❗', dur: 0.5 },
       { at: 4.6, kind: 'pop', actor: 'sq', emoji: '❗', dur: 0.5 },
       { at: 5.3, kind: 'pop', actor: 'frog', emoji: '🤣', dur: 1.4 },

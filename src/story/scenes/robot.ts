@@ -274,6 +274,8 @@ const scenes: Scenes = {
       // 在原地停不下來：狂踩
       ...stomp(3.3, 5.9),
       { at: 3.3, actor: 'robot', do: 'shake', amount: 1.2, dur: 2.6 },
+      { at: 4.9, actor: 'robot', do: 'swap', emoji: 'hero:robot/dizzy' },
+      { at: 5.8, actor: 'robot', do: 'swap', emoji: 'hero:robot/surprised' },
     ],
     fx: [
       { at: 0.1, kind: 'puff', actor: 'can', dur: 0.5 },
@@ -284,7 +286,6 @@ const scenes: Scenes = {
       { at: 5.1, kind: 'puff', actor: 'robot', dur: 0.5 },
       { at: 3.4, kind: 'zzz', actor: 'robot', emoji: '💨', dur: 2.4 },
       { at: 4.0, kind: 'sweat', actor: 'robot', dur: 1.2 },
-      { at: 4.9, kind: 'pop', actor: 'robot', emoji: '😵', dx: 12, dur: 1.0 },
     ],
     camera: [{ at: 2.68, dur: 0.35, do: 'shake', amount: 1.8 }],
     cues: [

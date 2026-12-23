@@ -273,7 +273,6 @@ const scenes: Scenes = {
         ...beamAll(5.8),
         { at: 0.9, kind: 'pop', actor: 'pig', emoji: '💖', dur: 0.6 },
         { at: 1.6, kind: 'burst', actor: 'pig', emoji: '🎶', n: 5, dur: 0.8 },
-        { at: 2.5, kind: 'pop', actor: 'pig', emoji: '😆', dx: 16, dur: 1.0 },
         ...g.fx,
         { at: 4.2, kind: 'burst', ...ABOVE, emoji: '💖', n: 6, dur: 0.8 },
       ],

@@ -599,7 +599,6 @@ const scenes: Scenes = {
       { at: 2.45, kind: 'puff', actor: 'bun', scale: 1.6, dur: 0.5 },
       { at: 2.8, kind: 'sweat', actor: 'pig' },
       { at: 3.0, kind: 'burst', actor: 'pig', emoji: '💦', n: 5, dy: -4, dur: 0.7 },
-      { at: 3.6, kind: 'pop', actor: 'bun', emoji: '😝', dur: 1.0 },
       { at: 3.8, kind: 'sweat', actor: 'pig' },
     ],
     // 衝出畫面、從另一邊衝回來：自己定成全景，不讓自動取景追出去；停下來以後交回去
@@ -695,7 +694,6 @@ const scenes: Scenes = {
           { at: 2.65, kind: 'puff', x: 80, y: 74, scale: 1.4, dur: 0.5 },
           { at: 3.35, kind: 'burst', actor: 'pig', n: 1, dy: 14, scale: 1.2, dur: 0.4 },
           { at: 3.35, kind: 'puff', actor: 'pig', scale: 1.6, dur: 0.6 },
-          { at: 3.5, kind: 'pop', actor: 'bun', emoji: '😆', dur: 1.2 },
           { at: 4.15, kind: 'dizzy', actor: 'pig', dur: 0.9 },
         ],
         camera: [
@@ -804,7 +802,6 @@ const scenes: Scenes = {
           { at: 5.3, actor: 'pig', do: 'squash', amount: 0.1, dur: 0.3 },
         ],
         fx: [
-          { at: 0.8, kind: 'pop', actor: 'bun', emoji: '😋', dur: 0.4 },
           { at: 1.2, kind: 'burst', actor: 'bun', emoji: '✨', n: 6, dy: -6, dur: 0.5 },
           { at: 1.8, kind: 'burst', actor: 'bun', emoji: '⚡', n: 6, dy: -6, scale: 1.2, dur: 0.35 },
           { at: 2.1, kind: 'puff', x: 44, y: 74, dur: 0.4 },
@@ -816,7 +813,6 @@ const scenes: Scenes = {
           { at: 4.25, kind: 'burst', actor: 'pig', n: 1, dy: -2, scale: 0.7, dur: 0.3 },
           { at: 4.25, kind: 'puff', x: 44, y: 74, scale: 2.2, dur: 0.5 },
           { at: 4.3, kind: 'dizzy', actor: 'pig', dur: 0.8 },
-          { at: 4.8, kind: 'pop', actor: 'bun', emoji: '😆', dur: 0.8 },
         ],
         // 衝刺：要看到整面牆跟天花板，定成全景到結尾（W3）
         camera: [

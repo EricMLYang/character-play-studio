@@ -423,7 +423,6 @@ const scenes: Scenes = {
     fx: [
       { at: 0.85, kind: 'burst', actor: 'feather', emoji: '✨', n: 8, dur: 0.7 },
       { at: 1.05, kind: 'pop', actor: 'horse', emoji: '❓', dur: 0.7 },
-      { at: 2.3, kind: 'pop', actor: 'horse', emoji: '😆', dur: 0.9 },
       { at: 2.95, kind: 'burst', actor: 'horse', emoji: '😂', n: 5, dur: 0.7 },
       { at: 3.5, kind: 'pop', actor: 'horse', emoji: '💡', dur: 1.0 },
       { at: 3.85, kind: 'pop', actor: 'beast', emoji: '❓', dx: -8, dur: 0.8 },
@@ -499,7 +498,6 @@ const scenes: Scenes = {
       { at: 2.9, kind: 'puff', actor: 'beast', n: 6, dur: 0.5 },
       { at: 3.65, kind: 'puff', actor: 'beast', n: 6, dur: 0.5 },
       { at: 3.8, kind: 'pop', actor: 'beast', emoji: '😂', dx: -8, dur: 1.4 },
-      { at: 3.95, kind: 'pop', actor: 'boy', emoji: '😆', dur: 1.0 },
       { at: 4.25, kind: 'pop', actor: 'dino', emoji: '😆', dur: 0.8 },
       { at: 4.3, kind: 'burst', actor: 'beast', emoji: '😂', n: 5, dur: 0.8 },
     ],
@@ -657,7 +655,6 @@ const scenes: Scenes = {
       { at: 0.35, kind: 'pop', actor: 'beast', emoji: '❗', dx: -8, dur: 0.6 },
       { at: 0.4, kind: 'sweat', actor: 'dino', dur: 0.6 },
       { at: 0.85, kind: 'burst', actor: 'beast', emoji: '💧', n: 5, dur: 0.6 },
-      { at: 1.8, kind: 'pop', actor: 'boy', emoji: '😆', dur: 1.0 },
       { at: 2.0, kind: 'pop', actor: 'horse', emoji: '😂', dur: 1.0 },
       { at: 4.2, kind: 'burst', actor: 'door', emoji: '🎉', n: 8, dur: 1.0 },
       { at: 4.25, kind: 'burst', actor: 'door', emoji: '✨', n: 6, dy: 10, dur: 0.9 },

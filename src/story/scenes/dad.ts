@@ -269,7 +269,6 @@ const scenes: Scenes = {
     ],
     fx: [
       ...zzz(0.2, 4.4),
-      { at: 0.7, kind: 'pop', actor: 'yang', emoji: '😆', dur: 0.6 },
       { at: 1.55, kind: 'burst', x: HEAD.x - 2, y: HEAD.y - 2, n: 1, scale: 0.8, dur: 0.3 },
       { at: 2.4, kind: 'sweat', actor: 'yang' },
       ...want.fx,
@@ -434,7 +433,6 @@ const scenes: Scenes = {
       { at: 0.15, kind: 'burst', actor: 'ice', emoji: '❄️', n: 6, dy: -2, dur: 0.6 },
       { at: 1.7, kind: 'burst', x: COLLAR.x, y: COLLAR.y - 2, emoji: '❄️', n: 5, dur: 0.5 },
       { at: 2.3, kind: 'pop', actor: 'dad', emoji: '❗', dx: -8, dy: 8, dur: 0.4 },
-      { at: 2.6, kind: 'pop', actor: 'dad', emoji: '🥶', dx: -2, dur: 0.6 },
       { at: 2.6, kind: 'burst', actor: 'dad', emoji: '❄️', n: 8, dy: 6, dur: 0.6 },
       { at: 3.25, kind: 'puff', x: DAD_X, y: 70, dur: 0.5 },
       { at: 3.25, kind: 'burst', x: DAD_X, y: 66, emoji: '💨', n: 6, scale: 1.4, dur: 0.6 },
@@ -490,11 +488,13 @@ const scenes: Scenes = {
       { at: 2.1, actor: 'dad', do: 'hop', amount: 1, dur: 0.5 },
       { at: 2.45, actor: 'yang', do: 'moveTo', to: { x: 40, y: YG }, dur: 0.35 },
       { at: 2.45, actor: 'meat', do: 'moveTo', to: { x: 52, y: 64 }, dur: 0.35 },
+      { at: 2.5, actor: 'yang', do: 'swap', emoji: 'hero:yang/laugh' },
       // 第二次：快一點
       { at: 2.85, actor: 'dad', do: 'moveTo', to: { x: 64, y: SNIFF_Y }, dur: 0.35 },
       { at: 2.85, actor: 'dad', do: 'hop', amount: 1, dur: 0.35 },
       { at: 3.05, actor: 'yang', do: 'moveTo', to: { x: 30, y: YG }, dur: 0.22 },
       { at: 3.05, actor: 'meat', do: 'moveTo', to: { x: 42, y: 64 }, dur: 0.22 },
+      { at: 3.1, actor: 'yang', do: 'swap', emoji: 'hero:yang/reach' },
       // 第三次：衝過去，啊嗚！咬住
       { at: 3.35, actor: 'dad', do: 'moveTo', to: { x: 54, y: SNIFF_Y }, dur: 0.2, ease: 'in' },
       { at: 3.55, actor: 'meat', do: 'moveTo', to: BITE, dur: 0.06 },
@@ -538,7 +538,6 @@ const scenes: Scenes = {
       // 香味的波浪線一直牽著鼻子
       ...[1.65, 2.2, 2.75, 3.2].map((t): Fx => ({ at: t, kind: 'blow', actor: 'meat', dy: 4, target: 'dad', emoji: '〰️', n: 3, dur: 0.6 })),
       { at: 2.1, kind: 'zzz', actor: 'dad', emoji: '💤', dx: 4, scale: 0.9, dur: 1.4 },
-      { at: 2.5, kind: 'pop', actor: 'yang', emoji: '😆', dx: -12, dur: 0.6 },
       { at: 3.55, kind: 'burst', x: BITE.x, y: BITE.y - 2, n: 1, scale: 0.8, dur: 0.3 },
       ...[3.9, 4.25, 4.6].map((t, i): Fx => ({ at: t, kind: 'burst', x: BITE.x, y: BITE.y, emoji: '🟤', n: 4 + i, scale: 0.7, dur: 0.4 })),
       { at: 4.95, kind: 'burst', actor: 'dad', emoji: '⭐', n: 7, dy: -6, dur: 0.8 },
@@ -813,7 +812,6 @@ const scenes: Scenes = {
       { at: 0.85, kind: 'puff', actor: 'yang', dur: 0.4 },
       { at: 1.1, kind: 'puff', actor: 'dad', dur: 0.4 },
       { at: 1.8, kind: 'burst', actor: 'dad', emoji: '💗', n: 7, dy: -6, dur: 0.9 },
-      { at: 2.3, kind: 'pop', actor: 'yang', emoji: '😳', dx: -14, dy: 8, dur: 0.7 },
       { at: 2.4, kind: 'burst', actor: 'dad', emoji: '💕', n: 9, dy: -10, scale: 1.3, dur: 0.9 },
       { at: 3.1, kind: 'dizzy', actor: 'yang', dy: 6, dur: 1.0 },
     ],

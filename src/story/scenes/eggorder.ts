@@ -304,7 +304,6 @@ const scenes: Scenes = {
       { at: 1.55, kind: 'pop', actor: 'horse', emoji: '❓', dur: 0.6, scale: 1.3 },
       { at: 2.5, kind: 'burst', actor: 'horse', emoji: '⭐', n: 6, dur: 0.6 },
       { at: 3.0, kind: 'burst', actor: 'cake', emoji: '✨', n: 6, dur: 0.7 },
-      { at: 3.15, kind: 'pop', actor: 'train', emoji: '😂', dur: 1.2, scale: 1.3 },
       { at: 3.35, kind: 'pop', actor: 'egg', emoji: '💢', dur: 1.0, scale: 1.3 },
       { at: 4.4, kind: 'sweat', actor: 'horse', dur: 0.7 },
     ],
@@ -360,7 +359,6 @@ const scenes: Scenes = {
       { at: 0.15, kind: 'pop', actor: 'horse', emoji: '🤏', dur: 1.1, scale: 1.8 },
       { at: 1.2, kind: 'pop', actor: 'egg', emoji: '😳', dx: 9, dy: 8, dur: 0.8, scale: 1.2 },
       { at: 2.3, kind: 'burst', actor: 'cake', emoji: '✨', n: 5, dur: 0.6 },
-      { at: 2.7, kind: 'pop', actor: 'horse', emoji: '😆', dur: 0.9, scale: 1.3 },
       { at: 3.1, kind: 'burst', actor: 'train', emoji: '⭐', n: 6, dur: 0.7 },
     ],
     camera: frame(5.0, 0.2),
@@ -457,7 +455,9 @@ const scenes: Scenes = {
       ts(1.6, 'laugh'),
       { at: 1.9, actor: 'train', do: 'hop', amount: 3, dur: 0.3 },
       ts(3.3, 'idle'),
+      { at: 3.6, actor: 'horse', do: 'swap', emoji: 'hero:flyking/drool' },
       { at: 3.9, actor: 'egg', do: 'hop', amount: 3, dur: 0.3 },
+      { at: 4.6, actor: 'horse', do: 'swap', emoji: 'hero:flyking/reach' },
     ],
     fx: [
       { at: 0.1, kind: 'burst', x: REACH.x + 4, y: REACH.y - 6, emoji: '✋', n: 1, dur: 0.7, scale: 1.6 },
@@ -465,7 +465,6 @@ const scenes: Scenes = {
       { at: 0.9, kind: 'sweat', actor: 'horse', dur: 0.6 },
       { at: 1.3, kind: 'pop', actor: 'horse', emoji: '🔥', dur: 0.9, scale: 1.3 },
       { at: 2.75, kind: 'blow', actor: 'horse', dx: 4, dy: 7, to: { x: CAKE_HAND.x + 2, y: CAKE_HAND.y - 1 }, dur: 0.6 },
-      { at: 3.6, kind: 'pop', actor: 'horse', emoji: '😋', dur: 1.0, scale: 1.3 },
       { at: 3.7, kind: 'burst', actor: 'cake', emoji: '✨', n: 5, dur: 0.6 },
     ],
     camera: [
@@ -509,6 +508,7 @@ const scenes: Scenes = {
       // 看不見，伸手亂摸
       hs(2.0, 'reach'),
       to(2.0, 'horse', { x: HX - 5, y: HG }, 0.45),
+      { at: 1.3, actor: 'horse', do: 'swap', emoji: 'hero:flyking/drool' },
       { at: 2.0, actor: 'horse', do: 'flip' },
       to(1.97, 'cake', FACE_REACH_LEFT(HX), 0.04),
       to(2.05, 'cake', FACE_REACH_LEFT(HX - 5), 0.4),
@@ -546,8 +546,6 @@ const scenes: Scenes = {
     fx: [
       { at: 0.1, kind: 'burst', x: MOUTH.x + 5, y: MOUTH.y - 4, emoji: '👄', n: 1, dur: 0.7, scale: 1.1 },
       { at: 0.9, kind: 'burst', x: FACE.x, y: FACE.y, emoji: '💥', n: 1, dur: 0.3, scale: 0.8 },
-      { at: 1.3, kind: 'pop', actor: 'horse', emoji: '😋', dur: 0.6, scale: 1.3 },
-      { at: 1.4, kind: 'pop', actor: 'train', emoji: '😂', dur: 1.1, scale: 1.3 },
       { at: 2.1, kind: 'sweat', actor: 'horse', dur: 0.6 },
       { at: 2.1, kind: 'pop', actor: 'egg', emoji: '🤭', dur: 1.0, scale: 1.3 },
       { at: 3.95, kind: 'puff', actor: 'horse', n: 6, dur: 0.5 },
@@ -694,7 +692,6 @@ const scenes: Scenes = {
       { at: 2.1, kind: 'burst', actor: 'bird', emoji: '🟤', n: 5, dy: 6, dur: 0.4, scale: 0.6 },
       { at: 2.4, kind: 'pop', actor: 'bird', emoji: '😋', dur: 0.8, scale: 1.2 },
       { at: 3.8, kind: 'burst', actor: 'horse', emoji: '✨', n: 8, dur: 0.8 },
-      { at: 4.3, kind: 'pop', actor: 'train', emoji: '😂', dur: 1.0, scale: 1.3 },
       { at: 4.6, kind: 'burst', x: 80, y: 30, emoji: '🎉', n: 8, dur: 1.0 },
       { at: 6.0, kind: 'burst', actor: 'horse', emoji: '✨', n: 6, dur: 0.6 },
     ],

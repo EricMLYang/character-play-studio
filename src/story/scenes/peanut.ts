@@ -383,7 +383,6 @@ const scenes: Scenes = {
         ...s.fx,
         { at: 0.9, kind: 'burst', x: RX, y: 58, emoji: '🌼', n: 6, dur: 0.6 },
         ...[1.5, 2.0, 2.5, 3.0].map((at): Fx => ({ at, kind: 'burst', x: RX + 12, y: 46, emoji: '💗', n: 3, scale: 0.7, dur: 0.5 })),
-        { at: 1.6, kind: 'pop', actor: 'rac', emoji: '😑', dx: -12, dy: 6, dur: 1.6 },
         { at: 3.65, kind: 'puff', x: RX - 8, y: 73, dur: 0.5 },
         { at: 4.4, kind: 'bubble', ...FLAT_HEAD, emoji: '🥜', scale: 0.8, dur: 1.0 },
       ],
@@ -504,8 +503,6 @@ const scenes: Scenes = {
       { at: 2.9, kind: 'puff', x: RX, y: 73, dur: 0.5 },
       { at: 3.3, kind: 'puff', x: RX, y: 73, dur: 0.5 },
       { at: 2.2, kind: 'dizzy', actor: 'pig', dur: 1.6 },
-      { at: 2.3, kind: 'pop', actor: 'mouse', emoji: '😵', dur: 1.2 },
-      { at: 4.1, kind: 'pop', actor: 'rac', emoji: '😤', dx: -10, dy: 6, dur: 1.2 },
     ],
     camera: [
       ...wideFrame(5.6),
@@ -610,6 +607,7 @@ const scenes: Scenes = {
       { at: 0.2, actor: 'rac', do: 'flip' },
       { at: 0.55, actor: 'rac', do: 'flip' },
       { at: 0.9, actor: 'rac', do: 'squash', amount: 0.15, dur: 0.4 },
+      { at: 0.9, actor: 'rac', do: 'swap', emoji: 'hero:raccoon/tired' },
       // 爬出半身，拿起一顆花生
       { at: 1.3, actor: 'rac', do: 'moveTo', to: { x: RX, y: RY - 7 }, dur: 0.25, ease: 'out' },
       rs(1.3, 'eat'),
@@ -638,9 +636,7 @@ const scenes: Scenes = {
       { at: 5.2, actor: 'mouse', do: 'hop', amount: 3, dur: 0.3 },
     ],
     fx: [
-      { at: 0.9, kind: 'pop', actor: 'rac', emoji: '😮‍💨', dx: -10, dur: 0.7 },
       ...[1.9, 2.7].map((at): Fx => ({ at, kind: 'burst', x: RX - 10, y: 54, emoji: '🥜', n: 3, scale: 0.6, dur: 0.4 })),
-      { at: 2.5, kind: 'pop', actor: 'rac', emoji: '😋', dx: -10, dur: 1.0 },
       { at: 3.7, kind: 'burst', actor: 'rac', emoji: '💗', n: 6, dur: 0.8 },
       { at: 4.6, kind: 'burst', actor: 'pig', emoji: '🥜', n: 4, scale: 0.7, dur: 0.6 },
     ],

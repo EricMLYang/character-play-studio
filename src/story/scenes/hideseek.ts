@@ -222,7 +222,6 @@ const scenes: Scenes = {
         ...fidget(5.35, 6.4),
       ],
       fx: [
-        { at: 0.2, kind: 'pop', actor: 'bf', emoji: '😆', dx: -14, dur: 0.7 },
         { at: 1.05, kind: 'pop', actor: 'bf', emoji: '❗', dx: -14, dur: 0.5 },
         { at: 2.85, kind: 'pop', actor: 'bf', emoji: '😊', dx: -14, dur: 0.7 },
         { at: 3.0, kind: 'blow', actor: 'bf', dx: -2, dy: 2, to: { x: FLX, y: 70 }, n: 3, scale: 0.6, dur: 0.5 },
@@ -330,7 +329,6 @@ const scenes: Scenes = {
         { at: 4.1, kind: 'burst', x: OX, y: 40, emoji: '✨', n: 5, scale: 0.6, dur: 0.5 },
         { at: 4.75, kind: 'burst', ...SOLES, emoji: '💦', n: 3, scale: 0.5, dur: 0.4 },
         { at: 4.6, kind: 'pop', actor: 'yang', emoji: '❗', dur: 0.5 },
-        { at: 4.8, kind: 'pop', actor: 'bun', emoji: '😆', dur: 1.0 },
         { at: 5.6, kind: 'sweat', actor: 'bf', dx: -2, dur: 0.7 },
         { at: 5.9, kind: 'burst', x: OX, y: 50, emoji: '✨', n: 6, scale: 0.7, dur: 0.5 },
       ],
@@ -431,7 +429,6 @@ const scenes: Scenes = {
         { at: 4.0, kind: 'burst', actor: 'bf', emoji: '💨', n: 6, dy: 4, dur: 0.6 },
         { at: 4.05, kind: 'rain', x: BMX, y: 24, emoji: '🍃', n: 7, dur: 1.0 },
         { at: 4.6, kind: 'sweat', actor: 'bf', dx: -2, dur: 0.7 },
-        { at: 4.3, kind: 'pop', actor: 'yang', emoji: '😆', dur: 0.9 },
         { at: 5.0, kind: 'puff', x: BMX, y: 76, dur: 0.4 },
       ],
       camera: [START, frame(1.2, 0.6, BAMF), { at: 4.0, dur: 0.3, do: 'shake', amount: 1 }, { at: 4.0, dur: 0.35, do: 'punch', amount: 0.05, to: on(BMX, G, 0.5, 0.5) },
@@ -851,7 +848,6 @@ const scenes: Scenes = {
         ...ALL.map((w, i): Fx => ({ at: r2(1.45 + 0.1 * i), kind: 'sweat', actor: w, dur: 0.8 })),
         { at: 2.2, kind: 'pop', actor: 'bf', emoji: '❗', dx: 12, dur: 0.35 },
         ...fans.map((at): Fx => ({ at: r2(at + 0.1), kind: 'blow', ...{ actor: 'bf' }, dx: r1(SOLE_AT.x - BX2), dy: -2, to: { x: 58, y: 56 }, n: 4, scale: 1.4, dur: 0.5 })),
-        { at: 3.3, kind: 'pop', actor: 'bun', emoji: '😌', dur: 0.8 },
         { at: 3.95, kind: 'burst', ...BRAIN, emoji: '✨', n: 6, scale: 0.6, dur: 0.5 },
         { at: 4.5, kind: 'pop', actor: 'yang', emoji: '❓', dur: 0.7 },
         { at: 4.1, kind: 'sweat', actor: 'bf', dx: 4, dur: 0.7 },
@@ -901,10 +897,7 @@ const scenes: Scenes = {
         ...[2.8, 3.25, 3.7, 4.1].map((at, i): Move => ({ at, actor: ALL[i % 3], do: 'shake', amount: 0.35, dur: 0.3 })),
       ],
       fx: [
-        { at: 0.6, kind: 'pop', actor: 'yang', emoji: '🤭', dur: 0.8 },
-        { at: 0.7, kind: 'pop', actor: 'bun', emoji: '🤭', dur: 0.8 },
         ...counts.map((at, i): Fx => ({ at, kind: 'pop', actor: 'bf', emoji: ['1️⃣', '2️⃣', '3️⃣'][i], dx: -12, dur: 0.5 })),
-        { at: 3.4, kind: 'pop', actor: 'bun', emoji: '🤫', dur: 0.8 },
       ],
       camera: [frame(-0.3, 0, FOUND), frame(1.0, 1.0, FEET)],
       cues: [

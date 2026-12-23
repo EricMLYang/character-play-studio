@@ -8,10 +8,10 @@ import type { Scenes } from './index'
 // 他正要咬蛋糕，貓夢到蛋糕醒來，走到桌邊盯著。給甜的：丟一塊蛋糕給貓，貓吃了冒愛心；給酸的：檸檬一咬整隻炸毛彈上天；
 // 給苦的：一杯苦茶喝下去臉慢慢變綠、轉圈四腳朝天再爬起來。最後他把蛋糕舉下桌，切兩半，跟貓一人一半吃光、摸著肚子。
 // 主角 mouse（size 24 站在地上 y = 66.9），圖朝左：在左邊看右邊要 flip。
-// 共用的站位：桌子 x 124（size 46，桌面在 y 40～55），蛋糕在桌面上 x 128；大貓（🐈 size 38）睡在 x 70，
+// 共用的站位：桌子 x 124（size 46，桌面在 y 40～55），蛋糕在桌面上 x 128；大貓（size 38）睡在 x 70，
 // 睡著時壓扁、頭往下低（napNow，每一段開頭用 dur 0 補回來）。等他選「怎麼過去」：他站在 x 28 想辦法；
 // 等他選「給貓吃什麼」：他在桌上 x 110（蛋糕左邊、面向貓），貓站起來在桌邊 x 88、面向右。
-// 貓的表情（🙀😾😻🤢）不跟著貓的頭頂（那是尾巴尖），寫死在貓背上方的空位（catFace）。
+// 貓的表情用三張圖演：cat-sit（閉眼坐著：睡覺、舔嘴巴）、cat（醒著走）、cat-push（張大嘴：吼、酸、苦），不飄 emoji 臉。
 const G = 66.9
 const BG = { top: '#CFE8F2', bottom: '#ECF7FB', floor: '#9DB6CB', scenery: 'room' as const }
 
@@ -28,37 +28,35 @@ const CAT_TABLE = 88
 /** 睡著：壓成寬扁（NAP 倍）、頭往下低 NAP_TILT 度 */
 const NAP = 1.35
 const NAP_TILT = 6
-const sleepingCat = { id: 'cat', emoji: '🐈', x: CAT_X, y: CAT_Y, size: CAT_S }
+const sleepingCat = { id: 'cat', emoji: 'prop:cat-sit', x: CAT_X, y: CAT_Y, size: CAT_S }
 const napNow: Move[] = [
   { at: 0, actor: 'cat', do: 'stretchTo', amount: NAP, dur: 0 },
   { at: 0, actor: 'cat', do: 'rotateTo', amount: -NAP_TILT, dur: 0 },
 ]
-const wakeUp = (at: number, dur = 0.25): Move[] => [
+const wakeUp = (at: number, dur = 0.25, pose = 'cat'): Move[] => [
+  { at, actor: 'cat', do: 'swap', emoji: `prop:${pose}` },
   { at, actor: 'cat', do: 'stretchTo', amount: 1 / NAP, dur, ease: 'back' },
   { at, actor: 'cat', do: 'rotateTo', amount: NAP_TILT, dur },
 ]
 const fallAsleep = (at: number, dur = 0.5): Move[] => [
+  { at, actor: 'cat', do: 'swap', emoji: 'prop:cat-sit' },
   { at, actor: 'cat', do: 'stretchTo', amount: NAP, dur },
   { at, actor: 'cat', do: 'rotateTo', amount: -NAP_TILT, dur },
 ]
 /** 醒著站在桌邊、面向右（等他選「給貓吃什麼」） */
-const standingCat = { id: 'cat', emoji: '🐈', x: CAT_TABLE, y: CAT_Y, size: CAT_S, flip: true }
+const standingCat = { id: 'cat', emoji: 'prop:cat', x: CAT_TABLE, y: CAT_Y, size: CAT_S, flip: true }
 /** 站在桌邊時的嘴巴：丟過去的東西飛到這裡 */
 const CAT_MOUTH = { x: 103, y: 55 }
-/** 貓的表情冒在哪裡：睡覺的地方（臉朝左）、桌邊（臉朝右）、一起吃蛋糕時 */
-const FACE_NAP = { x: 60, y: 50 }
+/** 貓開心時愛心從哪裡冒出來 */
 const FACE_TABLE = { x: 80, y: 34 }
-const FACE_SHARE = { x: 62, y: 52 }
-const catFace = (at: number, emoji: string, where: { x: number; y: number }, dur = 1.2, scale = 1.5): Fx =>
-  ({ at, kind: 'pop', x: where.x, y: where.y, emoji, scale, dur })
 
 /** 他等著選「怎麼過去」的地方 */
 const WAIT_X = 28
 /** 桌面上：蛋糕左邊站的地方 */
 const ON_TABLE = { x: 110, y: 38.4 }
 /** 貓趴著時頭頂的位置（跳那一段落在這裡）、站起來以後頭頂的位置 */
-const HEAD_NAP = { x: 56, y: 46.2 }
-const HEAD_UP = { x: 59, y: 38.2 }
+const HEAD_NAP = { x: 65, y: 47 }
+const HEAD_UP = { x: 60, y: 41 }
 /** 一起吃蛋糕：貓往後跳到 x 56 讓位，蛋糕放在地上 x 79，他站在 x 100（桌子左邊） */
 const SHARE_CAT_X = 56
 const FLOOR_CAKE = { x: 79, y: 67 }
@@ -222,24 +220,26 @@ const scenes: Scenes = {
       { at: 0.8, actor: 'mouse', do: 'hop', amount: 5, dur: 0.3 },
       // 一吼
       { at: 1.3, actor: 'cat', do: 'squash', amount: -0.15, dur: 0.25 },
+      { at: 1.5, actor: 'cat', do: 'swap', emoji: 'prop:cat-push' },
       { at: 1.55, actor: 'cat', do: 'moveTo', to: { x: CAT_X - 5, y: CAT_Y }, dur: 0.15, ease: 'out' },
       { at: 1.55, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/flee' },
       { at: 1.6, actor: 'mouse', do: 'moveTo', to: { x: -16, y: G }, dur: 0.5, ease: 'in' },
       // 貓打個大哈欠、退回原位睡回去
+      { at: 2.2, actor: 'cat', do: 'swap', emoji: 'prop:cat' },
       { at: 2.3, actor: 'cat', do: 'moveTo', to: { x: CAT_X, y: CAT_Y }, dur: 0.4 },
       { at: 2.8, actor: 'cat', do: 'squash', amount: -0.15, dur: 0.7 },
       ...fallAsleep(3.4),
       // 他偷偷探頭回來
       { at: 3.6, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/peek' },
       { at: 3.6, actor: 'mouse', do: 'moveTo', to: { x: WAIT_X, y: G }, dur: 0.7, ease: 'out' },
+      { at: 4.5, actor: 'cat', do: 'squash', amount: 0.08, dur: 0.8 },
       { at: 4.6, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/ponder' },
+      { at: 4.9, actor: 'mouse', do: 'hop', amount: 2, dur: 0.5 },
     ],
     fx: [
       { at: 0.3, kind: 'puff', actor: 'mouse', dur: 0.4 },
       { at: 0.5, kind: 'puff', actor: 'mouse', dur: 0.4 },
-      catFace(0.8, '🙀', FACE_NAP, 0.6),
       { at: 0.85, kind: 'pop', actor: 'mouse', emoji: '❗', dur: 0.5 },
-      catFace(1.35, '😾', FACE_NAP, 0.9),
       { at: 1.5, kind: 'blow', actor: 'cat', dx: -16, dy: 10, target: 'mouse', scale: 1.5, dur: 0.6 },
       { at: 1.55, kind: 'burst', actor: 'mouse', emoji: '💦', n: 5, dur: 0.5 },
       { at: 2.85, kind: 'blow', actor: 'cat', dx: -16, dy: 10, to: { x: 30, y: 50 }, dur: 0.6 },
@@ -280,14 +280,17 @@ const scenes: Scenes = {
       ...wakeUp(1.85),
       { at: 1.85, actor: 'mouse', do: 'moveTo', to: HEAD_UP, dur: 0.25, ease: 'back' },
       // 對看一拍：他低頭傻笑
+      { at: 2.4, actor: 'cat', do: 'tilt', amount: -5, dur: 0.6 },
       { at: 2.6, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/giggle' },
       // 一甩：轉圈飛回左邊
+      { at: 3.3, actor: 'cat', do: 'swap', emoji: 'prop:cat-push' },
       { at: 3.4, actor: 'cat', do: 'shake', amount: 2.5, dur: 0.35 },
       { at: 3.5, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/flee' },
       { at: 3.5, actor: 'mouse', do: 'moveTo', to: { x: 20, y: G }, arc: 16, dur: 0.75, ease: 'out' },
       { at: 3.5, actor: 'mouse', do: 'spin', times: 3, dur: 0.75, pivot: 'center' },
       { at: 4.25, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/dizzy' },
       // 貓打哈欠睡回去
+      { at: 4.1, actor: 'cat', do: 'swap', emoji: 'prop:cat' },
       { at: 4.3, actor: 'cat', do: 'squash', amount: -0.15, dur: 0.6 },
       ...fallAsleep(4.8),
       // 甩甩頭，走回來想辦法
@@ -298,9 +301,7 @@ const scenes: Scenes = {
       ...zzz(0.2, 1.4),
       { at: 0.3, kind: 'puff', actor: 'mouse', dur: 0.4 },
       { at: 1.4, kind: 'burst', x: HEAD_NAP.x, y: HEAD_NAP.y - 2, n: 1, dur: 0.35 },
-      catFace(1.9, '🙀', { x: 76, y: 44 }, 0.8, 1.3),
       { at: 2.0, kind: 'sweat', actor: 'mouse' },
-      catFace(2.75, '😾', { x: 76, y: 44 }, 0.8, 1.3),
       { at: 3.45, kind: 'swoosh', actor: 'cat', target: 'mouse', dx: -8, dy: 2, n: 12, dur: 0.3 },
       { at: 4.3, kind: 'dizzy', actor: 'mouse', dur: 0.9 },
       { at: 4.35, kind: 'blow', actor: 'cat', dx: -16, dy: 10, to: { x: 36, y: 50 }, dur: 0.6 },
@@ -349,9 +350,8 @@ const scenes: Scenes = {
     fx: [
       ...zzz(0.2, 1.2),
       { at: 0.6, kind: 'bubble', actor: 'cat', emoji: '🍰', dx: -6, dur: 0.75 },
-      catFace(1.35, '❗', FACE_NAP, 0.5, 1),
+      { at: 1.35, kind: 'pop', actor: 'cat', emoji: '❗', dur: 0.5 },
       { at: 1.5, kind: 'pop', actor: 'mouse', emoji: '❗', dur: 0.5 },
-      catFace(2.85, '😼', FACE_TABLE, 2.0, 1.4),
       { at: 3.1, kind: 'sweat', actor: 'mouse' },
     ],
     cues: [
@@ -379,9 +379,13 @@ const scenes: Scenes = {
       { at: 1.1, actor: 'cat', do: 'squash', amount: 0.2, dur: 0.25 },
       { at: 1.45, actor: 'cat', do: 'squash', amount: 0.15, dur: 0.25 },
       // 好甜：跳一下、左右搖
+      { at: 1.1, actor: 'cat', do: 'swap', emoji: 'prop:cat-push' },
+      { at: 1.4, actor: 'cat', do: 'swap', emoji: 'prop:cat-sit' },
       { at: 1.9, actor: 'cat', do: 'hop', amount: 5, dur: 0.4 },
       { at: 2.4, actor: 'cat', do: 'tilt', amount: -8, dur: 0.5 },
       { at: 2.9, actor: 'cat', do: 'tilt', amount: 8, dur: 0.5 },
+      { at: 3.8, actor: 'cat', do: 'swap', emoji: 'prop:cat' },
+      { at: 3.85, actor: 'cat', do: 'hop', amount: 2, dur: 0.4 },
       { at: 2.0, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/happy' },
       { at: 2.3, actor: 'mouse', do: 'hop', amount: 4, dur: 0.35 },
       { at: 2.8, actor: 'mouse', do: 'hop', amount: 4, dur: 0.35 },
@@ -389,7 +393,6 @@ const scenes: Scenes = {
     fx: [
       { at: 0.2, kind: 'burst', actor: 'slice', emoji: '✨', n: 6, dur: 0.6 },
       { at: 1.15, kind: 'burst', x: CAT_MOUTH.x, y: CAT_MOUTH.y, emoji: '🍓', n: 4, dur: 0.5 },
-      catFace(1.9, '😻', FACE_TABLE, 2.2, 1.6),
       { at: 2.1, kind: 'burst', x: FACE_TABLE.x, y: FACE_TABLE.y + 6, emoji: '💗', n: 8, dur: 1.0 },
       { at: 3.0, kind: 'burst', x: FACE_TABLE.x, y: FACE_TABLE.y + 6, emoji: '💕', n: 6, dur: 1.0 },
     ],
@@ -421,6 +424,7 @@ const scenes: Scenes = {
       { at: 1.0, actor: 'cat', do: 'squash', amount: 0.15, dur: 0.2 },
       { at: 1.05, actor: 'lemon', do: 'swap', emoji: 'prop:lemon-bite' },
       // 炸毛：一瞬間變大、拉高、抖、彈上天
+      { at: 1.25, actor: 'cat', do: 'swap', emoji: 'prop:cat-push' },
       { at: 1.3, actor: 'cat', do: 'scaleTo', amount: 1.3, dur: 0.12, ease: 'back' },
       { at: 1.3, actor: 'cat', do: 'shake', amount: 2.6, dur: 0.6 },
       { at: 1.3, actor: 'cat', do: 'hop', amount: 14, dur: 0.6 },
@@ -431,10 +435,13 @@ const scenes: Scenes = {
       { at: 1.95, actor: 'cat', do: 'shake', amount: 1.4, dur: 1.2 },
       { at: 2.3, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/giggle' },
       // 毛消下去，檸檬滾走
+      { at: 3.3, actor: 'cat', do: 'swap', emoji: 'prop:cat' },
       { at: 3.3, actor: 'cat', do: 'scaleTo', amount: 1 / 1.3, dur: 0.5 },
       { at: 3.0, actor: 'lemon', do: 'moveTo', to: { x: -14, y: 71 }, dur: 0.8, ease: 'in' },
       { at: 3.0, actor: 'lemon', do: 'rotateTo', amount: -540, dur: 0.8, ease: 'in' },
       { at: 4.1, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/scared' },
+      { at: 3.95, actor: 'cat', do: 'shake', amount: 1.2, dur: 0.4 },
+      { at: 4.4, actor: 'mouse', do: 'shake', amount: 0.7, dur: 0.5 },
     ],
     fx: [
       { at: 0.2, kind: 'burst', actor: 'lemon', emoji: '✨', n: 5, dur: 0.5 },
@@ -442,7 +449,6 @@ const scenes: Scenes = {
       { at: 1.3, kind: 'burst', x: CAT_TABLE, y: 44, emoji: '⚡', n: 10, scale: 1.5, dur: 0.8 },
       { at: 1.3, kind: 'burst', x: CAT_MOUTH.x, y: CAT_MOUTH.y - 4, n: 1, scale: 1.4, dur: 0.4 },
       { at: 2.0, kind: 'burst', x: CAT_TABLE, y: 48, emoji: '⚡', n: 8, scale: 1.2, dur: 0.8 },
-      catFace(1.5, '🙀', FACE_TABLE, 1.8, 1.6),
       { at: 3.3, kind: 'sweat', actor: 'cat', dx: 10 },
     ],
     camera: [{ at: 1.3, dur: 0.4, do: 'shake', amount: 2 }],
@@ -474,11 +480,12 @@ const scenes: Scenes = {
       { at: 1.6, actor: 'tea', do: 'vanish', dur: 0.15 },
       { at: 1.0, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/idle' },
       // 愣住……慢慢變綠、慢慢垮下來
-      { at: 1.9, actor: 'cat', do: 'tint', filter: 'hue-rotate(20deg)' },
-      { at: 2.15, actor: 'cat', do: 'tint', filter: 'hue-rotate(40deg) saturate(1.1)' },
-      { at: 2.4, actor: 'cat', do: 'tint', filter: 'hue-rotate(60deg) saturate(1.2)' },
-      { at: 2.65, actor: 'cat', do: 'tint', filter: 'hue-rotate(80deg) saturate(1.3)' },
-      { at: 2.9, actor: 'cat', do: 'tint', filter: 'hue-rotate(95deg) saturate(1.4)' },
+      { at: 1.9, actor: 'cat', do: 'tint', filter: 'sepia(0.3) hue-rotate(40deg)' },
+      { at: 2.15, actor: 'cat', do: 'tint', filter: 'sepia(0.5) hue-rotate(45deg) saturate(1.4)' },
+      { at: 2.4, actor: 'cat', do: 'tint', filter: 'sepia(0.7) hue-rotate(50deg) saturate(1.8)' },
+      { at: 2.65, actor: 'cat', do: 'tint', filter: 'sepia(0.85) hue-rotate(55deg) saturate(2.3)' },
+      { at: 2.9, actor: 'cat', do: 'tint', filter: 'sepia(1) hue-rotate(60deg) saturate(2.8)' },
+      { at: 2.6, actor: 'cat', do: 'swap', emoji: 'prop:cat-push' },
       { at: 2.0, actor: 'cat', do: 'squash', amount: 0.25, dur: 1.2 },
       { at: 2.6, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/surprised' },
       // 轉一圈，四腳朝天
@@ -488,14 +495,14 @@ const scenes: Scenes = {
       { at: 4.6, actor: 'cat', do: 'shake', amount: 0.6, dur: 0.4 },
       // 搖搖晃晃爬起來，顏色退回去
       { at: 5.0, actor: 'cat', do: 'rotateTo', amount: -180, dur: 0.4, ease: 'back', pivot: 'center' },
-      { at: 5.1, actor: 'cat', do: 'tint', filter: 'hue-rotate(50deg)' },
+      { at: 5.2, actor: 'cat', do: 'swap', emoji: 'prop:cat' },
+      { at: 5.1, actor: 'cat', do: 'tint', filter: 'sepia(0.5) hue-rotate(50deg) saturate(1.5)' },
       { at: 5.3, actor: 'cat', do: 'tint', filter: '' },
       { at: 5.45, actor: 'cat', do: 'shake', amount: 1.2, dur: 0.5 },
       { at: 5.9, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/scared' },
     ],
     fx: [
       { at: 0.2, kind: 'burst', actor: 'tea', emoji: '✨', n: 5, dur: 0.5 },
-      catFace(2.3, '🤢', FACE_TABLE, 1.4, 1.6),
       { at: 4.45, kind: 'dizzy', x: CAT_TABLE, y: 58, dur: 1.0 },
     ],
     camera: [{ at: 4.45, dur: 0.3, do: 'shake', amount: 1.2 }],
@@ -548,6 +555,7 @@ const scenes: Scenes = {
       ...bite(4.4, 'mouse', 'cakeR', 0),
       // 吃飽了
       { at: 4.85, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/full' },
+      { at: 4.85, actor: 'cat', do: 'swap', emoji: 'prop:cat-sit' },
       { at: 4.9, actor: 'cat', do: 'squash', amount: 0.12, dur: 0.5 },
       { at: 5.5, actor: 'cat', do: 'tilt', amount: 8, dur: 0.6 },
       { at: 5.6, actor: 'mouse', do: 'squash', amount: 0.1, dur: 0.4 },
@@ -556,8 +564,6 @@ const scenes: Scenes = {
       { at: 0.6, kind: 'sweat', actor: 'mouse', dx: -6 },
       { at: 1.95, kind: 'puff', x: FLOOR_CAKE.x, y: 74, dur: 0.4 },
       { at: 2.05, kind: 'burst', x: FLOOR_CAKE.x, y: FLOOR_CAKE.y - 6, emoji: '✨', n: 6, dur: 0.6 },
-      catFace(4.9, '😻', FACE_SHARE, 1.6, 1.4),
-      { at: 4.95, kind: 'pop', actor: 'mouse', emoji: '😋', dx: 4, dur: 1.5 },
       { at: 5.2, kind: 'burst', x: FLOOR_CAKE.x, y: 52, emoji: '💗', n: 10, dur: 1.2 },
     ],
     cues: [

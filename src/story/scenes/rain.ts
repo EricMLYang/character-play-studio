@@ -321,7 +321,6 @@ const scenes: Scenes = {
       ...drip(0.9, 5.6, CANOPY.x0 + 1, CANOPY.top + 10),
       ...drip(1.0, 5.6, CANOPY.x1 - 1, CANOPY.top + 10),
       { at: 0.75, kind: 'burst', x: UMB.x, y: CANOPY.top + 4, emoji: '✨', n: 6, dur: 0.6 },
-      { at: 1.7, kind: 'pop', actor: 'bunny', emoji: '😆', dx: 14, dy: 10, dur: 1.2 },
       { at: 3.35, kind: 'pop', actor: 'cloud', emoji: '😤', dx: 16, dy: 4, dur: 1.2 },
       { at: 4.0, kind: 'pop', actor: 'cloud', emoji: '💢', dx: -16, dy: 4, dur: 1.0 },
     ],
@@ -420,6 +419,7 @@ const scenes: Scenes = {
         { at, actor: 'book', do: 'scaleTo', amount: k, dur: 0.35, ease: 'back' },
         { at, actor: 'bunny', do: 'squash', amount: 0.1 + 0.05 * i, dur: 0.35 },
       ]),
+      { at: 1.05, actor: 'bunny', do: 'swap', emoji: 'hero:bunny/smug' },
       { at: 2.3, actor: 'cloud', do: 'moveTo', to: { x: BX, y: CY - 4 }, dur: 0.35, ease: 'back' },
       ...cs(2.3, 'scared'),
       { at: 3.0, actor: 'cloud', do: 'moveTo', to: { x: BX, y: CY - 9 }, dur: 0.35, ease: 'back' },
@@ -451,7 +451,6 @@ const scenes: Scenes = {
       ...rain(0.6, 3.9, { seed: 8, x0: -20, x1: 20, skip: [-16, 16] }),
       ...splash(0.6, 3.9, [BX - 8, BX, BX + 8, BX - 4, BX + 5], 40),
       ...rain(4.1, 7.8, { seed: 9 }),
-      { at: 1.05, kind: 'pop', actor: 'bunny', emoji: '😎', dx: 14, dy: 12, dur: 0.9 },
       { at: 2.4, kind: 'sweat', actor: 'bunny', dx: 6, dy: 10, dur: 0.9 },
       { at: 4.15, kind: 'fountain', actor: 'book', n: 10, dur: 0.8 },
       { at: 4.15, kind: 'burst', actor: 'book', n: 1, dur: 0.5 },
@@ -568,6 +567,7 @@ const scenes: Scenes = {
       { at: 5.6, actor: 'sun', do: 'swap', emoji: 'prop:sun-shock' },
       { at: 5.6, actor: 'sun', do: 'hop', amount: 2, dur: 0.3 },
       { at: 6.3, actor: 'sun', do: 'swap', emoji: 'prop:sun-happy' },
+      { at: 6.35, actor: 'bunny', do: 'swap', emoji: 'hero:bunny/smug' },
       { at: 6.4, actor: 'sun', do: 'hop', amount: 2, dur: 0.3 },
       { at: 6.75, actor: 'sun', do: 'hop', amount: 2, dur: 0.3 },
       { at: 6.4, actor: 'bunny', do: 'hop', amount: 3, dur: 0.3 },
@@ -576,6 +576,7 @@ const scenes: Scenes = {
       { at: 7.15, actor: 'umb', do: 'tilt', amount: 8, dur: 0.4 },
       { at: 7.0, actor: 'bunny', do: 'hop', amount: 2, dur: 0.3 },
       { at: 7.1, actor: 'sun', do: 'hop', amount: 2, dur: 0.3 },
+      { at: 7.35, actor: 'bunny', do: 'swap', emoji: 'hero:bunny/know' },
     ],
     fx: [
       ...rain(0, 1.8, { seed: 12, ...TINY_RAIN }),
@@ -590,7 +591,6 @@ const scenes: Scenes = {
       { at: 3.3, kind: 'burst', actor: 'bunny', emoji: '✨', n: 6, dy: 6, dur: 0.7 },
       ...[0, 1, 2].map((i): Fx => ({ at: 4.0 + 0.1 * i, kind: 'line', actor: 'sun', dx: -6, dy: 2 + 3 * i, to: { x: BX + 2, y: 58 + 3 * i }, color: '#FF9A1F', width: 1.8, dur: 0.6 })),
       { at: 5.65, kind: 'sweat', x: SUN_AT.x + 4, y: SUN_AT.y - 11, dur: 0.8 },
-      { at: 6.35, kind: 'pop', actor: 'bunny', emoji: '😎', dx: 14, dy: 12, dur: 1.0 },
     ],
     // 放晴：一選「日」，畫面白光一閃（-0.5 是上限），收掉時天空已經換成晴天的鮮藍、草地的鮮綠（SUNNY），之後不再蓋任何一層
     lights: [
@@ -674,6 +674,7 @@ const scenes: Scenes = {
       bs(6.68, 'giggle'),
       bs(7.15, 'sleep'),
       ...[3.87, 4.65, 5.43].map((at): Move => ({ at, actor: 'cloud', do: 'squash', amount: 0.08, dur: 0.6 })),
+      { at: 6.33, actor: 'bunny', do: 'swap', emoji: 'hero:bunny/tired' },
     ],
     fx: [
       ...rain(0, 2.35, { seed: 13, ...TINY_RAIN }),
@@ -690,7 +691,6 @@ const scenes: Scenes = {
       { at: 5.94, kind: 'puff', actor: 'moon', n: 6, dur: 0.6 },
       { at: 5.98, kind: 'pop', actor: 'bunny', emoji: '❗', dx: 14, dy: 12, dur: 0.6 },
       { at: 6.29, kind: 'zzz', actor: 'moon', dx: 6, dur: 1.7 },
-      { at: 6.33, kind: 'pop', actor: 'bunny', emoji: '😑', dx: 14, dy: 12, dur: 0.6 },
       { at: 6.37, kind: 'sweat', actor: 'bunny', dur: 0.6 },
       { at: 7.26, kind: 'zzz', actor: 'bunny', dur: 0.45 },
     ],

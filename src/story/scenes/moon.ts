@@ -283,7 +283,6 @@ const scenes: Scenes = {
       mud(1.0),
       { at: 2.05, kind: 'sweat', actor: 'moon', dur: 0.8 },
       { at: 3.3, kind: 'burst', x: 150, y: 10, emoji: '✨', n: 6, dur: 0.6 },
-      { at: 3.4, kind: 'pop', actor: 'boy', emoji: '😎', dur: 0.6 },
       { at: 3.9, kind: 'pop', actor: 'boy', emoji: '❓', dur: 0.5 },
       { at: 4.45, kind: 'burst', actor: 'boy', n: 1, dy: 2, dur: 0.5 },
       mud(5.2),
@@ -344,7 +343,6 @@ const scenes: Scenes = {
       mud(0.35),
       { at: 0.5, kind: 'pop', actor: 'boy', emoji: '❗', dur: 0.6 },
       { at: 3.35, kind: 'burst', ...SKY_HEAD, emoji: '🌟', n: 8, dy: 10, dur: 0.9 },
-      { at: 3.6, kind: 'pop', actor: 'boy', emoji: '😆', dur: 1.2 },
     ],
     camera: frame(7.0),
     cues: [
@@ -501,7 +499,6 @@ const scenes: Scenes = {
       { at: 2.3, kind: 'sweat', ...SKY_HEAD, dy: 4, dur: 1.2 },
       { at: 2.7, kind: 'burst', actor: 'cake', emoji: '🟤', n: 5, dur: 0.5 },
       { at: 3.2, kind: 'burst', actor: 'boy', emoji: '🟤', n: 5, dx: 6, dy: 8, dur: 0.5 },
-      { at: 3.6, kind: 'pop', actor: 'boy', emoji: '😋', dur: 0.9 },
       { at: 4.5, kind: 'burst', actor: 'boy', emoji: '💨', n: 3, dx: 6, dy: 8, dur: 0.6 },
       { at: 4.65, kind: 'pop', ...SKY_HEAD, dy: 4, emoji: '😆', dur: 1.0 },
     ],

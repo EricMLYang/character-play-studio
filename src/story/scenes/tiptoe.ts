@@ -939,8 +939,6 @@ const scenes: Scenes = {
         ...[1.1, 1.3, 1.5].map((at, i): Fx => ({ at, kind: 'puff', x: r1(BX - 2 * i), y: 76 - 10 * i, dur: 0.45 })),
         { at: 1.6, kind: 'stink', actor: 'fart', dur: 2.4 },
         { at: 2.4, kind: 'dizzy', actor: 'bf', dy: 6, dur: 0.7 },
-        { at: 2.6, kind: 'pop', actor: 'dad', emoji: '🤢', dur: 0.8 },
-        { at: 2.75, kind: 'pop', actor: 'mom', emoji: '🤢', dur: 0.8 },
         { at: 3.15, kind: 'burst', actor: 'bf', emoji: '💗', n: 3, dy: 8, dur: 0.6 },
         { at: 4.4, kind: 'zzz', actor: 'dad', dx: -8, dy: 4, dur: 1.1 },
         { at: 4.7, kind: 'zzz', actor: 'tent', dx: -2, dy: 2, dur: 0.8 },

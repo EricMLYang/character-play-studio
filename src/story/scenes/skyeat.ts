@@ -500,7 +500,6 @@ const scenes: Scenes = {
       ],
       fx: [
         { at: 0.5, kind: 'zzz', actor: 'moon', emoji: '💤', dx: 8, dur: 0.9 },
-        { at: 0.5, kind: 'pop', actor: 'peg', emoji: '😋', dx: 10, dur: 0.6 },
         { at: 1.5, kind: 'burst', ...EDGE, emoji: '✨', n: 6, scale: 0.7, dur: 0.45 },
         { at: 1.55, kind: 'pop', actor: 'moon', emoji: '❗', dur: 0.6 },
         ...[1.8, 2.05, 2.3].map((at): Fx => ({ at, kind: 'burst', ...mouth({ x: BITE.x - 6, y: BITE.y }), emoji: '✨', n: 2, scale: 0.5, dur: 0.3 })),
@@ -972,7 +971,6 @@ const scenes: Scenes = {
         { at: 2.55, kind: 'pop', actor: 'cloud', emoji: '💢', dx: -20, dy: 8, dur: 0.8 },
         { at: 3.05, kind: 'burst', actor: 'peg', emoji: '✨', n: 4, dur: 0.5 },
         { at: 4.25, kind: 'sweat', actor: 'moon', dur: 0.8 },
-        { at: 4.3, kind: 'pop', actor: 'peg', emoji: '😋', dx: 10, dur: 0.7 },
         { at: 5.05, kind: 'sweat', actor: 'moon', dur: 0.5 },
         { at: 5.4, kind: 'pop', actor: 'moon', emoji: '💦', dx: -10, dur: 0.5 },
         { at: 5.6, kind: 'puff', x: HOME.x + 2, y: HOME.y + 10, dur: 0.45 },

@@ -414,7 +414,6 @@ const scenes: Scenes = {
         { at: 0.6, kind: 'burst', ...seat(lift(), D), emoji: '✨', n: 5, scale: 0.7, dur: 0.5 },
         ...[1.2, 1.7, 2.1].map((at, i): Fx => ({ at, kind: 'pop', x: TOP.x + (i % 2 ? 4 : -4), y: TOP.y - 12, emoji: '♨️', scale: 0.8, dur: 0.6 })),
         { at: 1.3, kind: 'burst', actor: 'gol', emoji: '✨', n: 4, dy: 4, dur: 0.5 },
-        { at: 1.85, kind: 'pop', actor: 'pig', emoji: '😋', dur: 0.6 },
         { at: 2.42, kind: 'burst', ...TOP, emoji: '💥', n: 1, scale: 0.6, dur: 0.3 },
         { at: 2.5, kind: 'pop', actor: 'gol', emoji: '❗', dy: 6, dur: 0.5 },
         { at: 3.0, kind: 'burst', x: PX + 10, y: 52, emoji: '⚪', n: 4, scale: 0.5, dur: 0.4 },
@@ -877,7 +876,6 @@ const scenes: Scenes = {
       fx: [
         { at: 0.1, kind: 'burst', x: FX, y: 66, emoji: '🌱', n: 6, dur: 0.6 },
         { at: 1.5, kind: 'pop', actor: 'pig', emoji: '🍉', dur: 0.7 },
-        { at: 2.45, kind: 'pop', actor: 'pig', emoji: '😋', dur: 0.5 },
         { at: 3.47, kind: 'burst', x: FX - 6, y: 60, emoji: '💥', n: 1, dur: 0.35 },
         { at: 3.6, kind: 'burst', ...IN, emoji: '😆', n: 3, dy: -8, dur: 0.7 },
         { at: 3.7, kind: 'sweat', actor: 'pig', dur: 0.6 },

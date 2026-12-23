@@ -277,7 +277,6 @@ const scenes: Scenes = {
     snore(b, 3.2, 4.0)
     // 他偷偷得意一下，一挺把蝴蝶嚇飛
     b.m(ns(3.3, 'smug'), { at: 3.3, actor: 'ni', do: 'hop', amount: 2.5, dur: 0.2 })
-    b.f({ at: 3.33, kind: 'pop', actor: 'ni', emoji: '😏', dx: 12, dy: 4, scale: 0.6, dur: 0.3 })
     b.m({ at: 3.3, actor: 'bf', do: 'moveTo', to: { x: 150, y: -6 }, arc: 6, dur: 0.4, ease: 'in' }, { at: 3.7, actor: 'bf', do: 'vanish', dur: 0.01 })
     // 趕快站好
     b.m(ns(3.65, 'still'), { at: 3.65, actor: 'ni', do: 'squash', amount: 0.08, dur: 0.18 })
