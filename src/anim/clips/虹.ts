@@ -1,4 +1,4 @@
-import type { Camera, Clip, Cue, Fx, Move } from '../clip'
+import type { Camera, Clip, Cue, Fx, Move, Shape } from '../clip'
 import { partColor } from '../parts'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
@@ -15,9 +15,8 @@ const P = 77 - 0.42 * S // 警長站在地上的 y
 type V = { x: number; y: number }
 /** 七條色帶（外圈紅 → 內圈紫） */
 const COLORS = ['#E53935', '#FB8C00', '#F9C80E', '#43A047', '#1E88E5', '#3F51B5', '#8E24AA']
-const SEG = 14
 /** 一道彩虹的樣子：圓心 c（通常在地板上）、外圈半徑 r、色帶粗細 w（色帶之間不留縫） */
-type Bow = { c: V; r: number; w: number; sy?: number }
+type Bow = { c: V; r: number; w: number }
 /** 地上的大彩虹（開場）：他在左邊，彩虹在右邊 */
 const A: Bow = { c: { x: 104, y: 74 }, r: 32, w: 2.9 }
 /** 第 1 次：往右滑一點 */
@@ -32,22 +31,37 @@ const E: Bow = { c: { x: 46, y: 74 }, r: 30, w: 2.8 }
 const F: Bow = { c: { x: 94, y: 74 }, r: 53, w: 2.6 }
 const top = (b: Bow): V => ({ x: b.c.x, y: b.c.y - b.r })
 
-/** 一條色帶的折線：半圓（sy 壓扁） */
-function arcPts(c: V, r: number, sy = 1): V[] {
-  return Array.from({ length: SEG + 1 }, (_, j) => {
-    const a = Math.PI * (1 - j / SEG)
-    return { x: c.x + Math.cos(a) * r, y: c.y - Math.sin(a) * r * sy }
+const n2 = (v: number) => +v.toFixed(2)
+const clamp01 = (p: number) => Math.max(0, Math.min(1, p))
+/** 一道彩虹：七條圓順的半圓色帶（兩腳平平地站在圓心那條線上），最外圈亮一點；sy 是上下壓扁多少 */
+function bowShapes(b: Bow, sy = 1): Shape[] {
+  const { x, y } = b.c
+  const out = COLORS.map((fill, i): Shape => {
+    const R = n2(b.r - (i - 0.5) * b.w), q = n2(b.r - (i + 0.55) * b.w)
+    return { d: `M${x - R} ${y}A${R} ${n2(R * sy)} 0 0 1 ${x + R} ${y}L${x + q} ${y}A${q} ${n2(q * sy)} 0 0 0 ${x - q} ${y}Z`, fill }
   })
-}
-/** 把折線畫成一段一段的線（錨在看不見的 rb 上，它停在 0,0，dx／dy 就是舞台座標） */
-function strip(at: number, dur: number, pts: V[], color: string, width: number): Fx[] {
-  const out: Fx[] = []
-  for (let j = 0; j < pts.length - 1; j++) out.push({ at, dur, kind: 'line', actor: 'rb', dx: pts[j].x, dy: pts[j].y, to: pts[j + 1], color, width })
+  const h = n2(b.r + b.w * 0.18)
+  out.push({ d: `M${n2(x - h * 0.8)} ${n2(y - h * 0.6 * sy)}A${h} ${n2(h * sy)} 0 0 1 ${n2(x + h * 0.25)} ${n2(y - h * 0.968 * sy)}`, stroke: '#fff', sw: n2(b.w * 0.24), o: 0.55 })
   return out
 }
-/** 一道彩虹從 from 停到 to（七條一起出現） */
+/** 彩虹停在那裡：剛到的 0.18 秒「登」地彈開 */
 function bow(b: Bow, from: number, to: number): Fx[] {
-  return COLORS.flatMap((col, i) => strip(from, to - from, arcPts(b.c, b.r - i * b.w, b.sy ?? 1), col, b.w + 0.35))
+  return [{ at: from, dur: to - from, kind: 'shape', draw: (t) => {
+    const p = clamp01((t - from) / 0.18)
+    return bowShapes(b, 0.7 + 0.3 * p + 0.12 * Math.sin(Math.PI * p))
+  } }]
+}
+/** 一段七色的光：頭從 u 射到 v，尾巴隨後跟上 */
+function beam(u: V, v: V, at: number, dur = 0.3): Fx {
+  const sw = 2.1
+  const len = Math.hypot(v.x - u.x, v.y - u.y) || 1
+  const nx = -(v.y - u.y) / len, ny = (v.x - u.x) / len
+  return { at, dur, kind: 'shape', draw: (t) => {
+    const a = clamp01((t - at - dur * 0.35) / (dur * 0.65)), b = clamp01((t - at) / (dur * 0.4))
+    if (b - a < 0.02) return []
+    const P = (k: number, o: number) => `${n2(u.x + (v.x - u.x) * k + nx * o)} ${n2(u.y + (v.y - u.y) * k + ny * o)}`
+    return COLORS.map((stroke, i) => ({ d: `M${P(a, (i - 3) * sw)}L${P(b, (i - 3) * sw)}`, stroke, sw: sw + 0.15 }))
+  } }
 }
 
 /**
@@ -57,22 +71,12 @@ function bow(b: Bow, from: number, to: number): Fx[] {
 const SQUASH = 0.22
 function zip(h: number, a: Bow, b: Bow, k: number, via?: V): { fx: Fx[]; cues: Cue[] } {
   const p = top(a), q = top(b)
-  const sw = 2.1
-  /** 一段七色的光：從 u 射到 v（第二段晚一點出發，像拐個彎） */
-  const leg = (u: V, v: V, at: number): Fx[] => {
-    const len = Math.hypot(v.x - u.x, v.y - u.y) || 1
-    const nx = -(v.y - u.y) / len, ny = (v.x - u.x) / len
-    return COLORS.map((col, i): Fx => {
-      const o = (i - 3) * sw
-      return { at, dur: 0.3, kind: 'line', actor: 'rb', dx: u.x + nx * o, dy: u.y + ny * o, to: { x: v.x + nx * o, y: v.y + ny * o }, color: col, width: sw + 0.3 }
-    })
-  }
   // 有 via 就從高處繞過去（不要從警長身上掃過去蓋住他）
-  const streak = via ? [...leg(p, via, h), ...leg(via, q, h + 0.08)] : leg(p, q, h)
+  const streak = via ? [beam(p, via, h), beam(via, q, h + 0.08)] : [beam(p, q, h)]
   return {
     fx: [
       // 預備：往下一縮、抖一下（同一個樣子，每次都一樣）
-      ...bow({ ...a, sy: 0.8 }, h - SQUASH, h + 0.04),
+      { at: h - SQUASH, dur: SQUASH + 0.04, kind: 'shape', draw: (t) => bowShapes(a, 1 - 0.24 * Math.sin((Math.PI / 2) * clamp01((t - h + SQUASH) / 0.12))) },
       { at: h - SQUASH, kind: 'burst', x: p.x, y: p.y - 2, emoji: '✨', n: 5, dur: 0.4, scale: 1.1 },
       ...streak,
       { at: h + 0.14, kind: 'burst', x: Math.min(q.x, 130), y: q.y + 2, emoji: '✨', n: 6 + 2 * k, dur: 0.45, scale: 1 + 0.15 * k },
@@ -102,19 +106,17 @@ const z3 = zip(H3, C, D, 2)
 const z4 = zip(WORD, D, E, 2)
 const z5 = zip(H4, E, F, 3)
 /** 停著的彩虹：從上一次「咻」到了，畫到下一次縮起來 */
-const STAY = (b: Bow, from: number, to: number) => bow(b, from, to - SQUASH + 0.04)
+const STAY = (b: Bow, from: number, to: number) => bow(b, from, to - SQUASH)
 
-/** 一攤水：深藍底＋淺藍水面＋白亮邊（錨在 rb） */
-function puddle(from: number, to: number): Fx[] {
-  const w = 14, d = to - from
-  const layer = (hw: number, y: number, color: string, width: number): Fx[] => [-1, 1].map((side): Fx => (
-    { at: from, dur: d, kind: 'line', actor: 'rb', dx: PX, dy: y, to: { x: PX + side * hw, y }, color, width }))
+/** 一攤水：深藍底＋淺藍水面＋白亮邊 */
+const puddle = (from: number, to: number): Fx => ({ at: from, dur: to - from, kind: 'shape', draw: () => {
+  const oval = (rx: number, ry: number, y: number) => `M${PX - rx} ${y}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`
   return [
-    ...layer(w, PDY, '#2F7FD8', 3.6),
-    ...layer(w - 1.8, PDY - 0.8, '#7CC2F2', 2.4),
-    { at: from, dur: d, kind: 'line', actor: 'rb', dx: PX - 7, dy: PDY - 1.5, to: { x: PX + 2, y: PDY - 1.5 }, color: '#EAF7FF', width: 0.8 },
+    { d: oval(16, 2.8, PDY), fill: '#2F7FD8' },
+    { d: oval(14, 1.9, PDY - 0.4), fill: '#9AD4F8', fill2: '#5FB0EC', y0: PDY - 2.4, y1: PDY + 1.6 },
+    { d: `M${PX - 8} ${PDY - 1.1}q4 -.8 9 -.5`, stroke: '#fff', sw: 0.7, o: 0.9 },
   ]
-}
+} })
 
 const moves: Move[] = [
   // 開場：雨停了，警長走進來——看到彩虹，嚇一跳、好開心
@@ -189,7 +191,7 @@ const fx: Fx[] = [
   { at: 0, kind: 'rain', x: 60, y: 0, n: 8, dur: 0.55, scale: 1.4 },
   { at: 0.1, kind: 'rain', x: 112, y: 0, n: 8, dur: 0.5, scale: 1.4 },
   { at: SHOW, kind: 'burst', x: top(A).x, y: top(A).y, emoji: '✨', n: 8, dur: 0.5, scale: 1.3 },
-  ...puddle(-0.3, ASK + 0.15),
+  puddle(0, ASK + 0.15),
   ...STAY(A, SHOW, H1), ...z1.fx,
   ...STAY(B, H1 + 0.12, H2), ...z2.fx,
   ...STAY(C, H2 + 0.12, H3), ...z3.fx,
@@ -217,7 +219,7 @@ const fx: Fx[] = [
   { at: DROP, kind: 'burst', x: F.c.x + F.r - 6, y: 70, emoji: '✨', n: 6, dur: 0.45, scale: 1.2 },
   { at: DROP + 0.55, kind: 'burst', actor: 'sheriff', emoji: '💖', n: 6, dur: 0.5 },
   // 彩虹又「咻」地溜出畫面（問他之前退場）
-  ...COLORS.map((col, i): Fx => ({ at: LEAVE, dur: 0.25, kind: 'line', actor: 'rb', dx: top(F).x + (i - 3) * 2.1, dy: top(F).y, to: { x: top(F).x + 30 + (i - 3) * 2.1, y: -20 }, color: col, width: 2.4 })),
+  beam(top(F), { x: top(F).x + 30, y: -20 }, LEAVE, 0.25),
   { at: ANSWER, kind: 'burst', x: 98, y: 38, emoji: '🌟', n: 10, dur: 0.3 },
 ]
 
@@ -263,7 +265,6 @@ const clip: Clip = {
   bg: { top: '#CFE8FF', bottom: '#F3FAFF', floor: '#A9D98C', scenery: 'hills' },
   actors: [
     // 看不見的錨：彩虹、水窪的線都掛在它身上（dx／dy 直接是舞台座標）
-    { id: 'rb', emoji: '⭐', x: 0, y: 0, size: 40, hidden: true },
     { id: 'sheriff', emoji: 'hero:sheriff/walk', x: 46, y: P, size: S, flip: true, hidden: true },
   ],
   moves,
