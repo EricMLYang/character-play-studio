@@ -43,11 +43,11 @@ export default {
   }),
   'ride:慢': scene({
     bg, duration: 4.6, actors: [...riding, actor('bug', 'prop:caterpillar', 115, 72, 12, true)],
-    moves: [act(0.15, 'bug', 'pop', 0.35), ...ride(0.2, 71, 2.9), move(0.55, 'bug', 37, 72, 2.65),
-      act(0.55, 'bug', 'bounce', 2.65, 4), goat(1.8, 'surprised'), goat(2.6, 'dizzy'),
-      act(3.2, 'bug', 'vanish', 0.55), goat(3.6, 'perch'), ...ride(3.6, 74, 0.7)],
+    moves: [act(0.15, 'bug', 'pop', 0.35), ...ride(0.2, 71, 2.9), move(0.55, 'bug', 37, 72, 2.65), move(3.2, 'bug', -12, 72, 1.2),
+      act(0.55, 'bug', 'bounce', 3.8, 4), goat(1.8, 'surprised'), goat(2.6, 'dizzy'),
+      goat(3.6, 'perch'), ...ride(3.6, 74, 0.7)],
     fx: [{ at: 2.7, kind: 'sweat', actor: 'goat' }],
-    cues: [{ at: 0.4, say: '好慢，蟲都爬到前面了！' }, sound(0.2, 'plop'), sound(1.8, 'blip'), sound(3.2, 'poof')],
+    cues: [{ at: 0.4, say: '好慢，蟲都爬到前面了！' }, sound(0.2, 'plop'), sound(1.8, 'blip'), sound(2.6, 'hic')],
   }),
   'ride:高': scene({
     bg, duration: 4.4, actors: [...riding, { ...actor('cloud', 'prop:cloud-snack', 74, 18, 19, true), float: true }],
