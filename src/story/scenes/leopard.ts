@@ -166,7 +166,7 @@ const scenes: Scenes = {
     actors: [
       { ...RIVER },
       lp('leopard-brake', { x: BX }),
-      { id: 'fish', emoji: '🐟', x: 52, y: 70, size: 10, float: true, pivot: 'center', hidden: true },
+      { id: 'fish', emoji: 'prop:fish', x: 52, y: 70, size: 10, float: true, pivot: 'center', hidden: true },
     ],
     moves: [
       { at: 0.1, actor: 'river', do: 'pop', dur: 0.25 },
@@ -407,7 +407,7 @@ const scenes: Scenes = {
   end: scene({
     duration: 6.0,
     bg: BG,
-    actors: [...waiting2(), { id: 'fish', emoji: '🐟', x: 200, y: 64, size: 10, float: true, pivot: 'center', hidden: true }],
+    actors: [...waiting2(), { id: 'fish', emoji: 'prop:fish', x: 200, y: 64, size: 10, float: true, pivot: 'center', hidden: true }],
     moves: [
       ...cloudOff(0.1),
       ls(0.1, 'leopard-happy'),

@@ -350,7 +350,7 @@ const scenes: Scenes = {
     actors: [
       ...room, bag,
       { id: 'box', emoji: 'prop:gift', x: 96, y: 62, size: 12, hidden: true, float: true },
-      { id: 'snake', emoji: '🐍', x: 66, y: 66, size: 15, hidden: true },
+      { id: 'snake', emoji: 'prop:snake-flower', x: 66, y: 66, size: 15, hidden: true },
       dad('smug'),
       yang('giggle'),
       mom('tired'),

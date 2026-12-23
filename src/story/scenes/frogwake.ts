@@ -38,7 +38,7 @@ export default {
     cues: [{ at: 0.35, say: '球跳三下，他也跳三下！' }, sound(0.6, 'boing'), sound(1.55, 'boing'), sound(2.5, 'boing')],
   }),
   'try:蜂': scene({
-    bg, duration: 4.6, actors: [...pair, { ...actor('bee', '🐝', 87, 49, 11, true), float: true }],
+    bg, duration: 4.6, actors: [...pair, { ...actor('bee', 'prop:bee', 87, 49, 11, true), float: true }],
     moves: [act(0.15, 'bee', 'pop', 0.3), move(0.5, 'bee', 56, 58, 1.25, 8), frog(1.8, 'listen'),
       { ...act(2, 'bee', 'rotateTo', 0.5, -65), pivot: 'center' }, frog(2.7, 'laugh'), act(3.8, 'bee', 'vanish', 0.4), frog(4.2, 'idle')],
     fx: [{ ...snore, actor: 'bee', at: 2.3 }],

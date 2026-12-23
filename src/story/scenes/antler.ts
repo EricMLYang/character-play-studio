@@ -352,7 +352,7 @@ const scenes: Scenes = {
       deer(),
       nest(IDLE.nest, { hidden: true }),
       bird(birdBy(IDLE.nest), { hidden: true }),
-      { id: 'worm', emoji: '🐛', x: -16, y: 20, size: 6, float: true, pivot: 'center', hidden: true },
+      { id: 'worm', emoji: 'prop:caterpillar', x: -16, y: 20, size: 6, float: true, pivot: 'center', hidden: true },
     ],
     moves: [
       { at: 0.1, actor: 'bird', do: 'enter', from: { x: 178, y: 16 }, dur: 0.5, ease: 'out' },

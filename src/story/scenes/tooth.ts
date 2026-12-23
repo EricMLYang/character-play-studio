@@ -99,7 +99,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       ...waiting(),
-      { id: 'bug', emoji: '🐛', x: IN_MOUTH.x + 3, y: IN_MOUTH.y - 1, size: 13, float: true, hidden: true },
+      { id: 'bug', emoji: 'prop:caterpillar', x: IN_MOUTH.x + 3, y: IN_MOUTH.y - 1, size: 13, float: true, hidden: true },
       { id: 'candy', emoji: '🍬', x: IN_MOUTH.x - 4, y: IN_MOUTH.y + 1, size: 10, float: true, pivot: 'center', hidden: true },
     ],
     moves: [

@@ -56,9 +56,9 @@ const far: Actor[] = Array.from({ length: FAR_N }, (_, i) => {
 /** 前面的水（畫在角色前面）與兩岸的石頭、草 */
 const front: Actor[] = [
   { id: 'river', emoji: '🟦', x: RIVER_X, y: RIVER_Y, size: 46, float: true, tint: TINT },
-  { id: 'bank0', emoji: '🪨', x: 48, y: 80, size: 9, tint: 'brightness(.85) sepia(.35)' },
+  { id: 'bank0', emoji: 'prop:rock', x: 48, y: 80, size: 9, tint: 'brightness(.85) sepia(.35)' },
   { id: 'bank1', emoji: '🌿', x: 51, y: 85, size: 10 },
-  { id: 'bank2', emoji: '🪨', x: 106, y: 81, size: 10, flip: true, tint: 'brightness(.85) sepia(.35)' },
+  { id: 'bank2', emoji: 'prop:rock', x: 106, y: 81, size: 10, flip: true, tint: 'brightness(.85) sepia(.35)' },
   { id: 'bank3', emoji: '🌿', x: 103, y: 86.5, size: 9, flip: true },
 ]
 /** 河一開始就要是拉好的樣子（0 秒、0 長度的 scaleTo／stretchTo） */
@@ -243,7 +243,7 @@ const river = (() => {
   return scene({
     duration: D,
     bg: BG,
-    actors: stage([...pile, bj('bajie', W1X - 2), { id: 'fish', emoji: '🐠', x: 60, y: 84, size: 12, hidden: true, float: true }]),
+    actors: stage([...pile, bj('bajie', W1X - 2), { id: 'fish', emoji: 'prop:fish', x: 60, y: 84, size: 12, hidden: true, float: true }]),
     moves: [
       ...riverSet,
       { at: 0.1, actor: 'bj', do: 'tilt', amount: -8, dur: 0.3 },
@@ -357,7 +357,7 @@ const crossJump = (() => {
   return scene({
     duration: D,
     bg: BG,
-    actors: w1Actors([{ id: 'fish', emoji: '🐟', x: MX, y: 50, size: 10, hidden: true, flip: true, float: true }]),
+    actors: w1Actors([{ id: 'fish', emoji: 'prop:fish', x: MX, y: 50, size: 10, hidden: true, flip: true, float: true }]),
     moves: [
       ...riverSet,
       // 退後
@@ -452,8 +452,8 @@ const crossWalk = (() => {
     duration: D,
     bg: BG,
     // 游過來看的魚畫在水的前面（看得到牠在水裡游）；咬鼻子的魚從水裡跟著他冒出來，畫在水後面
-    actors: w1Actors([{ id: 'fish2', emoji: '🐟', x: UX + 8, y: 84, size: 10, hidden: true, float: true }],
-      [{ id: 'fish', emoji: '🐠', x: 104, y: 79, size: 12, hidden: true, float: true }]),
+    actors: w1Actors([{ id: 'fish2', emoji: 'prop:fish', x: UX + 8, y: 84, size: 10, hidden: true, float: true }],
+      [{ id: 'fish', emoji: 'prop:fish', x: 104, y: 79, size: 12, hidden: true, float: true }]),
     moves: [
       ...riverSet,
       ...steps,

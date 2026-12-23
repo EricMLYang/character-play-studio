@@ -92,7 +92,7 @@ const scenes: Scenes = {
     actors: [
       { id: 'pig', emoji: 'hero:pig/cold', x: 78, y: G, size: 24 },
       { id: 'ball', emoji: '⚪', x: 78, y: 60, size: 30, hidden: true, pivot: 'center' },
-      { id: 'man', emoji: '⛄', x: 78, y: 64, size: 30, hidden: true },
+      { id: 'man', emoji: 'prop:snowman', x: 78, y: 64, size: 30, hidden: true },
     ],
     moves: [
       { at: 0, actor: 'pig', do: 'shake', amount: 1.2, dur: 0.4 },
@@ -214,7 +214,7 @@ const scenes: Scenes = {
     actors: [
       ...fire,
       { id: 'pig', emoji: 'hero:pig/hungry', x: 78, y: G, size: 24 },
-      { id: 'rock', emoji: '🪨', x: 58, y: 69, size: 16, hidden: true, pivot: 'center' },
+      { id: 'rock', emoji: 'prop:rock', x: 58, y: 69, size: 16, hidden: true, pivot: 'center' },
       { id: 'tooth', emoji: '🦷', x: 66, y: 58, size: 7, hidden: true, float: true, pivot: 'center' },
     ],
     moves: [

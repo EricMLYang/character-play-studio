@@ -634,7 +634,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       door, table, pan(PAN_FLOOR), horse('peek'), train('peek'), cake(CAKE_TABLE),
-      { id: 'bird', emoji: '🐤', x: EGG.x, y: BIRD_Y, size: BIRD, hidden: true, top: true, float: true },
+      { id: 'bird', emoji: 'prop:chick', x: EGG.x, y: BIRD_Y, size: BIRD, hidden: true, top: true, float: true },
       egg(EGG, { top: true }),
       { id: 'lid', emoji: '🥚', ...EGG, size: ES, half: 'top', hidden: true, float: true, pivot: 'center' },
     ],

@@ -131,7 +131,7 @@ const bee = (): Actor => ({ id: 'bee', emoji: 'prop:bee', x: 56, y: 28, size: BS
 // —— 葉子（props-32 leaf）：撞樹時飄下來，落在他頭上
 const leaf = (): Actor => ({ id: 'leaf', emoji: 'prop:leaf', x: 30, y: 30, size: 12, float: true, hidden: true })
 // —— 蝴蝶：慢慢飛的時候從他們旁邊超過去
-const fly = (): Actor => ({ id: 'bf', emoji: '🦋', x: 20, y: 30, size: 11, float: true, hidden: true })
+const fly = (): Actor => ({ id: 'bf', emoji: 'prop:butterfly-side', x: 20, y: 30, size: 11, float: true, hidden: true })
 // —— 打哈欠／睡覺的大符號（🥱、💤）：跟著他的頭
 const nz = (): Actor => ({ id: 'nz', emoji: '🥱', x: 80, y: 10, size: 12, float: true, hidden: true })
 

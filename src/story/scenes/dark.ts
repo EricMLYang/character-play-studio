@@ -191,7 +191,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       moon,
-      { id: 'snake', emoji: '🐍', x: 104, y: 71.5, size: 13, hidden: true, top: true, flip: true },
+      { id: 'snake', emoji: 'prop:snake-flower', x: 104, y: 71.5, size: 13, hidden: true, top: true, flip: true },
       { id: 'hero', emoji: 'hero:cape/surprised', x: X, y: G, size: 24 },
     ],
     moves: [
@@ -237,7 +237,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       moon,
-      { id: 'bear', emoji: '🐻', x: 114, y: 68, size: 20, hidden: true, float: true, tint: 'brightness(0) opacity(.55)' },
+      { id: 'bear', emoji: 'prop:bear', x: 114, y: 68, size: 20, hidden: true, float: true, tint: 'brightness(0) opacity(.55)' },
       hook, lamp,
       { id: 'hero', emoji: 'hero:cape/pose', x: X, y: G, size: 24 },
     ],
@@ -284,10 +284,10 @@ const scenes: Scenes = {
     actors: [
       moon,
       // 跟 shadow 結尾一樣大（20 × 自動放大 1.26 × 2.7 ≈ 68）：直接寫成 size（t = 0 的 scaleTo 自動取景看不到，鏡頭會先推近影子）
-      { id: 'bear', emoji: '🐻', x: 114, y: 68, size: 68, float: true, tint: 'brightness(0) opacity(.55)' },
+      { id: 'bear', emoji: 'prop:bear', x: 114, y: 68, size: 68, float: true, tint: 'brightness(0) opacity(.55)' },
       hook, lamp,
       { id: 'hero', emoji: 'hero:cape/surprised', x: X, y: G, size: 24, tint: 'grayscale(1) brightness(1.1)' },
-      { id: 'cat', emoji: '🐈', x: KIT.x, y: KIT.y, size: 12, hidden: true },
+      { id: 'cat', emoji: 'prop:cat', x: KIT.x, y: KIT.y, size: 12, hidden: true },
     ],
     moves: [
       // 影子一口氣縮小不見
@@ -327,7 +327,7 @@ const scenes: Scenes = {
   'pet:抱': scene({
     duration: 5.0,
     bg: BG,
-    actors: [moon, hook, lamp, { id: 'hero', emoji: 'hero:cape/happy', x: X, y: G, size: 24 }, { id: 'cat', emoji: '🐈', x: KIT.x, y: KIT.y, size: 12 }],
+    actors: [moon, hook, lamp, { id: 'hero', emoji: 'hero:cape/happy', x: X, y: G, size: 24 }, { id: 'cat', emoji: 'prop:cat', x: KIT.x, y: KIT.y, size: 12 }],
     moves: [
       { at: 0.2, actor: 'cat', do: 'squash', amount: 0.25, dur: 0.2 },
       { at: 0.4, actor: 'cat', do: 'moveTo', to: HUG, arc: 12, dur: 0.5, ease: 'out' },
@@ -361,9 +361,9 @@ const scenes: Scenes = {
     actors: [
       moon, hook, lamp,
       { id: 'hero', emoji: 'hero:cape/happy', x: X, y: G, size: 24 },
-      { id: 'fish', emoji: '🐟', x: 110, y: 72, size: 11, hidden: true, pivot: 'center' },
-      { id: 'cat', emoji: '🐈', x: KIT.x, y: KIT.y, size: 12 },
-      { id: 'fish2', emoji: '🐟', x: X, y: 48, size: 11, hidden: true, pivot: 'center', float: true },
+      { id: 'fish', emoji: 'prop:fish', x: 110, y: 72, size: 11, hidden: true, pivot: 'center' },
+      { id: 'cat', emoji: 'prop:cat', x: KIT.x, y: KIT.y, size: 12 },
+      { id: 'fish2', emoji: 'prop:fish', x: X, y: 48, size: 11, hidden: true, pivot: 'center', float: true },
     ],
     moves: [
       { at: 0.2, actor: 'fish', do: 'drop', dur: 0.45 },
@@ -423,7 +423,7 @@ const scenes: Scenes = {
   brave: scene({
     duration: 5.0,
     bg: BG,
-    actors: [moon, hook, lamp, { id: 'hero', emoji: 'hero:cape/happy', x: X, y: G, size: 24 }, { id: 'cat', emoji: '🐈', x: HUG.x, y: HUG.y, size: 12 }],
+    actors: [moon, hook, lamp, { id: 'hero', emoji: 'hero:cape/happy', x: X, y: G, size: 24 }, { id: 'cat', emoji: 'prop:cat', x: HUG.x, y: HUG.y, size: 12 }],
     moves: [
       { at: 0.3, actor: 'cat', do: 'moveTo', to: { x: X, y: 55 }, arc: 8, dur: 0.45 },
       { at: 0.75, actor: 'hero', do: 'swap', emoji: 'hero:cape/pose' },

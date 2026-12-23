@@ -122,7 +122,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       ...field,
-      { id: 'frog', emoji: '🐸', x: 128, y: gy(10), size: 10 },
+      { id: 'frog', emoji: 'prop:frog', x: 128, y: gy(10), size: 10 },
       moon('sleep', SKY_Y),
     ],
     moves: [
@@ -153,7 +153,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       ...field,
-      { id: 'frog', emoji: '🐸', x: 128, y: gy(10), size: 10 },
+      { id: 'frog', emoji: 'prop:frog', x: 128, y: gy(10), size: 10 },
       moon('sleep', SKY_Y),
     ],
     moves: [
@@ -593,7 +593,7 @@ const scenes: Scenes = {
       bamboo(),
       moon('happy', SKY_Y),
       boy('happy'),
-      { id: 'frog', emoji: '🐸', x: 128, y: gy(10), size: 10, hidden: true },
+      { id: 'frog', emoji: 'prop:frog', x: 128, y: gy(10), size: 10, hidden: true },
     ],
     moves: [
       ys(0.3, 'yawn'),

@@ -164,7 +164,7 @@ const FRONT: Item[] = [
   { id: 'f-1', emoji: '🌼', d: 6, off: 0.13, dy: 4 },
   { id: 'f-2', emoji: '🌱', d: 6, off: 0.4, dy: 4.5 },
   { id: 'f-3', emoji: '🌷', d: 6, off: 0.63, dy: 4 },
-  { id: 'f-4', emoji: '🪨', d: 5, off: 0.88, dy: 4.5 },
+  { id: 'f-4', emoji: 'prop:rock', d: 5, off: 0.88, dy: 4.5 },
 ]
 const loopX = (it: Item, phi: number) => {
   const L = X1 - X0
@@ -364,7 +364,7 @@ const E1X = 82
 const E1Y = footY(hillY(E1X) + 3)
 /** 山上的小石頭（他踩到的那顆） */
 const PEB = 78
-const pebble = (more: Partial<Actor> = {}): Actor => ({ id: 'peb', emoji: '🪨', ...seat({ x: PEB, y: hillY(PEB) + 0.6 }, 5), size: sizeFor(5), float: true, ...more })
+const pebble = (more: Partial<Actor> = {}): Actor => ({ id: 'peb', emoji: 'prop:rock', ...seat({ x: PEB, y: hillY(PEB) + 0.6 }, 5), size: sizeFor(5), float: true, ...more })
 /** 山上的鏡頭 */
 const HILLF: Frame = { z: 1.55, c: { x: 72, y: 40 } }
 /** 在山邊搖來搖去（以圓心為支點） */
@@ -441,7 +441,7 @@ const scenes: Scenes = {
     return scene({
       duration: 6.2,
       bg: BG,
-      actors: stage(0, [hillA(), pebble(), { id: 'bf', emoji: '🦋', ...BF0, size: sizeFor(8), float: true, hidden: true }], [], rb('', { hidden: true }), gol('walk', { x: 50, y: fy(50), flip: true })),
+      actors: stage(0, [hillA(), pebble(), { id: 'bf', emoji: 'prop:butterfly-side', ...BF0, size: sizeFor(8), float: true, hidden: true }], [], rb('', { hidden: true }), gol('walk', { x: 50, y: fy(50), flip: true })),
       moves: [
         // 哼著歌走
         { at: 0.05, actor: 'gol', do: 'moveTo', to: { x: 61, y: fy(61) }, dur: 1.15, ease: 'linear' },

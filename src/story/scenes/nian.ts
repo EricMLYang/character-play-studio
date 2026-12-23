@@ -53,7 +53,7 @@ const RING = '#FFD23A'
 
 /** 每一頁都在的背景：房子、屋簷下與天上的紅燈籠、右邊的樹 */
 const decor: Actor[] = [
-  { id: 'house', emoji: '🏠', x: 14, y: 77 - 0.42 * 32, size: 32, tint: 'brightness(.85)' },
+  { id: 'house', emoji: 'prop:house', x: 14, y: 77 - 0.42 * 32, size: 32, tint: 'brightness(.85)' },
   { id: 'tree', emoji: '🌲', x: 156, y: 77 - 0.42 * 34, size: 34, tint: 'brightness(.7)' },
   { id: 'lan0', emoji: '🏮', x: 33, y: 49, size: 9, float: true, tint: LAN_ON },
   { id: 'lan1', emoji: '🏮', x: 50, y: 13, size: 8, float: true, tint: LAN_ON },

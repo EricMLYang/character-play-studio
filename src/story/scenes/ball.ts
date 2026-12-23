@@ -8,7 +8,7 @@ import type { Scenes } from './index'
 // 主角 yang（size 24 站在地上 y = 66.9）；大樹一直在右邊 x 114。等著選的樣子：他站在 x 78、think、球卡在樹上。
 const G = 66.9
 const BG = { top: '#8FCBF2', bottom: '#E4F4FF', floor: '#A8D978', scenery: 'hills' as const }
-const tree = { id: 'tree', emoji: '🌳', x: 114, y: 52.6, size: 58 }
+const tree = { id: 'tree', emoji: 'prop:tree', x: 114, y: 52.6, size: 58 }
 /** 球：在地上的高度、卡在樹上的位置、頂在他頭上的高度 */
 const BALL_Y = 72.8
 const STUCK = { x: 104, y: 38 }

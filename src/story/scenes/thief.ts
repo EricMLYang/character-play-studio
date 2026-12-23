@@ -255,7 +255,7 @@ const scenes: Scenes = {
     duration: 6.6,
     bg: BG,
     ...(() => {
-      const X = crossOut(4.75, '🐘', 6.0)
+      const X = crossOut(4.75, 'prop:elephant', 6.0)
       const EX = 18
       const ey = 77 - 0.42 * 52
       return {
@@ -361,7 +361,7 @@ const scenes: Scenes = {
     duration: 6.8,
     bg: BG,
     ...(() => {
-      const X = crossOut(5.0, '🐍', 6.2)
+      const X = crossOut(5.0, 'prop:snake-flower', 6.2)
       const SX = 52
       const sy = 77 - 0.42 * 18
       /** 蛇頭（🐍 的頭在右上角）頂上；羽毛（float、以中心轉）立起來時中心在這上面 */
@@ -374,7 +374,7 @@ const scenes: Scenes = {
         actors: [
           { ...ears },
           ...room,
-          { id: 'snake', emoji: '🐍', x: SX, y: sy, size: 18, hidden: true },
+          { id: 'snake', emoji: 'prop:snake-flower', x: SX, y: sy, size: 18, hidden: true },
           { id: 'f0', emoji: 'prop:feather', ...f0, size: 12, hidden: true, float: true, pivot: 'center' as const },
           { id: 'f1', emoji: 'prop:feather', ...f1, size: 12, hidden: true, float: true, flip: true, pivot: 'center' as const },
           pigAt('think'),

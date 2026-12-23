@@ -14,8 +14,8 @@ import type { Scenes } from './index'
 // heavy 之後飛碟停在地上 LAND（只剩盤子）、外星人站在 x 104：gift 三段開頭結尾、bye 的開頭都是這樣。
 const G = 66.9
 const BG = { top: '#121842', bottom: '#3B4486', floor: '#5E7F62', scenery: 'night' as const }
-const house = { id: 'house', emoji: '🏠', x: 18, y: 66.1, size: 26 }
-const tree = { id: 'tree', emoji: '🌳', x: 144, y: 64.4, size: 30 }
+const house = { id: 'house', emoji: 'prop:house', x: 18, y: 66.1, size: 26 }
+const tree = { id: 'tree', emoji: 'prop:tree', x: 144, y: 64.4, size: 30 }
 /** 飛碟停在上方等著的位置 */
 const UFO = { x: 80, y: 23 }
 /** 被吸進飛碟的那一點 */
@@ -158,7 +158,7 @@ const scenes: Scenes = {
     return scene({
       duration: 5.8,
       bg: BG,
-      actors: [house, tree, ufo, { id: 'cow', emoji: '🐄', x: 84, y: CG, size: 26, hidden: true, pivot: 'center' }],
+      actors: [house, tree, ufo, { id: 'cow', emoji: 'prop:cow-drink', x: 84, y: CG, size: 26, hidden: true, pivot: 'center' }],
       moves: ([
         { at: 0.1, actor: 'cow', do: 'enter', from: { x: 178, y: CG }, dur: 0.9, ease: 'out' },
         // 低頭吃草
@@ -294,7 +294,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       house, tree, ufo,
-      { id: 'cow', emoji: '🐄', x: 40, y: CG, size: 26, hidden: true },
+      { id: 'cow', emoji: 'prop:cow-drink', x: 40, y: CG, size: 26, hidden: true },
       { id: 'dad', emoji: 'prop:dad-shock', x: 118, y: DG, size: 32, hidden: true },
       { id: 'pig', emoji: 'hero:pig/dizzy', x: 40, y: 47, size: 24, hidden: true, float: true },
       { id: 'alien', emoji: 'hero:alien/dizzy', ...HATCH, size: 24, hidden: true },

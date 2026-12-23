@@ -973,7 +973,7 @@ const scenes: Scenes = {
     return scene({
       duration: 6.2,
       bg: BG,
-      actors: camp(bf('shh', { x: DRINKX }), { water: { hidden: true }, front: [{ id: 'fish', emoji: '🐟', ...FISH, size: 9, float: true, hidden: true }] }),
+      actors: camp(bf('shh', { x: DRINKX }), { water: { hidden: true }, front: [{ id: 'fish', emoji: 'prop:fish', ...FISH, size: 9, float: true, hidden: true }] }),
       moves: [
         ...z.moves,
         ...flicker(0.1, 6.2),

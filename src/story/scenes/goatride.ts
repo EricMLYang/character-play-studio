@@ -40,7 +40,7 @@ export default {
     cues: [{ at: 0.4, say: '太快了，山羊在後面！' }, sound(0.25, 'whoosh'), sound(1.2, 'plop'), sound(2.5, 'boing')],
   }),
   'ride:慢': scene({
-    bg, duration: 4.6, actors: [...riding, actor('bug', '🐛', 115, 72, 12, true)],
+    bg, duration: 4.6, actors: [...riding, actor('bug', 'prop:caterpillar', 115, 72, 12, true)],
     moves: [act(0.15, 'bug', 'pop', 0.35), ...ride(0.2, 71, 2.9), move(0.55, 'bug', 37, 72, 2.65),
       act(0.55, 'bug', 'bounce', 2.65, 4), goat(1.8, 'surprised'), goat(2.6, 'dizzy'),
       act(3.2, 'bug', 'vanish', 0.55), goat(3.6, 'perch'), ...ride(3.6, 74, 0.7)],

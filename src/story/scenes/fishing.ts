@@ -108,7 +108,7 @@ const scenes: Scenes = {
       tree, pond(), boy(),
       dad('idle'),
       { ...net(true), x: 98, y: gy(NS) },
-      { id: 'fish', emoji: '🐟', x: WATER.x, y: WATER.y, size: 18, float: true, pivot: 'center', hidden: true },
+      { id: 'fish', emoji: 'prop:fish', x: WATER.x, y: WATER.y, size: 18, float: true, pivot: 'center', hidden: true },
     ],
     moves: [
       // 大魚跳出來又鑽回去
@@ -228,7 +228,7 @@ const scenes: Scenes = {
   'catch:蛇': scene({
     duration: 8.0,
     bg: BG,
-    actors: [...waiting(), { id: 'snake', emoji: '🐍', x: IN_NET.x, y: IN_NET.y + 2, size: 24, flip: true, float: true, hidden: true }],
+    actors: [...waiting(), { id: 'snake', emoji: 'prop:snake-flower', x: IN_NET.x, y: IN_NET.y + 2, size: 24, flip: true, float: true, hidden: true }],
     moves: [
       netStartIn,
       es(0.1, 'happy'),
@@ -490,7 +490,7 @@ const scenes: Scenes = {
     actors: [
       tree, pond(), boy('happy'), dad('happy'), net(),
       { id: 'star', emoji: '⭐', ...SKY_STAR, size: 10, float: true, pivot: 'center', tint: POND_GLOW },
-      { id: 'fish', emoji: '🐟', x: WATER.x, y: WATER.y, size: 20, float: true, pivot: 'center', hidden: true },
+      { id: 'fish', emoji: 'prop:fish', x: WATER.x, y: WATER.y, size: 20, float: true, pivot: 'center', hidden: true },
     ],
     moves: [
       netStartIn,

@@ -691,7 +691,7 @@ const scenes: Scenes = {
         { id: 'wave', emoji: 'prop:dk-wave', x: WX, y: WY, size: WS, flip: true, hidden: true },
         { id: 'wave3', emoji: 'prop:dk-wave', x: 180, y: gy(SS), size: SS, flip: true, hidden: true },
         cake(), ...flames(FLAME_K2),
-        { id: 'fish', emoji: '🐟', ...FISH, size: 8, float: true, hidden: true },
+        { id: 'fish', emoji: 'prop:fish', ...FISH, size: 8, float: true, hidden: true },
         cr('crab-guard-scared'), sh('shrimp-guard-scared'), dk('surprised'),
         { id: 'weed', emoji: '🌿', ...onDk(0.55, 0.14), size: 9, float: true, hidden: true },
         { id: 'splash', emoji: 'prop:splash', x: GX, y: gy(30), size: 30, hidden: true },

@@ -920,7 +920,7 @@ const scenes: Scenes = {
       bg: BG,
       actors: [...room(), nest(), bot('bow'), ...cm0(SWAL, 'surprised', P0),
         { id: 'mom', emoji: 'prop:swallow', x: 92, y: 22, size: 24, float: true, hidden: true },
-        { id: 'worm', emoji: '🐛', ...wormAt(MOMP), size: 7, float: true, pivot: 'center', hidden: true },
+        { id: 'worm', emoji: 'prop:caterpillar', ...wormAt(MOMP), size: 7, float: true, pivot: 'center', hidden: true },
         nestFront()],
       ...b.out(),
       camera: [start(CW), ...b.out().camera],

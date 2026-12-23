@@ -2,25 +2,26 @@ import { scene } from '../scene'
 import type { Scenes } from './index'
 
 // 小龍愛吃：小龍走進樹林，張大嘴等吃的。西瓜一口吞、辣椒吃下去噴火燒焦大樹、毛毛蟲在嘴裡跳把他帶著亂彈；
-// 吃完肚子鼓起來、打嗝、仰天倒下；夜裡睡著了，肚子裡的蟲還在唱歌。
+// 吃完肚子鼓起來、打嗝、往後一坐；夜裡睡著了，肚子裡的蟲還在唱歌。
 // 主角 dino（size 24 站在地上 y = 66.9），臉朝左，嘴巴在左上；吃的東西都從左邊來。
 // 三段 eat 誰先誰後都可能：開頭結尾都是 WAIT（x 90、張大嘴 roar、原本的大小、沒有染色）。
 const G = 66.9
 const X = 90
 const BG = { top: '#9FD6EE', bottom: '#E4F5DD', floor: '#86C266', scenery: 'forest' as const }
 /** 左邊那棵大樹：每一頁都在（辣椒的火會把它燒焦） */
-const tree = { id: 'tree', emoji: '🌳', x: 30, y: 64.4, size: 30 }
+const tree = { id: 'tree', emoji: 'prop:tree', x: 30, y: 64.4, size: 30 }
 /** 等著吃的樣子 */
 const wait = { id: 'dino', emoji: 'hero:dino/roar', x: X, y: G, size: 24 }
 /** 嘴巴大概在這裡（張嘴 roar、站在 X） */
 const MOUTH = { x: 80, y: 50 }
-/** 吃飽以後走到樹旁邊、往後一倒（肚子朝天）的位置；最後一頁躺著，肚子與嘴巴大概在這裡 */
+/** 吃飽以後走到樹旁邊、往後一坐（身體後仰 LEAN 度）打瞌睡；最後一頁坐著睡，肚子與嘴巴大概在這裡 */
 const LIE = 62
-const BELLY = { x: 71, y: 58 }
-const MOUTH_UP = { x: 80, y: 54 }
-/** 躺著時頭上（效果的錨點跟著頭，但不會跟著身體轉，所以最後一頁的效果都寫固定位置） */
-const HEAD_UP = { x: 94, y: 48 }
-/** 倒下以後（full 的結尾到 night 整段）鏡頭定在這裡：躺著的身體比引擎估的範圍寬，自動取景會切到他 */
+const LEAN = 14
+const BELLY = { x: 61, y: 65 }
+const MOUTH_UP = { x: 57, y: 57 }
+/** 後仰時頭上（效果的錨點跟著頭，但不會跟著身體轉，所以最後一頁的效果都寫固定位置） */
+const HEAD_UP = { x: 74, y: 45 }
+/** 坐下以後（full 的結尾到 night 整段）鏡頭定在這裡，樹、小龍、月亮都看得到 */
 const BED_CAM = { at: -1, dur: 0.01, do: 'zoom' as const, amount: 1.3, to: { x: 80, y: 52 } }
 
 const scenes: Scenes = {
@@ -68,7 +69,7 @@ const scenes: Scenes = {
     actors: [
       tree,
       wait,
-      { id: 'melon', emoji: '🍉', x: 66, y: 66, size: 16, hidden: true, pivot: 'center' },
+      { id: 'melon', emoji: 'prop:watermelon', x: 66, y: 66, size: 16, hidden: true, pivot: 'center' },
     ],
     moves: [
       { at: 0.1, actor: 'melon', do: 'enter', from: { x: -10, y: 66 }, arc: 14, dur: 0.7, ease: 'out' },
@@ -182,7 +183,7 @@ const scenes: Scenes = {
     actors: [
       tree,
       wait,
-      { id: 'bug', emoji: '🐛', x: 44, y: 70, size: 11, hidden: true, flip: true },
+      { id: 'bug', emoji: 'prop:caterpillar', x: 44, y: 70, size: 11, hidden: true, flip: true },
     ],
     moves: [
       { at: 0.1, actor: 'bug', do: 'enter', from: { x: -8, y: 70 }, arc: 8, dur: 0.45, ease: 'linear' },
@@ -240,7 +241,7 @@ const scenes: Scenes = {
     ],
   }),
 
-  // 小龍肚大大。他好累。——肚子一鼓一鼓脹起來，打一個大嗝把樹葉吹掉，眼皮好重，搖搖晃晃往後一倒、肚子朝天
+  // 小龍肚大大。他好累。——肚子一鼓一鼓脹起來，打一個大嗝把樹葉吹掉，眼皮好重，搖搖晃晃往後一坐
   full: scene({
     duration: 6.0,
     bg: BG,
@@ -256,11 +257,14 @@ const scenes: Scenes = {
       { at: 2.4, actor: 'dino', do: 'swap', emoji: 'hero:dino/roar' },
       { at: 2.4, actor: 'dino', do: 'squash', amount: 0.2, dur: 0.3 },
       { at: 2.45, actor: 'tree', do: 'tilt', amount: -10, dur: 0.6 },
-      // 好累：搖搖晃晃走到樹下，往後一倒
+      // 好累：搖搖晃晃走到樹下，往後一坐
       { at: 3.2, actor: 'dino', do: 'swap', emoji: 'hero:dino/dizzy' },
       { at: 3.4, actor: 'dino', do: 'moveTo', to: { x: LIE, y: G }, dur: 0.9 },
       { at: 3.4, actor: 'dino', do: 'tilt', amount: 8, dur: 0.9 },
-      { at: 4.45, actor: 'dino', do: 'rotateTo', amount: 90, dur: 0.45, ease: 'in' },
+      { at: 4.45, actor: 'dino', do: 'rotateTo', amount: LEAN, dur: 0.35, ease: 'in' },
+      { at: 4.8, actor: 'dino', do: 'squash', amount: 0.3, dur: 0.35 },
+      // 肚子一上一下，睡著了
+      { at: 5.25, actor: 'dino', do: 'squash', amount: 0.07, dur: 0.75 },
     ],
     fx: [
       { at: 0.5, kind: 'pop', actor: 'dino', emoji: '❗', dur: 0.4 },
@@ -270,6 +274,7 @@ const scenes: Scenes = {
       { at: 3.3, kind: 'sweat', actor: 'dino' },
       { at: 3.3, kind: 'pop', actor: 'dino', emoji: '🥱', dx: -14, dur: 1.0 },
       { at: 4.95, kind: 'puff', actor: 'dino', dur: 0.5 },
+      { at: 5.2, kind: 'zzz', ...HEAD_UP, dur: 0.8 },
     ],
     camera: [
       { ...BED_CAM, at: 4.2, dur: 0.6 },
@@ -284,7 +289,7 @@ const scenes: Scenes = {
     ],
   }),
 
-  // 夜晚，蟲在他的肚子裡叫。——天黑了，小龍肚子朝天呼呼大睡；肚子一鼓一鼓發亮、冒出音符，整隻被頂得彈起來，
+  // 夜晚，蟲在他的肚子裡叫。——天黑了，小龍坐著呼呼大睡；肚子一鼓一鼓發亮、冒出音符，整隻被頂得彈起來，
   // 吵醒了瞪著肚子……毛毛蟲從他嘴裡探出頭揮手唱歌，又縮回去。小龍無奈，繼續睡
   night: scene({
     duration: 7.6,
@@ -294,12 +299,13 @@ const scenes: Scenes = {
       { ...wait, x: LIE, emoji: 'hero:dino/dizzy' },
       { id: 'moon', emoji: '🌙', x: 122, y: 25, size: 12, hidden: true, float: true, top: true },
       ...(['🎵', '🎶', '🎵'] as const).map((emoji, i) => ({ id: `n${i}`, emoji, ...BELLY, size: 9, hidden: true, float: true, top: true })),
-      { id: 'bug', emoji: '🐛', ...MOUTH_UP, size: 10, hidden: true, top: true, flip: true },
+      { id: 'bug', emoji: 'prop:caterpillar', ...MOUTH_UP, size: 10, hidden: true, top: true, flip: true },
     ],
     moves: [
-      // 接上一頁：倒下來的樣子（同一刻轉好，看起來就是一直躺著）
+      // 接上一頁：坐著後仰的樣子（同一刻轉好，看起來就是一直坐著）
       { at: 0, actor: 'dino', do: 'scaleTo', amount: 1.3225, dur: 0 },
-      { at: 0, actor: 'dino', do: 'rotateTo', amount: 90, dur: 0 },
+      { at: 0, actor: 'dino', do: 'rotateTo', amount: LEAN, dur: 0 },
+      ...[0.3, 1.2, 6.75].map((at) => ({ at, actor: 'dino', do: 'squash' as const, amount: 0.07, dur: 0.8 })),
       { at: 0.4, actor: 'moon', do: 'pop', dur: 0.4 },
       // 肚子裡的蟲在唱：一下、兩下、三下，越來越大聲
       ...[2.2, 2.8, 3.4].flatMap((at, i) => [
@@ -314,7 +320,7 @@ const scenes: Scenes = {
       { at: 4.2, actor: 'dino', do: 'shake', amount: 1.2, dur: 0.4 },
       // 蟲從嘴裡探頭出來揮手
       { at: 5.0, actor: 'bug', do: 'pop', dur: 0.25 },
-      { at: 5.0, actor: 'bug', do: 'moveTo', to: { x: MOUTH_UP.x, y: MOUTH_UP.y - 8 }, dur: 0.3, ease: 'out' },
+      { at: 5.0, actor: 'bug', do: 'moveTo', to: { x: MOUTH_UP.x - 11, y: MOUTH_UP.y + 1 }, dur: 0.3, ease: 'out' },
       { at: 5.4, actor: 'bug', do: 'tilt', amount: 15, dur: 0.6 },
       { at: 6.1, actor: 'bug', do: 'moveTo', to: MOUTH_UP, dur: 0.25, ease: 'in' },
       { at: 6.35, actor: 'bug', do: 'vanish', dur: 0.06 },
@@ -328,7 +334,7 @@ const scenes: Scenes = {
     ],
     // 接上一頁結尾的鏡頭，整段定住（自動取景會去框頭上的蟲、把小龍切掉）
     camera: [BED_CAM, { at: 4.2, dur: 0.3, do: 'shake', amount: 0.8 }],
-    lights: [{ at: 0, dur: 0.8, level: 0.5 }],
+    lights: [{ at: 0, dur: 0.8, level: 0.4 }],
     cues: [
       { at: 1.0, say: '夜晚，蟲在他的肚子裡叫。' },
       { at: 2.2, sfx: 'blip' },

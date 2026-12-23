@@ -108,7 +108,7 @@ const scenes: Scenes = {
       dino('idle', DX, { hidden: true }),
       beast('nian', 176),
       door,
-      { id: 'fly', emoji: '🦋', x: -10, y: 40, size: 11, float: true, flip: true },
+      { id: 'fly', emoji: 'prop:butterfly-side', x: -10, y: 40, size: 11, float: true, flip: true },
     ],
     moves: [
       // 門後面有人：門先抖兩下

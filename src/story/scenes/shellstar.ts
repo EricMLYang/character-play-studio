@@ -27,7 +27,7 @@ export default {
     cues: [{ at: 0.35, say: '鐵甲龜說，跳到我的甲上！' }, sound(2.3, 'clink'), sound(3.1, 'blip')],
   }),
   'jump:象': scene({
-    bg, duration: 4.7, actors: jumper('🐘', 25),
+    bg, duration: 4.7, actors: jumper('prop:elephant', 25),
     moves: [...leap, move(1.5, 'pet', 63, 66, 0.45), move(1.5, 'turtle', 104, 64, 1.55, 35),
       act(1.5, 'turtle', 'spin', 1.55), turtle(3.05, 'dizzy'), act(3.3, 'pet', 'vanish', 0.45),
       move(3.6, 'turtle', 82, 64, 0.7, 7), turtle(4.3, 'shell')],
@@ -36,7 +36,7 @@ export default {
     cues: [{ at: 0.45, say: '小象沒飛，鐵甲龜飛了！' }, sound(1.5, 'boing'), sound(3.05, 'bonk')],
   }),
   'jump:蛇': scene({
-    bg, duration: 4.2, actors: jumper('🐍', 19),
+    bg, duration: 4.2, actors: jumper('prop:snake-flower', 19),
     moves: [...leap, act(1.5, 'pet', 'spin', 0.6), swap(2, 'pet', '🟢'), turtle(2.1, 'peek'),
       move(2.1, 'pet', 51, 69, 0.85, 14), act(3, 'pet', 'bounce', 0.7, 5), act(3.7, 'pet', 'vanish', 0.3), turtle(4, 'shell')],
     fx: [{ at: 2, kind: 'puff', actor: 'pet' }],
