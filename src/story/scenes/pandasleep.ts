@@ -149,8 +149,8 @@ const CAST = (o: Over = {}): Actor[] => {
   const a: Actor[] = [
     { id: 'moon', emoji: 'prop:moon-sleep', ...MOON, size: MOON_S, float: true },
     { id: 'pil', emoji: 'prop:pillow', ...PIL, size: PIL_S },
-    { id: 'dad', emoji: 'prop:dad', x: 190, y: DY, size: DS, hidden: true },
-    { id: 'mom', emoji: 'prop:mom', x: 190, y: MY, size: MS, hidden: true },
+    { id: 'dad', emoji: 'hero:eric/idle', x: 190, y: DY, size: DS, hidden: true },
+    { id: 'mom', emoji: 'hero:three/idle', x: 190, y: MY, size: MS, hidden: true },
     { id: 'frog', emoji: 'prop:frog', x: 190, y: FY, size: FS, hidden: true },
     { id: 'pd', emoji: H('flat'), x: PX, y: G, size: S },
     { id: 'cloud', emoji: 'prop:cloud-happy', x: 40, y: 30, size: 30, hidden: true, float: true },
@@ -174,8 +174,8 @@ const W1 = (o: Over = {}) => CAST(o)
 const W2 = (o: Over = {}) => {
   const base: Over = {
     frog: { emoji: 'prop:frog-tired', x: FX2, y: gy(FS * 0.85), size: r2(FS * 0.85), hidden: false },
-    mom: { emoji: 'prop:mom-tired', x: MX2, y: MY, hidden: false },
-    dad: { emoji: 'prop:dad', x: DX2, y: DY, hidden: false },
+    mom: { emoji: 'hero:three/tired', x: MX2, y: MY, hidden: false },
+    dad: { emoji: 'hero:eric/idle', x: DX2, y: DY, hidden: false },
   }
   for (const [id, v] of Object.entries(o)) base[id] = { ...base[id], ...v }
   return CAST(base)
@@ -380,11 +380,11 @@ const scenes: Scenes = {
     const b = new Bag()
     // 走進來，抱抱心心
     b.m(at0(0.02, 'mom', { x: 172, y: MY }), mv(0.04, 'mom', 'pop', { dur: 0.05 }), to(0.06, 'mom', 0.55, { x: 120, y: MY }, { ease: 'out' }))
-    b.m(mv(0.65, 'mom', 'swap', { emoji: 'prop:mom-hug' }), mv(0.65, 'mom', 'hop', { amount: 2, dur: 0.2 }))
+    b.m(mv(0.65, 'mom', 'swap', { emoji: 'hero:three/hug' }), mv(0.65, 'mom', 'hop', { amount: 2, dur: 0.2 }))
     b.s(0.65, 'blip')
     // 蹲下來
-    b.m(mv(0.95, 'mom', 'swap', { emoji: 'prop:mom' }), to(0.95, 'mom', 0.25, { x: 106, y: MY }))
-    b.m(mv(1.2, 'mom', 'swap', { emoji: 'prop:mom-open' }))
+    b.m(mv(0.95, 'mom', 'swap', { emoji: 'hero:three/idle' }), to(0.95, 'mom', 0.25, { x: 106, y: MY }))
+    b.m(mv(1.2, 'mom', 'swap', { emoji: 'hero:three/reach' }))
     b.m(pose(1.0, 'sleep'), mv(1.0, 'pd', 'squash', { amount: 0.1, dur: 0.2 }))
     b.f({ at: 1.15, kind: 'zzz', actor: 'pd', dx: 6, dy: -2, dur: 0.9, scale: 0.7 })
     // 拍一拍，一下比一下用力
@@ -414,10 +414,10 @@ const scenes: Scenes = {
     b.s(LAND, 'bonk')
     b.c({ at: LAND, dur: 0.25, do: 'shake', amount: 0.8 })
     // 媽媽摀嘴、抱歉，輕輕走掉
-    b.m(mv(2.85, 'mom', 'swap', { emoji: 'prop:mom' }), mv(2.85, 'mom', 'hop', { amount: 3, dur: 0.2 }))
+    b.m(mv(2.85, 'mom', 'swap', { emoji: 'hero:three/surprised' }), mv(2.85, 'mom', 'hop', { amount: 3, dur: 0.2 }))
     b.f({ at: 2.9, kind: 'sweat', actor: 'mom', dur: 0.6 })
-    b.m(mv(3.6, 'mom', 'swap', { emoji: 'prop:mom-hug' }), mv(3.6, 'mom', 'hop', { amount: 2, dur: 0.2 }))
-    b.m(mv(4.05, 'mom', 'swap', { emoji: 'prop:mom' }), to(4.05, 'mom', 0.6, { x: 172, y: MY }, { ease: 'in' }), mv(4.67, 'mom', 'vanish', { dur: 0.01 }))
+    b.m(mv(3.6, 'mom', 'swap', { emoji: 'hero:three/bow' }), mv(3.6, 'mom', 'hop', { amount: 2, dur: 0.2 }))
+    b.m(mv(4.05, 'mom', 'swap', { emoji: 'hero:three/idle' }), to(4.05, 'mom', 0.6, { x: 172, y: MY }, { ease: 'in' }), mv(4.67, 'mom', 'vanish', { dur: 0.01 }))
     b.c(frame(2.4, 0.3, view(1.15, 14, 6)), frame(3.5, 0.4, FW1))
     b.say(0.3, '是媽媽！媽媽拍一拍，熊貓飛起來了！')
     return scene({ duration: 5.2, bg: NIGHT, actors: W1(), ...b.out(), camera: [start(FW1), ...b.out().camera] })
@@ -433,7 +433,7 @@ const scenes: Scenes = {
     // 走進來，蹲下來翻開書
     b.m(at0(0.02, 'dad', { x: 174, y: DY }), mv(0.04, 'dad', 'pop', { dur: 0.05 }), to(0.06, 'dad', 0.55, { x: DX1, y: DY }, { ease: 'out' }))
     const HANDS: Vec = { x: r1(DX1 - 0.25 * DS), y: r1(DY + 0.0 * DS) }
-    b.m(mv(0.65, 'dad', 'swap', { emoji: 'prop:dad-catch' }), at0(0.65, 'book', HANDS), mv(0.67, 'book', 'pop', { dur: 0.15 }))
+    b.m(mv(0.65, 'dad', 'swap', { emoji: 'hero:eric/reach' }), at0(0.65, 'book', HANDS), mv(0.67, 'book', 'pop', { dur: 0.15 }))
     b.f({ at: 0.67, kind: 'burst', ...HANDS, emoji: '✨', n: 4, dur: 0.35, scale: 0.6 })
     b.s(0.65, 'poof')
     // 唸書：書晃一晃
@@ -447,16 +447,15 @@ const scenes: Scenes = {
     b.m(mv(1.35, 'dad', 'tilt', { amount: 12, dur: 0.3 }))
     const YAWN = 1.7
     const UP: Vec = { x: r1(DX1 - 0.34 * DS), y: r1(DY - 0.36 * DS) }
-    b.m(mv(YAWN, 'dad', 'swap', { emoji: 'prop:dad-throw' }), to(YAWN, 'book', 0.15, UP))
+    b.m(mv(YAWN, 'dad', 'swap', { emoji: 'hero:eric/yawn' }), to(YAWN, 'book', 0.15, UP))
     b.f({ at: r2(YAWN + 0.05), kind: 'blow', actor: 'dad', dx: -3, dy: -12, to: { x: DX1 - 22, y: 30 }, n: 3, dur: 0.5 })
     b.s(YAWN, 'deflate')
     // 咚一聲倒下去睡著了，書蓋在臉上
     const FALL = 2.1
     const THUD = 2.4
-    // 倒在地上：轉 -90 度的同時往下沉，讓身體貼著地
-    const LIE = 8
-    b.m(mv(FALL, 'dad', 'swap', { emoji: 'prop:dad' }), mv(FALL, 'dad', 'rotateTo', { amount: -90, dur: r2(THUD - FALL), ease: 'in' }), to(FALL, 'dad', r2(THUD - FALL), { x: DX1, y: r1(DY + LIE) }, { ease: 'in' }))
-    const FACE: Vec = { x: r1(DX1 - 0.68 * DS), y: 66 + LIE - 4 }
+    // 倒在地上：往左歪，落地那一刻換成趴著睡的圖
+    b.m(mv(FALL, 'dad', 'tilt', { amount: -30, dur: r2(THUD - FALL) }), mv(THUD, 'dad', 'swap', { emoji: 'hero:eric/sleep' }), mv(THUD, 'dad', 'squash', { amount: 0.2, dur: 0.25 }))
+    const FACE: Vec = { x: r1(DX1 - 0.14 * DS), y: r1(DY + 0.16 * DS) }
     b.m(mv(FALL, 'book', 'swap', { emoji: 'prop:book-tent' }), to(FALL, 'book', r2(THUD - FALL + 0.1), FACE, { arc: 8 }))
     b.f({ at: THUD, kind: 'puff', x: DX1 - 16, y: 76, dur: 0.45, scale: 1.1 })
     b.s(THUD, 'bonk')
@@ -476,7 +475,7 @@ const scenes: Scenes = {
     const WAKE = 4.35
     b.m(to(BIG, 'book', 0.25, { x: FACE.x + 6, y: 36 }, { ease: 'out' }), mv(BIG, 'book', 'rotateTo', { amount: 360, dur: 0.45 }))
     b.s(BIG, 'whoosh')
-    b.m(mv(WAKE, 'dad', 'rotateTo', { amount: 90, dur: 0.2, ease: 'out' }), to(WAKE, 'dad', 0.2, { x: DX1, y: DY }, { ease: 'out' }), mv(WAKE, 'dad', 'swap', { emoji: 'prop:dad-shock' }), mv(WAKE, 'dad', 'hop', { amount: 3, dur: 0.2 }))
+    b.m(mv(WAKE, 'dad', 'swap', { emoji: 'hero:eric/surprised' }), mv(WAKE, 'dad', 'hop', { amount: 3, dur: 0.2 }))
     b.f({ at: r2(WAKE + 0.05), kind: 'sweat', actor: 'dad', dur: 0.6 })
     b.s(WAKE, 'blip')
     const CATCH: Vec = { x: r1(DX1 - 0.3 * DS), y: r1(DY - 0.1 * DS) }
@@ -484,7 +483,7 @@ const scenes: Scenes = {
     b.m(pose(WAKE, 'surprised'), mv(WAKE, 'pd', 'hop', { amount: 2, dur: 0.18 }))
     // 不好意思地走掉；熊貓趴回去
     const GO = 4.75
-    b.m(mv(GO, 'dad', 'swap', { emoji: 'prop:dad' }), to(GO, 'dad', 0.55, { x: 176, y: DY }, { ease: 'in' }), to(GO, 'book', 0.55, { x: 176 - (DX1 - CATCH.x), y: CATCH.y }, { ease: 'in' }))
+    b.m(mv(GO, 'dad', 'swap', { emoji: 'hero:eric/idle' }), to(GO, 'dad', 0.55, { x: 176, y: DY }, { ease: 'in' }), to(GO, 'book', 0.55, { x: 176 - (DX1 - CATCH.x), y: CATCH.y }, { ease: 'in' }))
     b.m(mv(r2(GO + 0.57), 'dad', 'vanish', { dur: 0.01 }), mv(r2(GO + 0.57), 'book', 'vanish', { dur: 0.01 }))
     const DOWN = 4.85
     b.m(pose(DOWN, 'flat'), mv(DOWN, 'pd', 'flip'), at0(DOWN, 'pd', { x: PX, y: G }), mv(DOWN, 'pd', 'squash', { amount: 0.2, dur: 0.22 }))
@@ -508,12 +507,12 @@ const scenes: Scenes = {
     b.s(0.06, 'boing').s(0.8, 'deflate')
     // 媽媽走回來，累得坐在地上
     b.m(at0(0.15, 'mom', { x: 174, y: MY }), mv(0.17, 'mom', 'pop', { dur: 0.05 }), to(0.2, 'mom', 0.6, { x: MX2, y: MY }, { ease: 'out' }))
-    b.m(mv(0.9, 'mom', 'swap', { emoji: 'prop:mom-tired' }), mv(0.9, 'mom', 'squash', { amount: 0.15, dur: 0.2 }))
+    b.m(mv(0.9, 'mom', 'swap', { emoji: 'hero:three/tired' }), mv(0.9, 'mom', 'squash', { amount: 0.15, dur: 0.2 }))
     b.f({ at: 0.95, kind: 'sweat', actor: 'mom', dur: 0.6 })
     b.s(0.9, 'plop')
     // 爸爸走回來，伸懶腰打哈欠
     b.m(at0(0.35, 'dad', { x: 176, y: DY }), mv(0.37, 'dad', 'pop', { dur: 0.05 }), to(0.4, 'dad', 0.6, { x: DX2, y: DY }, { ease: 'out' }))
-    b.m(mv(1.1, 'dad', 'swap', { emoji: 'prop:dad-throw' }), mv(1.55, 'dad', 'swap', { emoji: 'prop:dad' }))
+    b.m(mv(1.1, 'dad', 'swap', { emoji: 'hero:eric/yawn' }), mv(1.55, 'dad', 'swap', { emoji: 'hero:eric/idle' }))
     b.f({ at: 1.15, kind: 'blow', actor: 'dad', dx: -3, dy: -12, to: { x: DX2 - 22, y: 30 }, n: 3, dur: 0.5 })
     b.s(1.1, 'deflate')
     // 熊貓一下子站起來，眼睛瞪得好大
@@ -525,7 +524,7 @@ const scenes: Scenes = {
     // 回頭看大家打瞌睡
     b.m(mv(2.7, 'pd', 'flip'), mv(2.7, 'pd', 'hop', { amount: 2, dur: 0.18 }))
     b.m(mv(2.85, 'frog', 'tilt', { amount: 14, dur: 0.5 }), mv(3.0, 'mom', 'tilt', { amount: -12, dur: 0.5 }))
-    b.m(mv(3.05, 'dad', 'swap', { emoji: 'prop:dad-throw' }), mv(3.45, 'dad', 'swap', { emoji: 'prop:dad' }))
+    b.m(mv(3.05, 'dad', 'swap', { emoji: 'hero:eric/yawn' }), mv(3.45, 'dad', 'swap', { emoji: 'hero:eric/idle' }))
     b.f({ at: 3.1, kind: 'blow', actor: 'dad', dx: -3, dy: -12, to: { x: DX2 - 22, y: 30 }, n: 3, dur: 0.45 })
     b.s(3.05, 'deflate')
     // 又趴回去瞪大眼睛
@@ -598,9 +597,9 @@ const scenes: Scenes = {
     snore(b, 'pd', 3.45, 5.0, { dx: 6, dy: -2 })
     // 幫手們開心
     const fp = frogPoser('frog-tired')
-    b.m(mv(3.55, 'mom', 'swap', { emoji: 'prop:mom-hug' }), mv(3.55, 'mom', 'hop', { amount: 2, dur: 0.2 }))
+    b.m(mv(3.55, 'mom', 'swap', { emoji: 'hero:three/hug' }), mv(3.55, 'mom', 'hop', { amount: 2, dur: 0.2 }))
     b.m(fp(3.75, 'frog'), mv(3.75, 'frog', 'hop', { amount: 3, dur: 0.2 }))
-    b.m(mv(3.95, 'dad', 'swap', { emoji: 'prop:dad-flex' }), mv(3.95, 'dad', 'hop', { amount: 2, dur: 0.2 }))
+    b.m(mv(3.95, 'dad', 'swap', { emoji: 'hero:eric/smug' }), mv(3.95, 'dad', 'hop', { amount: 2, dur: 0.2 }))
     b.s(3.55, 'blip')
     b.c(frame(1.9, 0.4, viewC(1.5, 58, 52)), frame(3.3, 0.6, FW2))
     b.say(0.35, '是竹！熊貓聞一聞，一下就睡了！')
@@ -651,7 +650,7 @@ const scenes: Scenes = {
     // 大家偷笑
     const fp = frogPoser('frog-tired')
     b.m(fp(3.0, 'frog-wink'), mv(3.0, 'frog', 'hop', { amount: 2.5, dur: 0.2 }), fp(4.1, 'frog-tired'))
-    b.m(mv(3.2, 'dad', 'swap', { emoji: 'prop:dad-throw' }), mv(3.2, 'dad', 'hop', { amount: 2, dur: 0.2 }), mv(4.15, 'dad', 'swap', { emoji: 'prop:dad' }))
+    b.m(mv(3.2, 'dad', 'swap', { emoji: 'hero:eric/yawn' }), mv(3.2, 'dad', 'hop', { amount: 2, dur: 0.2 }), mv(4.15, 'dad', 'swap', { emoji: 'hero:eric/idle' }))
     b.m(mv(3.4, 'mom', 'hop', { amount: 2, dur: 0.2 }))
     b.f({ at: 3.1, kind: 'pop', actor: 'frog', emoji: '😆', dur: 0.6 }, { at: 3.3, kind: 'pop', actor: 'dad', emoji: '😆', dur: 0.6 })
     // 趴回去
@@ -722,9 +721,9 @@ const scenes: Scenes = {
     b.s(DOWN, 'plop')
     // 大家的反應
     const fp = frogPoser('frog-tired')
-    b.m(mv(2.5, 'mom', 'swap', { emoji: 'prop:mom-hug' }), mv(2.5, 'mom', 'hop', { amount: 2, dur: 0.2 }), mv(3.9, 'mom', 'swap', { emoji: 'prop:mom-tired' }))
+    b.m(mv(2.5, 'mom', 'swap', { emoji: 'hero:three/hug' }), mv(2.5, 'mom', 'hop', { amount: 2, dur: 0.2 }), mv(3.9, 'mom', 'swap', { emoji: 'hero:three/tired' }))
     b.m(fp(2.65, 'frog-wink'), mv(2.65, 'frog', 'hop', { amount: 2, dur: 0.2 }), fp(3.95, 'frog-tired'))
-    b.m(mv(2.6, 'dad', 'swap', { emoji: 'prop:dad-shock' }), mv(2.6, 'dad', 'hop', { amount: 2, dur: 0.2 }), mv(3.85, 'dad', 'swap', { emoji: 'prop:dad' }))
+    b.m(mv(2.6, 'dad', 'swap', { emoji: 'hero:eric/surprised' }), mv(2.6, 'dad', 'hop', { amount: 2, dur: 0.2 }), mv(3.85, 'dad', 'swap', { emoji: 'hero:eric/idle' }))
     b.c(frame(0.9, 0.4, viewC(1.55, 64, 50)), frame(4.0, 0.4, FW2))
     b.say(0.35, '是魚！魚一跳，親到熊貓的臉！')
     return scene({ duration: 4.85, bg: NIGHT, actors: W2(), ...b.out(), camera: [start(FW2), ...b.out().camera] })
@@ -748,8 +747,8 @@ const scenes: Scenes = {
     }
     snore(b, 'pd', 0.1, 6.0, { dx: 6, dy: -2 }, 1.2)
     // 大家互看一眼：噓
-    b.m(mv(0.35, 'mom', 'swap', { emoji: 'prop:mom' }), mv(0.35, 'mom', 'hop', { amount: 1.5, dur: 0.18 }))
-    b.m(mv(0.45, 'dad', 'swap', { emoji: 'prop:dad' }), mv(0.45, 'dad', 'hop', { amount: 1.5, dur: 0.18 }))
+    b.m(mv(0.35, 'mom', 'swap', { emoji: 'hero:three/idle' }), mv(0.35, 'mom', 'hop', { amount: 1.5, dur: 0.18 }))
+    b.m(mv(0.45, 'dad', 'swap', { emoji: 'hero:eric/idle' }), mv(0.45, 'dad', 'hop', { amount: 1.5, dur: 0.18 }))
     // 青蛙跳到他的肚子上睡著了
     const fp = frogPoser('frog')
     const ON: Vec = { x: r1(SX2 + 0.36 * S), y: r1(G - 0.2 * S - 0.46 * FS * 0.85 + 4) }
@@ -758,18 +757,18 @@ const scenes: Scenes = {
     b.m(fp(1.4, 'frog-sleep'), mv(1.4, 'frog', 'squash', { amount: 0.2, dur: 0.18 }), mv(1.4, 'pd', 'squash', { amount: 0.1, dur: 0.18 }))
     b.s(1.4, 'plop')
     // 媽媽坐下來，頭一歪睡著了
-    b.m(mv(1.7, 'mom', 'swap', { emoji: 'prop:mom-tired' }), mv(1.7, 'mom', 'squash', { amount: 0.15, dur: 0.2 }))
+    b.m(mv(1.7, 'mom', 'swap', { emoji: 'hero:three/doze' }), mv(1.7, 'mom', 'squash', { amount: 0.15, dur: 0.2 }))
     b.m(mv(2.0, 'mom', 'rotateTo', { amount: -16, dur: 0.4 }))
     b.s(1.7, 'plop')
     // 爸爸打個哈欠，咚一聲倒下去，書又蓋在臉上
-    b.m(mv(2.15, 'dad', 'swap', { emoji: 'prop:dad-throw' }))
+    b.m(mv(2.15, 'dad', 'swap', { emoji: 'hero:eric/yawn' }))
     b.f({ at: 2.2, kind: 'blow', actor: 'dad', dx: -3, dy: -12, to: { x: DX2 - 20, y: 32 }, n: 3, dur: 0.45 })
     b.s(2.15, 'deflate')
     // 拿出那本書蓋在臉上，站著就睡了，一晃一晃
     const COVER = 2.85
     const HANDS: Vec = { x: r1(DX2 - 0.2 * DS), y: r1(DY + 0.02 * DS) }
     const FACE: Vec = { x: r1(DX2 - 1), y: r1(DY - 0.31 * DS) }
-    b.m(mv(2.55, 'dad', 'swap', { emoji: 'prop:dad' }), at0(2.55, 'book', HANDS), mv(2.57, 'book', 'pop', { dur: 0.12 }))
+    b.m(mv(2.55, 'dad', 'swap', { emoji: 'hero:eric/idle' }), at0(2.55, 'book', HANDS), mv(2.57, 'book', 'pop', { dur: 0.12 }))
     b.s(2.55, 'poof')
     b.m(mv(COVER, 'book', 'swap', { emoji: 'prop:book-tent' }), to(COVER, 'book', 0.2, FACE, { arc: 4 }), mv(r2(COVER + 0.2), 'dad', 'squash', { amount: 0.08, dur: 0.18 }))
     b.s(r2(COVER + 0.2), 'tap')
@@ -792,8 +791,8 @@ const scenes: Scenes = {
         bam: { ...BAM_BELLY, size: r2(BS * HOLD_K), hidden: false },
         bub: { ...bub(1.2), hidden: false },
         frog: { emoji: 'prop:frog', x: FX2, y: FY, size: FS, hidden: false },
-        mom: { emoji: 'prop:mom-hug' },
-        dad: { emoji: 'prop:dad-flex' },
+        mom: { emoji: 'hero:three/hug' },
+        dad: { emoji: 'hero:eric/smug' },
       }),
       ...b.out(), camera: [start(FW2), ...b.out().camera],
     })

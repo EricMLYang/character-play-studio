@@ -46,7 +46,7 @@ export default {
     cues: [{ at: 0.6, say: '小蛇變一個球！' }, sound(1.5, 'slide'), sound(2, 'poof'), sound(3, 'boing')],
   }),
   'jump:兔': scene({
-    bg, duration: 4.7, actors: jumper('🐇', 19),
+    bg, duration: 4.7, actors: jumper('prop:rabbit', 19),
     moves: [...leap, act(1.5, 'turtle', 'squash', 0.5, 0.3), move(1.5, 'pet', 73, 28, 0.8, 4),
       act(2.3, 'star', 'spin', 1.2), move(2.35, 'pet', 49, 69, 0.95), turtle(3.3, 'lookup'),
       act(3.4, 'pet', 'hop', 0.6, 6), act(4, 'pet', 'vanish', 0.4),

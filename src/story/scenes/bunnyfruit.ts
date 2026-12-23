@@ -635,7 +635,7 @@ const scenes: Scenes = {
     b.m({ at: r2(CRAWL + 0.36), actor: 'cat', do: 'squash', amount: 0.2, dur: 0.15 })
     // 鑽進去（蟲畫在果子後面）（「果裡」1.40～1.62）：鏡頭推近到兩倍
     const DIG = 1.4
-    b.c(frame(1.3, 0.35, view(26, 71, 104)))
+    b.c(frame(1.3, 0.35, view(19, 77, 92)))
     b.m({ at: DIG, actor: 'cat', do: 'moveTo', to: { x: TOP.x, y: r1(TOP.y - 2) }, dur: 0.3 }, { at: DIG, actor: 'cat', do: 'scaleTo', amount: 0.5, dur: 0.3 },
       { at: r2(DIG + 0.3), actor: 'cat', do: 'vanish', dur: 0.05 })
     b.s(DIG, 'slide')

@@ -364,7 +364,7 @@ const scenes: Scenes = {
     ],
     camera: [
       ...frame(7.4, 0.3),
-      { at: 4.8, dur: 0.5, do: 'zoom', amount: 2.0, to: { x: 108, y: 64 } },
+      { at: 4.8, dur: 0.5, do: 'zoom', amount: 1.6, to: { x: 108, y: 80 } },
       release(6.3, 0.3),
     ],
     cues: [

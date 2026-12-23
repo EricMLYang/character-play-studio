@@ -199,14 +199,14 @@ const scenes: Scenes = {
       bg: BG,
       actors: [
         house, tree, ufo,
-        { id: 'dad', emoji: 'prop:dad', x: 78, y: DG, size: 32, hidden: true, flip: true },
+        { id: 'dad', emoji: 'hero:eric/idle', x: 78, y: DG, size: 32, hidden: true, flip: true },
         { id: 'shoe', emoji: '👟', x: 84, y: 64, size: 9, hidden: true, pivot: 'center' },
       ],
       moves: ([
         { at: 0.05, actor: 'dad', do: 'enter', from: { x: -20, y: DG }, dur: 1.0, ease: 'out' },
         { at: 1.1, actor: 'dad', do: 'squash', amount: -0.12, dur: 0.4 },
         // 被吸起來：嚇壞了、手腳亂揮
-        { at: 1.5, actor: 'dad', do: 'swap', emoji: 'prop:dad-shock' },
+        { at: 1.5, actor: 'dad', do: 'swap', emoji: 'hero:eric/surprised' },
         { at: 1.55, actor: 'dad', do: 'moveTo', to: { x: 80, y: 54 }, dur: 1.0, ease: 'out' },
         { at: 1.6, actor: 'dad', do: 'shake', amount: 1.8, dur: 0.9 },
         // 鞋子掉下去
@@ -214,10 +214,10 @@ const scenes: Scenes = {
         { at: 2.05, actor: 'shoe', do: 'moveTo', to: { x: 94, y: 71 }, dur: 0.45, ease: 'in' },
         { at: 2.05, actor: 'shoe', do: 'spin', times: 2, dur: 0.45 },
         // 伸手想抓鞋子：抓不到
-        { at: 2.6, actor: 'dad', do: 'swap', emoji: 'prop:dad-catch' },
+        { at: 2.6, actor: 'dad', do: 'swap', emoji: 'hero:eric/reach' },
         { at: 2.6, actor: 'dad', do: 'tilt', amount: 18, dur: 0.6 },
         { at: 2.7, actor: 'dad', do: 'hop', amount: -3, dur: 0.4 },
-        { at: 3.2, actor: 'dad', do: 'swap', emoji: 'prop:dad-shock' },
+        { at: 3.2, actor: 'dad', do: 'swap', emoji: 'hero:eric/surprised' },
         { at: 3.2, actor: 'dad', do: 'shake', amount: 1.5, dur: 0.4 },
         g.moves,
         // 鞋子自己也被吸上去
@@ -295,7 +295,7 @@ const scenes: Scenes = {
     actors: [
       house, tree, ufo,
       { id: 'cow', emoji: 'prop:cow-drink', x: 40, y: CG, size: 26, hidden: true },
-      { id: 'dad', emoji: 'prop:dad-shock', x: 118, y: DG, size: 32, hidden: true },
+      { id: 'dad', emoji: 'hero:eric/surprised', x: 118, y: DG, size: 32, hidden: true },
       { id: 'pig', emoji: 'hero:pig/dizzy', x: 40, y: 47, size: 24, hidden: true, float: true },
       { id: 'alien', emoji: 'hero:alien/dizzy', ...HATCH, size: 24, hidden: true },
     ],
@@ -325,6 +325,7 @@ const scenes: Scenes = {
       // 回過神來：牛載著小豬走掉、小豬揮手；爸爸往右逃
       { at: 4.8, actor: 'pig', do: 'swap', emoji: 'hero:pig/happy' },
       { at: 5.0, actor: 'dad', do: 'flip' },
+      { at: 5.0, actor: 'dad', do: 'swap', emoji: 'hero:eric/flee' },
       { at: 5.1, actor: 'dad', do: 'moveTo', to: { x: 196, y: DG }, dur: 0.9, ease: 'in' },
       { at: 5.3, actor: 'cow', do: 'moveTo', to: { x: -34, y: CG }, dur: 1.4, ease: 'in' },
       { at: 5.3, actor: 'pig', do: 'moveTo', to: { x: -34, y: 47 }, dur: 1.4, ease: 'in' },

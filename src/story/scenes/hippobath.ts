@@ -169,7 +169,7 @@ const base = (b: Bag) => {
   return b
 }
 
-// —— 爸爸（props-16 dad*，算人）：size 44，比河馬高一點
+// —— 爸爸（hero:eric，跟別本書同一個戴眼鏡的爸爸）：size 44，比河馬高一點
 const DAD_S = 44
 /** 小豹在岸上亮相的地方（河邊） */
 const LEO_X = 60
@@ -193,7 +193,7 @@ const CAST = (o: Over = {}): Actor[] => {
     { id: 'bed', emoji: 'prop:riverbed', x: RX, y: BEDY, size: BED },
     { id: 'mud', emoji: 'prop:mud', x: HX, y: MUD_Y, size: MUD_S, float: true, tint: 'brightness(0.6)' },
     { id: 'fish', emoji: 'prop:fish-jump', x: 140, y: 82, size: BIG, float: true, hidden: true },
-    { id: 'dad', emoji: 'prop:dad', x: -20, y: DAD_G, size: DAD_S, hidden: true },
+    { id: 'dad', emoji: 'hero:eric/idle', x: -20, y: DAD_G, size: DAD_S, hidden: true },
     { id: 'hp', emoji: H('ponder'), x: HX, y: G, size: S, tint: MUD[2] },
     { id: 'river', emoji: 'prop:river-side', x: RX, y: RY, size: RS },
     { id: 'reeds', emoji: 'prop:reeds', x: 87, y: r1(77 - 0.42 * 14), size: 14 },
@@ -670,20 +670,20 @@ const scenes: Scenes = {
     const HIT = r2(SPRAY + 0.08)
     b.f({ at: HIT, kind: 'burst', x: DAD_X, y: 56, emoji: 'prop:splash', n: 1, scale: 1.4, dur: 0.4 })
     b.f({ at: r2(HIT + 0.1), kind: 'burst', x: DAD_X, y: 54, emoji: '💦', n: 7, scale: 1, dur: 0.5 })
-    b.m(mv(HIT, 'dad', 'swap', { emoji: 'prop:dad-shock' }), mv(HIT, 'dad', 'hop', { amount: 2.5, dur: 0.22 }))
+    b.m(mv(HIT, 'dad', 'swap', { emoji: 'hero:eric/surprised' }), mv(HIT, 'dad', 'hop', { amount: 2.5, dur: 0.22 }))
     b.f({ at: r2(HIT + 0.2), kind: 'sweat', actor: 'dad', dur: 0.6 })
     b.m(hs(1.05, 'laugh'))
     for (let t = 1.1; t < 1.7; t = r2(t + 0.15)) b.m(mv(t, 'hp', 'shake', { amount: 0.5, dur: 0.14 }))
     b.s(1.1, 'hic')
     // 秀秀肌肉、蹲低，一跳跳進河裡
-    b.m(mv(1.35, 'dad', 'swap', { emoji: 'prop:dad-flex' }), mv(1.35, 'dad', 'hop', { amount: 1.5, dur: 0.2 }))
+    b.m(mv(1.35, 'dad', 'swap', { emoji: 'hero:eric/smug' }), mv(1.35, 'dad', 'hop', { amount: 1.5, dur: 0.2 }))
     b.f({ at: 1.4, kind: 'burst', actor: 'dad', emoji: '✨', n: 4, scale: 0.7, dur: 0.4 })
     b.s(1.35, 'blip')
-    b.m(mv(1.75, 'dad', 'swap', { emoji: 'prop:dad-catch' }), mv(1.75, 'dad', 'squash', { amount: 0.15, dur: 0.2 }))
+    b.m(mv(1.75, 'dad', 'swap', { emoji: 'hero:eric/sneak' }), mv(1.75, 'dad', 'squash', { amount: 0.15, dur: 0.2 }))
     const JUMP = 1.95
     const IN = 2.45
     const DAD_IN: Vec = { x: 95, y: r1(85 - 0.46 * DAD_S) }
-    b.m(mv(JUMP, 'dad', 'swap', { emoji: 'prop:dad-throw' }), to(JUMP, 'dad', r2(IN - JUMP), DAD_IN, { arc: 24, ease: 'linear' }))
+    b.m(mv(JUMP, 'dad', 'swap', { emoji: 'hero:eric/jump' }), to(JUMP, 'dad', r2(IN - JUMP), DAD_IN, { arc: 24, ease: 'linear' }))
     b.s(JUMP, 'whoosh')
     // 撲通！水花把河馬彈上天
     b.f({ at: IN, kind: 'burst', x: DAD_IN.x, y: WATER - 8, emoji: 'prop:splash', n: 1, scale: 2.6, dur: 0.45 })
@@ -712,13 +712,13 @@ const scenes: Scenes = {
     // 爸爸潑水回去：河馬被潑到臉、眨眼一縮，又笑；兩個一起在水裡上下彈
     const SPLASH = 4.95
     const FACE = hp(0.35, 0.32, LX, HY2)
-    b.m(mv(r2(SPLASH - 0.1), 'dad', 'swap', { emoji: 'prop:dad-catch' }), mv(r2(SPLASH - 0.1), 'dad', 'squash', { amount: 0.1, dur: 0.15 }))
+    b.m(mv(r2(SPLASH - 0.1), 'dad', 'swap', { emoji: 'hero:eric/push' }), mv(r2(SPLASH - 0.1), 'dad', 'squash', { amount: 0.1, dur: 0.15 }))
     b.f({ at: SPLASH, dur: 0.2, kind: 'line', actor: 'dad', dx: 8, dy: 2, to: FACE, color: '#7CC8FF', width: 3.2 })
     b.f({ at: r2(SPLASH + 0.12), kind: 'burst', x: FACE.x, y: FACE.y, emoji: 'prop:splash', n: 1, scale: 1.1, dur: 0.35 })
     b.f({ at: r2(SPLASH + 0.15), kind: 'burst', x: FACE.x, y: FACE.y, emoji: '💦', n: 5, scale: 0.7, dur: 0.4 })
     b.s(SPLASH, 'splash')
     b.m(hs(r2(SPLASH + 0.12), 'surprised'), mv(r2(SPLASH + 0.12), 'hp', 'squash', { amount: -0.12, dur: 0.2 }), mv(r2(SPLASH + 0.12), 'hp', 'shake', { amount: 0.6, dur: 0.2 }))
-    b.m(hs(5.3, 'laugh'), mv(5.3, 'dad', 'swap', { emoji: 'prop:dad-throw' }))
+    b.m(hs(5.3, 'laugh'), mv(5.3, 'dad', 'swap', { emoji: 'hero:eric/happy' }))
     b.s(5.3, 'cheer')
     for (const t of [5.3, 5.5]) b.m(mv(t, 'hp', 'hop', { amount: 2.5, dur: 0.2 }), mv(r2(t + 0.05), 'dad', 'hop', { amount: 2, dur: 0.18 }))
     b.c(frame(1.85, 0.45, view(1.25, 40, 6)), frame(3.3, 0.5, view(1.3, 52, 10)))
