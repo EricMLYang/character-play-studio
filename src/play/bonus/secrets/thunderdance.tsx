@@ -15,8 +15,9 @@ const thunderdance: Secret = {
       <Icon x={0} y={-117} s={64 * act}>🎶</Icon>
     </At>)}
     <At x={x} y={y} r={-28 + act * 28 + sin(t * 9) * 14 * act} s={1.17}>
-      <Actor name="frog" t={t} energy={bump + act * dance} />
-      <Icon x={-116} y={-92} s={70 * (1 - act)}>💤</Icon>
+      <Actor name="frog" t={t} energy={bump + act * dance} sleep />
+      {/* 💤 是深藍色，夜裡看不見，自己寫白色的 Z */}
+      {[0, 1].map((i) => <text key={i} x={-104 - i * 40} y={-84 - i * 34 + sin(t * 3 + i) * 5} fontSize={(58 - i * 16) * (1 - act)} fontWeight="bold" fill="white" textAnchor="middle">Z</text>)}
       {/* 第三幕：兩根指揮棒 */}
       {sides.map((s) => <At key={s} x={s * 56} y={74} r={s * (sin(t * 11) * 32 + 60)} s={end}>
         <path d="M0 0V-133" stroke={ink} strokeWidth="8" strokeLinecap="round" /><circle cy="-135" r="15" fill="#ffce43" />

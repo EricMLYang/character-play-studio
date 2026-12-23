@@ -28,6 +28,8 @@ export function partMovie(hero: string, base: string, char: string, again: boole
     cues.push(sound(at, noise))
   }
   const close = (at: number, x: number, y: number) => camera.push({ at, do: 'punch', dur: .86, amount: .19, to: { x, y } })
+  // 笑點在主角身上的那幾段：推近以後停在那裡，等他選下一個
+  const stay = (at: number, x: number, y: number) => camera.push({ at, do: 'zoom', dur: .5, amount: 1.6, to: { x, y } })
   const moon = () => add('moon', 'prop:moon-happy', 111, 34, 31)
   const hop = (at: number, height = 9) => act(at, 'star', 'hop', .56, height)
   const roll = (at: number, id: string, dur: number) => act(at, id, 'spin', dur)
@@ -213,7 +215,7 @@ export function partMovie(hero: string, base: string, char: string, again: boole
     } else {
       // 從雲端倒掛探頭，停在孩子還看得到河馬的畫面等下一次選字。
       moves.push(act(4.4, 'clock', 'shake', .6, 2), act(4.45, 'star', 'rotateTo', .3, 180),
-        move(4.8, 'star', 68, 17, .64))
+        move(4.8, 'star', 68, 24, .64))
       pose(4.65, 'peek')
       cues.push(sound(5.25, 'blip'))
     }
@@ -234,10 +236,10 @@ export function partMovie(hero: string, base: string, char: string, again: boole
     }
     pose(3, 'smug')
     hit(3, 'star', 'burst', 'clink')
-    close(3.1, 49, 51)
+    stay(3.1, 42, 62)
   } else if (char === '假') {
     add('nose', 'prop:carrot-nose', 110, 53, 14)
-    moves.push(move(.7, 'nose', 49, 56, .97, 12), act(1.73, 'star', 'shake', .7, 1.1),
+    moves.push(move(.7, 'nose', 39, 58, .97, 12), act(1.73, 'star', 'shake', .7, 1.1),
       move(2.5, 'nose', 126, 53, .65, 12), roll(2.5, 'nose', .65))
     pose(.1, 'reach')
     pose(1.7, 'sour')
@@ -247,7 +249,7 @@ export function partMovie(hero: string, base: string, char: string, again: boole
       pose(3.18, 'back')
       moves.push(move(3.18, 'nose', 49, 71, .7, 12))
       hit(3.88, 'nose', 'burst', 'bonk')
-      close(3.9, 48, 63)
+      stay(3.9, 42, 66)
     } else pose(3.2, 'surprised')
   } else if (char === '紅') {
     add('bow', '🎀', 111, 52, 12)
@@ -261,10 +263,11 @@ export function partMovie(hero: string, base: string, char: string, again: boole
       hit(3.65, 'bow', 'burst', 'poof')
     } else {
       pose(2.55, 'slip')
-      moves.push(act(2.65, 'star', 'tilt', .62, 32), act(3.3, 'star', 'squash', .38, .27))
+      moves.push(act(2.65, 'star', 'tilt', .62, 32), act(3.3, 'star', 'squash', .38, .27),
+        move(3.1, 'bow', 87, 72, .2))
       pose(3.3, 'flat')
       hit(3.33, 'star', 'dizzy', 'bonk')
-      close(3.36, 74, 61)
+      stay(3.36, 74, 68)
     }
   } else if (char === '虹') {
     add('arc', '🌈', 86, 50, 70, .25)
@@ -285,5 +288,7 @@ export function partMovie(hero: string, base: string, char: string, again: boole
       hit(3.95, 'star', 'puff', 'plop')
     }
   }
+  // 這裡的戲都是主角在左、東西在右，自動取景常常只追其中一個，把另一個切掉。固定一個看得到兩邊的全景。
+  camera.unshift({ at: 0, do: 'zoom', dur: .01, amount: 1.18, to: { x: 82, y: 30 } })
   return scene({ bg: sets[hero], duration: 6.2, actors: cast, moves, fx, camera, lights, cues })
 }

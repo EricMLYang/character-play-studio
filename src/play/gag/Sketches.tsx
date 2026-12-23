@@ -23,6 +23,9 @@ export const sketches:Record<string,Sketch>={
 }
 
 function Prop({x,y,size=64,angle=0,children}:{x:number;y:number;size?:number;angle?:number;children:string}) {
+  // 'prop:名字' 畫自製道具圖（跟角色同樣的粗框），其餘是 emoji
+  if (children.startsWith('prop:')) return <image href={`/props/${children.slice(5)}.png`} transform={`translate(${x} ${y}) rotate(${angle})`}
+    x={-size*.6} y={-size*.6} width={size*1.2} height={size*1.2}/>
   return <text transform={`translate(${x} ${y}) rotate(${angle})`} textAnchor="middle" y={size*.34} fontSize={size}>{children}</text>
 }
 
@@ -39,7 +42,7 @@ function Targets({p,food}:{p:Props;food?:boolean}) {
     const x=387+i*155
     return <g key={i}>
       <ellipse cx={x} cy="347" rx="70" ry="23" fill={lit?'#ffda45':'#eee5ff'} stroke="white" strokeWidth="6"/>
-      {food ? <Prop x={x+(545-x)*k} y={312-147*k-76*sin(PI*k)} size={78*(1-(i===2?0:k))} angle={k*360}>{['🍋','🌶️','🧦'][i]}</Prop> :
+      {food ? <Prop x={x+(545-x)*k} y={312-147*k-76*sin(PI*k)} size={78*(1-(i===2?0:k))} angle={k*360}>{['prop:lemon','prop:chili','prop:sock'][i]}</Prop> :
         <g transform={`translate(${x} ${275-38*sin(PI*k)}) rotate(${hit?sin(p.t*25)*11*sin(PI*k):0}) scale(.68)`}>
           <Actor name={(['mouse','rex','pig'] as const)[i]} t={p.t} energy={k}/>
           {i===1 && <Prop x={0} y={-100-128*k} angle={k*360} size={105}>🎩</Prop>}
@@ -155,7 +158,7 @@ function Bloom(p:Props){
         <Prop x={0} y={-h} size={r===1?105:62}>{r===2?'🌷':i%2?'🌺':'🌼'}</Prop>
       </g>
     })}
-    {r===3 && <Prop x={798-k*108} y={111+sin(t*9)*22} size={90}>🐝</Prop>}
+    {r===3 && <Prop x={798-k*108} y={111+sin(t*9)*22} size={90}>prop:bee</Prop>}
   </>
 }
 
@@ -171,7 +174,7 @@ function Tears(p:Props){
   const k=beat(p,0,1)
   return <>
     <g transform={`translate(526 ${251-(r===3?109*k:0)}) scale(${.9+f*.11})`}>
-      <Actor name="mouse" t={t} energy={f+k}/>
+      <Actor name="mouse" t={t} energy={f+k} sad/>
       {[-1,1].map(s=><ellipse key={s} cx={s*48} cy="-6" rx={6+f*15} ry={5+f*13} fill="#64e9ff"/>)}
       {r>=2 && [-1,1].map(s=><path key={s} d={`M${48*s} -6q${123*s} -47 ${137*s} 247`} fill="none" stroke="#44caff" strokeWidth="15" strokeDasharray="26 9" strokeDashoffset={-t*191}/>)}
     </g>
@@ -211,7 +214,7 @@ function Pull(p:Props){
     <path d={`M396 ${327-93*k}L${x-32} 271`} stroke="#97572d" strokeWidth="10" strokeLinecap="round"/>
     {!r && <Prop x={398} y={318} size={64}>🌱</Prop>}
     {r===1 && <Prop x={410} y={335-k*148} angle={k*347} size={135*k}>🥕</Prop>}
-    {r===2 && <Prop x={404} y={335-k*154} angle={12*sin(t*12)} size={154*k}>🐍</Prop>}
+    {r===2 && <Prop x={404} y={335-k*154} angle={12*sin(t*12)} size={154*k}>prop:snake-flower</Prop>}
     {r===3 && <Prop x={405+191*snapBack} y={335-106*k-100*snapBack-78*sin(PI*snapBack)} angle={180+360*snapBack} size={136*k}>🩳</Prop>}
   </>
 }
@@ -227,7 +230,7 @@ function Surf(p:Props){
     </g>
     <Water top={313-62*f-64*wave*r} amp={28+f*69+wave*74} t={t}/>
     {r>0 && <Prop x={744-[0,133,141,201][r]*k} y={338-[0,91,53,234][r]*k-128*wave+sin(5*t)*10}
-      angle={360*k} size={r===3?130:84}>{['','🐟','🦀','🐙'][r]}</Prop>}
+      angle={360*k} size={r===3?130:84}>{['','prop:fish','prop:crab','🐙'][r]}</Prop>}
   </>
 }
 

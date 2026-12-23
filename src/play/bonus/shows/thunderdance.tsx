@@ -90,7 +90,7 @@ function Sky(props: StageProps) {
         <g transform={`translate(674 284) scale(${.9 + .12 * sin(14 * t)})`}>
           <path d="M-46 3Q-22 -2 -24 -23Q-19 -48 5 -28C32 -69 68 -23 47 -8C79 7 42 35 23 23Q-2 47 -19 14Z" fill="#d3ef72" stroke="#548649" strokeWidth="5"/>
           <path d="M0 -9q11 -13 24 -2M6 4q19 -5 23 6" fill="none" stroke="#7dab48" strokeWidth="5"/>
-        </g> : <Burst k={k} hits={hits} icon={char === '慢' ? '🫧' : char === '晚' ? '💤' : char === '早' ? '🎵' : '⚡'}/>}
+        </g> : <Burst k={k} hits={hits} icon={char === '慢' ? '🫧' : char === '晚' ? 'Z' : char === '早' ? '🎵' : '⚡'}/>}
     </Camera>
   </>
 }

@@ -11,7 +11,7 @@ const sides = [-1, 1]
 type Pose = ReturnType<typeof cakePose>
 const outline = { stroke: ink, strokeWidth: 5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
-export function Mouse({ t, run, crawl, nibble, contact }: Pick<Pose, 'run' | 'crawl' | 'nibble' | 'contact'> & { t: number }) {
+export function Mouse({ t, run, crawl, nibble, contact, sad = false }: Pick<Pose, 'run' | 'crawl' | 'nibble' | 'contact'> & { t: number; sad?: boolean }) {
   const step = run * sin(t * 29) + crawl * sin(t * 13) * .46
   return <g {...outline} transform={`rotate(${8 * run + 38 * crawl - 14 * nibble})`}>
     <path d={`M-30 51C-102 96 -123 ${12 + sin(t * 8) * 27} -85 9`} fill="none" strokeWidth="11"/>
@@ -37,8 +37,13 @@ export function Mouse({ t, run, crawl, nibble, contact }: Pick<Pose, 'run' | 'cr
         <ellipse cy="24" rx="50" ry="28" fill="#ffefd5" stroke="none"/>
         <g transform="translate(3 -7) scale(.66)"><Eyes look={9} lift={0} blink={nibble > .6 || t % 2.1 > 2} small/></g>
         <ellipse cx="7" cy="9" rx="12" ry="8" fill={ink}/>
-        <path d="M-14 24Q7 33 27 20Q6 56 -14 24Z" fill="#fa5577"/>
-        <path d="M0 26V36H11V26Z" strokeWidth="2" fill="white"/>
+        {sad ? <>
+          <path d="M-16 40Q7 14 30 40Q7 32 -16 40Z" fill="#fa5577"/>
+          {sides.map(s => <path key={s} d={`M${3 + s * 14} -36L${3 + s * 36} -26`} fill="none"/>)}
+        </> : <>
+          <path d="M-14 24Q7 33 27 20Q6 56 -14 24Z" fill="#fa5577"/>
+          <path d="M0 26V36H11V26Z" strokeWidth="2" fill="white"/>
+        </>}
         {sides.map(s => <path key={s} transform={`scale(${s} 1)`} d="M42 15l34 -7M42 23l35 7" fill="none" strokeWidth="3"/>)}
       </g>
     </g>
@@ -71,6 +76,7 @@ function Cat({ p, char, t }: { p: Pose; char: string; t: number }) {
       <path d="M-11 11Q0 5 11 11L0 20Z" fill="#f46679"/>
       {lick > 0 && <rect x="-18" y="32" width="36" height={22 + 49 * lick} rx="17" fill="#ff6282"/>}
       {bitter > .5 || p.hat ? <ellipse cy="40" rx="13" ry="14" fill="#9b2948"/> :
+        sour > .5 ? <path d="M-30 40L-18 30L-6 40L6 30L18 40L30 30" fill="none"/> :
         <path d="M-26 27Q-19 49 0 25Q19 49 26 27" fill="none"/>}
       {bitter > 0 && <g transform={`translate(0 -58) scale(${bitter})`} fill="#57bf5a">
         <path d="M0 0Q-54 -8 -43 -45Q-10 -46 0 0Q11 -58 47 -52Q57 -9 0 0Z"/>

@@ -68,7 +68,7 @@ export function Burst({ k, hits, icon }: { k: number; hits: number; icon: string
         const angle = PI * (.08 + .84 * i / (3 + Math.min(hits, 3)))
         const x = 545 + cos(angle) * (105 + 85 * k)
         const y = 231 - sin(angle) * 135 - 56 * pulse + k * k * 145
-        return <text key={i} transform={`translate(${x} ${y}) rotate(${(i%2 ? -1 : 1)*k*90})`} textAnchor="middle" fontSize={44 * Math.min(1, 4 * pulse)}>{icon}</text>
+        return <text key={i} transform={`translate(${x} ${y}) rotate(${(i%2 ? -1 : 1)*k*90})`} textAnchor="middle" fill="white" fontWeight="bold" fontSize={44 * Math.min(1, 4 * pulse)}>{icon}</text>
       })}
   </>
 }

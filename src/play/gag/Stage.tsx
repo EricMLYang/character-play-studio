@@ -178,7 +178,7 @@ function Experiment(props: Props) {
       return <g key={i} transform={`translate(${x} 337) scale(${(r? .36+.55*k:.36)})`}><Tree t={t} banana={r!==3||k<.6}/></g>
     })}
     {r>=2 && Array.from({length:r===2?1:3},(_,i)=><g key={i} transform={`translate(${r===2?517:345+i*147} ${316-88*bounce-19*sin(t*7+i)})`}>
-      <text fontSize="89">🐒</text>{r===3 && <text x="46" y="-48" fontSize="52">🍌</text>}
+      <image href="/props/monkey.png" x="-10" y="-86" width="112" height="112"/>{r===3 && <text x="46" y="-48" fontSize="52">🍌</text>}
     </g>)}
   </>
   return <>
