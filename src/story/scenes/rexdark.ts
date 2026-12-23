@@ -1,4 +1,5 @@
 import { scene } from '../scene'
+import { waterJet } from '../../anim/shape'
 import { castScale } from '../../anim/clip'
 import type { Actor, Clip, Move, Vec } from '../../anim/clip'
 import type { Scenes } from './index'
@@ -651,7 +652,7 @@ const scenes: Scenes = {
     // 往上一噴：水柱頂在他屁股下
     const SPRAY = 1.8
     const butt = (y: number): Vec => ({ x: r1(NEAR + 2), y: r1(y + 0.25 * eff(DREX_S)) })
-    b.f({ at: SPRAY, kind: 'line', actor: 'ele', dx: r1(TIP.x - EX), dy: r1(TIP.y - EY), target: 'wpt', color: '#8FD8FF', width: 3.6, dur: 0.3 })
+    b.f(waterJet(SPRAY, 0.3, (where) => { const p = where('ele'); return { x: p.x + TIP.x - EX, y: p.y + TIP.y - EY } }, (where) => where('wpt'), 4))
     b.m({ at: SPRAY, actor: 'drex', do: 'swap', emoji: DREX('surprised') }, { at: SPRAY, actor: 'drex', do: 'squash', amount: -0.15, dur: 0.15 })
     b.f({ at: r2(SPRAY + 0.05), kind: 'burst', ...butt(DRY), emoji: '💦', n: 5, scale: 0.9, dur: 0.4 })
     // 咻地頂上去
@@ -662,7 +663,7 @@ const scenes: Scenes = {
     b.m({ at: r2(LIFT - 0.05), actor: 'drex', do: 'swap', emoji: DREX('jump') },
       { at: LIFT, actor: 'drex', do: 'moveTo', to: { x: NEAR, y: UPY }, dur: 0.9, ease: 'inOut' },
       { at: LIFT, actor: 'wpt', do: 'moveTo', to: butt(UPY), dur: 0.9, ease: 'inOut' })
-    b.f({ at: LIFT, kind: 'line', actor: 'ele', dx: r1(TIP.x - EX), dy: r1(TIP.y - EY), target: 'wpt', color: '#8FD8FF', width: 3.6, dur: 1.2 })
+    b.f(waterJet(LIFT, 1.2, (where) => { const p = where('ele'); return { x: p.x + TIP.x - EX, y: p.y + TIP.y - EY } }, (where) => where('wpt'), 4, { grow: 0 }))
     b.s(LIFT, 'whoosh')
     // 到頂了，在水柱上彈一下
     b.m({ at: r2(LIFT + 0.92), actor: 'drex', do: 'hop', amount: 2.5, dur: 0.18 })

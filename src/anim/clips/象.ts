@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { waterJet } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 象（v2）：大太陽底下好熱，楊捷睿熱得吐舌頭搧風，請大象幫他沖個涼——「來一點點就好」。
@@ -32,16 +33,11 @@ const FRAME_K = 0.42
 /** 大象圖（0～1、朝左）上的一點：圖畫在 x、y（中心）、放大 s 倍時的位置 */
 const ept = (x: number, u: number, v: number, s = 1, y = EY): Vec => ({ x: x + (u - 0.5) * SE * s, y: y + (v - 0.5) * SE * s })
 
-/** 水柱：深藍外圈＋淺藍水芯兩條粗線，從噴水那張圖上水花最遠的那一端（u 0.16、v 0.27）射出去 */
+/** 水柱：深藍的邊、亮的水紋往前流，從噴水那張圖上水花最遠的那一端（u 0.16、v 0.27）射出去 */
 const JET_FROM = { dx: (0.16 - 0.5) * SE, dy: (0.27 - 0.5) * SE }
-const WATER = '#1E7FD8'
-const WATER_CORE = '#BDEBFF'
-function jet(at: number, dur: number, target: string, scale = 1, from: { dx: number; dy: number } = JET_FROM, to?: Vec): Fx[] {
-  const end = to ? { to } : { target }
-  return [
-    { at, dur, kind: 'line', actor: 'ele', ...from, ...end, color: WATER, width: 4.6 * scale },
-    { at, dur, kind: 'line', actor: 'ele', ...from, ...end, color: WATER_CORE, width: 1.8 * scale },
-  ]
+const WATER = '#5DB4F2'
+function jet(at: number, dur: number, target: string, scale = 1, from: { dx: number; dy: number } = JET_FROM, to?: Vec): Fx {
+  return waterJet(at, dur, (where) => { const p = where('ele'); return { x: p.x + from.dx, y: p.y + from.dy } }, to ?? ((where) => { const p = where(target); return target === 'yang' ? { x: p.x + 1, y: p.y + 5 } : p }), 4.8 * scale, { color: WATER, edge: '#1E6FC4', hi: '#EAF8FF' })
 }
 
 /** 每一次吸多久（第三次吸特別久、鼓得圓圓的；第四次吸飽了才被捏住） */
@@ -283,26 +279,26 @@ const clip: Clip = {
     // 好熱：冒汗
     { at: 1.0, kind: 'sweat', actor: 'yang', dx: -4 },
     // 第一次：水柱打到他，水花四濺，頭髮滴水
-    ...jet(H1, 0.38, 'yang'),
+    jet(H1, 0.38, 'yang'),
     { at: H1 + 0.05, dur: 0.45, kind: 'burst', actor: 'yang', emoji: '💦', n: 6, dy: 16, scale: 1.2 },
     { at: H1 + 0.35, dur: 0.8, kind: 'rain', actor: 'yang', n: 5 },
     // 第二次：水柱一路追著他沖
-    ...jet(H2, 0.55, 'yang', 1.15),
+    jet(H2, 0.55, 'yang', 1.15),
     { at: H2 + 0.05, dur: 0.35, kind: 'burst', actor: 'yang', emoji: '💦', n: 7, dy: 16, dx: 4, scale: 1.2 },
     { at: H2 + 0.55, dur: 0.8, kind: 'rain', actor: 'yang', n: 6 },
     // 停一拍：「夠了夠了」
     { at: BEAT + 0.05, kind: 'sweat', actor: 'yang', dx: -4 },
     // 第三次：先打在荷葉上，再打在他身上
-    ...jet(H3, 0.3, 'leaf', 1.3),
+    jet(H3, 0.3, 'leaf', 1.3),
     { at: H3 + 0.05, dur: 0.3, kind: 'burst', actor: 'leaf', emoji: '💦', n: 6, dy: 16, dx: 8, scale: 1 },
-    ...jet(LEAF_OFF, BLAST + 0.25 - LEAF_OFF, 'yang', 1.3),
+    jet(LEAF_OFF, BLAST + 0.25 - LEAF_OFF, 'yang', 1.3),
     { at: LEAF_OFF + 0.05, dur: BLAST - LEAF_OFF, kind: 'burst', actor: 'yang', emoji: '💦', n: 7, dy: 20, dx: 6, scale: 1.1 },
     { at: BACK + 0.45, dur: 0.7, kind: 'rain', actor: 'yang', n: 6 },
     // 語詞那一刻：大象身邊亮晶晶
     { at: WORD, dur: 0.6, kind: 'burst', x: WX, y: 46, n: 8, emoji: '✨', scale: 1.3 },
     // 回馬槍：噗！水從兩隻耳朵噴出來，嘩啦啦淋回自己身上
-    ...jet(H4, 0.4, '', 1.15, EAR_L, { x: WX - 40, y: 16 }),
-    ...jet(H4, 0.4, '', 1.15, EAR_R, { x: WX + 40, y: 16 }),
+    jet(H4, 0.4, '', 1.15, EAR_L, { x: WX - 40, y: 16 }),
+    jet(H4, 0.4, '', 1.15, EAR_R, { x: WX + 40, y: 16 }),
     { at: H4 + 0.05, dur: 0.5, kind: 'burst', x: WX, y: 24, emoji: '💦', n: 8, scale: 1.6 },
     { at: H4 + 0.2, dur: 0.45, kind: 'rain', actor: 'ele', n: 8, scale: 1.8 },
     { at: H4 + 0.45, kind: 'sweat', actor: 'ele', dx: -12, dy: 6, scale: 1.4 },

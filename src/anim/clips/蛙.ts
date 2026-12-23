@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move } from '../clip'
 import { partColor } from '../parts'
+import { tongue } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 蛙（v2）：楊捷睿站在荷葉旁邊吃點心，每次點心才舉到嘴邊，大青蛙的長舌頭就「啪」地伸過來黏住、捲回嘴裡吞掉——他咬到空氣「喀」傻眼，
@@ -22,6 +23,7 @@ const HAND = { x: YX + 7, y: P + 1 }
 const BITE = { x: YX + 5, y: P - 4 }
 /** 舌頭的顏色 */
 const TONGUE = '#F0507E'
+const FROG_MOUTH = (where: (id: string) => { x: number; y: number }) => { const p = where('frog'); return { x: p.x + MOUTH_D.dx, y: p.y + MOUTH_D.dy } }
 /** 咬到空氣以後傻眼停多久 */
 const HOLD = 0.45
 
@@ -54,7 +56,7 @@ function lick(at: number, k: number, target = 'snack') {
   }
   const fx: Fx[] = [
     // 舌頭：從青蛙嘴巴伸到點心（點心被捲回來，舌頭跟著縮短）
-    { at: at - 0.33, dur: 0.36, kind: 'line', actor: 'frog', dx: MOUTH_D.dx, dy: MOUTH_D.dy, target, color: TONGUE, width: 3.4 },
+    tongue(at - 0.33, 0.36, FROG_MOUTH, (where) => where(target), 3.2, TONGUE),
   ]
   if (target === 'snack') {
     // 喀：💥 在他嘴前面（一次比一次大）
@@ -244,7 +246,7 @@ const clip: Clip = {
     { at: PARK + 0.2, kind: 'burst', actor: 'frog', emoji: '🎵', n: 6, dx: -6, dy: 6, dur: 0.6 },
     ...s4.fx,
     // 貼在臉上的時候，舌頭再一伸把他背後的蛋糕捲走
-    { at: H4 + 0.33, dur: 0.26, kind: 'line', actor: 'frog', dx: MOUTH_D.dx, dy: MOUTH_D.dy, target: 'snack', color: TONGUE, width: 3.4 },
+    tongue(H4 + 0.33, 0.26, FROG_MOUTH, (where) => where('snack'), 3.2, TONGUE),
     { at: H4, kind: 'burst', x: FACE.x, y: FACE.y - 10, n: 1, dur: 0.45, scale: 2.6 },
     { at: H4, kind: 'burst', x: FACE.x, y: FACE.y - 10, emoji: '⭐', n: 10, dur: 0.45 },
     { at: ANSWER, kind: 'burst', x: 98, y: 38, emoji: '🌟', n: 10, dur: 0.38 },

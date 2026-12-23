@@ -1,4 +1,5 @@
 import { scene } from '../scene'
+import { waterJet } from '../../anim/shape'
 import type { Actor, Clip, Move, Vec } from '../../anim/clip'
 import type { Scenes } from './index'
 
@@ -235,7 +236,7 @@ const frogHop = (b: Bag, at: number, x: number, dur = 0.3, arc = 6) => {
 const mudFly = (b: Bag, at: number, x: number, y: number, n = 6, scale = 1) => b.f({ at, kind: 'burst', x, y, emoji: 'prop:mud', n, scale, dur: 0.45 })
 /** 一道水柱從河馬的大嘴巴（cave）噴到 p */
 const jet = (b: Bag, at: number, dur: number, from: Vec, p: Vec, h: Vec = { x: HX2, y: HY2 }) => {
-  b.f({ at, dur, kind: 'line', actor: 'hp', dx: r1(from.x - h.x), dy: r1(from.y - h.y), to: p, color: '#7CC8FF', width: 3.2 })
+  b.f(waterJet(at, dur, (where) => { const m = where('hp'); return { x: m.x + from.x - h.x, y: m.y + from.y - h.y } }, p, 3.6))
   return b
 }
 
@@ -713,7 +714,7 @@ const scenes: Scenes = {
     const SPLASH = 4.95
     const FACE = hp(0.35, 0.32, LX, HY2)
     b.m(mv(r2(SPLASH - 0.1), 'dad', 'swap', { emoji: 'hero:eric/push' }), mv(r2(SPLASH - 0.1), 'dad', 'squash', { amount: 0.1, dur: 0.15 }))
-    b.f({ at: SPLASH, dur: 0.2, kind: 'line', actor: 'dad', dx: 8, dy: 2, to: FACE, color: '#7CC8FF', width: 3.2 })
+    b.f(waterJet(SPLASH, 0.24, (where) => { const p = where('dad'); return { x: p.x + 8, y: p.y + 2 } }, FACE, 3, { grow: 0.1 }))
     b.f({ at: r2(SPLASH + 0.12), kind: 'burst', x: FACE.x, y: FACE.y, emoji: 'prop:splash', n: 1, scale: 1.1, dur: 0.35 })
     b.f({ at: r2(SPLASH + 0.15), kind: 'burst', x: FACE.x, y: FACE.y, emoji: '💦', n: 5, scale: 0.7, dur: 0.4 })
     b.s(SPLASH, 'splash')
@@ -740,7 +741,7 @@ const scenes: Scenes = {
     b.s(0.85, 'gulp')
     const SP = 1.2
     spoutOn(b, SP)
-    b.f({ at: r2(SP + 0.05), dur: 0.7, kind: 'line', actor: 'hp', dx: -1, dy: -20, to: { x: CLOUD.x, y: 26 }, color: '#7CC8FF', width: 3.4 })
+    b.f(waterJet(r2(SP + 0.05), 0.7, (where) => { const p = where('hp'); return { x: p.x - 1, y: p.y - 20 } }, { x: CLOUD.x, y: 26 }, 3.8))
     b.s(SP, 'whoosh')
     // 烏雲被噴得一身水，鼓起臉
     const HIT = 1.35

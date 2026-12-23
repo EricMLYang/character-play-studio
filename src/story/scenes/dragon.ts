@@ -1,4 +1,5 @@
 import { scene } from '../scene'
+import { flameJet } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 小龍愛吃：小龍走進樹林，張大嘴等吃的。西瓜一口吞、辣椒吃下去噴火燒焦大樹、毛毛蟲在嘴裡跳把他帶著亂彈；
@@ -163,7 +164,7 @@ const scenes: Scenes = {
       { at: 1.7, kind: 'pop', actor: 'dino', emoji: '😋', dx: 12, dur: 0.6 },
       { at: 2.2, kind: 'fountain', actor: 'dino', emoji: '💦', dur: 1.2 },
       { at: 2.2, kind: 'sweat', actor: 'dino' },
-      { at: 2.95, kind: 'line', actor: 'dino', to: { x: 36, y: 48 }, color: '#FF7A1A', width: 3, dur: 0.6 },
+      flameJet(2.95, 0.6, (where) => { const p = where('dino'); return { x: p.x - 7, y: p.y - 6 } }, { x: 36, y: 48 }, 8),
       { at: 3.3, kind: 'burst', actor: 'tree', n: 1, dur: 0.4 },
       { at: 3.35, kind: 'rain', x: 30, y: 40, emoji: '🍂', n: 6, dur: 1.2 },
       { at: 3.9, kind: 'pop', actor: 'dino', emoji: '🥵', dx: -14, dur: 1.0 },

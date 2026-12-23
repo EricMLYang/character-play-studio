@@ -1,5 +1,6 @@
 // 演的是字面意思：外（外面）＋星（星星）＋人——從別的星星來的人，開著飛碟在沙漠上口好渴，用光束想吸一桶水，一直吸錯。
 import type { Camera, Cue, Fx, Move } from '../../anim/clip'
+import { waterJet } from '../../anim/shape'
 import { scene } from '../../story/scene'
 
 // 主軸笑點（一句話）：外星人渴得要命，用飛碟光束吸地上那桶水——水桶抖一抖不上來，吸上來砸到他臉上的都是別的東西。
@@ -198,7 +199,7 @@ export default scene({
     { at: DROP + 0.1, kind: 'dizzy', actor: 'alien', dur: 1.0 },
     ...f4.fx,
     // 水柱：從象鼻往上噴到他臉上
-    { at: SPRAY, kind: 'line', actor: 'elephant', dx: (0.16 - 0.5) * E, dy: (0.27 - 0.5) * E, to: { x: FACE.x, y: FACE.y + 4 }, color: '#7FD3FF', width: 3.2, dur: 0.6 },
+    waterJet(SPRAY, 0.6, (where) => { const p = where('elephant'); return { x: p.x + (0.16 - 0.5) * E, y: p.y + (0.27 - 0.5) * E } }, { x: FACE.x, y: FACE.y + 4 }, 3.6),
     { at: WET, kind: 'burst', x: FACE.x, y: FACE.y - 2, emoji: '💦', n: 8, dur: 0.7, scale: 1.4 },
     { at: WET + 0.5, kind: 'burst', actor: 'alien', emoji: '✨', n: 10, dur: 0.9, scale: 1.3 },
     { at: WET + 0.9, kind: 'burst', actor: 'alien', emoji: '💧', n: 6, dur: 0.9, scale: 1.2 },

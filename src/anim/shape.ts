@@ -136,25 +136,68 @@ export function raindrops(at: number, dur: number, cols: { src: Vec; dst: Vec }[
 
 /**
  * 一道水柱：從 from 往上拱一點噴到 to，前細後粗、裡面有往前流的亮紋，打到的地方一團水花。
- * from、to 可以給函式，跟著角色動。
+ * from、to 可以給函式，跟著角色動。果汁、番茄醬、火也能用（換 color、edge、hi，splash: false 不要水花）。
  */
-export function waterJet(at: number, dur: number, from: Vec | ((where: (id: string) => Vec) => Vec), to: Vec | ((where: (id: string) => Vec) => Vec), width: number, c: { color?: string; edge?: string; lift?: number } = {}): Fx {
+export function waterJet(at: number, dur: number, from: Vec | ((where: (id: string) => Vec) => Vec), to: Vec | ((where: (id: string) => Vec) => Vec), width: number, c: { color?: string; edge?: string; hi?: string; lift?: number; grow?: number; splash?: boolean } = {}): Fx {
   return { at, dur, kind: 'shape', draw: (t, where) => {
     const a = typeof from === 'function' ? from(where) : from, b = typeof to === 'function' ? to(where) : to
-    const u = t - at, go = Math.min(1, u / 0.14), o = Math.min(1, (at + dur - t) / 0.12)
+    const u = t - at, go = c.grow === 0 ? 1 : Math.min(1, u / (c.grow ?? 0.14)), o = Math.min(1, (at + dur - t) / 0.12)
     const lift = c.lift ?? Math.min(6, Math.hypot(b.x - a.x, b.y - a.y) * 0.1), N = 20
     const pos = (p: number): Vec => ({ x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p - lift * 4 * p * (1 - p) + 0.3 * Math.sin(p * 14 - u * 30) * p })
-    if (go < 0.06) return []
+    if (go < 0.2) return []
     const pts = Array.from({ length: N + 1 }, (_, i) => pos((go * i) / N))
-    const flow = [0, 1, 2, 3].map((i) => ((i / 4 + u * 2.2) % 1) * go).filter((p) => p + 0.1 < go)
+    // 兩頭加一顆圓點收成圓頭（先畫大一號的當描邊）
+    const w0 = width * 0.65, w1 = width * (0.65 + 0.6 * go)
+    const body = (rim: number) => `${taper(pts, w0 + rim * 2, w1 + rim * 2)}${dots([{ ...pts[0], r: w0 / 2 + rim }, { ...pts[N], r: w1 / 2 + rim }])}`
+    // 水紋：上下兩排錯開的細長亮紋往前流（排成一直線會像馬路的虛線）
+    const side = (p: number, off: number): Vec => { const q = pos(p); return { x: q.x, y: q.y + off * width * (0.7 + 0.5 * p) } }
+    const flow = Array.from({ length: 5 }, (_, i) => ({ p: ((i * 0.37 + u * 2.2) % 1) * go, off: i % 2 ? 0.2 : -0.24 })).filter((f) => f.p + 0.2 < go)
     const splash = go < 1 ? '' : dots(Array.from({ length: 7 }, (_, i) => {
       const r = i * 0.9 + u * 9
-      return { x: b.x + Math.cos(r) * width * 0.75, y: b.y + Math.sin(r * 1.3) * width * 0.6, r: width * (0.38 + 0.12 * Math.sin(r * 2)) }
+      return { x: b.x + Math.cos(r) * width * 0.6, y: b.y + Math.sin(r * 1.3) * width * 0.5, r: width * (0.28 + 0.1 * Math.sin(r * 2)) }
     }))
     return [
-      { d: taper(pts, width * 0.65, width * 1.25), fill: c.color ?? '#8FD6FF', stroke: c.edge ?? '#4AA3E0', sw: 0.5, o },
-      ...flow.map((p) => ({ d: smooth([pos(p), pos(p + 0.05), pos(p + 0.1)]), stroke: '#FFFFFF', sw: width * 0.22, o: o * 0.9 })),
-      ...(splash ? [{ d: splash, fill: '#DFF4FF', o: o * 0.9 }] : []),
+      { d: body(0.45), fill: c.edge ?? '#4AA3E0', o },
+      { d: body(0), fill: c.color ?? '#8FD6FF', o },
+      ...flow.map((f) => ({ d: smooth([side(f.p, f.off), side(f.p + 0.1, f.off), side(f.p + 0.2, f.off)]), stroke: c.hi ?? '#FFFFFF', sw: width * 0.13, o: o * 0.75 })),
+      ...(splash && c.splash !== false ? [{ d: splash, fill: c.hi ?? '#DFF4FF', o: o * 0.8 }] : []),
+    ]
+  } }
+}
+
+/** 噴火：從嘴巴往外越噴越寬，外橘內黃、邊邊一直跳 */
+export function flameJet(at: number, dur: number, from: Vec | ((where: (id: string) => Vec) => Vec), to: Vec, width: number): Fx {
+  return { at, dur, kind: 'shape', draw: (t, where) => {
+    const a = typeof from === 'function' ? from(where) : from, u = t - at
+    const go = Math.min(1, u / 0.18), o = Math.min(1, (at + dur - t) / 0.12), N = 16
+    if (go < 0.08) return []
+    const L = Math.hypot(to.x - a.x, to.y - a.y) || 1, nx = -(to.y - a.y) / L, ny = (to.x - a.x) / L
+    const cone = (k: number, reach: number) => {
+      const side = (s: 1 | -1) => Array.from({ length: N + 1 }, (_, i) => {
+        const p = i / N, w = width * k * go * (0.16 + 0.95 * p ** 0.8) * (1 + 0.22 * Math.sin(p * 13 - u * 34 + s * 1.7)) * (p > 0.86 ? (1 - p) / 0.14 : 1)
+        return { x: a.x + (to.x - a.x) * p * go * reach + nx * w * s, y: a.y + (to.y - a.y) * p * go * reach + ny * w * s }
+      })
+      return `${smooth([...side(1), ...side(-1).reverse()])}Z`
+    }
+    return [
+      { d: cone(1, 1), fill: '#FF6A1A', stroke: '#C93A06', sw: 0.6, o },
+      { d: cone(0.62, 0.86), fill: '#FFA51F', o },
+      { d: cone(0.3, 0.66), fill: '#FFE66B', o },
+    ]
+  } }
+}
+
+/** 青蛙的長舌頭：從嘴巴彈出去，尖端一坨圓圓的；to 給函式就跟著被捲住的東西縮回來 */
+export function tongue(at: number, dur: number, from: Vec | ((where: (id: string) => Vec) => Vec), to: Vec | ((where: (id: string) => Vec) => Vec), width: number, color = '#F0507E'): Fx {
+  return { at, dur, kind: 'shape', draw: (t, where) => {
+    const a = typeof from === 'function' ? from(where) : from, b0 = typeof to === 'function' ? to(where) : to
+    const go = Math.min(1, (t - at) / 0.1), b = { x: a.x + (b0.x - a.x) * go, y: a.y + (b0.y - a.y) * go }
+    const sag = Math.hypot(b.x - a.x, b.y - a.y) * 0.05
+    const line = smooth([a, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + sag }, b]), tip = dots([{ ...b, r: width * 0.8 }]), rim = dots([{ ...b, r: width * 0.8 + 0.5 }])
+    return [
+      { d: line, stroke: '#8E1F45', sw: width + 1 }, { d: rim, fill: '#8E1F45' },
+      { d: line, stroke: color, sw: width }, { d: tip, fill: color },
+      { d: smooth([{ x: a.x, y: a.y - width * 0.2 }, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + sag - width * 0.2 }, { x: b.x, y: b.y - width * 0.3 }]), stroke: '#FFB3CC', sw: width * 0.2, o: 0.9 },
     ]
   } }
 }

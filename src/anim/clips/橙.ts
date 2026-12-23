@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move } from '../clip'
 import { partColor } from '../parts'
+import { smooth, waterJet } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 橙（v2）：愛現的忍者小老鼠要踩出柳橙汁。畫面中間一顆超大的柳橙，他每次蹲低、一跳上去用力一踩——
@@ -35,9 +36,18 @@ const ORANGE = [
   'sepia(1) saturate(7) hue-rotate(-22deg) brightness(1.05)',
 ]
 
-/** 地上那一攤橙汁：一條貼著地板的粗橙線，一次比一次寬 */
-const puddle = (at: number, end: number, x0: number, x1: number, w: number): Fx =>
-  ({ at, dur: end - at, kind: 'line', actor: 'pud', dx: x0 - OX, to: { x: x1, y: 75.6 }, color: JUICE, width: w })
+/** 地上那一攤橙汁：扁扁一攤，邊邊鼓鼓的，一次比一次寬 */
+const puddle = (at: number, end: number, x0: number, x1: number, w: number): Fx => ({ at, dur: end - at, kind: 'shape', draw: (t) => {
+  const k = Math.min(1, 0.3 + (t - at) / 0.3), o = Math.min(1, (end - t) / 0.12), cx = (x0 + x1) / 2, rx = ((x1 - x0) / 2) * k, ry = (w * 0.85) * k
+  const rim = (q: number) => `${smooth(Array.from({ length: 37 }, (_, i) => {
+    const a = (i / 36) * Math.PI * 2, r = q * (1 + 0.05 * Math.sin(a * 7 + x0))
+    return { x: cx + Math.cos(a) * rx * r, y: 76 + Math.sin(a) * ry * r }
+  }))}Z`
+  return [
+    { d: rim(1), fill: '#FFA733', fill2: JUICE, y0: 76 - ry, y1: 76 + ry, stroke: '#C95F00', sw: 0.5, o },
+    { d: `M${cx - rx * 0.6} ${76 - ry * 0.4}q${rx * 0.25} -.5 ${rx * 0.5} 0`, stroke: '#FFE2B0', sw: 0.6, o },
+  ]
+} })
 
 /**
  * 「噗滋！」：他蹲低預備 → 一跳跳上柳橙頂 → 用力一踩、柳橙一扁 → 噴出一道橙汁（粗橙線＋🟠 噴泉）＋鏡頭推近＋震＋同一個音效。
@@ -58,7 +68,7 @@ function squirt(at: number, k: number, from = HOME) {
   ]
   const fx: Fx[] = [
     // 一道粗粗的橙汁往上噴（從柳橙頂、他腳邊衝上去）
-    { at, kind: 'line', actor: 'pud', dx: -3, dy: SPOUT - 75.6, to: { x: OX - 4, y: 14 - 9 * k }, color: JUICE, width: 3.2 + 1.3 * k, dur: 0.45 + 0.1 * k },
+    waterJet(at, 0.45 + 0.1 * k, { x: OX - 3, y: SPOUT + 7 }, { x: OX - 4, y: 14 - 9 * k }, 3.8 + 1.5 * k, { color: '#FFA12B', edge: '#D96A00', hi: '#FFE2B0', lift: 0, splash: false }),
     // 🟠 噴泉：一次比一次多、比一次大
     { at, kind: 'fountain', x: OX, y: SPOUT, emoji: '🟠', n: 7 + 3 * k, dur: 0.9 + 0.1 * k, scale: 1.5 + 0.22 * k },
     // 柳橙旁邊噴一圈 🍊 汁花

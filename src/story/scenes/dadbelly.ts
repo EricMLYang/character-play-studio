@@ -1,4 +1,5 @@
 import { scene } from '../scene'
+import { tongue } from '../../anim/shape'
 import { castScale } from '../../anim/clip'
 import type { Actor, Clip, Move, Vec } from '../../anim/clip'
 import type { Scenes } from './index'
@@ -305,7 +306,7 @@ const scenes: Scenes = {
     b.m(ys(r2(BUZZ + 0.1), 'surprised'))
     const LICK = r2(L2 + 0.25)
     b.m(ds(LICK, 'surprised'), { at: LICK, actor: 'frog', do: 'moveTo', to: onHead(DX), dur: 0.03 })
-    b.f({ at: r2(LICK + 0.05), kind: 'line', actor: 'dad', dx: r1(MOUTH.x - DX), dy: 0, to: { x: 95, y: 31 }, color: '#F0708F', width: 2.6, dur: 0.3 })
+    b.f(tongue(r2(LICK + 0.05), 0.3, (where) => { const p = where('dad'); return { x: p.x + MOUTH.x - DX, y: p.y } }, { x: 95, y: 31 }, 2.6, '#F0708F'))
     b.s(r2(LICK + 0.05), 'whoosh')
     b.m({ at: r2(LICK + 0.3), actor: 'fly', do: 'moveTo', to: MOUTH, dur: 0.12, ease: 'in' }, { at: r2(LICK + 0.42), actor: 'fly', do: 'vanish', dur: 0.05 })
     // 鼓著臉吞下去……皺成一團

@@ -1,4 +1,5 @@
 import { scene } from '../scene'
+import { waterJet } from '../../anim/shape'
 import type { Scenes } from './index'
 
 // 球在樹上：楊捷睿一腳把球踢上天，掉下來卡在右邊大樹上，他跳三下都搆不到，只好等著。
@@ -17,6 +18,9 @@ const ball = (x: number, y: number, hidden = false) => ({ id: 'ball', emoji: '�
 /** 大象：從右邊走進來以後站在樹下 */
 const ELE = { x: 122, y: 56.8 }
 const elephant = (hidden = false) => ({ id: 'ele', emoji: 'prop:elephant', x: ELE.x, y: ELE.y, size: 48, hidden })
+/** 大象舉起鼻子噴水（elephant-spray 的鼻尖）→ 他身上 */
+const trunkJet = (at: number, dur: number) =>
+  waterJet(at, dur, (where) => { const p = where('ele'); return { x: p.x - 0.33 * 48, y: p.y - 0.2 * 48 } }, (where) => { const p = where('yang'); return { x: p.x + 2, y: p.y + 4 } }, 3.4)
 /** 抱完大象以後他站的地方（球還頂在頭上） */
 const HUG_X = 92
 
@@ -448,12 +452,12 @@ const scenes: Scenes = {
       { at: 5.1, actor: 'yang', do: 'hop', amount: 6, dur: 0.4 },
     ],
     fx: [
-      { at: 0.8, kind: 'line', actor: 'ele', dx: -17, dy: 4, target: 'yang', color: '#5DB8F5', width: 3, dur: 1.4 },
+      trunkJet(0.8, 1.4),
       { at: 0.9, kind: 'burst', actor: 'yang', emoji: '💦', n: 8, dy: 10, dur: 0.8 },
       { at: 1.6, kind: 'burst', actor: 'yang', emoji: '💦', n: 8, dy: 10, dur: 0.8 },
       { at: 2.2, kind: 'rain', actor: 'yang', emoji: '💧', n: 6, dur: 1.6 },
       { at: 3.95, kind: 'burst', actor: 'yang', emoji: '💦', n: 8, dy: 8, dur: 0.7 },
-      { at: 5.0, kind: 'line', actor: 'ele', dx: -17, dy: 4, target: 'yang', color: '#5DB8F5', width: 3, dur: 0.5 },
+      trunkJet(5.0, 0.5),
       { at: 5.1, kind: 'burst', actor: 'yang', emoji: '💦', n: 8, dy: 10, dur: 0.7 },
     ],
     camera: [{ at: 3.95, dur: 0.3, do: 'shake', amount: 1 }],

@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move } from '../clip'
 import { partColor } from '../parts'
+import { waterJet } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 三（v2）：豬探長做三明治。每次把一片番茄舉過頭放上麵包、手舉高高「啪！」一掌拍扁——番茄汁「噗」地噴他一身，一次比一次大：
@@ -70,7 +71,7 @@ function squirt(at: number, k: number) {
   const fx: Fx[] = [
     { at, kind: 'burst', x: sx - 4, y: TOM_Y[Math.min(k, 2)] - 2, n: 1, dur: 0.35, scale: 1.1 + 0.3 * k },
     // 汁一直噴在他身上（他被噴走，汁跟著他）
-    { at: at + 0.04, kind: 'line', actor: top, dx: -10, dy: 1, target: 'pig', color: '#E3262E', width, dur: k === 0 ? 0.3 : 0.45 },
+    waterJet(at + 0.04, k === 0 ? 0.3 : 0.45, (where) => { const p = where(top); return { x: p.x - 10, y: p.y + 1 } }, (where) => where('pig'), width * 1.15, { color: '#EF4444', edge: '#9F1420', hi: '#FFC2C2' }),
     { at: at + 0.1, kind: 'burst', actor: 'pig', emoji: '🍅', n: 4 + 2 * k, dur: 0.4, scale: 0.9 + 0.2 * k },
   ]
   const camera: Camera[] = [
