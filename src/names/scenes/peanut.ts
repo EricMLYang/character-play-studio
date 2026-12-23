@@ -155,7 +155,15 @@ export default scene({
     { at: CRACK + 1.0, actor: 'coon', do: 'swap', emoji: 'hero:raccoon/happy' },
     { at: CRACK + 1.0, actor: 'coon', do: 'moveTo', to: { x: COON + 8, y: Y }, dur: 0.25 },
     { at: CRACK + 1.1, actor: 'flower', do: 'tilt', amount: 6, dur: 0.8 },
+    // 唸「花生」時畫面上要有花生：大花「啵」生出一顆，掉在他頭上頂著
+    { at: CRACK + 0.85, actor: 'nut', do: 'moveTo', to: { x: SPOT + 2, y: 44 }, dur: 0.01 },
+    { at: CRACK + 0.85, actor: 'nut', do: 'rotateTo', amount: 90, dur: 0.01 },
+    { at: CRACK + 0.85, actor: 'nut', do: 'scaleTo', amount: 1.2, dur: 0.01 },
+    { at: CRACK + 0.9, actor: 'nut', do: 'pop', dur: 0.15 },
+    { at: CRACK + 1.05, actor: 'nut', do: 'moveTo', to: { x: COON + 8, y: HEAD + 2 }, arc: 14, dur: 0.4, ease: 'linear' },
+    { at: CRACK + 1.45, actor: 'coon', do: 'squash', amount: 0.12, dur: 0.2 },
     { at: CRACK + 2.0, actor: 'coon', do: 'hop', amount: 2, dur: 0.3 },
+    { at: CRACK + 2.0, actor: 'nut', do: 'hop', amount: 2, dur: 0.3 },
   ],
   fx: [
     { at: 1.2, kind: 'puff', x: SPOT, y: 74, n: 6, dur: 0.5 },
@@ -205,6 +213,7 @@ export default scene({
     { at: UP3 + 0.75, sfx: 'blip' },
     { at: CRACK, sfx: 'crack' },
     { at: CRACK + 0.05, sfx: 'poof' },
+    { at: CRACK + 0.9, sfx: 'plop' },
     { at: CRACK + 1.05, say: '花生' },
     { at: CRACK + 1.4, sfx: 'cheer' },
   ],
