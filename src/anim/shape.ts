@@ -199,7 +199,7 @@ export function flameJet(at: number, dur: number, from: Vec | ((where: (id: stri
     const L = Math.hypot(to.x - a.x, to.y - a.y) || 1, nx = -(to.y - a.y) / L, ny = (to.x - a.x) / L
     const cone = (k: number, reach: number) => {
       const side = (s: 1 | -1) => Array.from({ length: N + 1 }, (_, i) => {
-        const p = i / N, w = width * k * go * (0.16 + 0.95 * p ** 0.8) * (1 + 0.22 * Math.sin(p * 13 - u * 34 + s * 1.7)) * (p > 0.86 ? (1 - p) / 0.14 : 1)
+        const p = i / N, w = width * k * go * (0.16 + 0.95 * p ** 0.8) * (1 + 0.22 * Math.sin(p * 13 - u * 34 + s * 1.7)) * (p > 0.68 ? Math.sqrt(Math.max(0, 1 - ((p - 0.68) / 0.32) ** 2)) : 1)
         return { x: a.x + (to.x - a.x) * p * go * reach + nx * w * s, y: a.y + (to.y - a.y) * p * go * reach + ny * w * s }
       })
       return `${smooth([...side(1), ...side(-1).reverse()])}Z`

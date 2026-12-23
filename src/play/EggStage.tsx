@@ -14,7 +14,9 @@ type Pose = ReturnType<typeof eggPose>
 
 /** hush：閉緊嘴巴忍著不出聲 */
 /** hug 0～1：兩隻手往下收，抱住自己的肚子 */
-export function Thunder({ p, t, fear, sleep = false, hush = false, squint = false, hug = 0 }: { p: Pose; t: number; fear: boolean; sleep?: boolean; hush?: boolean; squint?: boolean; hug?: number }) {
+/** hand：右手自己伸到 to 那裡（k 0→1）；finger 是伸出一根手指頭（噓）。不要再貼黃色的手 emoji，會變成三隻手 */
+export type Hand = { k: number; to: [number, number]; finger?: boolean }
+export function Thunder({ p, t, fear, sleep = false, hush = false, squint = false, hug = 0, hand }: { p: Pose; t: number; fear: boolean; sleep?: boolean; hush?: boolean; squint?: boolean; hug?: number; hand?: Hand }) {
   const id = useId()
   return <g transform={`translate(${p.x} ${p.y}) rotate(${p.tilt})`}>
     <defs><radialGradient id={id} cx=".34" cy=".21" r=".84">
@@ -41,10 +43,18 @@ export function Thunder({ p, t, fear, sleep = false, hush = false, squint = fals
       {sleep ? <ellipse cy="26" rx={22 + 5*sin(t*3)} ry={14 + 5*sin(t*3)} fill="#93274b"/> : hush ? <path d="M-22 27q11 -7 22 0t22 0" fill="none" strokeWidth="6"/> : fear || p.leap > .1 || p.spin % 1 !== 0 ? <ellipse cy="25" rx="17" ry={11 + abs(sin(t*12))*8} fill="#93274b"/> :
         <path d="M-25 19Q0 29 25 19Q0 54 -25 19Z" fill="#ff7d88"/>}
     </g>
-    {sides.map(s => <g key={s} transform={`translate(${s*59} 22) scale(${s} 1) rotate(${(1 - hug)*(p.stride*s*46 - 54*p.leap - 23*p.join)})`}>
+    {sides.filter(s => !(hand && hand.k > 0 && s > 0)).map(s => <g key={s} transform={`translate(${s*59} 22) scale(${s} 1) rotate(${(1 - hug)*(p.stride*s*46 - 54*p.leap - 23*p.join)})`}>
       <path d={`M0 0 Q32 ${28 + 18*hug} ${51 + p.press*29 - 91*hug} ${-7 - p.press*33 + (45 - 7*s)*hug}`} fill="none" strokeWidth="19" stroke="#4059de"/>
       <circle cx={51 + p.press*29 - 91*hug} cy={-7 - p.press*33 + (45 - 7*s)*hug} r="18" fill="#657fff"/>
     </g>)}
+    {hand && hand.k > 0 && (() => {
+      const x = 110 + (hand.to[0] - 110)*hand.k, y = 15 + (hand.to[1] - 15)*hand.k
+      return <g>
+        <path d={`M59 22Q${86 - 4*hand.k} ${52 - 2*hand.k} ${x} ${y}`} fill="none" strokeWidth="19" stroke="#4059de"/>
+        {hand.finger && <rect x={x - 8} y={y - 42} width="16" height="40" rx="8" fill="#657fff"/>}
+        <circle cx={x} cy={y} r="18" fill="#657fff"/>
+      </g>
+    })()}
   </g>
 }
 

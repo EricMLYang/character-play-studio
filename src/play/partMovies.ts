@@ -273,7 +273,8 @@ export function partMovie(hero: string, base: string, char: string, again: boole
     add('arc', 'prop:rainbow-arch', 86, 40, 100, .25)
     add('cloud', 'prop:cloud-sleep', 127, 28, 30)
     pose(.1, 'pounce')
-    moves.push(move(.7, 'star', 102, 20, 1.25, 6), act(.65, 'star', 'scaleTo', .65, .68),
+    // 撲的那張臉朝左，他是往右爬上彩虹，要翻過來
+    moves.push({ at: .1, actor: 'star', do: 'flip' }, { at: 2, actor: 'star', do: 'flip' }, move(.7, 'star', 102, 20, 1.25, 6), act(.65, 'star', 'scaleTo', .65, .68),
       move(2, 'star', 116, 65, 1.15), roll(2, 'star', 1.15))
     // 彩虹在熊貓的後面。
     cast.unshift(cast.splice(1, 1)[0])

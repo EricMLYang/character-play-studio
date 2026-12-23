@@ -1,4 +1,5 @@
 import {useId, type ComponentType, type ReactNode} from 'react'
+import {flameJet} from '../../anim/shape'
 
 export const ink='#442544'
 export const {sin,cos,PI,abs}=Math
@@ -57,6 +58,12 @@ export function Icon({x,y,s,r=0,children}:{x:number;y:number;s:number;r?:number;
 /** 夜裡看得清楚的睡覺記號：三個由小到大往上飄的 Z（emoji 的 💤 是深藍色，在夜空上看不見） */
 export function Zzz({x,y,s,t}:{x:number;y:number;s:number;t:number}){
   return <At x={x} y={y} s={s}>{seq(3).map(i=><text key={i} x={-26*i} y={-30*i+6*sin(3*t+i)} fontSize={26+11*i} fontWeight="900" fill="#fff6c9" stroke={ink} strokeWidth="6" paintOrder="stroke">Z</text>)}</At>
+}
+/** 噴火：一整片往外越噴越寬的火（跟其他故事同一種畫法）。reach 0→1 是噴多遠；不要用一串 🔥 排成一排 */
+export function Flame({x,y,to,width,reach,t}:{x:number;y:number;to:Point;width:number;reach:number;t:number}){
+  const s=5,fx=flameJet(-9,99,{x:x/s,y:y/s},{x:(x+(to[0]-x)*reach)/s,y:(y+(to[1]-y)*reach)/s},width*reach/s)
+  if(reach<.05||!fx.draw)return null
+  return <g transform={`scale(${s})`}>{fx.draw(t,()=>({x:0,y:0})).map((p,i)=><path key={i} d={p.d} fill={p.fill??'none'} stroke={p.stroke} strokeWidth={p.sw} strokeLinejoin="round" opacity={p.o}/>)}</g>
 }
 export function Pop({x,y,k,color='#ffe64a'}:{x:number;y:number;k:number;color?:string}){
   if(k<=0||k>=1)return null
