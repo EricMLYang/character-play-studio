@@ -212,7 +212,6 @@ const clip: Clip = {
     { at: 8.4, kind: 'sweat', actor: 'raccoon' },
     // 冷氣：冷氣機吹一陣涼涼的風過來（從出風口吹向他）
     { at: 8.7, kind: 'blow', actor: 'ac', dx: -6, dy: 16, to: { x: FAR + 6, y: P - 8 }, emoji: '❄️', n: 5, dur: 0.6, scale: 1.4 },
-    { at: 9.0, kind: 'pop', actor: 'raccoon', emoji: '😌', dx: -16, dur: 0.4, scale: 1.5 },
     ...f4.fx,
     { at: C4, kind: 'burst', x: 96, y: 45, emoji: '🧊', n: 12, dur: 0.55, scale: 1.8 },
     { at: C4, kind: 'burst', x: 96, y: 45, n: 1, dur: 0.4, scale: 3 },

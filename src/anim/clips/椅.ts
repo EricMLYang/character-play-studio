@@ -295,7 +295,6 @@ const clip: Clip = {
   ],
   fx: [
     // 第 1 次：得意
-    { at: T1 + 0.35, kind: 'pop', actor: 'jerry', emoji: '😁', dur: 0.5, dx: -8 },
     ...k1.fx,
     // 第 2 次：手亂揮、冒汗
     { at: HOLD2, kind: 'sweat', actor: 'jerry', dx: -6 },

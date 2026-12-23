@@ -252,7 +252,6 @@ const clip: Clip = {
   fx: [
     ...b1.fx,
     ...b2.fx,
-    { at: b2.shock + 0.5, kind: 'pop', actor: 'mouse', emoji: '😤', dx: -6, dur: 0.45 },
     // 第 3 次前停一拍
     { at: H3 - 0.85, kind: 'sweat', actor: 'mouse', dur: 0.55 },
     ...b3.fx,

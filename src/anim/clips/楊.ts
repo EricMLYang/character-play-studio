@@ -217,7 +217,6 @@ const clip: Clip = {
     { at: H3 + 0.5, kind: 'dizzy', actor: 'yang', dur: 0.7 },
     // 語詞那一刻：楊桃閃亮
     { at: 8.6, kind: 'burst', x: MID.x, y: MID.y, emoji: '✨', n: 6, dur: 0.5, scale: 1.4 },
-    { at: 9.12, kind: 'pop', actor: 'yang', emoji: '😋', dx: 10, dur: 0.4 },
     // 戴好安全帽：這次不怕了
     { at: 9.35, kind: 'pop', actor: 'yang', emoji: '👍', dx: -10, dy: 8, dur: 0.4 },
     // 樹搖了……什麼都沒掉？

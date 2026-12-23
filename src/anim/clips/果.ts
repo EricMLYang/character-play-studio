@@ -244,7 +244,6 @@ const clip: Clip = {
     // 蘋果：整棵樹結滿蘋果
     { at: WORD, kind: 'burst', x: TX, y: 52, emoji: '✨', n: 10, dur: 0.5, scale: 1.2 },
     // 回馬槍：咬一口、啵、咚
-    { at: BITE, kind: 'pop', actor: 'yang', emoji: '😋', dx: -12, dy: 2, dur: 0.3 },
     { at: H4, kind: 'burst', x: GROUND_APPLE.x, y: GROUND_APPLE.y - 6, emoji: '✨', n: 8, dur: 0.4, scale: 1.4 },
     { at: H4 + 0.4, kind: 'burst', x: XW - 22, y: 58, n: 1, dur: 0.45, scale: 2.7 },
     { at: H4 + 0.4, kind: 'burst', x: XW, y: 70, emoji: '⭐', n: 8, dur: 0.45 },

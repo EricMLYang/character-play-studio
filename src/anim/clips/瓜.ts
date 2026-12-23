@@ -220,7 +220,6 @@ const clip: Clip = {
     { at: KICK + 0.4, kind: 'pop', actor: 'melon', emoji: '❓', dy: -2, dur: 0.4 },
     // 啪！裂開
     { at: CRACK, kind: 'burst', x: 92, y: 58, emoji: '💦', n: 6, dur: 0.4 },
-    { at: CRACK + 0.45, kind: 'pop', actor: 'yang', emoji: '😋', dx: -8, dur: 0.5, scale: 1.6 },
     { at: 13.65, kind: 'burst', x: 98, y: 38, emoji: '🌟', n: 10, dur: 0.34 },
   ],
   camera: [

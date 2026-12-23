@@ -235,7 +235,6 @@ g.moves.push(
   { at: ROLL, dur: 0.3, actor: 'pig', do: 'tilt', amount: -7 },
   { at: ROLL + 0.32, dur: 0.3, actor: 'pig', do: 'tilt', amount: 7 },
 )
-g.fx.push({ at: ROLL + 0.1, kind: 'pop', actor: 'pig', emoji: '😎', dx: -18, dy: 8, dur: 0.5, scale: 1.3 })
 // 第 4 次：小鳥輕飄飄地飛回來，「啪」停回右肩——就這一點點重量，他整個人垮下去趴在地上
 const L4 = ROLL + 0.95
 perch.bird = 'R'

@@ -210,7 +210,6 @@ const clip: Clip = {
     ...s2.fx,
     { at: H2 + 0.5, kind: 'sweat', actor: 'rex' },
     // 第 3 次前停一拍：抬頭看大象
-    { at: 5.0, kind: 'pop', actor: 'rex', emoji: '😳', dx: 2, dur: 0.45, scale: 1.4 },
     ...g3.fx,
     // 腳在地上打滑：腳後面一直揚灰，滿頭大汗
     { at: H3 + 0.1, kind: 'puff', x: RX - 12, y: 72, dur: 0.35 },

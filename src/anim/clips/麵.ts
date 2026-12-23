@@ -363,7 +363,6 @@ const clip: Clip = {
   ],
   fx: [
     // 開場：好香
-    { at: 0.55, kind: 'pop', actor: 'pig', emoji: '😋', dx: -10, dur: 0.6, scale: 1.3 },
     ...h1.fx,
     { at: H1 + 0.2, kind: 'sweat', actor: 'pig' },
     ...h2.fx,

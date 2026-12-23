@@ -247,7 +247,6 @@ const clip: Clip = {
     // 語詞：大露珠亮晶晶
     { at: PW + 0.25, kind: 'burst', x: TOP.x, y: TOP.y - 14, emoji: '✨', n: 6, dur: 0.6, scale: 1.3 },
     // 回馬槍
-    { at: WORD + 0.65, kind: 'pop', actor: 'mouse', emoji: '😋', dx: -12, dur: 0.45, scale: 1.2 },
     { at: H4, kind: 'burst', x: MX, y: 52, emoji: '💧', n: 8, dur: 0.45, scale: 1.6 },
     { at: BURST, kind: 'burst', x: MX, y: 58, emoji: '💧', n: 14, dur: 0.6, scale: 2.4 },
     { at: BURST, kind: 'burst', x: MX, y: 58, n: 1, dur: 0.3, scale: 1.6 },

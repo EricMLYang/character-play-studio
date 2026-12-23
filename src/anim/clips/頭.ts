@@ -258,7 +258,6 @@ const clip: Clip = {
     { at: WORD, kind: 'burst', ...helmetAt('smug'), emoji: '✨', n: 6, dur: 0.5, scale: 1.2 },
     // 鏘！石頭彈開，火花
     { at: CLANG, kind: 'burst', x: head('smug').x + 8, y: helmetAt('smug').y - 6, emoji: '✨', n: 8, dur: 0.45, scale: 1.3 },
-    { at: CLANG + 0.3, kind: 'pop', actor: 'pig', emoji: '😎', dx: -18, dy: 8, dur: 0.5, scale: 1.3 },
     // 擦汗
     { at: 9.85, kind: 'sweat', actor: 'pig' },
     ...b4.fx,

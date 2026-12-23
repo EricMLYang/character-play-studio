@@ -329,7 +329,6 @@ const clip: Clip = {
     { at: O4 + 0.05, kind: 'blow', x: MOUTH.x, y: MOUTH.y, to: { x: 92, y: 62 }, emoji: '🍭', n: 7, dur: 0.45, scale: 1.8 },
     ...mountain(O4 + 0.08, EAT),
     // 吃光：打嗝
-    { at: FULL + 0.05, kind: 'pop', actor: 'jerry', dx: 6, dy: 6, emoji: '😋', dur: 0.4 },
     { at: ANSWER, kind: 'burst', x: 60, y: 38, emoji: '🌟', n: 10, dur: 0.38 },
   ],
   camera: [

@@ -263,7 +263,6 @@ const clip: Clip = {
     { at: 8.3, kind: 'burst', x: SNOWMAN.x, y: 52, emoji: '✨', n: 8, dur: 0.5, scale: 1.4 },
     // 一片小雪花掉在傘上
     { at: FLAKE - 0.05, kind: 'pop', x: X - 4, y: 30, emoji: '❄️', dur: 0.35, scale: 1.5 },
-    { at: CLOSE + 0.1, kind: 'pop', actor: 'raccoon', emoji: '😎', dx: -14, dur: 0.35, scale: 1.5 },
     ...b4.fx,
     { at: C4, kind: 'burst', x: X, y: 52, emoji: '❄️', n: 12, dur: 0.55, scale: 1.8 },
     { at: C4 + 0.1, kind: 'dizzy', actor: 'raccoon', dur: 0.4 },

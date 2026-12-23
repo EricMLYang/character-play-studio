@@ -281,7 +281,6 @@ const clip: Clip = {
     ...s2.fx,
     ...d2.fx,
     // 第 3 次前停一拍：花生瞪著石頭
-    { at: PAUSE, kind: 'pop', actor: 'r', emoji: '😤', dx: -10, dy: -4, dur: 0.5, scale: 1.7 },
     ...s3.fx,
     ...d3.fx,
     // 動腦：咚、咚，叮！燈泡
