@@ -696,7 +696,7 @@ const scenes: Scenes = {
     const CK = r2(18 / BIG)
     const OUT = r2(PEEK + 0.45)
     const C0: Vec = { x: H.x, y: r1(H.y - 10) }
-    b.m(mv(OUT, 'gift', 'swap', { emoji: 'prop:egg-crack', half: 'bottom', cut: 0.45 }))
+    b.m(mv(OUT, 'gift', 'swap', { emoji: 'prop:egg', half: 'bottom', cut: 0.45 }))
     b.m(at0(r2(OUT - 0.02), 'chick', { x: C0.x, y: yAtBottom(C0.y + 6, 0.959) }), mv(OUT, 'chick', 'pop', { dur: 0.15 }), sized(OUT, 'chick', CK), mv(OUT, 'chick', 'flip'))
     b.m(mv(r2(OUT + 0.1), 'chick', 'hop', { amount: 3, dur: 0.15 }), mv(r2(OUT + 0.25), 'chick', 'hop', { amount: 3, dur: 0.15 }))
     b.s(OUT, 'bubble')

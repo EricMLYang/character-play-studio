@@ -157,12 +157,16 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
           ? <>
               {/* 只畫左半或右半（把東西分成兩半）、上面或下面一截（身體跟腳分開）：clipPath 在角色自己的座標裡，翻面、旋轉都跟著走 */}
               <clipPath id={`half${uid}-${a.id}`}>
-                {a.half === 'top' || a.half === 'bottom'
-                  ? <rect x={-a.size} y={a.half === 'top' ? -a.size : ((a.cut ?? 0.5) - 0.5) * a.size} width={a.size * 2}
-                      height={a.half === 'top' ? (a.cut ?? 0.5) * a.size + a.size / 2 : a.size * 2} />
-                  : <rect x={a.half === 'left' ? -a.size : 0} y={-a.size} width={a.size} height={a.size * 2} />}
+                {isEgg(a.emoji)
+                  ? <path d={eggHalf(a.half, a.cut ?? 0.5, a.size)} />
+                  : a.half === 'top' || a.half === 'bottom'
+                    ? <rect x={-a.size} y={a.half === 'top' ? -a.size : ((a.cut ?? 0.5) - 0.5) * a.size} width={a.size * 2}
+                        height={a.half === 'top' ? (a.cut ?? 0.5) * a.size + a.size / 2 : a.size * 2} />
+                    : <rect x={a.half === 'left' ? -a.size : 0} y={-a.size} width={a.size} height={a.size * 2} />}
               </clipPath>
               <g clipPath={`url(#half${uid}-${a.id})`}><Emoji char={a.emoji} size={a.size} art={art} /></g>
+              {isEgg(a.emoji) && <polyline points={eggCrack(a.half, a.cut ?? 0.5, a.size)} fill="none" stroke="#1C1210"
+                strokeWidth={0.02 * a.size} strokeLinejoin="round" strokeLinecap="round" />}
             </>
           : actorArt?.(a.emoji, a.size, t) ?? <Emoji char={a.emoji} size={a.size} art={art} />}
       </g>
@@ -409,6 +413,32 @@ const codeOf = (e: string) => [...e.replace(/\uFE0F/g, '')].map((c) => c.codePoi
 
 /** 主角圖：劇本寫 emoji: 'hero:<主角>/<姿勢>'，圖在 public/hero/<主角>/<姿勢>.png（npm run hero 產生）。 */
 export const HERO_PREFIX = 'hero:'
+
+/** 蛋切成兩半的時候，切口是鋸齒的裂縫（平平地切一刀看起來像碗，不像破掉的蛋）。 */
+const isEgg = (emoji: string) => emoji === `${PROP_PREFIX}egg`
+/** 裂縫的折線（角色自己的座標，圖的中心在 0,0）：上下切是橫的、左右切是直的，兩端剛好在蛋的邊上，兩半合起來對得上 */
+function eggZig(half: string, cut: number, size: number): [number, number][] {
+  const across = half === 'top' || half === 'bottom'
+  // 蛋的輪廓：最寬的地方在 v 0.56、半寬 0.36；頂 0.041、底 0.961
+  const q = cut < 0.56 ? (0.56 - cut) / 0.52 : (cut - 0.56) / 0.4
+  const [from, to] = across ? [-0.36 * Math.sqrt(Math.max(0, 1 - q * q)), 0.36 * Math.sqrt(Math.max(0, 1 - q * q))] : [-0.455, 0.455]
+  const N = 8
+  return Array.from({ length: N + 1 }, (_, i) => {
+    const along = from + ((to - from) * i) / N
+    const off = i === 0 || i === N ? 0 : i % 2 ? 0.035 : -0.035
+    return across ? [along * size, (cut - 0.5 + off) * size] : [off * size, along * size]
+  })
+}
+const eggCrack = (half: string, cut: number, size: number) => eggZig(half, cut, size).map((p) => p.map((n) => n.toFixed(2)).join(',')).join(' ')
+function eggHalf(half: string, cut: number, size: number) {
+  const line = eggZig(half, cut, size)
+  const [a, b] = [line[0], line[line.length - 1]]
+  const far = half === 'top' || half === 'left' ? -size : size
+  const ends = half === 'top' || half === 'bottom'
+    ? [[-size, a[1]], ...line, [size, b[1]], [size, far], [-size, far]]
+    : [[a[0], -size], ...line, [b[0], size], [far, size], [far, -size]]
+  return `M${ends.map((p) => p.map((n) => n.toFixed(2)).join(' ')).join('L')}Z`
+}
 
 /** 一個 emoji，置中在 (0,0)。3D 圖的四邊留白比 emoji 字多一點，放大一點才會一樣大。 */
 function Emoji({ char, size, art }: { char: string; size: number; art: Art }) {

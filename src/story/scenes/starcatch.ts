@@ -196,7 +196,7 @@ const STAR_W2: Vec = { x: 107, y: 26 }
 const SPOT = 68
 
 // —— 第二題的道具
-/** 大蛋（props egg，內容在 v 0.041～0.961）；裂開時換 egg-crack 切成上下兩半，裂縫在 v 0.42 */
+/** 大蛋（props egg，內容在 v 0.041～0.961）；裂開時切成上下兩半（切口播放器會畫成鋸齒），裂縫在 v 0.42 */
 const EGG_S = 40
 const EGG_CUT = 0.42
 /** 大棒棒糖 🍭：跟飛龍一樣高；翻面後糖的圓盤在 u 0.61、v 0.37 */
@@ -219,8 +219,8 @@ const CAST = (o: Over = {}): Actor[] => {
     { id: 'rock', emoji: 'prop:rock', x: ROCK.x, y: ROCK.y, size: BIG, pivot: 'center' },
     { id: 'candy', emoji: '🍭', x: SPOT, y: r1(77 - 0.42 * CANDY_S), size: CANDY_S, flip: true, hidden: true },
     { id: 'egg', emoji: 'prop:egg', x: EGG_X, y: r1(77 - 0.42 * EGG_S), size: EGG_S, hidden: true },
-    { id: 'eggbot', emoji: 'prop:egg-crack', x: EGG_X, y: r1(77 - 0.42 * EGG_S), size: EGG_S, hidden: true, half: 'bottom', cut: EGG_CUT },
-    { id: 'eggtop', emoji: 'prop:egg-crack', x: EGG_X, y: r1(77 - 0.42 * EGG_S), size: EGG_S, hidden: true, half: 'top', cut: EGG_CUT, pivot: 'center' },
+    { id: 'eggbot', emoji: 'prop:egg', x: EGG_X, y: r1(77 - 0.42 * EGG_S), size: EGG_S, hidden: true, half: 'bottom', cut: EGG_CUT },
+    { id: 'eggtop', emoji: 'prop:egg', x: EGG_X, y: r1(77 - 0.42 * EGG_S), size: EGG_S, hidden: true, half: 'top', cut: EGG_CUT, pivot: 'center' },
     { id: 'yang', emoji: Y('idle'), x: 104, y: GY, size: YS },
     { id: 'fd', emoji: F('fly'), x: 134, y: 24, size: S, hidden: true },
     /** 咬下去那一刻的棒棒糖：畫在飛龍前面（塞在嘴裡看得到） */
