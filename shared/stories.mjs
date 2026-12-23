@@ -2676,7 +2676,7 @@ export const STORIES = [
         { char: '手', emoji: '✋', hint: '手，整個字一起來！', text: '手太小，只能包鼻子！' },
         { char: '雲', emoji: '☁️', hint: '雲，雨字頭！', text: '大雲來了！下面不熱了。', ok: true },
       ] },
-      { id: 'dark', text: '太陽問，冰在那裡？我看不見！' },
+      { id: 'dark', text: '太陽說，好黑！我看不見冰了！' },
       { id: 'idea', text: '雲一走，河裡的光就來了！' },
       { id: 'mirror', ask: '河裡閃的是＿光！', options: [
         { char: '星', emoji: '⭐', hint: '星，上面日！', text: '星星說，天黑了我再來！' },
