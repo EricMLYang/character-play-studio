@@ -1,5 +1,6 @@
 // 演的是字面意思：大＋野狼——一隻大野狼對著房子吸氣、吹氣，房子吹不倒，最後吹太用力，自己像洩氣的氣球一樣飛走。
 import type { Camera, Cue, Fx, Move } from '../../anim/clip'
+import { windStreaks } from '../../anim/shape'
 import { scene } from '../../story/scene'
 
 // 主軸笑點（一句話）：大野狼吸一大口氣、對著房子用力吹——房子就是不倒，最後吹太用力，自己像洩氣的氣球飛出去。
@@ -54,9 +55,8 @@ function blow(b: number, k: number) {
   const fx: Fx[] = [
     { at: b, kind: 'blow', actor: 'wolf', target: 'house', dx: -8, dy: 9, n: 4 + 2 * k, dur: 0.6 + 0.1 * k, scale: 1.2 + 0.4 * k },
     { at: b + 0.18, kind: 'burst', x: HX + 18, y: HY - 4, emoji: '💨', n: 1, dur: 0.45, scale: 1 + 0.4 * k },
-    // 白色的風線：從嘴巴直直打到房子牆上，一次比一次多、比一次粗
-    ...[-6, -1, 4, -11, 9].slice(0, 2 + k).map((d, i): Fx => ({ at: b + 0.03 * i, kind: 'line', actor: 'wolf', dx: -16, dy: -4 + d * 0.3,
-      to: { x: HX + 20, y: HY - 4 + d }, color: '#FFFFFF', width: 0.8 + 0.5 * k, dur: 0.45 + 0.1 * k })),
+    // 白色的風：從嘴巴吹到房子牆上，一次比一次多排、一次比一次寬
+    windStreaks(b, [55, 61, 50, 66, 45].slice(0, 3 + k), WX - 17, HX + 16, { color: '#FFFFFF', edge: '#C9A58C', width: 1.5 + 0.5 * k, dur: 0.6 + 0.1 * k, long: 30 }),
   ]
   if (k >= 1) fx.push({ at: b + 0.05, kind: 'blow', actor: 'wolf', target: 'house', dx: -8, dy: 16, n: 4, dur: 0.7, scale: 1.4 })
   const camera: Camera[] = [

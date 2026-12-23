@@ -1,5 +1,6 @@
 // 演的是字面意思：花＋生——浣熊花生把一顆花生種進土裡澆水，土裡一直「生」出花生，最後一顆大花生裂開，「生」出一朵大花。
 import type { Camera, Cue, Fx, Move } from '../../anim/clip'
+import { waterSheet } from '../../anim/shape'
 import { scene } from '../../story/scene'
 
 // 主軸笑點（一句話）：花生每澆一次水，土裡就「啵」冒出一顆花生、飛起來砸在他頭上——一次比一次大。
@@ -31,7 +32,11 @@ function pour(w: number) {
     { at: w + 1.0, actor: 'coon', do: 'swap', emoji: 'hero:raccoon/idle' },
   ]
   const fx: Fx[] = [
-    { at: w + 0.6, kind: 'blow', actor: 'bucket', to: { x: SPOT, y: 73 }, emoji: '💧', n: 7, dur: 0.45, scale: 1.3 },
+    // 一整片水從桶口倒出去，落在土上
+    waterSheet(w + 0.6, 0.5, [[0, 6.5], [-6, 5]].map(([dx, width]) => ({ w: width, pts: Array.from({ length: 13 }, (_, i) => {
+      const s = i / 12, x0 = COON + 14, y0 = LIFT_Y + 4
+      return { x: x0 + (SPOT + dx - x0) * s ** 0.8, y: y0 + (74 - y0) * s ** 1.7 }
+    }) })), 0.2),
     { at: w + 0.75, kind: 'burst', x: SPOT, y: 70, emoji: '💦', n: 5, dur: 0.45, scale: 1.2 },
   ]
   const cues: Cue[] = [{ at: w + 0.6, sfx: 'splash' }]

@@ -1,5 +1,6 @@
 // 演的是本尊：台灣民間故事的虎姑婆——老虎假扮成老婆婆，半夜甜甜地招手騙小孩過來；搞笑版，不演吃小孩、吃手指。造型照 prop:tigeraunt 那一套（藍底白花頭巾、小圓眼鏡、深藍衣裙、白圍裙），不照任何改編作品。
 import type { Camera, Cue, Fx, Move, Vec } from '../../anim/clip'
+import { dots, taper } from '../../anim/shape'
 import { scene } from '../../story/scene'
 
 // 主軸笑點（一句話）：虎姑婆裝成老婆婆招手騙小孩，尾巴卻一直「啵」地從裙子後面翹出來，一次比一次誇張。
@@ -19,6 +20,7 @@ const KR = 134 // 跳過去踩尾巴的地方
 const FLOOR_TAIL = 76 // 攤在地上的尾巴（跟腳底一樣高）
 const TAIL = '#FC9615' // 尾巴的橘色（照圖上的尾巴取色）
 const TW = 2.6 // 尾巴粗細
+const LINE = '#2A1C18' // 描邊、條紋
 /** oops 那張圖上尾巴的尖端（u 0.797、v 0.504）：多出來的那一截從這裡接出去 */
 const T0: Vec = { x: TX + 0.297 * S, y: G + 0.004 * S }
 /** 現原形那張沒有畫尾巴：從裙子後面接出來 */
@@ -33,15 +35,46 @@ const off = (o: [number, number]): Vec => ({ x: T0.x + o[0], y: T0.y + o[1] })
 function bend(at: number, dur: number, pts: [number, number][], ease: Move['ease'] = 'back'): Move[] {
   return JOINTS.map((id, i) => ({ at, actor: id, do: 'moveTo' as const, to: off(pts[i]), dur, ease }))
 }
-/** 尾巴四段：從 actor 身上（dx／dy）接到 j1，再一節一節接到尖端 j4 */
+/** 經過每個關節的圓順曲線，切成很多小點 */
+function curve(ps: Vec[]): Vec[] {
+  const out: Vec[] = []
+  for (let i = 0; i < ps.length - 1; i++) {
+    const a = ps[Math.max(0, i - 1)], b = ps[i], c = ps[i + 1], d = ps[Math.min(ps.length - 1, i + 2)]
+    for (let k = 0; k < 8; k++) {
+      const u = k / 8, f = (p: number, q: number, r: number, w: number) =>
+        0.5 * (2 * q + (r - p) * u + (2 * p - 5 * q + 4 * r - w) * u * u + (3 * q - p - 3 * r + w) * u ** 3)
+      out.push({ x: f(a.x, b.x, c.x, d.x), y: f(a.y, b.y, c.y, d.y) })
+    }
+  }
+  return [...out, ps[ps.length - 1]]
+}
+/** 一整條彎彎的老虎尾巴：從 tg 身上（dx／dy）經過關節到尖端 j4；橘底、黑條紋、黑尾巴尖，跟圖上的一樣 */
 function tailFx(at: number, dur: number, base: { dx: number; dy: number }): Fx[] {
-  const common = { kind: 'tube' as const, color: TAIL, width: TW, n: 2.2 }
-  return [
-    { at, dur, actor: 'tg', target: 'j1', dx: base.dx, dy: base.dy, ...common },
-    { at, dur, actor: 'j1', target: 'j2', ...common },
-    { at, dur, actor: 'j2', target: 'j3', ...common },
-    { at, dur, actor: 'j3', target: 'j4', ...common },
-  ]
+  return [{ at, dur, kind: 'shape', draw: (_t, where) => {
+    const tg = where('tg'), pts = curve([{ x: tg.x + base.dx, y: tg.y + base.dy }, ...JOINTS.map((id) => where(id))])
+    const N = pts.length - 1, tip = pts[N], long = Math.hypot(tip.x - pts[0].x, tip.y - pts[0].y)
+    if (long < 1.5) return []
+    const w0 = TW * 1.25, w1 = TW * 1.05
+    const body = (rim: number) => `${taper(pts, w0 + rim, w1 + rim)}${dots([{ ...tip, r: (w1 + rim) / 2 }, { ...pts[0], r: (w0 + rim) / 2 }])}`
+    // 條紋跟著尾巴的長度：越長越多條
+    let run = 0
+    const stripes: string[] = []
+    for (let i = 1; i < N - 3; i++) {
+      run += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y)
+      if (run < 4.2) continue
+      run = 0
+      const l = Math.hypot(pts[i + 1].x - pts[i - 1].x, pts[i + 1].y - pts[i - 1].y) || 1
+      const nx = (-(pts[i + 1].y - pts[i - 1].y) / l) * w1 * 0.46, ny = ((pts[i + 1].x - pts[i - 1].x) / l) * w1 * 0.46
+      stripes.push(`M${pts[i].x - nx} ${pts[i].y - ny}L${pts[i].x + nx} ${pts[i].y + ny}`)
+    }
+    const end = pts.slice(N - 3)
+    return [
+      { d: body(1), fill: LINE },
+      { d: body(0), fill: TAIL },
+      ...(stripes.length ? [{ d: stripes.join(''), stroke: LINE, sw: 1.1 }] : []),
+      { d: `${taper(end, w1, w1)}${dots([{ ...tip, r: w1 / 2 }])}`, fill: LINE },
+    ]
+  } }]
 }
 
 // 三次尾巴翹出來的形狀（相對 T0）：一小截 → 長長一條 → 衝上天
@@ -143,7 +176,7 @@ export default scene({
   actors: [
     { id: 'house', emoji: '🏠', x: 24, y: 77 - 0.42 * 36, size: 36, tint: 'brightness(.85) saturate(.8)' },
     { id: 'lantern', emoji: '🏮', x: 146, y: 16, size: 10, float: true },
-    // 尾巴的關節（看不見，只給 tube 接）
+    // 尾巴的關節（看不見，只給尾巴的線接）
     ...JOINTS.map((id) => ({ id, emoji: '🟠', x: T0.x, y: T0.y, size: 2, hidden: true, float: true })),
     { id: 'kid', emoji: 'hero:yang/idle', x: KX, y: KG, size: K, flip: true },
     { id: 'tg', emoji: 'prop:tigeraunt', x: 152, y: G, size: S },
