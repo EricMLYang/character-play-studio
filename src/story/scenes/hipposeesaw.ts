@@ -644,7 +644,6 @@ const scenes: Scenes = {
     b.ps(3.25, 'ele', 'elephant-laugh')
     b.m(at0(3.25, 'ele', eleSeat(HIGH)), mv(3.25, 'ele', 'squash', { amount: 0.12, dur: 0.15 }))
     for (const t of [3.4, 3.62]) b.m(mv(t, 'ele', 'hop', { amount: 2.5, dur: 0.22 }))
-    b.f({ at: 3.35, kind: 'pop', actor: 'ele', emoji: '😂', dur: 0.5 })
     b.s(3.4, 'hic')
     b.say(0.3, '大象用力一坐，河馬飛上天了！')
     return scene({ duration: 3.9, bg: BG, actors: DOWN(), ...b.out(), camera: [start(FS), ...b.out().camera] })

@@ -520,7 +520,6 @@ const scenes: Scenes = {
     b.c({ at: LAND, dur: 0.3, do: 'shake', amount: 1.1 })
     // 大象笑翻
     b.m(ele.to(4.3, 'elephant-laugh'), mv(4.55, 'ele', 'hop', { amount: 2, dur: 0.2 }))
-    b.f({ at: 4.35, kind: 'pop', actor: 'ele', emoji: '😆', dx: -8, dy: 10, dur: 0.6 })
     // 球從他身上滾下來，滾回中間
     ball.fly(b, 4.4, 4.68, { x: 52, y: BALL_CY }, 6, 150)
     b.m(mv(4.68, 'pd', 'squash', { amount: 0.12, dur: 0.15 }))
@@ -579,7 +578,6 @@ const scenes: Scenes = {
     ball.go(b, 1.95, 2.95, (k) => ({ x: lerp(CL1.x, CL2.x, k), y: onCloud(0).y }), 0, 0.7, easeInOut)
     b.m(ele.to(1.85, 'elephant', 'L'), mv(2.0, 'ele', 'tilt', { amount: 6, dur: 0.5 }))
     b.m(leo.to(2.05, 'leopard-happy'), mv(2.1, 'leo', 'hop', { amount: 2, dur: 0.2 }), mv(2.45, 'leo', 'hop', { amount: 2, dur: 0.2 }))
-    b.f({ at: 2.1, kind: 'pop', actor: 'leo', emoji: '😆', dur: 0.6 })
     b.m(to(2.2, 'bee', 0.5, { x: 74, y: 12 }, { ease: 'inOut' }), mv(2.75, 'bee', 'hop', { amount: 2, dur: 0.2 }))
     breathe(b, [2.1, 2.6], 0.08)
     // 雲一歪：球滑下來；大象慌張地往右跑、又往左跑
@@ -869,7 +867,6 @@ const scenes: Scenes = {
     b.s(3.1, 'tap')
     // 大象、蜜蜂笑
     b.m(ele.to(2.9, 'elephant-laugh'), mv(3.2, 'ele', 'hop', { amount: 2, dur: 0.2 }))
-    b.f({ at: 2.95, kind: 'pop', actor: 'ele', emoji: '😆', dx: -8, dy: 10, dur: 0.6 })
     b.m(mv(3.0, 'bee', 'hop', { amount: 3, dur: 0.2 }), mv(3.3, 'bee', 'hop', { amount: 3, dur: 0.2 }))
     // 青蛙跳回河裡，河不見了
     const BACK = 3.45
@@ -932,7 +929,6 @@ const scenes: Scenes = {
     }
     b.f({ at: 3.0, kind: 'burst', x: r1(RAB_ON.x - 5), y: r1(RAB_ON.y + 2), emoji: '🥕', n: 3, dur: 0.4, scale: 0.4 })
     b.m(leo.to(2.95, 'leopard-happy'), mv(3.0, 'leo', 'hop', { amount: 2, dur: 0.2 }), mv(3.35, 'leo', 'hop', { amount: 2, dur: 0.2 }))
-    b.f({ at: 3.0, kind: 'pop', actor: 'leo', emoji: '😆', dx: -6, dy: 8, dur: 0.6 })
     b.m(mv(3.1, 'bee', 'hop', { amount: 3, dur: 0.2 }), mv(3.4, 'bee', 'hop', { amount: 3, dur: 0.2 }))
     // 兔子跳走了
     const AWAY = 3.75
@@ -984,7 +980,7 @@ const scenes: Scenes = {
     const HA = 2.3
     b.m(ele.to(HA, 'elephant-laugh'))
     for (const [id, ts] of [['leo', [2.4, 2.85, 3.3]], ['ele', [2.45, 2.9, 3.35]], ['bee', [2.35, 2.8, 3.25]]] as const) for (const t of ts) b.m(mv(t, id, 'hop', { amount: 3, dur: 0.25 }))
-    b.f({ at: 2.35, kind: 'pop', actor: 'leo', emoji: '😆', dur: 0.7 }, { at: 2.5, kind: 'pop', actor: 'ele', emoji: '😆', dx: -8, dy: 10, dur: 0.7 }, { at: 2.65, kind: 'pop', actor: 'bee', emoji: '😆', dur: 0.7 })
+    b.f({ at: 2.65, kind: 'pop', actor: 'bee', emoji: '😆', dur: 0.7 })
     b.s(HA, 'cheer')
     // 他也跟著笑；足球滾到旁邊
     const LOL = 2.9
@@ -1008,7 +1004,7 @@ const scenes: Scenes = {
     ball.fly(b, LIFT, r2(LIFT + 0.2), liftTop(96, R), 3, 0)
     b.f({ at: r2(LIFT + 0.25), kind: 'sweat', actor: 'leo', dur: 0.5 })
     b.s(LIFT, 'tap')
-    b.f({ at: 5.15, kind: 'pop', actor: 'ele', emoji: '😆', dx: -8, dy: 10, dur: 0.6 }, { at: 5.2, kind: 'pop', actor: 'bee', emoji: '😆', dur: 0.6 })
+    b.f({ at: 5.2, kind: 'pop', actor: 'bee', emoji: '😆', dur: 0.6 })
     for (const [id, ts] of [['ele', [5.15, 5.55, 5.95]], ['bee', [5.2, 5.6, 6.0]]] as const) for (const t of ts) b.m(mv(t, id, 'hop', { amount: 3, dur: 0.25 }))
     b.s(5.15, 'cheer')
     b.m(mv(5.45, 'leo', 'hop', { amount: 1.5, dur: 0.2 }), mv(5.45, 'pd', 'hop', { amount: 1.5, dur: 0.2 }), mv(5.85, 'leo', 'hop', { amount: 1.5, dur: 0.2 }), mv(5.85, 'pd', 'hop', { amount: 1.5, dur: 0.2 }))

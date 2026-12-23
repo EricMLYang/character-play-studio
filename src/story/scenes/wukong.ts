@@ -143,12 +143,10 @@ const scenes: Scenes = {
         { at: 4.6, actor: 'wk', do: 'tilt', amount: 8, dur: 0.4 },
       ],
       fx: [
-        { at: 0.25, kind: 'pop', actor: 'bj', emoji: '😋', dx: -4, dur: 1.0 },
         { at: 0.65, kind: 'burst', actor: 'peach', emoji: '✨', n: 6, dy: 4, dur: 0.6 },
         { at: 1.0, kind: 'burst', x: PEACH_SPOT.x, y: 58, emoji: '💗', n: 1, dur: 0.6, scale: 0.6 },
         { at: 2.75, kind: 'pop', actor: 'wk', emoji: '❗', dur: 0.5 },
         { at: 3.35, kind: 'burst', actor: 'wk', emoji: '✨', n: 6, dy: 10, dur: 0.5 },
-        { at: 3.6, kind: 'pop', actor: 'wk', emoji: '😋', dx: 2, dur: 1.6 },
         { at: 4.2, kind: 'burst', actor: 'wk', emoji: '✨', n: 4, dx: 4, dy: 12, dur: 0.5, scale: 0.7 },
         { at: 5.2, kind: 'burst', actor: 'wk', emoji: '✨', n: 4, dx: 4, dy: 12, dur: 0.5, scale: 0.7 },
       ],
@@ -497,7 +495,6 @@ const scenes: Scenes = {
         { at: ACHOO + 0.35, kind: 'burst', x: WX, y: 58, emoji: 'prop:smoke', n: 1, dur: 0.45, scale: 1.3 },
         { at: ACHOO + 0.35, kind: 'burst', x: WX, y: 58, emoji: '🌸', n: 6, dur: 0.6 },
         { at: ACHOO + 0.45, kind: 'dizzy', actor: 'wk', dur: 1.4 },
-        { at: ACHOO + 0.6, kind: 'pop', actor: 'bj', emoji: '🤧', dur: 0.9 },
       ],
       camera: [START, release(0.3), { at: 3.35, dur: 0.35, do: 'punch', amount: 0.12, to: NOSE }, { at: ACHOO, dur: 0.4, do: 'shake', amount: 1.8 }, hold(7.0, 0.6)],
       cues: [
@@ -570,7 +567,6 @@ const scenes: Scenes = {
         ...p.fx,
         { at: 3.4, kind: 'burst', actor: 'bj', emoji: '〰️', n: 5, dy: 22, dur: 0.6 },
         { at: 3.6, kind: 'sweat', actor: 'wk' },
-        { at: 3.7, kind: 'pop', actor: 'wk', emoji: '😅', dur: 0.9 },
         { at: 4.7, kind: 'pop', actor: 'wk', emoji: '💡', dur: 0.6 },
         { at: 5.05, kind: 'burst', actor: 'wk', emoji: '✨', n: 4, dx: 8, dy: 6, dur: 0.4, scale: 0.6 },
         { at: 5.3, kind: 'burst', actor: 'bj', emoji: '〰️', n: 4, dy: 22, dur: 0.5, scale: 0.8 },
@@ -645,9 +641,7 @@ const scenes: Scenes = {
         ...bites.flatMap((at, i): Fx[] => [
           { at: at + 0.1, kind: 'burst', actor: 'bj', emoji: '🔴', n: 5 + i, dx: -6, dy: 14, dur: 0.45, scale: 0.35 + 0.05 * i },
         ]),
-        { at: 1.4, kind: 'pop', actor: 'wk', emoji: '😆', dur: 1.0 },
         { at: 4.9, kind: 'burst', x: MELON.x, y: 66, emoji: '✨', n: 5, dur: 0.4 },
-        { at: 5.0, kind: 'pop', actor: 'bj', emoji: '😋', dx: -8, dur: 1.2 },
       ],
       camera: [START, release(0.3), { at: 1.05, dur: 0.3, do: 'shake', amount: 1.2 }, hold(5.6, 0.6)],
       cues: [
@@ -745,10 +739,7 @@ const scenes: Scenes = {
         ...p.fx,
         { at: 0.8, kind: 'pop', actor: 'bj', emoji: '❗', dur: 0.5 },
         { at: 1.4, kind: 'sweat', actor: 'bj' },
-        { at: 1.6, kind: 'pop', actor: 'wk', emoji: '😆', dur: 1.0 },
         { at: STING, kind: 'burst', actor: 'bj', emoji: '💥', n: 1, dx: -10, dy: 24, dur: 0.35, scale: 0.8 },
-        { at: STING + 0.05, kind: 'pop', actor: 'bj', emoji: '😱', dur: 0.6 },
-        { at: 3.7, kind: 'pop', actor: 'wk', emoji: '😆', dur: 1.0 },
         // 外面被叮：右邊畫面邊上一下一下冒 💥，一下比一下大，最後一下冒 ❗
         ...OUCH.map((at, i): Fx => ({ at, kind: 'burst', x: 150, y: [56, 46, 60][i], emoji: '💥', n: 1, dur: 0.3, scale: 0.7 + 0.25 * i })),
         { at: OUCH[2] + 0.05, kind: 'burst', x: 148, y: 34, emoji: '❗', n: 1, dur: 0.35, scale: 0.9 },
@@ -847,7 +838,6 @@ const scenes: Scenes = {
         ...p.fx,
         { at: 1.0, kind: 'pop', actor: 'crab', emoji: '❗', dur: 0.4 },
         { at: PINCH, kind: 'burst', x: nose.x - 4, y: nose.y, emoji: '💥', n: 1, dur: 0.3, scale: 0.7 },
-        { at: PINCH, kind: 'pop', actor: 'bj', emoji: '😱', dx: 4, dur: 0.8 },
         // 拉長的鼻子：粉紅色的伸縮管，從鼻子接到螃蟹
         { at: 2.0, kind: 'tube', actor: 'bj', dx: 0, dy: SNOUT_DY, target: 'crab', color: NOSE_C, width: 5, n: 2.6, dur: LET - 2.0 },
         { at: 2.6, kind: 'sweat', actor: 'bj' },
@@ -858,8 +848,6 @@ const scenes: Scenes = {
         })),
         ...[-1, 1].map((s): Fx => ({ at: LET + 0.12, kind: 'tube', actor: 'bj', dx: -1 + 2.2 * s, dy: SNOUT_DY + 1.6, to: { x: nose.x - 0.8 + 2.2 * s, y: nose.y + 1.8 }, color: '#7A3B45', width: 1.8, dur: POOF_NOSE - LET - 0.12 })),
         { at: LET, kind: 'burst', x: nose.x, y: nose.y, emoji: '✨', n: 6, dur: 0.5 },
-        { at: LET + 0.4, kind: 'pop', actor: 'bj', emoji: '😵', dx: 6, dur: 1.0 },
-        { at: LET + 0.3, kind: 'pop', actor: 'wk', emoji: '😆', dur: 1.0 },
         { at: POOF_NOSE, kind: 'burst', x: nose.x, y: nose.y, emoji: 'prop:smoke', n: 1, dur: 0.4, scale: 1.0 },
         { at: POOF_NOSE + 0.5, kind: 'dizzy', actor: 'bj', dur: 1.0 },
         { at: 5.2, kind: 'pop', actor: 'wk', emoji: '😅', dur: 0.9 },
@@ -917,9 +905,7 @@ const scenes: Scenes = {
       // 打嗝：嘴巴（躺著時頭在右上）噴出一大團
       { at: 1.75, kind: 'blow', x: 122, y: 54, to: { x: 132, y: 32 }, n: 3, dur: 0.7, scale: 1.6 },
       { at: 1.8, kind: 'burst', x: 124, y: 50, emoji: '💨', n: 1, dur: 0.5, scale: 1.2 },
-      { at: 2.5, kind: 'pop', actor: 'bj', emoji: '😆', dx: 4, dur: 1.6 },
       { at: 2.6, kind: 'burst', actor: 'bj', emoji: '🎵', n: 5, dy: 4, dur: 0.8 },
-      { at: 2.0, kind: 'pop', actor: 'wk', emoji: '😆', dur: 1.2 },
     ],
     // 躺下來很寬：整段定住一個框得住兩個人的構圖
     camera: [START, { at: 0.3, dur: 0.6, do: 'zoom', amount: 1.25, to: aim({ x: 86, y: 52 }, 1.25) }, { at: 1.75, dur: 0.3, do: 'punch', amount: 0.08, to: { x: 112, y: 52 } }, hold(4.3, 0.6)],

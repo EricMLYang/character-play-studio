@@ -421,7 +421,6 @@ const scenes: Scenes = {
     // 最上面那隻眨眼（frog-wink 縮 0.79 倍才一樣大）
     b.m({ at: 3.4, actor: 'g3', do: 'swap', emoji: 'prop:frog-wink' }, { at: 3.4, actor: 'g3', do: 'scaleTo', amount: 0.79, dur: 0.01 },
       { at: 3.4, actor: 'g3', do: 'hop', amount: 2, dur: 0.2 })
-    b.f({ at: 3.42, kind: 'pop', actor: 'g3', emoji: '😉', dx: 6, scale: 0.6, dur: 0.3 })
     // 一隻一隻跳走，他一節一節彈回來
     const OFF = [[3.65, 'g3', 2], [3.85, 'g2', 1], [4.05, 'g1', 0]] as const
     for (const [at, id, j] of OFF) {

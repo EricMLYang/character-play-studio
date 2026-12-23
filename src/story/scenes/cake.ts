@@ -499,9 +499,9 @@ const scenes: Scenes = {
       // 愣住……慢慢變綠、慢慢垮下來
       { at: 1.9, actor: 'cat', do: 'tint', filter: 'sepia(0.3) hue-rotate(40deg)' },
       { at: 2.15, actor: 'cat', do: 'tint', filter: 'sepia(0.5) hue-rotate(45deg) saturate(1.4)' },
-      { at: 2.4, actor: 'cat', do: 'tint', filter: 'sepia(0.7) hue-rotate(50deg) saturate(1.8)' },
-      { at: 2.65, actor: 'cat', do: 'tint', filter: 'sepia(0.85) hue-rotate(55deg) saturate(2.3)' },
-      { at: 2.9, actor: 'cat', do: 'tint', filter: 'sepia(1) hue-rotate(60deg) saturate(2.8)' },
+      { at: 2.4, actor: 'cat', do: 'tint', filter: 'sepia(0.7) hue-rotate(50deg) saturate(1.6)' },
+      { at: 2.65, actor: 'cat', do: 'tint', filter: 'sepia(0.85) hue-rotate(55deg) saturate(1.8)' },
+      { at: 2.9, actor: 'cat', do: 'tint', filter: 'sepia(0.95) hue-rotate(58deg) saturate(1.9)' },
       { at: 2.6, actor: 'cat', do: 'swap', emoji: 'prop:cat-push' },
       { at: 2.0, actor: 'cat', do: 'squash', amount: 0.25, dur: 1.2 },
       { at: 2.6, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/surprised' },

@@ -639,7 +639,6 @@ const scenes: Scenes = {
     b.m(ds(r2(SPL + 0.06), 'surprised'), mv(r2(SPL + 0.06), 'fd', 'shake', { amount: 1, dur: 0.3 }))
     b.m(mv(r2(SPL + 0.1), 'fish', 'vanish', { dur: 0.05 }))
     b.s(SPL, 'splash')
-    b.f({ at: r2(SPL + 0.1), kind: 'pop', actor: 'cloud', emoji: '😆', dur: 0.7, dx: 18, dy: 10 })
     b.m(mv(r2(SPL + 0.1), 'cloud', 'hop', { amount: 3, dur: 0.3 }))
     // 飛起來，自己停在半空比讚，身上滴水
     const FLY = r2(SPL + 0.55)
@@ -684,7 +683,6 @@ const scenes: Scenes = {
     for (let t = r2(IN + 0.2), i = 0; t < 2.75; t = r2(t + 0.16), i++) b.m(mv(t, 'fd', 'tilt', { amount: i % 2 ? -9 : 9, dur: 0.15 }))
     for (const t of [1.45, 1.75, 2.05, 2.35]) b.s(t, 'tap')
     b.m(mv(1.5, 'cloud', 'hop', { amount: 3, dur: 0.3 }))
-    b.f({ at: 1.55, kind: 'pop', actor: 'cloud', emoji: '😆', dur: 1.0, dx: 18, dy: 10 })
     for (let t = 1.85; t < 2.6; t = r2(t + 0.12)) b.m(mv(t, 'cloud', 'shake', { amount: 0.6, dur: 0.11 }))
     // 用力一拔，啵！
     const PULL = 2.75
@@ -750,7 +748,6 @@ const scenes: Scenes = {
       }
     }
     b.m(mv(r2(LEGS + 0.6), 'cloud', 'hop', { amount: 3, dur: 0.3 }))
-    b.f({ at: r2(LEGS + 0.65), kind: 'pop', actor: 'cloud', emoji: '😆', dur: 1.0, dx: 18, dy: 10 })
     for (let t = r2(LEGS + 0.9); t < LEGS + 1.6; t = r2(t + 0.12)) b.m(mv(t, 'cloud', 'shake', { amount: 0.6, dur: 0.11 }))
     // 從沙山頂上衝出來
     const OUT = r2(LEGS + 1.8)

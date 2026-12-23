@@ -801,7 +801,6 @@ const scenes: Scenes = {
     const BACK = r2(LOOP + 0.85)
     b.m({ at: BACK, actor: 'mk', do: 'moveTo', to: HANG, dur: 0.4, arc: 10 }, { at: r2(BACK + 0.4), actor: 'mk', do: 'swap', emoji: 'prop:monkey-laugh' })
     b.s(BACK, 'boing')
-    b.f({ at: r2(BACK + 0.45), kind: 'pop', actor: 'mk', emoji: '😆', dur: 0.4 })
     b.m(ds(r2(BACK - 0.05), 'tired'))
     b.f({ at: BACK, kind: 'sweat', actor: 'dad', dur: 0.5 })
     b.m({ at: r2(BACK + 0.35), actor: 'yang', do: 'hop', amount: 4, dur: 0.3 }, { at: r2(BACK + 0.65), actor: 'mk', do: 'hop', amount: 2, dur: 0.25 })

@@ -652,7 +652,6 @@ const scenes: Scenes = {
     b.m(fp(3.0, 'frog-wink'), mv(3.0, 'frog', 'hop', { amount: 2.5, dur: 0.2 }), fp(4.1, 'frog-tired'))
     b.m(mv(3.2, 'dad', 'swap', { emoji: 'hero:eric/yawn' }), mv(3.2, 'dad', 'hop', { amount: 2, dur: 0.2 }), mv(4.15, 'dad', 'swap', { emoji: 'hero:eric/idle' }))
     b.m(mv(3.4, 'mom', 'hop', { amount: 2, dur: 0.2 }))
-    b.f({ at: 3.1, kind: 'pop', actor: 'frog', emoji: '😆', dur: 0.6 })
     // 趴回去
     const DOWN = 4.25
     b.m(pose(DOWN, 'flat'), at0(DOWN, 'pd', { x: PX, y: G }), mv(DOWN, 'pd', 'squash', { amount: 0.2, dur: 0.22 }))
