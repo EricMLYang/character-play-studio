@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move } from '../clip'
 import { partColor } from '../parts'
+import { smooth } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 十（v2）：打保齡球。十支球瓶排成 4-3-2-1 的三角形（開場一支一支冒出來，數到十）。一本正經的狗狗警長很認真地滾球——
@@ -25,14 +26,11 @@ const WALL = 148
 const BALL_WALL = WALL - 2.4 - BS * 0.45
 
 /**
- * 球瓶：程式畫的（白色、深色描邊、脖子一圈紋），掛在各自看不見的錨上。
+ * 球瓶：程式畫的（白色、深色描邊、脖子兩圈紅線），掛在各自看不見的錨上。
  * 錨在瓶底往上 BW/2 的地方（肚子那段的圓頭剛好貼地）。
  */
-const NW = 3.6 // 脖子＋頭的粗細
-const NL = 12 // 脖子＋頭的長度
 const BW = 6.2 // 肚子的粗細
-const BL = 4.6 // 肚子的長度
-const PIN_H = BW / 2 + NL + NW / 2
+const PIN_H = 15.3 // 錨到瓶頂
 /** 十支球瓶：4-3-2-1 的三角形（後排在上、最前面一支在下），左右錯開，互相不擋 */
 const CX = 112
 const ROWS: { c: number; xs: number[] }[] = [
@@ -47,14 +45,23 @@ const PINS: V[] = ROWS.flatMap((r) => r.xs.map((dx) => ({ x: CX + dx, y: r.c - B
 const COUNT = [9, 7, 8, 4, 5, 6, 0, 1, 2, 3]
 const pin = (i: number) => `p${i}`
 
+/** 球瓶的半邊輪廓：[離瓶底多高, 多寬]——底窄、肚子圓、脖子細、頭圓 */
+const PROFILE: [number, number][] = [[0, 1.7], [1.2, 2.3], [4.6, 3.25], [7.2, 2.9], [10, 1.75], [11.8, 1.35], [13.4, 1.6], [15.2, 2], [16.9, 1.85], [18, 1.15]]
 /** 一支球瓶：直立（deg 0）或倒下（deg 往右轉的角度），以錨（瓶底）為支點 */
 function pinFx(i: number, from: number, to: number, deg = 0): Fx[] {
-  const r = (deg * Math.PI) / 180
-  const up = (l: number) => ({ dx: Math.sin(r) * l, dy: -Math.cos(r) * l })
-  return [
-    { at: from, dur: to - from, kind: 'tube', actor: pin(i), ...up(NL), target: pin(i), color: '#FFFFFF', width: NW, n: NL - 4 },
-    { at: from, dur: to - from, kind: 'tube', actor: pin(i), ...up(BL), target: pin(i), color: '#FFFFFF', width: BW, n: 99 },
-  ]
+  const r = (deg * Math.PI) / 180, U = { x: Math.sin(r), y: -Math.cos(r) }, N = { x: -U.y, y: U.x }
+  return [{ at: from, dur: to - from, kind: 'shape', draw: (_t, at) => {
+    const o = at(pin(i))
+    const p = (up: number, side: number) => ({ x: o.x + U.x * (up - BW / 2) + N.x * side, y: o.y + U.y * (up - BW / 2) + N.y * side })
+    const top = 18.4
+    const body = [...PROFILE.map(([h, w]) => p(h, w)), p(top, 0), ...[...PROFILE].reverse().map(([h, w]) => p(h, -w))]
+    const ring = (h: number) => { const a = p(h, 1.3), b = p(h, -1.3); return `M${a.x.toFixed(2)} ${a.y.toFixed(2)}L${b.x.toFixed(2)} ${b.y.toFixed(2)}` }
+    return [
+      { d: `${smooth(body)}Z`, fill: '#FFFFFF', stroke: '#2B2B3A', sw: 0.8 },
+      { d: smooth([p(2, 1.6), p(4.6, 2.3), p(7, 2)]), stroke: '#C9D3E0', sw: 0.8 },
+      { d: ring(10.6) + ring(12.2), stroke: '#E03131', sw: 0.75 },
+    ]
+  } }]
 }
 
 /** 每一次球瓶跳多高（第四次跳出畫面） */

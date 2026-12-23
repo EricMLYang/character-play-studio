@@ -1,4 +1,4 @@
-import type { Build, Camera, Clip, Cue, Fx, Move } from '../clip'
+import type { Build, Camera, Clip, Cue, Fx, Move, Shape } from '../clip'
 import { partColor } from '../parts'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
@@ -14,7 +14,7 @@ const S = 36
 const X = 42
 const P = 77 - 0.42 * S
 
-// ───────── 骨牌：程式畫的（tube），掛在一個看不見的錨上，不佔角色數 ─────────
+// ───────── 骨牌：程式畫的，不佔角色數 ─────────
 /** 骨牌的長度、粗細 */
 const L = 17
 const W = 5.6
@@ -69,29 +69,27 @@ function ends(i: number, s: St) {
   return { base, top: { x: base.x - 0.45 * L * Math.sin(r), y: base.y - L * Math.cos(r) + depth * L * Math.sin(r) } }
 }
 
-/** 照每塊骨牌的動作，每 1/30 秒取一次樣，一樣的連成一段，畫成 tube */
-function dominoFx(end: number): Fx[] {
-  const out: Fx[] = []
-  const DT = 1 / 30
-  SLOTS.forEach((_, i) => {
-    let cur: { t: number; key: string; s: St } | undefined
-    const flush = (t: number) => {
-      if (cur && cur.s.vis) {
-        const { base, top } = ends(i, cur.s)
-        out.push({ at: cur.t, dur: Math.max(0.001, t - cur.t), kind: 'tube', actor: 'rb', dx: top.x, dy: top.y, to: base, color: color(i), width: W, n: L / 2 })
-      }
-    }
-    for (let t = 0; t <= end + 1e-6; t += DT) {
-      const s = stateAt(i, t)
-      const key = s.vis ? `${s.ang.toFixed(1)}|${s.lift.toFixed(1)}` : 'x'
-      if (cur && cur.key === key) continue
-      flush(t)
-      cur = { t, key, s }
-    }
-    flush(end)
-  })
-  return out
+/** 一塊骨牌：方方的、圓角、中間一條線、上下各有白點 */
+function tile(i: number, s: St): Shape[] {
+  const { base, top } = ends(i, s), h = W / 2
+  const len = Math.hypot(top.x - base.x, top.y - base.y) || 1
+  const u = { x: (top.x - base.x) / len, y: (top.y - base.y) / len }, n = { x: -u.y, y: u.x }
+  const p = (up: number, side: number) => `${(base.x + u.x * up + n.x * side).toFixed(2)} ${(base.y + u.y * up + n.y * side).toFixed(2)}`
+  const A = -h, B = len + h, r = Math.min(1.2, (B - A) / 3), m = (A + B) / 2
+  const pip = (up: number, side: number) => `M${p(up, side)}L${p(up + 0.01, side)}`
+  const q = (B - A) / 4
+  return [
+    { d: `M${p(A + r, -h)}L${p(B - r, -h)}Q${p(B, -h)} ${p(B, -h + r)}L${p(B, h - r)}Q${p(B, h)} ${p(B - r, h)}L${p(A + r, h)}Q${p(A, h)} ${p(A, h - r)}L${p(A, -h + r)}Q${p(A, -h)} ${p(A + r, -h)}Z`, fill: color(i), stroke: '#2B2B3A', sw: 0.8 },
+    { d: `M${p(A + 1.4, -h + 1)}L${p(B - 1.4, -h + 1)}`, stroke: '#FFFFFF', sw: 0.6, o: 0.55 },
+    { d: `M${p(m, -h + 0.7)}L${p(m, h - 0.7)}`, stroke: '#2B2B3A', sw: 0.5, o: 0.7 },
+    { d: [pip(m + q, 0), pip(m - q - 1.1, -1.1), pip(m - q + 1.1, 1.1)].join(''), stroke: '#FFFFFF', sw: 1.5 },
+  ]
 }
+/** 全部的骨牌：每一刻照它的動作畫 */
+const dominoFx = (end: number): Fx => ({ at: 0, dur: end, kind: 'shape', draw: (t) => SLOTS.flatMap((_, i) => {
+  const s = stateAt(i, t)
+  return s.vis ? tile(i, s) : []
+}) })
 
 /** 骨牌的頂（筆畫從倒下去的最後一塊飛出來、蝴蝶停的地方） */
 const topOf = (i: number, ang = 0) => ends(i, { vis: true, ang, lift: 0 }).top
@@ -283,8 +281,6 @@ const clip: Clip = {
   // 室內：木地板上排骨牌，左上的窗戶飄進蝴蝶；字框在上方正中（背後是素色的牆）
   bg: { top: '#FFF4E0', bottom: '#FFFAF0', floor: '#E8C28A', scenery: 'room' },
   actors: [
-    // 看不見的錨：骨牌的線都掛在它身上（dx／dy 直接是舞台座標）
-    { id: 'rb', emoji: '⭐', x: 0, y: 0, size: 40, hidden: true },
     { id: 'yang', emoji: 'hero:yang/walk', x: X, y: P, size: S, flip: true },
     { id: 'bf', emoji: 'prop:butterfly', x: BF_OUT.x, y: BF_OUT.y, size: BF, float: true },
   ],
@@ -335,7 +331,7 @@ const clip: Clip = {
   ],
   fx: [
     // 骨牌（問他的時候收起來）
-    ...dominoFx(ASK),
+    dominoFx(ASK),
     ...g.fx,
     // 回馬槍：他像一塊骨牌倒下去「咚」
     { at: THUD, kind: 'burst', x: X + 2, y: 79, n: 1, dur: 0.4, scale: 1.4 },

@@ -1,5 +1,6 @@
 import type { Build, Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { smooth } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 婆（v2）：外婆最愛捏臉頰。楊捷睿一站到外婆面前，外婆就笑咪咪地彎下腰「好可愛～」捏住他的臉頰往後一拉——
@@ -40,6 +41,25 @@ const FRAME_K = 0.47
 /** 拉長的臉頰：膚色、粗粗圓圓 */
 const SKIN = '#F8CDB0'
 const CW = 5.6
+/** 從臉上被捏長的臉頰：臉那頭鼓、中間越拉越細、指尖捏住的那頭一小坨；往下垂一點點，跟著兩頭動 */
+const cheek = (at: number, dur: number, who: string, off: Vec = { x: 0, y: 0 }): Fx => ({ at, dur, kind: 'shape', draw: (_t, where) => {
+  const f = where('ck'), h = where(who), e = { x: h.x + off.x, y: h.y + off.y }
+  const len = Math.hypot(e.x - f.x, e.y - f.y)
+  if (len < 1.5) return []
+  const u = { x: (e.x - f.x) / len, y: (e.y - f.y) / len }, n = { x: -u.y, y: u.x }
+  const thin = Math.max(0.42, 1 - len / 70), sag = Math.min(2.4, len / 18)
+  const row = (k: 1 | -1) => Array.from({ length: 13 }, (_, i) => {
+    const p = i / 12
+    const w = (CW / 2) * (p < 0.5 ? thin + (1.35 - thin) * (1 - p * 2) ** 2 : thin + (0.95 - thin) * (p * 2 - 1) ** 2) * k
+    return { x: f.x + u.x * len * p + n.x * w, y: f.y + u.y * len * p + n.y * w + sag * 4 * p * (1 - p) }
+  })
+  const tip = { x: e.x + u.x * 2, y: e.y + u.y * 2 }, up = row(-1), low = row(1)
+  return [
+    { d: `${smooth([...up, tip, ...[...low].reverse()])}`, fill: SKIN, stroke: '#7A4630', sw: 0.8 },
+    { d: smooth(up.slice(2, 11).map((q) => ({ x: q.x, y: q.y + 0.9 }))), stroke: '#FFE9DA', sw: 0.7 },
+    { d: `M${f.x + u.x * 2} ${f.y + u.y * 2 + 0.6}l.01 0`, stroke: '#F59C93', sw: 3.4, o: 0.55 },
+  ]
+} })
 const NOOF: Partial<Move> = { arc: 0.01 }
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[] }
@@ -69,9 +89,9 @@ function pinch(T: number, k: number, back: number, pull: number, hold: number, s
   )
   g.fx.push(
     // 拉長的臉頰：從外婆的指尖到他的臉頰
-    { at: T, dur: REL - T, kind: 'tube', actor: 'grandma', dx: HAND.dx, dy: HAND.dy, target: 'ck', color: SKIN, width: CW, n: 99 },
+    cheek(T, REL - T, 'grandma', { x: HAND.dx, y: HAND.dy }),
     // 放手後縮回去的那一截
-    { at: REL, dur: snap, kind: 'tube', actor: 'h', target: 'ck', color: SKIN, width: CW, n: 99 },
+    cheek(REL, snap, 'h'),
     // 外婆：好可愛～
     { at: T - 0.1, dur: 0.5, kind: 'pop', actor: 'grandma', emoji: '💕', dx: 12, dy: 2, scale: 1.3 },
     // 啵！
@@ -273,8 +293,8 @@ const clip: Clip = {
     // 語詞：外婆笑得愛心冒出來
     { at: WORD, dur: 0.6, kind: 'burst', actor: 'grandma', emoji: '💕', n: 5, dx: -4, dy: 4, scale: 1.4 },
     // 回馬槍：拉長的是外婆的臉頰（從他的拳頭到外婆臉上）
-    { at: PULL4, dur: REL4 - PULL4, kind: 'tube', actor: 'yang', dx: PULL_HAND.dx, dy: PULL_HAND.dy, target: 'ck', color: SKIN, width: CW, n: 99 },
-    { at: REL4, dur: SNAP4 - REL4, kind: 'tube', actor: 'h', target: 'ck', color: SKIN, width: CW, n: 99 },
+    cheek(PULL4, REL4 - PULL4, 'yang', { x: PULL_HAND.dx, y: PULL_HAND.dy }),
+    cheek(REL4, SNAP4 - REL4, 'h'),
     { at: SNAP4, dur: 0.45, kind: 'burst', x: GP + 14, y: 22, n: 1, scale: 2.4 },
     { at: SNAP4, dur: 0.45, kind: 'pop', actor: 'grandma', emoji: '❗', dx: -12, scale: 1.4 },
     { at: HUG + 0.05, dur: 0.6, kind: 'burst', x: GP - 6, y: 22, emoji: '💕', n: 6, scale: 1.5 },
