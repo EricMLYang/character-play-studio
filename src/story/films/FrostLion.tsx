@@ -197,11 +197,12 @@ export function SunIce({page:p,c,t,pulse,hits}:Shot){
     <path d="M400 331Q528 272 800 300V450H347Z" fill="#94d965" stroke="#69b564" strokeWidth="6"/>
     <Daylight x={sunX} y={sunY} red={heat} cold={chill} sleep={sleep} open={mouth} mood={face} t={t}/>
     {shout>0&&seq(3).map(i=>{const u=(t*1.6+i/3)%1;return <path key={i} d={`M${sunX+78+70*u} ${132+40*u}q${16+10*u} 22 ${-4-6*u} ${44+20*u}`} fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity={(1-u)*shout}/>})}
-    {heat&&seq(3).map(i=><Art key={i} name="💧" x={HOME-72+i*67} y={154+(t*96+i*39)%102} size={32}/>)}
+    {heat&&seq(3).map(i=><Art key={i} name="💧" x={HOME+[-98,94,-74][i]} y={154+(t*96+i*39)%102} size={32}/>)}
     {drip&&seq(5).map(i=><Art key={i} name="💧" x={HOME-39+21*i} y={166+144*k(.45+.42*i,.87)} size={47*span(.4+.42*i,1.14+.42*i,.32)}/>)}
     {over>0&&<Art name="☁" x={HOME-465*(1-over)} y={104+6*sin(t*4)} size={292}/>}
     {c==='手'&&<Mitt x={mix(467,HOME,span(2.28,5.44,1.22))} y={mix(220,128,span(2.28,5.44,1.22))} s={.72*span(2.16,6.3,.44)} r={8*sin(6*t)}/>}
-    <path d="M0 274Q74 257 169 278T366 276L319 450H0Z" fill="#45b9e2"/>
+    {/* 右邊沿著草地的邊收，跟後面那塊水接起來 */}
+    <path d="M0 274Q74 257 169 278T366 282Q418 290 457 311Q428 318 400 331L347 450H0Z" fill="#45b9e2"/>
     {idea||mirror?<ellipse cx={HOME} cy="350" rx={82*(idea?e(1.7,1.15):1)} ry={18+8*sin(t*4)} fill="#fff58f" opacity=".75"/>:null}
     {reflection>0&&<At x={sunX} y={350+8*sin(t*5)-hop*13} h={-.79} s={reflection*.83}>
       <Daylight x={0} y={0} open={mirror?1:mouth} cold={chill} sleep={sleep} mood={mirror?undefined:face} t={t}/>
