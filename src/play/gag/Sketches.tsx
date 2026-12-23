@@ -163,10 +163,11 @@ function Bloom(p:Props){
   </>
 }
 
+// 水鋪滿整個畫面，字卡浮在前面：從字卡右邊才開始畫的話，左邊會切成一道直直的牆
 function Water({top,t,amp}:{top:number;t:number;amp:number}){
   return <>{[0,1].map(i=>{
     const a=amp*sin(t*5+i*2)
-    return <path key={i} d={`M286 0 q60 ${a} 126 0t130 0t130 0t130 0V450H286Z`}
+    return <path key={i} d={`M-110 0 q60 ${a} 132 0t132 0t132 0t132 0t132 0t132 0t132 0V450H-110Z`}
       transform={`translate(0 ${top+i*27})`} fill={i?'#1d99daa0':'#5fe0faba'} stroke="white" strokeWidth="6"/>
   })}</>
 }
@@ -191,8 +192,8 @@ function Race(p:Props){
   const k=beat(p,0,1.05)
   const x=440+(r===2?73:165)*k
   return <>
-    <path d="M286 322H800V420H286Z" fill="#d57458"/>
-    <path d="M290 379H800" stroke="white" strokeWidth="10" strokeDasharray="80 41" strokeDashoffset={k*1110}/>
+    <path d="M0 322H800V420H0Z" fill="#d57458"/>
+    <path d="M0 379H800" stroke="white" strokeWidth="10" strokeDasharray="80 41" strokeDashoffset={k*1110}/>
     <g transform={`translate(${x} ${246+(r===1?25*k:-Math.abs(sin(t*14))*(n*3+15*sin(k*PI)))}) rotate(${r===1?89*k:-9*sin(PI*k)}) scale(.84)`}>
       <Actor name="rex" t={t} energy={k} mood={r===1&&k>.6?'ouch':r===3&&k>.8?'gasp':undefined}/>
     </g>
