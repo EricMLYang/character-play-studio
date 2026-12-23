@@ -1,6 +1,7 @@
 // 演的是字面意思：消（滅掉）＋防（防火）＋車——一台救火的大車子，消防員拿接在車上的水管噴水要把火滅掉。
 import type { Camera, Cue, Fx, Move } from '../../anim/clip'
 import { scene } from '../../story/scene'
+import { rope, waterJet } from '../../anim/shape'
 
 // 主軸笑點（一句話）：消防員小狗拿著接在大消防車上的水管要滅垃圾桶的小火，可是車子一打水，水管就亂甩、把他甩轉身，水都噴到旁邊的企鵝身上。
 // 同一個打水（車子抖、轟隆）、同一個甩轉身、同一聲嘩啦，三次只有結果越來越大：企鵝腳邊濺一點 → 整道水把企鵝沖到車子旁邊 →
@@ -28,11 +29,12 @@ const FRONT = { dx: 5, dy: 4 }
 const NOZZLE = { dx: -12, dy: -4 } // 噴嘴（hose 姿勢、朝左）
 
 /** 水管：消防車 → 地上的彎（看不見的 kink）→ 小狗手上。from～to 這段時間，手在 dx／dy */
-function hose(from: number, to: number, dx: number, dy: number): Fx[] {
-  return [
-    { at: from, dur: to - from, kind: 'tube', actor: 'truck', dx: -20, dy: 14, target: 'kink', color: HOSE, width: 2.4, n: 2.6 },
-    { at: from, dur: to - from, kind: 'tube', actor: 'dog', dx, dy, target: 'kink', color: HOSE, width: 2.4, n: 2.6 },
-  ]
+function hose(from: number, to: number, dx: number, dy: number): Fx {
+  return rope(from, to - from, (_t, where) => {
+    const a = where('truck'), k = where('kink'), d = where('dog'), s = { x: a.x - 20, y: a.y + 14 }, e = { x: d.x + dx, y: d.y + dy }
+    const low = Math.min(76.5, k.y + 1.5)
+    return [s, { x: (s.x + k.x) / 2 + 3, y: (s.y + low) / 2 + 1.5 }, k, { x: (e.x + k.x) / 2, y: (e.y + low) / 2 + 1.2 }, e]
+  }, HOSE, 2.4, { edge: '#6E5A34', edgeW: 0.9, shine: '#FFFDF2', grow: 0, fade: 0.001 })
 }
 
 /**
@@ -73,10 +75,10 @@ function pump(p: number, k: number) {
   const hit = k === 0 ? { x: PEN - 4, y: 72 } : { x: PEN + 4, y: PG - 2 }
   const fx: Fx[] = [
     { at: p - 0.55, kind: 'puff', actor: 'truck', n: 6, dur: 0.5 },
-    ...hose(p - 0.4, p, BACK.dx, BACK.dy),
-    ...hose(p, p + 0.4 + HOLD, FRONT.dx, FRONT.dy),
+    hose(p - 0.4, p, BACK.dx, BACK.dy),
+    hose(p, p + 0.4 + HOLD, FRONT.dx, FRONT.dy),
     // 水柱：從噴嘴（轉身後在右邊）噴到企鵝
-    { at: p, kind: 'line', actor: 'dog', dx: -NOZZLE.dx, dy: NOZZLE.dy, to: hit, color: WATER, width: 2.4 + 1.6 * k, dur: 0.35 + 0.2 * k },
+    waterJet(p, 0.35 + 0.2 * k, (where) => { const d = where('dog'); return { x: d.x - NOZZLE.dx, y: d.y + NOZZLE.dy } }, hit, 2.4 + 1.6 * k, { color: WATER }),
     { at: p + 0.08, kind: 'burst', x: hit.x, y: hit.y - 4, emoji: '💦', n: 1, dur: 0.5, scale: 1.2 + 0.6 * k },
     { at: p + 0.1, kind: 'burst', actor: 'pen', emoji: '💧', n: 5 + 4 * k, dur: 0.6, scale: 1.1 + 0.3 * k },
   ]
@@ -167,22 +169,22 @@ export default scene({
     { at: POSE + 0.6, actor: 'pen', do: 'hop', amount: 3, dur: 0.3 },
   ],
   fx: [
-    ...hose(0, P1 - 0.4, BACK.dx, BACK.dy),
+    hose(0, P1 - 0.4, BACK.dx, BACK.dy),
     ...s1.fx,
-    ...hose(s1.end, P2 - 0.4, BACK.dx, BACK.dy),
+    hose(s1.end, P2 - 0.4, BACK.dx, BACK.dy),
     ...s2.fx,
     { at: s2.end - 0.2, kind: 'sweat', actor: 'pen', dur: 0.8 },
     // 停一拍：手上的水管跟著他回頭
-    ...hose(s2.end, 4.95, BACK.dx, BACK.dy),
-    ...hose(4.95, 5.5, FRONT.dx, FRONT.dy),
-    ...hose(5.5, P3, BACK.dx, BACK.dy),
+    hose(s2.end, 4.95, BACK.dx, BACK.dy),
+    hose(4.95, 5.5, FRONT.dx, FRONT.dy),
+    hose(5.5, P3, BACK.dx, BACK.dy),
     { at: 5.5, kind: 'sweat', actor: 'dog', dur: 0.8 },
     { at: P3 - 0.55, kind: 'puff', actor: 'truck', n: 8, dur: 0.5 },
     // 第三次：水往上噴，再整道淋回他頭上
-    ...hose(P3, LAND - 0.05, FRONT.dx, FRONT.dy),
-    ...hose(LAND - 0.05, END, BACK.dx, BACK.dy),
-    { at: P3, kind: 'line', actor: 'dog', dx: -NOZZLE.dx, dy: NOZZLE.dy, to: { x: DOG + 4, y: -4 }, color: WATER, width: 4.5, dur: 0.4 },
-    { at: UP - 0.05, kind: 'line', actor: 'dog', dx: 0, dy: -42, to: { x: DOG - 3, y: D - 32 }, color: WATER, width: 8, dur: 0.55 },
+    hose(P3, LAND - 0.05, FRONT.dx, FRONT.dy),
+    hose(LAND - 0.05, END, BACK.dx, BACK.dy),
+    waterJet(P3, 0.4, (where) => { const d = where('dog'); return { x: d.x - NOZZLE.dx, y: d.y + NOZZLE.dy } }, { x: DOG + 4, y: -4 }, 4.5, { color: WATER }),
+    waterJet(UP - 0.05, 0.55, (where) => { const d = where('dog'); return { x: d.x, y: d.y - 42 } }, { x: DOG - 3, y: D - 32 }, 8, { color: WATER }),
     { at: UP, kind: 'rain', actor: 'dog', emoji: '💦', dy: -34, n: 10, dur: 0.6, scale: 1.4 },
     { at: UP + 0.1, kind: 'burst', actor: 'dog', emoji: '💦', n: 1, dy: -8, dur: 0.5, scale: 1.7 },
     { at: LAND, kind: 'burst', actor: 'dog', emoji: '💧', n: 10, dur: 0.6, scale: 1.4 },

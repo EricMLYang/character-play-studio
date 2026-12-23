@@ -133,3 +133,28 @@ export function raindrops(at: number, dur: number, cols: { src: Vec; dst: Vec }[
     return out
   } }
 }
+
+/**
+ * 一道水柱：從 from 往上拱一點噴到 to，前細後粗、裡面有往前流的亮紋，打到的地方一團水花。
+ * from、to 可以給函式，跟著角色動。
+ */
+export function waterJet(at: number, dur: number, from: Vec | ((where: (id: string) => Vec) => Vec), to: Vec | ((where: (id: string) => Vec) => Vec), width: number, c: { color?: string; edge?: string; lift?: number } = {}): Fx {
+  return { at, dur, kind: 'shape', draw: (t, where) => {
+    const a = typeof from === 'function' ? from(where) : from, b = typeof to === 'function' ? to(where) : to
+    const u = t - at, go = Math.min(1, u / 0.14), o = Math.min(1, (at + dur - t) / 0.12)
+    const lift = c.lift ?? Math.min(6, Math.hypot(b.x - a.x, b.y - a.y) * 0.1), N = 20
+    const pos = (p: number): Vec => ({ x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p - lift * 4 * p * (1 - p) + 0.3 * Math.sin(p * 14 - u * 30) * p })
+    if (go < 0.06) return []
+    const pts = Array.from({ length: N + 1 }, (_, i) => pos((go * i) / N))
+    const flow = [0, 1, 2, 3].map((i) => ((i / 4 + u * 2.2) % 1) * go).filter((p) => p + 0.1 < go)
+    const splash = go < 1 ? '' : dots(Array.from({ length: 7 }, (_, i) => {
+      const r = i * 0.9 + u * 9
+      return { x: b.x + Math.cos(r) * width * 0.75, y: b.y + Math.sin(r * 1.3) * width * 0.6, r: width * (0.38 + 0.12 * Math.sin(r * 2)) }
+    }))
+    return [
+      { d: taper(pts, width * 0.65, width * 1.25), fill: c.color ?? '#8FD6FF', stroke: c.edge ?? '#4AA3E0', sw: 0.5, o },
+      ...flow.map((p) => ({ d: smooth([pos(p), pos(p + 0.05), pos(p + 0.1)]), stroke: '#FFFFFF', sw: width * 0.22, o: o * 0.9 })),
+      ...(splash ? [{ d: splash, fill: '#DFF4FF', o: o * 0.9 }] : []),
+    ]
+  } }
+}

@@ -1,4 +1,5 @@
 import { scene } from '../scene'
+import { dots, part, rope, waterJet } from '../../anim/shape'
 import { castScale, type Actor, type Clip, type Fx, type Move } from '../../anim/clip'
 import type { Scenes } from './index'
 
@@ -90,16 +91,26 @@ const NOZ = { dx: 12, dy: -7 }
 const DOG_Y = 77 - 0.42 * S * K
 const nozzle = (x: number, y = DOG_Y) => ({ x: x + NOZ.dx, y: y + NOZ.dy })
 
-/** 水管：從車子側邊接到他背後（手上那一截在圖裡）。整段一直在 */
-const hose = (at: number, dur: number, to: { x: number; y: number }): Fx =>
-  ({ at, dur, kind: 'tube', actor: 'truck', dx: 14, dy: 8, to, color: '#D8452F', width: 1.8, n: 99 })
+/** 水管從車子側邊垂到地上、再彎到他背後的路線（手上那一截在圖裡） */
+type P = { x: number; y: number }
+const hosePath = (a: P, to: P): P[] => {
+  const w = to.x - a.x, drop = Math.min(5, Math.abs(w) * 0.18 + 0.8), at = (k: number, sag: number) => ({ x: a.x + w * k, y: Math.min(76.6, a.y + (to.y - a.y) * k + sag) })
+  return [a, at(0.25, drop * 0.8), at(0.5, drop), at(0.75, drop * 0.7), to]
+}
+const hoseFrom = (where: (id: string) => P): P => { const t = where('truck'); return { x: t.x + 14, y: t.y + 8 } }
+/** 水管：整段一直在；to 給函式就是他移動時跟著走 */
+const hose = (at: number, dur: number, to: P | ((t: number) => P)): Fx =>
+  rope(at, dur, (t, where) => hosePath(hoseFrom(where), typeof to === 'function' ? to(t) : to), '#D8452F', 1.9, { edge: '#5A140C', edgeW: 0.9, shine: '#FF9B88', grow: 0, fade: 0.001 })
 const hoseTo = (x: number) => ({ x: x - 7, y: 70 })
 
-/** 水柱：從噴口拉一道粗粗的水線到 to，沿路一串 💦，打到的地方一直濺水花 */
+/** 從噴口噴到 to（一個點，或跟著某個角色） */
+const squirt = (at: number, dur: number, to: P | string, width: number): Fx =>
+  waterJet(at, dur, (where) => { const d = where('dog'); return { x: d.x + NOZ.dx, y: d.y + NOZ.dy } }, typeof to === 'string' ? (where) => where(to) : to, width)
+/** 水柱：從噴口噴一道粗粗的水到 to，沿路一串 💦，打到的地方一直濺水花 */
 function jet(at: number, dur: number, to: { x: number; y: number } | string, from = nozzle(W1_X), power = 1): Fx[] {
   const end = typeof to === 'string' ? undefined : to
   const fx: Fx[] = [
-    { at, dur, kind: 'line', actor: 'dog', dx: NOZ.dx, dy: NOZ.dy, ...(end ? { to: end } : { target: to as string }), color: '#8FD6FF', width: 3.4 * power },
+    squirt(at, dur, to, 3.4 * power),
   ]
   if (end) {
     for (let t = at; t < at + dur - 0.1; t += 0.3) {
@@ -203,29 +214,20 @@ const both = (m: Omit<Move, 'actor'>): Move[] => [{ ...m, actor: 'f2' } as Move,
 
 /** 消防員頭頂（帽子上面）的高度 */
 const HAT = 77 - H
-/** 水管從車子拉到他手上，他移動時一段一段跟過去 */
-function hoseMove(at: number, dur: number, from: { x: number; y: number }, to: { x: number; y: number }, step = 0.08): Fx[] {
-  const out: Fx[] = []
-  const n = Math.max(1, Math.round(dur / step))
-  for (let i = 0; i < n; i++) {
-    const k = (i + 0.5) / n
-    const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2
-    out.push(hose(r2(at + i * (dur / n)), r2(dur / n + 0.01), { x: r2(from.x + (to.x - from.x) * e), y: r2(from.y + (to.y - from.y) * e) }))
-  }
-  return out
-}
+/** 他移動時水管跟過去 */
+const hoseMove = (at: number, dur: number, from: P, to: P): Fx => hose(at, dur, (t) => {
+  const k = Math.max(0, Math.min(1, (t - at) / dur)), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2
+  return { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }
+})
 /** 水管鼓一包，從車子傳到他手上 */
-function bulge(at: number, to: { x: number; y: number }, dur = 0.5): Fx[] {
-  const out: Fx[] = []
-  const a = { x: TRUCK_X + 14, y: TY + 8 }
-  const n = 7
-  for (let i = 0; i < n; i++) {
-    const k0 = i / n, k1 = (i + 1.2) / n
-    out.push({ at: r2(at + i * (dur / n)), dur: r2(dur / n + 0.02), kind: 'tube', actor: 'truck', dx: r2(14 + (to.x - a.x) * k0), dy: r2(8 + (to.y - a.y) * k0),
-      to: { x: r2(a.x + (to.x - a.x) * k1), y: r2(a.y + (to.y - a.y) * k1) }, color: '#D8452F', width: 3.8, n: 99 })
-  }
-  return out
-}
+const bulge = (at: number, to: P, dur = 0.5): Fx => ({ at, dur, kind: 'shape', draw: (t, where) => {
+  const path = hosePath(hoseFrom(where), to), k = (t - at) / dur
+  const lump = Array.from({ length: 9 }, (_, i) => {
+    const q = part(path, Math.max(0, Math.min(1, k + (i - 4) * 0.022))), p = q[q.length - 1]
+    return { ...p, r: 1 + 1.15 * Math.cos(((i - 4) / 4) * 1.4) }
+  })
+  return [{ d: dots(lump.map((p) => ({ ...p, r: p.r + 0.45 }))), fill: '#5A140C' }, { d: dots(lump), fill: '#D8452F' }]
+} })
 
 const scenes: Scenes = {
   // 不好了！樹上有火！——鳥在樹上唱歌，樹頂冒煙；一顆小火苗冒出來左看右看，長大、分成三顆，中間那顆露出壞壞的臉，鳥嚇得飛走，火開始跳舞
@@ -640,13 +642,13 @@ const scenes: Scenes = {
         fx: [
           ...smoke(0, 1.4),
           hose(0.1, 6.5, hoseTo(W1_X)),
-          ...bulge(0.35, hoseTo(W1_X)),
+          bulge(0.35, hoseTo(W1_X)),
           ...jet(1.2, 0.45, F1, N),
           { at: 1.6, kind: 'zzz', x: F1.x, y: F1.y, emoji: '💨', dur: 0.9 },
           ...jet(1.65, 0.45, F3, N),
           { at: 2.0, kind: 'zzz', x: F3.x, y: F3.y, emoji: '💨', dur: 0.9 },
           ...jet(2.1, 0.6, { x: F2.x, y: F2.y + 3 }, N),
-          { at: 2.75, dur: 0.75, kind: 'line', actor: 'dog', dx: NOZ.dx, dy: NOZ.dy, target: 'f2', color: '#7CC8FF', width: 2.6 },
+          squirt(2.75, 0.75, 'f2', 2.6),
           { at: 3.45, kind: 'burst', x: RUN1.x, y: 72, emoji: '💦', n: 7, dur: 0.5 },
           { at: 3.8, kind: 'rain', x: TREE_X - 8, y: 50, n: 6, dur: 1.2 },
           { at: 4.2, kind: 'rain', x: TREE_X + 10, y: 50, n: 6, dur: 1.2 },
@@ -702,15 +704,15 @@ const scenes: Scenes = {
     ],
     fx: [
       hose(0, 3.3, hoseTo(W1_X)),
-      ...hoseMove(3.3, 0.45, hoseTo(W1_X), hoseTo(70)),
+      hoseMove(3.3, 0.45, hoseTo(W1_X), hoseTo(70)),
       hose(3.75, 0.55, hoseTo(70)),
-      ...hoseMove(4.3, 0.3, hoseTo(70), hoseTo(W3_X)),
+      hoseMove(4.3, 0.3, hoseTo(70), hoseTo(W3_X)),
       hose(4.6, 1.4, hoseTo(W3_X)),
       { at: 0.4, kind: 'pop', actor: 'dog', emoji: '🤩', dur: 0.8 },
       { at: 0.45, kind: 'burst', x: nozzle(W1_X).x, y: nozzle(W1_X).y, emoji: '✨', n: 5, scale: 0.7, dur: 0.5 },
-      { at: 1.2, dur: 0.35, kind: 'line', actor: 'dog', dx: NOZ.dx, dy: NOZ.dy, to: { x: 100, y: 38 }, color: '#7CC8FF', width: 2.2 },
+      squirt(1.2, 0.35, { x: 100, y: 38 }, 2.2),
       { at: 1.4, kind: 'rain', x: 100, y: 38, n: 5, dur: 0.7 },
-      { at: 2.15, dur: 0.5, kind: 'line', actor: 'dog', dx: NOZ.dx, dy: NOZ.dy, to: { x: 112, y: 14 }, color: '#7CC8FF', width: 3 },
+      squirt(2.15, 0.5, { x: 112, y: 14 }, 3),
       { at: 2.45, kind: 'burst', x: 112, y: 14, emoji: '💦', n: 7, dur: 0.5 },
       { at: 2.55, kind: 'rain', x: 112, y: 16, n: 8, dur: 0.9 },
       { at: 2.8, kind: 'burst', actor: 'dog', emoji: '💕', n: 6, dur: 0.7 },
@@ -1017,11 +1019,11 @@ const scenes: Scenes = {
         ],
         fx: [
           hose(0, 2.1, hoseTo(W3_X)),
-          ...hoseMove(2.1, 0.4, hoseTo(W3_X), { x: ROOF_X - 7, y: ROOF - 4 }),
+          hoseMove(2.1, 0.4, hoseTo(W3_X), { x: ROOF_X - 7, y: ROOF - 4 }),
           hose(2.5, 1.7, { x: ROOF_X - 7, y: ROOF - 4 }),
-          ...hoseMove(4.2, 0.3, { x: ROOF_X - 7, y: ROOF - 4 }, { x: LAD_X - 7, y: LAD_F - 4 }),
+          hoseMove(4.2, 0.3, { x: ROOF_X - 7, y: ROOF - 4 }, { x: LAD_X - 7, y: LAD_F - 4 }),
           hose(4.5, 2.0, { x: LAD_X - 7, y: LAD_F - 4 }),
-          ...hoseMove(6.5, 0.45, { x: LAD_X - 7, y: LAD_F - 4 }, hoseTo(W3_X)),
+          hoseMove(6.5, 0.45, { x: LAD_X - 7, y: LAD_F - 4 }, hoseTo(W3_X)),
           hose(6.95, 1.05, hoseTo(W3_X)),
           { at: 0.4, kind: 'zzz', x: SUN.x - 14, y: SUN.y + 8, emoji: '♨️', dur: 1.6 },
           { at: 0.65, kind: 'pop', actor: 'dog', emoji: '❗', dur: 0.5 },
