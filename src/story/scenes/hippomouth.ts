@@ -223,8 +223,6 @@ const FUP = view(1.25, 22, 2)
 const FR = view(1.3, 8, 8)
 /** 岸邊＋河馬（x 18～118、y 28～84） */
 const FB = view(1.6, 18, 28)
-/** 岸上亮相（x 12～88、y 38～80）：動物在左、河馬的大嘴巴在右 */
-const FREV = view(2.1, 12, 38)
 /** 燕子在天上亮相（x 14～94、y 22～67） */
 const FREVB = view(2.0, 14, 22)
 /** 嘴巴的近景 */
@@ -438,7 +436,6 @@ const scenes: Scenes = {
     frogHop(b, 0.4, { x: SHOW_X, y: BANK }, 0.3)
     shiver(b, 'frog', 0.75, 1.1, 0.5)
     b.f({ at: 0.8, kind: 'pop', actor: 'frog', emoji: '❗', dur: 0.35 })
-    b.c(frame(0.05, 0.45, FREV))
     // 一跳就進去
     const IN = 1.15
     b.ps(IN, 'frog', 'frog-jump')
@@ -537,7 +534,6 @@ const scenes: Scenes = {
     b.s(0.45, 'slide')
     b.ps(0.7, 'leo', 'leopard-wet')
     shiver(b, 'leo', 0.75, 1.15, 0.8)
-    b.c(frame(0.05, 0.45, FREV))
     // 撲向大嘴巴：河馬嘴張到極限
     const JUMP = 1.2
     b.m(hs(1.1, 'cave-max'), mv(1.1, 'hp', 'squash', { amount: -0.08, dur: 0.25 }))

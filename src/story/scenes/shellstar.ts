@@ -74,6 +74,8 @@ export default {
   }),
   'catch:傘': scene({
     bg, duration: 4.6, actors: [...falling, actor('umbrella', '☂️', 82, 42, 25, true)],
+    // 傘、星星、鐵甲龜上下疊成一直排：自動取景會跟著傘跑，把鐵甲龜切到剩頭頂
+    camera: [{ at: -0.3, dur: 0, do: 'zoom', amount: 1.25, to: { x: 90, y: 35 } }],
     moves: [turtle(0.1, 'lift'), act(0.2, 'umbrella', 'pop', 0.55), move(0.8, 'star', 82, 15, 1, 3),
       act(0.8, 'star', 'spin', 1), act(2.1, 'umbrella', 'vanish', 0.4), turtle(2.6, 'laugh'), act(2.7, 'turtle', 'bounce', 1.4, 7)],
     fx: [{ at: 1.8, kind: 'burst', actor: 'star', emoji: '✨' }],

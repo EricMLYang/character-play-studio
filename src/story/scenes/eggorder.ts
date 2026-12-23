@@ -469,7 +469,7 @@ const scenes: Scenes = {
     ],
     camera: [
       START,
-      { at: 0.3, dur: 0.45, do: 'zoom', amount: 1.8, to: { x: REACH.x - 4, y: REACH.y - 2 } },
+      { at: 0.3, dur: 0.45, do: 'zoom', amount: 1.35, to: { x: 80, y: 80 } },
       release(3.3, 0.5),
       holdWide(4.6, 0.5),
     ],

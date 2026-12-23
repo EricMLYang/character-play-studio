@@ -658,7 +658,7 @@ const scenes: Scenes = {
     b.m(pose(DOWN, 'flat'), at0(DOWN, 'pd', { x: PX, y: G }), mv(DOWN, 'pd', 'squash', { amount: 0.2, dur: 0.22 }))
     b.f({ at: DOWN, kind: 'puff', x: PX, y: 76, dur: 0.4 }, { at: 4.3, kind: 'burst', actor: 'pd', emoji: '💧', n: 3, dy: 6, dur: 0.5, scale: 0.6 })
     b.s(DOWN, 'plop')
-    b.c(frame(0.8, 0.5, viewC(1.5, 72, 50)), frame(2.2, 0.3, viewC(1.4, 74, 48)), frame(4.0, 0.4, FW2))
+    b.c(frame(0.8, 0.5, viewC(1.5, 72, 50)), frame(2.2, 0.3, viewC(1.55, 67, 48)), frame(4.0, 0.4, FW2))
     b.say(0.35, '是雲！雲在熊貓的頭上下雨了！')
     return scene({ duration: 4.95, bg: NIGHT, actors: W2(), ...b.out(), camera: [start(FW2), ...b.out().camera] })
   })(),

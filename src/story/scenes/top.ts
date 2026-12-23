@@ -567,7 +567,7 @@ const scenes: Scenes = {
       { at: 2.6, kind: 'pop', actor: 'mom', emoji: '😱', dx: 12, dur: 0.6 },
       { at: 3.7, kind: 'burst', actor: 'red', emoji: '✨', n: 8, dur: 0.6 },
     ],
-    camera: [START, release(0.3), { at: 1.15, dur: 0.3, do: 'follow', actor: 'red', amount: 1.3 }, release(3.0, 0.5), closeUp(3.6, 0.4, ARENA_VIEW, 1.4), holdWide(5.0, 0.6)],
+    camera: [START, release(0.3), { at: 1.15, dur: 0.3, do: 'follow', actor: 'red', amount: 1.3 }, release(3.0, 0.5), closeUp(3.6, 0.4, ARENA_VIEW, 1.2), holdWide(5.0, 0.6)],
     cues: [
       { at: 1.1, sfx: 'whoosh' },
       { at: 1.15, say: '他一拉，陀螺好快！' },

@@ -1037,7 +1037,7 @@ const scenes: Scenes = {
     /** 這一頁媽媽站得右邊一點，讓出位置給翻身的楊捷睿 */
     const MOM_END = MOMX + 4
     /** 最後的特寫：楊捷睿和河邊的大腳怪 */
-    const YANG_END: Frame = { z: 1.95, c: { x: 58, y: 57 } }
+    const YANG_END: Frame = { z: 1.55, c: { x: 66, y: 54 } }
     const SW = 13
     const bird = (id: string, x: number, y: number): Actor => ({ id, emoji: 'prop:swallow', x, y, size: sizeFor(SW), float: true, hidden: true })
     return scene({

@@ -855,7 +855,7 @@ const scenes: Scenes = {
       camera: [
         START_HIDE,
         frame(0.05, 0.4, { z: 1.75, c: { x: 104, y: 54 } }),
-        frame(2.6, 0.5, { z: 1.45, c: { x: 90, y: 54 } }),
+        frame(2.6, 0.5, { z: 1.35, c: { x: 84, y: 52 } }),
       ],
       cues: [
         { at: 0.2, sfx: 'boing' },
@@ -1200,7 +1200,7 @@ const scenes: Scenes = {
         { at: 3.6, kind: 'burst', ...fHead(BXX, -4), emoji: '🎉', n: 3, scale: 0.6, dur: 0.7 },
         { at: 5.05, kind: 'burst', ...overHead(P2, 0, 2), emoji: '⭐', n: 5, scale: 0.6, dur: 0.7 },
       ],
-      camera: [frame(-0.3, 0, { z: 1.45, c: { x: 86, y: 54 } }), frame(1.0, 0.6, { z: 1.6, c: { x: 82, y: 48 } }), frame(4.0, 0.6, { z: 1.35, c: { x: 84, y: 52 } })],
+      camera: [frame(-0.3, 0, { z: 1.45, c: { x: 86, y: 54 } }), frame(1.0, 0.6, { z: 1.4, c: { x: 82, y: 50 } }), frame(4.0, 0.6, { z: 1.35, c: { x: 84, y: 52 } })],
       cues: [
         { at: 0.2, sfx: 'boing' },
         { at: 0.7, sfx: 'blip' },
@@ -1318,7 +1318,7 @@ const scenes: Scenes = {
         frame(0.2, 0.6, { z: 1.3, c: { x: 98, y: 50 } }),
         { at: 1.0, dur: 0.4, do: 'shake', amount: 0.9 },
         { at: 1.4, dur: 0.6, do: 'punch', amount: 0.3, to: { x: 84, y: 72 } },
-        frame(2.1, 0.6, { z: 1.4, c: { x: 88, y: 50 } }),
+        frame(2.1, 0.6, { z: 1.4, c: { x: 81, y: 50 } }),
         { at: 2.35, dur: 0.3, do: 'shake', amount: 0.8 },
       ],
       cues: [
