@@ -40,6 +40,9 @@ const scenes: Scenes = {
       { at: 1.5, actor: 'hero', do: 'tilt', amount: 8, dur: 0.4 },
       // 燈一關：愣住
       { at: 2.3, actor: 'hero', do: 'hop', amount: 2, dur: 0.2 },
+      { at: 2.3, actor: 'hero', do: 'swap', emoji: 'hero:cape/surprised' },
+      { at: 2.95, actor: 'hero', do: 'swap', emoji: 'hero:cape/idle' },
+      { at: 3.9, actor: 'hero', do: 'swap', emoji: 'hero:cape/pose' },
       // 左看看、右看看
       { at: 3.0, actor: 'hero', do: 'flip' },
       { at: 3.5, actor: 'hero', do: 'flip' },

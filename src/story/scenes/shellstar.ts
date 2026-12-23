@@ -68,6 +68,8 @@ export default {
       act(0.7, 'star', 'hop', 0.65, 8), act(1.6, 'turtle', 'shake', 1.9, 0.65),
       ...[0, 1, 2].map(i => act(1.7 + i * 0.4, 'spark' + i, 'pop', 0.35)),
       { at: 1.8, actor: 'turtle', do: 'tilt', amount: 8, dur: 0.8 },
+      // 數到第三顆，傻傻笑出來，再繼續暈
+      turtle(2.7, 'giggle'), turtle(3.5, 'dizzy'),
       { at: 3.3, actor: 'turtle', do: 'tilt', amount: -8, dur: 0.8 },
     ],
     cues: [{ at: 0.4, say: '頭上一個星星，眼前三個！' }, sound(0.7, 'bonk'), sound(1.7, 'blip'), sound(2.1, 'blip'), sound(2.5, 'blip')],

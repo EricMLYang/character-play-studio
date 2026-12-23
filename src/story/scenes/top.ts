@@ -1944,6 +1944,12 @@ const scenes: Scenes = {
         { at: 3.1, actor: 'dad', do: 'moveTo', to: { x: DAD_END, y: DG }, dur: 0.3 },
         { at: 3.1, actor: 'mom', do: 'swap', emoji: 'hero:three/hug' },
         { at: 3.1, actor: 'yang', do: 'swap', emoji: 'hero:yang/hug' },
+        // 抱著抱著笑出來，再抱回去（不要四秒都同一張臉）
+        { at: 4.6, actor: 'yang', do: 'swap', emoji: 'hero:yang/giggle' },
+        { at: 4.6, actor: 'yang', do: 'hop', amount: 2, dur: 0.3 },
+        { at: 5.3, actor: 'mom', do: 'swap', emoji: 'hero:three/laugh' },
+        { at: 5.9, actor: 'yang', do: 'swap', emoji: 'hero:yang/hug' },
+        { at: 6.4, actor: 'mom', do: 'swap', emoji: 'hero:three/hug' },
         // 抱緊、輕輕搖
         ...['mom', 'dad', 'yang', 'red'].flatMap((actor): Move[] => [
           { at: 3.45, actor, do: 'squash', amount: 0.1, dur: 0.35 },

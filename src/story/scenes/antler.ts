@@ -366,7 +366,9 @@ const scenes: Scenes = {
       ...[1.0, 1.4, 1.8].map((at): Move => ({ at, actor: 'bird', do: 'hop', amount: 1.5, dur: 0.3 })),
       ...chirp([2.3, 2.6, 2.9, 3.2]).moves,
       // 吵死了
+      ds(1.9, 'deer-happy'), // 角上有鳥窩，好開心
       ...grp(['deer', 'nest', 'bird'], { at: 2.6, do: 'hop', amount: 1.5, dur: 0.25 }),
+      ds(3.4, 'deer'),
       // 媽媽去抓蟲
       { at: 3.2, actor: 'bird', do: 'flip' },
       { at: 3.2, actor: 'bird', do: 'moveTo', to: { x: 180, y: 10 }, dur: 0.5, ease: 'in' },
