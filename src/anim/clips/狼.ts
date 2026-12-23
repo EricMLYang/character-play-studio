@@ -40,7 +40,7 @@ const FRAME: Vec = { x: 72, y: 24 }
 
 /** 風線：白色＋藍灰描邊，淺色天空上看得清楚 */
 const WIND = '#FFFFFF'
-const EDGE = '#4A6A8A'
+const EDGE = '#7FA6C8'
 /** 大野狼吹出來的風跟磚頭被打到的那一排（房子的高度，人在屋頂上、風線從腳下掃過） */
 const ROWS = [61, 53, 69, 47, 57, 65, 50]
 

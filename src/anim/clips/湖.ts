@@ -1,6 +1,6 @@
 import type { Build, Camera, Clip, Cue, Fx, Move, Shape, Vec } from '../clip'
 import { partColor } from '../parts'
-import { rope } from '../shape'
+import { waterSheet } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 湖（v2）：浣熊花生站在一大片平平靜靜的湖邊打水漂——每次撿起小石頭、身體往後一仰「咻」地甩出去，
@@ -123,10 +123,10 @@ function sheet(at: number, from: Vec, head: Vec): Fx[] {
     { apex: 53, land: { x: head.x - 6, y: head.y + 4 }, w: 3.6 },
     { apex: 55, land: { x: head.x + 9, y: head.y + 5 }, w: 3.0 },
   ]
-  return arcs.map((a, j) => rope(at + j * 0.03, 0.5 - j * 0.03, Array.from({ length: 15 }, (_, i) => {
+  return [waterSheet(at, 0.5, arcs.map((a) => ({ w: a.w * 1.9, pts: Array.from({ length: 15 }, (_, i) => {
     const s = i / 14
     return { x: from.x + (a.land.x - from.x) * s, y: from.y + (a.land.y - from.y) * s - 4 * (from.y - a.apex) * s * (1 - s) }
-  }), '#3D9BEA', a.w, { shine: '#D8F1FF', grow: 0.22, fade: 0.15 }))
+  }) })), 0.22)]
 }
 
 // ---- 時間表 ----

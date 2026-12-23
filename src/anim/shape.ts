@@ -90,12 +90,12 @@ export function windStreaks(at: number, ys: number[], x0: number, x1: number, c:
         if (p <= 0.03 || head - tail < 2) continue
         const side = (k: 1 | -1) => Array.from({ length: 9 }, (_, j) => {
           const q = j / 8, x = tail + (head - tail) * q
-          return { x: x0 + dir * x, y: y + m * 7 + Math.sin(x * 0.09 + r * 2) * 1.1 + (k * c.width * w * Math.sin(Math.PI * q ** 1.4)) / 2 }
+          return { x: x0 + dir * x, y: y + m * 7 + Math.sin(x * 0.07 + r * 2) * 2.4 + (k * c.width * 1.8 * w * Math.sin(Math.PI * q ** 1.4)) / 2 }
         })
         d += `${smooth(side(1))}${smooth(side(-1).reverse(), 'L')}Z`
       }
     })
-    return d ? [{ d, fill: c.color, stroke: c.edge, sw: 0.4, o: Math.min(1, (at + dur - t) / 0.15) }] : []
+    return d ? [{ d, fill: c.color, stroke: c.edge, sw: 0.3, o: Math.min(1, (at + dur - t) / 0.15) }] : []
   } }
 }
 
@@ -186,6 +186,31 @@ export function waterJet(at: number, dur: number, from: Vec | ((where: (id: stri
       { d: body(0), fill: c.color ?? '#8FD6FF', o },
       ...flow.map((f) => ({ d: smooth([side(f.p, f.off), side(f.p + 0.1, f.off), side(f.p + 0.2, f.off)]), stroke: c.hi ?? '#FFFFFF', sw: width * 0.13, o: o * 0.75 })),
       ...(splash && c.splash !== false ? [{ d: splash, fill: c.hi ?? '#DFF4FF', o: o * 0.8 }] : []),
+    ]
+  } }
+}
+
+/**
+ * 一大片水甩過去：幾道拋物線一起長出來，每一道都是出水的地方細、落下的地方寬，疊成一整片（外框一起先畫，道跟道之間不會有線）。
+ * paths 是每一道的點，w 是最寬的地方。
+ */
+export function waterSheet(at: number, dur: number, paths: { pts: Vec[]; w: number }[], grow = 0.24): Fx {
+  return { at, dur, kind: 'shape', draw: (t) => {
+    const o = Math.min(1, (at + dur - t) / 0.15)
+    const live = paths.map((p, j) => ({ ...p, u: Math.min(1, (t - at - j * 0.03) / grow) })).filter((p) => p.u > 0.12)
+      .map((p) => ({ ...p, shown: part(p.pts, p.u) })).filter((p) => p.shown.length > 2)
+    const body = (rim: number) => live.map(({ shown, w, u }) => {
+      const w0 = w * 0.45 + rim, w1 = w * (0.45 + 0.55 * u) + rim
+      return `${taper(shown, w0, w1)}${dots([{ ...shown[0], r: w0 / 2 }, { ...shown[shown.length - 1], r: w1 / 2 }])}`
+    })
+    const flow = live.flatMap(({ shown, w }, j) => [0, 0.36, 0.7].map((q, i) => {
+      const n = shown.length - 1, k = Math.floor(((q + j * 0.21 + (t - at) * 1.6) % 1) * n)
+      return k + 3 > n ? '' : smooth(shown.slice(k, k + 4).map((p) => ({ x: p.x + (i % 2 ? 0.2 : -0.2) * w, y: p.y })))
+    })).filter(Boolean)
+    return [
+      ...body(1).map((d) => ({ d, fill: '#3E97DD', o })),
+      ...body(0).map((d) => ({ d, fill: '#8FD6FF', o })),
+      ...flow.map((d) => ({ d, stroke: '#FFFFFF', sw: 0.7, o: o * 0.85 })),
     ]
   } }
 }

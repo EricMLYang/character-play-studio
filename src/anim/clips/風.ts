@@ -28,7 +28,7 @@ const FLAG = { x: 134, y: 46 }
 
 /** 風線：白色、外面一圈藍灰描邊，淺藍天空上看得清楚 */
 const WIND = '#FFFFFF'
-const EDGE = '#3F6E9A'
+const EDGE = '#7FA6C8'
 
 /** 「呼——」一陣風：rows 排流線從畫面左邊外面往右掃過整個畫面；都在 y 43 以下，不畫過字框 */
 const windLines = (at: number, rows: number, width: number): Fx[] =>

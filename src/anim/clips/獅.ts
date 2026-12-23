@@ -41,7 +41,7 @@ const MOUTH = { u: 0.3, v: 0.47 }
 
 /** 聲波的顏色：深橘紅，淺色天空上看得清楚；風的線條：灰藍 */
 const WAVE = '#C2410C'
-const WIND = '#6F82A6'
+const WIND = '#8FA9C8'
 
 /** 大風：幾條長長的灰藍線從獅子嘴巴前面往左一路拉過整個畫面 */
 function wind(at: number, dur: number, n: number): Fx[] {

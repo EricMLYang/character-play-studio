@@ -1,5 +1,5 @@
 import type { Build, Camera, Clip, Cue, Fx, Move, Shape, Vec } from '../clip'
-import { smooth } from '../shape'
+import { smooth, waterSheet } from '../shape'
 import { partColor } from '../parts'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
@@ -251,21 +251,7 @@ function sheet(at: number): Fx[] {
       y: DROP.y + (a.land.y - DROP.y) * s - 4 * (DROP.y - a.apex) * s * (1 - s) * (1 + 0.15 * s),
     }
   }))
-  return [{
-    at, dur: DUR, kind: 'shape',
-    draw: (t) => {
-      // 水從落水的地方往上噴、一路長過去，最後 0.15 秒淡掉
-      const o = Math.min(1, (at + DUR - t) / 0.15)
-      const parts = arcs.map((a, j) => {
-        const n = Math.min(N, Math.floor(((t - at - j * 0.03) / 0.24) * N))
-        return { w: a.w, d: n < 1 ? '' : smooth(paths[j].slice(0, n + 1)) }
-      }).filter((p) => p.d)
-      return [
-        ...parts.map((p) => ({ d: p.d, stroke: '#3D9BEA', sw: p.w * 1.35, o })),
-        ...parts.map((p) => ({ d: p.d, stroke: '#D8F1FF', sw: p.w * 0.35, o })),
-      ]
-    },
-  }]
+  return [waterSheet(at, DUR, paths.map((pts, j) => ({ pts, w: arcs[j].w * 2 })))]
 }
 const g4 = hit(SPLASH, 3, { x: HEAD4.x + 8, y: 48 })
 g4.moves.push(
