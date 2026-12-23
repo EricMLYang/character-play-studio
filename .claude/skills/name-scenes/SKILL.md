@@ -125,6 +125,9 @@ npm run anim:shot -- --name <id> --from 5 --to 7 --step 0.05 --tag fine --width 
 npm run anim:shot -- --name dino,wolf --tag final --width 400 --cols 6 --rows 7   # 一次好幾支；--name all 全部
 ```
 
+寫完先跑 `npm run audit -- --name <id>`（靜止、同一張臉、太小、蓋臉、切掉……），再照 [審核標準](../../../docs/audit-standard.md) 的清單看圖。
+量出來的只是「可疑」，打開圖看過才改；`anim:shot` 加 `--strip` 是一段一列、每列 8 格的總覽。
+
 輸出在 `.anim-shots/name-<id>-<tag>.png`，**用 Read 打開親眼看**。每一輪寫下「哪一秒、什麼問題」再改，下一輪換 tag。
 最後一輪另外拍笑點前後 1 秒的細格。檢查清單：
 

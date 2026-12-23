@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { raindrops } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 媽（v2）：媽媽的抱抱最厲害。楊捷睿每次出一點慘事，就哭喪著臉跑向媽媽——媽媽蹲低張開雙手，一把抱住「啾！」，愛心冒出來，
@@ -97,25 +98,10 @@ function hug(T: number, k: number, opened = T - RUN - 0.08): Gag {
   return g
 }
 
-/** 一陣雨：一條一條藍色的雨線從雲底落到他身上（照「雲」的寫法，每 0.07 秒換一批位置） */
+/** 一陣雨：從雲底落到他身上 */
 function rain(at: number, dur: number): Fx[] {
-  const out: Fx[] = []
-  const step = 0.07
-  const len = 9
   const cols = [-11, -7, -3, 1, 5, 9, 13].map((o) => ({ src: { x: CLOUD.x + o, y: CLOUD.y + 8 }, dst: { x: CLOUD.x + o - 2, y: 74 } }))
-  for (let s = 0; at + s * step < at + dur - 0.04; s++) {
-    cols.forEach(({ src, dst }, i) => {
-      const L = Math.hypot(dst.x - src.x, dst.y - src.y)
-      const ph = (s * 0.37 + i * 0.29) % 1
-      const a = Math.max(0, ph * L - len * 0.3), b = Math.min(L, a + len)
-      const p0: Vec = { x: src.x + ((dst.x - src.x) * a) / L, y: src.y + ((dst.y - src.y) * a) / L }
-      const p1: Vec = { x: src.x + ((dst.x - src.x) * b) / L, y: src.y + ((dst.y - src.y) * b) / L }
-      const t = at + s * step
-      out.push({ at: t, dur: 0.2, kind: 'line', actor: 'cloud', dx: p0.x - CLOUD.x, dy: p0.y - CLOUD.y, to: p1, color: RAIN, width: 1.4 })
-      out.push({ at: t, dur: 0.2, kind: 'line', actor: 'cloud', dx: p0.x - CLOUD.x, dy: p0.y - CLOUD.y, to: p1, color: RAIN_HI, width: 0.5 })
-    })
-  }
-  return out
+  return [raindrops(at, dur, cols, 1.5, 9, { color: RAIN, hi: RAIN_HI, stick: { id: 'cloud', base: CLOUD } })]
 }
 
 // 第 1 次：踢到石頭跌倒

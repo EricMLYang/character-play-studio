@@ -23,13 +23,19 @@ const hold = (x: number, y = P): V => ({ x: x + 19, y: y + 1 })
 /** 袋口：金幣從這裡噴出來 */
 const MOUTH: V = { x: X + 27, y: P + 1 }
 
-/** 金幣：飛出來的是 🪙，落在地上的是躺平的金色橢圓（線條畫的，掛在看不見的錨上） */
+/** 金幣：飛出來的是 🪙，落在地上的是躺平的金色橢圓 */
 const GOLD = '#F5B800'
 const COIN = 9
 const COIN1: V = { x: 90, y: 77 - 0.42 * COIN }
-/** 一枚躺平的金幣 */
-const coinAt = (x: number, y: number, from: number, to: number): Fx =>
-  ({ at: from, dur: to - from, kind: 'tube', actor: 'rb', dx: x - 1.5, dy: y, to: { x: x + 1.5, y }, color: GOLD, width: 3, n: 99 })
+/** 一枚躺平的金幣：看得到圓圓的幣面和厚度 */
+const coinAt = (x: number, y: number, from: number, to: number): Fx => {
+  const face = `M${x - 3} ${y - 0.7}a3 .95 0 1 0 6 0a3 .95 0 1 0 -6 0Z`
+  const shapes = [
+    { d: `M${x - 3} ${y - 0.7}v1.5a3 .95 0 0 0 6 0v-1.5Z`, fill: '#E39B00', stroke: '#6E4500', sw: 0.45 },
+    { d: face, fill: '#FFDB4D', fill2: GOLD, y0: y - 1.6, y1: y + 0.2, stroke: '#6E4500', sw: 0.4 },
+  ]
+  return { at: from, dur: to - from, kind: 'shape', draw: () => shapes }
+}
 
 /** 十枚疊成一座塔 */
 const TOWER = 106
@@ -57,21 +63,18 @@ const MOUNT = mound(MX, MW, MH)
 /** 山在 x 的高度（地面往上） */
 const mountH = (x: number) => MH * Math.max(0, 1 - ((x - MX) / MW) ** 2)
 
-/** 大數字：一格一格的線條數字，每次在右邊多一個 0 */
+/** 大數字：每次在右邊多一個 0 */
 const NUM_X = 104
 const NUM_Y = 27
 const DW = 7
 const DH = 12
 const NUM_C = '#E03131'
 function digit(i: number, d: 0 | 1, from: number, to: number): Fx[] {
-  const x0 = NUM_X + i * 10.5
-  const seg = (a: V, b: V): Fx => ({ at: from, dur: to - from, kind: 'tube', actor: 'rb', dx: a.x, dy: a.y, to: b, color: NUM_C, width: 2.6, n: 99 })
-  if (d === 1) {
-    const mx = x0 + DW * 0.6
-    return [seg({ x: mx, y: NUM_Y }, { x: mx, y: NUM_Y + DH }), seg({ x: mx, y: NUM_Y }, { x: mx - 2.8, y: NUM_Y + 2.8 })]
-  }
-  const L = x0, R = x0 + DW, T = NUM_Y, B = NUM_Y + DH
-  return [seg({ x: L, y: T }, { x: R, y: T }), seg({ x: R, y: T }, { x: R, y: B }), seg({ x: R, y: B }, { x: L, y: B }), seg({ x: L, y: B }, { x: L, y: T })]
+  const x0 = NUM_X + i * 10.5, L = x0, R = x0 + DW, T = NUM_Y, B = NUM_Y + DH, r = DW / 2, mx = x0 + DW * 0.6
+  // 一筆畫到底：1 有個小勾，0 是圓圓的長橢圓
+  const path = d === 1 ? `M${mx - 3} ${T + 2.6}L${mx} ${T}V${B}` : `M${L} ${T + r}A${r} ${r} 0 0 1 ${R} ${T + r}V${B - r}A${r} ${r} 0 0 1 ${L} ${B - r}Z`
+  const shapes = [{ d: path, stroke: '#7A1010', sw: 3.7 }, { d: path, stroke: NUM_C, sw: 2.6 }, { d: path, stroke: '#FF8A80', sw: 0.5, o: 0.9 }]
+  return [{ at: from, dur: to - from, kind: 'shape', draw: () => shapes }]
 }
 /** 第 i 位數字亮出來的那一刻（✨＋嗶） */
 const digitPop = (i: number, at: number): Fx => ({ at, kind: 'burst', x: NUM_X + i * 10.5 + DW / 2, y: NUM_Y + DH / 2, emoji: '✨', n: 6, dur: 0.4, scale: 0.9 })
@@ -180,8 +183,6 @@ const clip: Clip = {
   duration: 15,
   bg: { top: '#E7F1FF', bottom: '#F6FAFF', floor: '#D9C7A3', scenery: 'hills' },
   actors: [
-    // 看不見的錨：地上的金幣與大數字都掛在它身上（dx／dy 直接是舞台座標）
-    { id: 'rb', emoji: '⭐', x: 0, y: 0, size: 40, hidden: true },
     { id: 'coin', emoji: '🪙', x: MOUTH.x, y: MOUTH.y, size: COIN, hidden: true, pivot: 'center' },
     { id: 'bunny', emoji: 'hero:bunny/dash', x: X, y: P, size: S, flip: true, hidden: true },
     { id: 'bag', emoji: '💰', x: X + 12, y: BAG_FLOOR, size: BAG, pivot: 'center', float: true },

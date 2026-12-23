@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { raindrops } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 雲（v2）：大晴天，小恐龍開心地出門。一朵白白胖胖的小雲從畫面邊慢慢飄過來，停在他正上方——影子罩住他，他抬頭看：「雲」。
@@ -52,26 +53,10 @@ const RAIN_HI = '#8FC0F5'
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; lights: Light[] }
 
 /**
- * 一陣雨：一條一條藍色的雨線，從 src[i] 往 dst[i] 落下去（每 0.07 秒換一批位置，看起來一直往下掉）。
- * 雨線錨在雲上（下雨時雲不動），cloud 是雲當下的中心。
+ * 一陣雨：從 src[i] 往 dst[i] 落下去，跟著雲走；cloud 是寫 cols 時雲的中心。
  */
 function rain(at: number, dur: number, cloud: Vec, cols: { src: Vec; dst: Vec }[], width: number, len: number): Fx[] {
-  const out: Fx[] = []
-  const step = 0.07
-  for (let s = 0; at + s * step < at + dur - 0.04; s++) {
-    cols.forEach(({ src, dst }, i) => {
-      const L = Math.hypot(dst.x - src.x, dst.y - src.y)
-      if (L < 2) return
-      const ph = (s * 0.37 + i * 0.29) % 1
-      const a = Math.max(0, ph * L - len * 0.3), b = Math.min(L, a + len)
-      const p0 = { x: src.x + ((dst.x - src.x) * a) / L, y: src.y + ((dst.y - src.y) * a) / L }
-      const p1 = { x: src.x + ((dst.x - src.x) * b) / L, y: src.y + ((dst.y - src.y) * b) / L }
-      const t = at + s * step
-      out.push({ at: t, dur: 0.2, kind: 'line', actor: 'cloud', dx: p0.x - cloud.x, dy: p0.y - cloud.y, to: p1, color: RAIN, width })
-      out.push({ at: t, dur: 0.2, kind: 'line', actor: 'cloud', dx: p0.x - cloud.x, dy: p0.y - cloud.y, to: p1, color: RAIN_HI, width: width * 0.35 })
-    })
-  }
-  return out
+  return [raindrops(at, dur, cols, width, len, { color: RAIN, hi: RAIN_HI, stick: { id: 'cloud', base: cloud } })]
 }
 
 /** 從雲底直直下到他身上：頭那一塊停在頭頂（不蓋住臉），兩邊一路下到地上 */

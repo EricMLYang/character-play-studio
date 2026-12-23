@@ -302,6 +302,9 @@ emoji 角色站在地板上：`y ≈ 77 − 0.42 × size`（size 13 → y 71）�
   `sweat`、`puff`、`zzz`（emoji 可換，例如 🎵）、`pop`（頭上冒 ❗❓💡👋）、`rain`、`zap`（actor 劈閃電到 target）、`fountain`、`stink`、
   `line`（從 actor 拉線到 target 或 to：蜘蛛絲白色細線、雷射紅色粗線，用 color／width）、`beam`（飛碟往下的牽引光束，n 是底部寬度）
   、`blow`（從 actor 嘴巴往 target 或 to 吹一串 💨）、`swoosh`（以 actor 為中心往 target 那一側掃一道弧線：尾巴拍人、揮棒）、`tube`（從 actor 中心加 dx／dy 接一根有環節的伸縮管到定點 `to`：深色描邊＋本色 `color`（預設鐵灰）＋每 `n` 單位一圈環節，粗細 `width`；整段一直在、跟著 actor 動）；每個效果都可以加 `scale`（以錨點放大幾倍）
+  、`shape`（任意色塊：`draw: (t, at) => Shape[]`，每個 `Shape` 是一條 SVG 路徑 `d` 加 `fill`／`fill2`（上下漸層，配 `y0`／`y1`）／`stroke`／`sw`／`o`；`at('id')` 是那個角色當下的位置）。
+  **水、土、彩虹、洞、聲波、繩子、蛇身、樹根一律用 `shape`，不要拿很多條 `line`／`tube` 去拼**（看起來一截一截，`npm run audit -- --only 粗線` 會列出來）。
+  現成的小工具在 `src/anim/shape.ts`：`smooth` 圓順的線、`dots` 一團圓點、`taper` 頭粗尾細、`rope` 帶描邊會長出來的帶子、`soundWaves` 吼聲、`windStreaks` 風、`raindrops` 雨。範例：海、湖、哭、根、麵、蛇。
 - **camera**：做完就回原狀 `{ at, dur, do: 'punch'|'shake', amount?, to? }`；會留下結果（維持到下一個）：
   `{ do: 'zoom', amount?(倍率，1 = 全景), to? | actor? }`、`{ do: 'follow', actor, amount? }`（跟拍）。視野永遠不會推出背景外面。
 - **lights**：`{ at, dur, level }`，0 正常、1 全黑、負數是白色閃光（相機閃光燈：-0.9 再 0.3 秒回到 0）

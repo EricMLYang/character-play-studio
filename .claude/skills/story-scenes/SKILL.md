@@ -88,6 +88,9 @@ npm run anim:shot -- --story <id>/warm:火 --tag r2 --width 400 --cols 6 --rows 
 npm run anim:shot -- --story <id>/hug --from 2 --to 3 --step 0.05            # 細看一小段
 ```
 
+寫完先跑 `npm run audit -- --story <id>`（靜止、同一張臉、太小、蓋臉、切掉……），再照 [審核標準](../../../docs/audit-standard.md) 的清單看圖。
+量出來的只是「可疑」，打開圖看過才改；`anim:shot` 加 `--strip` 是一段一列、每列 8 格的總覽。
+
 輸出在 `.anim-shots/`，**用 Read 把 PNG 打開親眼看**，每一輪寫下「哪一段、哪一秒、什麼問題」再改。檢查清單：
 
 - [ ] 沒看字幕也看得懂發生什麼事（誰、想幹嘛、結果怎樣）

@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { loadStoryScenes } from './story-check.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const KINDS = ['靜止', '同一張臉', '太小', '切掉', '蓋臉', '太晚出現', '太暗', '沒音效', '換頁換臉', 'emoji臉']
+const KINDS = ['靜止', '同一張臉', '太小', '切掉', '蓋臉', '太晚出現', '太暗', '沒音效', '換頁換臉', 'emoji臉', '粗線']
 /** 每 STEP 秒量一格 */
 const STEP = 0.05
 /** 站著等的符號：有在動，但看起來還是同一個畫面 */
@@ -148,6 +148,13 @@ export function measure(clip, { option = false } = {}) {
   // 頭上飄一張 emoji 臉代替表情：主角有自己的姿勢可以演
   const faces = (clip.fx ?? []).filter((f) => f.kind === 'pop' && f.emoji && /^[\u{1F600}-\u{1F64F}\u{1F910}-\u{1F92F}\u{1F970}-\u{1F97A}]/u.test(f.emoji) && clip.actors.some((a) => a.id === f.actor && isCast(a.emoji)))
   if (faces.length) found.push(['emoji臉', faces.map((f) => `${f.at}s「${f.actor}」${f.emoji}`).join('、'), faces.length])
+  // 同一刻疊了一堆線或管子：多半是拿線去拼水、土、彩虹、聲波，看起來一截一截；改用 fx 的 shape（src/anim/shape.ts）
+  let most = 0, when = 0
+  for (const { t } of frames) {
+    const lines = (clip.fx ?? []).filter((f) => (f.kind === 'line' || f.kind === 'tube') && t >= f.at && t < f.at + (f.dur ?? 0.5)).length
+    if (lines > most) { most = lines; when = t }
+  }
+  if (most >= 15) found.push(['粗線', `${when.toFixed(1)}s 同時有 ${most} 條線`, most])
   return found
 }
 

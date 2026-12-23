@@ -1,4 +1,4 @@
-import type { Fx, Vec } from './clip'
+import type { Fx, Shape, Vec } from './clip'
 
 // 色塊特效（fx 的 kind: 'shape'）用的小工具：把一串點接成平滑的路徑
 
@@ -98,4 +98,38 @@ export function taper(pts: Vec[], w0: number, w1: number): string {
   const end = pts[N], back = pts[Math.max(0, N - 1)], l = Math.hypot(end.x - back.x, end.y - back.y) || 1
   const tip = { x: end.x + ((end.x - back.x) / l) * w1 * 0.7, y: end.y + ((end.y - back.y) / l) * w1 * 0.7 }
   return `${smooth([...side(1), tip, ...side(-1).reverse()])}Z`
+}
+
+/**
+ * 雨：每一欄從 src 直直下到 dst，頭尖尾圓的雨滴一滴接一滴，碰到底濺開一小圈。
+ * stick 給了就跟著那個角色走（雲在飄，雨跟著飄）：base 是寫 cols 時它所在的位置。
+ */
+export function raindrops(at: number, dur: number, cols: { src: Vec; dst: Vec }[], width: number, len: number, c: { color?: string; hi?: string; speed?: number; stick?: { id: string; base: Vec } } = {}): Fx {
+  const speed = c.speed ?? 150, gap = Math.max(26, len * 2.6)
+  return { at, dur, kind: 'shape', draw: (t, where) => {
+    const u = t - at, o = Math.min(1, (at + dur - t) / 0.12)
+    const p = c.stick && where(c.stick.id), ox = p ? p.x - c.stick!.base.x : 0, oy = p ? p.y - c.stick!.base.y : 0
+    let drops = '', shine = '', splash = ''
+    cols.forEach(({ src, dst }, i) => {
+      const L = Math.hypot(dst.x - src.x, dst.y - src.y)
+      if (L < 2) return
+      const ux = (dst.x - src.x) / L, uy = (dst.y - src.y) / L, off = (i * 0.618 % 1) * gap
+      const pt = (d: number, side = 0) => `${n(src.x + ox + ux * d - uy * side)} ${n(src.y + oy + uy * d + ux * side)}`
+      // 開始下的時候從上面落下來，不會一出現就滿天都是
+      for (let head = (u * speed + off) % gap; head < L + gap; head += gap) {
+        if (head > u * speed + 4) continue
+        const h = Math.min(head, L), tail = Math.max(0, head - len), r = width / 2
+        if (h - tail > r) {
+          const neck = Math.max(tail, h - r)
+          drops += `M${pt(tail)}L${pt(neck, r)}A${n(r)} ${n(r)} 0 0 0 ${pt(neck, -r)}Z`
+          shine += `M${pt(tail + (h - tail) * 0.45, -r * 0.25)}L${pt(Math.max(tail, h - r), -r * 0.3)}`
+        }
+        if (head > L && head < L + 16) splash += `M${pt(L - 1.6, 1.8)}L${pt(L - 0.4, 0.8)}M${pt(L - 1.6, -1.8)}L${pt(L - 0.4, -0.8)}`
+      }
+    })
+    const out: Shape[] = []
+    if (drops) out.push({ d: drops, fill: c.color ?? '#3B82F6', stroke: c.color ?? '#3B82F6', sw: 0.3, o }, { d: shine, stroke: c.hi ?? '#DCEEFF', sw: width * 0.25, o })
+    if (splash) out.push({ d: splash, stroke: c.color ?? '#3B82F6', sw: 0.6, o: o * 0.8 })
+    return out
+  } }
 }

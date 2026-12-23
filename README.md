@@ -599,6 +599,7 @@ npm run build     # TypeScript + 前端編譯
 npm run strokes   # 手動重抽筆順（平常 Studio 增刪、開放字時會自動做）
 npm run parts     # 手動重算字的家族（改了 SKIP 排除表之後；第一次需要連網）
 npm run alike     # 重算「長得像的字」（字庫加字之後）
+npm run audit                # 照 docs/audit-standard.md 量故事、主角館、識字動畫的瑕疵（只列可疑的，不會擋）
 npm run story:check          # 檢查故事屋的場景：句子對不對、夠不夠長、兩段戲接不接得起來
 npm run anim:shot -- --story cold   # 一本故事每一段戲各出一張逐格總覽（.anim-shots/）
 npm run snap -- save              # 重整畫面程式之前：把故事屋動畫、番外篇、搞怪字、造詞工廠逐格存成基準（.snap/）

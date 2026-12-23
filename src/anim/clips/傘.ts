@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { raindrops, smooth } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 傘（v2）：傘一放下，雨就倒下來。下雨天，小骷髏把一把大紅傘高高撐在頭上——雨停了，他開心地把傘放到地上、張開手伸懶腰，
@@ -40,24 +41,9 @@ const WATER = '#3D9BEA'
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; end: number; hit: number }
 
-/** 一條一條藍色的雨線，從 src 往 dst 落下去（每 0.07 秒換一批位置，看起來一直往下掉）。錨在看不見的 sky（0, 0） */
+/** 雨從 src 往 dst 落下去 */
 function rain(at: number, dur: number, cols: { src: Vec; dst: Vec }[], width: number, len: number): Fx[] {
-  const out: Fx[] = []
-  const step = 0.07
-  for (let s = 0; at + s * step < at + dur - 0.04; s++) {
-    cols.forEach(({ src, dst }, i) => {
-      const L = Math.hypot(dst.x - src.x, dst.y - src.y)
-      if (L < 2) return
-      const ph = (s * 0.37 + i * 0.29) % 1
-      const a = Math.max(0, ph * L - len * 0.3), b = Math.min(L, a + len)
-      const p0 = { x: src.x + ((dst.x - src.x) * a) / L, y: src.y + ((dst.y - src.y) * a) / L }
-      const p1 = { x: src.x + ((dst.x - src.x) * b) / L, y: src.y + ((dst.y - src.y) * b) / L }
-      const t = at + s * step
-      out.push({ at: t, dur: 0.2, kind: 'line', actor: 'sky', dx: p0.x, dy: p0.y, to: p1, color: RAIN, width })
-      out.push({ at: t, dur: 0.2, kind: 'line', actor: 'sky', dx: p0.x, dy: p0.y, to: p1, color: RAIN_HI, width: width * 0.35 })
-    })
-  }
-  return out
+  return [raindrops(at, dur, cols, width, len, { color: RAIN, hi: RAIN_HI })]
 }
 
 /** 滿天的小雨；umbrella 給了就讓傘面上的雨停在傘頂（傘擋住了） */
@@ -86,16 +72,18 @@ function pour(at: number, dur: number, x: number, w: number, yEnd: number, width
   return rain(at, dur, cols, width, 16)
 }
 
-/** 淹水：水面 level(t) 從畫面底下漲上來，畫成一條很粗的水管（tube 不會長出來也不會淡掉，深色描邊就是水面） */
-function flood(t0: number, t1: number, level: (t: number) => number): Fx[] {
-  const out: Fx[] = []
-  for (let t = t0; t < t1; t += 0.05) {
+/** 淹水：水面 level(t) 從畫面底下漲上來，一片上淺下深、水面有波浪的水 */
+function flood(t0: number, t1: number, level: (t: number) => number): Fx {
+  return { at: t0, dur: t1 - t0, kind: 'shape', draw: (t) => {
     const L = level(t)
-    if (L >= 90) continue
-    const h = 92 - L
-    out.push({ at: t, dur: 0.05, kind: 'tube', actor: 'sky', dx: -30, dy: L + h / 2, to: { x: 190, y: L + h / 2 }, color: WATER, width: h, n: 999 })
-  }
-  return out
+    if (L >= 91) return []
+    const wave = (dy: number, amp: number, ph: number) => smooth(Array.from({ length: 27 }, (_, i) => ({ x: -16 + i * 7.4, y: L + dy + amp * Math.sin(i * 1.15 + t * 5 + ph) })))
+    return [
+      { d: `${wave(0, 1, 0)}L178 116L-16 116Z`, fill: '#7CC8F6', fill2: WATER, y0: L, y1: L + 24 },
+      { d: wave(0, 1, 0), stroke: '#F2FBFF', sw: 1 },
+      { d: wave(6, 0.7, 2), stroke: '#A9DDFB', sw: 0.6, o: 0.8 },
+    ]
+  } }
 }
 
 /** 把傘撐回頭上（know：一隻手高高舉起來握著傘柄） */
@@ -235,8 +223,6 @@ const clip: Clip = {
   // 亮亮的淺灰藍雨天＋淺色地板：一身黑的小骷髏一直看得清楚
   bg: { top: '#B8C8DC', bottom: '#E4ECF4', floor: '#C9D3DC', scenery: 'city' },
   actors: [
-    // 看不見的錨點：雨線、水都掛在這裡（0, 0）。用 ☀️ 是為了讓背景不畫太陽（下雨天；字框在右上角，背後要素色）
-    { id: 'sky', emoji: '☀️', x: 0, y: 0, size: 1, hidden: true, float: true },
     { id: 'jerry', emoji: 'hero:jerry/know', x: JX, y: JY, size: JS },
     // 傘畫在他前面：撐著的時候傘柄蓋在手上，倒過來當船時他坐在碗裡
     { id: 'umbrella', emoji: 'prop:umbrella', x: HELD.x, y: HELD.y, size: US, float: true, pivot: 'center' },
@@ -343,7 +329,7 @@ const clip: Clip = {
     // 倒在船的左半邊（碗裡），不蓋住坐在右半邊的他
     ...pour(HIT4, SAIL + 0.2 - HIT4, BOAT.x - 9, 18, 60, 2.4),
     { at: HIT4 + 0.05, kind: 'burst', x: BOAT.x - 14, y: 62, emoji: '💦', n: 1, dur: 0.45, scale: 2.4 },
-    ...flood(HIT4, DRAIN + 0.35, level),
+    flood(HIT4, DRAIN + 0.35, level),
     { at: ANSWER, kind: 'burst', x: 60, y: 38, emoji: '🌟', n: 10, dur: 0.38 },
   ],
   camera: [
