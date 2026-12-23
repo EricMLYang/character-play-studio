@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import type { Quest } from '../../../shared/adventures.mjs'
 import { Actor } from '../gag/Actor'
-import { Pig } from '../bonus/Pig'
+import { Pig, type PigMood } from '../bonus/Pig'
 import { Engine, Prop } from '../factory/Film'
 import { clamp } from '../gag/gesture'
 
@@ -71,16 +71,22 @@ export default function Scene({q,stage,pick=-1,branch=-1,strokes,preview}:SceneP
   const react=sin(PI*beat(.67,.89))
   const run=finale?beat(.45,2.2):0
   const shiver=ice && stage===0 && !ok
-  const moving=q.id==='express'||q.id==='laundry'
+  // 睡著的就別再跑：站著睡著的小豬、穿上睡衣的小老鼠
+  const asleep=q.id==='express'?picked?.[0]==='睡'&&t>.8:q.id==='laundry'&&branch===2&&(stage===2||finale||t>1.7)
+  const moving=!asleep&&(q.id==='express'||q.id==='laundry')
   const skip=sin(PI*beat(.77,1.06))
   const costume=finale||stage===2||grew && t>.85
   const lift=finale?sin(PI*run):0
   const x=400+(shiver?sin(48*t)*5:0)+(moving&&!finale?42*sin(3*t):0)
   const y=203+(moving&&!finale?9*sin(14*t):0)-(picked||grew?44*react:0)
+  // 小豬的臉跟著話走：凍到發抖、冰變大更慘、烤到火好舒服、追車睡著、變裝完笑開
+  const pigFace:PigMood|undefined=asleep?'bliss':finale||grew&&t>1.7||stage===2?'grin'
+    :ice&&stage===0?ok?(t>.9?'bliss':'gasp'):picked?.[0]==='水'?'ouch':'sad'
+    :picked&&!ok&&t>1.5?'sad':undefined
   function actor(px:number,py:number,size:number,angle=0){
     return <g transform={`translate(${px} ${py}) rotate(${angle}) scale(${size})`}>
-      {q.hero==='pig'?<Pig char="" hits={0} tapAge={9} t={t} acting={{lift:react+lift,stride:moving?sin(t*17):.13*sin(4*t),look:4*sin(2*t),gasp:shiver||react>.2}}/>:
-        <Actor name={q.hero} t={t} energy={Math.max(react,lift)}/>}
+      {q.hero==='pig'?<Pig char="" hits={0} tapAge={9} t={t} acting={{lift:react+lift,stride:moving?sin(t*17):.13*sin(4*t),look:4*sin(2*t),gasp:shiver||react>.2,mood:react>.2&&!ice?undefined:pigFace}}/>:
+        <Actor name={q.hero} t={t} energy={Math.max(react,lift)} sleep={asleep} squint={picked?.[0]==='日'&&t>.6}/>}
       {costume && <Costume q={q} index={branch} t={t}/>}
       {ice && stage===0 && <Cold t={t} melt={ok?beat(.42,.61):0} wrong={picked?.[0]??''}/>}
     </g>

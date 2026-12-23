@@ -11,7 +11,7 @@ const sides = [-1, 1]
 type Pose = ReturnType<typeof cakePose>
 const outline = { stroke: ink, strokeWidth: 5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
-export function Mouse({ t, run, crawl, nibble, contact, sad = false }: Pick<Pose, 'run' | 'crawl' | 'nibble' | 'contact'> & { t: number; sad?: boolean }) {
+export function Mouse({ t, run, crawl, nibble, contact, sad = false, nap = false }: Pick<Pose, 'run' | 'crawl' | 'nibble' | 'contact'> & { t: number; sad?: boolean; nap?: boolean }) {
   const step = run * sin(t * 29) + crawl * sin(t * 13) * .46
   return <g {...outline} transform={`rotate(${8 * run + 38 * crawl - 14 * nibble})`}>
     <path d={`M-30 51C-102 96 -123 ${12 + sin(t * 8) * 27} -85 9`} fill="none" strokeWidth="11"/>
@@ -35,9 +35,9 @@ export function Mouse({ t, run, crawl, nibble, contact, sad = false }: Pick<Pose
         <ellipse rx="66" ry="53" fill="#b7b0bd"/>
         <path d="M-65 -27Q0 -64 65 -27L61 -12Q0 -38 -61 -12Z" fill="#f9384c"/>
         <ellipse cy="24" rx="50" ry="28" fill="#ffefd5" stroke="none"/>
-        <g transform="translate(3 -7) scale(.66)"><Eyes look={9} lift={0} blink={nibble > .6 || t % 2.1 > 2} small/></g>
+        <g transform="translate(3 -7) scale(.66)"><Eyes look={9} lift={0} blink={nap || nibble > .6 || t % 2.1 > 2} small/></g>
         <ellipse cx="7" cy="9" rx="12" ry="8" fill={ink}/>
-        {sad ? <>
+        {nap ? <ellipse cx="7" cy="31" rx={8 + 3 * sin(t * 3)} ry={6 + 4 * sin(t * 3)} fill="#fa5577"/> : sad ? <>
           <path d="M-16 40Q7 14 30 40Q7 32 -16 40Z" fill="#fa5577"/>
           {sides.map(s => <path key={s} d={`M${3 + s * 14} -36L${3 + s * 36} -26`} fill="none"/>)}
         </> : <>
