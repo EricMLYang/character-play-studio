@@ -44,7 +44,7 @@ function Targets({p,food}:{p:Props;food?:boolean}) {
       <ellipse cx={x} cy="347" rx="70" ry="23" fill={lit?'#ffda45':'#eee5ff'} stroke="white" strokeWidth="6"/>
       {food ? <Prop x={x+(545-x)*k} y={312-147*k-76*sin(PI*k)} size={78*(1-(i===2?0:k))} angle={k*360}>{['prop:lemon','prop:chili','prop:sock'][i]}</Prop> :
         <g transform={`translate(${x} ${275-38*sin(PI*k)}) rotate(${hit?sin(p.t*25)*11*sin(PI*k):0}) scale(.68)`}>
-          <Actor name={(['mouse','rex','pig'] as const)[i]} t={p.t} energy={k}/>
+          <Actor name={(['mouse','rex','pig'] as const)[i]} t={p.t} energy={k} mood={!hit||k<.3?undefined:i===1?p.age<1.6?'ouch':'gasp':'grin'}/>
           {i===1 && <Prop x={0} y={-100-128*k} angle={k*360} size={105}>🎩</Prop>}
         </g>}
     </g>
@@ -56,7 +56,8 @@ function Snack(p:Props){
   const k=beat(p,.43)
   return <>
     <g transform={`translate(545 155) scale(${r===1?.87-.47*k:.87}) rotate(${r===1?k*sin(37*t)*15:0})`}>
-      <Actor name="pig" t={t} energy={k}/>
+      {/* 酸到擠眼、辣到臉紅張嘴、臭到擠眼 */}
+      <Actor name="pig" t={t} energy={k} mood={k<.2?undefined:r===2?'gasp':r?'ouch':undefined} red={r===2?k:0}/>
     </g>
     <Targets p={p} food/>
     {r===2 && <>
@@ -145,7 +146,7 @@ function Bloom(p:Props){
   const k=beat(p)
   return <>
     <g transform={`translate(544 254) rotate(${sin(21*t)*n*2})`}>
-      <Actor name="pig" t={t} energy={k}/>
+      <Actor name="pig" t={t} energy={k} mood={k<.5?undefined:r===2?'gasp':r?'grin':undefined}/>
     </g>
     {Array.from({length:[n,1,2,15][r]},(_,i)=>{
       const a=i*.75
@@ -193,7 +194,7 @@ function Race(p:Props){
     <path d="M286 322H800V420H286Z" fill="#d57458"/>
     <path d="M290 379H800" stroke="white" strokeWidth="10" strokeDasharray="80 41" strokeDashoffset={k*1110}/>
     <g transform={`translate(${x} ${246+(r===1?25*k:-Math.abs(sin(t*14))*(n*3+15*sin(k*PI)))}) rotate(${r===1?89*k:-9*sin(PI*k)}) scale(.84)`}>
-      <Actor name="rex" t={t} energy={k}/>
+      <Actor name="rex" t={t} energy={k} mood={r===1&&k>.6?'ouch':r===3&&k>.8?'gasp':undefined}/>
     </g>
     <Prop x={x-38} y={323+10*sin(18*t)} size={69}>👟</Prop>
     <Prop x={x+46+(r===2?136*k:r===3?-55*k:0)} y={324-124*sin(PI*k)-(r===3?182*k:0)} size={79} angle={k*360}>👟</Prop>

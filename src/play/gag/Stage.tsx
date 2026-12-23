@@ -115,12 +115,12 @@ function Experiment(props: Props) {
         {Array.from({length:6},(_,i)=><circle key={i} cx={sin(i+t*7)*i*10} cy={i*39} r={12+i*7} fill={i<2?'#ffe770':'#fffafaad'}/>)}
       </g>}
       <g transform={`translate(${497+(r===3?58*k:0)} ${268-h+26*f}) rotate(${f*5*sin(t*51)-reaction*19}) scale(${1+f*.22} ${1-f*.26})`}>
-        <Actor name="rex" t={t} energy={f || reaction}/>
+        <Actor name="rex" t={t} energy={f || reaction} mood={r===1&&age>.25?'gasp':undefined}/>
       </g>
     </>
   }
   if (mode==='tap') return <>
-    <g transform={`translate(543 ${243 - 43*reaction + 14*f}) rotate(${sin(23*t)*f*10})`}><Actor name="pig" t={t} energy={reaction||f}/></g>
+    <g transform={`translate(543 ${243 - 43*reaction + 14*f}) rotate(${sin(23*t)*f*10})`}><Actor name="pig" t={t} energy={reaction||f} mood={r===2&&age>.5?'grin':r===3&&age>.3?'gasp':r===1&&age>.7?'smile':undefined}/></g>
     {[0,1,2].map(i=><path key={i} d="M0 0Q-40 -14 -8 -54L0 -82Q38 -29 21 -8Q12 3 0 0"
       fill={i===1?'#ffd751':'#ff5f33'} transform={`translate(${370+i*29} 363) scale(${.6+f+.08*sin(t*12+i)})`}/>)}
     {Array.from({length:r===3?55:r===2?18:r===1?1:n},(_,i)=>{
@@ -145,7 +145,7 @@ function Experiment(props: Props) {
         {hit && <path d="M-27 -212L19 -215L0 -169H27L-21 -91L-7 -146H-30Z" fill="#fff151" stroke="white" strokeWidth="5"/>}
         <g transform={`scale(.72) rotate(${hit?sin(43*t)*reaction*9:0})`}>
           {hit && i===2 && Array.from({length:17},(_,j)=><circle key={j} cx={99*cos(j*2*PI/17)} cy={99*sin(j*2*PI/17)} r="36" fill="#394680" stroke={ink} strokeWidth="4"/>)}
-          <Actor name={name} t={t} energy={hit?reaction:0}/>
+          <Actor name={name} t={t} energy={hit?reaction:0} mood={r===2?hit?age<.9?'gasp':'grin':undefined:r&&!hit?'grin':undefined}/>
           {hit && i===0 && <path d="M-88 -49L-98 -120L-47 -89L-32 -160L4 -99L39 -154L54 -91L98 -122L81 -44Q0 -71 -88 -49" fill="#67403e" stroke={ink} strokeWidth="5"/>}
           {hit && i===1 && Array.from({length:9},(_,j)=><circle key={j} cx={j*23-92} cy={-67-44*sin(j*PI/8)} r="23" fill="#ca76ed" stroke={ink} strokeWidth="4"/>)}
         </g>
@@ -161,7 +161,7 @@ function Experiment(props: Props) {
         <ellipse cx="26" cy={5+23*spread} rx={5+36*spread} ry={3+15*spread} fill="#ff8b9d"/>
       </g>
       <g transform={`translate(${644+(r>=2?63*k:0)} ${279-(r>=2?121*bounce:0)}) rotate(${r>=2?k*360:0}) scale(.66)`}>
-        <Actor name="pig" t={t} energy={reaction}/>
+        <Actor name="pig" t={t} energy={reaction} mood={r>=2?'ouch':r?'grin':undefined}/>
       </g>
       {r>=2 && [0,1,2].map(i=><path key={i} d={`M505 ${232+i*28}q62 -31 103 0`} stroke="white" strokeWidth="7" fill="none" opacity={1-k}/>)}
       {r===3 && <g transform={`translate(${465+k*201} ${240-137*k-98*bounce}) rotate(${720*k})`}>
@@ -183,7 +183,7 @@ function Experiment(props: Props) {
   </>
   return <>
     <g transform={`translate(${537+sin(t*47)*(r===1?9:3)} 239)`}>
-      <Actor name="rex" t={t} energy={reaction}/>
+      <Actor name="rex" t={t} energy={reaction} mood={r===1||f>.2&&!r?'cold':r===2?'gasp':undefined}/>
       {r===3 && <g transform={`translate(0 ${63-160*(1-k)})`}>
         <path d="M-62 -29H62L48 24H8L0 2L-10 24H-48Z" fill="#f06190" stroke={ink} strokeWidth="6"/>
         <text x="-48" y="11" fontSize="30">🌸</text><text x="8" y="8" fontSize="30">🌸</text>
@@ -229,7 +229,7 @@ function Doors({result:r,age,t,touch,f}:Props) {
       </g>
       {hit && <>
         <g transform={`translate(0 ${15-20*Math.sin(pop*PI)+5*sin(9*t)}) rotate(${i===1?180*pop:i===2?28*pop:0}) scale(${.71*pop})`}>
-          <Actor name={name} t={t} energy={.7}/>
+          <Actor name={name} t={t} energy={.7} mood={i===2?'grin':undefined}/>
           {i===2 && <g stroke={ink} strokeWidth="6" fill="#ffb9ad">
             <path d="M0 97C-134 124 -111 -35 0 6C111 -35 134 124 0 97Z"/>
             <path d="M0 20q26 -41 33 -9t-19 2q-6 -20 30 -35" strokeLinecap="round" fill="none"/>
@@ -256,7 +256,7 @@ function Hatch({result:r,age,t,n}:Props) {
       {[3,2,1,0].map(i=><circle key={i} cy={i*40} cx={i*9*sin(t*6+i)} r={i?39:53} fill={i%2?'#cede53':'#8ad75b'} stroke={ink} strokeWidth="6"/>)}
       <path d="M-20 -13v8M20 -13v8M-15 12q15 23 30 0" stroke={ink} strokeWidth="8" fill="none" strokeLinecap="round"/>
     </g>}
-    {r>=2 && <g transform={`translate(0 ${39-56*p-jump*64}) scale(${p})`}><Actor name={r===2?'rex':'pig'} t={t} energy={jump}/></g>}
+    {r>=2 && <g transform={`translate(0 ${39-56*p-jump*64}) scale(${p})`}><Actor name={r===2?'rex':'pig'} t={t} energy={jump} mood={r===3&&age>.6?'grin':undefined}/></g>}
     <g fill="#fffcdf" stroke={ink} strokeWidth="7" strokeLinejoin="round">
       <g transform={`translate(${r===2?0:161*p} ${r===2?-85*p-49*jump:90*p-143*jump}) rotate(${r===2?-9*p:111*p}) scale(${1-.48*p})`}>
         <path d={crackLine+'C114 -208 -114 -208 -122 0Z'}/>
@@ -280,7 +280,7 @@ function Snow({result:r,age,t,f,touch}:Props) {
     <path d="M284 357Q432 307 800 338V420H284Z" fill="#fcffff"/>
     {Array.from({length:23},(_,i)=><circle key={i} cx={311+i*161%470} cy={(i*71+t*56)%365} r={3+i%6} fill="white"/>)}
     <g transform={`translate(${577+roll*15} ${233-93*roll+(r===2?41*p:0)}) rotate(${r===2?87*p:roll*360})`}>
-      <Actor name="pig" t={t} energy={p}/>
+      <Actor name="pig" t={t} energy={p} mood={p<.4?undefined:r===1?'gasp':r===2?'ouch':r===3?'grin':undefined}/>
     </g>
     <g transform={`translate(${r?391+p*(r===1?186:r===2?62:201)+roll*12*sin(t*11):x} ${r?301-p*(r===1?71:r===2?19:28)-104*sin(p*PI):307-46*f}) scale(${r?1+p*(r===1?0:r===2?1:2.45):1+2*f})`}>
       <circle r="32" fill="#d5efff" stroke="#689cca" strokeWidth="2"/>

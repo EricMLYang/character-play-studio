@@ -47,8 +47,10 @@ export function Thunder({ p, t, fear, sleep = false, hush = false, squint = fals
   </g>
 }
 
-export function Baby({ t, join }: { t: number; join: number }) {
-  return <g transform={`scale(${.82 - .13*join})`}>
+/** 小恐龍的臉：cold 冷到牙齒打顫、gasp 嚇一跳、ouch 眼睛擠成 ><。沒給就是張嘴笑 */
+export type BabyMood = 'cold' | 'gasp' | 'ouch'
+export function Baby({ t, join, mood }: { t: number; join: number; mood?: BabyMood }) {
+  return <g transform={`translate(${mood === 'cold' ? 3*sin(t*46) : 0} 0) scale(${.82 - .13*join})`}>
     <path d="M22 40Q85 59 97 0Q117 85 32 80Z" fill="#67bf46"/>
     <path d="M0 -65L26 -100L49 -66L78 -76L70 -42L96 -31L68 -7Z" fill="#ff9f28"/>
     <ellipse cy="36" rx="56" ry="57" fill="#6ec955"/>
@@ -58,8 +60,15 @@ export function Baby({ t, join }: { t: number; join: number }) {
       <path d={`M${s*44} 34q${s*41} 2 ${s*43} ${-28 + sin(t*9)*14}`} strokeWidth="17" stroke="#66bd42" fill="none"/>
     </g>)}
     <ellipse cy="-27" rx="70" ry="59" fill="#8ed64e"/>
-    <g transform="translate(0 -48) scale(.8)"><Eyes blink={t%2 > 1.9} look={-6} lift={0} small/></g>
-    <path d="M-46 -2Q0 7 47 -4Q5 68 -46 -2Z" fill="#fc7080"/>
+    <g transform="translate(0 -48) scale(.8)"><Eyes blink={t%2 > 1.9} look={-6} lift={0} small hide={mood === 'gasp' || mood === 'ouch'}/>
+      {mood === 'gasp' && sides.map(s => <g key={s} transform={`translate(${s*44} 0)`}><circle r="25" fill="white"/><circle r="8" fill="#432b51" stroke="none"/></g>)}
+      {mood === 'ouch' && sides.map(s => <path key={s} transform={`scale(${s} 1) translate(44 0)`} d="M16 -15L-12 1L16 17" fill="none" strokeWidth="8"/>)}
+      {(mood === 'cold' || mood === 'ouch') && sides.map(s => <path key={s} transform={`scale(${s} 1) translate(44 0)`} d="M-16 -33L15 -22" fill="none"/>)}
+    </g>
+    {mood === 'cold' ? <g><path d="M-44 0Q0 10 42 -1L36 25Q0 38 -34 22Z" fill="white"/><path d="M-40 13Q0 24 39 11M-22 5V26M0 6V30M20 4V27" fill="none" strokeWidth="3"/></g>
+      : mood === 'gasp' ? <ellipse cx="4" cy="22" rx="15" ry={15 + 3*sin(t*9)} fill="#93274b"/>
+      : mood === 'ouch' ? <path d="M-28 20q9 -10 18 0t18 0t18 0" fill="none"/>
+      : <path d="M-46 -2Q0 7 47 -4Q5 68 -46 -2Z" fill="#fc7080"/>}
     <ellipse cx="-36" cy="-15" rx="54" ry="24" fill="#a7e658"/>
     <path d="M-67 -22v4M-48 -24v4"/>
   </g>
