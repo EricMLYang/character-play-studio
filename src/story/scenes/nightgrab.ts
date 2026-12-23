@@ -124,14 +124,15 @@ const fadeOut = (id: string, t0: number, gap = 0.08): Move[] => [
 ]
 
 // —— 房間：窗戶（外面是月亮）、丟在地上的空布袋
-/** 背景自己畫的窗戶是白天的藍天：放一個藏起來的 🪟 讓它不畫，改用道具窗戶 */
-const NOWIN: Actor = { id: 'nowin', emoji: '🪟', x: -60, y: -60, size: 4, hidden: true, float: true }
+/** 用道具窗戶（背景自己畫的那扇是白天的藍天，看到 prop:window 就不畫） */
 const WIN: Vec = { x: 30, y: 31 }
-const win = (day = false): Actor => ({ id: 'win', emoji: day ? 'prop:window' : 'prop:window-open', ...WIN, size: sizeFor(26), float: true, tint: day ? '' : 'brightness(0.6) saturate(0.7)' })
-const moon = (day = false): Actor => ({ id: 'moon', emoji: day ? '☀️' : '🌙', x: WIN.x, y: r1(WIN.y - 1), size: sizeFor(8), float: true, pivot: 'center' })
+const win = (day = false): Actor => ({ id: 'win', emoji: day ? 'prop:window-dawn' : 'prop:window-open', ...WIN, size: sizeFor(26), float: true, tint: day ? '' : 'brightness(0.6) saturate(0.7)' })
+/** 天亮了：鏤空的窗框蓋在太陽前面，太陽才像在窗外 */
+const pane = (): Actor => ({ id: 'pane', emoji: 'prop:window-frame', ...WIN, size: sizeFor(26), float: true })
+const moon = (day = false): Actor => ({ id: 'moon', emoji: day ? '☀️' : '🌙', x: day ? r1(WIN.x + 3.7) : WIN.x, y: r1(WIN.y - (day ? 4.4 : 1)), size: sizeFor(day ? 6 : 8), float: true, pivot: 'center' })
 const SACK: Vec = { x: 24, y: gy(16) }
 const sack = (more: Partial<Actor> = {}): Actor => ({ id: 'sack', emoji: 'prop:sack-empty', ...SACK, size: 16, ...more })
-const ROOM = (day = false): Actor[] => [NOWIN, win(day), moon(day), sack()]
+const ROOM = (day = false): Actor[] => [win(day), moon(day), ...(day ? [pane()] : []), sack()]
 
 // —— 大怪獸（props-57、props-58）
 const MS = 84

@@ -1,0 +1,23 @@
+{
+  "about": "第八十張（2026-12-24）：窗戶外面有太陽（拿 props-21 的 window 用 PIL 畫上去，不是生圖），《爸爸睡覺》那本用；太陽畫在玻璃後面、被窗格擋住，不再是一顆太陽貼在窗框上。window-dawn 是沒有太陽的同一扇窗，天還沒亮時用，換圖才不會忽大忽小。window-frame 是玻璃挖空的窗框，疊在會動的太陽、月亮前面，看起來才是在窗外（《叫爸爸起床》《晚上來抓》）。",
+  "file": "props-80.png",
+  "key": "#FF00FF",
+  "grid": [
+    4,
+    1
+  ],
+  "props": [
+    "window-sun",
+    "window-sun-low",
+    "window-dawn",
+    "window-frame"
+  ],
+  "together": [
+    [
+      "window-sun",
+      "window-sun-low",
+      "window-dawn",
+      "window-frame"
+    ]
+  ]
+}

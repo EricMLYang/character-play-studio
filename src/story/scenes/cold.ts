@@ -91,7 +91,7 @@ const scenes: Scenes = {
     bg: BG,
     actors: [
       { id: 'pig', emoji: 'hero:pig/cold', x: 78, y: G, size: 24 },
-      { id: 'ball', emoji: '⚪', x: 78, y: 60, size: 30, hidden: true, pivot: 'center' },
+      { id: 'ball', emoji: 'prop:snowball', x: 78, y: 60, size: 30, hidden: true, pivot: 'center' },
       { id: 'man', emoji: 'prop:snowman', x: 78, y: 64, size: 30, hidden: true },
     ],
     moves: [

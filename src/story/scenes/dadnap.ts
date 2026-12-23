@@ -5,10 +5,14 @@ import type { Scenes } from './index'
 const bg = { top: '#ffcd87', bottom: '#fff2cc', floor: '#dfaa79', scenery: 'room' as const }
 const dad = (at: number, pose: string) => swap(at, 'dad', 'hero:eric/' + pose)
 const frog = (at: number, pose: string) => swap(at, 'frog', 'hero:boomfrog/' + pose)
+/** 太陽待的那一格（右上），剛出來時在它下面那一格 */
+const SUN_X = 89.5, SUN_Y = 25.8, SUN_LOW = 35.2
 /** 牆上的窗戶，太陽在外面：整本都在，換頁才不會忽然不見 */
 const view = [
-  { ...actor('win', 'prop:window', 85, 30, 30), float: true, deco: true },
-  { ...actor('sun', 'prop:sun-happy', 85, 27, 9), float: true, deco: true },
+  { ...actor('win', 'prop:window-dawn', 85, 31, 27.5), float: true, deco: true },
+  { ...actor('sun', 'prop:sun-happy', SUN_X, SUN_Y, 7), float: true, deco: true, pivot: 'center' as const },
+  // 鏤空的窗框蓋在太陽前面，太陽才像在窗外
+  { ...actor('frame', 'prop:window-frame', 85, 31, 27.5), float: true, deco: true },
 ]
 const asleep = [...view, actor('dad', 'hero:eric/sleep', 65, 63, 33), actor('frog', 'hero:boomfrog/idle', 104, 66, 25)]
 const awake = [...view, actor('dad', 'hero:eric/idle', 65, 63, 33), actor('frog', 'hero:boomfrog/flat', 104, 66, 25)]
@@ -17,8 +21,8 @@ const bolts = { at: 1.1, kind: 'burst' as const, actor: 'frog', emoji: '⚡', n:
 
 export default {
   nap: scene({
-    bg, duration: 4.6, actors: asleep.map((a) => ({ ...a, ...(a.id === 'sun' ? { y: 38 } : {}), deco: false })),
-    moves: [move(0.15, 'sun', 85, 27, 1.4), frog(0.9, 'point'), act(1.6, 'dad', 'squash', 1.5, -0.18),
+    bg, duration: 4.6, actors: asleep.map((a) => ({ ...a, ...(a.id === 'sun' ? { y: SUN_LOW } : {}), deco: false })),
+    moves: [move(0.15, 'sun', SUN_X, SUN_Y, 1.4), frog(0.9, 'point'), act(1.6, 'dad', 'squash', 1.5, -0.18),
       act(1.5, 'sun', 'spin', 1.2), frog(2.8, 'ponder'), frog(4.1, 'idle'),
       { at: 3.2, actor: 'frog', do: 'tilt', amount: -7, dur: 0.7 },
       { at: 3.3, actor: 'dad', do: 'squash', amount: -0.1, dur: 1.1 },

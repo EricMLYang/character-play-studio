@@ -23,11 +23,9 @@ const YG = 77 - 0.42 * YANG_S
 const DAD_X = 88
 const YANG_X = 50
 
-/** 牆上的窗戶（左邊，右邊牆上有背景的畫框），太陽在窗裡右上角 */
-const win = { id: 'win', emoji: 'prop:window', x: 28, y: 28, size: 24, float: true }
-const SUN = { x: 33, y: 23 }
-const sun = { id: 'sun', emoji: '☀️', ...SUN, size: 8, float: true }
-const room = [win, sun]
+/** 牆上的窗戶（左邊，右邊牆上有背景的畫框），太陽在玻璃外面、被窗格擋到一點 */
+const win = { id: 'win', emoji: 'prop:window-sun', x: 28, y: 28, size: 22, float: true }
+const room = [win]
 
 const sleepingDad = { id: 'dad', emoji: 'hero:eric/sleep', x: DAD_X, y: DG, size: DAD_S }
 const standingDad = (pose = 'idle') => ({ id: 'dad', emoji: `hero:eric/${pose}`, x: DAD_X, y: DG, size: DAD_S })
@@ -144,8 +142,7 @@ const scenes: Scenes = {
     duration: 5.4,
     bg: BG,
     actors: [
-      { ...win, tint: 'brightness(0.45)' },
-      { ...sun, y: SUN.y + 6, hidden: true },
+      { ...win, emoji: 'prop:window-dawn', tint: 'brightness(0.45)' },
       sleepingDad,
       { id: 'clock', emoji: 'prop:alarm-clock', x: 60, y: 77 - 0.42 * 15, size: 15 },
       { id: 'hand', emoji: '🫳', x: 82, y: 58, size: 13, hidden: true, float: true },
@@ -155,8 +152,11 @@ const scenes: Scenes = {
       { at: 0.35, actor: 'win', do: 'tint', filter: 'brightness(0.75)' },
       { at: 0.55, actor: 'win', do: 'tint', filter: 'brightness(0.9)' },
       { at: 0.75, actor: 'win', do: 'tint', filter: '' },
-      { at: 0.3, actor: 'sun', do: 'pop', dur: 0.3 },
-      { at: 0.35, actor: 'sun', do: 'moveTo', to: SUN, dur: 0.9, ease: 'out' },
+      // 太陽從窗戶下面冒出來，再升上去
+      { at: 0.35, actor: 'win', do: 'swap', emoji: 'prop:window-sun-low' },
+      { at: 0.35, actor: 'win', do: 'squash', amount: 0.05, dur: 0.25 },
+      { at: 0.75, actor: 'win', do: 'swap', emoji: 'prop:window-sun' },
+      { at: 0.75, actor: 'win', do: 'squash', amount: -0.05, dur: 0.25 },
       // 鬧鐘響：一次比一次跳得高、抖得兇、往爸爸的頭靠過去
       { at: 1.0, actor: 'clock', do: 'shake', amount: 1.2, dur: 0.4 },
       { at: 1.0, actor: 'clock', do: 'hop', amount: 2, dur: 0.25 },
@@ -194,7 +194,7 @@ const scenes: Scenes = {
       { at: 4.6, actor: 'dad', do: 'squash', amount: 0.08, dur: 0.5 },
     ],
     fx: [
-      { at: 0.3, kind: 'burst', actor: 'sun', emoji: '✨', n: 6, dy: 4, dur: 0.9 },
+      { at: 0.75, kind: 'burst', x: 30, y: 24, emoji: '✨', n: 6, dur: 0.8 },
       ...zzz(0.3, 2.2),
       { at: 1.0, kind: 'burst', actor: 'clock', emoji: '🎵', n: 4, dy: 4, dur: 0.5 },
       { at: 1.4, kind: 'burst', actor: 'clock', emoji: '🎵', n: 6, dy: 4, scale: 1.4, dur: 0.5 },
