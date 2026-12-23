@@ -208,7 +208,7 @@ export function partMovie(hero: string, base: string, char: string, again: boole
     pose(launch, 'fly')
     hit(launch, 'sand', 'puff', 'deflate')
     if (again) {
-      moves.push(move(2.65, 'star', 48, 65, .7), act(3.35, 'star', 'squash', .4, .42))
+      moves.push(move(2.65, 'star', 48, 58, .7), act(3.35, 'star', 'squash', .4, .42))
       pose(3.35, 'flat')
       hit(3.35, 'star', 'dizzy', 'bonk')
       camera.push({ at: 3.35, dur: .32, do: 'shake', amount: 1.2 })
@@ -281,11 +281,11 @@ export function partMovie(hero: string, base: string, char: string, again: boole
     pose(2, 'ball')
     cues.push(sound(.7, 'boing'), sound(2, 'slide'))
     if (again) {
-      moves.push(move(3.15, 'star', 124, 42, .5), move(3.65, 'star', 137, 65, .65), swap(3.65, 'cloud', 'prop:cloud-scared'))
+      moves.push(move(3.15, 'star', 124, 42, .5), move(3.65, 'star', 131, 61, .65), swap(3.65, 'cloud', 'prop:cloud-scared'))
       pose(4.3, 'dizzy')
       hit(3.65, 'cloud', 'burst', 'bonk')
     } else {
-      moves.push(move(3.15, 'star', 137, 66, .8, 10), roll(3.15, 'star', .8))
+      moves.push(move(3.15, 'star', 131, 61, .8, 10), roll(3.15, 'star', .8))
       hit(3.95, 'star', 'puff', 'plop')
     }
   }
