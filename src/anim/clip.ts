@@ -489,7 +489,8 @@ const PROP_ANIMALS = new Set(['bear', 'bear-sleep', 'bear-roar', 'panda', 'frog'
   'panda-daze', 'panda-wave', 'rooster-sleep', 'beetle', 'frog-wink',
   'elephant', 'elephant-suck', 'elephant-spray', 'elephant-laugh', 'lion', 'lion-roar', 'lion-scared', 'swallow',
   'tiger', 'tiger-roar', 'tiger-scared', 'goose', 'goose-chase', 'goose-peck', 'wolf', 'wolf-howl', 'wolf-blow',
-  'rabbit', 'rabbit-hop', 'rabbit-chomp', 'rabbit-drool', 'rabbit-dizzy', 'chick', 'egg-chick', 'bird'])
+  'rabbit', 'rabbit-hop', 'rabbit-chomp', 'rabbit-drool', 'rabbit-dizzy', 'chick', 'egg-chick', 'bird',
+  'pig-red', 'pig-blue', 'pig-yellow', 'pig-red-oof', 'pig-blue-oof', 'pig-yellow-oof'])
 /** 人（姑姑）：跟 🧍 一樣算角色——會走、會跳、閒著換重心、唸字時點頭；彎腰嘟嘴要親的那張不踩步伐（湊過去是整個人滑過去） */
 const PROP_PEOPLE = new Set(['aunt', 'aunt-run', 'aunt-kiss', 'aunt-cake', 'aunt-laugh', 'aunt-shock',
   'dad', 'dad-throw', 'dad-catch', 'dad-flex', 'dad-shock', 'mom', 'mom-open', 'mom-hug', 'mom-tired',

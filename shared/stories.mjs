@@ -1976,7 +1976,7 @@ export const STORIES = [
       { id: 'gift', ask: '花裡有小＿！', options: [
         { char: '蛙', emoji: 'prop:frog', text: '小蛙一叫，雷蛙跳上天！', ok: true },
         { char: '魚', emoji: 'prop:fish', text: '小魚在天上游！', ok: true },
-        { char: '豬', emoji: '🐖', text: '小豬一坐，花變小了！', ok: true },
+        { char: '豬', emoji: 'prop:pig-red', text: '小豬一坐，花變小了！', ok: true },
       ] },
     ],
   },

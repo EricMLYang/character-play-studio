@@ -43,7 +43,7 @@ export const NAMES = [
   { id: 'labrador', text: '拉布拉多警長', emoji: '🚨', parts: [{ chars: '拉', word: '用力拉', emoji: '💪' }, { chars: '布', word: '布袋', emoji: '💰' }, { chars: '拉', word: '用力拉', emoji: '💪' }, { chars: '多', word: '好多', emoji: '🦴' }, { chars: '警長', emoji: '🚨' }], note: '頭上頂著警燈的狗警長（hero:sheriff）抓住小黑貓小偷的布袋往後拉，袋子越拉越長、骨頭越掉越多，最後空袋子彈回去把小偷套住，只剩頭從袋口冒出來' },
   { id: 'pigsleuth', text: '豬探長', emoji: '🔍', parts: [{ chars: '豬', emoji: '🐷' }, { chars: '探長', emoji: '🔍' }], note: '小豬拿放大鏡找犯人，他一回頭，犯人就繞到他背後躲起來' },
   { id: 'peanut', text: '花生', emoji: '🥜', parts: [{ chars: '花', word: '花朵', emoji: '🌻' }, { chars: '生', word: '花生', emoji: '🥜' }], note: '自家的浣熊花生（hero:raccoon）澆一次水土裡就冒出一顆花生砸他頭，越冒越大，最大那顆裂開「生」出一朵花' },
-  { id: 'threepigs', text: '三隻小豬', emoji: '🐷', parts: [{ chars: '三隻', emoji: '3️⃣' }, { chars: '小豬', emoji: '🐖' }], note: '三隻小豬一隻一隻疊羅漢搆牆上的蛋糕，越疊下面越扁，最後彈上去（老童話，沒有原作的問題）' },
+  { id: 'threepigs', text: '三隻小豬', emoji: 'prop:pig-red', parts: [{ chars: '三隻', emoji: '3️⃣' }, { chars: '小豬', emoji: 'prop:pig-yellow' }], note: '三隻小豬一隻一隻疊羅漢搆牆上的蛋糕，越疊下面越扁，最後彈上去（老童話，沒有原作的問題）' },
   { id: 'redhood', text: '小紅帽', emoji: '👒', parts: [{ chars: '小紅', emoji: '🔴' }, { chars: '帽', word: '帽子', emoji: '👒' }], note: '一頂紅帽子被風吹走，每次跳起來快抓到，風又把它吹更高（熊頭上→樹枝→樹頂），不追了，帽子自己落回頭上' },
   { id: 'wolf', text: '大野狼', emoji: '🐺', parts: [{ chars: '大野狼', emoji: '🐺' }], note: '大野狼對著房子吸氣、用力吹，房子吹不倒，最後吹太用力自己飛走、掉到屋頂上' },
   { id: 'caterpillar', text: '毛毛蟲', emoji: '🐛', parts: [{ chars: '毛毛', emoji: '🪶' }, { chars: '蟲', word: '小蟲', emoji: '🐛' }], note: '毛毛蟲一伸一縮爬過誰的腳，毛就把誰搔得哈哈大笑（兔子偷笑→大象笑到坐倒），最後被兔子用羽毛搔回來；不要演吃一洞一洞的水果、肚子痛、變蝴蝶' },

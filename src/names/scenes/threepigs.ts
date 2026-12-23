@@ -1,26 +1,29 @@
 // 演的是字面意思：三隻＋小豬——三隻小豬一隻一隻疊羅漢，搆磚牆上的大蛋糕（老童話裡的三隻小豬，不照任何一部動畫的造型）。
-import { castScale, type Camera, type Cue, type Fx, type Move } from '../../anim/clip'
+import { type Camera, type Cue, type Fx, type Move } from '../../anim/clip'
 import { scene } from '../../story/scene'
 
 // 主軸笑點（一句話）：三隻小豬一隻一隻跳上去疊羅漢搆蛋糕——每多跳上一隻，下面的就被壓得更扁，塔怎麼疊都差一點點。
 // 同一個跳法、同一聲「啵—咚」，三次只有結果越來越大：大豬自己跳上去伸脖子（差好多）→ 二豬跳上去、大豬被壓扁一點（差一截）→
 // 先停一拍（小豬抬頭看著搖搖晃晃的塔、蹲低蓄力），跳上去：下面兩隻被壓成大餅、還是差一點點。
 // 反轉：被壓扁的兩隻「啵嘿」一起彈回來，像彈簧把小豬射上天，一口叼走牆上的蛋糕，落回塔頂。三隻疊著頂蛋糕亮相：「三隻小豬」。
-// 小豬三隻都用 3D 的 🐖（大、中、小三種大小，一眼數得出 1、2、3）；豬探長戴偵探帽，三隻都用它會變成三個豬探長，所以不用。
+// 小豬三隻用同一隻道具小豬（props-68）的紅、藍、黃三種圍巾（大、中、小，一眼數得出 1、2、3；被壓住會換成用力的臉）；
+// 豬探長戴偵探帽，三隻都用它會變成三個豬探長，所以不用。
 
-/** 三隻小豬：大、中、小（劇本的 size；畫出來引擎會放大，下面用放大後的大小算疊的位置） */
-const SIZE = { a: 30, b: 22, c: 16 } as const
-type Pig = keyof typeof SIZE
-const REAL = { a: SIZE.a * castScale(SIZE.a), b: SIZE.b * castScale(SIZE.b), c: SIZE.c * castScale(SIZE.c) }
-/** 🐖 圖：腳底在中心下面 0.43 個 size、背在腳底上面 0.617 個 size、耳朵尖 0.648 */
-const FEET = 0.43
-const BACK = 0.617
+/** 三隻小豬：大、中、小。疊到最高時頭頂的特效快到畫面頂，引擎不會再自動放大（castFactor＝0），所以寫多大就是多大 */
+const REAL = { a: 33, b: 26, c: 20 } as const
+type Pig = keyof typeof REAL
+/** 小豬圖：腳底在中心下面 0.46 個 size、背在腳底上面 0.6 個 size（耳朵比背高，所以上面那隻站在背的後半，不踩到臉） */
+const FEET = 0.46
+const BACK = 0.61
+const LOOK = { a: 'prop:pig-red', b: 'prop:pig-blue', c: 'prop:pig-yellow' } as const
+const oof = (at: number, p: Pig): Move => ({ at, actor: p, do: 'swap', emoji: `${LOOK[p]}-oof` })
+const smile = (at: number, p: Pig): Move => ({ at, actor: p, do: 'swap', emoji: LOOK[p] })
 /** 疊的位置（每隻站的 x） */
-const X = { a: 92, b: 93, c: 95 } as const
+const X = { a: 92, b: 84, c: 78 } as const
 /** 進場走到這裡，再跳上塔 */
 const EX = 62
 /** 大豬站在地上（不是 float，引擎以腳底為準放大） */
-const YA = 77 - 0.42 * SIZE.a
+const YA = 77 - 0.42 * REAL.a
 /** 每次壓扁以後：大豬、二豬的寬扁倍率 */
 const W = [
   { a: 1, b: 1 },
@@ -39,12 +42,11 @@ const landY = (p: Pig, k: number) => (p === 'a' ? YA : p === 'b' ? yB(W[k - 1].a
 /** 蛋糕放在磚牆頂上 */
 const WALL = { x: 139.5, y: 46, size: 68 }
 const WALL_TOP = 38.7
-const CAKE_S = 12
-const CAKE_R = CAKE_S * castScale(CAKE_S)
-const CAKE_UP = (493 / 512 - 0.5) * CAKE_R // 蛋糕圖的底在中心下面多少
+const CAKE_S = 15
+const CAKE_UP = (493 / 512 - 0.5) * CAKE_S // 蛋糕圖的底在中心下面多少
 const CAKE = { x: 120, y: WALL_TOP - CAKE_UP }
 /** 蛋糕頂在小豬背上：中心在小豬中心上面多少 */
-const ON_C = (0.5 - 80 / 256) * REAL.c + CAKE_UP
+const ON_C = 0.2 * REAL.c + CAKE_UP
 
 const PIGS: Pig[] = ['a', 'b', 'c']
 const NUM = ['1️⃣', '2️⃣', '3️⃣']
@@ -73,6 +75,7 @@ function climb(k: number, T: number, wait = 0) {
   ]
   // 咚！下面的被壓扁（留下結果），上面的跟著往下沉
   if (k >= 1) {
+    moves.push(...below.map((q) => oof(land, q)))
     const prev = W[k - 1], now = W[k]
     if (now.a !== prev.a) moves.push({ at: land, actor: 'a', do: 'stretchTo', amount: now.a / prev.a, dur: 0.15, ease: 'out' })
     if (now.b !== prev.b) moves.push({ at: land, actor: 'b', do: 'stretchTo', amount: now.b / prev.b, dur: 0.15, ease: 'out' })
@@ -120,9 +123,9 @@ export default scene({
     { id: 'flower', emoji: '🌻', x: 36, y: 77 - 0.42 * 12, size: 12 },
     { id: 'wall', emoji: 'prop:brick-wall', x: WALL.x, y: WALL.y, size: WALL.size },
     { id: 'cake', emoji: 'prop:cake', x: CAKE.x, y: CAKE.y, size: CAKE_S, float: true },
-    { id: 'a', emoji: '🐖', x: EX, y: YA, size: SIZE.a, flip: true, hidden: true },
-    { id: 'b', emoji: '🐖', x: EX, y: ground('b'), size: SIZE.b, flip: true, float: true, hidden: true },
-    { id: 'c', emoji: '🐖', x: EX, y: ground('c'), size: SIZE.c, flip: true, float: true, hidden: true, pivot: 'center' },
+    { id: 'a', emoji: LOOK.a, x: EX, y: YA, size: REAL.a, flip: true, hidden: true },
+    { id: 'b', emoji: LOOK.b, x: EX, y: ground('b'), size: REAL.b, flip: true, float: true, hidden: true },
+    { id: 'c', emoji: LOOK.c, x: EX, y: ground('c'), size: REAL.c, flip: true, float: true, hidden: true, pivot: 'center' },
   ],
   moves: [
     ...c1.moves,
@@ -140,6 +143,7 @@ export default scene({
     { at: SPRING, actor: 'a', do: 'stretchTo', amount: 1 / W[2].a, dur: 0.25, ease: 'back' },
     { at: SPRING, actor: 'b', do: 'stretchTo', amount: 1 / W[2].b, dur: 0.25, ease: 'back' },
     { at: SPRING, actor: 'b', do: 'moveTo', to: { x: X.b, y: yB(1) }, dur: 0.25, ease: 'back' },
+    smile(SPRING, 'a'), smile(SPRING, 'b'),
     { at: SPRING, actor: 'c', do: 'moveTo', to: TOP, arc: 4, dur: 0.4, ease: 'out' },
     { at: SPRING, actor: 'c', do: 'spin', times: 1, dur: 0.4 },
     // 一口叼走蛋糕，頂在背上落回塔頂

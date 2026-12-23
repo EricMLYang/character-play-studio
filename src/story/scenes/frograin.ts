@@ -72,7 +72,7 @@ export default {
     cues: [{ at: 0.5, say: '小魚在天上游！' }, sound(0.6, 'bubble'), sound(2.2, 'splash')],
   }),
   'gift:豬': scene({
-    bg, duration: 4.3, actors: gift('🐖'),
+    bg, duration: 4.3, actors: gift('prop:pig-red'),
     moves: [bloom, act(0.15, 'pet', 'pop', 0.4), act(0.65, 'pet', 'hop', 0.9, 15), act(1.55, 'flower', 'scaleTo', 0.45, 0.35),
       move(1.55, 'pet', 62, 61, 0.45), frog(1.6, 'surprised'), frog(2.5, 'laugh'), act(2.6, 'frog', 'bounce', 1.5, 6)],
     camera: [{ at: 1.55, do: 'shake', dur: 0.4, amount: 1.5 }],

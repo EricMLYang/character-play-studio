@@ -1,0 +1,7 @@
+{
+  "about": "第六十八張（2026-12-24）：三隻小豬，側面朝左，紅、藍、黃三種圍巾；-oof 是被壓著用力的臉。不是生圖，是照道具的粗框畫風寫的 SVG（同資料夾的 props-68.svg）轉出來的。用來換掉主角館〈三隻小豬〉的 🐖；朝右就 flip。豬探長（hero:pig）是另一位，不要混用。",
+  "file": "props-68.png",
+  "key": "#FF00FF",
+  "grid": [3, 2],
+  "props": ["pig-red", "pig-blue", "pig-yellow", "pig-red-oof", "pig-blue-oof", "pig-yellow-oof"]
+}

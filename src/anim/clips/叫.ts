@@ -11,7 +11,7 @@ const clip: Clip = {
     { id: 'sun', emoji: '☀️', x: 14, y: 64, size: 17.5, hidden: true, float: true },
     { id: 'rooster', emoji: '🐓', x: 36, y: 69.1, size: 18.8, hidden: true },
     { id: 'alarm', emoji: '⏰', x: 110, y: 72.8, size: 10, hidden: true },
-    { id: 'pig', emoji: '🐖', x: 128, y: 68.6, size: 20 },
+    { id: 'pig', emoji: 'prop:pig-red', x: 128, y: 68.6, size: 20 },
     { id: 'cow', emoji: '🐄', x: 146, y: 68.6, size: 20 },
   ],
   moves: [

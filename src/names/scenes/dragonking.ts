@@ -278,7 +278,7 @@ export default scene({
     { at: HUG, dur: 0.5, do: 'zoom', amount: 1.45, to: aim({ x: 86, y: 52 }, 1.45) },
     // 砰！鏡頭跟著飛出去的金冠推到蟹兵那邊（定在兩個兵和大浪的下緣）
     { at: THUD, dur: 0.45, do: 'shake', amount: 2 },
-    { at: THUD + 0.12, dur: 0.6, do: 'zoom', amount: 1.6, to: aim({ x: 50, y: 54 }, 1.6) },
+    { at: THUD + 0.12, dur: 0.6, do: 'zoom', amount: 1.35, to: aim({ x: 62, y: 52 }, 1.35) },
     { at: RISE + 0.3, dur: 0.3, do: 'shake', amount: 0.6 },
     { at: LAND, dur: 0.3, do: 'punch', amount: 0.12, to: { x: CRX2 + 1, y: 56 } },
     { at: LAND, dur: 0.3, do: 'shake', amount: 1 },

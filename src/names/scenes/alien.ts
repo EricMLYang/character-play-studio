@@ -217,7 +217,7 @@ export default scene({
     { at: SUCK - 0.1, dur: 0.4, do: 'zoom', amount: 1.3, to: { x: 84, y: 50 } },
     { at: WET, dur: 0.4, do: 'punch', amount: 0.12, to: { x: UX, y: AY + 4 } },
     // 亮相
-    { at: WET + 0.5, dur: 0.5, do: 'zoom', amount: 1.45, to: { x: UX + 4, y: 42 } },
+    { at: WET + 0.5, dur: 0.5, do: 'zoom', amount: 1.22, to: { x: UX + 4, y: 42 } },
   ],
   lights: [
     ...f1.lights,
