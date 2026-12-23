@@ -1,5 +1,6 @@
 import type { Build, Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { windStreaks } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 狼（v2）：大野狼吹房子。小骷髏站在自己蓋的小房子屋頂上，對右邊的大野狼摀嘴偷笑——
@@ -43,26 +44,9 @@ const EDGE = '#4A6A8A'
 /** 大野狼吹出來的風跟磚頭被打到的那一排（房子的高度，人在屋頂上、風線從腳下掃過） */
 const ROWS = [61, 53, 69, 47, 57, 65, 50]
 
-/**
- * 一大排風線：從 x0 掃到 x1（往左或往右），每一排是一串短線一段接一段冒出來。掛在看不見的錨 air（在 0,0）上，dx／dy 就是舞台座標。
- */
-function windLines(at: number, rows: number, width: number, x0: number, x1: number, steps = 7): Fx[] {
-  const out: Fx[] = []
-  const dir = Math.sign(x1 - x0)
-  const stepLen = Math.abs(x1 - x0) / steps
-  for (let r = 0; r < rows; r++) {
-    const y = ROWS[r]
-    const L = 13 + (r % 2) * 5
-    for (let j = 0; j < steps; j++) {
-      const xa = x0 + dir * (j * stepLen + (r % 3) * 3)
-      const t = at + j * 0.05 + (r % 3) * 0.03
-      const base = { at: t, dur: 0.26, kind: 'line' as const, actor: 'air', dx: xa, dy: y, to: { x: xa + dir * L, y: y + 0.5 } }
-      out.push({ ...base, color: EDGE, width: width + 0.5 })
-      out.push({ ...base, color: WIND, width })
-    }
-  }
-  return out
-}
+/** 一大排風：rows 排流線從 x0 掃到 x1（往左或往右） */
+const windLines = (at: number, rows: number, width: number, x0: number, x1: number): Fx =>
+  windStreaks(at, ROWS.slice(0, rows), x0, x1, { color: WIND, edge: EDGE, width, dur: 0.6, long: 30 })
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[] }
 
@@ -82,7 +66,7 @@ function huff(at: number, k: number, breath: number, long: number): Gag {
   ]
   const fx: Fx[] = []
   const waves = Math.max(1, Math.round(long / 0.35))
-  for (let w = 0; w < waves; w++) fx.push(...windLines(at + w * 0.33, 3 + k, 1.2 + 0.25 * k, 100, 30))
+  for (let w = 0; w < waves; w++) fx.push(windLines(at + w * 0.33, 3 + k, 1.2 + 0.25 * k, 100, 30))
   const camera: Camera[] = [{ at, dur: Math.min(long, 0.35 + 0.1 * k), do: 'shake', amount: 0.7 + 0.35 * k }]
   const cues: Cue[] = [{ at: at - breath, sfx: 'gulp' }, { at, sfx: 'whoosh' }]
   if (k >= 1) cues.push({ at: at + 0.08, sfx: 'slide' })
@@ -178,8 +162,6 @@ const clip: Clip = {
   duration: 15,
   bg: { top: '#A9DCF5', bottom: '#E6F6FD', floor: '#A8D08A', scenery: 'forest' },
   actors: [
-    // 看不見的錨：風線都掛在它身上
-    { id: 'air', emoji: '⭐', x: 0, y: 0, size: 10, hidden: true },
     { id: 'house', emoji: HOUSES[0], x: HX, y: HY, size: HS },
     { id: 'wolf', emoji: 'prop:wolf', x: WX, y: WY, size: WS },
     { id: 'jerry', emoji: 'hero:jerry/giggle', x: ROOF[0].x, y: ROOF[0].y, size: JS, flip: true },
@@ -287,10 +269,10 @@ const clip: Clip = {
     { at: GIVE_UP + 0.1, kind: 'dizzy', actor: 'wolf', dur: 0.9 },
     { at: GIVE_UP + 0.1, kind: 'sweat', actor: 'wolf', dx: 6 },
     // 回馬槍：最粗的一排風線往左吹到磚頭……撞上去整個彈回來往右
-    ...windLines(B4, 6, 2.0, 100, 30, 6),
+    windLines(B4, 6, 2.0, 100, 30),
     { at: BOUNCE - 0.02, kind: 'burst', x: 44, y: 58, emoji: '💥', n: 1, dur: 0.35, scale: 1.8 },
-    ...windLines(BOUNCE, 6, 2.0, 40, 150, 7),
-    ...windLines(BOUNCE + 0.3, 4, 1.7, 40, 150, 7),
+    windLines(BOUNCE, 6, 2.0, 40, 150),
+    windLines(BOUNCE + 0.3, 4, 1.7, 40, 150),
     { at: FLY + 0.1, kind: 'burst', actor: 'jerry', emoji: '✨', n: 6, dur: 0.5 },
     { at: ANSWER, kind: 'burst', x: 100, y: 38, emoji: '🌟', n: 10, dur: 0.38 },
   ],

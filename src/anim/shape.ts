@@ -44,3 +44,45 @@ export function rope(at: number, dur: number, pts: Vec[] | ((t: number, where: (
     ]
   } }
 }
+
+/**
+ * 聲波：從 o（嘴巴）往 dir（度，0 右、180 左）一圈一圈打出去，n 圈，每一圈是兩端細、中間粗的月牙。
+ * 圈越大弧越扁，上下不超過 h，才不會掃到上面的字框。r0 是第一圈的半徑、step 是圈距、lag 是每圈晚多久。
+ */
+export function soundWaves(at: number, o: Vec, n: number, c: { color: string; width: number; dir?: number; r0?: number; step?: number; h?: number; lag?: number; dur?: number }): Fx[] {
+  const d = ((c.dir ?? 180) * Math.PI) / 180, lag = c.lag ?? 0.05, dur = c.dur ?? 0.34
+  return Array.from({ length: n }, (_, i): Fx => {
+    const r = (c.r0 ?? 5) + (c.step ?? 6) * i, t0 = at + lag * i
+    const half = Math.min((38 * Math.PI) / 180, Math.asin(Math.min(1, (c.h ?? 15) / r)))
+    return { at: t0, dur, kind: 'shape', draw: (t) => {
+      const p = (t - t0) / dur, R = r + (c.step ?? 6) * 0.35 * p
+      const side = (k: 1 | -1) => Array.from({ length: 9 }, (_, j) => {
+        const a = d - half + (2 * half * j) / 8, q = R + (k * c.width * Math.sin((Math.PI * j) / 8)) / 2
+        return { x: o.x + Math.cos(a) * q, y: o.y + Math.sin(a) * q }
+      })
+      return [{ d: `${smooth(side(1))}${smooth(side(-1).reverse(), 'L')}Z`, fill: c.color, stroke: c.color, sw: 0.7, o: Math.min(1, p / 0.12, (1 - p) / 0.4) }]
+    } }
+  })
+}
+
+/** 一陣風：ys 每一排是幾道頭尾尖尖、微微彎的流線，從 x0 掃到 x1（往左或往右） */
+export function windStreaks(at: number, ys: number[], x0: number, x1: number, c: { color: string; edge: string; width: number; dur?: number; long?: number }): Fx {
+  const dur = c.dur ?? 0.65, long = c.long ?? 34, dir = Math.sign(x1 - x0), far = Math.abs(x1 - x0)
+  return { at, dur, kind: 'shape', draw: (t) => {
+    let d = ''
+    ys.forEach((y, r) => {
+      // 每排兩道，一前一後
+      for (const [m, w] of [[0, 1], [0.34, 0.7]]) {
+        const p = (t - at) / dur * 1.55 - (r % 4) * 0.07 - m
+        const head = Math.min(1, p) * far, tail = Math.max(0, p * far - long * (w + (r % 2) * 0.25))
+        if (p <= 0.03 || head - tail < 2) continue
+        const side = (k: 1 | -1) => Array.from({ length: 9 }, (_, j) => {
+          const q = j / 8, x = tail + (head - tail) * q
+          return { x: x0 + dir * x, y: y + m * 7 + Math.sin(x * 0.09 + r * 2) * 1.1 + (k * c.width * w * Math.sin(Math.PI * q ** 1.4)) / 2 }
+        })
+        d += `${smooth(side(1))}${smooth(side(-1).reverse(), 'L')}Z`
+      }
+    })
+    return d ? [{ d, fill: c.color, stroke: c.edge, sw: 0.4, o: Math.min(1, (at + dur - t) / 0.15) }] : []
+  } }
+}

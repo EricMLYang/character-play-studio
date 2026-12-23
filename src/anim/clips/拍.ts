@@ -36,26 +36,15 @@ const WIND = 0.35
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; lights: Light[] }
 
-/**
- * 震波：從 o 往外一圈一圈擴散出去（每一圈晚一點出現），n 圈。每一圈是 16 截粗線圍成的扁橢圓，
- * 上下最多 h，才不會掃到上面的字框。base 是 line 的錨點角色那時候的位置。
- */
-function rings(at: number, who: string, base: Vec, o: Vec, n: number, width: number, step: number, h: number): Fx[] {
-  const out: Fx[] = []
-  const N = 16
-  for (let i = 0; i < n; i++) {
-    const r = 7 + step * i
-    const ry = Math.min(0.6 * r, h)
-    const pts = Array.from({ length: N + 1 }, (_, j) => {
-      const a = (2 * Math.PI * j) / N
-      return { x: o.x + Math.cos(a) * r, y: o.y + Math.sin(a) * ry }
-    })
-    for (let j = 0; j < N; j++) {
-      out.push({ at: at + 0.04 * i, dur: 0.22, kind: 'line', actor: who, dx: pts[j].x - base.x, dy: pts[j].y - base.y,
-        to: pts[j + 1], color: WAVE, width })
-    }
-  }
-  return out
+/** 震波：從 o 往外一圈一圈擴散出去（每一圈晚一點出現），n 圈扁橢圓，上下最多 h，才不會掃到上面的字框 */
+function rings(at: number, o: Vec, n: number, width: number, step: number, h: number): Fx[] {
+  return Array.from({ length: n }, (_, i): Fx => {
+    const t0 = at + 0.04 * i, dur = 0.26
+    return { at: t0, dur, kind: 'shape', draw: (t) => {
+      const p = (t - t0) / dur, r = 7 + step * (i - 0.4 + 0.6 * p), ry = Math.min(0.6 * r, h)
+      return [{ d: `M${o.x - r} ${o.y}a${r} ${ry} 0 1 0 ${2 * r} 0a${r} ${ry} 0 1 0 ${-2 * r} 0Z`, stroke: WAVE, sw: width * (1 - 0.5 * p), o: Math.min(1, (1 - p) / 0.5) * 0.85 }]
+    } }
+  })
 }
 
 /**
@@ -72,12 +61,11 @@ function clap(at: number, k: number, o: Vec = HAND, pose = 'push', x = BX, wind 
     { at, actor: 'bot', do: 'squash', amount: 0.2 + 0.05 * k, dur: 0.25 },
   ]
   if (k < 3) moves.push({ at: at + 0.3, actor: 'bot', do: 'swap', emoji: 'hero:bot/surprised' })
-  const base = { x, y: BY }
   const fx: Fx[] = [
     // 👏 每次都在手合起來的地方，一次比一次大
     { at, kind: 'burst', x: o.x, y: o.y, emoji: '👏', n: 1, dur: 0.5, scale: k < 3 ? 1.5 + 0.35 * k : 2.3 },
     // 第 4 次在他頭頂、離字框近：圈壓得扁一點，不掃到上面的國字
-    ...rings(at, 'bot', base, o, 3 + k, 1.3 + 0.35 * k, 9 + 3 * k, k < 3 ? 14 + k : 9),
+    ...rings(at, o, 3 + k, 1.3 + 0.35 * k, 9 + 3 * k, k < 3 ? 14 + k : 9),
   ]
   const camera: Camera[] = [
     // 推近對著手和右邊被震的東西中間（第 4 次對著他自己），他才不會被推出畫面左邊

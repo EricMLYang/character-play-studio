@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { soundWaves } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 虎（v2）：狐假虎威。愛現的忍者小老鼠站在森林小路中間擺忍者架式，對著走過來的動物「吱！」一聲——
@@ -43,27 +44,6 @@ const MOUTH = { u: 0.12, v: 0.55 }
 /** 聲波的顏色：深橘紅（老虎的顏色），淺綠的森林上看得清楚 */
 const WAVE = '#C2410C'
 
-/**
- * 聲波：從 o 往左一圈一圈打出去（每一圈晚一點出現），n 圈。每一圈是一段 ( 形的弧（三截線），上下不超過 h。
- * base 是發聲的角色那時候站的位置（line 的起點照角色位置算）。
- */
-function waves(at: number, who: string, base: Vec, o: Vec, n: number, width: number, step: number, h: number, r0 = 5): Fx[] {
-  const out: Fx[] = []
-  for (let i = 0; i < n; i++) {
-    const r = r0 + step * i
-    const half = Math.min(40 * Math.PI / 180, Math.asin(Math.min(1, h / r)))
-    const pts = [0, 1, 2, 3].map((j) => {
-      const a = Math.PI - half + (2 * half * j) / 3
-      return { x: o.x + Math.cos(a) * r, y: o.y + Math.sin(a) * r }
-    })
-    for (let j = 0; j < 3; j++) {
-      out.push({ at: at + 0.06 * i, dur: 0.32, kind: 'line', actor: who, dx: pts[j].x - base.x, dy: pts[j].y - base.y,
-        to: pts[j + 1], color: WAVE, width })
-    }
-  }
-  return out
-}
-
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; lights: Light[] }
 
 /**
@@ -99,14 +79,12 @@ function roar(at: number, k: number, x = TX, mx = MX, squeak = true): Gag {
       { at: at - crouch - 0.35, actor: 'mouse', do: 'swap', emoji: 'hero:mouse/stance' },
       { at: at - crouch - 0.1, actor: 'mouse', do: 'hop', amount: 2, dur: 0.18 },
     )
-    const mb = { x: mx, y: MY }
-    fx.push(...waves(at - crouch - 0.1, 'mouse', mb, { x: mx - 9, y: MY - 6 }, 1, 1.1, 3, 4, 4))
+    fx.push(...soundWaves(at - crouch - 0.1, { x: mx - 9, y: MY - 6 }, 1, { color: WAVE, width: 1.4, h: 4, r0: 4 }))
     cues.push({ at: at - crouch - 0.1, sfx: 'blip' })
   }
-  const base = { x: rx, y: TY }
   const o = tpt(rx, MOUTH.u, MOUTH.v)
   // 聲波只在老虎嘴前一圈一圈變多（細細的、不糊成一團蓋到小老鼠）：第 1 次 2 圈、第 4 次 5 圈，越來越粗
-  fx.push(...waves(at, 'tiger', base, o, 2 + k, 0.9 + 0.25 * k, 4, 5 + k, 3))
+  fx.push(...soundWaves(at, o, 2 + k, { color: WAVE, width: 1.3 + 0.35 * k, step: 4, h: 5 + k, r0: 3, lag: 0.06 }))
   const camera: Camera[] = [
     { at, dur: 0.35, do: 'punch', amount: 0.06 + 0.03 * k, to: { x: 70, y: 52 } },
     { at, dur: loud, do: 'shake', amount: 0.7 + 0.45 * k },
@@ -292,7 +270,7 @@ const clip: Clip = {
     { at: 5.2, kind: 'sweat', actor: 'mouse', dx: -6 },
     // 回馬槍：前面怎麼沒有人？
     // 第四次也一樣「吱！」一小圈
-    ...waves(S4 + 0.1, 'mouse', { x: MX, y: MY }, { x: MX - 9, y: MY - 6 }, 1, 1.1, 3, 4, 4),
+    ...soundWaves(S4 + 0.1, { x: MX - 9, y: MY - 6 }, 1, { color: WAVE, width: 1.4, h: 4, r0: 4 }),
     // 符號放在小老鼠左上方（字框左下外面），不疊到國字
     { at: S4 + 0.4, kind: 'pop', x: 34, y: 48, emoji: '❓', dur: 0.45, scale: 1.4 },
     { at: H4 + 0.02, kind: 'pop', x: 32, y: 48, emoji: '❗', dur: HOLD + 0.1, scale: 2.2 },

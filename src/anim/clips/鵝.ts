@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { soundWaves } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 鵝（v2）：大白鵝很兇，誰經過牠面前就追誰。小機器人每次走到大鵝面前，大鵝就伸長脖子、張開大翅膀「嘎！」一叫，
@@ -32,25 +33,6 @@ const WAVE = '#D9480F'
 
 type Gag = { moves: Move[]; fx: Fx[]; camera: Camera[]; cues: Cue[]; lights: Light[] }
 
-/** 「嘎」的聲波：從嘴巴 o 往 dir 方向一圈一圈打出去（n 圈），每圈是三截粗線組成的 ( 形短弧 */
-function honkWaves(at: number, who: string, base: Vec, o: Vec, n: number, width: number, dir: number, step = 5): Fx[] {
-  const out: Fx[] = []
-  const d = dir * Math.PI / 180
-  for (let i = 0; i < n; i++) {
-    const r = 4 + step * i
-    const half = 40 * Math.PI / 180
-    const pts = [0, 1, 2, 3].map((j) => {
-      const a = d - half + (2 * half * j) / 3
-      return { x: o.x + Math.cos(a) * r, y: o.y + Math.sin(a) * r }
-    })
-    for (let j = 0; j < 3; j++) {
-      out.push({ at: at + 0.05 * i, dur: 0.35, kind: 'line', actor: who, dx: pts[j].x - base.x, dy: pts[j].y - base.y,
-        to: pts[j + 1], color: WAVE, width })
-    }
-  }
-  return out
-}
-
 /**
  * 「嘎！」：大鵝先把脖子往上一伸、身體一縮（預備，頭上冒 💢）→ 換張開翅膀、伸長脖子那張往前一衝，嘴前打出一圈一圈聲波，
  * 鏡頭推一下＋震、淡淡的白光、同一個叫聲（hic，一次多疊一聲）；小機器人傻眼停 0.4 秒（看得見臉）。
@@ -73,7 +55,7 @@ function honk(at: number, k: number, gx = GX): Gag {
   ]
   const fx: Fx[] = [
     { at: at - 0.3, kind: 'pop', actor: 'goose', emoji: '💢', dx: -2, dy: 1, dur: 0.4, scale: 1.4 + 0.1 * k },
-    ...honkWaves(at, 'goose', { x: lx, y: G }, beak, 2 + k, 1.3 + 0.2 * k, 232, 4),
+    ...soundWaves(at, beak, 2 + k, { color: WAVE, width: 1.6 + 0.3 * k, dir: 232, r0: 4, step: 4, h: 99 }),
   ]
   const camera: Camera[] = [
     { at, dur: 0.4, do: 'punch', amount: 0.1 + 0.04 * k, to: { x: (NEAR + lx) / 2 + (gx - GX), y: P - 8 } },
@@ -136,7 +118,7 @@ const h3 = honk(A3, 2)
 
 /** 回馬槍：小機器人學大鵝張開雙手「嘎！！」，聲波往右打向大鵝 */
 const BOT4 = GW - 42
-const twistWaves = honkWaves(A4, 'bot', { x: BOT4, y: P }, { x: BOT4 + 10, y: P - 6 }, 4, 1.8, -20, 6)
+const twistWaves = soundWaves(A4, { x: BOT4 + 10, y: P - 6 }, 4, { color: WAVE, width: 2.2, dir: -20, r0: 4, h: 99 })
 
 const clip: Clip = {
   format: 2,

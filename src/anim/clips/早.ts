@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move } from '../clip'
 import { partColor } from '../parts'
+import { soundWaves } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 早（v2）：天還暗，楊捷睿還想睡。大公雞每次先吸一大口氣（往後仰、脹大）——「喔喔喔——！」一叫，一圈一圈的聲波打過去，
@@ -33,28 +34,6 @@ const BIG = 1.1
 const SX = 84
 /** 聲波的顏色 */
 const WAVE = '#FF5A00'
-
-/**
- * 聲波：從 o 往 dir（度，0 是右、180 是左）一圈一圈打出去，n 圈，一圈比一圈大、晚一點出現。
- * 每一圈是一段 ) 形的弧（三截粗線）。base 是喊的人那時候站的位置（line 的起點照角色位置算）。
- */
-function waves(at: number, who: string, base: { x: number; y: number }, o: { x: number; y: number }, dir: number, n: number, k: number): Fx[] {
-  const out: Fx[] = []
-  const half = 32 * Math.PI / 180
-  const d = dir * Math.PI / 180
-  for (let i = 0; i < n; i++) {
-    const r = 5 + 5.5 * i
-    const pts = [0, 1, 2, 3].map((j) => {
-      const a = d - half + (2 * half * j) / 3
-      return { x: o.x + Math.cos(a) * r, y: o.y + Math.sin(a) * r }
-    })
-    for (let j = 0; j < 3; j++) {
-      out.push({ at: at + 0.06 * i, dur: 0.42, kind: 'line', actor: who, dx: pts[j].x - base.x, dy: pts[j].y - base.y,
-        to: pts[j + 1], color: WAVE, width: 1.5 + 0.2 * k })
-    }
-  }
-  return out
-}
 
 /**
  * 「喔喔喔——！」：喊的人先吸一大口氣（往後仰、脹大，inhale 秒）→ at 那一刻叫出來：一圈一圈的聲波＋鏡頭推近＋震＋同一個叫聲，
@@ -92,10 +71,10 @@ function crow(at: number, k: number, inhale = 0.5) {
     { at: at + 0.16, actor: 'sun', do: 'squash', amount: 0.25, dur: 0.3 },
   )
   const from = rooster
-    ? { base: { x: RX, y: RY }, o: { x: RX + BEAK.dx, y: RY + BEAK.dy }, dir: 184 }
-    : { base: { x: SX, y: P }, o: { x: SX + 7, y: P - 15 }, dir: -4 }
+    ? { o: { x: RX + BEAK.dx, y: RY + BEAK.dy }, dir: 184 }
+    : { o: { x: SX + 7, y: P - 15 }, dir: -4 }
   const fx: Fx[] = [
-    ...waves(at, rooster ? 'rooster' : 'yang', from.base, from.o, from.dir, 4 + Math.min(k, 2), k),
+    ...soundWaves(at, from.o, 4 + Math.min(k, 2), { color: WAVE, width: 1.8 + 0.3 * k, dir: from.dir, step: 5.5, lag: 0.06, dur: 0.42, h: 99 }),
     // 太陽四周噴出一圈光芒，一次比一次多
     { at: at + 0.1, kind: 'burst', actor: 'sun', emoji: '✨', n: 8 + 2 * k, dy: 14, dur: 0.5 },
   ]

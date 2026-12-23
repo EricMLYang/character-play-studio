@@ -1,5 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move } from '../clip'
 import { partColor } from '../parts'
+import { windStreaks } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 風（v2）：風是看不見的，所以每次風來都是同一個訊號——一大排粗粗的白色風線「呼——」從左邊橫掃過整個畫面，葉子跟著飛。
@@ -29,28 +30,9 @@ const FLAG = { x: 134, y: 46 }
 const WIND = '#FFFFFF'
 const EDGE = '#3F6E9A'
 
-/**
- * 「呼——」一陣風：rows 排風線從畫面左邊外面往右掃過整個畫面。每一排是一串短線，一段接一段從左往右冒出來（每段先描邊再白線），
- * 整排看起來像一團風往右衝過去；還有幾串葉子跟著飛。全部掛在高樹上（它不動），座標換成相對高樹的偏移。
- * 風線都在 y 43 以下：字框在上方，不讓風線畫過字框。
- */
-function windLines(at: number, rows: number, width: number): Fx[] {
-  const ys = [58, 50, 66, 45, 54, 70, 62, 47]
-  const out: Fx[] = []
-  for (let r = 0; r < rows; r++) {
-    const y = ys[r]
-    const start = -34 - (r % 3) * 9
-    const L = 20 + (r % 2) * 6
-    for (let j = 0; j < 8; j++) {
-      const x0 = start + j * 28
-      const t = at + j * 0.055 + (r % 4) * 0.025
-      const base = { at: t, dur: 0.26, kind: 'line' as const, actor: 'tree', dx: x0 - TX, dy: y - TY, to: { x: x0 + L, y: y + 0.6 } }
-      out.push({ ...base, color: EDGE, width: width + 0.6 })
-      out.push({ ...base, color: WIND, width })
-    }
-  }
-  return out
-}
+/** 「呼——」一陣風：rows 排流線從畫面左邊外面往右掃過整個畫面；都在 y 43 以下，不畫過字框 */
+const windLines = (at: number, rows: number, width: number): Fx[] =>
+  [windStreaks(at, [58, 50, 66, 45, 54, 70, 62, 47].slice(0, rows), -30, 196, { color: WIND, edge: EDGE, width, dur: 0.72, long: 62 })]
 
 /** 葉子跟著風飛：幾串 🍃🍂 從畫面左邊飛到右邊（scale 以起點放大，終點要先除回去，才不會飛出畫面被切掉） */
 function leaves(at: number, n: number, scale: number): Fx[] {

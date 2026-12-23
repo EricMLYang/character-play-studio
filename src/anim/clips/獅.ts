@@ -1,6 +1,6 @@
 import type { Camera, Clip, Cue, Fx, Light, Move, Vec } from '../clip'
 import { partColor } from '../parts'
-import { smooth } from '../shape'
+import { soundWaves, windStreaks } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 獅（v2）：大獅子很愛現。牠深吸一口氣（胸口鼓起來、頭往後仰）——「吼——！」一聲大吼，一圈一圈粗粗的聲波和大風從嘴巴掃過整個畫面，
@@ -43,34 +43,9 @@ const MOUTH = { u: 0.3, v: 0.47 }
 const WAVE = '#C2410C'
 const WIND = '#6F82A6'
 
-/**
- * 聲波：從 o（嘴巴）往左一圈一圈打出去、越打越遠（每一圈晚一點出現），n 圈。每一圈是一片 ( 形的月牙，
- * 圈越大弧越扁，上下不超過 h，才不會掃到上面的字框。
- */
-function waves(at: number, o: Vec, n: number, width: number, step = 11, h = 15, dir = 180): Fx[] {
-  const d = dir * Math.PI / 180
-  return Array.from({ length: n }, (_, i) => {
-    const r = 5 + step * i
-    const half = Math.min(36 * Math.PI / 180, Math.asin(Math.min(1, h / r)))
-    // 兩端細、中間粗的月牙，邊打出去邊往外推一點
-    return { at: at + 0.05 * i, dur: 0.32, kind: 'shape', draw: (t) => {
-      const p = (t - at - 0.05 * i) / 0.32, R = r + 4 * p
-      const side = (k: 1 | -1) => Array.from({ length: 9 }, (_, j) => {
-        const a = d - half + (2 * half * j) / 8, q = R + (k * width * Math.sin((Math.PI * j) / 8)) / 2
-        return { x: o.x + Math.cos(a) * q, y: o.y + Math.sin(a) * q }
-      })
-      return [{ d: `${smooth(side(1))}${smooth(side(-1).reverse(), 'L')}Z`, fill: WAVE, stroke: WAVE, sw: 0.8, o: Math.min(1, p / 0.15, (1 - p) / 0.4) }]
-    } }
-  })
-}
-
 /** 大風：幾條長長的灰藍線從獅子嘴巴前面往左一路拉過整個畫面 */
-function wind(at: number, dur: number, base: Vec, n: number): Fx[] {
-  const ys = [56, 44, 66, 50, 61]
-  return ys.slice(0, n).map((y, i): Fx => ({
-    at: at + 0.06 + 0.05 * i, dur, kind: 'line', actor: 'lion',
-    dx: 86 - 3 * i - base.x, dy: y - base.y, to: { x: -12, y: y + 1 }, color: WIND, width: 1.1,
-  }))
+function wind(at: number, dur: number, n: number): Fx[] {
+  return [windStreaks(at, [55, 63, 48, 70, 59, 66].slice(0, n), 88, -14, { color: '#FFFFFF', edge: WIND, width: 1.6, dur: Math.max(0.5, dur), long: 40 })]
 }
 
 /** 每一次吸氣多久（第三次吸特別久、脹得圓圓的；第四次被小老鼠打斷） */
@@ -109,11 +84,10 @@ function roar(at: number, k: number, x = LX): Gag {
     { at: at + blow, dur: 0.12, actor: 'lion', do: 'rotateTo', amount: 4 },
     { at: at + blow + 0.12, dur: 0.4, actor: 'lion', do: 'tilt', amount: 7, times: 2 },
   ]
-  const base = { x: rx, y: LY }
   const o = lpt(rx, MOUTH.u, MOUTH.v)
   const fx: Fx[] = [
-    ...waves(at, o, 5 + k, 2.8 + 0.5 * k, 14, 19),
-    ...wind(at, blow, base, 3 + k),
+    ...soundWaves(at, o, 5 + k, { color: WAVE, width: 2.8 + 0.5 * k, step: 14, h: 19 }),
+    ...wind(at, blow, 3 + k),
   ]
   const camera: Camera[] = [
     { at, dur: 0.35, do: 'punch', amount: 0.06 + 0.02 * k, to: { x: 76, y: 50 } },
@@ -304,7 +278,7 @@ const clip: Clip = {
     // 語詞那一刻：獅子身邊亮晶晶
     { at: WORD, dur: 0.6, kind: 'burst', x: WX, y: 48, n: 8, emoji: '✨', scale: 1.3 },
     // 回馬槍：小老鼠「吱」——小小一圈聲波（跟獅子的吼聲同一種，只是好小）
-    ...waves(SQUEAK, { x: MX + 5, y: MY - 6 }, 3, 2.2, 3.5, 6, 0),
+    ...soundWaves(SQUEAK, { x: MX + 5, y: MY - 6 }, 3, { color: WAVE, width: 2.2, step: 3.5, h: 6, dir: 0 }),
     { at: SQUEAK + 0.15, kind: 'sweat', actor: 'lion', dx: -14, dy: 4, scale: 1.4 },
     { at: SQUEAK + 0.15, kind: 'pop', actor: 'mouse', emoji: '❓', dx: -4, dur: 0.45 },
   ],

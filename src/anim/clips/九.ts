@@ -156,13 +156,16 @@ const w2 = whack(H2, 1)
 const w3 = whack(H3, 2, H3 - 0.75)
 const w4 = whack(H4, 3)
 
-/** 洞：深咖啡的洞口＋外面一圈翻起來的土（線條效果掛在看不見的錨 rb 上，dx／dy 就是舞台座標） */
+/** 洞：深咖啡的洞口＋外面一圈翻起來的土，扁扁的橢圓（出現時從中間張開） */
 function hole(p: V, from: number, to: number): Fx[] {
-  const L = 6.8
-  return [
-    { at: from, dur: to - from, kind: 'line', actor: 'rb', dx: p.x - L, dy: p.y, to: { x: p.x + L, y: p.y }, color: '#8B5A2B', width: 3.6 },
-    { at: from, dur: to - from, kind: 'line', actor: 'rb', dx: p.x - L + 0.7, dy: p.y + 0.2, to: { x: p.x + L - 0.7, y: p.y + 0.2 }, color: '#24140A', width: 2.4 },
-  ]
+  const oval = (rx: number, ry: number, dy: number) => `M${p.x - rx} ${p.y + dy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`
+  return [{ at: from, dur: to - from, kind: 'shape', draw: (t) => {
+    const k = Math.max(0.05, Math.min(1, (t - from) / 0.12, (to - t) / 0.1))
+    return [
+      { d: oval(8.6 * k, 2.5 * k, 0), fill: '#B47B42', fill2: '#8B5A2B', y0: p.y - 2, y1: p.y + 2.4, stroke: '#5E3B1A', sw: 0.5 },
+      { d: oval(7 * k, 1.6 * k, 0.15), fill: '#1C0F07', fill2: '#3A2212', y0: p.y - 1.4, y1: p.y + 2 },
+    ]
+  } }]
 }
 /** 開場一個一個挖出來；回馬槍以後一個一個填起來 */
 const BORN = (i: number) => 0.6 + 0.1 * i
@@ -175,8 +178,6 @@ const clip: Clip = {
   duration: 15,
   bg: { top: '#BFE6FF', bottom: '#EAF7FF', floor: '#BFE08A', scenery: 'hills' },
   actors: [
-    // 看不見的錨：洞的線都掛在它身上（dx／dy 直接是舞台座標）
-    { id: 'rb', emoji: '⭐', x: 0, y: 0, size: 40, hidden: true },
     ...HOLES.map((p, i) => ({ id: mole(i), emoji: '🐹', x: p.x, y: headY(p.y), size: MS, hidden: true, float: true })),
     { id: 'yang', emoji: 'hero:yang/walk', x: X, y: P, size: S, flip: true, hidden: true },
     { id: 'ham', emoji: '🔨', x: UP.x, y: UP.y, size: B, hidden: true, float: true, pivot: 'center' },

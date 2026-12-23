@@ -1,5 +1,6 @@
 import type { Build, Camera, Clip, Cue, Fx, Move, Vec } from '../clip'
 import { partColor } from '../parts'
+import { soundWaves } from '../shape'
 import { FIXED_LINES } from '../../../shared/voice-lines.mjs'
 
 // 弟（v2）：膽小的弟弟。小恐龍（弟弟）跟恐龍姐姐站在草地上，左邊每冒出一樣小東西，他就嚇得「哇！」跳起來，
@@ -214,24 +215,6 @@ const S_BEHIND = RX + 13
 // 大熊一出來，弟弟照樣傻眼、❗、「哇！」翻身要衝（同一個訊號）
 startle(T4, 3, { x: (BEAR_X + RX) / 2, y: 52 })
 
-/** 吼聲：從嘴巴往左一圈一圈粗粗的弧線打出去 */
-function waves(at: number, o: Vec, n: number): Fx[] {
-  const out: Fx[] = []
-  const base = { x: RX, y: RY }
-  for (let i = 0; i < n; i++) {
-    const r = 5 + 9 * i
-    const half = Math.min(40 * Math.PI / 180, Math.asin(Math.min(1, 14 / r)))
-    const pts = [0, 1, 2, 3].map((j) => {
-      const a = Math.PI - half + (2 * half * j) / 3
-      return { x: o.x + Math.cos(a) * r, y: o.y + Math.sin(a) * r }
-    })
-    for (let j = 0; j < 3; j++) {
-      out.push({ at: at + 0.05 * i, dur: 0.35, kind: 'line', actor: 'rex', dx: pts[j].x - base.x, dy: pts[j].y - base.y, to: pts[j + 1], color: '#C2410C', width: 2.2 })
-    }
-  }
-  return out
-}
-
 const clip: Clip = {
   format: 2,
   char: '弟',
@@ -340,7 +323,7 @@ const clip: Clip = {
     { at: BONK + 0.1, kind: 'sweat', actor: 'sis2', dx: 14, dur: 0.6 },
     { at: BONK + 0.15, kind: 'sweat', actor: 'rex', dx: 10, dur: 0.6 },
     // 弟弟的吼聲
-    ...waves(ROAR + 0.02, { x: RX - 14, y: RY - 10 }, 5),
+    ...soundWaves(ROAR + 0.02, { x: RX - 14, y: RY - 10 }, 5, { color: '#C2410C', width: 2.6, step: 9, h: 14 }),
     { at: ROAR + 0.12, kind: 'sweat', actor: 'thing', dx: 18, dur: 0.6, scale: 1.4 },
     { at: ROAR + 0.12, kind: 'pop', x: BEAR_X - 22, y: 28, emoji: '❗', dur: 0.5, scale: 2 },
     { at: ROAR + 0.75, kind: 'sweat', actor: 'rex', dx: 10, dur: 0.6 },
