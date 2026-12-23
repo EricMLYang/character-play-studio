@@ -358,14 +358,14 @@ const scenes: Scenes = {
   // 豹來了！是豹！好黑，只看見眼和牙！——小豹衝進來擋在他前面，對著樹上大吼，那對眼嚇得不見了；豹得意抱胸，他探出頭笑。
   // 豹往樹下的黑影裡一走：身體黑掉看不見，只剩一對發光的眼和一排白牙在原地笑，斑點尾巴最後才不見——他尖叫、縮回睡袋；
   // 同一條斑點尾巴先從黑影探出來，再露出豹的問號臉；豹走掉，他探頭，樹上的眼又睜開了，他又縮回去（W1）
-  // 豹分成兩半（half left／right）：前半是頭和身體、後半是尾巴，才能讓尾巴最後黑、最先出來
+  // 尾巴另外一張（prop:leopard-tail，根部是黑的）：身體融進黑影以後只剩尾巴，才能讓尾巴最後不見、最先出來
   'come:豹': (() => {
     const b = new Bag()
     const LX = 100
     /** 黑影的位置；出來的時候往右挪一點 */
     const DX = 104
     const OUTX = 0
-    const L = (m: Record<string, unknown>): Move[] => [{ ...m, actor: 'leo' } as unknown as Move, { ...m, actor: 'leot' } as unknown as Move]
+    const L = (m: Record<string, unknown>): Move[] => [{ ...m, actor: 'leo' } as unknown as Move]
     // 衝進來（朝左）
     b.m(L({ at: 0.05, do: 'enter', from: { x: 185, y: LY }, dur: 0.45, ease: 'out' }))
     b.s(0.05, 'whoosh')
@@ -385,6 +385,7 @@ const scenes: Scenes = {
     const IN = 1.45
     b.m(L({ at: IN, do: 'swap', emoji: 'prop:leopard' }), L({ at: IN, do: 'flip' }), L({ at: IN, do: 'moveTo', to: { x: DX, y: LY }, dur: 0.3 }))
     b.m(L({ at: 1.55, do: 'tint', filter: 'brightness(.5)' }))
+    b.m({ at: 1.72, actor: 'leot', do: 'pop', dur: 0.08 })
     b.m({ at: 1.65, actor: 'leo', do: 'tint', filter: 'brightness(.2)' }, { at: 1.75, actor: 'leo', do: 'tint', filter: 'brightness(0)' }, { at: 1.8, actor: 'leo', do: 'vanish', dur: 0.1 })
     b.m({ at: 1.9, actor: 'leot', do: 'shake', amount: 0.6, dur: 0.2 }, { at: 2.0, actor: 'leot', do: 'tint', filter: 'brightness(.15)' }, { at: 2.05, actor: 'leot', do: 'vanish', dur: 0.1 })
     // 黑裡只剩眼和牙，在原地笑
@@ -401,13 +402,13 @@ const scenes: Scenes = {
     shiver(b, 2.9, 0.5, 1)
     // 只伸出斑點尾巴（往右邊挪開，不跟眼和牙疊在一起）
     const TAIL = 3.1
-    b.m({ at: r2(TAIL - 0.02), actor: 'leot', do: 'moveTo', to: { x: r1(DX + OUTX), y: LY }, dur: 0.01 }, { at: r2(TAIL - 0.01), actor: 'leot', do: 'tint', filter: '' },
-      { at: TAIL, actor: 'leot', do: 'pop', dur: 0.2 }, { at: r2(TAIL + 0.2), actor: 'leot', do: 'shake', amount: 0.8, dur: 0.3 })
+    b.m({ at: r2(TAIL - 0.01), actor: 'leot', do: 'tint', filter: '' }, { at: TAIL, actor: 'leot', do: 'pop', dur: 0.2 }, { at: r2(TAIL + 0.2), actor: 'leot', do: 'shake', amount: 0.8, dur: 0.3 })
     b.s(TAIL, 'plop')
     // 收掉眼和牙，才探出困惑的豹臉
     const FACE = 3.55
     for (const id of Object.keys(GROUP)) b.m({ at: r2(FACE - 0.1), actor: id, do: 'vanish', dur: 0.08 })
     b.m({ at: r2(FACE - 0.02), actor: 'leo', do: 'moveTo', to: { x: r1(DX + OUTX), y: LY }, dur: 0.01 }, { at: r2(FACE - 0.01), actor: 'leo', do: 'tint', filter: '' }, { at: FACE, actor: 'leo', do: 'pop', dur: 0.2 })
+    b.m({ at: r2(FACE + 0.05), actor: 'leot', do: 'vanish', dur: 0.06 })
     b.f({ at: r2(FACE + 0.1), kind: 'pop', actor: 'leo', emoji: '❓', dur: 0.6 })
     b.s(FACE, 'boing')
     b.m(L({ at: r2(FACE + 0.35), do: 'tilt', amount: 12, dur: 0.35 }))
@@ -423,11 +424,12 @@ const scenes: Scenes = {
     dive(b, 4.8)
     shiver(b, 5.0, 0.45, 0.7)
     b.say(0.6, '是豹！好黑，只看見眼和牙！')
-    const leo = (id: string, half: 'left' | 'right'): Actor => ({ id, emoji: 'prop:leopard', x: LX, y: LY, size: LEO_S, flip: true, hidden: true, half })
+    /** 尾巴在豹身上的位置（量 leopard 圖：尾巴的範圍 u .527～.81、v .51～.832） */
+    const tail: Actor = { id: 'leot', emoji: 'prop:leopard-tail', x: r1(DX + 0.166 * LEO_S), y: r1(LY + 0.172 * LEO_S), size: r1(0.36 * LEO_S), hidden: true }
     return scene({
       duration: 5.5,
       bg: BG,
-      actors: [...darkSky(), owl('owl-shock', false), eyes(true), hidden(), sbag(), leo('leot', 'right'), leo('leo', 'left'),
+      actors: [...darkSky(), owl('owl-shock', false), eyes(true), hidden(), sbag(), tail, { id: 'leo', emoji: 'prop:leopard', x: LX, y: LY, size: LEO_S, flip: true, hidden: true },
         ...Object.entries(GROUP).map(([id, v]): Actor => ({ id, emoji: id === 'geyes' ? 'prop:eyes' : '🦷', x: r1(v.x + DX - LX0), y: v.y, size: id === 'geyes' ? 11 : 4.2, float: true, hidden: true, ...(id === 'geyes' ? { tint: YELLOW } : {}) }))],
       ...b.out(),
       camera: [start(BED), ...b.out().camera],

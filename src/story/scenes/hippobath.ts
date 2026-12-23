@@ -189,7 +189,7 @@ const CAST = (o: Over = {}): Actor[] => {
   const a: Actor[] = [
     // 背景的太陽不要畫（河、噴泉、被頂上天的豹都會疊上去）：有 prop:sun-* 的角色，播放器就不畫背景的太陽
     { id: 'sun', emoji: 'prop:sun-happy', x: 20, y: -30, size: 18, float: true, hidden: true },
-    { id: 'rainbow', emoji: '🌈', x: 72, y: 32, size: 50, float: true, hidden: true },
+    { id: 'rainbow', emoji: 'prop:rainbow-arch', x: 71, y: 25, size: 64, float: true, hidden: true },
     { id: 'cloud', emoji: 'prop:cloud-dark', x: 200, y: CLOUD.y, size: CLOUD_S, float: true, hidden: true },
     { id: 'bed', emoji: 'prop:riverbed', x: RX, y: BEDY, size: BED },
     { id: 'mud', emoji: 'prop:mud', x: HX, y: MUD_Y, size: MUD_S, float: true, tint: 'brightness(0.6)' },

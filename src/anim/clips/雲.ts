@@ -330,7 +330,7 @@ const clip: Clip = {
     { at: WORD, dur: 0.6, kind: 'burst', x: WC.x, y: WC.y, n: 8, emoji: '✨', scale: 1.4 },
     // 回馬槍：雲蹭他，冒出愛心；他抱住它，頭上一道彩虹
     { at: H4 + 0.45, dur: 0.5, kind: 'pop', actor: 'cloud', emoji: '💕', dx: -4, dy: 4, scale: 1.5 },
-    { at: H4 + 0.5, dur: ASK - H4 - 0.55, kind: 'pop', x: RX - 34, y: 40, emoji: '🌈', scale: 3 },
+    { at: H4 + 0.5, dur: ASK - H4 - 0.55, kind: 'pop', x: RX - 34, y: 36, emoji: 'prop:rainbow-arch', scale: 4.2 },
   ],
   camera: [
     // 鏡頭鎖全景（雲在畫面上半移動、雨連著雲和他，整條都要在畫面裡），只有嘩啦的那一下推近、震

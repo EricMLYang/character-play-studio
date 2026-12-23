@@ -587,7 +587,7 @@ const scenes: Scenes = {
           tree, ...flames, ...parked,
           dogAt('idle', W1_X),
           { id: 'puff', emoji: 'prop:smoke', x: RUN1.x, y: 68, size: 9, hidden: true, float: true },
-          { id: 'rainbow', emoji: '🌈', x: TREE_X - 2, y: 15, size: 18, hidden: true, float: true },
+          { id: 'rainbow', emoji: 'prop:rainbow-arch', x: TREE_X - 2, y: 11, size: 26, hidden: true, float: true },
         ],
         moves: [
           ...dance(0, 1.3),
@@ -1073,7 +1073,7 @@ const scenes: Scenes = {
       ]
       return {
         actors: [
-          { id: 'rainbow', emoji: '🌈', x: 46, y: 30, size: 40, hidden: true, float: true },
+          { id: 'rainbow', emoji: 'prop:rainbow-arch', x: 46, y: 22, size: 60, hidden: true, float: true },
           tree, ...parked,
           { id: 'dino', emoji: 'hero:dino/idle', x: DINO_X, y: G, size: S, hidden: true },
           { id: 'dad', emoji: 'hero:eric/walk', x: DAD_X, y: DG, size: DAD_S, hidden: true },

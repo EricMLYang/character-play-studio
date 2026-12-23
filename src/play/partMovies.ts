@@ -270,7 +270,7 @@ export function partMovie(hero: string, base: string, char: string, again: boole
       stay(3.36, 74, 68)
     }
   } else if (char === '虹') {
-    add('arc', '🌈', 86, 50, 70, .25)
+    add('arc', 'prop:rainbow-arch', 86, 40, 100, .25)
     add('cloud', 'prop:cloud-sleep', 127, 28, 30)
     pose(.1, 'pounce')
     moves.push(move(.7, 'star', 102, 20, 1.25, 6), act(.65, 'star', 'scaleTo', .65, .68),
