@@ -1,0 +1,7 @@
+{
+  "about": "第七十一張（2026-12-24）：主角館〈神龍〉的龍，朝左：從雲裡探頭、鼓著嘴吸氣、呼——吹氣、整條盤在天上。自家設計（青綠身體、橘紅鬃毛、金色鹿角與長鬚，沒有球），不是生圖，是照道具的粗框畫風寫的 SVG（同資料夾的 props-71.svg）轉出來的。海龍王是 hero:dragonking，噴火龍是另一隻，不要混用。",
+  "file": "props-71.png",
+  "key": "#FF00FF",
+  "grid": [2, 2],
+  "props": ["skydragon", "skydragon-puff", "skydragon-blow", "skydragon-full"]
+}

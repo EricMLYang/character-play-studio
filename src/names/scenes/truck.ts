@@ -84,7 +84,7 @@ export default scene({
     { id: 'tree', emoji: '🌳', x: 148, y: 64.4, size: 30 },
     { id: 'pillar1', emoji: 'prop:brick-wall', x: BRIDGE - 16, y: 60.2, size: 30 },
     { id: 'pillar2', emoji: 'prop:brick-wall', x: BRIDGE + 16, y: 60.2, size: 30 },
-    { id: 'truck', emoji: '🚚', x: OFF, y: Y, size: S, flip: true },
+    { id: 'truck', emoji: 'prop:truck', x: OFF, y: Y, size: S, flip: true },
     { id: 'box', emoji: 'prop:box', x: OFF + DX, y: Y + BOX, size: 11 },
     { id: 'melon', emoji: 'prop:watermelon', x: OFF - 20, y: Y + MELON, size: 11 },
     { id: 'bear', emoji: '🧸', x: OFF - 20, y: Y + BEAR, size: 11 },

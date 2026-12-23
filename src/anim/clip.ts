@@ -482,7 +482,7 @@ type Kind = 'creature' | 'vehicle' | 'prop'
  * 人（PROP_PEOPLE，姑姑、爸爸、媽媽、兔子哥哥、恐龍姐姐、阿公）跟 🧍 一樣照「角色」那一邊；阿公坐在搖椅上的三張不踩步伐。
  */
 export const PROP_PREFIX = 'prop:'
-const PROP_VEHICLES = new Set(['metro'])
+const PROP_VEHICLES = new Set(['metro', 'truck', 'firetruck'])
 const PROP_ANIMALS = new Set(['bear', 'bear-sleep', 'bear-roar', 'panda', 'frog', 'frog-jump',
   'crab', 'crab-pinch', 'crab-walk', 'turtle', 'turtle-shell', 'monkey', 'monkey-hang',
   'goat', 'goat-butt', 'goat-rear', 'caterpillar', 'butterfly', 'bee', 'bee-sting', 'turtle-old', 'rooster',
@@ -492,7 +492,8 @@ const PROP_ANIMALS = new Set(['bear', 'bear-sleep', 'bear-roar', 'panda', 'frog'
   'rabbit', 'rabbit-hop', 'rabbit-chomp', 'rabbit-drool', 'rabbit-dizzy', 'chick', 'egg-chick', 'bird',
   'pig-red', 'pig-blue', 'pig-yellow', 'pig-red-oof', 'pig-blue-oof', 'pig-yellow-oof',
   'pig-red-sleep', 'snail', 'squirrel', 'hedgehog', 'fly', 'horse', 'hippo', 'duck', 'penguin', 'cow-stand', 'croc', 'shark',
-  'croc-sleep', 'owl-stand', 'gorilla', 'mosquito', 'whale', 'puffer', 'peacock', 'flamingo', 'swan-stand', 'dodo', 'dolphin', 'giraffe'])
+  'croc-sleep', 'owl-stand', 'gorilla', 'mosquito', 'whale', 'puffer', 'peacock', 'flamingo', 'swan-stand', 'dodo', 'dolphin', 'giraffe',
+  'skydragon', 'skydragon-puff', 'skydragon-blow', 'skydragon-full'])
 /** 人（姑姑）：跟 🧍 一樣算角色——會走、會跳、閒著換重心、唸字時點頭；彎腰嘟嘴要親的那張不踩步伐（湊過去是整個人滑過去） */
 const PROP_PEOPLE = new Set(['aunt', 'aunt-run', 'aunt-kiss', 'aunt-cake', 'aunt-laugh', 'aunt-shock',
   'dad', 'dad-throw', 'dad-catch', 'dad-flex', 'dad-shock', 'mom', 'mom-open', 'mom-hug', 'mom-tired',
@@ -502,7 +503,8 @@ const PROP_PEOPLE = new Set(['aunt', 'aunt-run', 'aunt-kiss', 'aunt-cake', 'aunt
 const PROP_NO_STEPS = new Set(['bear-sleep', 'frog-jump', 'crab-pinch', 'turtle-shell', 'monkey-hang', 'goat-rear', 'caterpillar', 'aunt-kiss',
   'dad-catch', 'mom-open', 'mom-tired', 'grandpa', 'grandpa-sleep', 'grandpa-wake', 'uncle-fall',
   'elephant-suck', 'elephant-laugh', 'lion-scared', 'tiger-scared',
-  'rabbit', 'rabbit-hop', 'rabbit-chomp', 'rabbit-drool', 'rabbit-dizzy', 'egg-chick', 'pig-red-sleep', 'snail', 'squirrel', 'fly', 'shark', 'croc-sleep', 'mosquito', 'whale', 'puffer', 'dolphin'])
+  'rabbit', 'rabbit-hop', 'rabbit-chomp', 'rabbit-drool', 'rabbit-dizzy', 'egg-chick', 'pig-red-sleep', 'snail', 'squirrel', 'fly', 'shark', 'croc-sleep', 'mosquito', 'whale', 'puffer', 'dolphin',
+  'skydragon', 'skydragon-puff', 'skydragon-blow', 'skydragon-full'])
 const propName = (emoji: string) => (emoji.startsWith(PROP_PREFIX) ? emoji.slice(PROP_PREFIX.length) : '')
 /**
  * 'prop:<名字>' 的圖檔網址（不是 prop: 的回 ''）。舞台（AnimPlayer）與孩子端的小圖（ui.tsx 的 emojiArt：主角館的貼紙、圖位）

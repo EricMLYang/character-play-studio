@@ -16,7 +16,7 @@ const ON_HEAD = { dx: 1, dy: -10.2 }
 const BEAR = 74
 const BS = 30
 const BR = 77 - 0.42 * BS
-const BEAR_HEAD = { x: BEAR - 1, y: 48.5 }
+const BEAR_HEAD = { x: BEAR - 1, y: 48.4 }
 // 秋天的大樹（右邊）
 const TREE = 132
 const TS = 66
@@ -26,11 +26,10 @@ const TOP = { x: 127, y: 18 } // 大樹頂
 const SKY = { x: 102, y: 21 } // 吹上天
 // 每一跳她站哪裡
 const JUMP_X = [53, 92, 108]
-const RED = 'hue-rotate(148deg) saturate(3) brightness(0.8)' // 🧢 本來是藍的
 const AUTUMN = 'hue-rotate(-40deg) saturate(1.2)'
 
 const B = (pose: string) => `hero:bunny/${pose}`
-const head = (x: number, y = R) => ({ x: x + ON_HEAD.dx, y: y + ON_HEAD.dy })
+const head = (x: number, y = R) => ({ x: x + ON_HEAD.dx, y: y + ON_HEAD.dy - 2.6 }) // 帽子圖貼著圖框的下緣，往上提才是戴在頭上
 
 /** 一陣風：落葉從左邊一串掃過去、樹被吹歪、「咻」。k 越大葉子越多越大 */
 function gust(at: number, k: number) {
@@ -113,7 +112,7 @@ export default scene({
     { id: 'pile', emoji: 'prop:leaf-pile', x: 150, y: 77 - 0.42 * 12, size: 12 },
     { id: 'bear', emoji: 'prop:bear', x: BEAR, y: BR, size: BS },
     { id: 'bunny', emoji: B('idle'), x: START, y: R, size: S, flip: true },
-    { id: 'hat', emoji: '🧢', ...head(START), size: HAT_S, flip: true, tint: RED, pivot: 'center', float: true },
+    { id: 'hat', emoji: 'prop:red-cap', ...head(START), size: HAT_S, flip: true, pivot: 'center', float: true },
   ],
   moves: [
     // 開場：她戴著紅帽子開心跳一下
@@ -157,7 +156,7 @@ export default scene({
     { at: ON + 0.35, actor: 'bunny', do: 'swap', emoji: B('happy') },
     { at: ON + 0.35, actor: 'bunny', do: 'scaleTo', amount: 1.12, dur: 0.3, ease: 'back' },
     { at: ON + 0.35, actor: 'hat', do: 'scaleTo', amount: 1.12, dur: 0.3, ease: 'back' },
-    { at: ON + 0.35, actor: 'hat', do: 'moveTo', to: { x: X3 + 2, y: 47.3 }, dur: 0.3, ease: 'back' },
+    { at: ON + 0.35, actor: 'hat', do: 'moveTo', to: { x: X3 + 2, y: 43.6 }, dur: 0.3, ease: 'back' },
     { at: ON + 0.45, actor: 'bear', do: 'hop', amount: 4, dur: 0.35 },
   ],
   fx: [

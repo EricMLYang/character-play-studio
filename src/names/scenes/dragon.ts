@@ -10,9 +10,9 @@ const S = 30 // 楊捷睿的 size
 const Y = 77 - 0.42 * S // 楊捷睿站在地上的 y
 const KID = 54 // 他每次舉手拜託的位置
 const D = 38 // 龍頭的 size
-const DOWN = { x: 108, y: 43 } // 龍躲在雲後面
+const DOWN = { x: 108, y: 49 } // 龍躲在雲後面
 const UP = { x: 108, y: 27 } // 龍從雲上探頭（每次都探到這裡）
-const CLOUD = { x: 106, y: 46 }
+const CLOUD = { x: 108, y: 52 }
 const SUN = { x: 38, y: 17 }
 /** 被吹到以後傻眼停多久 */
 const HOLD = 0.45
@@ -32,6 +32,7 @@ function ask(p: number) {
 function peek(at: number, puff = 0.18, hold = 0.35, to = UP) {
   const moves: Move[] = [
     { at, actor: 'dragon', do: 'moveTo', to, dur: 0.3, ease: 'back' },
+    { at: at + 0.35, actor: 'dragon', do: 'swap', emoji: 'prop:skydragon-puff' },
     { at: at + 0.35, actor: 'dragon', do: 'squash', amount: -puff, dur: hold },
   ]
   const cues: Cue[] = [{ at, sfx: 'whoosh' }]
@@ -51,6 +52,8 @@ function gust(p: number, k: number) {
     ...a.moves,
     ...pk.moves,
     // 呼！龍往後一縮
+    { at: hit, actor: 'dragon', do: 'swap', emoji: 'prop:skydragon-blow' },
+    { at: hit + 0.55, actor: 'dragon', do: 'swap', emoji: 'prop:skydragon' },
     { at: hit, actor: 'dragon', do: 'squash', amount: 0.15, dur: 0.25 },
     { at: hit, actor: 'dragon', do: 'moveTo', to: { x: UP.x + 3, y: UP.y }, dur: 0.15, ease: 'out' },
     { at: hit + 0.2, actor: 'dragon', do: 'moveTo', to: UP, dur: 0.2 },
@@ -92,7 +95,7 @@ const g2 = gust(P2, 1)
 // 第三次：他走回來、舉手（同一個拜託），龍探頭——這次吸氣吸好久（停一拍）
 const P3 = 7.05
 const a3 = ask(P3)
-const LOW = { x: UP.x - 2, y: UP.y + 12 } // 第三次吸氣會鼓大，探低一點
+const LOW = { x: UP.x - 2, y: UP.y + 9 } // 第三次吸氣會鼓大，探低一點
 const pk3 = peek(P3 + 0.35, 0.12, 0.95, LOW)
 const HIT3 = pk3.blow
 const POSE = HIT3 + 1.25
@@ -103,7 +106,7 @@ export default scene({
   actors: [
     { id: 'sun', emoji: '☀️', x: SUN.x, y: SUN.y, size: 22, float: true },
     { id: 'cactus', emoji: '🌵', x: 146, y: 66, size: 22 },
-    { id: 'dragon', emoji: '🐲', x: DOWN.x, y: DOWN.y, size: D, float: true, pivot: 'center' },
+    { id: 'dragon', emoji: 'prop:skydragon', x: DOWN.x, y: DOWN.y, size: D, float: true, pivot: 'center' },
     { id: 'cloud', emoji: '☁️', x: CLOUD.x, y: CLOUD.y, size: 46, float: true },
     { id: 'kid', emoji: 'hero:yang/hot', x: KID, y: Y, size: S, flip: true },
   ],
@@ -131,6 +134,7 @@ export default scene({
     { at: P3 + 0.8, actor: 'dragon', do: 'shake', amount: 0.6, dur: 0.85 },
     { at: P3 + 0.95, actor: 'kid', do: 'swap', emoji: 'hero:yang/duck' },
     // 第三口：最大的風——把整朵雲吹飛，蓋住太陽
+    { at: HIT3, actor: 'dragon', do: 'swap', emoji: 'prop:skydragon-blow' },
     { at: HIT3, actor: 'dragon', do: 'scaleTo', amount: 0.85, dur: 0.2, ease: 'out' },
     { at: HIT3, actor: 'dragon', do: 'moveTo', to: { x: LOW.x + 4, y: LOW.y }, dur: 0.2, ease: 'out' },
     { at: HIT3, actor: 'cloud', do: 'moveTo', to: { x: SUN.x + 7, y: SUN.y + 6 }, dur: 0.55, ease: 'out' },
@@ -141,7 +145,7 @@ export default scene({
     { at: HIT3 + 0.95, actor: 'kid', do: 'swap', emoji: 'hero:yang/happy' },
     { at: HIT3 + 0.95, actor: 'kid', do: 'hop', amount: 6, dur: 0.4 },
     // 沒了雲的龍整條露出來：盤在天上亮相
-    { at: POSE - 0.05, actor: 'dragon', do: 'swap', emoji: '🐉' },
+    { at: POSE - 0.05, actor: 'dragon', do: 'swap', emoji: 'prop:skydragon-full' },
     { at: POSE - 0.05, actor: 'dragon', do: 'moveTo', to: { x: 110, y: 47 }, dur: 0.45, ease: 'back' },
     { at: POSE - 0.05, actor: 'dragon', do: 'scaleTo', amount: 1.2, dur: 0.45, ease: 'back' },
     { at: POSE + 0.6, actor: 'kid', do: 'swap', emoji: 'hero:yang/wave' },

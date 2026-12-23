@@ -97,7 +97,7 @@ export default scene({
     { id: 'bush', emoji: 'prop:bush', x: 140, y: 77 - 0.42 * 20, size: 20 },
     { id: 'flower', emoji: '🌻', x: SPOT + 2, y: 77 - 0.42 * 54, size: 54, hidden: true },
     { id: 'bucket', emoji: 'prop:bucket', x: BX, y: BY, size: 12, pivot: 'center' },
-    { id: 'nut', emoji: '🥜', x: COON + 8, y: 58, size: NUT, pivot: 'center' },
+    { id: 'nut', emoji: 'prop:peanut-big', x: COON + 8, y: 58, size: NUT, pivot: 'center' },
     { id: 'coon', emoji: 'hero:raccoon/idle', x: COON, y: Y, size: S, flip: true },
   ],
   moves: [

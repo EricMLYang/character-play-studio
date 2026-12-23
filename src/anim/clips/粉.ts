@@ -129,7 +129,7 @@ const clip: Clip = {
     // 粉紅蘋果滾走，紅色消防車開進來
     { at: 2.7, actor: 'item', do: 'moveTo', to: { x: 190, y: APPLE.y }, dur: 0.35, ease: 'in' },
     { at: 2.7, actor: 'item', do: 'spin', times: 1, dur: 0.35, pivot: 'center' },
-    { at: 3.06, actor: 'item', do: 'swap', emoji: '🚒' },
+    { at: 3.06, actor: 'item', do: 'swap', emoji: 'prop:firetruck' },
     { at: 3.06, actor: 'item', do: 'tint', filter: '' },
     { at: 3.06, actor: 'item', do: 'scaleTo', amount: TRUCK.size / APPLE.size, dur: 0.01 },
     { at: 3.06, actor: 'item', do: 'moveTo', to: { x: 200, y: TRUCK.y }, dur: 0.01 },

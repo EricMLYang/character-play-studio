@@ -68,7 +68,7 @@ const flames: Actor[] = [
 const TRUCK_X = 36
 const TRUCK_S = 44
 const TY = 77 - 0.42 * TRUCK_S
-const truck: Actor = { id: 'truck', emoji: '🚒', x: TRUCK_X, y: TY, size: TRUCK_S, flip: true }
+const truck: Actor = { id: 'truck', emoji: 'prop:firetruck', x: TRUCK_X, y: TY, size: TRUCK_S, flip: true }
 /** 警示燈在車頭（右邊）的車頂上 */
 const SIREN_D = { x: 12, y: -14 }
 const siren: Actor = { id: 'siren', emoji: '🚨', x: TRUCK_X + SIREN_D.x, y: TY + SIREN_D.y, size: 9, float: true }

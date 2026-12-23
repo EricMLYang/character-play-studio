@@ -241,7 +241,7 @@ export const STORIES = [
   },
   {
     // 2026-11-24：他在主角館拼過消防車。前半是「用什麼打火」，後半是救完火還噴上癮、看到紅的熱的都噴（全部都要）
-    id: 'fire', title: '消防車來了', hero: 'firefighter', emoji: '🚒',
+    id: 'fire', title: '消防車來了', hero: 'firefighter', emoji: 'prop:firetruck',
     pages: [
       { id: 'burn', text: '不好了！樹上有火！' },
       { id: 'truck', text: '消防車來了！' },

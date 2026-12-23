@@ -109,7 +109,7 @@ export default scene({
     { id: 'bin', emoji: '🗑️', x: BIN, y: BY, size: 17 },
     { id: 'fire', emoji: '🔥', x: BIN, y: BY - 11, size: 13, float: true },
     { id: 'pen', emoji: 'prop:penguin', x: PEN, y: PG, size: 22 },
-    { id: 'truck', emoji: '🚒', x: TRUCK, y: TY, size: TS },
+    { id: 'truck', emoji: 'prop:firetruck', x: TRUCK, y: TY, size: TS },
     { id: 'dog', emoji: 'hero:firefighter/idle', x: DOG, y: D, size: S },
   ],
   moves: [
