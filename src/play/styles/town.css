@@ -115,9 +115,9 @@
 @keyframes yawn { 0%, 70%, 100% { transform: none; } 80% { transform: scale(1.04, .96) rotate(-3deg); } 90% { transform: scale(.98, 1.04) rotate(2deg); } }
 /* 睡著：眼睛閉成一條線、不走路、被子蓋住字 */
 .nap-asleep .resident:not(.jump) { animation: none; }
-/* 閉眼：一條往下彎的線（眼睛本身有眨眼動畫，用高度改，不用 transform 才不會被動畫蓋掉） */
-.nap-asleep .resident-eyes i { height: 6px; margin-top: 16px; border-radius: 0 0 12px 12px; background: var(--ink); box-shadow: none; animation: none; }
-.nap-asleep .resident-eyes i::after { display: none; }
+/* 眼皮蓋下來：整顆眼睛還在，下緣一條彎彎的線，才看得出是閉著眼 */
+.nap-asleep .resident-eyes i { background: #ffe9d6; animation: none; }
+.nap-asleep .resident-eyes i::after { inset: auto 3px 5px; width: auto; height: 8px; border: solid var(--ink); border-width: 0 0 4px; border-radius: 0 0 50% 50%; background: none; animation: none; transform: none; }
 .resident-blanket { position: absolute; left: -6%; right: -6%; bottom: -4%; top: 22%; z-index: 2; border-radius: 40% 40% 22px 22px;
   background: repeating-linear-gradient(45deg, #9DB7F5 0 14px, #B9CCFA 14px 28px); box-shadow: inset 0 -6px 0 rgba(0,0,0,.08), 0 4px 0 rgba(0,0,0,.08);
   animation: blanketBreathe 3s ease-in-out infinite; transform-origin: 50% 100%; }
