@@ -8,6 +8,8 @@ import type { Scenes } from './index'
 // 三段 eat 誰先誰後都可能：開頭結尾都是 WAIT（x 90、張大嘴 roar、原本的大小、沒有染色）。
 const G = 66.9
 const X = 90
+/** 最後一頁是晚上：天要真的暗下來，不是把白天調灰 */
+const NIGHT = { top: '#1E2A66', bottom: '#5D6FB8', floor: '#4B6A47', scenery: 'night' as const }
 const BG = { top: '#9FD6EE', bottom: '#E4F5DD', floor: '#86C266', scenery: 'forest' as const }
 /** 左邊那棵大樹：每一頁都在（辣椒的火會把它燒焦） */
 const tree = { id: 'tree', emoji: 'prop:tree', x: 30, y: 64.4, size: 30 }
@@ -118,9 +120,8 @@ const scenes: Scenes = {
       tree,
       wait,
       { id: 'chili', emoji: 'prop:chili', x: 70, y: 69, size: 13, hidden: true, pivot: 'center' },
-      { id: 'f1', emoji: '🔥', x: MOUTH.x - 4, y: MOUTH.y, size: 12, hidden: true, float: true, pivot: 'center' },
-      { id: 'f2', emoji: '🔥', x: MOUTH.x - 4, y: MOUTH.y, size: 12, hidden: true, float: true, pivot: 'center' },
-      { id: 'f3', emoji: '🔥', x: MOUTH.x - 4, y: MOUTH.y, size: 12, hidden: true, float: true, pivot: 'center' },
+      // 樹頂著了一下火
+      ...([[30, 50, 13], [40, 44, 17], [50, 51, 12]] as const).map(([x, y, size], i) => ({ id: `f${i + 1}`, emoji: '🔥', x, y, size, hidden: true, float: true })),
     ],
     moves: [
       { at: 0.15, actor: 'chili', do: 'drop', dur: 0.5 },
@@ -131,27 +132,26 @@ const scenes: Scenes = {
       { at: 1.35, actor: 'dino', do: 'squash', amount: 0.3, dur: 0.3 },
       { at: 1.6, actor: 'dino', do: 'swap', emoji: 'hero:dino/happy' },
       // 停一拍……然後：辣！
-      { at: 2.2, actor: 'dino', do: 'swap', emoji: 'hero:dino/surprised' },
-      { at: 2.2, actor: 'dino', do: 'tint', filter: 'hue-rotate(-110deg) saturate(1.8)' },
+      // 辣紅的樣子是另外做的圖（綠的變紅、嘴巴和肚子照舊）；用濾色整張轉的話，連嘴巴都會變藍
+      { at: 2.2, actor: 'dino', do: 'swap', emoji: 'hero:dino/surprised-hot' },
       { at: 2.2, actor: 'dino', do: 'shake', amount: 2, dur: 0.5 },
       { at: 2.25, actor: 'dino', do: 'hop', amount: 8, dur: 0.4 },
       // 噴火：往後仰蓄力，吼出去
       { at: 2.7, actor: 'dino', do: 'squash', amount: -0.3, dur: 0.25 },
-      { at: 2.95, actor: 'dino', do: 'swap', emoji: 'hero:dino/roar' },
+      { at: 2.95, actor: 'dino', do: 'swap', emoji: 'hero:dino/roar-hot' },
       { at: 2.95, actor: 'dino', do: 'moveTo', to: { x: X + 6, y: G }, dur: 0.3, ease: 'out' },
       ...(['f1', 'f2', 'f3'] as const).flatMap((id, i) => [
-        { at: 2.95 + i * 0.1, actor: id, do: 'pop' as const, dur: 0.1 },
-        { at: 2.95 + i * 0.1, actor: id, do: 'moveTo' as const, to: { x: 36, y: 50 - i * 4 }, dur: 0.35, ease: 'in' as const },
-        { at: 2.95 + i * 0.1, actor: id, do: 'scaleTo' as const, amount: 2, dur: 0.35 },
-        { at: 3.3 + i * 0.1, actor: id, do: 'vanish' as const, dur: 0.15 },
+        { at: 3.25 + i * 0.06, actor: id, do: 'pop' as const, dur: 0.15 },
+        { at: 3.4 + i * 0.06, actor: id, do: 'shake' as const, amount: 0.8, dur: 0.4 },
+        { at: 3.9 + i * 0.1, actor: id, do: 'vanish' as const, dur: 0.25 },
       ]),
       { at: 3.3, actor: 'tree', do: 'tint', filter: 'grayscale(1) brightness(.3)' },
       { at: 3.3, actor: 'tree', do: 'shake', amount: 1.5, dur: 0.6 },
       // 喘氣
-      { at: 3.8, actor: 'dino', do: 'swap', emoji: 'hero:dino/dizzy' },
+      { at: 3.8, actor: 'dino', do: 'swap', emoji: 'hero:dino/dizzy-hot' },
       { at: 3.9, actor: 'dino', do: 'squash', amount: 0.15, dur: 0.3 },
       { at: 4.25, actor: 'dino', do: 'squash', amount: 0.15, dur: 0.3 },
-      { at: 4.6, actor: 'dino', do: 'tint', filter: '' },
+      { at: 4.6, actor: 'dino', do: 'swap', emoji: 'hero:dino/dizzy' },
       { at: 4.6, actor: 'dino', do: 'moveTo', to: { x: X, y: G }, dur: 0.5 },
       // 大樹抖一抖，葉子又長回來
       { at: 4.7, actor: 'tree', do: 'shake', amount: 1.2, dur: 0.4 },
@@ -300,7 +300,7 @@ const scenes: Scenes = {
   // 吵醒了瞪著肚子……毛毛蟲從他嘴裡探出頭揮手唱歌，又縮回去。小龍無奈，繼續睡
   night: scene({
     duration: 7.6,
-    bg: BG,
+    bg: NIGHT,
     actors: [
       tree,
       { ...wait, x: LIE, emoji: 'hero:dino/doze' },
@@ -319,7 +319,7 @@ const scenes: Scenes = {
         { at, actor: 'dino', do: 'flash' as const, dur: 0.6 },
         { at, actor: 'dino', do: 'hop' as const, amount: 2 + i * 2, dur: 0.3 },
         { at, actor: `n${i}`, do: 'pop' as const, dur: 0.2 },
-        { at, actor: `n${i}`, do: 'moveTo' as const, to: { x: BELLY.x - 6 + i * 6, y: BELLY.y - 20 }, dur: 0.9, ease: 'out' as const },
+        { at, actor: `n${i}`, do: 'moveTo' as const, to: { x: BELLY.x - 34 + i * 7, y: BELLY.y - 26 + (i % 2) * 6 }, dur: 0.9, ease: 'out' as const },
         { at: at + 0.9, actor: `n${i}`, do: 'vanish' as const, dur: 0.2 },
       ]),
       // 吵醒了
@@ -341,7 +341,7 @@ const scenes: Scenes = {
     ],
     // 接上一頁結尾的鏡頭，整段定住（自動取景會去框頭上的蟲、把小龍切掉）
     camera: [BED_CAM, { at: 4.2, dur: 0.3, do: 'shake', amount: 0.8 }],
-    lights: [{ at: 0, dur: 0.8, level: 0.4 }],
+    lights: [{ at: 0, dur: 0.8, level: 0.12 }],
     cues: [
       { at: 1.0, say: '夜晚，蟲在他的肚子裡叫。' },
       { at: 2.2, sfx: 'blip' },
