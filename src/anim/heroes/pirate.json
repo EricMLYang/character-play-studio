@@ -10,5 +10,6 @@
     "surprised": "Full body visible, standing with mouth wide open in shock, both hands on cheeks, eyes huge",
     "telescope": "Full body visible, standing and looking far away through a brass telescope held to one eye, the grumpy parrot turned away",
     "treasure": "Full body visible, standing and hugging a small open wooden treasure chest full of gold coins, overjoyed grin, the parrot pecking at a coin"
-  }
+  },
+  "fill": {"base": "#F3C39A"}
 }

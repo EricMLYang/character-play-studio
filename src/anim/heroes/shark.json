@@ -10,5 +10,6 @@
     "surprised": "Full body visible, standing upright with mouth wide open in shock, fins on cheeks, eyes huge",
     "chomp": "Full body visible, lunging to the left with jaws open extremely wide, ready to chomp, eyes squeezed shut",
     "spin": "Full body visible, spinning in a circle on the ground, body leaning, motion swirl lines around it, wind-up key turning, silly face"
-  }
+  },
+  "fill": {"base": "#FFFFFF", "keep": {"chomp": [[634, 146]], "dizzy": [[619, 166]], "happy": [[117, 146]], "idle": [[628, 145]], "spin": [[123, 180]], "surprised": [[642, 159]]}}
 }

@@ -744,7 +744,7 @@ const scenes: Scenes = {
     toss(0.5, 'yb', 1)
     b.m(ps(0.6, 'lift'), { at: 0.65, actor: 'b3', do: 'pop', dur: 0.2 }, ps(0.9, 'throw'), ys(0.85, 'happy'))
     toss(0.95, 'b3', 2)
-    b.c(frame(0.3, 1.0, { z: 1.0, c: { x: 80, y: 45 } }))
+    b.c(frame(0.3, 1.0, { z: 1.02, c: { x: 80, y: 45 } }))
     // 好高！
     const TOP = SNY(3)
     b.m(

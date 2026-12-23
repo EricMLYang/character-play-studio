@@ -10,5 +10,6 @@
     "surprised": "Full body visible, standing with mouth wide open in shock, both hands on cheeks, eyes huge",
     "hose": "Full body visible, holding a big wiggly fire hose that is spraying water wildly, being pulled off balance by it, surprised funny face",
     "ladder": "Full body visible, climbing a short red ladder, looking up eagerly, one paw reaching up"
-  }
+  },
+  "fill": {"base": "#FFFFFF", "keep": {"ladder": [[245, 561], [278, 565], [249, 630]]}}
 }

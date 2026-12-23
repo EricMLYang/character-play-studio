@@ -16,5 +16,6 @@
       "seed": 1097
     },
     "roar": "Full body visible, standing with head thrown back and mouth wide open in a big cartoon roar, tiny arms flailing"
-  }
+  },
+  "fill": {"base": "#FFFFFF", "lower": "#FFE07A"}
 }

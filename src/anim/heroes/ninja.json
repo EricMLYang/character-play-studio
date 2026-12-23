@@ -10,5 +10,6 @@
     "surprised": "Full body visible, standing with mouth wide open in shock, both hands on cheeks, eyes huge",
     "hide": "Full body visible, standing stiffly holding a small green leaf in front of its face to hide, but the whole body is obviously visible, eyes peeking over the leaf, convinced nobody can see it",
     "throw": "Full body visible, leaping to the left and throwing a little round grey smoke ball, dramatic ninja action pose"
-  }
+  },
+  "fill": {"base": "#F6D3B0"}
 }

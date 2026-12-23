@@ -10,5 +10,6 @@
     "surprised": "Full body visible, standing with screen face showing huge wide eyes and an O-shaped mouth, both claw hands up in shock",
     "broken": "Full body visible, standing with a chest panel open showing loose wires and springs, screen face showing X eyes, little sparks and a puff of smoke from the head",
     "fly": "Full body visible, flying upward with blue flames shooting from rocket boosters under the feet, arms stretched forward like a superhero, screen face showing a determined grin"
-  }
+  },
+  "fill": {"base": "#8CCBEF", "boost": {"broken": [590, 20, 768, 200]}}
 }

@@ -19,5 +19,6 @@
     },
     "stuffed": "Full body visible, standing with a very round overstuffed belly, both hands holding the belly, cheeks puffed out, eyes squeezed, about to burp"
   },
-  "cutout": "birefnet-general"
+  "cutout": "birefnet-general",
+  "fill": {"base": "#FFFFFF"}
 }

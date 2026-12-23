@@ -10,5 +10,6 @@
     "surprised": "Full body visible, standing with mouth wide open in shock, both hands on cheeks, eyes huge",
     "saucer": "Full body visible, riding inside a small round silver toy flying saucer with a glass dome, waving out of the dome, saucer hovering",
     "beam": "Full body visible, standing and pointing a little toy ray gun forward that shoots a yellow tractor beam, oops face as the beam goes the wrong way"
-  }
+  },
+  "fill": {"base": "#6BC1F5", "boost": {"dizzy": [540, 40, 700, 200], "happy": [525, 75, 660, 205], "idle": [535, 30, 700, 185], "saucer": [535, 95, 675, 222, 2], "surprised": [540, 30, 690, 175]}, "drop": {"happy": [180, 660, 600, 768], "surprised": [0, 715, 768, 768]}}
 }

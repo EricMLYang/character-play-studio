@@ -14,5 +14,6 @@
     "swing": "Full body visible, swinging the foam sword in a huge wild sideways arc, body twisting so hard it is about to spin around, overconfident face",
     "shield": "Full body visible, crouching and hiding completely behind the round blue shield, only scared eyes and the red plume peeking out"
   },
-  "cutout": "birefnet-general"
+  "cutout": "birefnet-general",
+  "fill": {"base": "#C9CED8"}
 }

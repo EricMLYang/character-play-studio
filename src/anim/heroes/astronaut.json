@@ -10,5 +10,6 @@
     "surprised": "Full body visible, standing with mouth wide open in shock, both hands on cheeks, eyes huge",
     "float": "Full body visible, floating in the air in zero gravity, arms and legs spread wide, slightly tilted, surprised happy face, nothing drawn under the feet",
     "salute": "Full body visible, standing straight and giving a proud salute with one gloved hand"
-  }
+  },
+  "fill": {"base": "#FFFFFF"}
 }

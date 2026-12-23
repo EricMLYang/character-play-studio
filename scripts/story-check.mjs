@@ -80,6 +80,8 @@ export async function sceneProblems(story, scenes) {
       if (!(f.at >= 0 && f.at <= clip.duration)) errors.push(`${where}：效果的時間 ${f.at} 超出劇本長度`)
     }
     for (const c of clip.camera ?? []) if ('actor' in c && c.actor && !ids.has(c.actor)) errors.push(`${where}：鏡頭跟著不存在的角色 ${c.actor}`)
+    // 換算推近中心的公式要除以（倍率 − 1）：倍率寫剛好 1 就算不出來，整段鏡頭壞掉。要全景寫 1.02
+    for (const c of clip.camera ?? []) if ('to' in c && c.to && !(Number.isFinite(c.to.x) && Number.isFinite(c.to.y))) errors.push(`${where}：${c.at}s 的鏡頭中心算不出來（倍率寫 1.02，不要剛好 1）`)
     // 白光閃太亮對小孩的眼睛不好（識字動畫同一條規矩：不低於 -0.5）
     for (const l of clip.lights ?? []) if (l.level < -0.5) errors.push(`${where}：白光 ${l.level} 太亮，最多 -0.5`)
     for (const c of clip.cues) if (!(c.at >= 0 && c.at <= clip.duration)) errors.push(`${where}：聲音的時間 ${c.at} 超出劇本長度`)
