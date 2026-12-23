@@ -493,6 +493,7 @@ const scenes: Scenes = {
       { at: 3.35, actor: 'alien', do: 'moveTo', to: { x: AX, y: G }, dur: 0.6 },
       { at: 4.2, actor: 'rock', do: 'vanish', dur: 0.1 },
       { at: 4.6, actor: 'alien', do: 'swap', emoji: 'hero:alien/idle' },
+      { at: 4.8, actor: 'alien', do: 'tilt', amount: 8, dur: 0.7 },
     ],
     fx: [
       { at: 0.85, kind: 'burst', actor: 'rock', n: 1, dur: 0.5 },

@@ -271,6 +271,8 @@ const scenes: Scenes = {
       { at: 4.2, actor: 'jerry', do: 'moveTo', to: { x: WAIT.x, y: G }, dur: 1.4, ease: 'out' },
       { at: 4.2, actor: 'jerry', do: 'shake', amount: 1, dur: 1.4 },
       { at: 6.0, actor: 'jerry', do: 'swap', emoji: `${J}idle` },
+      { at: 6.1, actor: 'jerry', do: 'squash', amount: 0.15, dur: 0.5 },
+      { at: 6.35, actor: 'pump', do: 'hop', amount: 2, dur: 0.35 },
     ],
     fx: [
       { at: 0.55, kind: 'pop', actor: 'jerry', emoji: '❓', dur: 0.5 },

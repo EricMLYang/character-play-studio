@@ -53,7 +53,10 @@ export default {
   }),
   nose: scene({
     bg, duration: 4.3, actors: pair,
-    moves: [frog(0.2, 'listen'), act(1.5, 'panda', 'hop', 0.5, 3), act(2.2, 'panda', 'hop', 0.65, 6), act(3, 'panda', 'squash', 1.2, -0.12), frog(3.2, 'giggle'), act(3.25, 'frog', 'hop', 0.4, 3), frog(3.8, 'idle')],
+    moves: [frog(0.2, 'listen'), act(1.5, 'panda', 'hop', 0.5, 3), act(2.2, 'panda', 'hop', 0.65, 6), act(3, 'panda', 'squash', 1.2, -0.12), frog(3.2, 'giggle'), act(3.25, 'frog', 'hop', 0.4, 3), frog(3.8, 'idle'),
+      { at: 0.8, actor: 'panda', do: 'squash', amount: -0.1, dur: 0.8 },
+      { at: 0.9, actor: 'frog', do: 'tilt', amount: -6, dur: 0.6 },
+    ],
     fx: [{ at: 1.45, kind: 'pop', actor: 'panda', emoji: '👃', dur: 2, scale: 1.9, dx: -9, dy: 3 }],
     cues: [{ at: 0.4, say: '熊貓沒起來，鼻子起來了！' }, sound(1.5, 'blip'), sound(2.2, 'blip')],
   }),

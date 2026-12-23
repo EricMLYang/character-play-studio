@@ -390,6 +390,8 @@ const scenes: Scenes = {
       { at: 5.2, actor: 'ball', do: 'tilt', amount: -12, dur: 0.7 },
       { at: 5.2, actor: 'ele', do: 'hop', amount: 2, dur: 0.5 },
       { at: 4.4, actor: 'yang', do: 'hop', amount: 6, dur: 0.4 },
+      { at: 1.3, actor: 'yang', do: 'tilt', amount: -8, dur: 0.9 },
+      { at: 1.7, actor: 'ele', do: 'squash', amount: -0.08, dur: 0.6 },
     ],
     fx: [
       { at: 0.6, kind: 'burst', x: HUG_X, y: 46, dur: 0.4 },

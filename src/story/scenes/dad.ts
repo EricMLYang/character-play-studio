@@ -585,6 +585,8 @@ const scenes: Scenes = {
       { at: 3.85, actor: 'dad', do: 'swap', emoji: 'hero:eric/happy' },
       { at: 4.4, actor: 'dad', do: 'swap', emoji: 'hero:eric/idle' },
       { at: 4.4, actor: 'yang', do: 'swap', emoji: 'hero:yang/know' },
+      { at: 4.5, actor: 'yang', do: 'hop', amount: 3, dur: 0.35 },
+      { at: 4.7, actor: 'dad', do: 'squash', amount: 0.07, dur: 0.5 },
     ],
     fx: [
       { at: 0.3, kind: 'blow', actor: 'dad', dx: -6, dy: 8, target: 'yang', n: 4, dur: 0.7 },
@@ -804,6 +806,8 @@ const scenes: Scenes = {
       { at: 5.25, actor: 'dad', do: 'flip' },
       { at: 5.25, actor: 'dad', do: 'swap', emoji: 'hero:eric/idle' },
       { at: 5.3, actor: 'yang', do: 'swap', emoji: 'hero:yang/know' },
+      { at: 5.4, actor: 'yang', do: 'hop', amount: 3, dur: 0.35 },
+      { at: 5.7, actor: 'dad', do: 'squash', amount: 0.07, dur: 0.5 },
     ],
     fx: [
       { at: 0.1, kind: 'bubble', actor: 'dad', emoji: '🐻', scale: 1.3, dur: 0.9 },

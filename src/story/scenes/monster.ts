@@ -479,6 +479,8 @@ const scenes: Scenes = {
       { at: 5.5, actor: 'mon', do: 'stretchTo', amount: 1 / SK, dur: 0.6, ease: 'inOut' },
       ...ALL.map((id): Move => ({ at: 5.5, actor: id, do: 'moveTo', to: onHead(id), dur: 0.6, ease: 'inOut' })),
       { at: 6.4, actor: 'mon', do: 'hop', amount: 2, dur: 0.3 },
+      { at: 6.8, actor: 'mon', do: 'squash', amount: -0.05, dur: 0.7 },
+      { at: 6.95, actor: 'mouse', do: 'hop', amount: 2, dur: 0.35 },
     ],
     fx: [
       { at: 1.0, kind: 'burst', x: MX, y: 40, emoji: '✨', n: 6, dur: 0.6 },

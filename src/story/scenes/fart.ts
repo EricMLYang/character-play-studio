@@ -119,6 +119,7 @@ const scenes: Scenes = {
       { at: 3.5, actor: 'rex', do: 'squash', amount: 0.2, dur: 0.3 },
       { at: 3.8, actor: 'rex', do: 'shake', amount: 2, dur: 0.8 },
       { at: 4.9, actor: 'rex', do: 'shake', amount: 1.4, dur: 0.6 },
+      { at: 2.35, actor: 'rex', do: 'shake', amount: 0.8, dur: 0.6 },
     ],
     fx: [
       { at: 0.3, kind: 'pop', actor: 'rex', emoji: '❓', dur: 0.5 },
@@ -295,6 +296,7 @@ const scenes: Scenes = {
       { at: 5.6, actor: 'rex', do: 'swap', emoji: 'hero:rex/hold' },
       { at: 5.6, actor: 'rex', do: 'moveTo', to: { x: X, y: G }, dur: 0.5 },
       { at: 6.2, actor: 'rex', do: 'shake', amount: 1.2, dur: 0.6 },
+      { at: 6.25, actor: 'rex', do: 'tilt', amount: -8, dur: 0.5 },
     ],
     fx: [
       { at: 1.1, kind: 'pop', actor: 'ele', emoji: '❓', dur: 0.7 },
@@ -406,6 +408,10 @@ const scenes: Scenes = {
       { at: 2.4, actor: 'rex', do: 'moveTo', to: { x: REX_CAR, y: G }, dur: 0.5 },
       { at: 3.2, actor: 'rex', do: 'swap', emoji: 'hero:rex/ponder' },
       { at: 3.3, actor: 'rex', do: 'tilt', amount: 10, dur: 0.6 },
+      { at: 4.3, actor: 'rex', do: 'swap', emoji: 'hero:rex/tired' },
+      { at: 5.0, actor: 'rex', do: 'swap', emoji: 'hero:rex/ponder' },
+      { at: 5.05, actor: 'rex', do: 'tilt', amount: 7, dur: 0.7 },
+      { at: 5.4, actor: 'car', do: 'squash', amount: 0.08, dur: 0.5 },
     ],
     fx: [
       ...[0.5, 0.9, 1.3].map((at) => ({ at, kind: 'puff' as const, actor: 'car', dur: 0.45 })),
@@ -478,6 +484,7 @@ const scenes: Scenes = {
       { at: 4.5, actor: 'rex', do: 'swap', emoji: 'hero:rex/ponder' },
       { at: 4.55, actor: 'rex', do: 'shake', amount: 0.8, dur: 0.3 },
       { at: 4.8, actor: 'rex', do: 'moveTo', to: { x: REX_CAR, y: G }, dur: 0.5 },
+      { at: 3.7, actor: 'rex', do: 'tilt', amount: 9, dur: 0.7 },
     ],
     fx: [
       ...[0.85, 1.1].map((at) => ({ at, kind: 'puff' as const, actor: 'rex', dur: 0.4 })),
@@ -522,6 +529,8 @@ const scenes: Scenes = {
       { at: 3.4, actor: 'rex', do: 'hop', amount: 7, dur: 0.4 },
       { at: 4.2, actor: 'rex', do: 'hop', amount: 6, dur: 0.4 },
       { at: 5.0, actor: 'rex', do: 'hop', amount: 4, dur: 0.35 },
+      { at: 5.5, actor: 'rex', do: 'hop', amount: 4, dur: 0.35 },
+      { at: 5.95, actor: 'rex', do: 'hop', amount: 3, dur: 0.35 },
     ],
     fx: [
       { at: 0.2, kind: 'pop', actor: 'rex', emoji: '💡', dur: 0.6 },

@@ -469,6 +469,8 @@ const scenes: Scenes = {
       { at: 3.2, actor: 'bf', do: 'squash', amount: 0.1, dur: 0.5 },
       { at: 4.3, actor: 'bf', do: 'tilt', amount: 5, dur: 0.6 },
       { at: 5.3, actor: 'bf', do: 'squash', amount: 0.08, dur: 0.4 },
+      { at: 4.0, actor: 'bf', do: 'swap', emoji: 'hero:bigfoot/tired' },
+      { at: 5.0, actor: 'bf', do: 'swap', emoji: 'hero:bigfoot/dizzy' },
     ],
     fx: [
       { at: 0.7, kind: 'puff', x: BX - 10, y: 75, dur: 0.5 },

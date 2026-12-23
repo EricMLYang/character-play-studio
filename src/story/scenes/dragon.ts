@@ -45,6 +45,10 @@ const scenes: Scenes = {
       { at: 3.4, actor: 'dino', do: 'shake', amount: 1.0, dur: 0.5 },
       { at: 3.4, actor: 'dino', do: 'tilt', amount: -8, dur: 0.6 },
       { at: 4.3, actor: 'dino', do: 'hop', amount: 4, dur: 0.35 },
+      { at: 4.75, actor: 'dino', do: 'swap', emoji: 'hero:dino/idle' },
+      { at: 4.8, actor: 'dino', do: 'tilt', amount: -6, dur: 0.4 },
+      { at: 5.2, actor: 'dino', do: 'swap', emoji: 'hero:dino/roar' },
+      { at: 5.2, actor: 'dino', do: 'squash', amount: -0.1, dur: 0.3 },
     ],
     fx: [
       { at: 1.15, kind: 'pop', actor: 'dino', emoji: '❗', dur: 0.5 },
@@ -265,6 +269,7 @@ const scenes: Scenes = {
       { at: 4.8, actor: 'dino', do: 'squash', amount: 0.3, dur: 0.35 },
       // 肚子一上一下，睡著了
       { at: 5.25, actor: 'dino', do: 'squash', amount: 0.07, dur: 0.75 },
+      { at: 1.4, actor: 'dino', do: 'tilt', amount: 5, dur: 0.6 },
     ],
     fx: [
       { at: 0.5, kind: 'pop', actor: 'dino', emoji: '❗', dur: 0.4 },

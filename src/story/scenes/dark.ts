@@ -44,6 +44,8 @@ const scenes: Scenes = {
       { at: 3.0, actor: 'hero', do: 'flip' },
       { at: 3.5, actor: 'hero', do: 'flip' },
       { at: 3.9, actor: 'hero', do: 'shake', amount: 0.7, dur: 0.6 },
+      { at: 3.9, actor: 'hero', do: 'tilt', amount: -7, dur: 0.4 },
+      { at: 4.35, actor: 'hero', do: 'tilt', amount: 7, dur: 0.4 },
     ],
     fx: [
       { at: 1.2, kind: 'burst', actor: 'hero', emoji: '✨', n: 7, dur: 0.8 },

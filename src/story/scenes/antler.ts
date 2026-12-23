@@ -234,6 +234,7 @@ const scenes: Scenes = {
       ds(5.6, 'deer'),
       { at: 5.6, actor: 'deer', do: 'hop', amount: 2.5, dur: 0.3 },
       ...fidget([6.0]),
+      { at: 4.85, actor: 'deer', do: 'tilt', amount: -6, dur: 0.7 },
     ],
     fx: [
       { at: 1.3, kind: 'burst', x: P(0.7, 0.13).x - 2, y: P(0.7, 0.13).y - 2, emoji: '🎵', n: 3, scale: 0.7, dur: 0.6 },
@@ -452,6 +453,7 @@ const scenes: Scenes = {
         ...grp(['deer', ...ON_TOP.filter((id) => id !== 'monkey')], { at: at + 0.33, do: 'hop', amount: -2.5, dur: 0.3 }),
         { at: at + 0.33, actor: 'monkey', do: 'hop', amount: -2.5, dur: 0.3 },
       ]),
+      { at: 1.75, actor: 'deer', do: 'squash', amount: 0.07, dur: 0.6 },
     ],
     fx: [
       { at: 1.0, kind: 'pop', ...HEAD, dy: 6, emoji: '❗', dur: 0.6 },

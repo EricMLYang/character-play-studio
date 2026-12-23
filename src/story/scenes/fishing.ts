@@ -140,6 +140,8 @@ const scenes: Scenes = {
       es(3.55, 'pull'),
       ys(3.7, 'idle'),
       ...tug([4.0, 4.5, 5.0, 5.5]),
+      { at: 4.6, actor: 'boy', do: 'swap', emoji: 'hero:yang/ponder' },
+      { at: 5.5, actor: 'boy', do: 'swap', emoji: 'hero:yang/idle' },
     ],
     fx: [
       splash(0.3),

@@ -45,6 +45,8 @@ const scenes: Scenes = {
       { at: 2.9, actor: 'bird', do: 'hop', amount: 5, dur: 0.3 },
       { at: 3.2, actor: 'robot', do: 'shake', amount: 0.6, dur: 0.25 },
       { at: 3.75, actor: 'bird', do: 'moveTo', to: { x: 175, y: 15 }, arc: 6, dur: 0.7, ease: 'in' },
+      { at: 1.9, actor: 'bird', do: 'tilt', amount: 14, dur: 0.5 },
+      { at: 4.1, actor: 'robot', do: 'squash', amount: 0.1, dur: 0.5 },
     ],
     fx: [
       { at: 0.2, kind: 'puff', actor: 'robot', dur: 0.8 },
@@ -80,6 +82,8 @@ const scenes: Scenes = {
       // 垮下去
       { at: 1.9, actor: 'robot', do: 'squash', amount: 0.3, dur: 0.7 },
       { at: 1.9, actor: 'robot', do: 'tilt', amount: -8, dur: 0.9 },
+      { at: 2.75, actor: 'robot', do: 'shake', amount: 1, dur: 0.3 },
+      { at: 3.1, actor: 'robot', do: 'squash', amount: 0.12, dur: 0.5 },
     ],
     fx: [
       { at: 0.3, kind: 'bubble', actor: 'robot', emoji: '🔋', dur: 2.2 },
@@ -114,6 +118,9 @@ const scenes: Scenes = {
       { at: 1.95, actor: 'robot', do: 'swap', emoji: 'hero:robot/happy' },
       { at: 2.8, actor: 'robot', do: 'hop', amount: 5, dur: 0.35 },
       { at: 3.3, actor: 'robot', do: 'hop', amount: 5, dur: 0.35 },
+      { at: 3.75, actor: 'robot', do: 'swap', emoji: 'hero:robot/surprised' },
+      { at: 3.8, actor: 'robot', do: 'tilt', amount: -10, dur: 0.4 },
+      { at: 4.25, actor: 'robot', do: 'swap', emoji: 'hero:robot/happy' },
     ],
     fx: [
       { at: 0.93, kind: 'burst', actor: 'robot', emoji: '⚡', n: 8, dur: 0.8 },
@@ -450,6 +457,8 @@ const scenes: Scenes = {
       { at: 3.3, actor: 'flower', do: 'tilt', amount: 10, dur: 0.5 },
       { at: 3.9, actor: 'robot', do: 'tilt', amount: -8, dur: 0.5 },
       { at: 4.3, actor: 'snail', do: 'hop', amount: 3, dur: 0.3 },
+      { at: 3.4, actor: 'robot', do: 'tilt', amount: 6, dur: 0.6 },
+      { at: 4.2, actor: 'robot', do: 'tilt', amount: -6, dur: 0.6 },
     ],
     fx: [
       { at: 0.3, kind: 'burst', actor: 'flower', emoji: '✨', n: 6, dur: 0.6 },
