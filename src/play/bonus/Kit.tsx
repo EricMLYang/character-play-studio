@@ -84,6 +84,7 @@ export function Frame({ Stage, shot, data, ...props }: StageProps & { Stage: Sho
   return <svg viewBox="0 0 800 450" aria-hidden="true" className="bonus-film">
     <Stage {...props}/>
     <Card char={char} shot={shot} t={t} data={data}/>
-    {t < 1.4 && !hits && <text x="613" y={297 + 9 * sin(11*t)} fontSize="65">👆</text>}
+    {/* 指尖停在角色下緣：再高就戳在臉上（貓趴著，臉最低） */}
+    {t < 1.4 && !hits && <text x="613" y={374 + 9 * sin(11*t)} fontSize="65">👆</text>}
   </svg>
 }
