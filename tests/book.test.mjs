@@ -17,7 +17,7 @@ registerHooks({
 const { PATTERNS, patternChars, sentenceText, bookLines, BOOK_FIXED } = await import('../shared/books.mjs')
 const { readBook, charStars, starIndex } = await import('../shared/domain.mjs')
 const { recordEvent } = await import('../shared/play-events.mjs')
-const { pickBook, usablePatterns, segmentsOf, askable, SENTENCES } = await import('../src/play/books.ts')
+const { pickBook, usablePatterns, segmentsOf, askable, fits, BOOK_SKIP, BOOK_ACTIONS, SENTENCES } = await import('../src/play/books.ts')
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const at = '2026-10-20T03:00:00Z'
@@ -90,4 +90,21 @@ test('reading a sentence counts toward the "read it in a word" star, and the eve
   assert.ok(recordEvent({ watched: {} }, 'book', { char: '水', text: '火車好大！', ok: true, id: 'evt-00000202', at }, known).error, '指的字要在句子裡')
   const mine = recordEvent({ watched: {} }, 'book', { char: '火', text: '你有火車。', ok: true, mine: true, id: 'evt-00000203', at }, known, '2026-10-20')
   assert.equal(mine.progress.books['你有火車。'].mine, true)
+})
+
+test('sentences make sense: action words only go into "fun / want / love", colours and times never get in', () => {
+  // 2026-12-24 看到「棕色好大！」「陽光好小！」：顏色、時間、動作都被套進「好大！」
+  const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/characters.json'), 'utf8')).characters.filter((c) => !c.hidden)
+  const all = { watched: watched(db.map((c) => c.char).join('')) }
+  for (let day = 1; day <= 28; day++) {
+    const pages = pickBook(db, all, [], Math.random, `2026-12-${String(day).padStart(2, '0')}`)
+    assert.equal(pages.filter((p) => p.kind === 'read').length, SENTENCES)
+    for (const p of pages) {
+      for (const w of p.kind === 'read' ? [p.word] : p.shelf) {
+        assert.ok(!BOOK_SKIP.has(w.text), `「${w.text}」不該進小書`)
+        assert.ok(fits(p.pattern, w.text), `「${sentenceText(p.pattern, w.text)}」說不通`)
+      }
+    }
+  }
+  assert.deepEqual([...BOOK_ACTIONS].filter((w) => BOOK_SKIP.has(w)), [], '一個詞只放一張表')
 })

@@ -57,12 +57,13 @@
 
 /* ② 吃太飽睡著：天黑了、月亮星星、冒 Z，肚子慢慢消下去 */
 .finale-sleep.phase-climax .feed-monster { scale: 1; transition: scale 3.2s ease-in-out; animation: snooze 1.5s ease-in-out infinite; }
-.finale-sleep.phase-climax .feed-stage::before { content: ''; position: absolute; inset: -20px; border-radius: 40px; z-index: -1;
-  background: radial-gradient(circle at 50% 60%, #3B3F8C, #1E2152 75%); animation: dusk .6s ease-out both; }
+/* 整個畫面一起天黑（以前只蓋怪獸那一格，右邊還是大太陽，像貼了一張黑卡片） */
+.finale-sleep.phase-climax .feed-stage::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle at 26% 60%, #3B3F8C, #1E2152 75%); animation: dusk .6s ease-out both; }
 .finale-sleep.phase-climax .feed-bubble { background: #FFF6D8; }
 .feed-fx-sleep { top: 45%; }
 .feed-fx-sleep .moon { left: 130px; top: -190px; font-size: 80px; animation: pop .6s cubic-bezier(.2,1.7,.4,1) .2s both; }
-.feed-fx-sleep .star { left: calc((var(--i) - 2) * 70px); top: calc(-150px - mod(var(--i) * 37px, 60px)); font-size: 30px;
+.feed-fx-sleep .star { left: calc(14vw + var(--i) * 13vw); top: calc(-30vh + mod(var(--i) * 97px, 230px)); font-size: 34px;
   animation: twinkle 1.2s ease-in-out calc(var(--i) * .2s) infinite both; }
 .feed-fx-sleep .zzz { left: 50px; top: -60px; font: 900 48px var(--ui); color: #fff; text-shadow: 0 2px 0 #1E2152;
   animation: zzz 2.2s ease-out calc(var(--i) * .55s) infinite both; }
@@ -246,6 +247,8 @@
   .feed-fx-boom span { font-size: 30px; }
   .feed-fx-rainbow .arc { width: 300px; height: 150px; }
   .feed-fx-sleep .moon { left: 90px; top: -120px; }
+  /* 直放時怪獸在正中間：星星從中間往兩邊排，不然都在畫面外 */
+  .feed-fx-sleep .star { left: calc((var(--i) - 2) * 19vw); top: calc(-34vh + mod(var(--i) * 53px, 90px)); }
   .feed-bubble { min-height: 52px; font-size: 20px; padding: 8px 16px; }
   .feed-ask { font-size: 22px; }
   .feed-cards { gap: 16px; }
