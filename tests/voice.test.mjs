@@ -5,7 +5,8 @@ import os from 'node:os'
 import path from 'node:path'
 
 process.env.CPS_VOICE = 'off'
-const { textsForEntry, voiceTexts, clipSayTexts, syncVoice, sharedVoiceLines, allVoiceTexts } = await import('../server/voice.mjs')
+const { textsForEntry, voiceTexts, clipSayTexts, syncVoice, sharedVoiceLines, allVoiceTexts, spokenTexts, voiceFile } = await import('../server/voice.mjs')
+const { READINGS, spokenFor } = await import('../shared/voice-lines.mjs')
 
 test('a character\'s spoken lines match what the player and the town actually say', () => {
   const entry = { char: '火', words: [{ text: '火車', emoji: '🚂' }, { text: '火山' }], concept: { hook: '小火苗跳舞。' } }
@@ -26,6 +27,29 @@ test('clip cues are read from the script files', () => {
   fs.writeFileSync(path.join(dir, 'index.ts'), "say: '不算'")
   assert.deepEqual(clipSayTexts(dir), ['果', '蘋果'])
   fs.rmSync(dir, { recursive: true })
+})
+
+test('單獨唸會唸錯音的字：字本身、句型裡單獨那個字換成同音字，詞裡面的照原樣', () => {
+  // 教室的教＝ㄐㄧㄠˋ：詞裡唸得對，單獨那個「教」系統會唸成ㄐㄧㄠ
+  const entry = { char: '教', words: [{ text: '教室' }], concept: { hook: '教室裡有黑板，大家一起在裡面上課。' } }
+  assert.deepEqual(textsForEntry(entry).map((t) => spokenFor('教', t)),
+    ['叫', '我是叫！', '我要吃叫！', '這是叫耶！', '教室', '我是叫！教室的叫', '教室的叫', '叫的詞全部找到了！', '教室裡有黑板，大家一起在裡面上課。'])
+  // 小故事裡講這個字的長相也是單獨唸；後面的「土地」不能動
+  assert.equal(spokenFor('地', '地的左邊有一個土：拖拉機在土地上跑，準備種菜。'), '弟的左邊有一個土：拖拉機在土地上跑，準備種菜。')
+  assert.equal(spokenFor('得', '做得好、吃得飽，得就站在中間。'), '做得好、吃得飽，的就站在中間。')
+  // 沒列在表上的字一個字都不換
+  assert.equal(spokenFor('火', '火車的火'), '火車的火')
+})
+
+test('換了讀音的句子要換檔名才會重做；其他句子的檔名不變', () => {
+  const db = { characters: [{ char: '只', words: [{ text: '只有' }] }, { char: '火', words: [{ text: '火車' }] }] }
+  const spoken = spokenTexts(db)
+  assert.equal(spoken.get('只'), '紙')
+  assert.equal(spoken.get('只有的只'), '只有的紙')
+  assert.equal(spoken.has('只有'), false)
+  assert.equal(spoken.has('火車的火'), false)
+  assert.notEqual(voiceFile('只', '紙'), voiceFile('只'))
+  assert.equal(voiceFile('火', undefined), voiceFile('火'))
 })
 
 test('voice generation is skipped quietly when turned off', async () => {

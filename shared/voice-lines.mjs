@@ -126,6 +126,33 @@ export const PARTNER_SERVES = [
   '鯊魚端菜來了！', '勇士端菜來了！', '消防員端菜來了！', '外星人端菜來了！', '小汽車端菜來了！', '積木人端菜來了！',
 ]
 
+/**
+ * 系統語音單獨唸會唸錯音的字 → 改唸哪個同音字（沒有合適的同音字就寫注音）。畫面上的字不變，只換交給語音的那份文字。
+ *
+ * 這些字在詞裡面唸得對（教室、因為），單獨唸才會錯：「只」唸成ㄓ、「地」唸成˙ㄉㄜ、「教」唸成ㄐㄧㄠ。
+ * 字卡一打開就是單獨唸，注音寫一個、聲音唸另一個，等於教錯。2026-12-26 用同音字的波形逐字比出來的
+ * （做法在 docs/common-chars/README.md）；加新的多音字時照樣比一次。
+ * 「重」不在字庫，是聲音的家的門牌：「重跑到字的旁邊」會唸成重新的重。
+ */
+export const READINGS = {
+  只: '紙', 假: '甲', 什: '神',
+  地: '弟', 著: 'ㄓㄜ˙', 得: '的', 漂: '票', 覺: '決', 為: '位', 種: '腫', 教: '叫', 發: 'ㄈㄚ', 重: '眾',
+}
+
+/**
+ * 一句話實際要交給語音唸的文字。只換單獨出現的那個字：字本身、「我是○！」「教室的教」「○的詞全部找到了！」，
+ * 還有講這個字本身的地方（地的左邊有一個土、什總是跟著麼；聲音的家：種，念起來像重！）。
+ */
+export function spokenFor(char, text) {
+  const say = READINGS[char]
+  if (!say || !text.includes(char)) return text
+  if (text === char) return say
+  return text
+    .replace(new RegExp(`^(我是|我要吃|這是)${char}(?=[！耶])`), `$1${say}`)
+    .replace(new RegExp(`的${char}$`), `的${say}`)
+    .replace(new RegExp(`(^|[，。！？：])${char}(?=[的就總]|，念起來|跑到字的)`, 'g'), `$1${say}`)
+}
+
 /** 一個字在孩子端會唸到的所有句子：字、語詞、小故事、小鎮自我介紹。 */
 export function linesForEntry(entry) {
   const out = [entry.char, LINES.townHello(entry.char), LINES.feedAsk(entry.char), LINES.feedNotThis(entry.char)]

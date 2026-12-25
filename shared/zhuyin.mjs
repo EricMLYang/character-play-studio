@@ -51,6 +51,15 @@ export function parseZhuyin(zhuyin = '') {
 }
 
 /** 選了什麼：{ initial?: 'ㄅ', medial?: 'ㄧ', final?: 'ㄠ' }，沒選的那組不放或空字串 */
+/** 去掉聲調的音：只差聲調也當成同一個音（是、石），六歲聽不準 */
+export const toneless = (zhuyin = '') => zhuyin.replace(/[ˊˇˋ˙]/g, '')
+
+/** 押不押韻看的那一段：有韻母看韻母，沒有就看介音（請、晴、醒都是ㄥ；路、鹿都是ㄨ） */
+export function rimeOf(zhuyin = '') {
+  const { medial, final } = parseZhuyin(zhuyin)
+  return final || medial || ''
+}
+
 export const hasPick = (pick) => Boolean(pick && (pick.initial || pick.medial || pick.final))
 
 /** 照聲母→介音→韻母串起來（顯示區那一串大字） */

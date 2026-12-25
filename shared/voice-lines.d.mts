@@ -19,4 +19,8 @@ export const FIXED_LINES: Record<
   | 'dayCard' | 'originSay' | 'pathWake' | 'wakeAsk' | 'wakeUp' | 'guessWho'
   | 'puzzleHello' | 'puzzleRecap' | 'puzzlePicture' | 'puzzleNew' | 'puzzlePerfect' | 'clipAsk', string>
 export const PARTNER_SERVES: string[]
+/** 系統語音單獨唸會唸錯音的字 → 改唸哪個同音字 */
+export const READINGS: Record<string, string>
+/** 一句話實際交給語音唸的文字（單獨出現的那個字換成同音字） */
+export function spokenFor(char: string, text: string): string
 export function linesForEntry(entry: Pick<CharEntry, 'char' | 'words' | 'concept'>): string[]

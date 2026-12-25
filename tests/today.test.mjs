@@ -61,6 +61,34 @@ test('今天第一次看的字算新朋友做到了，同一天重算不會換�
   assert.equal(again.find((s) => s.id === 'new').done, 1)
 })
 
+test('新朋友兩邊輪流：雙數日先教日常用字表，單數日先教讀過的書裡常出現的字', async () => {
+  const { COMMON_CHARS } = await import('../shared/common-chars.mjs')
+  const { STORIES } = await import('../shared/stories.mjs')
+  // 書都讀過了，「的、了、是、我」在好多本裡都有，但還沒看過字卡；後面四個是表上最前面的
+  const inBook = ['的', '了', '是', '我']
+  const lib = [...inBook, ...COMMON_CHARS.slice(0, 4)].map((c, i) => entry(c, i))
+  const progress = { watched: {}, stories: Object.fromEntries(STORIES.map((s) => [s.id, { count: 1, first: before, last: before, seen: {} }])) }
+  const fresh = (day) => todayPath(lib, progress, day).find((s) => s.id === 'new').chars
+  assert.deepEqual(fresh('2026-10-22'), ['左', '右'], '表上的字兩個一組，照順序')
+  assert.ok(fresh('2026-10-23').every((c) => inBook.includes(c)))
+  // 書裡的字都看過了，單數日也繼續教表上的，不會空著
+  const done = { ...progress, watched: watched(inBook, before) }
+  assert.deepEqual(todayPath(lib, done, '2026-10-23').find((s) => s.id === 'new').chars, ['左', '右'])
+})
+
+test('日常用字表：每個字都在字庫裡、沒有重複、順序就是字庫的順序', async () => {
+  const fs = await import('node:fs')
+  const { COMMON_CHARS, commonOrder } = await import('../shared/common-chars.mjs')
+  const byChar = new Map(JSON.parse(fs.readFileSync(new URL('../data/characters.json', import.meta.url), 'utf8')).characters.map((c) => [c.char, c]))
+  const chars = [...COMMON_CHARS]
+  assert.equal(new Set(chars).size, chars.length)
+  assert.deepEqual(chars.filter((c) => !byChar.has(c)), [])
+  const order = chars.map((c) => byChar.get(c).priority)
+  assert.deepEqual(order, [...order].sort((a, b) => a - b))
+  assert.equal(commonOrder('左'), 0)
+  assert.equal(commonOrder('龍'), undefined)
+})
+
 test('想起來：到期的字列出來，今天自己認出來幾個就算幾個', () => {
   const progress = {
     watched: watched('河海火山口', before),

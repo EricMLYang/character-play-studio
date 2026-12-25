@@ -13,7 +13,7 @@ import { Confetti } from './ui'
 import Home, { type ExploreMemo } from './Home'
 import Viewer from './Viewer'
 import { Ride } from './Train'
-import { setParts } from './parts'
+import { setParts, setSounds } from './parts'
 import { groupMovies, hueMap, type WordGroup } from './words'
 import { starCaps } from './stars'
 import { hasSeen, markSeen } from './seen'
@@ -107,6 +107,7 @@ export default function PlayApp() {
   useEffect(() => {
     getLibrary().then((l) => {
       setParts(l.parts)
+      setSounds(l.characters)
       setLib(l)
       setProgress(replayPending({ ...EMPTY, ...l.progress }, l.progress.completedEvents))
       sync()

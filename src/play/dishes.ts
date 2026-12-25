@@ -1,5 +1,5 @@
 import type { Progress } from '../types'
-import { partsOf } from './parts'
+import { partsOf, soundsAlike } from './parts'
 import { ALIKE } from './alike'
 import { pick, shuffle } from '../lib/random'
 
@@ -64,9 +64,9 @@ export function looksAlike(a: string, b: string) {
     ALIKE.has(a < b ? a + b : b + a)
 }
 
-/** 另一張卡：長得不像目標字的字，優先挑他也看過的（認得的話，用刪去法也算會）。 */
+/** 另一張卡：長得不像、聽起來也不一樣的字，優先挑他也看過的（認得的話，用刪去法也算會）。 */
 export function pickDecoy(target: string, known: string[], everyone: string[], random = Math.random) {
-  const ok = (c: string) => c !== target && !looksAlike(c, target)
+  const ok = (c: string) => c !== target && !looksAlike(c, target) && !soundsAlike(c, target)
   const pool = known.filter(ok)
   const from = pool.length ? pool : everyone.filter(ok)
   return pick(from, random)

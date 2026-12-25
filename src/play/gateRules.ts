@@ -1,5 +1,6 @@
 import type { CharEntry, Progress, StoryAnswer } from '../types'
 import { taiwanDay } from '../../shared/domain.mjs'
+import { toneless } from '../../shared/zhuyin.mjs'
 import { BLANK, STORIES, beatOf, choiceChars, filled, isChoice, storyChars } from '../../shared/stories.mjs'
 import { AUTHOR_NAME, playerName } from '../lib/playerName'
 import { SHARE } from '../../shared/edition.mjs'
@@ -167,9 +168,6 @@ const storyHas = (id: string, char: string) => {
   return Boolean(story && choiceChars(story).includes(char))
 }
 
-/** 只差聲調的也不放在一起（是、石），六歲聽不準 */
-const sound = (zhuyin: string) => zhuyin.replace(/[ˊˇˋ˙]/g, '')
-
 /** 常用字：從讀過的書裡挑一句剛好出現一次的，整句唸給他聽，把那個字挖空。選項也都是常用字。 */
 function buildCommon(item: Item, commons: Map<string, CharEntry>, common: Map<string, string[]>, random: () => number): GateQuestion | undefined {
   const { target, after, origin } = item
@@ -178,7 +176,7 @@ function buildCommon(item: Item, commons: Map<string, CharEntry>, common: Map<st
     const texts = STORIES.find((s) => s.id === id)!.pages.flatMap((p) => (isChoice(p) ? [] : [p.text]))
     const say = shuffle(texts.filter((t) => t.split(target).length === 2), random)[0]
     if (!say) continue
-    const names = [...commons.values()].filter((c) => sound(c.zhuyin) !== sound(entry.zhuyin)).map((c) => c.char)
+    const names = [...commons.values()].filter((c) => toneless(c.zhuyin) !== toneless(entry.zhuyin)).map((c) => c.char)
     const decoys = pickDecoys(target, say, names, names, 2, random)
     if (decoys.length < 2) return
     return { story: id, target, ask: 'fill', cards: shuffle([target, ...decoys], random), line: { shown: say.replace(target, BLANK), say },
@@ -193,7 +191,7 @@ function build(ask: GateAsk, item: Item, byChar: Map<string, CharEntry>, progres
   const entry = byChar.get(target)!
   const base = { story, target, ...(after && { after, origin }) }
   // 同音的字聽不出差別，不能放在一起
-  const others = [...byChar.values()].filter((c) => sound(c.zhuyin) !== sound(entry.zhuyin))
+  const others = [...byChar.values()].filter((c) => toneless(c.zhuyin) !== toneless(entry.zhuyin))
 
   if (ask === 'picture') {
     if (!CLEAR.has(target) || !entry.emoji) return

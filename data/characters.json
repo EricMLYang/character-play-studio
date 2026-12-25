@@ -5695,7 +5695,7 @@
     },
     {
       "char": "叔",
-      "zhuyin": "ㄕㄨ",
+      "zhuyin": "ㄕㄨˊ",
       "meaning": "uncle",
       "emoji": "🧔",
       "words": [
@@ -15049,6 +15049,4600 @@
       "priority": 388,
       "media": [],
       "feedback": []
+    },
+    {
+      "char": "左",
+      "zhuyin": "ㄗㄨㄛˇ",
+      "meaning": "left",
+      "emoji": "👈",
+      "words": [
+        {
+          "text": "左手",
+          "emoji": "🤚"
+        },
+        {
+          "text": "左邊",
+          "emoji": "👈"
+        },
+        {
+          "text": "左腳",
+          "emoji": "🦶"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "左的下面有一個工：左手最會幫忙做工。"
+      },
+      "status": "seed",
+      "priority": 389,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "右",
+      "zhuyin": "ㄧㄡˋ",
+      "meaning": "right",
+      "emoji": "👉",
+      "words": [
+        {
+          "text": "右手",
+          "emoji": "✋"
+        },
+        {
+          "text": "右邊",
+          "emoji": "👉"
+        },
+        {
+          "text": "右腳",
+          "emoji": "🦶"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "右的下面有一個口：右手拿餅乾，送進口裡。"
+      },
+      "status": "seed",
+      "priority": 390,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "朋",
+      "zhuyin": "ㄆㄥˊ",
+      "meaning": "friend (in 朋友)",
+      "emoji": "🫂",
+      "words": [
+        {
+          "text": "朋友",
+          "emoji": "👫"
+        },
+        {
+          "text": "小朋友",
+          "emoji": "🧒"
+        },
+        {
+          "text": "好朋友",
+          "emoji": "🤝"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "朋是兩個月排排站，像兩個好朋友手牽手。"
+      },
+      "status": "seed",
+      "priority": 391,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "友",
+      "zhuyin": "ㄧㄡˇ",
+      "meaning": "friend",
+      "emoji": "🤝",
+      "words": [
+        {
+          "text": "朋友",
+          "emoji": "👫"
+        },
+        {
+          "text": "隊友",
+          "emoji": "⚽"
+        },
+        {
+          "text": "好友",
+          "emoji": "🤗"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "友是兩隻手握在一起：手拉手，就是好朋友。"
+      },
+      "status": "seed",
+      "priority": 392,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "出",
+      "zhuyin": "ㄔㄨ",
+      "meaning": "to go out; to come out",
+      "emoji": "🐣",
+      "words": [
+        {
+          "text": "出來",
+          "emoji": "🐥"
+        },
+        {
+          "text": "出門",
+          "emoji": "👟"
+        },
+        {
+          "text": "出口",
+          "emoji": "➡️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "小雞敲破蛋殼，從蛋裡面跑出來，嘰嘰嘰！"
+      },
+      "status": "seed",
+      "priority": 393,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "入",
+      "zhuyin": "ㄖㄨˋ",
+      "meaning": "to enter",
+      "emoji": "🎫",
+      "words": [
+        {
+          "text": "入口",
+          "emoji": "🚪"
+        },
+        {
+          "text": "入學",
+          "emoji": "🎒"
+        },
+        {
+          "text": "加入",
+          "emoji": "🙋"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "入跟人很像，是雙胞胎！拿著票，從入口走進去玩。"
+      },
+      "status": "seed",
+      "priority": 394,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "女",
+      "zhuyin": "ㄋㄩˇ",
+      "meaning": "woman; girl",
+      "emoji": "💃",
+      "words": [
+        {
+          "text": "女生",
+          "emoji": "👧"
+        },
+        {
+          "text": "女孩",
+          "emoji": "🙋‍♀️"
+        },
+        {
+          "text": "女王",
+          "emoji": "👑"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "女像一個女生，兩隻腳交叉，開心跳著舞。"
+      },
+      "status": "seed",
+      "priority": 395,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "兒",
+      "zhuyin": "ㄦˊ",
+      "meaning": "child; son",
+      "emoji": "👶",
+      "words": [
+        {
+          "text": "兒子",
+          "emoji": "👦"
+        },
+        {
+          "text": "女兒",
+          "emoji": "👧"
+        },
+        {
+          "text": "兒歌",
+          "emoji": "🎵"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "兒的下面有兩隻腳：小寶寶學走路，一步一步走過來。"
+      },
+      "status": "seed",
+      "priority": 396,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "自",
+      "zhuyin": "ㄗˋ",
+      "meaning": "self",
+      "emoji": "🤳",
+      "words": [
+        {
+          "text": "自己",
+          "emoji": "🙋"
+        },
+        {
+          "text": "自動",
+          "emoji": "🤖"
+        },
+        {
+          "text": "自由",
+          "emoji": "🕊️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "自本來是畫鼻子，指著自己的鼻子說：是我自己！"
+      },
+      "status": "seed",
+      "priority": 397,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "己",
+      "zhuyin": "ㄐㄧˇ",
+      "meaning": "oneself",
+      "emoji": "🥄",
+      "words": [
+        {
+          "text": "自己",
+          "emoji": "🙋"
+        },
+        {
+          "text": "自己來",
+          "emoji": "💪"
+        },
+        {
+          "text": "靠自己",
+          "emoji": "🧗"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "不用別人餵，自己拿湯匙、自己吃飯，好棒！"
+      },
+      "status": "seed",
+      "priority": 398,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "學",
+      "zhuyin": "ㄒㄩㄝˊ",
+      "meaning": "to learn; to study",
+      "emoji": "🏫",
+      "words": [
+        {
+          "text": "學校",
+          "emoji": "🏫"
+        },
+        {
+          "text": "上學",
+          "emoji": "🎒"
+        },
+        {
+          "text": "學會",
+          "emoji": "💡"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "學的下面有一個孩子：小朋友去上學，每天學會新的東西。"
+      },
+      "status": "seed",
+      "priority": 399,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "校",
+      "zhuyin": "ㄒㄧㄠˋ",
+      "meaning": "school",
+      "emoji": "🚌",
+      "words": [
+        {
+          "text": "學校",
+          "emoji": "🏫"
+        },
+        {
+          "text": "校車",
+          "emoji": "🚌"
+        },
+        {
+          "text": "校門",
+          "emoji": "🚪"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "坐上黃黃的校車，叭叭叭，開到學校去。"
+      },
+      "status": "seed",
+      "priority": 400,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "寫",
+      "zhuyin": "ㄒㄧㄝˇ",
+      "meaning": "to write",
+      "emoji": "✍️",
+      "words": [
+        {
+          "text": "寫字",
+          "emoji": "✏️"
+        },
+        {
+          "text": "寫信",
+          "emoji": "✉️"
+        },
+        {
+          "text": "寫功課",
+          "emoji": "📝"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "拿起筆，在紙上一筆一筆慢慢畫，國字就寫出來了。"
+      },
+      "status": "seed",
+      "priority": 401,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "字",
+      "zhuyin": "ㄗˋ",
+      "meaning": "written character",
+      "emoji": "📝",
+      "words": [
+        {
+          "text": "國字",
+          "emoji": "🀄"
+        },
+        {
+          "text": "寫字",
+          "emoji": "✏️"
+        },
+        {
+          "text": "名字",
+          "emoji": "🏷️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "字的上面是屋頂，下面是孩子：孩子坐在家裡寫字。"
+      },
+      "status": "seed",
+      "priority": 402,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "她",
+      "zhuyin": "ㄊㄚ",
+      "meaning": "she; her",
+      "emoji": "👱‍♀️",
+      "words": [
+        {
+          "text": "她們",
+          "emoji": "👭"
+        },
+        {
+          "text": "她的",
+          "emoji": "👜"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "她的左邊是女：說到女生，就用這個她。"
+      },
+      "status": "seed",
+      "priority": 403,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "它",
+      "zhuyin": "ㄊㄚ",
+      "meaning": "it (for things)",
+      "emoji": "🪀",
+      "words": [
+        {
+          "text": "它們",
+          "emoji": "🧸"
+        },
+        {
+          "text": "它的",
+          "emoji": "🔧"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "它是說東西的：溜溜球、小汽車、大石頭，都叫它。"
+      },
+      "status": "seed",
+      "priority": 404,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "地",
+      "zhuyin": "ㄉㄧˋ",
+      "meaning": "ground; earth",
+      "emoji": "🚜",
+      "words": [
+        {
+          "text": "地上",
+          "emoji": "🐜"
+        },
+        {
+          "text": "土地",
+          "emoji": "🌾"
+        },
+        {
+          "text": "地球",
+          "emoji": "🌍"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "地的左邊有一個土：拖拉機在土地上跑，準備種菜。"
+      },
+      "status": "seed",
+      "priority": 405,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "方",
+      "zhuyin": "ㄈㄤ",
+      "meaning": "square; place; direction",
+      "emoji": "🟦",
+      "words": [
+        {
+          "text": "地方",
+          "emoji": "📍"
+        },
+        {
+          "text": "方向",
+          "emoji": "🧭"
+        },
+        {
+          "text": "方塊",
+          "emoji": "🧊"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "方方的積木有四個角，放在桌上，怎麼推都不會滾走。"
+      },
+      "status": "seed",
+      "priority": 406,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "動",
+      "zhuyin": "ㄉㄨㄥˋ",
+      "meaning": "to move",
+      "emoji": "🛴",
+      "words": [
+        {
+          "text": "動物",
+          "emoji": "🐘"
+        },
+        {
+          "text": "運動",
+          "emoji": "🏀"
+        },
+        {
+          "text": "動手",
+          "emoji": "✋"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "動的右邊有一個力：腳用力一推，滑板車就動起來了。"
+      },
+      "status": "seed",
+      "priority": 407,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "物",
+      "zhuyin": "ㄨˋ",
+      "meaning": "thing; creature",
+      "emoji": "🦓",
+      "words": [
+        {
+          "text": "動物",
+          "emoji": "🦁"
+        },
+        {
+          "text": "禮物",
+          "emoji": "🎁"
+        },
+        {
+          "text": "食物",
+          "emoji": "🍱"
+        },
+        {
+          "text": "寵物",
+          "emoji": "🐕"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "物的左邊有一頭牛：牛是動物，斑馬、獅子也是動物。"
+      },
+      "status": "seed",
+      "priority": 408,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "因",
+      "zhuyin": "ㄧㄣ",
+      "meaning": "because; cause",
+      "emoji": "🍦",
+      "words": [
+        {
+          "text": "因為",
+          "emoji": "💬"
+        },
+        {
+          "text": "原因",
+          "emoji": "🔍"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "為什麼哭哭？因為冰淇淋掉到地上了。"
+      },
+      "status": "seed",
+      "priority": 409,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "為",
+      "zhuyin": "ㄨㄟˋ",
+      "meaning": "because; for",
+      "emoji": "❓",
+      "words": [
+        {
+          "text": "因為",
+          "emoji": "💬"
+        },
+        {
+          "text": "為什麼",
+          "emoji": "❓"
+        },
+        {
+          "text": "為了",
+          "emoji": "🎯"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "為什麼天黑了？因為太陽公公回家睡覺了。"
+      },
+      "status": "seed",
+      "priority": 410,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "所",
+      "zhuyin": "ㄙㄨㄛˇ",
+      "meaning": "place; so (in 所以)",
+      "emoji": "🚽",
+      "words": [
+        {
+          "text": "廁所",
+          "emoji": "🚽"
+        },
+        {
+          "text": "所以",
+          "emoji": "➡️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "所就是地方：想尿尿的時候，快快跑去廁所！"
+      },
+      "status": "seed",
+      "priority": 411,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "以",
+      "zhuyin": "ㄧˇ",
+      "meaning": "can (in 可以); by means of",
+      "emoji": "👌",
+      "words": [
+        {
+          "text": "可以",
+          "emoji": "🙆"
+        },
+        {
+          "text": "所以",
+          "emoji": "➡️"
+        },
+        {
+          "text": "以後",
+          "emoji": "⏭️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "媽媽點點頭說可以，我就跑出去玩了！"
+      },
+      "status": "seed",
+      "priority": 412,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "故",
+      "zhuyin": "ㄍㄨˋ",
+      "meaning": "old; on purpose",
+      "emoji": "🏰",
+      "words": [
+        {
+          "text": "故事",
+          "emoji": "📖"
+        },
+        {
+          "text": "故意",
+          "emoji": "😜"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "從前從前，有一隻愛放屁的小豬。故事開始了！"
+      },
+      "status": "seed",
+      "priority": 413,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "事",
+      "zhuyin": "ㄕˋ",
+      "meaning": "matter; thing to do",
+      "emoji": "📋",
+      "words": [
+        {
+          "text": "故事",
+          "emoji": "📖"
+        },
+        {
+          "text": "做事",
+          "emoji": "🔧"
+        },
+        {
+          "text": "沒事",
+          "emoji": "👌"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "事就是要做的事情：刷牙、洗臉、吃早餐，一件一件做好。"
+      },
+      "status": "seed",
+      "priority": 414,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "課",
+      "zhuyin": "ㄎㄜˋ",
+      "meaning": "lesson; class",
+      "emoji": "🛎️",
+      "words": [
+        {
+          "text": "上課",
+          "emoji": "📚"
+        },
+        {
+          "text": "下課",
+          "emoji": "🔔"
+        },
+        {
+          "text": "課本",
+          "emoji": "📕"
+        },
+        {
+          "text": "功課",
+          "emoji": "✏️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "噹噹噹，下課了，大家衝出去玩溜滑梯！"
+      },
+      "status": "seed",
+      "priority": 415,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "本",
+      "zhuyin": "ㄅㄣˇ",
+      "meaning": "root; measure word for books",
+      "emoji": "📓",
+      "words": [
+        {
+          "text": "課本",
+          "emoji": "📕"
+        },
+        {
+          "text": "一本書",
+          "emoji": "📖"
+        },
+        {
+          "text": "本子",
+          "emoji": "📓"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "木的下面加一橫，那是樹根。看書也會用到它：一本書、兩本書！"
+      },
+      "status": "seed",
+      "priority": 416,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "教",
+      "zhuyin": "ㄐㄧㄠˋ",
+      "meaning": "teaching (in 教室)",
+      "emoji": "👩‍🏫",
+      "words": [
+        {
+          "text": "教室",
+          "emoji": "🏫"
+        },
+        {
+          "text": "教練",
+          "emoji": "🏋️"
+        },
+        {
+          "text": "教師",
+          "emoji": "👩‍🏫"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "教室裡有黑板、桌子和椅子，大家一起在裡面上課。"
+      },
+      "status": "seed",
+      "priority": 417,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "師",
+      "zhuyin": "ㄕ",
+      "meaning": "teacher; master of a skill",
+      "emoji": "👨‍🍳",
+      "words": [
+        {
+          "text": "老師",
+          "emoji": "👩‍🏫"
+        },
+        {
+          "text": "廚師",
+          "emoji": "👨‍🍳"
+        },
+        {
+          "text": "魔術師",
+          "emoji": "🎩"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "很會做一件事的人，就叫師：老師、廚師、魔術師。"
+      },
+      "status": "seed",
+      "priority": 418,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "同",
+      "zhuyin": "ㄊㄨㄥˊ",
+      "meaning": "same; together",
+      "emoji": "👥",
+      "words": [
+        {
+          "text": "同學",
+          "emoji": "🎒"
+        },
+        {
+          "text": "同班",
+          "emoji": "🏫"
+        },
+        {
+          "text": "一同",
+          "emoji": "🤝"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "穿一樣的衣服、坐同一間教室，我們是同學。"
+      },
+      "status": "seed",
+      "priority": 419,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "班",
+      "zhuyin": "ㄅㄢ",
+      "meaning": "class; shift",
+      "emoji": "🚸",
+      "words": [
+        {
+          "text": "同班",
+          "emoji": "🏫"
+        },
+        {
+          "text": "班長",
+          "emoji": "🎖️"
+        },
+        {
+          "text": "上班",
+          "emoji": "💼"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "一班有好多小朋友，排成一排往前走，一個也不能少。"
+      },
+      "status": "seed",
+      "priority": 420,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "進",
+      "zhuyin": "ㄐㄧㄣˋ",
+      "meaning": "to enter; to move forward",
+      "emoji": "🐇",
+      "words": [
+        {
+          "text": "進來",
+          "emoji": "🚪"
+        },
+        {
+          "text": "進去",
+          "emoji": "🏠"
+        },
+        {
+          "text": "前進",
+          "emoji": "⛵"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "小兔子往洞裡一跳，咻，進去了！"
+      },
+      "status": "seed",
+      "priority": 421,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "住",
+      "zhuyin": "ㄓㄨˋ",
+      "meaning": "to live in; to hold firmly",
+      "emoji": "🏡",
+      "words": [
+        {
+          "text": "住家",
+          "emoji": "🏡"
+        },
+        {
+          "text": "抓住",
+          "emoji": "✊"
+        },
+        {
+          "text": "記住",
+          "emoji": "🧠"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "住的左邊有一個人：有人住在裡面，晚上燈就亮了。"
+      },
+      "status": "seed",
+      "priority": 422,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "兩",
+      "zhuyin": "ㄌㄧㄤˇ",
+      "meaning": "two",
+      "emoji": "🥢",
+      "words": [
+        {
+          "text": "兩個",
+          "emoji": "✌️"
+        },
+        {
+          "text": "兩隻",
+          "emoji": "🐥"
+        },
+        {
+          "text": "兩人",
+          "emoji": "👫"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "兩就是二：一雙筷子有兩根，少一根就夾不起來。"
+      },
+      "status": "seed",
+      "priority": 423,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "半",
+      "zhuyin": "ㄅㄢˋ",
+      "meaning": "half",
+      "emoji": "🍕",
+      "words": [
+        {
+          "text": "一半",
+          "emoji": "🍕"
+        },
+        {
+          "text": "半天",
+          "emoji": "⏳"
+        },
+        {
+          "text": "半夜",
+          "emoji": "🌙"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "一個披薩切兩半：你一半，我一半，一樣大！"
+      },
+      "status": "seed",
+      "priority": 424,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "每",
+      "zhuyin": "ㄇㄟˇ",
+      "meaning": "every; each",
+      "emoji": "🗓️",
+      "words": [
+        {
+          "text": "每天",
+          "emoji": "📅"
+        },
+        {
+          "text": "每次",
+          "emoji": "🔁"
+        },
+        {
+          "text": "每個",
+          "emoji": "👉"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "每天早上，太陽都會出來，一天也沒有忘記。"
+      },
+      "status": "seed",
+      "priority": 425,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "次",
+      "zhuyin": "ㄘˋ",
+      "meaning": "time (once, twice…)",
+      "emoji": "🚲",
+      "words": [
+        {
+          "text": "一次",
+          "emoji": "☝️"
+        },
+        {
+          "text": "每次",
+          "emoji": "🔁"
+        },
+        {
+          "text": "下次",
+          "emoji": "👋"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "跌倒一次、兩次、三次，爬起來再騎，就學會騎車了。"
+      },
+      "status": "seed",
+      "priority": 426,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "拿",
+      "zhuyin": "ㄋㄚˊ",
+      "meaning": "to take; to hold",
+      "emoji": "🧺",
+      "words": [
+        {
+          "text": "拿到",
+          "emoji": "🎁"
+        },
+        {
+          "text": "拿走",
+          "emoji": "🏃"
+        },
+        {
+          "text": "拿書",
+          "emoji": "📖"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "拿的下面有一隻手：兩手一合，就把東西拿起來。"
+      },
+      "status": "seed",
+      "priority": 427,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "放",
+      "zhuyin": "ㄈㄤˋ",
+      "meaning": "to let go; to put",
+      "emoji": "🎈",
+      "words": [
+        {
+          "text": "放學",
+          "emoji": "🎒"
+        },
+        {
+          "text": "放風箏",
+          "emoji": "🪁"
+        },
+        {
+          "text": "放屁",
+          "emoji": "💨"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "手一放，氣球飛走了，飛到好高好高的天上。"
+      },
+      "status": "seed",
+      "priority": 428,
+      "media": [],
+      "feedback": [],
+      "scene": "fly"
+    },
+    {
+      "char": "找",
+      "zhuyin": "ㄓㄠˇ",
+      "meaning": "to look for",
+      "emoji": "🔎",
+      "words": [
+        {
+          "text": "找到",
+          "emoji": "🔎"
+        },
+        {
+          "text": "找東西",
+          "emoji": "🔦"
+        },
+        {
+          "text": "找人",
+          "emoji": "🕵️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "躲貓貓，我來找你們了！咦，那是誰的腳？"
+      },
+      "status": "seed",
+      "priority": 429,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "躲",
+      "zhuyin": "ㄉㄨㄛˇ",
+      "meaning": "to hide",
+      "emoji": "🙈",
+      "words": [
+        {
+          "text": "躲貓貓",
+          "emoji": "🙈"
+        },
+        {
+          "text": "躲起來",
+          "emoji": "🌳"
+        },
+        {
+          "text": "躲雨",
+          "emoji": "☔"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "烏龜把頭縮進去，把腳也縮進去，躲起來了。"
+      },
+      "status": "seed",
+      "priority": 430,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "發",
+      "zhuyin": "ㄈㄚ",
+      "meaning": "to send out; to set off",
+      "emoji": "🎆",
+      "words": [
+        {
+          "text": "出發",
+          "emoji": "🚀"
+        },
+        {
+          "text": "發現",
+          "emoji": "🔍"
+        },
+        {
+          "text": "發光",
+          "emoji": "✨"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "發的裡面有一把弓：手一放，箭咻一聲就發出去了。"
+      },
+      "status": "seed",
+      "priority": 431,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "現",
+      "zhuyin": "ㄒㄧㄢˋ",
+      "meaning": "now; to appear",
+      "emoji": "👻",
+      "words": [
+        {
+          "text": "現在",
+          "emoji": "⏰"
+        },
+        {
+          "text": "發現",
+          "emoji": "🔍"
+        },
+        {
+          "text": "出現",
+          "emoji": "👻"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "現的右邊有一個見：剛剛躲起來，現在看得見了，哇！"
+      },
+      "status": "seed",
+      "priority": 432,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "怎",
+      "zhuyin": "ㄗㄣˇ",
+      "meaning": "how",
+      "emoji": "😱",
+      "words": [
+        {
+          "text": "怎麼",
+          "emoji": "🤔"
+        },
+        {
+          "text": "怎樣",
+          "emoji": "🤷"
+        },
+        {
+          "text": "怎麼辦",
+          "emoji": "😱"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "怎的下面有一顆心：心裡好急，怎麼辦、怎麼辦？"
+      },
+      "status": "seed",
+      "priority": 433,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "樣",
+      "zhuyin": "ㄧㄤˋ",
+      "meaning": "appearance; same (in 一樣)",
+      "emoji": "🍒",
+      "words": [
+        {
+          "text": "一樣",
+          "emoji": "👯"
+        },
+        {
+          "text": "怎樣",
+          "emoji": "🤷"
+        },
+        {
+          "text": "這樣",
+          "emoji": "👇"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "兩顆櫻桃一樣圓、一樣紅，誰也分不出來。"
+      },
+      "status": "seed",
+      "priority": 434,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "點",
+      "zhuyin": "ㄉㄧㄢˇ",
+      "meaning": "dot; a little; o'clock",
+      "emoji": "🐞",
+      "words": [
+        {
+          "text": "一點點",
+          "emoji": "🤏"
+        },
+        {
+          "text": "點心",
+          "emoji": "🍪"
+        },
+        {
+          "text": "幾點",
+          "emoji": "⏰"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "點的左邊有一個黑：瓢蟲身上，有好多黑黑的小點點。"
+      },
+      "status": "seed",
+      "priority": 435,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "種",
+      "zhuyin": "ㄓㄨㄥˇ",
+      "meaning": "seed; kind",
+      "emoji": "🪴",
+      "words": [
+        {
+          "text": "種子",
+          "emoji": "🌱"
+        },
+        {
+          "text": "一種",
+          "emoji": "☝️"
+        },
+        {
+          "text": "各種",
+          "emoji": "🌈"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "小小的種子躺在土裡，喝了水，就冒出小芽。"
+      },
+      "status": "seed",
+      "priority": 436,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "身",
+      "zhuyin": "ㄕㄣ",
+      "meaning": "body",
+      "emoji": "🤰",
+      "words": [
+        {
+          "text": "身體",
+          "emoji": "💪"
+        },
+        {
+          "text": "全身",
+          "emoji": "🚿"
+        },
+        {
+          "text": "身高",
+          "emoji": "📏"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "身像一個人站著，挺著圓圓的大肚子。"
+      },
+      "status": "seed",
+      "priority": 437,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "體",
+      "zhuyin": "ㄊㄧˇ",
+      "meaning": "body",
+      "emoji": "🦴",
+      "words": [
+        {
+          "text": "身體",
+          "emoji": "💪"
+        },
+        {
+          "text": "體重",
+          "emoji": "⚖️"
+        },
+        {
+          "text": "體育課",
+          "emoji": "⚽"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "體的左邊是骨頭：身體裡面有好多好多骨頭，摸摸看！"
+      },
+      "status": "seed",
+      "priority": 438,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "聲",
+      "zhuyin": "ㄕㄥ",
+      "meaning": "sound; voice",
+      "emoji": "🔊",
+      "words": [
+        {
+          "text": "聲音",
+          "emoji": "🔊"
+        },
+        {
+          "text": "大聲",
+          "emoji": "📢"
+        },
+        {
+          "text": "小聲",
+          "emoji": "🤫"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "聲的下面有一個耳朵：耳朵聽得到的，就是聲音。"
+      },
+      "status": "seed",
+      "priority": 439,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "音",
+      "zhuyin": "ㄧㄣ",
+      "meaning": "sound",
+      "emoji": "🎵",
+      "words": [
+        {
+          "text": "聲音",
+          "emoji": "🔊"
+        },
+        {
+          "text": "音樂",
+          "emoji": "🎶"
+        },
+        {
+          "text": "錄音",
+          "emoji": "🎙️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "叮叮噹噹、咕嚕咕嚕，好聽的、好笑的，都是聲音。"
+      },
+      "status": "seed",
+      "priority": 440,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "請",
+      "zhuyin": "ㄑㄧㄥˇ",
+      "meaning": "please; to invite",
+      "emoji": "🙇",
+      "words": [
+        {
+          "text": "請坐",
+          "emoji": "🪑"
+        },
+        {
+          "text": "請進",
+          "emoji": "🚪"
+        },
+        {
+          "text": "請問",
+          "emoji": "🙋"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "請的左邊是言，就是說話：客人來了，要說請進、請坐。"
+      },
+      "status": "seed",
+      "priority": 441,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "謝",
+      "zhuyin": "ㄒㄧㄝˋ",
+      "meaning": "to thank",
+      "emoji": "💐",
+      "words": [
+        {
+          "text": "謝謝",
+          "emoji": "🙏"
+        },
+        {
+          "text": "謝謝你",
+          "emoji": "💝"
+        },
+        {
+          "text": "多謝",
+          "emoji": "🙇"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "收到禮物，要大聲說謝謝，還要笑一個。"
+      },
+      "status": "seed",
+      "priority": 442,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "覺",
+      "zhuyin": "ㄐㄩㄝˊ",
+      "meaning": "to feel",
+      "emoji": "😌",
+      "words": [
+        {
+          "text": "覺得",
+          "emoji": "🤔"
+        },
+        {
+          "text": "感覺",
+          "emoji": "🖐️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "覺的下面有一個見：看見了、聽見了，心裡就有感覺。"
+      },
+      "status": "seed",
+      "priority": 443,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "得",
+      "zhuyin": "˙ㄉㄜ",
+      "meaning": "(links a verb to how it is done)",
+      "emoji": "🏅",
+      "words": [
+        {
+          "text": "覺得",
+          "emoji": "🤔"
+        },
+        {
+          "text": "記得",
+          "emoji": "💡"
+        },
+        {
+          "text": "做得好",
+          "emoji": "👍"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "做得好、寫得好、吃得飽，得就站在中間。"
+      },
+      "status": "seed",
+      "priority": 444,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "記",
+      "zhuyin": "ㄐㄧˋ",
+      "meaning": "to remember; to write down",
+      "emoji": "📔",
+      "words": [
+        {
+          "text": "記得",
+          "emoji": "💡"
+        },
+        {
+          "text": "日記",
+          "emoji": "📔"
+        },
+        {
+          "text": "忘記",
+          "emoji": "😵"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "記的左邊是言：把想說的話寫下來，就不會忘記。"
+      },
+      "status": "seed",
+      "priority": 445,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "讀",
+      "zhuyin": "ㄉㄨˊ",
+      "meaning": "to read",
+      "emoji": "🗣️",
+      "words": [
+        {
+          "text": "讀書",
+          "emoji": "📖"
+        },
+        {
+          "text": "讀一讀",
+          "emoji": "📚"
+        },
+        {
+          "text": "朗讀",
+          "emoji": "🎤"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "眼睛看著字，嘴巴唸出來，就是讀。"
+      },
+      "status": "seed",
+      "priority": 446,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "做",
+      "zhuyin": "ㄗㄨㄛˋ",
+      "meaning": "to do; to make",
+      "emoji": "🛠️",
+      "words": [
+        {
+          "text": "做菜",
+          "emoji": "🍳"
+        },
+        {
+          "text": "做夢",
+          "emoji": "💤"
+        },
+        {
+          "text": "做事",
+          "emoji": "🔧"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "做的左邊有一個人：人動動手，就做出好多東西。"
+      },
+      "status": "seed",
+      "priority": 447,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "作",
+      "zhuyin": "ㄗㄨㄛˋ",
+      "meaning": "work",
+      "emoji": "👷",
+      "words": [
+        {
+          "text": "工作",
+          "emoji": "👷"
+        },
+        {
+          "text": "作業",
+          "emoji": "📝"
+        },
+        {
+          "text": "合作",
+          "emoji": "🤝"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "作的左邊有一個人：消防員、警察、老師，每個人都在工作。"
+      },
+      "status": "seed",
+      "priority": 448,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "先",
+      "zhuyin": "ㄒㄧㄢ",
+      "meaning": "first; before",
+      "emoji": "👞",
+      "words": [
+        {
+          "text": "先生",
+          "emoji": "🤵"
+        },
+        {
+          "text": "先走",
+          "emoji": "🚶"
+        },
+        {
+          "text": "最先",
+          "emoji": "🥇"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "先穿襪子，再穿鞋子，反過來就好笑了。"
+      },
+      "status": "seed",
+      "priority": 449,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "又",
+      "zhuyin": "ㄧㄡˋ",
+      "meaning": "again; also",
+      "emoji": "🤪",
+      "words": [
+        {
+          "text": "又來了",
+          "emoji": "🙄"
+        },
+        {
+          "text": "又哭又笑",
+          "emoji": "🤪"
+        },
+        {
+          "text": "又大又圓",
+          "emoji": "🎃"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "又像一隻伸出來的手：拿了一個，又拿一個！"
+      },
+      "status": "seed",
+      "priority": 450,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "完",
+      "zhuyin": "ㄨㄢˊ",
+      "meaning": "finished; complete",
+      "emoji": "🍱",
+      "words": [
+        {
+          "text": "吃完",
+          "emoji": "🍱"
+        },
+        {
+          "text": "寫完",
+          "emoji": "📝"
+        },
+        {
+          "text": "完成",
+          "emoji": "✅"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "便當盒空空的，一粒飯也沒有：吃完了！"
+      },
+      "status": "seed",
+      "priority": 451,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "成",
+      "zhuyin": "ㄔㄥˊ",
+      "meaning": "to become; to complete",
+      "emoji": "🏗️",
+      "words": [
+        {
+          "text": "變成",
+          "emoji": "🦋"
+        },
+        {
+          "text": "完成",
+          "emoji": "✅"
+        },
+        {
+          "text": "成功",
+          "emoji": "🏆"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "一塊一塊疊上去，積木變成一座高高的大樓。"
+      },
+      "status": "seed",
+      "priority": 452,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "春",
+      "zhuyin": "ㄔㄨㄣ",
+      "meaning": "spring",
+      "emoji": "🌷",
+      "words": [
+        {
+          "text": "春天",
+          "emoji": "🌷"
+        },
+        {
+          "text": "春風",
+          "emoji": "🍃"
+        },
+        {
+          "text": "春捲",
+          "emoji": "🌯"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "春的下面有太陽：太陽暖暖的，花都開了。"
+      },
+      "status": "seed",
+      "priority": 453,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "夏",
+      "zhuyin": "ㄒㄧㄚˋ",
+      "meaning": "summer",
+      "emoji": "🍧",
+      "words": [
+        {
+          "text": "夏天",
+          "emoji": "☀️"
+        },
+        {
+          "text": "夏令營",
+          "emoji": "⛺"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "夏天好熱好熱，吃一大碗冰，牙齒都在發抖。"
+      },
+      "status": "seed",
+      "priority": 454,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "秋",
+      "zhuyin": "ㄑㄧㄡ",
+      "meaning": "autumn",
+      "emoji": "🥮",
+      "words": [
+        {
+          "text": "秋天",
+          "emoji": "🍁"
+        },
+        {
+          "text": "中秋",
+          "emoji": "🥮"
+        },
+        {
+          "text": "秋風",
+          "emoji": "🍂"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "秋的右邊有火：秋天的葉子紅紅的，像火一樣。"
+      },
+      "status": "seed",
+      "priority": 455,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "冬",
+      "zhuyin": "ㄉㄨㄥ",
+      "meaning": "winter",
+      "emoji": "⛄",
+      "words": [
+        {
+          "text": "冬天",
+          "emoji": "⛄"
+        },
+        {
+          "text": "冬眠",
+          "emoji": "🐻"
+        },
+        {
+          "text": "過冬",
+          "emoji": "🧣"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "冬的下面有兩點，像兩塊冰：冬天好冷，熊都去睡了。"
+      },
+      "status": "seed",
+      "priority": 456,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "西",
+      "zhuyin": "ㄒㄧ",
+      "meaning": "west; thing (in 東西)",
+      "emoji": "🌆",
+      "words": [
+        {
+          "text": "東西",
+          "emoji": "📦"
+        },
+        {
+          "text": "西瓜",
+          "emoji": "🍉"
+        },
+        {
+          "text": "西邊",
+          "emoji": "🌇"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "太陽從東邊出來，走了一整天，從西邊下山。"
+      },
+      "status": "seed",
+      "priority": 457,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "北",
+      "zhuyin": "ㄅㄟˇ",
+      "meaning": "north",
+      "emoji": "🐻‍❄️",
+      "words": [
+        {
+          "text": "北極熊",
+          "emoji": "🐻‍❄️"
+        },
+        {
+          "text": "台北",
+          "emoji": "🏙️"
+        },
+        {
+          "text": "北風",
+          "emoji": "🌬️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "一直往北走，走到最冷的地方，就會碰到北極熊。"
+      },
+      "status": "seed",
+      "priority": 458,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "遠",
+      "zhuyin": "ㄩㄢˇ",
+      "meaning": "far",
+      "emoji": "🛤️",
+      "words": [
+        {
+          "text": "很遠",
+          "emoji": "🔭"
+        },
+        {
+          "text": "遠方",
+          "emoji": "⛵"
+        },
+        {
+          "text": "永遠",
+          "emoji": "💞"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "遠有一條好長好長的路，要走很久很久才會到。"
+      },
+      "status": "seed",
+      "priority": 459,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "近",
+      "zhuyin": "ㄐㄧㄣˋ",
+      "meaning": "near",
+      "emoji": "🏘️",
+      "words": [
+        {
+          "text": "很近",
+          "emoji": "👀"
+        },
+        {
+          "text": "附近",
+          "emoji": "🏪"
+        },
+        {
+          "text": "靠近",
+          "emoji": "🤏"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "奶奶家就在隔壁，走兩步就到，好近好近。"
+      },
+      "status": "seed",
+      "priority": 460,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "衣",
+      "zhuyin": "ㄧ",
+      "meaning": "clothes",
+      "emoji": "👚",
+      "words": [
+        {
+          "text": "衣服",
+          "emoji": "👕"
+        },
+        {
+          "text": "雨衣",
+          "emoji": "🧥"
+        },
+        {
+          "text": "毛衣",
+          "emoji": "🧶"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "衣像一件衣服，上面是領子，兩邊是袖子。"
+      },
+      "status": "seed",
+      "priority": 461,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "褲",
+      "zhuyin": "ㄎㄨˋ",
+      "meaning": "trousers",
+      "emoji": "👖",
+      "words": [
+        {
+          "text": "褲子",
+          "emoji": "👖"
+        },
+        {
+          "text": "短褲",
+          "emoji": "🩳"
+        },
+        {
+          "text": "內褲",
+          "emoji": "🩲"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "兩隻腳穿進同一個洞，褲子就穿錯了！"
+      },
+      "status": "seed",
+      "priority": 462,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "雙",
+      "zhuyin": "ㄕㄨㄤ",
+      "meaning": "pair; double",
+      "emoji": "👯",
+      "words": [
+        {
+          "text": "一雙",
+          "emoji": "👟"
+        },
+        {
+          "text": "雙手",
+          "emoji": "🙌"
+        },
+        {
+          "text": "雙胞胎",
+          "emoji": "👯"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "雙的上面有兩隻小鳥，排在一起，剛好一雙。"
+      },
+      "status": "seed",
+      "priority": 463,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "襪",
+      "zhuyin": "ㄨㄚˋ",
+      "meaning": "sock",
+      "emoji": "🧦",
+      "words": [
+        {
+          "text": "襪子",
+          "emoji": "🧦"
+        },
+        {
+          "text": "臭襪子",
+          "emoji": "🤢"
+        },
+        {
+          "text": "毛襪",
+          "emoji": "🧶"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "襪子破了一個洞，大腳趾跑出來說：你好！"
+      },
+      "status": "seed",
+      "priority": 464,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "汽",
+      "zhuyin": "ㄑㄧˋ",
+      "meaning": "steam; car (in 汽車)",
+      "emoji": "🚙",
+      "words": [
+        {
+          "text": "汽車",
+          "emoji": "🚗"
+        },
+        {
+          "text": "汽水",
+          "emoji": "🥤"
+        },
+        {
+          "text": "汽船",
+          "emoji": "🚤"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "汽的左邊有三點水：水一直燒，好熱好熱，就變成白白的汽。"
+      },
+      "status": "seed",
+      "priority": 465,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "船",
+      "zhuyin": "ㄔㄨㄢˊ",
+      "meaning": "boat; ship",
+      "emoji": "🚢",
+      "words": [
+        {
+          "text": "小船",
+          "emoji": "⛵"
+        },
+        {
+          "text": "坐船",
+          "emoji": "🚢"
+        },
+        {
+          "text": "太空船",
+          "emoji": "🚀"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "船的左邊有一個舟，舟就是小船，在水上搖呀搖。"
+      },
+      "status": "seed",
+      "priority": 466,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "站",
+      "zhuyin": "ㄓㄢˋ",
+      "meaning": "to stand; station",
+      "emoji": "🚉",
+      "words": [
+        {
+          "text": "車站",
+          "emoji": "🚉"
+        },
+        {
+          "text": "站好",
+          "emoji": "🧍"
+        },
+        {
+          "text": "站起來",
+          "emoji": "🙋"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "站的左邊有一個立：兩隻腳站好不要動，等火車來。"
+      },
+      "status": "seed",
+      "priority": 467,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "停",
+      "zhuyin": "ㄊㄧㄥˊ",
+      "meaning": "to stop",
+      "emoji": "🛑",
+      "words": [
+        {
+          "text": "停車",
+          "emoji": "🅿️"
+        },
+        {
+          "text": "停下來",
+          "emoji": "✋"
+        },
+        {
+          "text": "不停",
+          "emoji": "🔁"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "紅燈亮了，車子停下來，讓小朋友先走。"
+      },
+      "status": "seed",
+      "priority": 468,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "帶",
+      "zhuyin": "ㄉㄞˋ",
+      "meaning": "to bring; belt",
+      "emoji": "🧳",
+      "words": [
+        {
+          "text": "帶路",
+          "emoji": "🧭"
+        },
+        {
+          "text": "鞋帶",
+          "emoji": "👟"
+        },
+        {
+          "text": "帶走",
+          "emoji": "🧳"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "出門要帶水、帶帽子，也帶我最愛的小熊。"
+      },
+      "status": "seed",
+      "priority": 469,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "路",
+      "zhuyin": "ㄌㄨˋ",
+      "meaning": "road",
+      "emoji": "🛣️",
+      "words": [
+        {
+          "text": "走路",
+          "emoji": "🚶"
+        },
+        {
+          "text": "馬路",
+          "emoji": "🛣️"
+        },
+        {
+          "text": "迷路",
+          "emoji": "🗺️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "路的左邊有一隻腳：腳走過去，就有一條路。"
+      },
+      "status": "seed",
+      "priority": 470,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "送",
+      "zhuyin": "ㄙㄨㄥˋ",
+      "meaning": "to give; to deliver",
+      "emoji": "📮",
+      "words": [
+        {
+          "text": "送禮物",
+          "emoji": "🎁"
+        },
+        {
+          "text": "送信",
+          "emoji": "📮"
+        },
+        {
+          "text": "送你",
+          "emoji": "💝"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "郵差叔叔騎車來送信，叮咚，有你的信！"
+      },
+      "status": "seed",
+      "priority": 471,
+      "media": [],
+      "feedback": [],
+      "scene": "fly"
+    },
+    {
+      "char": "收",
+      "zhuyin": "ㄕㄡ",
+      "meaning": "to receive; to put away",
+      "emoji": "📬",
+      "words": [
+        {
+          "text": "收到",
+          "emoji": "📬"
+        },
+        {
+          "text": "收玩具",
+          "emoji": "🧸"
+        },
+        {
+          "text": "收衣服",
+          "emoji": "👕"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "玩具玩完了，一個一個收進箱子裡。"
+      },
+      "status": "seed",
+      "priority": 472,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "買",
+      "zhuyin": "ㄇㄞˇ",
+      "meaning": "to buy",
+      "emoji": "🛒",
+      "words": [
+        {
+          "text": "買菜",
+          "emoji": "🥬"
+        },
+        {
+          "text": "買東西",
+          "emoji": "🛍️"
+        },
+        {
+          "text": "買票",
+          "emoji": "🎫"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "買的下面有一個貝：很久以前，大家用貝殼買東西。"
+      },
+      "status": "seed",
+      "priority": 473,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "賣",
+      "zhuyin": "ㄇㄞˋ",
+      "meaning": "to sell",
+      "emoji": "🏪",
+      "words": [
+        {
+          "text": "賣菜",
+          "emoji": "🥦"
+        },
+        {
+          "text": "賣東西",
+          "emoji": "🏪"
+        },
+        {
+          "text": "買賣",
+          "emoji": "💰"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "買戴上一頂帽子，就變成賣：來喔來喔，賣包子喔！"
+      },
+      "status": "seed",
+      "priority": 474,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "錢",
+      "zhuyin": "ㄑㄧㄢˊ",
+      "meaning": "money",
+      "emoji": "👛",
+      "words": [
+        {
+          "text": "零錢",
+          "emoji": "🪙"
+        },
+        {
+          "text": "錢包",
+          "emoji": "👛"
+        },
+        {
+          "text": "多少錢",
+          "emoji": "❓"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "錢的左邊有金：叮叮噹噹，錢掉進小豬撲滿裡。"
+      },
+      "status": "seed",
+      "priority": 475,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "需",
+      "zhuyin": "ㄒㄩ",
+      "meaning": "to need",
+      "emoji": "🚰",
+      "words": [
+        {
+          "text": "需要",
+          "emoji": "🙋"
+        },
+        {
+          "text": "不需要",
+          "emoji": "🙅"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "花需要水，魚需要水，我也需要喝水。"
+      },
+      "status": "seed",
+      "priority": 476,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "幫",
+      "zhuyin": "ㄅㄤ",
+      "meaning": "to help",
+      "emoji": "🧰",
+      "words": [
+        {
+          "text": "幫忙",
+          "emoji": "🤝"
+        },
+        {
+          "text": "幫手",
+          "emoji": "💪"
+        },
+        {
+          "text": "幫我",
+          "emoji": "🙏"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "爸爸修椅子，我幫忙拿鐵鎚，兩個人一起就好快。"
+      },
+      "status": "seed",
+      "priority": 477,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "忙",
+      "zhuyin": "ㄇㄤˊ",
+      "meaning": "busy",
+      "emoji": "🤹",
+      "words": [
+        {
+          "text": "幫忙",
+          "emoji": "🤝"
+        },
+        {
+          "text": "好忙",
+          "emoji": "😵"
+        },
+        {
+          "text": "很忙",
+          "emoji": "🏃"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "左手丟球、右手接球，嘴巴還要唱歌，好忙好忙！"
+      },
+      "status": "seed",
+      "priority": 478,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "祝",
+      "zhuyin": "ㄓㄨˋ",
+      "meaning": "to wish",
+      "emoji": "🎉",
+      "words": [
+        {
+          "text": "祝福",
+          "emoji": "🙏"
+        },
+        {
+          "text": "祝你",
+          "emoji": "🎂"
+        },
+        {
+          "text": "慶祝",
+          "emoji": "🎉"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "生日到了，大家拍手唱歌，祝你天天都開心。"
+      },
+      "status": "seed",
+      "priority": 479,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "福",
+      "zhuyin": "ㄈㄨˊ",
+      "meaning": "blessing; good fortune",
+      "emoji": "🏮",
+      "words": [
+        {
+          "text": "幸福",
+          "emoji": "😊"
+        },
+        {
+          "text": "祝福",
+          "emoji": "🙏"
+        },
+        {
+          "text": "福氣",
+          "emoji": "🧧"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "過年的時候，門上貼一個大大的福，好運就來了。"
+      },
+      "status": "seed",
+      "priority": 480,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "跟",
+      "zhuyin": "ㄍㄣ",
+      "meaning": "to follow; with",
+      "emoji": "🐤",
+      "words": [
+        {
+          "text": "跟我來",
+          "emoji": "🙋"
+        },
+        {
+          "text": "跟上",
+          "emoji": "🏃"
+        },
+        {
+          "text": "跟你",
+          "emoji": "👫"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "跟的左邊有一隻腳：小雞一隻一隻，跟在媽媽後面走。"
+      },
+      "status": "seed",
+      "priority": 481,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "陪",
+      "zhuyin": "ㄆㄟˊ",
+      "meaning": "to keep someone company",
+      "emoji": "🦮",
+      "words": [
+        {
+          "text": "陪我",
+          "emoji": "🧸"
+        },
+        {
+          "text": "陪你",
+          "emoji": "🐶"
+        },
+        {
+          "text": "陪伴",
+          "emoji": "💞"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "下雨天，小狗坐在旁邊陪我，一點也不無聊。"
+      },
+      "status": "seed",
+      "priority": 482,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "嗎",
+      "zhuyin": "˙ㄇㄚ",
+      "meaning": "(turns a sentence into a question)",
+      "emoji": "🙋‍♂️",
+      "words": [
+        {
+          "text": "好嗎",
+          "emoji": "👌"
+        },
+        {
+          "text": "是嗎",
+          "emoji": "😮"
+        },
+        {
+          "text": "可以嗎",
+          "emoji": "🙏"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "嗎的左邊有口：開口問別人，最後要加一個嗎。"
+      },
+      "status": "seed",
+      "priority": 483,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "呢",
+      "zhuyin": "˙ㄋㄜ",
+      "meaning": "(and you? what about…?)",
+      "emoji": "🦕",
+      "words": [
+        {
+          "text": "你呢",
+          "emoji": "👉"
+        },
+        {
+          "text": "人呢",
+          "emoji": "👀"
+        },
+        {
+          "text": "怎麼辦呢",
+          "emoji": "🤔"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "呢就是把問題丟給你：我喜歡恐龍，你呢？"
+      },
+      "status": "seed",
+      "priority": 484,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "吧",
+      "zhuyin": "˙ㄅㄚ",
+      "meaning": "(let's…)",
+      "emoji": "🎠",
+      "words": [
+        {
+          "text": "走吧",
+          "emoji": "🚶"
+        },
+        {
+          "text": "來吧",
+          "emoji": "🙌"
+        },
+        {
+          "text": "好吧",
+          "emoji": "👌"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "一起去公園玩吧！約朋友的時候，後面加一個吧。"
+      },
+      "status": "seed",
+      "priority": 485,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "哪",
+      "zhuyin": "ㄋㄚˇ",
+      "meaning": "which; where",
+      "emoji": "🗺️",
+      "words": [
+        {
+          "text": "哪裡",
+          "emoji": "📍"
+        },
+        {
+          "text": "哪個",
+          "emoji": "🤔"
+        },
+        {
+          "text": "哪天",
+          "emoji": "📅"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "我的襪子在哪裡？哎呀，在小狗的嘴巴裡！"
+      },
+      "status": "seed",
+      "priority": 486,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "啊",
+      "zhuyin": "˙ㄚ",
+      "meaning": "(softens a sentence)",
+      "emoji": "😃",
+      "words": [
+        {
+          "text": "好啊",
+          "emoji": "👍"
+        },
+        {
+          "text": "對啊",
+          "emoji": "😃"
+        },
+        {
+          "text": "來啊",
+          "emoji": "👋"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "好啊、對啊、來玩啊，開心的時候最愛說啊。"
+      },
+      "status": "seed",
+      "priority": 487,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "呀",
+      "zhuyin": "˙ㄧㄚ",
+      "meaning": "(softens a sentence)",
+      "emoji": "🤗",
+      "words": [
+        {
+          "text": "來呀",
+          "emoji": "👋"
+        },
+        {
+          "text": "對呀",
+          "emoji": "😄"
+        },
+        {
+          "text": "好呀",
+          "emoji": "👌"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "搖呀搖、跳呀跳，玩得好開心，就會說呀。"
+      },
+      "status": "seed",
+      "priority": 488,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "著",
+      "zhuyin": "˙ㄓㄜ",
+      "meaning": "(shows something is going on)",
+      "emoji": "🎾",
+      "words": [
+        {
+          "text": "看著",
+          "emoji": "👀"
+        },
+        {
+          "text": "笑著",
+          "emoji": "😄"
+        },
+        {
+          "text": "拿著",
+          "emoji": "🍭"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "小狗追著球跑，跑著跑著，撞到大樹了！"
+      },
+      "status": "seed",
+      "priority": 489,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "正",
+      "zhuyin": "ㄓㄥˋ",
+      "meaning": "just now; upright",
+      "emoji": "🍝",
+      "words": [
+        {
+          "text": "正在",
+          "emoji": "🍝"
+        },
+        {
+          "text": "正方形",
+          "emoji": "🟦"
+        },
+        {
+          "text": "真正",
+          "emoji": "💎"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "我正在吃麵，嘴巴滿滿的，等一下再說話。"
+      },
+      "status": "seed",
+      "priority": 490,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "像",
+      "zhuyin": "ㄒㄧㄤˋ",
+      "meaning": "to look like",
+      "emoji": "🖼️",
+      "words": [
+        {
+          "text": "好像",
+          "emoji": "🤔"
+        },
+        {
+          "text": "很像",
+          "emoji": "👯"
+        },
+        {
+          "text": "畫像",
+          "emoji": "🖼️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "像的右邊有一隻象：天上那朵雲，好像一隻大象！"
+      },
+      "status": "seed",
+      "priority": 491,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "張",
+      "zhuyin": "ㄓㄤ",
+      "meaning": "measure word for flat things; to open",
+      "emoji": "🐊",
+      "words": [
+        {
+          "text": "一張紙",
+          "emoji": "📄"
+        },
+        {
+          "text": "張開",
+          "emoji": "👐"
+        },
+        {
+          "text": "緊張",
+          "emoji": "😰"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "鱷魚張開大嘴巴，牙齒好多，快跑啊！"
+      },
+      "status": "seed",
+      "priority": 492,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "園",
+      "zhuyin": "ㄩㄢˊ",
+      "meaning": "park; garden",
+      "emoji": "🎡",
+      "words": [
+        {
+          "text": "公園",
+          "emoji": "🎠"
+        },
+        {
+          "text": "動物園",
+          "emoji": "🦁"
+        },
+        {
+          "text": "花園",
+          "emoji": "🌷"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "園的外面圍一圈，裡面有花、有樹，還有溜滑梯。"
+      },
+      "status": "seed",
+      "priority": 493,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "邊",
+      "zhuyin": "ㄅㄧㄢ",
+      "meaning": "side; edge",
+      "emoji": "🛋️",
+      "words": [
+        {
+          "text": "旁邊",
+          "emoji": "👈"
+        },
+        {
+          "text": "海邊",
+          "emoji": "🏖️"
+        },
+        {
+          "text": "左邊",
+          "emoji": "⬅️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "我坐中間，爸爸坐這一邊，媽媽坐那一邊。"
+      },
+      "status": "seed",
+      "priority": 494,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "片",
+      "zhuyin": "ㄆㄧㄢˋ",
+      "meaning": "slice; thin flat piece",
+      "emoji": "🍞",
+      "words": [
+        {
+          "text": "一片",
+          "emoji": "🍕"
+        },
+        {
+          "text": "照片",
+          "emoji": "📷"
+        },
+        {
+          "text": "卡片",
+          "emoji": "💌"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "切一片麵包，薄薄的，塗上甜甜的草莓醬。"
+      },
+      "status": "seed",
+      "priority": 495,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "朵",
+      "zhuyin": "ㄉㄨㄛˇ",
+      "meaning": "measure word for flowers and clouds",
+      "emoji": "🌺",
+      "words": [
+        {
+          "text": "花朵",
+          "emoji": "🌸"
+        },
+        {
+          "text": "一朵雲",
+          "emoji": "☁️"
+        },
+        {
+          "text": "耳朵",
+          "emoji": "👂"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "朵的下面有木：樹上開了一朵花，又開了一朵。"
+      },
+      "status": "seed",
+      "priority": 496,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "青",
+      "zhuyin": "ㄑㄧㄥ",
+      "meaning": "green",
+      "emoji": "🥦",
+      "words": [
+        {
+          "text": "青菜",
+          "emoji": "🥬"
+        },
+        {
+          "text": "青蛙",
+          "emoji": "🐸"
+        },
+        {
+          "text": "青草",
+          "emoji": "🌿"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "青是小草的顏色：青草、青菜，還有青蛙。"
+      },
+      "status": "seed",
+      "priority": 497,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "晴",
+      "zhuyin": "ㄑㄧㄥˊ",
+      "meaning": "sunny",
+      "emoji": "🌤️",
+      "words": [
+        {
+          "text": "晴天",
+          "emoji": "☀️"
+        },
+        {
+          "text": "放晴",
+          "emoji": "🌤️"
+        },
+        {
+          "text": "天晴",
+          "emoji": "🌈"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "晴的左邊有日：太陽出來了，今天是大晴天！"
+      },
+      "status": "seed",
+      "priority": 498,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "彩",
+      "zhuyin": "ㄘㄞˇ",
+      "meaning": "colorful",
+      "emoji": "🦚",
+      "words": [
+        {
+          "text": "彩色",
+          "emoji": "🎨"
+        },
+        {
+          "text": "彩虹",
+          "emoji": "🌈"
+        },
+        {
+          "text": "彩帶",
+          "emoji": "🎊"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "彩的右邊有三撇，像孔雀的羽毛，一條一條好多顏色。"
+      },
+      "status": "seed",
+      "priority": 499,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "色",
+      "zhuyin": "ㄙㄜˋ",
+      "meaning": "color",
+      "emoji": "🖍️",
+      "words": [
+        {
+          "text": "紅色",
+          "emoji": "🔴"
+        },
+        {
+          "text": "彩色",
+          "emoji": "🎨"
+        },
+        {
+          "text": "顏色",
+          "emoji": "🌈"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "紅色加黃色，猜猜看，變成什麼顏色？是橘色！"
+      },
+      "status": "seed",
+      "priority": 500,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "漂",
+      "zhuyin": "ㄆㄧㄠˋ",
+      "meaning": "pretty (in 漂亮)",
+      "emoji": "👗",
+      "words": [
+        {
+          "text": "漂亮",
+          "emoji": "👗"
+        },
+        {
+          "text": "好漂亮",
+          "emoji": "🤩"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "穿上新衣服，照一照鏡子，哇，好漂亮！"
+      },
+      "status": "seed",
+      "priority": 501,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "亮",
+      "zhuyin": "ㄌㄧㄤˋ",
+      "meaning": "bright",
+      "emoji": "🌕",
+      "words": [
+        {
+          "text": "月亮",
+          "emoji": "🌙"
+        },
+        {
+          "text": "漂亮",
+          "emoji": "👗"
+        },
+        {
+          "text": "天亮",
+          "emoji": "🌅"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "燈一開，房間亮了：原來怪獸的影子，是一件大衣。"
+      },
+      "status": "seed",
+      "priority": 502,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "奶",
+      "zhuyin": "ㄋㄞˇ",
+      "meaning": "milk; grandma (in 奶奶)",
+      "emoji": "🍼",
+      "words": [
+        {
+          "text": "牛奶",
+          "emoji": "🥛"
+        },
+        {
+          "text": "奶奶",
+          "emoji": "👵"
+        },
+        {
+          "text": "奶油",
+          "emoji": "🧈"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "早上喝一杯牛奶，嘴巴上面多了一圈白鬍子。"
+      },
+      "status": "seed",
+      "priority": 503,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "油",
+      "zhuyin": "ㄧㄡˊ",
+      "meaning": "oil",
+      "emoji": "🛢️",
+      "words": [
+        {
+          "text": "奶油",
+          "emoji": "🧈"
+        },
+        {
+          "text": "加油",
+          "emoji": "📣"
+        },
+        {
+          "text": "油油的",
+          "emoji": "🍟"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "油和水不一起玩：油滴進水裡，自己浮在上面。"
+      },
+      "status": "seed",
+      "priority": 504,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "咬",
+      "zhuyin": "ㄧㄠˇ",
+      "meaning": "to bite",
+      "emoji": "🌽",
+      "words": [
+        {
+          "text": "咬一口",
+          "emoji": "🍪"
+        },
+        {
+          "text": "咬到",
+          "emoji": "👅"
+        },
+        {
+          "text": "咬人",
+          "emoji": "🦟"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "咬的左邊有一個口：張開嘴巴，咔滋一口咬下去。"
+      },
+      "status": "seed",
+      "priority": 505,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "臭",
+      "zhuyin": "ㄔㄡˋ",
+      "meaning": "smelly",
+      "emoji": "🦨",
+      "words": [
+        {
+          "text": "好臭",
+          "emoji": "🤢"
+        },
+        {
+          "text": "臭腳丫",
+          "emoji": "🦶"
+        },
+        {
+          "text": "臭豆腐",
+          "emoji": "🍢"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "臭的下面有一隻犬：小狗鼻子最靈，聞到臭襪子就跑。"
+      },
+      "status": "seed",
+      "priority": 506,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "掉",
+      "zhuyin": "ㄉㄧㄠˋ",
+      "meaning": "to fall; to lose",
+      "emoji": "🧤",
+      "words": [
+        {
+          "text": "掉下來",
+          "emoji": "🍂"
+        },
+        {
+          "text": "掉牙齒",
+          "emoji": "🦷"
+        },
+        {
+          "text": "掉了",
+          "emoji": "❗"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "掉的左邊是手：手一滑，東西就掉在地上了。"
+      },
+      "status": "seed",
+      "priority": 507,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "滾",
+      "zhuyin": "ㄍㄨㄣˇ",
+      "meaning": "to roll",
+      "emoji": "🎳",
+      "words": [
+        {
+          "text": "打滾",
+          "emoji": "🐼"
+        },
+        {
+          "text": "滾下來",
+          "emoji": "🪨"
+        },
+        {
+          "text": "滾來滾去",
+          "emoji": "🎳"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "大石頭從山上咕嚕咕嚕滾下來，快跑啊！"
+      },
+      "status": "seed",
+      "priority": 508,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "撞",
+      "zhuyin": "ㄓㄨㄤˋ",
+      "meaning": "to bump into",
+      "emoji": "💥",
+      "words": [
+        {
+          "text": "撞到",
+          "emoji": "💥"
+        },
+        {
+          "text": "撞車",
+          "emoji": "🚗"
+        },
+        {
+          "text": "撞球",
+          "emoji": "🎱"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "走路不看前面，咚，一頭撞到大樹！"
+      },
+      "status": "seed",
+      "priority": 509,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "痛",
+      "zhuyin": "ㄊㄨㄥˋ",
+      "meaning": "painful; ache",
+      "emoji": "🤕",
+      "words": [
+        {
+          "text": "好痛",
+          "emoji": "😫"
+        },
+        {
+          "text": "肚子痛",
+          "emoji": "🤢"
+        },
+        {
+          "text": "頭痛",
+          "emoji": "🤕"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "跌倒了好痛，媽媽吹一吹，痛痛飛走了。"
+      },
+      "status": "seed",
+      "priority": 510,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "醒",
+      "zhuyin": "ㄒㄧㄥˇ",
+      "meaning": "to wake up",
+      "emoji": "🐓",
+      "words": [
+        {
+          "text": "醒來",
+          "emoji": "🌅"
+        },
+        {
+          "text": "叫醒",
+          "emoji": "⏰"
+        },
+        {
+          "text": "睡醒",
+          "emoji": "🥱"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "公雞大叫一聲，大家都醒了，小豬還在打呼。"
+      },
+      "status": "seed",
+      "priority": 511,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "才",
+      "zhuyin": "ㄘㄞˊ",
+      "meaning": "only just; talent",
+      "emoji": "🎹",
+      "words": [
+        {
+          "text": "剛才",
+          "emoji": "⏱️"
+        },
+        {
+          "text": "天才",
+          "emoji": "🧠"
+        },
+        {
+          "text": "才藝",
+          "emoji": "🎹"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "這首歌練了好多次，才會這麼好聽。"
+      },
+      "status": "seed",
+      "priority": 512,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "吹",
+      "zhuyin": "ㄔㄨㄟ",
+      "meaning": "to blow",
+      "emoji": "🎐",
+      "words": [
+        {
+          "text": "吹風",
+          "emoji": "🌬️"
+        },
+        {
+          "text": "吹泡泡",
+          "emoji": "🫧"
+        },
+        {
+          "text": "吹蠟燭",
+          "emoji": "🎂"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "吹的左邊有口：嘴巴用力吹一口氣，蠟燭就熄了。"
+      },
+      "status": "seed",
+      "priority": 513,
+      "media": [],
+      "feedback": [],
+      "scene": "fly"
+    },
+    {
+      "char": "泡",
+      "zhuyin": "ㄆㄠˋ",
+      "meaning": "bubble; to soak",
+      "emoji": "🛁",
+      "words": [
+        {
+          "text": "泡泡",
+          "emoji": "🫧"
+        },
+        {
+          "text": "泡澡",
+          "emoji": "🛁"
+        },
+        {
+          "text": "泡麵",
+          "emoji": "🍜"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "泡的右邊有一個包：水把空氣包起來，就變成泡泡。"
+      },
+      "status": "seed",
+      "priority": 514,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "池",
+      "zhuyin": "ㄔˊ",
+      "meaning": "pond; pool",
+      "emoji": "⛲",
+      "words": [
+        {
+          "text": "水池",
+          "emoji": "⛲"
+        },
+        {
+          "text": "游泳池",
+          "emoji": "🏊"
+        },
+        {
+          "text": "電池",
+          "emoji": "🔋"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "池的左邊有三點水：圍起來的一大池水，小魚在裡面游。"
+      },
+      "status": "seed",
+      "priority": 515,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "缸",
+      "zhuyin": "ㄍㄤ",
+      "meaning": "tank; big jar",
+      "emoji": "🐠",
+      "words": [
+        {
+          "text": "魚缸",
+          "emoji": "🐠"
+        },
+        {
+          "text": "水缸",
+          "emoji": "🏺"
+        },
+        {
+          "text": "浴缸",
+          "emoji": "🛁"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "大大的魚缸裡，金魚嘴巴一開一關，冒出小泡泡。"
+      },
+      "status": "seed",
+      "priority": 516,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "溫",
+      "zhuyin": "ㄨㄣ",
+      "meaning": "warm",
+      "emoji": "🌡️",
+      "words": [
+        {
+          "text": "溫水",
+          "emoji": "🚰"
+        },
+        {
+          "text": "溫暖",
+          "emoji": "🧣"
+        },
+        {
+          "text": "體溫",
+          "emoji": "🌡️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "用手摸一摸，不燙也不冰，剛剛好，就是溫的。"
+      },
+      "status": "seed",
+      "priority": 517,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "暖",
+      "zhuyin": "ㄋㄨㄢˇ",
+      "meaning": "warm",
+      "emoji": "🧣",
+      "words": [
+        {
+          "text": "溫暖",
+          "emoji": "🧣"
+        },
+        {
+          "text": "暖暖的",
+          "emoji": "🧤"
+        },
+        {
+          "text": "暖爐",
+          "emoji": "🔥"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "暖的左邊有日：冬天曬曬太陽，全身都暖起來。"
+      },
+      "status": "seed",
+      "priority": 518,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "被",
+      "zhuyin": "ㄅㄟˋ",
+      "meaning": "quilt; by (in 被咬了)",
+      "emoji": "🛌",
+      "words": [
+        {
+          "text": "被子",
+          "emoji": "🛌"
+        },
+        {
+          "text": "棉被",
+          "emoji": "🛏️"
+        },
+        {
+          "text": "被咬了",
+          "emoji": "🦟"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "被的左邊是衣：晚上蓋被子，好像穿一件大大的衣服。"
+      },
+      "status": "seed",
+      "priority": 519,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "棉",
+      "zhuyin": "ㄇㄧㄢˊ",
+      "meaning": "cotton",
+      "emoji": "🍭",
+      "words": [
+        {
+          "text": "棉花",
+          "emoji": "☁️"
+        },
+        {
+          "text": "棉被",
+          "emoji": "🛏️"
+        },
+        {
+          "text": "棉花糖",
+          "emoji": "🍭"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "棉的左邊是木：棉花開在樹枝上，白白軟軟的，像小雲。"
+      },
+      "status": "seed",
+      "priority": 520,
+      "media": [],
+      "feedback": [],
+      "scene": "grow"
+    },
+    {
+      "char": "氣",
+      "zhuyin": "ㄑㄧˋ",
+      "meaning": "air; angry (in 生氣)",
+      "emoji": "😤",
+      "words": [
+        {
+          "text": "生氣",
+          "emoji": "😡"
+        },
+        {
+          "text": "天氣",
+          "emoji": "🌤️"
+        },
+        {
+          "text": "氣球",
+          "emoji": "🎈"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "氣的裡面有一個米：煮飯的時候，熱熱的氣往上冒。"
+      },
+      "status": "seed",
+      "priority": 521,
+      "media": [],
+      "feedback": [],
+      "scene": "fly"
+    },
+    {
+      "char": "情",
+      "zhuyin": "ㄑㄧㄥˊ",
+      "meaning": "feeling",
+      "emoji": "🎭",
+      "words": [
+        {
+          "text": "心情",
+          "emoji": "😊"
+        },
+        {
+          "text": "表情",
+          "emoji": "🤪"
+        },
+        {
+          "text": "事情",
+          "emoji": "📋"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "情的左邊有一顆心：開心、生氣、難過，都是心情。"
+      },
+      "status": "seed",
+      "priority": 522,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "歌",
+      "zhuyin": "ㄍㄜ",
+      "meaning": "song",
+      "emoji": "🎼",
+      "words": [
+        {
+          "text": "唱歌",
+          "emoji": "🎤"
+        },
+        {
+          "text": "兒歌",
+          "emoji": "🎶"
+        },
+        {
+          "text": "歌手",
+          "emoji": "🧑‍🎤"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "歌的左邊有兩個可：可、可、可，好像在唱歌。"
+      },
+      "status": "seed",
+      "priority": 523,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "歡",
+      "zhuyin": "ㄏㄨㄢ",
+      "meaning": "happy; to like (in 喜歡)",
+      "emoji": "🥳",
+      "words": [
+        {
+          "text": "喜歡",
+          "emoji": "❤️"
+        },
+        {
+          "text": "歡迎",
+          "emoji": "👋"
+        },
+        {
+          "text": "歡呼",
+          "emoji": "🎉"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "歡迎歡迎！大家拍手又跳舞，好開心，就是歡。"
+      },
+      "status": "seed",
+      "priority": 524,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "享",
+      "zhuyin": "ㄒㄧㄤˇ",
+      "meaning": "to enjoy; to share (in 分享)",
+      "emoji": "🍿",
+      "words": [
+        {
+          "text": "分享",
+          "emoji": "🍿"
+        },
+        {
+          "text": "享受",
+          "emoji": "🛀"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "爆米花放在中間，你一口、我一口，大家一起分享。"
+      },
+      "status": "seed",
+      "priority": 525,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "受",
+      "zhuyin": "ㄕㄡˋ",
+      "meaning": "to receive; to bear",
+      "emoji": "🩹",
+      "words": [
+        {
+          "text": "受傷",
+          "emoji": "🤕"
+        },
+        {
+          "text": "享受",
+          "emoji": "🛀"
+        },
+        {
+          "text": "難受",
+          "emoji": "😣"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "膝蓋受傷了，貼上小貼布，過幾天就好了。"
+      },
+      "status": "seed",
+      "priority": 526,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "久",
+      "zhuyin": "ㄐㄧㄡˇ",
+      "meaning": "a long time",
+      "emoji": "⏳",
+      "words": [
+        {
+          "text": "好久",
+          "emoji": "⏳"
+        },
+        {
+          "text": "多久",
+          "emoji": "❓"
+        },
+        {
+          "text": "很久",
+          "emoji": "🐌"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "蝸牛走了好久好久，還沒走到葉子的另一邊。"
+      },
+      "status": "seed",
+      "priority": 527,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "常",
+      "zhuyin": "ㄔㄤˊ",
+      "meaning": "often; usual",
+      "emoji": "🪥",
+      "words": [
+        {
+          "text": "常常",
+          "emoji": "🔁"
+        },
+        {
+          "text": "平常",
+          "emoji": "🙂"
+        },
+        {
+          "text": "非常",
+          "emoji": "😲"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "我常常刷牙，蛀牙蟲常常哭。"
+      },
+      "status": "seed",
+      "priority": 528,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "但",
+      "zhuyin": "ㄉㄢˋ",
+      "meaning": "but",
+      "emoji": "👠",
+      "words": [
+        {
+          "text": "但是",
+          "emoji": "✋"
+        },
+        {
+          "text": "不但",
+          "emoji": "➕"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "這雙鞋好漂亮，但是太小了，腳穿不進去。"
+      },
+      "status": "seed",
+      "priority": 529,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "如",
+      "zhuyin": "ㄖㄨˊ",
+      "meaning": "if (in 如果); like",
+      "emoji": "🧚",
+      "words": [
+        {
+          "text": "如果",
+          "emoji": "💭"
+        },
+        {
+          "text": "比如",
+          "emoji": "👉"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "如果我有翅膀，就可以飛到雲上面睡午覺。"
+      },
+      "status": "seed",
+      "priority": 530,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "然",
+      "zhuyin": "ㄖㄢˊ",
+      "meaning": "then (in 然後)",
+      "emoji": "🌜",
+      "words": [
+        {
+          "text": "然後",
+          "emoji": "➡️"
+        },
+        {
+          "text": "突然",
+          "emoji": "⚡"
+        },
+        {
+          "text": "當然",
+          "emoji": "👍"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "先刷牙，然後上床，然後閉上眼睛，晚安。"
+      },
+      "status": "seed",
+      "priority": 531,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "而",
+      "zhuyin": "ㄦˊ",
+      "meaning": "and also (in 而且)",
+      "emoji": "🍓",
+      "words": [
+        {
+          "text": "而且",
+          "emoji": "➕"
+        },
+        {
+          "text": "然而",
+          "emoji": "🤔"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "草莓紅紅的，而且甜甜的，而且我的比較大！"
+      },
+      "status": "seed",
+      "priority": 532,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "於",
+      "zhuyin": "ㄩˊ",
+      "meaning": "at last (in 終於)",
+      "emoji": "🎊",
+      "words": [
+        {
+          "text": "終於",
+          "emoji": "🎉"
+        },
+        {
+          "text": "於是",
+          "emoji": "➡️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "等了好久好久，生日終於到了，耶！"
+      },
+      "status": "seed",
+      "priority": 533,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "始",
+      "zhuyin": "ㄕˇ",
+      "meaning": "to begin",
+      "emoji": "🎬",
+      "words": [
+        {
+          "text": "開始",
+          "emoji": "🎬"
+        },
+        {
+          "text": "原始人",
+          "emoji": "🦴"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "預備，開始！大家一起往前衝。"
+      },
+      "status": "seed",
+      "priority": 534,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "向",
+      "zhuyin": "ㄒㄧㄤˋ",
+      "meaning": "towards",
+      "emoji": "🌻",
+      "words": [
+        {
+          "text": "向前",
+          "emoji": "⬆️"
+        },
+        {
+          "text": "方向",
+          "emoji": "🧭"
+        },
+        {
+          "text": "向日葵",
+          "emoji": "🌻"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "向日葵的臉一直向著太陽，太陽走到哪，它就看到哪。"
+      },
+      "status": "seed",
+      "priority": 535,
+      "media": [],
+      "feedback": [],
+      "scene": "glow"
+    },
+    {
+      "char": "招",
+      "zhuyin": "ㄓㄠ",
+      "meaning": "to beckon",
+      "emoji": "🚕",
+      "words": [
+        {
+          "text": "招手",
+          "emoji": "👋"
+        },
+        {
+          "text": "招牌",
+          "emoji": "🪧"
+        },
+        {
+          "text": "招呼",
+          "emoji": "🙋"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "招的左邊是手：揮一揮手，計程車就停下來了。"
+      },
+      "status": "seed",
+      "priority": 536,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "輕",
+      "zhuyin": "ㄑㄧㄥ",
+      "meaning": "light (not heavy)",
+      "emoji": "🍃",
+      "words": [
+        {
+          "text": "很輕",
+          "emoji": "🎈"
+        },
+        {
+          "text": "輕輕的",
+          "emoji": "🪶"
+        },
+        {
+          "text": "年輕",
+          "emoji": "👱"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "一片葉子好輕好輕，風一吹，就飛到天上去。"
+      },
+      "status": "seed",
+      "priority": 537,
+      "media": [],
+      "feedback": [],
+      "scene": "fly"
+    },
+    {
+      "char": "低",
+      "zhuyin": "ㄉㄧ",
+      "meaning": "low",
+      "emoji": "🛖",
+      "words": [
+        {
+          "text": "低頭",
+          "emoji": "🙇"
+        },
+        {
+          "text": "很低",
+          "emoji": "⬇️"
+        },
+        {
+          "text": "高低",
+          "emoji": "🎢"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "低的左邊有一個人：門太低了，低下頭，才不會撞到。"
+      },
+      "status": "seed",
+      "priority": 538,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
+      "char": "萬",
+      "zhuyin": "ㄨㄢˋ",
+      "meaning": "ten thousand",
+      "emoji": "💰",
+      "words": [
+        {
+          "text": "一萬",
+          "emoji": "💰"
+        },
+        {
+          "text": "千萬",
+          "emoji": "🙅"
+        },
+        {
+          "text": "萬聖節",
+          "emoji": "🎃"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "一萬好大好大，要寫一個一，後面有四個零。"
+      },
+      "status": "seed",
+      "priority": 539,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "零",
+      "zhuyin": "ㄌㄧㄥˊ",
+      "meaning": "zero",
+      "emoji": "0️⃣",
+      "words": [
+        {
+          "text": "零分",
+          "emoji": "🥚"
+        },
+        {
+          "text": "零食",
+          "emoji": "🍭"
+        },
+        {
+          "text": "零錢",
+          "emoji": "🪙"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "零就是沒有：餅乾吃光光，盤子裡剩下零個。"
+      },
+      "status": "seed",
+      "priority": 540,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "文",
+      "zhuyin": "ㄨㄣˊ",
+      "meaning": "writing; language",
+      "emoji": "📜",
+      "words": [
+        {
+          "text": "中文",
+          "emoji": "🀄"
+        },
+        {
+          "text": "作文",
+          "emoji": "✍️"
+        },
+        {
+          "text": "文字",
+          "emoji": "🔤"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "好多好多字排在一起，就變成一篇文章。"
+      },
+      "status": "seed",
+      "priority": 541,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "國",
+      "zhuyin": "ㄍㄨㄛˊ",
+      "meaning": "country",
+      "emoji": "🏯",
+      "words": [
+        {
+          "text": "國王",
+          "emoji": "🤴"
+        },
+        {
+          "text": "國家",
+          "emoji": "🌏"
+        },
+        {
+          "text": "國旗",
+          "emoji": "🚩"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "國的外面有一個大框，像城牆，把大家保護在裡面。"
+      },
+      "status": "seed",
+      "priority": 542,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "您",
+      "zhuyin": "ㄋㄧㄣˊ",
+      "meaning": "you (polite)",
+      "emoji": "🧓",
+      "words": [
+        {
+          "text": "您好",
+          "emoji": "🙇"
+        },
+        {
+          "text": "謝謝您",
+          "emoji": "🙏"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "您比你多了一顆心：對爺爺奶奶說話，要說您。"
+      },
+      "status": "seed",
+      "priority": 543,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "珠",
+      "zhuyin": "ㄓㄨ",
+      "meaning": "bead; pearl",
+      "emoji": "📿",
+      "words": [
+        {
+          "text": "珍珠",
+          "emoji": "🦪"
+        },
+        {
+          "text": "眼珠",
+          "emoji": "👁️"
+        },
+        {
+          "text": "珠寶",
+          "emoji": "💎"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "珍珠奶茶裡，圓圓的珍珠排著隊，滾進嘴巴裡。"
+      },
+      "status": "seed",
+      "priority": 544,
+      "media": [],
+      "feedback": []
+    },
+    {
+      "char": "除",
+      "zhuyin": "ㄔㄨˊ",
+      "meaning": "to remove",
+      "emoji": "➗",
+      "words": [
+        {
+          "text": "除草",
+          "emoji": "🌿"
+        },
+        {
+          "text": "掃除",
+          "emoji": "🧹"
+        },
+        {
+          "text": "除了",
+          "emoji": "➖"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "花園的草太高了，爸爸拿機器來除草。"
+      },
+      "status": "seed",
+      "priority": 545,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
     }
   ],
   "production": {

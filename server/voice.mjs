@@ -16,10 +16,10 @@ import os from 'node:os'
 import { createHash } from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { ROOT, VOICE, loadCharacters } from './core.mjs'
-import { linesForEntry, FIXED_LINES, PARTNER_SERVES } from '../shared/voice-lines.mjs'
+import { linesForEntry, spokenFor, FIXED_LINES, PARTNER_SERVES, READINGS } from '../shared/voice-lines.mjs'
 import { radicalLines } from '../shared/radicals.mjs'
 import { bookLines } from '../shared/books.mjs'
-import { soundLines } from '../shared/phonetics.mjs'
+import { SOUNDS, soundLines } from '../shared/phonetics.mjs'
 import { spellLines } from '../shared/spells.mjs'
 import { storyLines } from '../shared/stories.mjs'
 import { nameLines } from '../shared/names.mjs'
@@ -42,11 +42,25 @@ function battleNames(){
   return fs.readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8')).name).filter(Boolean)
 }
 
-/** 音檔檔名：聲音＋句子的雜湊。換聲音就是另一組檔，舊的會在整批同步時清掉。 */
-export const voiceFile = (text) => createHash('sha1').update(`${VOICE_NAME}\n${text}`).digest('hex').slice(0, 16) + '.m4a'
+/** 音檔檔名：聲音＋句子的雜湊。換聲音就是另一組檔，舊的會在整批同步時清掉；改了讀音（spoken 跟原句不同）也會換檔名，才會重做。 */
+export const voiceFile = (text, spoken = text) =>
+  createHash('sha1').update(`${VOICE_NAME}\n${text}${spoken === text ? '' : `\n${spoken}`}`).digest('hex').slice(0, 16) + '.m4a'
 
 /** 一個字在孩子端會唸到的所有句子。句型跟畫面共用 shared/voice-lines.mjs，才會一字不差。 */
 export const textsForEntry = linesForEntry
+
+/** 要換讀音的句子 → 實際交給語音唸的文字（shared/voice-lines.mjs 的 READINGS）；沒列在裡面的照原句唸 */
+export function spokenTexts(db) {
+  const out = new Map()
+  const add = (char, text) => {
+    const spoken = spokenFor(char, text)
+    if (spoken !== text) out.set(text, spoken)
+  }
+  for (const entry of db.characters) if (READINGS[entry.char]) textsForEntry(entry).forEach((text) => add(entry.char, text))
+  // 聲音的家一個一個介紹家人：「種，念起來像重！」
+  for (const { forms, change, members } of SOUNDS) for (const [char, text] of [[forms[0], change], ...Object.entries(members)]) add(char, text)
+  return out
+}
 
 /** 整個字庫（含孩子端隱藏中的字，開放時才不用等）加上額外句子，去重。 */
 export function voiceTexts(db, extra = []) {
@@ -134,13 +148,14 @@ export function syncVoice({ texts, onProgress } = {}) {
   const run = async () => {
     fs.mkdirSync(VOICE, { recursive: true })
     const full = !texts && !SHARE
+    const spoken = spokenTexts(loadCharacters())
     const wanted = texts ? [...new Set(texts.filter(Boolean))] : allVoiceTexts()
     const index = loadVoiceIndex()
     if (index.voice !== VOICE_NAME) index.items = {}
     const items = full ? {} : { ...index.items }
     const todo = []
     for (const text of wanted) {
-      const file = voiceFile(text)
+      const file = voiceFile(text, spoken.get(text))
       const known = index.items[text]
       if (known?.file === file && fs.existsSync(path.join(VOICE, file))) items[text] = known
       else todo.push(text)
@@ -149,9 +164,9 @@ export function syncVoice({ texts, onProgress } = {}) {
     let written = 0
     const workers = Array.from({ length: PARALLEL }, async () => {
       for (let text = todo.shift(); text !== undefined; text = todo.shift()) {
-        const file = voiceFile(text)
+        const file = voiceFile(text, spoken.get(text))
         try {
-          const dur = await render(text, path.join(VOICE, file))
+          const dur = await render(spoken.get(text) ?? text, path.join(VOICE, file))
           items[text] = { file, dur }
           written++
           onProgress?.(written, text)

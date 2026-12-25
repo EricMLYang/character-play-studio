@@ -14,12 +14,29 @@ registerHooks({
 
 const { recall, RECALL_DAYS } = await import('../shared/domain.mjs')
 const { acceptEvent, applyEvent } = await import('../shared/play-events.mjs')
-const { setParts } = await import('../src/play/parts.ts')
+const { setParts, setSounds, soundsAlike } = await import('../src/play/parts.ts')
 const { pickDishes, dueDishes, pickDecoy, looksAlike, knownCount, requeue, recap, fillBelly, BURST } = await import('../src/play/dishes.ts')
 
 // 2026-10-17 10:00 台灣時間
 const at = '2026-10-17T02:00:00Z'
 const seq = (values) => { let i = 0; return () => values[i++ % values.length] }
+
+test('用聽的找字：聽起來一樣的字不擺在一起（只差聲調也算）', async () => {
+  const { pickDecoys } = await import('../src/play/puzzles.ts')
+  const z = { 他: 'ㄊㄚ', 她: 'ㄊㄚ', 它: 'ㄊㄚ', 做: 'ㄗㄨㄛˋ', 坐: 'ㄗㄨㄛˋ', 左: 'ㄗㄨㄛˇ', 山: 'ㄕㄢ', 口: 'ㄎㄡˇ' }
+  const all = Object.keys(z)
+  setSounds(all.map((char) => ({ char, zhuyin: z[char] })))
+  try {
+    assert.ok(soundsAlike('他', '她') && soundsAlike('坐', '左') && !soundsAlike('他', '山'))
+    for (let i = 0; i < 40; i++) {
+      assert.ok(!['她', '它'].includes(pickDecoy('他', all, all)), '「我要吃他！」盤子上不能有她、它')
+      assert.ok(pickDecoys('坐', '坐車', all, all, 2).every((c) => c !== '做' && c !== '左'))
+    }
+    // 不知道怎麼唸的字當作不一樣，不會因此沒有卡可以擺
+    setSounds([])
+    assert.equal(soundsAlike('他', '她'), false)
+  } finally { setSounds([]) }
+})
 
 test('a right answer waits longer before coming back; a wrong one comes back today', () => {
   let p = recall({ watched: {} }, '火', true, at)

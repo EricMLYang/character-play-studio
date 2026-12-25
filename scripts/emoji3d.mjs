@@ -6,6 +6,7 @@
 // 已經下載過的不會重抓。新劇本用到新的 emoji 時再跑一次就好。對不到 3D 圖的 emoji 會列出來，播放器照樣用原本的 emoji 字。
 import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { hasPublishedVideo } from '../shared/selection.mjs'
 
 const root = new URL('..', import.meta.url).pathname
 const outDir = join(root, 'public/emoji3d')
@@ -25,6 +26,12 @@ for (const clipDir of [join(root, 'src/anim/clips'), join(root, 'src/story/scene
 }
 // 主角館的貼紙、圖位可以是專門畫的圖（prop:，public/props/），不用下載
 for (const file of ['shared/stories.mjs', 'shared/names.mjs']) for (const m of readFileSync(join(root, file), 'utf8').matchAll(/emoji: '([^']+)'/g)) if (!/^(hero|prop):/.test(m[1])) used.add(m[1])
+
+// 字庫裡沒有影片、也沒有動畫的字：字卡上演的就是那張圖變成字，圖就是主角
+const clips = new Set(readdirSync(join(root, 'src/anim/clips')))
+for (const c of JSON.parse(readFileSync(join(root, 'data/characters.json'), 'utf8')).characters) {
+  if (c.emoji && !c.hidden && !hasPublishedVideo(c) && !clips.has(`${c.char}.ts`)) used.add(c.emoji)
+}
 
 const missing = [...used].filter((e) => !existsSync(join(outDir, `${codeOf(e)}.png`)))
 let notFound = []
