@@ -40,6 +40,18 @@ export const RADICAL_FX: Record<string, RadicalFx> = {
   dog:      { motion: 'walk',  emoji: '🐕', count: 1, glyph: 'none' },
   bug:      { motion: 'walk',  emoji: '🐛', count: 1, glyph: 'none' },
   bird:     { motion: 'orbit', emoji: '🐦', count: 1, glyph: 'sway' },
+  speech:   { motion: 'pop',   emoji: '🎵', count: 3, glyph: 'chomp' },
+  road:     { motion: 'walk',  emoji: '🚗', count: 1, glyph: 'none' },
+  cloth:    { motion: 'pop',   emoji: '👕', count: 2, glyph: 'sway' },
+  metal:    { motion: 'fall',  emoji: '🪙', count: 4, glyph: 'flicker' },
+  roof:     { motion: 'peek',  emoji: '🐱', count: 1, glyph: 'none' },
+  spirit:   { motion: 'rise',  emoji: '✨', count: 5, glyph: 'none' },
+  shell:    { motion: 'pop',   emoji: '🐚', count: 2, glyph: 'sway' },
+  strength: { motion: 'wave',  emoji: '💪', count: 1, glyph: 'grow' },
+  box:      { motion: 'orbit', emoji: '🚂', count: 1, glyph: 'none' },
+  child:    { motion: 'pop',   emoji: '🧸', count: 1, glyph: 'beat' },
+  ear:      { motion: 'pop',   emoji: '🔔', count: 2, glyph: 'beat' },
+  towel:    { motion: 'wave',  emoji: '🧣', count: 1, glyph: 'sway' },
 }
 
 /** 這一家的特效；沒列的（新加的家）回 null，畫面就只亮藍色、不演 */

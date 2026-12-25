@@ -1,7 +1,8 @@
 import type { CharEntry, Progress } from '../types'
-import { RADICALS, RADICAL_FIXED, familyOf, type Radical } from '../../shared/radicals.mjs'
+import { RADICALS, RADICAL_FIXED, alsoHas, familyOf, type Radical } from '../../shared/radicals.mjs'
 import { SOUNDS } from '../../shared/phonetics.mjs'
 import { LINES } from '../../shared/voice-lines.mjs'
+import { rimeOf } from '../../shared/zhuyin.mjs'
 import { wordsFor } from './puzzles'
 import { shuffle } from '../lib/random'
 
@@ -112,9 +113,11 @@ export function pickFinds(family: Family, families: Family[], progress: Progress
   }
   const answers = [...shuffle(family.list.filter((c) => !found[c.char]), random), ...shuffle(family.list.filter((c) => found[c.char]), random)]
     .slice(0, FIND_ROUNDS).map((c) => c.char)
-  // 聲音家的干擾字也不能念起來像；部首家的不能同部首
+  // 聲音家的干擾字也不能念起來像，押韻的也算（問「念起來像包」，草也像）；
+  // 部首家的不能同部首，住別家但裡面也看得到這個部首的也算（問「有口字旁」，加也有口）
+  const rimes = new Set(family.kind === 'sound' ? family.list.map((c) => rimeOf(c.zhuyin)).filter(Boolean) : [])
   const others = families.filter((f) => f.kind === family.kind && f.id !== family.id).flatMap((f) => f.list)
-    .filter((c) => !Object.hasOwn(family.members, c.char))
+    .filter((c) => !Object.hasOwn(family.members, c.char) && !rimes.has(rimeOf(c.zhuyin)) && !alsoHas(family.id, c.char))
   const seenOthers = others.filter((c) => progress.watched[c.char]).map((c) => c.char)
   const pool = [...new Set(seenOthers.length >= 4 ? seenOthers : others.map((c) => c.char))]
   return answers.map((char) => ({ char, options: shuffle([char, ...shuffle(pool, random).slice(0, 2)], random) }))

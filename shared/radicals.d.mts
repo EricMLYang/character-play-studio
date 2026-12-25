@@ -11,6 +11,8 @@ export type Radical = {
   members: Record<string, string>
 }
 export const RADICALS: Radical[]
+/** 這個字雖然住在別家，裡面也看得到這一家的部首 */
+export function alsoHas(family: string, char: string): boolean
 export function radicalById(id: unknown): Radical | undefined
 export function familyOf(char: string): Radical | undefined
 export const RADICAL_LINES: { ask: (r: Radical) => string; home: (r: Radical) => string }

@@ -103,6 +103,26 @@ test('find rounds: one family member per round with two characters from other fa
   }
 })
 
+test('找家人：別家的字裡也看得到這個部首、或押韻的，不拿來當干擾', async () => {
+  const { alsoHas } = await import('../shared/radicals.mjs')
+  const { rimeOf } = await import('../shared/zhuyin.mjs')
+  const library = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/characters.json'), 'utf8')).characters
+  const families = familiesIn(library)
+  // 加、路 裡面都有口；字 裡面有子：問「哪一個字有口字旁」時不能擺在旁邊
+  assert.ok(alsoHas('mouth', '加') && alsoHas('mouth', '路') && alsoHas('child', '字') && alsoHas('shell', '讀'))
+  for (const family of families.filter((f) => f.kind !== 'word')) {
+    for (const c of family.list) assert.ok(!alsoHas(family.id, c.char), `${c.char} 本來就住在 ${family.id}`)
+    const rimes = new Set(family.list.map((c) => rimeOf(c.zhuyin)))
+    for (let i = 0; i < 12; i++) for (const r of pickFinds(family, families, { watched: {} })) {
+      assert.equal(r.options.length, 3, `${family.id} 的干擾字不夠`)
+      for (const o of r.options.filter((o) => o !== r.char)) {
+        if (family.kind === 'radical') assert.ok(!alsoHas(family.id, o), `問 ${family.name}，${o} 裡面也有`)
+        else assert.ok(!rimes.has(rimeOf(library.find((c) => c.char === o).zhuyin)), `問${family.name}，${o} 也像`)
+      }
+    }
+  }
+})
+
 test('his name lives in three families', () => {
   const families = familiesIn(['楊', '林', '捷', '打', '睿', '眼'].map(entry))
   assert.deepEqual(nameFamilies('楊捷睿', families).map((h) => h.family.id), ['tree', 'hand', 'eye'])

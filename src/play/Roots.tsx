@@ -55,7 +55,8 @@ export default function Roots({ onScene, library, progress, want, path, onWalk, 
     const family = wantFamily ? families.find((f) => f.id === wantFamily) : wantChar ? familyFor(wantChar, families) : undefined
     return family ? { kind: 'story', family } : { kind: 'hall' }
   })
-  const hue = (family: Family) => families.indexOf(family) % 8
+  // 用 id 找：字庫重新整理後 families 是新的一批，手上這一家還是舊的那個物件，用 indexOf 會變成 -1、門牌沒有顏色
+  const hue = (family: Family) => Math.max(0, families.findIndex((f) => f.id === family.id)) % 8
   const total = families.reduce((n, f) => n + foundIn(f, progress), 0)
   const toHall = () => { stopSpeech(); setScreen({ kind: 'hall' }) }
   const { stopDone, nextStop } = stopAfter(path, 'family')
