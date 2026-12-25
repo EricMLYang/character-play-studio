@@ -2823,6 +2823,39 @@ const ALL_STORIES = [
       ] },
     ],
   },
+  {
+    // 樹上那塊點點大布是鐵甲龜的褲子：披風、船帆、曬衣繩的空位都是線索，孩子有機會比雷蛙先發現。
+    // 雷蛙帶電、鐵甲龜是鐵的，所以抱在一起會被電到
+    id: 'comeout', reelCover: true, title: '朋友，出來玩！', hero: 'boomfrog', emoji: '🛶',
+    pages: [
+      { id: 'go', text: '雷蛙要去找朋友玩。' },
+      { id: 'cloth', text: '樹上有大布，他拿來用。' },
+      { id: 'water', text: '朋友住在河那邊。' },
+      { id: 'ride', ask: '坐＿去！', all: true, options: [
+        { char: '車', emoji: '🚗', hint: '車，整個字一起來！', text: '車在水裡，開不動了！' },
+        { char: '船', emoji: '🛶', hint: '船，舟字旁！', text: '船也不走，他用嘴吹！' },
+      ] },
+      { id: 'sail', text: '船上有了大布，跑好快！' },
+      { id: 'call', text: '到了！朋友，出來玩！' },
+      { id: 'come', ask: '他＿來了！', options: [
+        { char: '飛', emoji: 'hero:ironturtle/shell', hint: '飛，整個字一起來！', text: '他飛來了！撞到雷蛙了！' },
+        { char: '出', emoji: 'hero:ironturtle/peek', hint: '出，下面開口！', text: '一隻手出來，說不要！', ok: true },
+      ] },
+      { id: 'why', text: '怎麼了？他躲在裡面哭。' },
+      { id: 'pants', text: '我的褲子不見了！' },
+      { id: 'give', ask: '把褲子＿給他！', options: [
+        { char: '丟', emoji: 'prop:crab-walk', hint: '丟，下面去！', text: '一丟，蟹穿上褲子跑了！' },
+        { char: '送', emoji: 'hero:ironturtle/show', hint: '送，走之底！', text: '他穿好褲子出來了！', ok: true },
+      ] },
+      { id: 'hug', text: '朋友出來了！抱一個！' },
+      { id: 'nosail', text: '船沒有大布了，怎麼開？' },
+      { id: 'engine', ask: '用＿來開船！', options: [
+        { char: '屁', emoji: 'prop:fart-cloud', hint: '屁，尸字頭！', text: '一個大屁，船飛上天了！', ok: true },
+        { char: '傘', emoji: 'prop:umbrella-flower', hint: '傘，上面人！', text: '傘一開，風把船帶走了！', ok: true },
+        { char: '魚', emoji: 'prop:fish', hint: '魚，下面四點！', text: '大魚來拉船，好快！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const STORIES = SHARE ? ALL_STORIES.filter((s) => !HOME_STORIES.includes(s.id)) : ALL_STORIES
