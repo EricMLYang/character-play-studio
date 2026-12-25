@@ -115,13 +115,17 @@ test('家長看的摘要：今天做了什麼、還不熟的字只算自己認�
 })
 
 test('帶路結束以後照今天的路走：手上的書讀完了就會有下一本，不會連續兩天沒有新書', () => {
-  const start = Date.parse('2026-10-01T02:00:00Z')
+  const opened = () => shelfOf(library, p).filter((b) => b.open).length
+  const start = Date.parse('2026-06-01T02:00:00Z')
   const now = (day, minute) => new Date(start + day * 86400000 + minute * 60000).toISOString()
   let p = { watched: {} }
   for (const c of new Set(FIRST_BOOKS.flatMap((id) => choiceChars(STORIES.find((s) => s.id === id))))) p = play(p, 'watch', { char: c }, now(0, 1))
   for (const id of FIRST_BOOKS) p = play(p, 'story', { char: id, done: true }, now(0, 2))
-  let dry = 0
-  for (let day = 1; day <= 45; day++) {
+  let dry = 0, day = 0
+  // 走到書櫃滿為止（約三個月）：只看頭一個半月會漏掉後段的斷層（門檻設 60 本時，第 73 天起連續 8 天沒有新書）
+  while (opened() < SHELF_FULL) {
+    day++
+    assert.ok(day <= 120, `四個月了書櫃還沒開滿（${opened()} 本）`)
     const today = now(day, 0).slice(0, 10)
     // 真的一個一個學：學完第一個字，第二個字會重新算過
     for (let i = 0; i < 2; i++) {
@@ -131,7 +135,7 @@ test('帶路結束以後照今天的路走：手上的書讀完了就會有下�
     }
     const book = shelfOf(library, p).find((b) => b.open && !b.count)
     dry = book ? 0 : dry + 1
-    assert.ok(dry < 2, `第 ${day} 天，已經連續 ${dry} 天沒有新書（打得開 ${shelfOf(library, p).filter((b) => b.open).length} 本）`)
+    assert.ok(dry < 2, `第 ${day} 天，已經連續 ${dry} 天沒有新書（打得開 ${opened()} 本）`)
     if (book) p = play(p, 'story', { char: book.story.id, done: true }, now(day, 5))
   }
 })
