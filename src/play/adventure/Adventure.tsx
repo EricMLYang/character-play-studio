@@ -121,7 +121,7 @@ export default function Adventure({ctx}:{ctx:GameContext}){
   }
   const again=()=>{emit('change');setBranch(-1);setStage(1);setHand(undefined);setTake(0)}
   return <div className="adventure" data-quest={q.id} data-step={stage}>
-    <SubBar title={q.icon+' '+q.title} stat={stage===3?'🏅 '+(log?.badges.length??0)+'/3':(stage+1)+' / 3'} onBack={exit} backLabel="← 回去"/>
+    <SubBar title={q.icon+' '+q.title} stat={stage===3?'🏅 '+(log?.badges.length??0)+'/3':(stage+1)+' / 3'} onBack={exit} backLabel={ctx.guided?'← 回首頁':'← 回去'}/>
     <main className="adv-game">
       <div className="adv-screen">
         <button className="adv-preview" aria-label="再看一次" onClick={()=>{if(stage===3)emit('replay');setTake(n=>n+1)}}>
@@ -146,9 +146,10 @@ export default function Adventure({ctx}:{ctx:GameContext}){
         {stage===3 && <>
           <Badge q={q} index={branch}/>
           <b>🏅 {q.paths[branch][3]}</b>
-          {!exhibit && <button className="adv-start" onClick={again}>🔄 換結局</button>}
-          <button className="adv-switch" onClick={exhibit?back:()=>walk({kind:'game',id:'town'})}>🏡 回小鎮</button>
-          {!exhibit && <button className="adv-switch" onClick={()=>walk({kind:"game",id:"home"})}>🌈 回首頁</button>}
+          {ctx.guided && <button className="adv-start" onClick={()=>walk({kind:'game',id:'home'})}>下一步 →</button>}
+          {!exhibit && <button className={ctx.guided?'adv-switch':'adv-start'} onClick={again}>🔄 換結局</button>}
+          {!ctx.guided && <button className="adv-switch" onClick={exhibit?back:()=>walk({kind:'game',id:'town'})}>🏡 回小鎮</button>}
+          {!exhibit && !ctx.guided && <button className="adv-switch" onClick={()=>walk({kind:"game",id:"home"})}>🌈 回首頁</button>}
         </>}
       </div>
     </main>

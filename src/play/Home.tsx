@@ -3,7 +3,7 @@ import {taiwanDay} from '../../shared/domain.mjs'
 import { Launch } from './adventure/Adventure'
 import { questWant } from '../../shared/adventures.mjs'
 import { GAGS } from '../../shared/gags.mjs'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { CharEntry, Progress } from '../types'
 import { hasMovie } from '../anim/clips'
 
@@ -17,7 +17,9 @@ import { nextPartner, STARS_PER } from './partners'
 import Mine from './Mine'
 import Buddy, { useReaction } from './Buddy'
 import { emojiArt } from './ui'
-import DeviceParent from './DeviceParent'
+import GuideBoard from './GuideBoard'
+import type { Guide } from './guide'
+import { playerName } from '../lib/playerName'
 import { STANDALONE } from '../lib/target'
 import ZhuyinPad, { ZhuyinMarked, ZhuyinOpen } from './ZhuyinPad'
 import { hasPick, pickText, type ZhuyinPick } from '../../shared/zhuyin.mjs'
@@ -39,13 +41,22 @@ export type ExploreMemo = { top: number; shelf: number; place: string }
 export default function Home({
   items, groups, total, watched, progress, stars, starCaps, allHaveMovies, starTotal, fullCount, todayCount, query, onQuery, filter, onFilter, onPick, onSurprise, onReset, places, onScreen, onRide, path, walked, onGo, made = [],
   zhuyin = null, zhuyinPool = [], onZhuyinToggle, onZhuyinPick, onZhuyinClear,
-  explore, onExplore, exploreMemo, road, setRoad,
+  explore, onExplore, exploreMemo, road, setRoad, guide, covered, onMore, onOpenAll, parentPanel,
 }: {
+  /** 新來的孩子（guide.ts）：首頁只放下一步，其他入口先收起來 */
+  guide?: Guide
+  /** 字卡蓋在上面（帶路的首頁先不講話） */
+  covered: boolean
+  onMore: () => void
+  onOpenAll: () => void
+  /** 單機版的家長面板（DeviceParent），長按 👪 打開 */
+  parentPanel: (onClose: () => void) => ReactNode
   /** 在自己逛逛（true）還是今天的路（false）。狀態在 PlayApp：進遊戲再回來要留著 */
   explore: boolean
   /** 打開／收起自己逛逛（收起來時 PlayApp 會把搜尋、篩選、注音清掉） */
   road: boolean
-  setRoad: (open:boolean)=>void
+  /** 不給就回到這個孩子平常的首頁（PlayApp 決定是哪一面） */
+  setRoad: (open?:boolean)=>void
   onExplore: (open: boolean) => void
   exploreMemo: { current: ExploreMemo }
   /** 他最近在魔法筆變出來的東西（magicWorld.ts 的 recentMade）：站在今天的路兩旁，點了去魔法筆 */
@@ -93,6 +104,8 @@ export default function Home({
   onZhuyinClear?: () => void
 }) {
   const [mine, setMine] = useState(false)
+  /** 家長面板開著 */
+  const [parent, setParent] = useState(false)
   /** 骰子正在轉（轉完才開那個字） */
   const [rolling, setRolling] = useState(false)
   /*
@@ -199,24 +212,26 @@ export default function Home({
         頂列（標題、星星、回今天的路、家長）→ 遊戲架（遊戲方塊）→ 找字工具列（左邊給孩子、右邊給家長）→ 字卡牆。
       */}
       <header className="home-bar">
-        <h1 className="home-title">字字樂園</h1>
+        <h1 className="home-title">{guide ? `${playerName()}的字字樂園` : '字字樂園'}</h1>
         {/* 星星存摺縮成頂列一顆：點了一樣打開「我的東西」 */}
         {(explore || !road) && <StarBank total={starTotal} onOpen={() => { tap(); setMine(true) }} />}
-        <button className="chip explore-toggle" aria-pressed={explore} onClick={() => { tap(); setRoad(false);onExplore(!explore) }}>
+        {!guide && <button className="chip explore-toggle" aria-pressed={explore} onClick={() => { tap(); setRoad();onExplore(!explore) }}>
           {explore ? '🌈 回首頁' : '🎲 自己逛逛'}
-        </button>
+        </button>}
         {!explore && road && <button className="chip" onClick={()=>setRoad(false)}>🌈 大冒險</button>}
-        <ParentGate />
+        <ParentGate open={parent} onOpen={setParent} panel={parentPanel} />
       </header>
 
-      {!explore && !road && <Launch progress={progress} quiet={mine} onRoad={()=>setRoad(true)} onScreen={onScreen}
+      {guide && <GuideBoard guide={guide} library={items} progress={progress} quiet={covered || parent} onGo={onGo} onMore={onMore} onToy={onScreen} onOpenAll={onOpenAll}
+        toys={guide.toys.flatMap((id) => places.filter((p) => p.id === id))} />}
+      {!guide && !explore && !road && <Launch progress={progress} quiet={mine} onRoad={()=>setRoad(true)} onScreen={onScreen}
         onStart={id=>onGo({kind:'game',id:'adventure',want:questWant('home',id)})}/>}
-      {!explore && road && (
+      {!guide && !explore && road && (
         <PathBoard stops={path} walked={walked} starTotal={starTotal} todayCount={todayCount} made={made}
           onGo={onGo} onMine={() => { tap(); setMine(true) }} onExplore={() => { tap(); onExplore(true) }} />
       )}
 
-      {!explore && experiments.length > 0 && <nav className="gag-shortcuts" aria-label="搞怪字研究所">
+      {!guide && !explore && experiments.length > 0 && <nav className="gag-shortcuts" aria-label="搞怪字研究所">
         <button onClick={() => onScreen('gag')} aria-label="搞怪字研究所">🧪<b>搞怪字</b></button>
         {experiments.map(g => {
           const left = 3 - (progress.gags?.[g.char]?.counts.filter(Boolean).length ?? 0)
@@ -440,9 +455,8 @@ function Empty({ total, query, filter, onReset }: { total: number; query: string
  * Studio 是家長的地方：要長按才進得去，孩子誤觸不會開到生成與回饋表單。
  * iPad 單機版沒有 Studio，長按打開匯出／還原紀錄的面板（DeviceParent）。
  */
-function ParentGate() {
+function ParentGate({ open, onOpen, panel }: { open: boolean; onOpen: (open: boolean) => void; panel: (onClose: () => void) => ReactNode }) {
   const [holding, setHolding] = useState(false)
-  const [panel, setPanel] = useState(false)
   const [hint, setHint] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   const hintTimer = useRef<number | undefined>(undefined)
@@ -452,7 +466,7 @@ function ParentGate() {
     setHolding(true)
     timer.current = window.setTimeout(() => {
       timer.current = undefined
-      if (STANDALONE) { setHolding(false); setPanel(true) } else location.href = '/studio'
+      if (STANDALONE) { setHolding(false); setHint(false); onOpen(true) } else location.href = '/studio'
     }, 900)
   }
   const cancel = () => {
@@ -481,7 +495,7 @@ function ParentGate() {
         onContextMenu={(e) => e.preventDefault()}
       >👪<span className="parent-label"> 家長（長按）</span></button>
       {hint && <div className="home-parent-hint" role="status">長按一秒才會進入家長專區</div>}
-      {STANDALONE && panel && <DeviceParent onClose={() => setPanel(false)} />}
+      {STANDALONE && open && panel(() => onOpen(false))}
     </>
   )
 }

@@ -263,8 +263,33 @@
 .name-form button { flex: none; padding: 0 20px; border-radius: 14px; background: var(--c5); color: #fff; font-weight: 700; }
 .name-form button:disabled { opacity: .45; }
 .name-form p { margin: 0; color: #B3261E; font-size: 14px; }
-.first-name img { height: 130px; }
-.first-name .mine-sheet > p { margin: 0; font-size: 15px; line-height: 1.5; text-align: center; }
+.first-name .mine-sheet { width: min(540px, 100%); padding: 22px 26px; gap: 12px; }
+.first-name h2 { display: flex; align-items: center; gap: 10px; font-size: 26px; }
+.first-name h2 img { height: 76px; }
+.first-name small { color: rgba(46,42,38,.68); font-size: 14px; text-align: center; }
+.how-to { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 9px; }
+.how-to li { display: flex; gap: 11px; align-items: center; padding: 10px 14px; border-radius: 18px; background: #fff; }
+.how-to li > span { font-size: 27px; line-height: 1; }
+.how-to p { margin: 0; font-size: 16px; line-height: 1.5; text-align: left; }
+/* 家長面板（DeviceParent.tsx）：學了什麼、怎麼陪、設定 */
+.mine-sheet.device-parent { width: min(540px, 100%); gap: 14px; }
+.device-parent section, .device-parent details { width: 100%; display: grid; gap: 8px; }
+.device-parent h3 { margin: 4px 0 0; font-size: 17px; }
+.device-parent section > p, .device-parent details p { text-align: left; }
+.device-parent details { display: block; padding: 10px 14px; border-radius: 16px; background: #fff; }
+.device-parent summary { font-weight: 700; min-height: 28px; cursor: pointer; }
+.device-parent ul:not(.how-to) { margin: 6px 0 0; padding: 0; list-style: none; line-height: 1.8; }
+.device-parent-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; background: #fff; font-size: 18px; font-weight: 700; }
+.device-parent .parent-today { width: 100%; padding: 12px 16px; border-radius: 18px; background: #FFF1CF; font-size: 17px; text-align: left; }
+.parent-today b { margin-right: 10px; }
+.parent-stats { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.parent-stats div { display: grid; justify-items: center; padding: 10px 4px; border-radius: 18px; background: #fff; }
+.parent-stats dd { margin: 0; font-size: 32px; font-weight: 800; line-height: 1.15; }
+.parent-stats dt { font-size: 14px; color: rgba(46,42,38,.7); }
+.parent-chars { display: flex; flex-wrap: wrap; gap: 6px; }
+.parent-chars b { font-family: var(--kai); font-size: 25px; line-height: 1; padding: 6px 7px; border-radius: 10px; background: #F3EEE4; }
+.parent-files { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.device-parent-btn.main { background: var(--c5); color: #fff; }
 .mine-stars { display: flex; align-items: baseline; gap: 6px; }
 .mine-star { font-size: 40px; line-height: 1; align-self: center; animation: nudge 4s ease-in-out infinite; }
 .mine-stars b { font-size: 44px; line-height: 1; }
@@ -380,6 +405,13 @@
   .mine-sheet { max-height: calc(100% - 10px); gap: 6px; padding: 12px 14px; }
   .mine-stars b { font-size: 30px; }
   .mine-star { font-size: 28px; }
+  /* 第一次打開：手機橫放時三句話在左、名字在右，不用捲就看得到「開始」 */
+  .first-name .mine-sheet { width: min(780px, 100%); display: grid; grid-template-columns: 1.25fr 1fr; gap: 6px 20px; align-items: center; padding: 14px 20px; }
+  .first-name h2 { grid-column: 1; font-size: 20px; }
+  .first-name h2 img { height: 48px; }
+  .first-name .how-to { grid-column: 1; grid-row: 2 / span 3; gap: 6px; }
+  .first-name .how-to li { padding: 7px 11px; }
+  .first-name .how-to p { font-size: 14px; }
 }
 @keyframes stopHop { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-12px) scale(.96, 1.04); } 55% { transform: translateY(0) scale(1.06, .94); } }
 .stop:active { transform: translateY(2px); }

@@ -27,8 +27,13 @@ import { Confetti, emojiArt, hueOf, hueVar } from './ui'
  * 流程狀態在 viewerFlow.ts；這裡只管畫面、計時器與音效。
  */
 export default function Viewer({
-  entry, count, resident, library, hues, puzzled, progress, prev, next, onGo, onJump, onClose, onBrowseVideos, onComplete, onTraced, onTown, onGame,
+  entry, count, resident, library, hues, puzzled, progress, prev, next, onGo, onJump, onClose, onBrowseVideos, onComplete, onTraced, onTown, onGame, guide,
 }: {
+  /**
+   * 帶路中（guide.ts）：只留影片、描字和「下一步」，其他岔路先收起來。
+   * left 是這個字之後還有幾個字要認識（從玩具裡打開的字沒有），next 是按鈕上的字
+   */
+  guide?: { left?: number; next: string; onNext: () => void }
   entry: CharEntry
   count: number
   /** 他在小鎮裡的這個字（沒搬進來就是 undefined），決定描完要說「搬進來了」還是「長大了」。 */
@@ -81,6 +86,10 @@ export default function Viewer({
     const from = inkBox(root.current?.querySelector('.stroke-canvas'))
     if (spell && entry.emoji && from) setConjure({ key: Date.now(), strokes, from, power: powerOf(writeLevel(resident), blind) })
     voice.current?.()
+    if (guide) {
+      voice.current = sayAll([entry.char, ...(guide.left === undefined ? [] : [guide.left ? FIXED_LINES.guideNextChar : FIXED_LINES.guideLastChar])], 0.85)
+      return
+    }
     const line = moved === 'in' ? FIXED_LINES.movedIn : moved === 'crown' ? FIXED_LINES.movedCrown
       : moved === 'grow' ? FIXED_LINES.movedGrow : null
     voice.current = sayAll([entry.char, ...(blind ? [FIXED_LINES.wroteBlind] : []), ...(line ? [line] : []),
@@ -163,8 +172,8 @@ export default function Viewer({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
-      else if (e.key === 'ArrowRight' && next) { swipe(); onGo(next) }
-      else if (e.key === 'ArrowLeft' && prev) { swipe(); onGo(prev) }
+      else if (e.key === 'ArrowRight' && next && !guide) { swipe(); onGo(next) }
+      else if (e.key === 'ArrowLeft' && prev && !guide) { swipe(); onGo(prev) }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -204,8 +213,9 @@ export default function Viewer({
       style={{ ['--hue' as any]: hueVar(hueOf(entry, hues)) }}>
       <header className="viewer-bar">
         <div className="viewer-exits">
-          <button className="viewer-close viewer-browse" onClick={onBrowseVideos}>← 🎬 回影片字卡</button>
-          <button className="viewer-close" onClick={onClose}>回剛才的字卡</button>
+          {guide ? <button className="viewer-close viewer-browse" onClick={onClose}>← 回首頁</button> : <>
+            <button className="viewer-close viewer-browse" onClick={onBrowseVideos}>← 🎬 回影片字卡</button>
+            <button className="viewer-close" onClick={onClose}>回剛才的字卡</button></>}
         </div>
         <button className="viewer-title" aria-label={`再聽一次「${entry.char}」`}
           onClick={() => say(entry.char, 0.7, speechVolume)}>
@@ -215,15 +225,15 @@ export default function Viewer({
           <span className="viewer-meaning">{covered ? '想一想' : plainMeaning(entry.meaning)}</span>
           <span className="viewer-say" aria-hidden>🔊</span>
         </button>
-        <StarBadge entry={entry} count={count} bump={done || traced} progress={progress} known={known}
-          onGame={onGame} onWrite={trace ? undefined : toggleTrace} />
+        {guide ? guide.left !== undefined && <b className="viewer-lesson">{guide.left ? `還有 ${guide.left} 個字` : '最後一個字！'}</b> : <StarBadge entry={entry} count={count} bump={done || traced} progress={progress} known={known}
+          onGame={onGame} onWrite={trace ? undefined : toggleTrace} />}
       </header>
 
       {origin && <OriginPlay char={entry.char} onClose={() => setOrigin(false)} />}
       {conjure && spell && entry.emoji && (
         <Conjure key={conjure.key} strokes={conjure.strokes} emoji={entry.emoji} act={spell.act} from={conjure.from} char={entry.char} sound={spell.sound} power={conjure.power} onDone={() => setConjure(null)} />
       )}
-      {!covered && (words.length > 0 || parts.length > 0 || hides.length > 0 || homes.length > 0 || hasOrigin(entry.char)) && (
+      {!guide && !covered && (words.length > 0 || parts.length > 0 || hides.length > 0 || homes.length > 0 || hasOrigin(entry.char)) && (
         <div className="band">
           <div className="band-words">{words.map((word) => (
             <button key={word.text} className="say-word" onClick={() => say(word.text, 0.8, speechVolume)} aria-label={`唸「${word.text}」`}>
@@ -307,13 +317,13 @@ export default function Viewer({
               : <div className="stage-zhuyin">{entry.zhuyin}</div>}
           </div>
         )}
-        {hook && (trace || (bare && phase !== 'object')) && (
+        {hook && !guide && (trace || (bare && phase !== 'object')) && (
           <button className="hook" onClick={() => say(hook, 0.85, 0.85)} aria-label={`聽這個字的小故事：${hook}`}>
             <span aria-hidden>💡</span>{hook}<span className="hook-say" aria-hidden>🔊</span>
           </button>
         )}
         {((done && !bare) || traced) && <Confetti key={`${round}-${traced}`} />}
-        {moved !== null && (
+        {!guide && moved !== null && (
           <button className="moved-in" onClick={onTown}>
             <span aria-hidden>🏡</span>
             {moved === 'in' ? `「${entry.char}」搬進你的小鎮了！` : moved === 'crown' ? `「${entry.char}」戴上皇冠了！👑` : `「${entry.char}」在小鎮長大了！`}
@@ -323,18 +333,20 @@ export default function Viewer({
       </div>
 
       <footer className="viewer-nav">
-        <button className="nav-btn" disabled={!prev} onClick={() => { swipe(); prev && onGo(prev) }}>
+        {!guide && <button className="nav-btn" disabled={!prev} onClick={() => { swipe(); prev && onGo(prev) }}>
           ← {prev ? <span className="nav-char">{prev.char}</span> : '上一個'}
-        </button>
+        </button>}
         <button className="nav-btn primary" onClick={replay}>🔁 再看一次</button>
         {!bare && (
           <button className="nav-btn write" onClick={toggleTrace}>
             {trace ? '🎬 回去看' : '✏️ 換你寫'}
           </button>
         )}
-        <button className="nav-btn" disabled={!next} onClick={() => { swipe(); next && onGo(next) }}>
+        {guide ? <button className={'nav-btn lesson-next' + (traced ? ' ready' : '')} disabled={!done && !count} onClick={() => { tap(); guide.onNext() }}>
+          {guide.next} →
+        </button> : <button className="nav-btn" disabled={!next} onClick={() => { swipe(); next && onGo(next) }}>
           {next ? <span className="nav-char">{next.char}</span> : '下一個'} →
-        </button>
+        </button>}
       </footer>
     </div>
   )

@@ -19,7 +19,7 @@ import { preloadVoice, say, stopSpeech, lasts } from '../lib/audio'
 import { withName } from '../lib/playerName'
 import { blip, cheer, magic, tap, whoosh } from '../lib/sfx'
 import { BLANK, STORY_FIXED, advances, askLead, beatOf, coverOf, filled, isChoice, type ChoicePage, type Story as Tale, type StoryOption } from '../../shared/stories.mjs'
-import { freeChoice, litIndex, missing, nextBook, shelfOf, yourTurn, type Book } from './stories'
+import { FEW_OPEN, nearFirst, freeChoice, litIndex, missing, nextBook, shelfOf, yourTurn, type Book } from './stories'
 import { gateQuestions, type GateQuestion } from './gateRules'
 import Gate from './Gate'
 import { Confetti, SubBar, emojiArt } from './ui'
@@ -48,7 +48,10 @@ type Reading = { book: Book; scenes: Scenes; turn: boolean; had: Set<string> }
 const RATE = 0.85
 const PUNCT = /[。！？，]/
 
-export default function Story({ onAdventure, onScene, library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onAnswer, onGate, onRead }: {
+export default function Story({ guided: guiding = false, want, onAdventure, onScene, library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onAnswer, onGate, onRead }: {
+  /** 帶路中（guide.ts）：want 是要直接打開的那本，讀完、返回都回首頁 */
+  guided?: boolean
+  want?: string
   onAdventure: (id:string)=>void
   onScene: (char: string) => void
   library: CharEntry[]
@@ -71,6 +74,8 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
   /** 他自己選了讓故事往下走的字：text 是填好的整句，ok 是第一次就選到 */
   onRead: (text: string, char: string, ok: boolean) => void
 }) {
+  // 進來那一刻決定：第五本讀完帶路就結束了，讀到一半不能換一套按鈕
+  const [guided] = useState(guiding)
   // 只放有戲可以演的故事（文字寫好、場景還沒寫的先不上架）
   const shelf = useMemo(() => shelfOf(library, progress).filter((b) => hasScenes(b.story.id)), [library, progress])
   const [tab,setTab]=useState<Tab>('all')
@@ -102,6 +107,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
   const [step, setStep] = useState<Step>('cover')
   /** 過三關（gateRules.ts）：進故事屋時、打開一本書時各看一次。open 是過了之後要打開的那本，進門那次沒有 */
   const [gate, setGate] = useState<{ questions: GateQuestion[]; open?: () => void } | undefined>(() => {
+    if (guided) return
     const questions = gateQuestions(library, progress)
     return questions && { questions }
   })
@@ -116,6 +122,9 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
   /** 剛剛點的那個字（跳一下） */
   const [poked, setPoked] = useState(-1)
   const openingId = useRef(0)
+  /** 帶路直接打開的那本 */
+  const direct = guided && want ? shelf.find((b) => b.story.id === want && b.open) : undefined
+  const opened = useRef(false)
   const timers = useRef<number[]>([])
   const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)) }
   const clear = () => { timers.current.forEach(clearTimeout); timers.current = [] }
@@ -129,7 +138,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
 
   useEffect(() => {
     preloadVoice([...Object.values(STORY_FIXED), ...shelf.map((b) => b.story.title)])
-    if (!gate) say(STORY_FIXED.storyHello, RATE)
+    if (!gate && !direct) say(STORY_FIXED.storyHello, RATE)
     return () => { openingId.current++; clear(); stopSpeech(); holdCelebrations(false) }
   }, [])
   // 故事還在演的時候，加冕、寶箱先等（跟魔法筆一樣）；讀完或回書架就放行
@@ -179,13 +188,19 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
     setLocal(prev=>({...prev,marks:{...prev.marks,[tale.id]:mark}}))
   },[tale,page,special,tried,picked,encore,step])
 
+  useEffect(() => {
+    if (!loaded || !direct || opened.current) return
+    opened.current = true
+    begin(direct, undefined, bookmark(direct, local) ? 'resume' : 'start', true)
+  }, [loaded])
+
   const showSecret=(b:Book)=>{
     if(!unlocked(b))return
     clear();stopSpeech();setSecret(b.story.id)
   }
   const begin = (b: Book, bonus?: Edition, mode:'start'|'resume'|'album'|'last'|'review'='start', passed=false) => {
     // 讀到一半的接著讀、翻貼紙簿不用過關；要看新的一本才要
-    const questions=passed||mode==='resume'||mode==='album'?undefined:gateQuestions(library,progress)
+    const questions=passed||guided||mode==='resume'||mode==='album'?undefined:gateQuestions(library,progress)
     if(questions){
       tap();clear();stopSpeech()
       setGate({questions,open:()=>begin(b,bonus,mode,true)})
@@ -351,6 +366,8 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
     }
     line(STORY_FIXED.storyDone)
     if (fresh.length) line(STORY_FIXED.storyNewSticker)
+    // 帶路時大按鈕是「完成」，就不要再說「再讀一次，選別的字」
+    if (guided) { if (!missing(book)) line(STORY_FIXED.storyAll); return }
     line(missing(book) ? STORY_FIXED.storyUnseen : STORY_FIXED.storyAll)
     if(unlocked(book)){line(V.ready);return}
     if (book.story.pages.some(freeChoice)) line(STORY_FIXED.storyEncore)
@@ -361,7 +378,12 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
     else if (done && next) line(next.say)
   }, [step])
 
-  const leave = () => { openingId.current++; clear(); stopSpeech(); setReading(null); setStep('cover'); setBeat('') }
+  const leave = () => {
+    openingId.current++; clear(); stopSpeech()
+    if (direct) { onBack(); return }
+    setReading(null); setStep('cover'); setBeat('')
+  }
+  const backTo = direct ? '← 回首頁' : '← 故事屋'
   /** 點句子裡的一個字：唸那個字（正在演的時候不搶話） */
   const poke = (c: string, i: number) => {
     if (step === 'play' || step === 'filled' || PUNCT.test(c) || c === BLANK) return
@@ -401,7 +423,9 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
     ] as const
     const active = sections.find(([id, , , count]) => id === section && count) ?? sections.find(s => s[3]) ?? sections[0]
     const category = active[0]
-    const shown=visibleBooks(shelf,local,tab)
+    // 打得開的還很少（剛開始玩）：能讀的、快要能讀的排前面。不然第一眼是整面鎖住的新書
+    const few=shelf.filter(b=>b.open).length<FEW_OPEN
+    const shown=few&&tab==='all'?nearFirst(shelf):visibleBooks(shelf,local,tab)
     const stat = category === 'books' ? `${shelf.filter(b => b.count > 0).length} / ${shelf.length} 本` : `${active[3]} 部`
     return (
       <div className="story">
@@ -466,7 +490,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
                   <Emoji emoji={b.story.emoji} className="story-cover-emoji" />
                 </span>
                 <b className="story-cover-title">{b.story.title}</b>
-                <span className="story-cover-tag">{!b.open ? '🔒' : tab==='gifts'&&gift?'🎁 看彩蛋':tab==='last'&&last?'⭐ 補貼紙':saved?'▶ 接著讀 '+(saved.index+1)+'/'+b.story.pages.length : b.count === 0 ? '🆕 新故事' : missing(b) ? `讀過 ${b.count} 次` : '👑 全部找到'}</span>
+                <span className="story-cover-tag">{!b.open ? (few ? `🔒 再認識 ${b.need.length} 個字` : '🔒') : tab==='gifts'&&gift?'🎁 看彩蛋':tab==='last'&&last?'⭐ 補貼紙':saved?'▶ 接著讀 '+(saved.index+1)+'/'+b.story.pages.length : b.count === 0 ? '🆕 新故事' : missing(b) ? `讀過 ${b.count} 次` : '👑 全部找到'}</span>
               </button>
               <button className="shelf-star" aria-pressed={liked} aria-label={'最愛「'+b.story.title+'」'}
                 onClick={()=>{
@@ -483,7 +507,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
                   </button>
                 : <div className="story-need">
                     <span>先認識</span>
-                    {b.need.map((c) => <button key={c} className="story-need-char" onClick={() => { tap(); onPick(c) }} aria-label={`看「${c}」的字卡`}>{c}</button>)}
+                    {(few?b.need.slice(0,4):b.need).map((c) => <button key={c} className="story-need-char" onClick={() => { tap(); onPick(c) }} aria-label={`看「${c}」的字卡`}>{c}</button>)}
                   </div>}
             </article>
           )})}
@@ -494,11 +518,11 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
 
   // ---------- 讀完：貼紙簿 ----------
   if (step === 'done') {
-    const adventure=questFor('stories',tale.id)
+    const adventure=guided?undefined:questFor('stories',tale.id)
     const left = missing(book)
     return (
       <div className="story">
-        <SubBar title={`📚 ${tale.title}`} onBack={leave} backLabel="← 故事屋" />
+        <SubBar title={`📚 ${tale.title}`} onBack={leave} backLabel={backTo} />
         <div className="story-done">
           <Confetti />
           <b className="story-done-title"><img src={coverSrc(tale)} alt="" draggable={false} />讀完了！</b>
@@ -522,18 +546,19 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
           </div>
           <p className="story-done-note">{left ? `還有 ${left} 張貼紙沒找到，試試別的字！` : '這本的貼紙全部找到了！'}</p>
           <div className="story-actions">
-            {unlocked(book)&&<button className="story-btn go" onClick={()=>showSecret(book)}>🎁 {EXTRAS[tale.id].title}</button>}
+            {guided&&<button className="story-btn go pulse" onClick={()=>{tap();leave()}}>完成 ✓</button>}
+            {!guided&&unlocked(book)&&<button className="story-btn go" onClick={()=>showSecret(book)}>🎁 {EXTRAS[tale.id].title}</button>}
             {adventure && <button className="story-btn go story-adventure" onClick={()=>{tap();clear();stopSpeech();onAdventure(adventure.id)}}>
               {adventure.icon} {adventure.title} →
             </button>}
             {tale.pages.filter(freeChoice).map(p => (
               <button key={p.id} className="story-btn" onClick={() => changeEnding(p)}>🌈 換結局</button>
             ))}
-            {tale.id === BREAKFAST_STORY && (
+            {!guided && tale.id === BREAKFAST_STORY && (
               <button className="story-btn go" onClick={() => { tap(); clear(); stopSpeech(); onBreakfast() }}>🥞 怪獸早餐店 →</button>
             )}
-            <button className={'story-btn' + (left ? ' go' : '')} onClick={() => begin(book, special)}>🔁 再讀一次</button>
-            {stopDone && nextStop
+            <button className={'story-btn' + (left && !guided ? ' go' : '')} onClick={() => begin(book, special)}>🔁 再讀一次</button>
+            {guided ? null : stopDone && nextStop
               ? <button className="story-btn go" onClick={() => { tap(); clear(); stopSpeech(); onWalk(nextStop.go) }}>下一站：{nextStop.icon} {nextStop.title} →</button>
               : <button className="story-btn" onClick={() => { tap(); leave() }}>📚 選別本</button>}
           </div>
@@ -552,7 +577,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
 
   return (
     <div className={`story step-${step}`}>
-      <SubBar title={`📚 ${tale.title}`} stat={at >= 0 ? `${at + 1} / ${tale.pages.length}` : undefined} onBack={encore ? album : leave} backLabel={encore ? "看貼紙 →" : "← 故事屋"} />
+      <SubBar title={`📚 ${tale.title}`} stat={at >= 0 ? `${at + 1} / ${tale.pages.length}` : undefined} onBack={encore ? album : leave} backLabel={encore ? "看貼紙 →" : backTo} />
       {step === 'bonus' && special && picked && choice
         ? <BonusShow edition={special} char={picked.char} onFinish={() => playOption(choice, picked)} />
         : <div className="story-page">
@@ -644,7 +669,7 @@ function StoryStage({ special, clip, run, playing, onTime, onEnd }: { special?: 
 }
 
 /** 封面那張圖的網址：一般是主角的 idle／happy；主演是公版人物（只有道具圖）的書用 cover 寫的那兩張 */
-function coverSrc(story: Tale, open = true) {
+export function coverSrc(story: Tale, open = true) {
   // 全程動畫直接用劇中角色合成封面，不走場景道具的切圖流程。
   if (story.reelCover) return '/story-covers/' + story.id + '.png'
   const art = coverOf(story, open)

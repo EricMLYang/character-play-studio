@@ -30,6 +30,10 @@ import { useRoute, type Route } from './route'
 import { STANDALONE } from '../lib/target'
 import { hasPlayerName } from '../lib/playerName'
 import { FirstName } from './NameForm'
+import DeviceParent from './DeviceParent'
+import { booksRead, guideFor } from './guide'
+import { FEW_OPEN } from './stories'
+import { guideOff, setGuideOff } from '../lib/guideSwitch'
 import './play.css'
 
 export type Filter = 'all' | 'video' | 'unwatched' | 'full'
@@ -51,7 +55,10 @@ export default function PlayApp() {
    * 狀態放在 Home 裡的話，從自己逛逛點了故事屋、按返回，就被丟回今天的路（爸爸 2026-11-24 回報的）。
    * 從哪裡出發就回哪裡：自己逛逛出發的回自己逛逛，今天的路出發的回今天的路。重新整理就回今天的路，不存起來。
    */
-  const [road,setRoad]=useState(false)
+  /** 首頁停在哪一面：今天的路（true）、大冒險（false）；沒選過就照他讀過幾本書決定（roadOpen） */
+  const [road,setRoad]=useState<boolean>()
+  /** 第一次打開剛填好名字：名字的家要照新名字重排 */
+  const [named,setNamed]=useState(false)
   const [explore, setExplore] = useState(false)
   /** 自己逛逛捲到哪、剛剛點了哪一格遊戲：Home 卸載又掛回來時照這個還原（Home.tsx 的 ExploreMemo） */
   const exploreMemo = useRef<ExploreMemo>({ top: 0, shelf: 0, place: '' })
@@ -113,7 +120,7 @@ export default function PlayApp() {
     const visible = browseCharacters(lib?.characters || [])
     const groups = groupMovies(visible.filter(hasMovie))
     return { groups, hues: hueMap(groups), all: [...groups.flatMap((g) => g.items), ...visible.filter((c) => !hasMovie(c))] }
-  }, [lib])
+  }, [lib, named])
   // 他在字火車組的詞，新的在前；詞裡有字被藏起來或拿掉影片就先不放
   const mine = useMemo<WordGroup[]>(() => {
     const byChar = new Map(groups.flatMap((g) => g.items).map((c) => [c.char, c]))
@@ -163,7 +170,15 @@ export default function PlayApp() {
   const held = useCelebrationsHeld()
   // 今天的路（today.ts）：走完要慶祝一次
   const path = useMemo(() => todayPath(all, progress), [all, progress])
-  const walked = pathDone(path)
+  // 新來的孩子先帶路（guide.ts）；more 是今天走完了還想再來一章，再讀完一本就收回去
+  const [more, setMore] = useState(0)
+  const [off, setOff] = useState(guideOff)
+  const reads = booksRead(progress)
+  const guide = useMemo(() => off ? undefined : guideFor(all, progress, { more: more === reads && more > 0, feed: partnerCount(starTotal) > 1 }), [all, progress, more, reads, off, starTotal])
+  const setGuide = (on: boolean) => { setOff(!on); void setGuideOff(!on).catch(() => {}) }
+  // 平常的首頁是大冒險；書還讀得不多的孩子停在今天的路，那裡一直看得到下一步
+  const roadOpen = !guide && (road ?? reads < FEW_OPEN)
+  const walked = !guide && pathDone(path)
   const before = useRef<{ stars: Map<string, number>; total: number; walked: boolean } | null>(null)
   useEffect(() => {
     // 字庫還沒載到的時候 progress 是空的，整份進度一進來會看起來像「剛剛拿到兩百顆星」
@@ -241,19 +256,26 @@ export default function PlayApp() {
   }, [sync])
 
   if (!lib) return <div className="boot">{error || '載入中…'}</div>
-  if (STANDALONE && !hasPlayerName()) return <div className="play"><Stage scene="home" /><FirstName /></div>
+  if (STANDALONE && !hasPlayerName()) return <div className="play"><Stage scene="home" /><FirstName onDone={() => setNamed(true)} /></div>
 
   const entry = all.find((c) => c.char === active)
   const index = items.findIndex((c) => c.char === active)
+  // 帶路時從首頁打開的是這一章的字：看完直接接下一個字，最後一個接故事；從玩具裡打開的看完就回去
+  const chapter = guide && screen === 'home' && (guide.step === 'learn' || guide.step === 'read') && guide.chars.some((c) => c.char === active)
+  const rest = chapter ? guide.chars.filter((c) => !c.done && c.char !== active) : []
+  const lesson = guide && (chapter ? {
+    left: rest.length, next: rest.length ? '下一個字' : '📖 讀故事',
+    onNext: () => rest.length ? go({ screen: 'home', char: rest[0].char }, { replace: true }) : enter('story', guide.book.story.id, true),
+  } : { next: '看完了', onNext: close })
   const ctx: GameContext = {
-    library: all, groups, hues, stars: starTotal, savedWords: mine.map((g) => g.key), progress, focus: path.flatMap((s) => s.chars), record, open, ride: startRide,
-    back: () => back({ screen: 'home' }), go: enter, want: route.want, path,
+    library: all, groups, hues, stars: starTotal, savedWords: mine.map((g) => g.key), progress, focus: path.flatMap((s) => s.chars), record, open, ride: startRide, guided: Boolean(guide),
+    back: () => back({ screen: 'home' }), go: enter, want: route.want, path: guide ? [] : path,
     // 從遊戲走到下一站：換掉這個遊戲（返回鍵回首頁，不是回剛剛玩完的遊戲）；開字就開在首頁上面
     walk: (next) => {
       if (!next) back({ screen: 'home' })
       else if (next.kind === 'char') go({ screen: 'home', char: next.char }, { replace: true })
       else if(next.id==='home'){
-        setRoad(false)
+        setRoad(undefined)
         showExplore(false)
         go({screen:'home'},{replace:true})
       } else enter(next.id, next.want, true)
@@ -261,7 +283,7 @@ export default function PlayApp() {
   }
 
   return (
-    <div className="play">
+    <div className={'play' + (guide ? ' guided' : '')}>
       {/* 底下那片景（stageScenes.ts）；自己畫背景的遊戲（games.tsx 的 ownStage）不放 */}
       {!game?.ownStage && <Stage scene={scene} />}
       <div className="screen" ref={home}>
@@ -289,7 +311,7 @@ export default function PlayApp() {
             onPick={open}
             onSurprise={surprise}
             onReset={reset}
-            road={road} setRoad={setRoad}
+            road={roadOpen} setRoad={setRoad}
             explore={explore}
             onExplore={showExplore}
             exploreMemo={exploreMemo}
@@ -306,6 +328,12 @@ export default function PlayApp() {
             path={path}
             walked={walked}
             made={madeByHim}
+            guide={guide}
+            covered={Boolean(entry || ride || chest || crown)}
+            onMore={() => setMore(reads)}
+            // 說了「整座樂園都打開了」，按下去就要看得到整架玩具；之後每天打開是今天的路
+            onOpenAll={() => { setGuide(false); showExplore(true) }}
+            parentPanel={(onClose) => <DeviceParent library={all} progress={progress} guided={Boolean(guide)} onGuide={setGuide} onClose={onClose} />}
             onGo={(go) => {
               if (!go) surprise()
               else if (go.kind === 'char') open(go.char)
@@ -335,6 +363,7 @@ export default function PlayApp() {
           onTraced={(e, strokes, blind) => record({ kind: 'trace', char: e.char, strokes, ...(blind ? { blind: true } : {}) })}
           onTown={() => go({ screen: 'town' }, { replace: true })}
           onGame={(id, want) => enter(id, want, true)}
+          guide={lesson}
         />
       )}
       {ride && (

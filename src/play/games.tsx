@@ -70,6 +70,8 @@ export type GameContext = {
   path: Stop[]
   /** 走到今天的路上的某一站（換掉目前這個遊戲，返回鍵回首頁） */
   walk: (go: StopGo) => void
+  /** 正在帶路（guide.ts）：做完這件事就回首頁看下一步，先不給其他岔路 */
+  guided: boolean
   /** 去另一個遊戲（小鎮的夥伴那一排會用） */
   go: (id: string, want?:string) => void
   /**
@@ -108,6 +110,7 @@ export const GAMES: Game[] = [
     subtitle: (p) => { const n = Object.values(p.stories || {}).reduce((sum, s) => sum + Object.keys(s.seen || {}).length, 0); return n ? `${n} 張貼紙` : '你讀的字會演出來' },
     render: (ctx) => (
       <Story onAdventure={id=>ctx.go('adventure',questWant('story',id))} onScene={char => ctx.record({ kind: 'partScene', char })} library={ctx.library} progress={ctx.progress} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
+        guided={ctx.guided} want={ctx.want}
         onBreakfast={() => ctx.go('breakfast')}
         onSticker={(story, beat) => ctx.record({ kind: 'story', char: story, beat })}
         onDone={(story) => ctx.record({ kind: 'story', char: story, done: true })}

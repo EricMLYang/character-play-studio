@@ -65,6 +65,13 @@ export const yourTurn = (book: Pick<Book, 'count'>) => book.count >= 1
 export const storyToday = (progress: Progress, today = taiwanDay()) =>
   Object.values(progress.stories || {}).some((log) => log.count > 0 && taiwanDay(log.completed ?? log.last) === today)
 
+/** 打得開的書不到這個數就算剛開始：書架改排「快能讀的在前」，新字先教能打開書的 */
+export const FEW_OPEN = 20
+
+/** 能讀的（沒讀過的先）、再來是差最少字的 */
+export const nearFirst = (shelf: Book[]) => [...shelf].sort((a, b) =>
+  a.need.length - b.need.length || Number(a.count > 0) - Number(b.count > 0))
+
 /** 看了這個字會多打開哪幾本（只差這一個字的）：今天的新字優先挑這種 */
 export function opensWith(char: string, shelf: Book[]) {
   return shelf.filter((b) => b.need.length === 1 && b.need[0] === char)

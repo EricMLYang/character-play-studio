@@ -80,6 +80,16 @@ export const FIXED_LINES = {
   pathStory: '去故事屋！你讀的字，會決定故事怎麼演！',
   pathHome: '回家囉！去小鎮看看！',
   pathAllDone: '今天的路走完了！好厲害！',
+  /** 帶路（src/play/guide.ts）：全新的孩子頭五本書，每一步一句 */
+  guideRescue: '小豬凍住了！快去救牠！',
+  guideLearn: '認識這幾個字，就能打開一本新故事！',
+  guideRead: '字都認識了！故事打開了，快來讀！',
+  guideRest: '今天的故事讀完了！明天還有新故事！',
+  guideToy: '打開一個新玩具了！按按看！',
+  guideGrad: '五本故事都讀完了！整座樂園都打開了！',
+  guideTap: '按橘色的大按鈕，就可以出發！',
+  guideNextChar: '好棒！再來認識下一個字！',
+  guideLastChar: '好棒！字都認識了，去讀故事！',
   /** 今日戰報（src/play/DayCard.tsx）：後面一個一個接今天的字 */
   dayCard: '今天你認識了這些字！',
   /** 字卡上「以前長這樣」（src/play/origins.ts）：前面先唸那個字 */
