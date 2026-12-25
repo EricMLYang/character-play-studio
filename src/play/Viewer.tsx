@@ -31,9 +31,10 @@ export default function Viewer({
 }: {
   /**
    * 帶路中（guide.ts）：只留影片、描字和「下一步」，其他岔路先收起來。
-   * left 是這個字之後還有幾個字要認識（從玩具裡打開的字沒有），praise 是描完接著說的話，next 是按鈕上的字
+   * left 是這個字之後還有幾個字要認識（從玩具裡打開的字沒有），praise 是描完接著說的話，next 是按鈕上的字；
+   * skim：筆畫很多，看過就好，不自動切到描字（guide.ts 的 SKIM）
    */
-  guide?: { left?: number; praise?: string; next: string; onNext: () => void }
+  guide?: { left?: number; praise?: string; next: string; skim?: boolean; onNext: () => void }
   entry: CharEntry
   count: number
   /** 他在小鎮裡的這個字（沒搬進來就是 undefined），決定描完要說「搬進來了」還是「長大了」。 */
@@ -64,8 +65,8 @@ export default function Viewer({
   const { round, phase, done, trace, traced, moved, noStrokes } = state
   /** 有影片、但沒有筆順檔的字：看完就可以往下走 */
   const [noTrace, setNoTrace] = useState(false)
-  /** 帶路時「下一步」什麼時候變成主角：描完，或這個字沒得描 */
-  const ready = traced || (done && (noTrace || noStrokes))
+  /** 帶路時「下一步」什麼時候變成主角：描完，或這個字沒得描、不用描 */
+  const ready = traced || (done && (noTrace || noStrokes || Boolean(guide?.skim)))
   const source = pickSource(entry, broken)
   const bare = source.kind === 'card'
   const root = useRef<HTMLDivElement>(null)
@@ -131,6 +132,10 @@ export default function Viewer({
   const endMedia = () => {
     finish()
     clearTimeout(toTrace.current)
+    if (guide?.skim) {
+      voice.current = sayAll([entry.char, ...(guide.praise ? [guide.praise] : [])], 0.85)
+      return
+    }
     toTrace.current = window.setTimeout(() => dispatch({ type: 'trace', on: true }), 900)
   }
   const toggleTrace = () => {

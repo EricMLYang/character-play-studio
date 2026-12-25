@@ -32,7 +32,7 @@ import { STANDALONE } from '../lib/target'
 import { hasPlayerName } from '../lib/playerName'
 import { FirstName } from './NameForm'
 import DeviceParent from './DeviceParent'
-import { booksRead, guideFor } from './guide'
+import { SKIM, booksRead, guideFor } from './guide'
 import { FEW_OPEN } from './stories'
 import { guideOff, setGuideOff } from '../lib/guideSwitch'
 import { useNudge } from './useNudge'
@@ -274,7 +274,7 @@ export default function PlayApp() {
   const friends = path.find((s) => s.id === 'new')?.chars ?? []
   const friendsLeft = friends.filter((c) => c !== active && !progress.watched[c])
   const lesson = guide ? (chapter ? {
-    left: rest.length, praise: rest.length ? FIXED_LINES.guideNextChar : FIXED_LINES.guideLastChar, next: rest.length ? '下一個字' : '📖 讀故事',
+    skim: SKIM.has(active ?? ''), left: rest.length, praise: rest.length ? FIXED_LINES.guideNextChar : FIXED_LINES.guideLastChar, next: rest.length ? '下一個字' : '📖 讀故事',
     onNext: () => rest.length ? go({ screen: 'home', char: rest[0].char }, { replace: true }) : enter('story', guide.book.story.id, true),
   } : { next: '看完了', onNext: close })
     : early && roadOpen && !explore && screen === 'home' && active && friends.includes(active) ? {

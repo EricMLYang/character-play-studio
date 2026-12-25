@@ -36,7 +36,7 @@ export default function NameForm({ cta = '存好', onSaved }: { cta?: string; on
 export function HowTo() {
   return (
     <ul className="how-to">
-      <li><span aria-hidden>📖</span><p><b>一天一本故事，大約 10 分鐘。</b>認識兩三個字，就能讀一本會演給他看的故事。</p></li>
+      <li><span aria-hidden>📖</span><p><b>一天一本故事，大約 10 分鐘。</b>認識三四個字，就能讀一本會演給他看的故事。</p></li>
       <li><span aria-hidden>🔊</span><p><b>請打開聲音。</b>每一步都會唸出來，還不識字也能自己玩。</p></li>
       <li><span aria-hidden>🙂</span><p><b>選錯、寫歪都沒關係。</b>故事照樣會演，陪他一起笑就好。</p></li>
     </ul>

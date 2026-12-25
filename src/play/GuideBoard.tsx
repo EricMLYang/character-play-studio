@@ -106,7 +106,8 @@ export default function GuideBoard({ guide, library, progress, quiet, toys, onGo
         </button>
       )}
       {step === 'learn' && (
-        <div className="guide-art guide-chars" style={{ ['--n' as any]: chars.length }}>
+        // 手機上一排放三個；剛好四個字的時候排成兩個兩個，不要第四個自己落單
+        <div className="guide-art guide-chars" style={{ ['--n' as any]: chars.length, ['--cols' as any]: chars.length === 4 ? 2 : 3 }}>
           {chars.map((c) => (
             <button key={c.char} className={(c.done ? 'done' : '') + (c.char === next ? ' now' : '')}
               aria-label={c.done ? `再看一次「${c.char}」` : `認識「${c.char}」`} onClick={() => leave(() => onGo({ kind: 'char', char: c.char }))}>

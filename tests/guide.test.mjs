@@ -9,7 +9,7 @@ registerHooks({ resolve(specifier, context, next) {
     throw error
   }
 } })
-const { FIRST_BOOKS, GUIDE_BOOKS, GUIDE_WORDS, TOYS, guideFor, isNew } = await import('../src/play/guide.ts')
+const { FIRST_BOOKS, GUIDE_BOOKS, GUIDE_WORDS, SKIM, TOYS, guideFor, isNew } = await import('../src/play/guide.ts')
 const { parentReport } = await import('../src/play/parentReport.ts')
 const { recordEvent } = await import('../shared/play-events.mjs')
 const { todayPath } = await import('../src/play/today.ts')
@@ -20,6 +20,9 @@ const library = JSON.parse(fs.readFileSync(new URL('../data/characters.json', im
 const known = (c) => library.some((e) => e.char === c)
 const at = (day, minute = 0) => new Date(Date.parse(`2026-12-0${day}T02:00:00Z`) + minute * 60000).toISOString()
 const dayOf = (day) => `2026-12-0${day}`
+const strokes = (c) => JSON.parse(fs.readFileSync(new URL(`../public/strokes/${c}.json`, import.meta.url), 'utf8')).strokes.length
+/** 第幾本要認的字（照書裡出現的順序） */
+const charsAt = (i) => choiceChars(STORIES.find((s) => s.id === FIRST_BOOKS[i]))
 let n = 0
 /** 照真的紀錄規則記一筆：帶路只看紀錄，走法要跟孩子真的玩一樣 */
 const play = (progress, kind, body, when) => {
@@ -54,18 +57,18 @@ test('從空的紀錄一路照大按鈕走：第一天就讀到第一本，五�
     assert.equal(last.step, day === GUIDE_BOOKS ? 'grad' : 'rest')
     assert.deepEqual(last.toys, TOYS.slice(0, day), '讀完一本多開一個玩具')
     assert.deepEqual(last.books.map((b) => b.story.id), FIRST_BOOKS.slice(0, day))
-    assert.ok(seen.filter((s) => s === 'learn').length <= 3, `第 ${day} 天最多三個新字`)
+    assert.ok(seen.filter((s) => s === 'learn').length <= 4, `第 ${day} 天最多四個新字`)
   }
-  assert.ok(learned.length <= 15, `五本書一共 ${learned.length} 個新字`)
+  assert.ok(learned.length <= 18, `五本書一共 ${learned.length} 個新字`)
   assert.equal(guideFor(library, p, { today: dayOf(6) }), undefined, '隔天就是一般的首頁')
 })
 
 test('今天讀完了還想再來：下一章照樣接得上；隔天沒按也會自己換下一章', () => {
   let p = rescue({ watched: {} }, 1)
-  for (const c of ['蛙', '蛇', '星']) p = play(p, 'watch', { char: c }, at(1))
-  p = play(p, 'story', { char: 'fishing', done: true }, at(1, 5))
+  charsAt(0).forEach((c, i) => { p = play(p, 'watch', { char: c }, at(1, i)) })
+  p = play(p, 'story', { char: FIRST_BOOKS[0], done: true }, at(1, 5))
   assert.equal(guideFor(library, p, { today: dayOf(1) }).step, 'rest')
-  assert.deepEqual(guideFor(library, p, { today: dayOf(1) }).today, ['蛙', '蛇', '星'])
+  assert.deepEqual(guideFor(library, p, { today: dayOf(1) }).today, charsAt(0))
   const more = guideFor(library, p, { today: dayOf(1), more: true })
   assert.equal(more.step, 'learn')
   assert.equal(more.book.story.id, FIRST_BOOKS[1])
@@ -95,6 +98,31 @@ test('頭五本的字都在字庫裡、都看得到圖', () => {
     const story = STORIES.find((s) => s.id === id)
     assert.ok(story, `${id} 還在`)
     for (const c of choiceChars(story)) assert.ok(library.find((e) => e.char === c)?.emoji, `「${c}」有圖`)
+  }
+})
+
+test('頭五本好寫、會再遇到：一天不超過 40 畫，第三天起都有學過的字，五位不同的主角', () => {
+  const known = new Set()
+  const all = []
+  FIRST_BOOKS.forEach((id, i) => {
+    const fresh = charsAt(i).filter((c) => !known.has(c))
+    const load = fresh.reduce((sum, c) => sum + strokes(c), 0)
+    assert.ok(load <= 40, `第 ${i + 1} 天要學 ${fresh.join('')}，一共 ${load} 畫`)
+    if (i >= 2) assert.ok(charsAt(i).length > fresh.length, `第 ${i + 1} 天沒有再遇到學過的字`)
+    fresh.forEach((c) => { known.add(c); all.push(c) })
+  })
+  const mean = all.reduce((sum, c) => sum + strokes(c), 0) / all.length
+  assert.ok(mean <= 9, `平均 ${mean.toFixed(1)} 畫，比一年級課本難寫`)
+  assert.equal(new Set(FIRST_BOOKS.map((id) => STORIES.find((s) => s.id === id).hero)).size, FIRST_BOOKS.length)
+})
+
+test('看過就好的字：剛好是頭五本裡 12 畫以上的，而且都有影片或動畫可以看', () => {
+  const first = new Set(FIRST_BOOKS.flatMap((_, i) => charsAt(i)))
+  assert.deepEqual([...SKIM].sort(), [...first].filter((c) => strokes(c) >= 12).sort())
+  for (const c of SKIM) {
+    const entry = library.find((e) => e.char === c)
+    assert.ok(entry.media.some((m) => m.review === 'published') || fs.existsSync(new URL(`../src/anim/clips/${c}.ts`, import.meta.url)),
+      `「${c}」沒有影片也沒有動畫，看過就好會變成沒東西看`)
   }
 })
 

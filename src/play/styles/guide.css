@@ -100,7 +100,7 @@ button.guide-book { min-width: min(100%, 460px); box-shadow: 0 6px 0 rgba(0,0,0,
   .guide-road { gap: 16px; }
   .guide-road li { padding: 6px 10px; gap: 5px; font-size: 14px; }
   .guide-road li + li::before { width: 16px; }
-  .guide-chars { grid-template-columns: repeat(3, minmax(0, 104px)); padding: 16px; }
+  .guide-chars { grid-template-columns: repeat(var(--cols), minmax(0, 104px)); padding: 16px; }
   .guide-chars b { font-size: 48px; }
   .guide-day { flex-direction: column; gap: 10px; padding: 14px 18px; }
   .guide-today > div { gap: 8px; }
@@ -120,7 +120,7 @@ button.guide-book { min-width: min(100%, 460px); box-shadow: 0 6px 0 rgba(0,0,0,
   .guide-road { display: none; }
   .guide-scene, .guide-art { grid-row: 1 / span 3; }
   .guide-art { padding: 12px 14px; }
-  .guide-chars { grid-template-columns: repeat(3, minmax(0, 92px)); gap: 8px; }
+  .guide-chars { grid-template-columns: repeat(var(--cols), minmax(0, 92px)); gap: 8px; }
   .guide-chars b { font-size: 34px; }
   .guide-chars img { width: 44%; }
   .guide-day { flex-direction: row; gap: 14px; }
