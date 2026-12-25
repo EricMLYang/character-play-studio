@@ -27,6 +27,9 @@ import type { SceneId } from './stageScenes'
 import { recentMade } from './magicWorld'
 import { GAMES, gameById, type GameContext, type NewEvent } from './games'
 import { useRoute, type Route } from './route'
+import { STANDALONE } from '../lib/target'
+import { hasPlayerName } from '../lib/playerName'
+import { FirstName } from './NameForm'
 import './play.css'
 
 export type Filter = 'all' | 'video' | 'unwatched' | 'full'
@@ -238,6 +241,7 @@ export default function PlayApp() {
   }, [sync])
 
   if (!lib) return <div className="boot">{error || '載入中…'}</div>
+  if (STANDALONE && !hasPlayerName()) return <div className="play"><Stage scene="home" /><FirstName /></div>
 
   const entry = all.find((c) => c.char === active)
   const index = items.findIndex((c) => c.char === active)

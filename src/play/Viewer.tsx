@@ -2,6 +2,7 @@ import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import type { CharEntry, Progress, Resident } from '../types'
 import { preloadVoice, say, sayAll, sayRepeat, stopSpeech } from '../lib/audio'
 import { cheer, swipe, tap } from '../lib/sfx'
+import { plainMeaning } from '../lib/playerName'
 import { charStars, tracedOnly, residentLevel, CROWN_LEVEL } from '../../shared/domain.mjs'
 import { FIXED_LINES } from '../../shared/voice-lines.mjs'
 import { deedsFor } from './stars'
@@ -211,7 +212,7 @@ export default function Viewer({
           <span className="viewer-emoji">{entry.emoji}</span>
           <b className="viewer-char">{covered ? '？' : entry.char}</b>
           <span className="viewer-zhuyin">{covered ? '' : entry.zhuyin}</span>
-          <span className="viewer-meaning">{covered ? '想一想' : entry.meaning}</span>
+          <span className="viewer-meaning">{covered ? '想一想' : plainMeaning(entry.meaning)}</span>
           <span className="viewer-say" aria-hidden>🔊</span>
         </button>
         <StarBadge entry={entry} count={count} bump={done || traced} progress={progress} known={known}

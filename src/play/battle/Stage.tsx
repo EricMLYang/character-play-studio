@@ -4,6 +4,7 @@ import { Effect } from './fx'
 import { Cheer } from './fx/parts'
 import { art } from './roster'
 import { BEAT_VARS } from './timeline'
+import { withName } from '../../lib/playerName'
 
 /** 一場的結果：哪一題、他選了哪個字、誰出招（0 我方、1 對手） */
 export type Verdict = { card: Card; pick: string; winner: 0 | 1 }
@@ -75,9 +76,9 @@ function Hero({ f, side, winner, beat }: { f: Fighter; side: 0 | 1; winner?: num
   const wins = winner === side
   return (
     <div className={`duel-side side${side} ${beat ? (wins ? 'striker' : 'receiver') : ''}`}>
-      <div className="duel-status">{wins ? '🏆 ' : ''}{f.name}<small>{f.icon} {f.move}</small></div>
+      <div className="duel-status">{wins ? '🏆 ' : ''}{withName(f.name)}<small>{f.icon} {f.move}</small></div>
       <div className="duel-base" />
-      <div className="duel-actor"><img src={art(f, poseAt(f, wins, beat))} alt={f.name} /></div>
+      <div className="duel-actor"><img src={art(f, poseAt(f, wins, beat))} alt={withName(f.name)} /></div>
       {beat && wins && <Cheer hero={f} />}
     </div>
   )

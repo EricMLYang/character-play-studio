@@ -122,6 +122,6 @@ export function pickFinds(family: Family, families: Family[], progress: Progress
 
 /** 名字裡的字各住哪一家（首頁那條「你的名字住在三個部首家族裡」）；有字不在任何一家就不顯示 */
 export function nameFamilies(name: string, families: Family[]) {
-  const homes = [...name].map((char) => ({ char, family: familyFor(char, families) }))
+  const homes = [...new Set(name)].map((char) => ({ char, family: familyFor(char, families) }))
   return homes.every((h) => h.family) ? homes as { char: string; family: Family }[] : []
 }

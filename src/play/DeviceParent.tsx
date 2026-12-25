@@ -3,9 +3,10 @@ import { taiwanDay } from '../../shared/domain.mjs'
 import { exportProgress, describeImport, restoreProgress } from '../lib/standalone'
 import { saveTextFile, pickTextFile } from '../lib/deviceFiles'
 import { BUILD } from '../lib/target'
+import NameForm from './NameForm'
 
 /**
- * iPad 單機版的家長面板（長按 👪 打開）：單機版沒有 Studio，這裡只做紀錄的匯出與還原。
+ * iPad 單機版的家長面板（長按 👪 打開）：單機版沒有 Studio，這裡改孩子的名字、做紀錄的匯出與還原。
  * - 匯出：存到 pCloud 或「檔案」，給 Mac 的 Studio 匯入、也是備份（刪掉 App 紀錄就沒了）
  * - 還原：換簽名帳號後的新 App、換 iPad、誤刪重裝時，用匯出檔整份取代這台的紀錄
  */
@@ -48,6 +49,7 @@ export default function DeviceParent({ onClose }: { onClose: () => void }) {
           </>
         ) : (
           <>
+            <NameForm />
             <button className="device-parent-btn" onClick={doExport}>匯出紀錄</button>
             <button className="device-parent-btn" onClick={pick}>從檔案還原紀錄</button>
             {note && <p role="status">{note}</p>}

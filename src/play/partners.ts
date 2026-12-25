@@ -1,3 +1,4 @@
+import { playerName } from '../lib/playerName'
 /**
  * 夥伴：集星星開寶箱換來的角色（public/hero/<id>/）。
  *
@@ -18,7 +19,8 @@ export type Partner = {
 export const STARS_PER = 20
 
 export const PARTNERS: Partner[] = [
-  { id: 'yang', name: '楊捷睿' },
+  // 小主角的名字是這台裝置設的（playerName.ts），要用的時候才讀
+  { id: 'yang', get name() { return playerName() } },
   { id: 'mouse', name: '小老鼠' },
   { id: 'monster', name: '大怪獸' },
   { id: 'robot', name: '機器人' },

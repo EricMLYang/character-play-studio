@@ -3,6 +3,7 @@ import type { CharEntry, StoryAnswer } from '../types'
 import { sayAll, say, stopSpeech, lasts, preloadVoice } from '../lib/audio'
 import { boing, cheer, magic } from '../lib/sfx'
 import { LINES } from '../../shared/voice-lines.mjs'
+import { withName } from '../lib/playerName'
 import { BLANK, STORY_FIXED } from '../../shared/stories.mjs'
 import { nextQueue, type GateQuestion } from './gateRules'
 import { Confetti, SubBar, emojiArt } from './ui'
@@ -112,7 +113,7 @@ export default function Gate({ questions, library, onAnswer, onPass, onSkip, onB
             {question.ask === 'listen' && <span className="gate-ear" aria-hidden>👂</span>}
             {question.ask === 'fill' && (
               <p className="story-line gate-line">
-                {[...question.line!.shown].map((c, i) => c === BLANK && !right
+                {[...withName(question.line!.shown)].map((c, i) => c === BLANK && !right
                   ? <span key={i} className="story-blank" aria-label="空格" />
                   : <span key={i} className="story-char">{c === BLANK ? question.target : c}</span>)}
               </p>

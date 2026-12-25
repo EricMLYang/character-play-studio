@@ -10,6 +10,7 @@ import LearningSummary from './LearningSummary'
 import { setParts } from '../play/parts'
 import CharacterEditor from './CharacterEditor'
 import HeroGallery from './HeroGallery'
+import NameForm from '../play/NameForm'
 import '../play/play.css'
 import './studio.css'
 
@@ -188,6 +189,7 @@ export default function StudioApp() {
         <button className="st-mobile-nav" onClick={() => setListOpen((v) => !v)}>
           {listOpen ? (sel ? `編輯「${sel}」` : '選一個字') : '☰ 換一個字'}
         </button>
+        <details className="st-name"><summary>🙂 孩子的名字</summary><div><NameForm /><small>只改這台裝置上的這個瀏覽器</small></div></details>
         <button className="st-btn ghost st-heroes-open" onClick={() => setHeroesOpen(true)}>🧸 角色九宮格</button>
         <button className="st-btn ghost st-import" onClick={importFromDevice}>匯入 iPad 紀錄</button>
         <a className="st-play" href="/">▶ 開播放器</a>

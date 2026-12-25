@@ -3,6 +3,7 @@ import { BATTLE as L, type Fighter } from '../../../shared/battle.mjs'
 import { boing, tap } from '../../lib/sfx'
 import Arena from './Arena'
 import { ROSTER, art } from './roster'
+import { withName } from '../../lib/playerName'
 
 /** 我方、對手；還沒選的是 null */
 export type Pair = [Fighter | null, Fighter | null]
@@ -50,7 +51,7 @@ export default function Picker({ pair, onPair, speak, onStart }: {
           <button className={'duel-slot side' + i} key={i} aria-pressed={slot === i}
             onClick={() => { setSlot(i); speak(f?.name ?? (i ? L.rival : L.choose)) }}>
             <small>{i ? L.foe : L.you}</small>
-            {f ? <><img src={art(f, f.base)} alt="" /><strong>{f.name}</strong><span>{f.icon} {f.move}</span></> : <b>?</b>}
+            {f ? <><img src={art(f, f.base)} alt="" /><strong>{withName(f.name)}</strong><span>{f.icon} {f.move}</span></> : <b>?</b>}
           </button>
         ))}
         <button aria-label={L.swap} className="duel-vs" disabled={!me || !foe} onClick={() => { onPair([foe, me]); boing() }}>
@@ -60,7 +61,7 @@ export default function Picker({ pair, onPair, speak, onStart }: {
       <div className="duel-roster">
         {ROSTER.map((f) => (
           <button key={f.id} aria-pressed={pair.includes(f)} className={'side' + pair.indexOf(f)} onClick={() => choose(f)}>
-            <img src={art(f, f.base)} alt="" loading="lazy" /><strong>{f.name}</strong>
+            <img src={art(f, f.base)} alt="" loading="lazy" /><strong>{withName(f.name)}</strong>
             {pair.includes(f) && <small>{pair[0] === f ? L.you : L.foe}</small>}
           </button>
         ))}

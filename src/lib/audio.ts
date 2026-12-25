@@ -1,9 +1,11 @@
 import { audioContext } from './sfx'
+import { withName } from './playerName'
 
 /**
  * 唸字。優先播伺服器預先做好的音檔（public/voice/，見 server/voice.mjs）：
  * 時機固定、手機也出聲、每台裝置一樣。沒有音檔的句子（例如字火車臨時接的詞）
  * 退回瀏覽器的系統朗讀。兩種都是「新的打斷舊的」，一次只唸一句。
+ * 句子裡的名字在這裡換成這台裝置設的（playerName.ts），呼叫的人照原句傳就好。
  */
 type Item = { file: string; dur: number }
 
@@ -18,7 +20,7 @@ if (typeof fetch !== 'undefined' && typeof window !== 'undefined') {
 }
 
 /** 音檔長度（秒）；沒有音檔回 undefined。 */
-export const voiceDuration = (text: string) => items[text]?.dur
+export const voiceDuration = (text: string) => items[withName(text)]?.dur
 
 function load(text: string): Promise<AudioBuffer | null> {
   const item = items[text]
@@ -36,7 +38,10 @@ function load(text: string): Promise<AudioBuffer | null> {
 
 /** 先把等一下會唸的句子抓下來解碼，開口時不用等。 */
 export function preloadVoice(texts: (string | undefined)[]) {
-  for (const t of texts) if (t && items[t]) void load(t)
+  for (const raw of texts) {
+    const t = raw && withName(raw)
+    if (t && items[t]) void load(t)
+  }
 }
 
 function playFile(text: string, volume: number) {
@@ -99,8 +104,9 @@ export function holdSpeech() {
 }
 
 /** 唸一句。rate 只影響後援的系統朗讀（音檔的速度是做好的）。over：蓋在最上面的那一層才用。 */
-export function say(text: string, rate = 0.75, volume = 1, over = false) {
+export function say(line: string, rate = 0.75, volume = 1, over = false) {
   if (held && !over) return
+  const text = withName(line)
   stopSpeech()
   if (items[text]) playFile(text, volume)
   else speak(text, rate, volume)
@@ -121,7 +127,7 @@ export function sayRepeat(text: string, times = 3, gap = 1100, volume = 1) {
  * 這句大概唸多久（毫秒）：有音檔照音檔的長度，沒有（系統朗讀）就用字數估。
  * 下一句、下一個動作要等它唸完才接，不然會蓋掉他正在聽的那句。
  */
-export const lasts = (text: string) => (voiceDuration(text) ?? 0.3 * [...text].length + 0.5) * 1000
+export const lasts = (text: string) => (voiceDuration(text) ?? 0.3 * [...withName(text)].length + 0.5) * 1000
 
 /**
  * 一句接一句唸完，回傳取消函式。

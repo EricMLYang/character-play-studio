@@ -1,4 +1,5 @@
 import type { CharEntry } from '../types'
+import { AUTHOR_NAME, playerName } from '../lib/playerName'
 
 /**
  * 有影片的字不要散著放：排成孩子唸得出來、會覺得好笑的詞，一張張字卡連起來就是一個詞。
@@ -8,7 +9,7 @@ import type { CharEntry } from '../types'
 /** pin：排在最前面，連他在字火車自己接的詞都排在它後面 */
 export const WORDS: { chars: string; label?: string; pin?: boolean }[] = [
   // 他的名字放最前面
-  { chars: '楊捷睿', label: '🏎️ 楊捷睿賽車手', pin: true },
+  { chars: AUTHOR_NAME, label: `🏎️ ${AUTHOR_NAME}賽車手`, pin: true },
   // 好玩的、動物
   { chars: '機器貓' }, { chars: '超人' }, { chars: '快跑' }, { chars: '飛走' }, { chars: '龍蝦' }, { chars: '火車' }, { chars: '河馬' }, { chars: '小鳥' }, { chars: '金魚' }, { chars: '牛肉' },
   { chars: '大象' }, { chars: '豬鼻' }, { chars: '猴王' }, { chars: '天鵝' }, { chars: '龜慢兔急' }, { chars: '鴨嘴' }, { chars: '虎牙' }, { chars: '熊抱' }, { chars: '灰狼' }, { chars: '黑豹' },
@@ -45,7 +46,11 @@ export function groupMovies(movies: CharEntry[]): WordGroup[] {
   const byChar = new Map(movies.map((c) => [c.char, c]))
   const placed = new Set<string>()
   const groups: WordGroup[] = []
-  for (const w of WORDS) {
+  const name = playerName()
+  for (const one of WORDS) {
+    // 名字那一組跟著這台裝置設的名字；字庫湊不齊他的名字就不放，那幾個字留給後面的詞
+    const w = one.pin ? { chars: [...new Set(name)].join(''), label: `🏎️ ${name}賽車手`, pin: true } : one
+    if (w.pin && ![...w.chars].every((ch) => byChar.has(ch)) && name !== AUTHOR_NAME) continue
     const items = [...w.chars].map((ch) => byChar.get(ch)).filter((c): c is CharEntry => Boolean(c))
     if (!items.length || (!w.label && items.length < [...w.chars].length)) continue
     items.forEach((c) => placed.add(c.char))

@@ -16,6 +16,7 @@ import { PROP_PREFIX, propSrc, type Clip } from '../anim/clip'
 import { hasScenes, loadScenes, type Scenes } from '../story/scenes'
 import { lineOf } from '../story/scene'
 import { preloadVoice, say, stopSpeech, lasts } from '../lib/audio'
+import { withName } from '../lib/playerName'
 import { blip, cheer, magic, tap, whoosh } from '../lib/sfx'
 import { BLANK, STORY_FIXED, advances, askLead, beatOf, coverOf, filled, isChoice, type ChoicePage, type Story as Tale, type StoryOption } from '../../shared/stories.mjs'
 import { freeChoice, litIndex, missing, nextBook, shelfOf, yourTurn, type Book } from './stories'
@@ -543,7 +544,7 @@ export default function Story({ onAdventure, onScene, library, progress, path, o
 
   // ---------- 一頁 ----------
   const choice = page && isChoice(page) ? page : undefined
-  const text = !page ? '' : !isChoice(page) ? page.text : step === 'filled' && picked ? filled(page, picked) : picked ? picked.text : page.ask
+  const text = withName(!page ? '' : !isChoice(page) ? page.text : step === 'filled' && picked ? filled(page, picked) : picked ? picked.text : page.ask)
   const line = clip ? lineOf(clip) : undefined
   const lit = step === 'play' && line ? litIndex(text, t - line.at, lasts(line.say) / 1000) : -1
   const done = choice ? tried[choice.id] ?? [] : []

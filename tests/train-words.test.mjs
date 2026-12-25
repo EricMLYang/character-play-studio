@@ -1,5 +1,16 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { registerHooks } from 'node:module'
+
+// 前端模組用不帶副檔名的相對路徑（給 Vite 用），Node 找不到時補上 .ts 再試
+registerHooks({
+  resolve(specifier, context, next) {
+    try { return next(specifier, context) } catch (error) {
+      if (specifier.startsWith('.') && !/\.\w+$/.test(specifier)) return next(`${specifier}.ts`, context)
+      throw error
+    }
+  },
+})
 
 const { realWords, nextChars } = await import('../src/play/words.ts')
 
