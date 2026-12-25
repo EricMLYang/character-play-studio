@@ -13,6 +13,7 @@
     "dev:test": "node scripts/test-server.mjs",
     "play": "node scripts/play.mjs",
     "preview": "vite preview",
+    "voice:trial": "node scripts/voice-trial.mjs",
     "app:build": "node scripts/app-build.mjs",
     "prompt": "node scripts/prompt.mjs",
     "anim": "node scripts/anim-candidates.mjs",
