@@ -2790,6 +2790,39 @@ const ALL_STORIES = [
       ] },
     ],
   },
+  {
+    // 兩個山洞是大怪獸的鼻孔：草是鼻毛、風是鼻息、寶石黏黏的。孩子從第三頁就看得出來那是一張睡著的臉，忍者到最後才知道
+    // （跟〈小偷摸到什麼〉不同：那本是摸黑猜，這本是大家都知道、只有他不知道）
+    id: 'ninjacave', reelCover: true, title: '忍者找寶石', hero: 'shinobi', emoji: '💎',
+    pages: [
+      { id: 'paper', text: '忍者找到一張紙。' },
+      { id: 'hill', text: '紙上說，洞裡有寶石！' },
+      { id: 'two', text: '山上有兩個洞，走哪邊？' },
+      { id: 'way', ask: '走＿邊！', all: true, options: [
+        { char: '左', emoji: '🌿', hint: '左，下面工！', text: '左邊有好多草，拉不動！' },
+        { char: '右', emoji: '💨', hint: '右，下面口！', text: '右邊有風，他飛出來了！' },
+      ] },
+      { id: 'dark', text: '洞裡太黑了！' },
+      { id: 'lamp', text: '忍者拿出一個燈。' },
+      { id: 'light', ask: '燈＿了！', options: [
+        { char: '跑', emoji: '🏮', hint: '跑，足字旁！', text: '燈跑了！左邊進，右邊出！' },
+        { char: '亮', emoji: '💡', hint: '亮，上面一點！', text: '燈亮了，看到寶石了！', ok: true },
+      ] },
+      { id: 'pull', text: '他用力拉，山動了！' },
+      { id: 'speak', text: '山說話了！誰在拉？' },
+      { id: 'quick', ask: '快＿！', options: [
+        { char: '躲', emoji: 'hero:shinobi/frozen', hint: '躲，身字旁！', text: '他躲好了，一根大手指來找他！' },
+        { char: '跳', emoji: 'hero:shinobi/jump', hint: '跳，足字旁！', text: '他跳出去，寶石也跟來了！', ok: true },
+      ] },
+      { id: 'nose', text: '不是山，是大怪獸的鼻子！' },
+      { id: 'sneeze', text: '大怪獸一噴，忍者飛走了！' },
+      { id: 'last', ask: '寶石是＿！', options: [
+        { char: '糖', emoji: '🍬', hint: '糖，米字旁！', text: '是糖！吃了一口，好臭！', ok: true },
+        { char: '蛋', emoji: '🥚', hint: '蛋，下面虫！', text: '是蛋！小怪獸叫他媽媽！', ok: true },
+        { char: '蟲', emoji: '🪲', hint: '蟲，三個虫！', text: '是蟲！蟲飛了，他也上天了！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const STORIES = SHARE ? ALL_STORIES.filter((s) => !HOME_STORIES.includes(s.id)) : ALL_STORIES

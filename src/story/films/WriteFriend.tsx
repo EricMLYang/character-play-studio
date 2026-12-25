@@ -22,7 +22,7 @@ const GRIP:Record<string,Point>={idle:[.25,.73],point:[.2,.36],reach:[.16,.52],k
   walk:[.22,.54],dash:[.17,.64],surprised:[.2,.72],tired:[.28,.79],laugh:[.27,.63],scared:[.42,.66],listen:[.42,.7],ponder:[.4,.6],smug:[.23,.74],throw:[.1,.48],slip:[.23,.36],sneak:[.2,.58]}
 
 /** 筆順資料：換字才重抓 */
-function useGlyph(char:string){
+export function useGlyph(char:string){
   const [data,set]=useState<StrokeData>()
   useEffect(()=>{let on=true;if(char)loadChar(char).then(d=>{if(on)set(d)}).catch(()=>{});return()=>{on=false}},[char])
   return char?data:undefined
