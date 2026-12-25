@@ -40,7 +40,7 @@
 5. 語詞的圖看不出是那個詞的（因為、可以、又來了），加進 `src/play/puzzles.ts` 的 `SKIP_WORDS`／`NO_PICTURE` 和 `src/play/books.ts` 的 `BOOK_SKIP`，不然會考到沒有答案的題目。
 6. 部首的家、聲音的家（`shared/radicals.mjs`、`shared/phonetics.mjs`）：意思或念法真的連得上才加。加完跑 `python3 -I docs/common-chars/check/also_in.py --check`。
 7. 要排進每天的路，就加進 `shared/common-chars.mjs`。
-8. 想配新故事，選項用新教的字；加了故事再跑一次 `npm run voice`。
+8. 想配新故事，選項用新教的字，並把那幾組字在名單上往前排：只差一個字的書，那個字隔天就會先教，書很快就打得開（排在後面的話，孩子要等兩三個月）。加了故事再跑一次 `npm run voice`。
 9. `npm test`、`npx tsc -b`，兩種版本都打包一次。
 
 提交 `data/characters.json` 時，伺服器寫的練習佇列不是這件事的產出，不要一起 commit。
