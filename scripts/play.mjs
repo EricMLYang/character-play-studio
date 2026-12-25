@@ -13,18 +13,20 @@
 // 也因為這樣，沒人用就自己關：IDLE_MIN 分鐘（預設 60）沒有任何請求就收掉。
 //
 //   npm run play           → http://127.0.0.1:5199/
-//   npm run play -- --empty  全新的孩子（一筆紀錄都沒有），測第一次打開的樣子
+//   npm run play -- --empty  全新的孩子（一筆紀錄都沒有），測第一次打開的樣子。
+//                            跟 app:build -- --empty 一樣是給別人的版本：字庫濾過、沒有他的名字（shared/edition.mjs）
 //
 // 跟 npm run dev:test 的差別：那支是給 Studio 用的，字庫會被清成沒有影片、沒有 prompt；
 // 這支要的是「跟孩子看到的一模一樣」，所以字庫與進度都照抄。
+import { share as empty } from './share-flag.mjs' // 一定要第一個：shared/ 一載入就看這個旗標
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
+import { forOthers } from '../server/share-library.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const empty = process.argv.includes('--empty')
 const port = Number(process.env.PORT || 5199)
 
 const idleMinutes = Number(process.env.IDLE_MIN || 60)
@@ -37,6 +39,11 @@ fs.mkdirSync(path.join(storage, 'public'), { recursive: true })
 
 for (const name of ['characters.json', 'parts.json', 'prompt-template.json']) {
   fs.copyFileSync(path.join(ROOT, 'data', name), path.join(storage, 'data', name))
+}
+if (empty) {
+  const file = path.join(storage, 'data/characters.json')
+  const db = JSON.parse(fs.readFileSync(file, 'utf8'))
+  fs.writeFileSync(file, JSON.stringify({ ...db, characters: forOthers(db.characters) }, null, 2) + '\n')
 }
 fs.cpSync(path.join(ROOT, 'data/prompts'), path.join(storage, 'data/prompts'), { recursive: true })
 if (empty) fs.writeFileSync(path.join(storage, 'data/progress.json'), JSON.stringify({ version: 2, watched: {} }, null, 2) + '\n')

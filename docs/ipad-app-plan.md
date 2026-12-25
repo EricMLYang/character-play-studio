@@ -225,6 +225,7 @@ Mac（開發＋製作，照舊）                         iPad（單機）
 - **孩子端要的新資料**：放在字卡上（`data/characters.json`），快照會自動帶進去；只有 Studio 用的欄位，要加進 `server/app-bundle.mjs` 的 `STUDIO_ONLY_FIELDS`
 - **新的靜態檔**（新的圖片資料夾、音效）：放在 `public/` 底下會自動打包；放在別的地方要在 `scripts/app-build.mjs` 加複製
 - **不要引入外部網址**（CDN、字型服務、分析工具）：`npm run app:build` 會擋下來
+- **照市售玩具、卡通做的主角或影片**：自己家玩沒關係，但要登記，給別人的版本（`-- --empty`）才會拿掉：主角與他們的故事寫在 `shared/edition.mjs`，影片、語詞寫在 `server/share-library.mjs`
 - 偶爾跑一次 `npm run app:build` 確認還打包得起來
 
 ---

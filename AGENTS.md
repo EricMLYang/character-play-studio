@@ -20,6 +20,7 @@
 - 孩子端要的新資料放在字卡上（`data/characters.json`）或 `shared/`；只有 Studio 用的欄位加進 `server/app-bundle.mjs` 的 `STUDIO_ONLY_FIELDS`。
 - 新的靜態檔放 `public/` 底下；放別處要在 `scripts/app-build.mjs` 加複製。
 - 不要引入任何外部網址（CDN、字型、分析工具）。
+- 照市售玩具、卡通做的主角或影片只能自己家用：登記進 `shared/edition.mjs`（主角、故事）或 `server/share-library.mjs`（影片、語詞），給別人的版本（`-- --empty`）才會拿掉。
 - 裝置儲存只碰 `src/lib/deviceStore.ts`，檔案交換只碰 `src/lib/deviceFiles.ts`（第三階段換成 Capacitor 原生實作只改這兩個檔）。
 - 手機版、直放的 CSS（`@media` 裡）要寫在同一個選擇器的本體規則**後面**，不然同樣權重、後寫的贏，等於沒寫（`tests/css-order.test.mjs` 會擋）。版面改完照 `docs/testing/autowrite.md` 的「四種尺寸掃一遍」量。
 

@@ -7,6 +7,7 @@ import { pick as pickOne } from '../lib/random'
 import { taiwanDay } from '../../shared/domain.mjs'
 import { COMBOS, SPELLS, SPELL_FIXED } from '../../shared/spells.mjs'
 import { SUN_SPELL_LINES } from '../../shared/sun-spell.mjs'
+import { SHARE } from '../../shared/edition.mjs'
 import { FIXED_LINES, LINES } from '../../shared/voice-lines.mjs'
 import { RADICAL_FIXED, familyOf } from '../../shared/radicals.mjs'
 import Strokes, { loadChar } from './Strokes'
@@ -335,7 +336,8 @@ export default function Spell({ onFactory, library, progress, stars, want, focus
     setSunMission(false)
     if (phase === 'done') holdCelebrations(false)
   }
-  const sunEntry = library.some((e) => e.char === '日') ? <SunEntry onOpen={openSun} /> : null
+  // 這段番外的主演也是人馬機器人和火車衝鋒（edition.mjs），給別人的版本不放入口
+  const sunEntry = !SHARE && library.some((e) => e.char === '日') ? <SunEntry onOpen={openSun} /> : null
   if (sunMission) return <SunSpell onTraced={onTraced} onBack={closeSun} onTown={onTown} />
 
   if (!wishes.length) {

@@ -9,6 +9,7 @@
  */
 
 import CUSTOM_HEROES from './custom-heroes.json' with { type: 'json' }
+import { HOME_HEROES, SHARE } from '../../shared/edition.mjs'
 
 /** public/hero/<id>/ 底下有哪些姿勢（tests/stage.test.mjs 會跟資料夾對一次，不會寫錯）。
  *  Studio「角色九宮格 → 上傳圖片做新角色」做出來的明星由伺服器寫進 custom-heroes.json，不用手改這裡。 */
@@ -137,6 +138,8 @@ const BUILT_IN: Record<string, string[]> = {
   yang: ['angry', 'back', 'blow', 'bow', 'cold', 'cry', 'dash', 'dizzy', 'doze', 'drive', 'drool', 'duck', 'eat', 'fall', 'flat', 'flee', 'full', 'giggle', 'happy', 'helmet', 'hold', 'hot', 'hug', 'hungry', 'idle', 'jump', 'kick', 'know', 'laugh', 'lift', 'listen', 'peek', 'point', 'ponder', 'pull', 'push', 'reach', 'scared', 'sleep', 'slip', 'smug', 'sneak', 'sneeze', 'sour', 'spicy', 'stinky', 'stomp', 'surprised', 'think', 'throw', 'tired', 'wait', 'walk', 'wave', 'yawn'],
 }
 export const POSES: Record<string, string[]> = { ...BUILT_IN, ...(CUSTOM_HEROES as Record<string, string[]>) }
+// 給別人的版本：照市售玩具畫的主角不上場（對戰的名單、選角色都從這張表來）
+if (SHARE) for (const id of HOME_HEROES) delete POSES[id]
 
 /**
  * 角色的反應。遊戲在「對／錯／等他想」那一下叫一次，角色就演一次。

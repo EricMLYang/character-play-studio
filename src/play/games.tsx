@@ -18,6 +18,7 @@ import Names from './Names'
 import { knownCount } from './dishes'
 import { collectedNames } from '../../shared/names.mjs'
 import { questWant } from '../../shared/adventures.mjs'
+import { SHARE } from '../../shared/edition.mjs'
 import { FACTORY_WORDS, factoryFound } from '../../shared/factory.mjs'
 import type { Stop, StopGo } from './today'
 import type { SceneId } from './stageScenes'
@@ -163,7 +164,7 @@ export const GAMES: Game[] = [
     // 跳石頭過河與小偵探 2026-10-24 併進來了：夥伴來端菜、第三道是一筆一筆畫的神秘料理
     render: (ctx) => (
       <Feed library={ctx.library} progress={ctx.progress} stars={ctx.stars} onPick={ctx.open} onBack={ctx.back} want={ctx.want}
-        onBreakfast={() => ctx.go('breakfast')}
+        onBreakfast={SHARE ? undefined : () => ctx.go('breakfast')}
         onRecall={(char, ok) => ctx.record({ kind: 'recall', char, ok })} path={ctx.path} onWalk={ctx.walk} />
     ),
   },
@@ -213,8 +214,9 @@ const SCREENS: Screen[] = [
   { id: 'adventure', render: (ctx) => <Adventure ctx={ctx} /> },
   // 魔法筆的「去造詞工廠寫詞」：直接開寫字模式
   { id: 'factorypen', render: (ctx) => <Factory ctx={ctx} pen /> },
-  // 早餐店：從餵大怪獸和故事結尾進去。背景自己畫，到站的小旋律借餵大怪獸的
-  { id: 'breakfast', scene: 'feed', ownStage: true, render: (ctx) => <Breakfast onBack={ctx.back} /> },
+  // 早餐店：從餵大怪獸和故事結尾進去。背景自己畫，到站的小旋律借餵大怪獸的。
+  // 主演是人馬機器人和火車衝鋒（edition.mjs 的 HOME_HEROES），給別人的版本沒有這一間
+  ...(SHARE ? [] : [{ id: 'breakfast', scene: 'feed', ownStage: true, render: (ctx) => <Breakfast onBack={ctx.back} /> } satisfies Screen]),
 ]
 
 export const gameById = (id: string): Screen | undefined => GAMES.find((g) => g.id === id) ?? SCREENS.find((s) => s.id === id)

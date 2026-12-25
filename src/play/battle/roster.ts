@@ -1,4 +1,5 @@
 import { FEATURED, fighter, type Fighter } from '../../../shared/battle.mjs'
+import { SHARE, SHARE_NAMES } from '../../../shared/edition.mjs'
 import { POSES } from '../poses'
 
 /**
@@ -6,7 +7,7 @@ import { POSES } from '../poses'
  * 名字從主角設定讀（src/anim/heroes/）。舊圖升級成姿勢表的角色另有 .cut.json，優先用它的新名字。
  */
 const names = import.meta.glob<string>('../../anim/heroes/*.json', { eager: true, import: 'name' })
-const nameOf = (id: string) => names[`../../anim/heroes/${id}.cut.json`] || names[`../../anim/heroes/${id}.json`] || id
+const nameOf = (id: string) => (SHARE && SHARE_NAMES[id]) || names[`../../anim/heroes/${id}.cut.json`] || names[`../../anim/heroes/${id}.json`] || id
 
 /** shared/battle.mjs 的 FEATURED 排最前面，其他照 POSES 的順序 */
 const order = (f: Fighter) => FEATURED.indexOf(f.id) + 1 || 100

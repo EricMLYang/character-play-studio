@@ -1,4 +1,5 @@
 import { isPublished } from '../shared/domain.mjs'
+import { HOME_CHARS, forOthers } from './share-library.mjs'
 
 /**
  * iPad 單機版要打包進去的字庫快照（scripts/app-build.mjs 用）。純函式，好測。
@@ -6,17 +7,18 @@ import { isPublished } from '../shared/domain.mjs'
  * 只放孩子看得到的：開放給孩子的字（沒有 hidden）、已上架的素材；
  * Studio 才用的欄位（prompt、回饋、重做標記）拿掉，安裝檔被解開也看不到製作過程。
  * 新功能在字卡上加了欄位，孩子端要用的話不必改這裡（只拿掉下面列的）。
+ * share：給別人的版本，另外拿掉只對自家有意義的字和別人的角色名（share-library.mjs）。
  */
 export const STUDIO_ONLY_FIELDS = ['promptVersions', 'activePromptId', 'promptedAt', 'needsRedo', 'feedback']
 
-export function buildSnapshot({ characters, parts, progress, builtAt = new Date().toISOString() }) {
-  const visible = characters.filter((c) => !c.hidden).map((entry) => {
+export function buildSnapshot({ characters, parts, progress, share = false, builtAt = new Date().toISOString() }) {
+  const visible = (share ? forOthers(characters) : characters).filter((c) => !c.hidden).map((entry) => {
     const copy = { ...entry, media: (entry.media || []).filter(isPublished) }
     for (const field of STUDIO_ONLY_FIELDS) delete copy[field]
     return copy
   })
   return {
-    snapshot: { characters: visible, parts, progress, builtAt },
+    snapshot: { characters: visible, parts: share ? Object.fromEntries(Object.entries(parts).filter(([c]) => !HOME_CHARS.includes(c))) : parts, progress, builtAt },
     mediaFiles: visible.flatMap((c) => c.media.map((m) => m.file)),
   }
 }

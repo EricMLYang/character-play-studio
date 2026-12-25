@@ -1,5 +1,6 @@
 import { EXTRAS, SHELF_VOICE } from './story-extras.mjs'
 import { BONUSES, bonusLines } from './bonuses.mjs'
+import { HOME_STORIES, SHARE } from './edition.mjs'
 /**
  * 故事屋：他讀的字，決定故事怎麼演。
  *
@@ -32,7 +33,8 @@ import { BONUSES, bonusLines } from './bonuses.mjs'
  */
 export const BLANK = '＿'
 
-export const STORIES = [
+/** 每一本。孩子看得到的是下面的 STORIES（給別人的版本少幾本，見 edition.mjs） */
+const ALL_STORIES = [
   {
     id: 'cold', title: '小豬好冷', hero: 'pig', emoji: '❄️',
     pages: [
@@ -2758,6 +2760,8 @@ export const STORIES = [
   },
 ]
 
+export const STORIES = SHARE ? ALL_STORIES.filter((s) => !HOME_STORIES.includes(s.id)) : ALL_STORIES
+
 export const storyById = (id) => STORIES.find((s) => s.id === id)
 
 /** 封面那張圖（跟劇本裡角色的寫法一樣：'hero:<id>/<姿勢>' 或 'prop:<名字>'）。open＝打得開、讀完了，用開心的那張 */
@@ -2794,10 +2798,17 @@ export function stickersOf(story) {
 /** 他要自己讀的字（選項）：都看過這本才打開 */
 export const choiceChars = (story) => [...new Set(story.pages.filter(isChoice).flatMap((page) => page.options.map((o) => o.char)))]
 
-/** 一本故事用到的所有字（不含標點與空格）：都要在字庫裡 */
+/** 句子裡小主角的名字（就是 src/lib/playerName.ts 的 AUTHOR_NAME；給別人的版本打包時兩邊一起換掉，見 vite.config.ts） */
+const NAME = '楊捷睿'
+
+/**
+ * 一本故事用到的所有字（不含標點與空格）：都要在字庫裡，不然書架不放這一本。
+ * 給別人的版本不算名字那幾個字：那是家長自己填的，字庫裡沒有是正常的，不能因為這樣少掉十三本書。
+ */
 export function storyChars(story) {
   const texts = [story.title, ...story.pages.flatMap((page) => (isChoice(page) ? [page.ask, ...page.options.flatMap((o) => [o.char, o.text])] : [page.text]))]
-  return [...new Set([...texts.join('')].filter((c) => !/[。！？，＿\s]/.test(c)))]
+  const all = SHARE ? texts.join('').replaceAll(NAME, '') : texts.join('')
+  return [...new Set([...all].filter((c) => !/[。！？，＿\s]/.test(c)))]
 }
 
 /** 一個字會打開哪幾本（今天的新字優先挑這種字，src/play/today.ts） */

@@ -27,6 +27,8 @@ import { breakfastLines } from '../shared/breakfast.mjs'
 import { SUN_SPELL_LINES } from '../shared/sun-spell.mjs'
 import { TOWN_ACTIVITY_LINES } from '../shared/town-activities.mjs'
 import { zhuyinLines } from '../shared/zhuyin.mjs'
+import { SHARE } from '../shared/edition.mjs'
+import { forOthers } from './share-library.mjs'
 
 export const VOICE_NAME = process.env.CPS_VOICE && process.env.CPS_VOICE !== 'off' ? process.env.CPS_VOICE : 'Meijia'
 const enabled = () => process.platform === 'darwin' && process.env.CPS_VOICE !== 'off'
@@ -68,8 +70,12 @@ export function sharedVoiceLines() {
   ]
 }
 
-/** 整批同步要有音檔的每一句：字庫的每個字（含隱藏中的）加上上面那些，去重。打包 App 也用它檢查音檔齊不齊。 */
-export const allVoiceTexts = (db = loadCharacters()) => voiceTexts(db, sharedVoiceLines())
+/**
+ * 整批同步要有音檔的每一句：字庫的每個字（含隱藏中的）加上上面那些，去重。打包 App 也用它檢查音檔齊不齊。
+ * 給別人的版本拿掉幾個語詞以後，會多出「我是隊！隊長的隊」這種新的句子（server/share-library.mjs），一起算進來，兩種版本的音檔才都齊。
+ */
+export const allVoiceTexts = (db = loadCharacters()) =>
+  voiceTexts(db, [...sharedVoiceLines(), ...voiceTexts({ characters: forOthers(db.characters) })])
 
 /** 動畫劇本裡 cues 的 say 字串（劇本一律寫成 say: '…'）。 */
 export function clipSayTexts(dir = CLIPS) {
@@ -119,13 +125,16 @@ let queue = Promise.resolve()
 /**
  * 補做缺的音檔。texts 給了就只做那幾句（加進索引，不清別的）；沒給就是整批：
  * 字庫全部＋劇本 cue，並清掉用不到的檔。一次只跑一個，連續呼叫會排隊。
+ *
+ * 給別人的版本（SHARE）只補、不清：它的字庫少了自家的字，試玩時 public/voice 又是連到真的那一份，
+ * 照它清的話，家裡那一版要用的音檔就被刪掉了。
  */
 export function syncVoice({ texts, onProgress } = {}) {
   if (!enabled()) return Promise.resolve({ skipped: process.platform === 'darwin' ? 'off' : 'not-mac' })
   const run = async () => {
     fs.mkdirSync(VOICE, { recursive: true })
-    const full = !texts
-    const wanted = full ? allVoiceTexts() : [...new Set(texts.filter(Boolean))]
+    const full = !texts && !SHARE
+    const wanted = texts ? [...new Set(texts.filter(Boolean))] : allVoiceTexts()
     const index = loadVoiceIndex()
     if (index.voice !== VOICE_NAME) index.items = {}
     const items = full ? {} : { ...index.items }

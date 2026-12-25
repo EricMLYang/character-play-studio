@@ -1,5 +1,6 @@
 import type { CharEntry } from '../types'
 import { AUTHOR_NAME, playerName } from '../lib/playerName'
+import { SHARE } from '../../shared/edition.mjs'
 
 /**
  * 有影片的字不要散著放：排成孩子唸得出來、會覺得好笑的詞，一張張字卡連起來就是一個詞。
@@ -50,7 +51,7 @@ export function groupMovies(movies: CharEntry[]): WordGroup[] {
   for (const one of WORDS) {
     // 名字那一組跟著這台裝置設的名字；字庫湊不齊他的名字就不放，那幾個字留給後面的詞
     const w = one.pin ? { chars: [...new Set(name)].join(''), label: `🏎️ ${name}賽車手`, pin: true } : one
-    if (w.pin && ![...w.chars].every((ch) => byChar.has(ch)) && name !== AUTHOR_NAME) continue
+    if (w.pin && ![...w.chars].every((ch) => byChar.has(ch)) && (SHARE || name !== AUTHOR_NAME)) continue
     const items = [...w.chars].map((ch) => byChar.get(ch)).filter((c): c is CharEntry => Boolean(c))
     if (!items.length || (!w.label && items.length < [...w.chars].length)) continue
     items.forEach((c) => placed.add(c.char))
