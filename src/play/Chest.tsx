@@ -46,7 +46,7 @@ export default function Chest({ partner, onGo, onClose }: {
           <p>牠會來「🍽️ 餵大怪獸」幫你端菜</p>
           <div className="chest-actions">
             {/* 說了牠會來端菜，就要能馬上去——不然這句話只是一行字 */}
-            <button className="nav-btn primary" onClick={onGo}>🍽️ 去找牠！</button>
+            <button className="nav-btn primary" data-nudge={FIXED_LINES.guideNext} onClick={onGo}>🍽️ 去找牠！</button>
             <button className="nav-btn" onClick={onClose}>等一下再去</button>
           </div>
         </div>

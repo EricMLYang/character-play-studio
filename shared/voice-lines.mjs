@@ -88,6 +88,9 @@ export const FIXED_LINES = {
   guideToy: '打開一個新玩具了！按按看！',
   guideGrad: '五本故事都讀完了！整座樂園都打開了！',
   guideTap: '按橘色的大按鈕，就可以出發！',
+  guideNext: '按橘色的按鈕，繼續下一步！',
+  guideTrace: '換你用手指描！',
+  guideStroke: '從亮亮的地方開始，跟著描！',
   guideNextChar: '好棒！再來認識下一個字！',
   guideLastChar: '好棒！字都認識了，去讀故事！',
   /** 今日戰報（src/play/DayCard.tsx）：後面一個一個接今天的字 */

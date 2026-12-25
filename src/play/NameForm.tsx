@@ -54,6 +54,7 @@ export function FirstName({ onDone }: { onDone: () => void }) {
         <HowTo />
         <NameForm cta="開始 →" onSaved={onDone} />
         <small>他會變成故事裡的小主角，小名也可以。名字只存在這台裝置。</small>
+        <small>之後想看他學了什麼，長按右上角的「👪 家長」。</small>
       </div>
     </div>
   )

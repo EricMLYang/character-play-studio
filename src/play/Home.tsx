@@ -493,7 +493,7 @@ function ParentGate({ open, onOpen, panel }: { open: boolean; onOpen: (open: boo
         onKeyUp={cancel}
         onBlur={cancel}
         onContextMenu={(e) => e.preventDefault()}
-      >👪<span className="parent-label"> 家長（長按）</span></button>
+      >👪<span className="parent-label"> 家長<small>（長按）</small></span></button>
       {hint && <div className="home-parent-hint" role="status">長按一秒才會進入家長專區</div>}
       {STANDALONE && open && panel(() => onOpen(false))}
     </>

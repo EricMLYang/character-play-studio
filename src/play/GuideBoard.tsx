@@ -1,7 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CharEntry, Progress } from '../types'
 import { FIXED_LINES } from '../../shared/voice-lines.mjs'
 import { QUEST_VOICE, questById } from '../../shared/adventures.mjs'
+import { SHELF_VOICE } from '../../shared/story-extras.mjs'
+import { readItem } from '../lib/deviceStore'
 import { preloadVoice, sayAll } from '../lib/audio'
 import { audioContext, cheer, tap } from '../lib/sfx'
 import Scene from './adventure/Scene'
@@ -9,11 +11,10 @@ import Buddy from './Buddy'
 import { Handwriting } from './Glyphs'
 import { coverSrc } from './Story'
 import { GUIDE_BOOKS, type Guide } from './guide'
+import { SHELF_KEY, bookmark, type ShelfState } from './storyShelf'
 import type { StopGo } from './today'
 import { Confetti, emojiArt } from './ui'
 
-/** 一直沒按大按鈕，幾毫秒後再提醒一次（只提醒一次，不催） */
-const NUDGE = 9000
 /** 今天認識的字最多排幾個 */
 const TODAY_MAX = 6
 
@@ -36,25 +37,31 @@ export default function GuideBoard({ guide, library, progress, quiet, toys, onGo
   onOpenAll: () => void
 }) {
   const { step, book, chars, rescue, scene, books } = guide
+  /** 這本書上次讀到一半（故事屋的書籤，存在這台裝置） */
+  const [half, setHalf] = useState(false)
+  useEffect(() => {
+    let live = true
+    void readItem<ShelfState>(SHELF_KEY).then((s) => { if (live) setHalf(Boolean(s?.marks && bookmark(book, s))) }).catch(() => {})
+    return () => { live = false }
+  }, [book.story.id])
   const over = step === 'rest' || step === 'grad'
   /** 今天這本讀完剛打開、他還沒玩過的那個玩具 */
   const newToy = step === 'rest' && toys.at(-1)?.fresh ? toys.at(-1) : undefined
   const line = step === 'rescue' ? (scene ? QUEST_VOICE.resume : FIXED_LINES.guideRescue)
     : step === 'learn' ? FIXED_LINES.guideLearn
-    : step === 'read' ? FIXED_LINES.guideRead
+    : step === 'read' ? (half ? SHELF_VOICE.resume : FIXED_LINES.guideRead)
     : step === 'rest' ? FIXED_LINES.guideRest : FIXED_LINES.guideGrad
   const stop = useRef<() => void>(() => {})
   const speak = (...lines: string[]) => { stop.current(); stop.current = sayAll(lines, 0.85) }
   const replay = () => speak(line, ...(newToy ? [FIXED_LINES.guideToy] : []))
   useEffect(() => {
     if (quiet) return
-    preloadVoice([line, FIXED_LINES.guideTap, FIXED_LINES.guideToy])
+    preloadVoice([line, FIXED_LINES.guideTap, FIXED_LINES.guideToy, FIXED_LINES.guideNext, FIXED_LINES.guideTrace, FIXED_LINES.guideStroke])
     const first = window.setTimeout(replay, 500)
-    const again = over ? 0 : window.setTimeout(() => speak(FIXED_LINES.guideTap), NUDGE)
     // 剛打開、還沒有人碰過畫面的時候不准出聲（iPad 也是）：第一下不管點在哪裡，先把那句補唸出來
     const locked = audioContext()?.state === 'suspended'
     if (locked) window.addEventListener('pointerdown', replay, { once: true })
-    return () => { clearTimeout(first); clearTimeout(again); window.removeEventListener('pointerdown', replay); stop.current() }
+    return () => { clearTimeout(first); window.removeEventListener('pointerdown', replay); stop.current() }
   }, [line, quiet])
   useEffect(() => { if (over) cheer() }, [over])
 
@@ -142,8 +149,8 @@ export default function GuideBoard({ guide, library, progress, quiet, toys, onGo
           <button onClick={() => leave(onMore)}>➕ 再學一本</button>
         </div>
       ) : (
-        <button className="guide-go" onClick={step === 'grad' ? () => leave(onOpenAll) : go}>
-          {step === 'rescue' ? (scene ? '接著玩' : '去救小豬') : step === 'learn' ? '認識新字' : step === 'read' ? '讀故事' : '打開樂園'} →
+        <button className="guide-go" data-nudge={FIXED_LINES.guideTap} onClick={step === 'grad' ? () => leave(onOpenAll) : go}>
+          {step === 'rescue' ? (scene ? '接著玩' : '去救小豬') : step === 'learn' ? '認識新字' : step === 'read' ? (half ? '接著讀' : '讀故事') : '打開樂園'} →
         </button>
       )}
 

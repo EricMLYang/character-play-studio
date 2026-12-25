@@ -78,11 +78,18 @@ button.guide-book { min-width: min(100%, 460px); box-shadow: 0 6px 0 rgba(0,0,0,
 .guided .home-parent-hint { bottom: auto; top: calc(74px + env(safe-area-inset-top)); left: auto; right: 16px; transform: none; }
 .guided .home-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .viewer-lesson { padding: 8px 16px; border-radius: 99px; background: #fff; font-size: 17px; }
-.viewer-nav .nav-btn.lesson-next { background: #FF6B35; color: #fff; box-shadow: 0 6px 0 #D14A18; }
+/* 還沒描完：可以跳過，但主角是描字；描完才變橘色 */
+.viewer-nav .nav-btn.lesson-next { background: #fff; color: #D14A18; box-shadow: 0 6px 0 rgba(0,0,0,.09); }
 .viewer-nav .nav-btn.lesson-next:disabled { opacity: .35; }
-.viewer-nav .nav-btn.lesson-next.ready { animation: guideGo 1.2s ease-in-out infinite; }
+.viewer-nav .nav-btn.lesson-next.ready { background: #FF6B35; color: #fff; box-shadow: 0 6px 0 #D14A18; animation: guideGo 1.2s ease-in-out infinite; }
+/* 帶路時從頭到尾只有一種顏色是「下一步」（提醒的那句話就說「按橘色的按鈕」） */
+.guided .story-btn.go { background: #FF6B35; box-shadow: 0 5px 0 #D14A18; }
+.guided .chest-actions .primary { background: #FF6B35; color: #fff; box-shadow: 0 6px 0 #D14A18; }
+.guided .stroke-again.blind { background: #fff; color: inherit; animation: none; }
+.guided .parent-label { display: inline; }
 
 @media (max-width: 700px) {
+  .guided .parent-label small { display: none; }
   .guide { --rest: 470px; padding: 2px 12px 12px; }
   .guide.step-learn, .guide.step-read { --rest: 500px; }
   .guide.step-rest { --rest: 560px; }

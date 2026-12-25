@@ -31,6 +31,7 @@
   box-shadow: 0 3px 0 rgba(0,0,0,.05); touch-action: none;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .home-parent.holding { background: var(--c0); color: #fff; }
+.parent-label small { font: inherit; }
 .home-parent-hint { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 30;
   background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; }
 

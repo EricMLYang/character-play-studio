@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import HanziWriter from 'hanzi-writer'
+import { FIXED_LINES } from '../../shared/voice-lines.mjs'
+import { isSpeaking, say } from '../lib/audio'
 import { blast, blossom, cheer, chime, flame, frost, pops, slash, stomp, twinkle, zap } from '../lib/sfx'
 import StrokeFx, { type Burst, type Hit } from './StrokeFx'
 import { nextTheme, STROKE_THEMES, themeFor, type Point, type Trail } from './strokeThemes'
@@ -29,6 +31,8 @@ let writes = 0
 let chosen: Trail | null = null
 /** 一筆演多久就拿掉 */
 const FX_MS = 1500
+/** 帶路時停著沒寫幾毫秒，就把該寫的那一筆閃給他看 */
+const COACH_WAIT = 7000
 const STROKE_ICON = Object.fromEntries(STROKE_THEMES.map((t) => [t.id, t.icon])) as Record<Trail, string>
 
 /** 他畫的一筆：隔太近的點丟掉、最多留 64 點，存得下又保留手抖的樣子。 */
@@ -56,8 +60,10 @@ function keepStroke(points: { x: number; y: number }[]): number[] {
  * 他自己寫（描或遮起來寫）的時候，每寫對一筆就順著他畫的線演一下特效（忍者砍一刀、噴火、閃電…十種，
  * strokeThemes.ts），寫完整個字在中間炸開一圈。一次寫字一種，下一次換下一種；特效鈕可以自己換。
  */
-export default function Strokes({ char, highlight, radical = false, startBlind = false, startLook = false, preview = 0, onWritten, onTraced, onMiss, onStroke, onUnavailable }: {
+export default function Strokes({ char, highlight, coach = false, radical = false, startBlind = false, startLook = false, preview = 0, onWritten, onTraced, onMiss, onStroke, onUnavailable }: {
   char: string
+  /** 帶路（guide.ts）：輪到他描的時候說一聲，閃給他看從哪裡開始；停著沒寫就再閃一次該寫的那一筆 */
+  coach?: boolean
   /** 部首那幾筆（筆順檔的 radStrokes）用藍色寫：魔法筆裡有部首家族的字（跟字卡、蓋字工坊同一個藍） */
   radical?: boolean
   /** 這一筆寫錯了：mistakes＝這一筆錯第幾次（錯兩次那一筆會閃提示） */
@@ -189,6 +195,8 @@ export default function Strokes({ char, highlight, radical = false, startBlind =
         radicalColor: marked || radical ? '#0F7FA8' : null,
         // 筆畫多的字（像「龍」16 筆）用預設速度會拖到二十幾秒，孩子等不住
         strokeAnimationSpeed: 1.4, delayBetweenStrokes: 250, drawingWidth: 26,
+        // 帶路時那一筆是用來指路的，慢慢亮起來才看得出往哪裡寫
+        ...(coach ? { strokeHighlightSpeed: 0.5 } : {}),
         // 六歲的手指不準：放寬判定，錯兩次給提示，錯四次就當寫對，不讓他卡在同一筆。
         // 遮起來寫再鬆一點：沒有外框可以對，位置很難抓準；要練的是想起字長什麼樣、怎麼寫，不是擺得多準
         leniency: blind ? 1.9 : 1.6, showHintAfterMisses: 2, markStrokeCorrectAfterMisses: 4,
@@ -286,6 +294,32 @@ export default function Strokes({ char, highlight, radical = false, startBlind =
       host.replaceChildren()
     }
   }, [char, round, marked, blind, look, radical])
+
+  useEffect(() => {
+    const host = box.current
+    if (!coach || blind || !host || stage !== 'tracing') return
+    // 還沒寫第一筆：先說「換你」；寫到一半停住：只提醒一次
+    let first = drawn === 0, left = drawn === 0 ? 2 : 1, since = performance.now(), flashing = false, rest = 0
+    // 一直閃到他動手：只閃一下的話，聽完那句話看過去早就暗了
+    const flash = () => {
+      if (flashing) void writerRef.current?.highlightStroke(drawn, { onComplete: () => { rest = window.setTimeout(flash, 350) } })
+    }
+    const show = (line: string) => {
+      since = performance.now()
+      say(line, 0.85)
+      if (!flashing) { flashing = true; flash() }
+    }
+    const touched = () => { since = performance.now() }
+    const start = () => { touched(); flashing = false; clearTimeout(rest) }
+    const timer = window.setInterval(() => {
+      if (isSpeaking()) touched()
+      else if (first) { first = false; show(FIXED_LINES.guideTrace) }
+      else if (left && performance.now() - since > COACH_WAIT) { left--; show(FIXED_LINES.guideStroke) }
+    }, 300)
+    host.addEventListener('pointerdown', start, true)
+    host.addEventListener('pointerup', touched, true)
+    return () => { clearInterval(timer); start(); host.removeEventListener('pointerdown', start, true); host.removeEventListener('pointerup', touched, true) }
+  }, [coach, blind, stage, drawn])
 
   if (stage === 'unavailable') return null
 

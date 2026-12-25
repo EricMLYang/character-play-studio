@@ -1,7 +1,8 @@
 import {EXTRAS,SHELF_VOICE as V} from '../../shared/story-extras.mjs'
+import { FIXED_LINES } from '../../shared/voice-lines.mjs'
 import {taiwanDay} from '../../shared/domain.mjs'
 import {readItem,writeItem} from '../lib/deviceStore'
-import {bookmark,emptyShelf,reviewBook,tabs,unlocked,visibleBooks,type ShelfState,type Tab} from './storyShelf'
+import {SHELF_KEY,beatBefore,bookmark,emptyShelf,reviewBook,tabs,unlocked,visibleBooks,type ShelfState,type Tab} from './storyShelf'
 import SecretShow from './bonus/SecretShow'
 import { questFor } from '../../shared/adventures.mjs'
 import BonusShow from './bonus/BonusShow'
@@ -83,10 +84,9 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
   const [local,setLocal]=useState<ShelfState>(emptyShelf)
   const [loaded,setLoaded]=useState(false)
   const [saveFailed,setSaveFailed]=useState(false)
-  const key='story-shelf-v1'
   useEffect(()=>{
     let live=true
-    void readItem<ShelfState>(key).then(state=>{
+    void readItem<ShelfState>(SHELF_KEY).then(state=>{
       if(!live)return
       if(state && Array.isArray(state.recent)&&Array.isArray(state.hearts)&&state.marks)setLocal(state)
       setLoaded(true)
@@ -94,7 +94,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
     return ()=>{live=false}
   },[])
   useEffect(()=>{
-    if(loaded)void writeItem(key,local).catch(()=>setSaveFailed(true))
+    if(loaded)void writeItem(SHELF_KEY,local).catch(()=>setSaveFailed(true))
   },[local,loaded])
   const day=taiwanDay()
   const recommend=useMemo(()=>reviewBook(shelf,progress,day),[shelf,progress,day])
@@ -114,6 +114,8 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
   const [encore, setEncore] = useState(false)
   /** 舞台上現在是哪一段戲；run 每加一就從頭演一次 */
   const [beat, setBeat] = useState('')
+  /** 接著讀時，這一段直接停在最後一格（beatBefore） */
+  const [resting, setResting] = useState('')
   const [run, setRun] = useState(0)
   const [t, setT] = useState(0)
   const [picked, setPicked] = useState<StoryOption | null>(null)
@@ -154,6 +156,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
     const next = r.book.story.pages[i]
     if (!next) { finish(r); return }
     if (isChoice(next)) { ask(next, 300); return }
+    setResting('')
     setBeat(next.id)
     setRun((n) => n + 1)
     setT(0)
@@ -259,7 +262,13 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
           setAt(saved.index);setPicked(saved.option)
           if(bonus?.shots[saved.option.char])setStep('bonus')
           else playOption(tale.pages[saved.index] as ChoicePage,saved.option)
-        }else enter(r,saved?.index??0)
+        }else {
+          if(saved&&isChoice(tale.pages[saved.index])){
+            const was=beatBefore(b,saved.index,saved.mark.tried)
+            if(was){setBeat(was);setResting(was)}
+          }
+          enter(r,saved?.index??0)
+        }
       }, shortcut?0:Math.max(0, wait - (performance.now() - started)))
     })
     // 封面先出來（scenes 還沒到之前也有東西看）
@@ -287,6 +296,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
 
   const playOption = (p: ChoicePage, opt: StoryOption) => {
     magic()
+    setResting('')
     setBeat(beatOf(p, opt))
     setRun(n => n + 1)
     setT(0)
@@ -546,7 +556,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
           </div>
           <p className="story-done-note">{left ? `還有 ${left} 張貼紙沒找到，試試別的字！` : '這本的貼紙全部找到了！'}</p>
           <div className="story-actions">
-            {guided&&<button className="story-btn go pulse" onClick={()=>{tap();leave()}}>完成 ✓</button>}
+            {guided&&<button className="story-btn go pulse" data-nudge={FIXED_LINES.guideNext} onClick={()=>{tap();leave()}}>完成 ✓</button>}
             {!guided&&unlocked(book)&&<button className="story-btn go" onClick={()=>showSecret(book)}>🎁 {EXTRAS[tale.id].title}</button>}
             {adventure && <button className="story-btn go story-adventure" onClick={()=>{tap();clear();stopSpeech();onAdventure(adventure.id)}}>
               {adventure.icon} {adventure.title} →
@@ -584,7 +594,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
         <div className="story-frame">
           <div className="story-stage" key={beat}>
             {clip
-              ? <StoryStage special={special} clip={clip} run={run} playing={step === 'play'} onTime={setT} onEnd={ended} />
+              ? <StoryStage special={special} clip={clip} run={run} resting={resting === beat} playing={step === 'play'} onTime={setT} onEnd={ended} />
               : <div className="story-title-card">
                   <img src={coverSrc(tale)} alt="" draggable={false} />
                   <b>{tale.title}</b>
@@ -635,7 +645,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
               {encore && choice && freeChoice(choice) && <button className="story-btn" onClick={() => changeEnding(choice)}>🌈 換結局</button>}
               {encore
                 ? <button className="story-btn go" onClick={album}>看貼紙 →</button>
-                : <button className="story-btn go pulse" onClick={turnPage}>{last ? '讀完了 ✓' : '下一頁 →'}</button>}
+                : <button className="story-btn go pulse" data-nudge={guided ? FIXED_LINES.guideNext : undefined} onClick={turnPage}>{last ? '讀完了 ✓' : '下一頁 →'}</button>}
             </div>
           )}
           {step === 'wait' && <p className="story-hint">👀 你先讀讀看，不會的字點一下</p>}
@@ -649,10 +659,10 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
  * 舞台：把一段戲演完，然後時間繼續走（角色繼續呼吸、雪繼續下），停在最後的樣子等他按下一頁或選字。
  * playing 是 false 時停在第一格（換他先讀的時候）。
  */
-function StoryStage({ special, clip, run, playing, onTime, onEnd }: { special?: Edition; clip: Clip; run: number; playing: boolean; onTime: (t: number) => void; onEnd: () => void }) {
-  const [t, setT] = useState(0)
-  const [over, setOver] = useState(false)
-  useEffect(() => { setT(0); setOver(false) }, [clip, run])
+function StoryStage({ special, clip, run, resting, playing, onTime, onEnd }: { special?: Edition; clip: Clip; run: number; /** 一打開就停在最後一格（接著讀） */ resting: boolean; playing: boolean; onTime: (t: number) => void; onEnd: () => void }) {
+  const [t, setT] = useState(resting ? clip.duration : 0)
+  const [over, setOver] = useState(resting)
+  useEffect(() => { setT(resting ? clip.duration : 0); setOver(resting) }, [clip, run, resting])
   useEffect(() => {
     if (!over) return
     let raf = 0

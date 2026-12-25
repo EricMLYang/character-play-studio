@@ -1,10 +1,12 @@
 import {EXTRAS} from '../../shared/story-extras.mjs'
-import {isChoice} from '../../shared/stories.mjs'
+import {beatOf,isChoice} from '../../shared/stories.mjs'
 import type {Progress} from '../types'
 import type {Book} from './stories'
 
 export type Mark={page:string;bonus:boolean;tried:Record<string,string[]>;picked?:string}
 export type ShelfState={hearts:string[];recent:string[];marks:Record<string,Mark>}
+/** 最愛、最近、讀到哪一頁都存在這台裝置（deviceStore 的 key） */
+export const SHELF_KEY='story-shelf-v1'
 export const emptyShelf:ShelfState={hearts:[],recent:[],marks:{}}
 export const tabs={all:'📚 全部',recent:'🕘 最近',hearts:'❤️ 最愛',last:'⭐ 差一張',gifts:'🎁 彩蛋'}
 export type Tab=keyof typeof tabs
@@ -18,6 +20,16 @@ export function bookmark(b:Book,state:ShelfState){
   if(!p)return
   const option=isChoice(p)?p.options.find(o=>o.char===mark.picked):undefined
   return {index,option,mark}
+}
+/** 接著讀時停在選字那一頁：舞台要擺回哪一段（這一頁剛選過的那個結果，還沒選就是上一頁），不然圖會停在封面 */
+export function beatBefore(b:Book,index:number,tried:Mark['tried']){
+  for(const p of [b.story.pages[index],b.story.pages[index-1]]){
+    if(!p)continue
+    if(!isChoice(p))return p.id
+    const last=tried[p.id]?.at(-1)
+    const option=p.options.find(o=>o.char===last)
+    if(option)return beatOf(p,option)
+  }
 }
 export function visibleBooks(shelf:Book[],state:ShelfState,tab:Tab){
   if(tab==='all')return shelf

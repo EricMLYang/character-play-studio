@@ -4,8 +4,8 @@ import {createServer} from 'vite'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {EXTRAS,SHELF_VOICE} from '../shared/story-extras.mjs'
-import {storyById,storyLines,stickersOf,isChoice} from '../shared/stories.mjs'
-import {bookmark,visibleBooks,unlocked,emptyShelf,dailyGags,reviewBook} from '../src/play/storyShelf.ts'
+import {beatOf,storyById,storyLines,stickersOf,isChoice} from '../shared/stories.mjs'
+import {beatBefore,bookmark,visibleBooks,unlocked,emptyShelf,dailyGags,reviewBook} from '../src/play/storyShelf.ts'
 
 function make(id,left=0){
   const story=storyById(id)
@@ -22,6 +22,18 @@ test('書籤找回加演版原頁和原選字，失效的頁或鎖書不續讀',
   assert.equal(saved.mark.bonus,true)
   assert.equal(bookmark({...b,open:false},state),undefined)
   assert.equal(bookmark(b,{...state,marks:{cold:{...mark,page:'gone'}}}),undefined)
+})
+test('接著讀停在選字那一頁：舞台擺回剛選過的結果，還沒選就擺上一頁，不會停在封面',()=>{
+  const b=make('fishing')
+  const [,first,,second]=b.story.pages
+  assert.equal(beatBefore(b,1,{}),'go')
+  assert.equal(beatBefore(b,1,{[first.id]:['蛙']}),beatOf(first,first.options[0]))
+  assert.equal(beatBefore(b,3,{[first.id]:['蛙','蛇']}),'again')
+  assert.equal(beatBefore(b,3,{[second.id]:['蛙']}),beatOf(second,second.options[1]))
+  // 第一頁就要選字：前面什麼都沒有，維持封面
+  const cold=make('cold')
+  const start={...cold,story:{...cold.story,pages:cold.story.pages.filter(isChoice)}}
+  assert.equal(beatBefore(start,0,{}),undefined)
 })
 test('最近優先本機續讀，最愛、差一張與五本彩蛋獨立過濾，不解鎖未完讀的書',()=>{
   const books=[make('cold'),make('cake',1),make('dark'),{...make('thief'),count:0}]

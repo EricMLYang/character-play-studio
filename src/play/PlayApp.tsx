@@ -34,6 +34,7 @@ import DeviceParent from './DeviceParent'
 import { booksRead, guideFor } from './guide'
 import { FEW_OPEN } from './stories'
 import { guideOff, setGuideOff } from '../lib/guideSwitch'
+import { useNudge } from './useNudge'
 import './play.css'
 
 export type Filter = 'all' | 'video' | 'unwatched' | 'full'
@@ -175,6 +176,7 @@ export default function PlayApp() {
   const [off, setOff] = useState(guideOff)
   const reads = booksRead(progress)
   const guide = useMemo(() => off ? undefined : guideFor(all, progress, { more: more === reads && more > 0, feed: partnerCount(starTotal) > 1 }), [all, progress, more, reads, off, starTotal])
+  useNudge(Boolean(guide))
   const setGuide = (on: boolean) => { setOff(!on); void setGuideOff(!on).catch(() => {}) }
   // 平常的首頁是大冒險；書還讀得不多的孩子停在今天的路，那裡一直看得到下一步
   const roadOpen = !guide && (road ?? reads < FEW_OPEN)
@@ -260,6 +262,8 @@ export default function PlayApp() {
 
   const entry = all.find((c) => c.char === active)
   const index = items.findIndex((c) => c.char === active)
+  /** 帶路時寶箱、加冕等他回到首頁再開：讀到一半跳出來，按了「去找牠」故事就斷了 */
+  const later = Boolean(guide) && (screen !== 'home' || Boolean(entry))
   // 帶路時從首頁打開的是這一章的字：看完直接接下一個字，最後一個接故事；從玩具裡打開的看完就回去
   const chapter = guide && screen === 'home' && (guide.step === 'learn' || guide.step === 'read') && guide.chars.some((c) => c.char === active)
   const rest = chapter ? guide.chars.filter((c) => !c.done && c.char !== active) : []
@@ -372,9 +376,9 @@ export default function PlayApp() {
           onClose={close}
           onBuild={() => go({ screen: 'train' }, { replace: true })} />
       )}
-      {chest && !held && <Chest partner={chest} onClose={() => setChest(null)}
+      {chest && !held && !later && <Chest partner={chest} onClose={() => setChest(null)}
         onGo={() => { serveNextWith(chest.id); setChest(null); enter('feed') }} />}
-      {crown && !chest && !held && <Crown char={crown.char} stars={crown.stars} onClose={() => setCrown(null)} />}
+      {crown && !chest && !held && !later && <Crown char={crown.char} stars={crown.stars} onClose={() => setCrown(null)} />}
       {/* 戰報等他關掉字卡再出來：走完的那一下常常是在字卡上（看完第二個新字），蓋上去會打斷描字 */}
       {day && !chest && !crown && !held && !entry && !ride && <DayCard progress={progress} onClose={() => setDay(false)} />}
       {pop && !chest && !crown && (

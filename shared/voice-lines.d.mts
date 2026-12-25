@@ -15,7 +15,7 @@ export const FIXED_LINES: Record<
   | 'feedBloat' | 'feedBurp' | 'feedFly' | 'feedWarm' | 'feedMagic' | 'feedRainbow'
   | 'recallAsk' | 'movedIn' | 'blindInvite' | 'wroteBlind' | 'movedGrow' | 'movedCrown' | 'chestOpen' | 'crownFull'
   | 'pathRecall' | 'pathNew' | 'pathWrite' | 'pathFamily' | 'pathRead' | 'pathStory' | 'pathHome' | 'pathAllDone'
-  | 'guideRescue' | 'guideLearn' | 'guideRead' | 'guideRest' | 'guideToy' | 'guideGrad' | 'guideTap' | 'guideNextChar' | 'guideLastChar'
+  | 'guideRescue' | 'guideLearn' | 'guideRead' | 'guideRest' | 'guideToy' | 'guideGrad' | 'guideTap' | 'guideNext' | 'guideTrace' | 'guideStroke' | 'guideNextChar' | 'guideLastChar'
   | 'dayCard' | 'originSay' | 'pathWake' | 'wakeAsk' | 'wakeUp' | 'guessWho'
   | 'puzzleHello' | 'puzzleRecap' | 'puzzlePicture' | 'puzzleNew' | 'puzzlePerfect' | 'clipAsk', string>
 export const PARTNER_SERVES: string[]

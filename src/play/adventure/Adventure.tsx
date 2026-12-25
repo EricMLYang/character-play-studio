@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {QUESTS, QUEST_VOICE as V, branchWord, parseQuestWant, questById, questWant, recommendQuest, type QuestAction} from '../../../shared/adventures.mjs'
 import {taiwanDay} from '../../../shared/domain.mjs'
+import {FIXED_LINES} from '../../../shared/voice-lines.mjs'
 import type {Progress} from '../../types'
 import type {GameContext} from '../games'
 import {sayAll,stopSpeech} from '../../lib/audio'
@@ -81,6 +82,8 @@ export default function Adventure({ctx}:{ctx:GameContext}){
   const stop=useRef<()=>void>(()=>{})
   const emit=(action:QuestAction,index?:number)=>record({kind:'quest',char:q.id,action,index})
   const speak=(...lines:string[])=>{stop.current();stop.current=sayAll(lines,.86,120)}
+  /** 帶路時停著不動，再說一次要按哪裡（useNudge.ts） */
+  const nudge=ctx.guided?FIXED_LINES.guideNext:undefined
   const hit=stage===0 && pick>=0 && q.picks[pick][0]===q.answer
   const prompt=[q.ask,q.choose,q.pen,q.finish][stage]
   const reaction=stage===0 && pick>=0?q.picks[pick][2]:stage===1 && branch>=0?q.paths[branch][2]:prompt
@@ -132,21 +135,21 @@ export default function Adventure({ctx}:{ctx:GameContext}){
       <div className="adv-action">
         {stage<2 && <>
           <strong>{stage===0?(pick<0?'❔':q.picks[pick][0]):branch>=0?branchWord(q,branch):q.prefix?'？'+q.stem:q.stem+'？'}</strong>
-          <div className="adv-cards">{(stage===0?q.picks:q.paths).map(([c,icon],i)=>
+          <div className="adv-cards" data-nudge={ctx.guided&&!hit&&(stage===0||branch<0)?prompt:undefined}>{(stage===0?q.picks:q.paths).map(([c,icon],i)=>
             <button key={c} aria-label={c} data-choice={c} aria-pressed={(stage?branch:pick)===i}
               disabled={stage===0?hit||log?.missed.includes(i):branch>=0} onClick={()=>choose(i)}>
               <small>{icon}</small>{c}{stage===1 && log?.badges.includes(i) && <i>★</i>}
             </button>)}</div>
-          {hit||stage===1&&branch>=0?<button className="adv-start" onClick={advance}>下一幕 →</button>:
+          {hit||stage===1&&branch>=0?<button className="adv-start" data-nudge={nudge} onClick={advance}>下一幕 →</button>:
             <button className="adv-switch" onClick={()=>speak(prompt)}>🔊 再聽一次</button>}
           {stage===1 && branch>=0 && <button className="adv-switch" onClick={again}>🔄 換一個</button>}
         </>}
         {stage===2 && (unavailable?<button onClick={()=>setUnavailable(false)}>重試筆順</button>:
-          <Strokes char={q.write} radical onTraced={finish} onUnavailable={()=>setUnavailable(true)}/>)}
+          <Strokes char={q.write} radical coach={ctx.guided} onTraced={finish} onUnavailable={()=>setUnavailable(true)}/>)}
         {stage===3 && <>
           <Badge q={q} index={branch}/>
           <b>🏅 {q.paths[branch][3]}</b>
-          {ctx.guided && <button className="adv-start" onClick={()=>walk({kind:'game',id:'home'})}>下一步 →</button>}
+          {ctx.guided && <button className="adv-start" data-nudge={nudge} onClick={()=>walk({kind:'game',id:'home'})}>下一步 →</button>}
           {!exhibit && <button className={ctx.guided?'adv-switch':'adv-start'} onClick={again}>🔄 換結局</button>}
           {!ctx.guided && <button className="adv-switch" onClick={exhibit?back:()=>walk({kind:'game',id:'town'})}>🏡 回小鎮</button>}
           {!exhibit && !ctx.guided && <button className="adv-switch" onClick={()=>walk({kind:"game",id:"home"})}>🌈 回首頁</button>}

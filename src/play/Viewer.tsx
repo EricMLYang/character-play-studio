@@ -62,6 +62,10 @@ export default function Viewer({
   const [imageReady, setImageReady] = useState(false)   // 尺寸未知前先不顯示，避免先閃出小框
   const [state, dispatch] = useReducer(flow, initialFlow)
   const { round, phase, done, trace, traced, moved, noStrokes } = state
+  /** 有影片、但沒有筆順檔的字：看完就可以往下走 */
+  const [noTrace, setNoTrace] = useState(false)
+  /** 帶路時「下一步」什麼時候變成主角：描完，或這個字沒得描 */
+  const ready = traced || (done && (noTrace || noStrokes))
   const source = pickSource(entry, broken)
   const bare = source.kind === 'card'
   const root = useRef<HTMLDivElement>(null)
@@ -297,7 +301,7 @@ export default function Viewer({
         ) : trace ? (
           <div className="stage stage-write">
             <Scene entry={entry} />
-            <Strokes char={entry.char} highlight={parts[0]?.strokes} onTraced={traceDone} onUnavailable={() => dispatch({ type: 'trace', on: false })} />
+            <Strokes char={entry.char} coach={Boolean(guide)} highlight={parts[0]?.strokes} onTraced={traceDone} onUnavailable={() => { setNoTrace(true); dispatch({ type: 'trace', on: false }) }} />
           </div>
         ) : source.kind === 'video' ? (
           <VideoPlayer key={round} char={entry.char} media={source.media} controls
@@ -313,7 +317,7 @@ export default function Viewer({
             <div className="stage-emoji">{art ? <img src={art} alt="" /> : entry.emoji}</div>
             <div className="stage-char">{entry.char}</div>
             {phase === 'write' && !noStrokes
-              ? <Strokes char={entry.char} highlight={parts[0]?.strokes} onWritten={finish} onTraced={traceDone} onUnavailable={() => dispatch({ type: 'noStrokes' })} />
+              ? <Strokes char={entry.char} coach={Boolean(guide)} highlight={parts[0]?.strokes} onWritten={finish} onTraced={traceDone} onUnavailable={() => dispatch({ type: 'noStrokes' })} />
               : <div className="stage-zhuyin">{entry.zhuyin}</div>}
           </div>
         )}
@@ -337,12 +341,12 @@ export default function Viewer({
           ← {prev ? <span className="nav-char">{prev.char}</span> : '上一個'}
         </button>}
         <button className="nav-btn primary" onClick={replay}>🔁 再看一次</button>
-        {!bare && (
+        {!bare && !(guide && trace) && (
           <button className="nav-btn write" onClick={toggleTrace}>
             {trace ? '🎬 回去看' : '✏️ 換你寫'}
           </button>
         )}
-        {guide ? <button className={'nav-btn lesson-next' + (traced ? ' ready' : '')} disabled={!done && !count} onClick={() => { tap(); guide.onNext() }}>
+        {guide ? <button className={'nav-btn lesson-next' + (ready ? ' ready' : '')} data-nudge={ready ? FIXED_LINES.guideNext : undefined} disabled={!done && !count} onClick={() => { tap(); guide.onNext() }}>
           {guide.next} →
         </button> : <button className="nav-btn" disabled={!next} onClick={() => { swipe(); next && onGo(next) }}>
           {next ? <span className="nav-char">{next.char}</span> : '下一個'} →
