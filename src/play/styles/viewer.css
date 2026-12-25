@@ -124,13 +124,15 @@
 .nav-char { font-family: var(--kai); font-size: 28px; line-height: 1; }
 
 /* 沒有素材時的字卡：emoji 登場 → 形變成國字 → 定格 */
-.stage { position: absolute; inset: 0; display: grid; place-items: center; }
+/* 圖跟大字照舞台剩下的高度收：--over 留給上面的小故事、--under 留給下面的注音。只照螢幕算的話，平板上的大字會蓋到注音和底下的按鈕 */
+.stage { position: absolute; inset: 0; display: grid; place-items: center; --over: 58px; --under: calc(2vh + clamp(24px, 4vw, 40px) * 1.5); }
+.stage:not(.stage-write) { padding: var(--over) 0 var(--under); }
 .stage-emoji, .stage-char { grid-area: 1 / 1; }
-.stage-emoji { font-size: min(40vh, 34vw); }
+.stage-emoji { font-size: min(40vh, 34vw, 100cqh - var(--over) - var(--under)); }
 /* 有 3D 圖的 emoji 用圖（ui.tsx 的 emojiArt）：1em 當寬高，原本用 font-size 控制大小的寫法都不用改 */
 .stage-emoji img { display: block; width: 1em; height: 1em; object-fit: contain; }
 /* 純色 hue 在同色淺底上只有 1.5:1；壓深之後保留顏色又看得清楚 */
-.stage-char { font-family: var(--kai); font-size: min(64vh, 56vw); font-weight: 700;
+.stage-char { font-family: var(--kai); font-size: min(64vh, 56vw, 100cqh - var(--over) - var(--under)); font-weight: 700;
   color: color-mix(in oklab, var(--hue) 38%, var(--ink));
   text-shadow: 0 10px 0 rgba(0,0,0,.06); line-height: 1; }
 .stage-zhuyin { position: absolute; bottom: 2vh; font-family: var(--bopomofo); font-size: clamp(24px, 4vw, 40px); font-weight: 700; letter-spacing: .3em;
@@ -222,7 +224,7 @@
 /* ---------- 字的小笑點：本來只有家長端看得到 ---------- */
 /* 出場用 popUp、不用 pop：pop 的最後一格是 scale(1)，會把置中的位移蓋掉，泡泡就偏到右半邊、壓住描字格子 */
 .hook { position: absolute; left: 50%; top: 6px; --tx: -50%; transform: translateX(-50%); z-index: 4;
-  max-width: min(660px, calc(100% - 28px)); display: flex; align-items: flex-start; gap: 8px;
+  width: max-content; max-width: min(660px, calc(100% - 28px)); display: flex; align-items: flex-start; gap: 8px;
   padding: 10px 16px; border-radius: 20px; background: rgba(255,255,255,.94);
   font-size: 16px; line-height: 1.5; text-align: left; color: var(--ink);
   box-shadow: 0 6px 20px rgba(0,0,0,.14); animation: popUp .5s cubic-bezier(.2,1.6,.4,1) both; }
@@ -314,25 +316,33 @@
   .stroke-dots span { width: 11px; height: 11px; }
   .stroke-tip { font-size: 17px; }
   .hook { font-size: 14px; padding: 8px 12px; border-radius: 16px; }
+  .stage { --over: 72px; }
   .moved-in { left: 50%; top: 6px; bottom: auto; font-size: 16px; --tx: -50%; transform: translateX(-50%); }
+}
+/* 矮的手機（或瀏覽器的工具列還在）：沒有影片的字卡先收起「裡面有、住在」那一排，不然大字只剩一個指甲大 */
+@media (max-width: 700px) and (max-height: 760px) {
+  .viewer.bare .band-group { display: none; }
 }
 
 /*
  * 平板：直排的詞卡有兩百 px 高，橫放時描字格子下面的「一筆一畫，寫給你看」「重新描」就被推到底下那排按鈕上面。
  * 描字的時候詞卡躺下來變一小排，格子再照剩下的高度收（150px 留給點點、提示、重新描）。
  * 小故事不壓到格子：橫放移到格子右邊的空位，直放在格子上面留一條。
+ * 沒有影片的字卡（bare）演完「圖變成字」就接著描，所以從一開始就這樣排，大字也跟格子一樣大，換過去才不會跳。
  */
 @media (min-width: 701px) and (min-height: 501px) {
-  .viewer.tracing .band { padding-bottom: 6px; }
-  .viewer.tracing .say-word { flex-direction: row; gap: 8px; min-height: 54px; padding: 4px 8px 4px 6px; font-size: 32px; }
-  .viewer.tracing .word-emoji { width: 42px; height: 42px; font-size: 27px; border-radius: 14px; }
-  .viewer.tracing .word-say { width: 34px; height: 34px; font-size: 18px; }
-  .viewer.tracing .part:not(.root-home, .origin-btn) { min-height: 42px; font-size: 30px; }
-  .viewer.tracing .band-group { min-height: 52px; padding-block: 4px; }
-  .viewer.tracing .stroke-canvas { width: min(48vh, 64vw, 100cqh - 150px); height: min(48vh, 64vw, 100cqh - 150px); }
+  .viewer:is(.tracing, .bare) .band { padding-bottom: 6px; }
+  .viewer:is(.tracing, .bare) .say-word { flex-direction: row; gap: 8px; min-height: 54px; padding: 4px 8px 4px 6px; font-size: 32px; }
+  .viewer:is(.tracing, .bare) .word-emoji { width: 42px; height: 42px; font-size: 27px; border-radius: 14px; }
+  .viewer:is(.tracing, .bare) .word-say { width: 34px; height: 34px; font-size: 18px; }
+  .viewer:is(.tracing, .bare) .part:not(.root-home, .origin-btn) { min-height: 42px; font-size: 30px; }
+  .viewer:is(.tracing, .bare) .band-group { min-height: 52px; padding-block: 4px; }
+  .stage-char { font-size: min(48vh, 64vw, 100cqh - var(--over) - var(--under)); }
+  .viewer:is(.tracing, .bare) .stroke-canvas { width: min(48vh, 64vw, 100cqh - 150px); height: min(48vh, 64vw, 100cqh - 150px); }
 }
 @media (min-width: 701px) and (min-height: 501px) and (orientation: landscape) {
-  .viewer.tracing .hook { left: calc(50% + min(24vh, 32vw) + 22px); right: 18px; top: 14px; --tx: 0; transform: none; width: fit-content; max-width: 330px; }
+  .viewer:is(.tracing, .bare) .hook { left: calc(50% + min(24vh, 32vw) + 22px); right: 18px; top: 14px; --tx: 0; transform: none; width: fit-content; max-width: 330px; }
+  .stage { --over: 10px; }
 }
 @media (min-width: 701px) and (orientation: portrait) {
   .viewer.tracing .stage { padding-top: 58px; }
@@ -362,6 +372,9 @@
   /* 小故事泡泡在這個高度會壓到右邊那欄的「你自己把這個字寫出來了」（#197）：
      他讀不到那行字、點了會唸出來，所以收成左上角一顆「💡🔊」小按鈕就夠了 */
   .hook { left: 10px; --tx: 0; transform: none; font-size: 0; gap: 2px; padding: 6px 10px; }
+  /* 大字旁邊寬得很：注音放到字的右邊，字就能用整個高度 */
+  .stage { --over: 6px; --under: 6px; }
+  .stage-zhuyin { left: calc(50% + min(32vh, 28vw, 50cqh) + 18px); top: 50%; bottom: auto; translate: 0 -50%; }
   .hook > span { font-size: 18px; }
 }
 
