@@ -220,11 +220,12 @@
   box-shadow: 0 4px 0 rgba(0,0,0,.12); }
 
 /* ---------- 字的小笑點：本來只有家長端看得到 ---------- */
-.hook { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); z-index: 4;
+/* 出場用 popUp、不用 pop：pop 的最後一格是 scale(1)，會把置中的位移蓋掉，泡泡就偏到右半邊、壓住描字格子 */
+.hook { position: absolute; left: 50%; top: 6px; --tx: -50%; transform: translateX(-50%); z-index: 4;
   max-width: min(660px, calc(100% - 28px)); display: flex; align-items: flex-start; gap: 8px;
   padding: 10px 16px; border-radius: 20px; background: rgba(255,255,255,.94);
   font-size: 16px; line-height: 1.5; text-align: left; color: var(--ink);
-  box-shadow: 0 6px 20px rgba(0,0,0,.14); animation: pop .5s cubic-bezier(.2,1.6,.4,1) both; }
+  box-shadow: 0 6px 20px rgba(0,0,0,.14); animation: popUp .5s cubic-bezier(.2,1.6,.4,1) both; }
 .hook-say { margin-left: 2px; }
 
 /* ---------- 看完的彩帶 ---------- */
@@ -316,9 +317,32 @@
   .moved-in { left: 50%; top: 6px; bottom: auto; font-size: 16px; --tx: -50%; transform: translateX(-50%); }
 }
 
+/*
+ * 平板：直排的詞卡有兩百 px 高，橫放時描字格子下面的「一筆一畫，寫給你看」「重新描」就被推到底下那排按鈕上面。
+ * 描字的時候詞卡躺下來變一小排，格子再照剩下的高度收（150px 留給點點、提示、重新描）。
+ * 小故事不壓到格子：橫放移到格子右邊的空位，直放在格子上面留一條。
+ */
+@media (min-width: 701px) and (min-height: 501px) {
+  .viewer.tracing .band { padding-bottom: 6px; }
+  .viewer.tracing .say-word { flex-direction: row; gap: 8px; min-height: 54px; padding: 4px 8px 4px 6px; font-size: 32px; }
+  .viewer.tracing .word-emoji { width: 42px; height: 42px; font-size: 27px; border-radius: 14px; }
+  .viewer.tracing .word-say { width: 34px; height: 34px; font-size: 18px; }
+  .viewer.tracing .part:not(.root-home, .origin-btn) { min-height: 42px; font-size: 30px; }
+  .viewer.tracing .band-group { min-height: 52px; padding-block: 4px; }
+  .viewer.tracing .stroke-canvas { width: min(48vh, 64vw, 100cqh - 150px); height: min(48vh, 64vw, 100cqh - 150px); }
+}
+@media (min-width: 701px) and (min-height: 501px) and (orientation: landscape) {
+  .viewer.tracing .hook { left: calc(50% + min(24vh, 32vw) + 22px); right: 18px; top: 14px; --tx: 0; transform: none; width: fit-content; max-width: 330px; }
+}
+@media (min-width: 701px) and (orientation: portrait) {
+  .viewer.tracing .stage { padding-top: 58px; }
+}
+
 @media (max-height: 500px) and (orientation: landscape) {
   .viewer-exits { flex-basis: auto; }
   .viewer-bar { padding: 6px 12px; }
+  /* 英文意思長一點（to listen; to hear），星星就被擠到第二行，格子跟著往下壓到按鈕 */
+  .viewer-meaning { display: none; }
   .viewer-nav { padding-top: 6px; padding-bottom: 8px; }
   .nav-btn.write { flex: 1 1 0; order: 0; max-width: 240px; }
   .band { display: none; }
@@ -330,14 +354,14 @@
      右邊那一欄就被推到格子下面，整個蓋到底下那排按鈕 */
   .strokes { display: grid; grid-template-columns: auto minmax(0, 190px); grid-template-rows: auto auto auto;
     align-items: center; justify-items: center; column-gap: 18px; row-gap: 6px; }
-  .stroke-canvas { grid-column: 1; grid-row: 1 / span 3; width: min(60vh, 34vw); height: min(60vh, 34vw); }
+  .stroke-canvas { grid-column: 1; grid-row: 1 / span 3; width: min(60vh, 34vw, 100cqh - 8px); height: min(60vh, 34vw, 100cqh - 8px); }
   /* 點點會跟右上角的小故事泡泡疊在一起，而且提示那行已經寫了「還有 4 筆」 */
   .stroke-dots { display: none; }
   .stroke-tip { grid-column: 2; grid-row: 1 / span 2; font-size: 15px; }
   .stroke-again { grid-column: 2; grid-row: 3; }
   /* 小故事泡泡在這個高度會壓到右邊那欄的「你自己把這個字寫出來了」（#197）：
      他讀不到那行字、點了會唸出來，所以收成左上角一顆「💡🔊」小按鈕就夠了 */
-  .hook { left: 10px; transform: none; font-size: 0; gap: 2px; padding: 6px 10px; }
+  .hook { left: 10px; --tx: 0; transform: none; font-size: 0; gap: 2px; padding: 6px 10px; }
   .hook > span { font-size: 18px; }
 }
 
