@@ -2758,6 +2758,38 @@ const ALL_STORIES = [
       ] },
     ],
   },
+  {
+    // 選項多一點、多一筆，意思就變了：大／犬、日／目、水／冰。寫錯來的都不是朋友
+    id: 'writefriend', reelCover: true, title: '寫一個朋友', hero: 'rex', emoji: '🖌️',
+    pages: [
+      { id: 'alone', text: '小恐龍想找朋友玩。' },
+      { id: 'pen', text: '地上有一枝大筆！' },
+      { id: 'fire', text: '他學寫火，火來了！' },
+      { id: 'try', ask: '他寫＿！', all: true, options: [
+        { char: '大', emoji: 'hero:rex/flat', hint: '大，整個字一起來！', text: '好大的腳！他變成餅了！' },
+        { char: '犬', emoji: 'hero:sheriff/happy', hint: '犬，大字多一點！', text: '多一點，警犬來了！' },
+      ] },
+      { id: 'cannot', text: '他想寫友，可是不會寫！' },
+      { id: 'night', text: '天黑了，什麼都看不見！' },
+      { id: 'look', ask: '快寫＿！', options: [
+        { char: '目', emoji: '👀', hint: '目，日字多一筆！', text: '多一筆，好多眼在看他！' },
+        { char: '日', emoji: '☀️', hint: '日，整個字一起來！', text: '太陽來了，天亮了！', ok: true },
+      ] },
+      { id: 'river', text: '河的那邊有人在玩！' },
+      { id: 'noboat', text: '他也想去，可是沒有船。' },
+      { id: 'cross', ask: '快寫＿！', options: [
+        { char: '水', emoji: '🌳', hint: '水，整個字一起來！', text: '水太多了！他飛到樹上了！' },
+        { char: '冰', emoji: '🧊', hint: '冰，水字多兩點！', text: '多兩點，河變成冰了！', ok: true },
+      ] },
+      { id: 'slide', text: '他在冰上跑，停不下來！' },
+      { id: 'crash', text: '一撞，大家都飛上天了！' },
+      { id: 'last', ask: '快寫＿！', options: [
+        { char: '友', emoji: '💕', hint: '友，下面又！', text: '大家都是好朋友！', ok: true },
+        { char: '餅', emoji: '🍪', hint: '餅，食字旁！', text: '一個大餅，大家一起吃！', ok: true },
+        { char: '球', emoji: '⚽', hint: '球，左邊王！', text: '大家一起玩大球！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const STORIES = SHARE ? ALL_STORIES.filter((s) => !HOME_STORIES.includes(s.id)) : ALL_STORIES
@@ -2768,7 +2800,7 @@ export const storyById = (id) => STORIES.find((s) => s.id === id)
 export const coverOf = (story, open = true) => story.cover?.[open ? 'happy' : 'idle'] ?? `hero:${story.hero}/${open ? 'happy' : 'idle'}`
 
 /** 多音字只准出現在這幾個名字與固定的詞裡（唸法是固定的）：檢查多音字前先把它們拿掉 */
-export const STORY_NAMES = ['孫悟空', '生日快樂']
+export const STORY_NAMES = ['孫悟空', '生日快樂', '地上']
 
 /** 這一頁是不是「選的頁」 */
 export const isChoice = (page) => Array.isArray(page.options)

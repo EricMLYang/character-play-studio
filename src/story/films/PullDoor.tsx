@@ -13,7 +13,7 @@ const DOORWAY=-82, DW=104, DH=164
 
 /** 站在 (x,y) 的角色：以腳底為支點轉、壓扁、拉長。圖都朝左，right 是朝右 */
 export function Actor({who,pose,x,y=GROUND,size=250,r=0,h=1,w=1,right=false}:{
-  who:'hercules'|'bunny'|'eric';pose:string;x:number;y?:number;size?:number;r?:number;h?:number;w?:number;right?:boolean}){
+  who:string;pose:string;x:number;y?:number;size?:number;r?:number;h?:number;w?:number;right?:boolean}){
   return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${(right?-1:1)*w} ${h})`}>
     <image href={`/hero/${who}/${pose}.png`} x={-size/2} y={-.953*size} width={size} height={size}/>
   </g>

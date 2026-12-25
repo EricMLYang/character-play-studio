@@ -33,7 +33,7 @@ test('每本關節動畫故事各有四次選字、九張貼紙、三個可更�
       assert.ok(clip.cues.find(c=>c.say).at>2)
       const data=JSON.parse(fs.readFileSync('public/strokes/'+o.char+'.json'))
       assert.ok(data.strokes.length)
-      if(!'鼻石雨豆耳牙牛龜黑馬兔米火大小飛手丟鳥山'.includes(o.char))assert.ok(data.radStrokes?.length)
+      if(!'鼻石雨豆耳牙牛龜黑馬兔米火大小飛手丟鳥山犬水日目車魚'.includes(o.char))assert.ok(data.radStrokes?.length)
     }
   }
 })
