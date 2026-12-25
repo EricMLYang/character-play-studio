@@ -12,6 +12,8 @@ registerHooks({ resolve(specifier, context, next) {
 const { FIRST_BOOKS, GUIDE_BOOKS, GUIDE_WORDS, TOYS, guideFor, isNew } = await import('../src/play/guide.ts')
 const { parentReport } = await import('../src/play/parentReport.ts')
 const { recordEvent } = await import('../shared/play-events.mjs')
+const { todayPath } = await import('../src/play/today.ts')
+const { FEW_OPEN, SHELF_FULL, bookChars, shelfOf } = await import('../src/play/stories.ts')
 const { STORIES, choiceChars } = await import('../shared/stories.mjs')
 
 const library = JSON.parse(fs.readFileSync(new URL('../data/characters.json', import.meta.url), 'utf8')).characters
@@ -110,4 +112,36 @@ test('家長看的摘要：今天做了什麼、還不熟的字只算自己認�
   assert.deepEqual(r.shaky, ['蛇'], '後來答對的就不算了')
   assert.equal(r.tested, 2)
   assert.equal(parentReport(library, { watched: {} }, dayOf(2)).tested, 0)
+})
+
+test('帶路結束以後照今天的路走：手上的書讀完了就會有下一本，不會連續兩天沒有新書', () => {
+  const start = Date.parse('2026-10-01T02:00:00Z')
+  const now = (day, minute) => new Date(start + day * 86400000 + minute * 60000).toISOString()
+  let p = { watched: {} }
+  for (const c of new Set(FIRST_BOOKS.flatMap((id) => choiceChars(STORIES.find((s) => s.id === id))))) p = play(p, 'watch', { char: c }, now(0, 1))
+  for (const id of FIRST_BOOKS) p = play(p, 'story', { char: id, done: true }, now(0, 2))
+  let dry = 0
+  for (let day = 1; day <= 45; day++) {
+    const today = now(day, 0).slice(0, 10)
+    // 真的一個一個學：學完第一個字，第二個字會重新算過
+    for (let i = 0; i < 2; i++) {
+      const stop = todayPath(library, p, today).find((s) => s.id === 'new')
+      assert.equal(stop.go?.kind, 'char', `第 ${day} 天的第 ${i + 1} 個新字`)
+      p = play(p, 'watch', { char: stop.go.char }, now(day, i))
+    }
+    const book = shelfOf(library, p).find((b) => b.open && !b.count)
+    dry = book ? 0 : dry + 1
+    assert.ok(dry < 2, `第 ${day} 天，已經連續 ${dry} 天沒有新書（打得開 ${shelfOf(library, p).filter((b) => b.open).length} 本）`)
+    if (book) p = play(p, 'story', { char: book.story.id, done: true }, now(day, 5))
+  }
+})
+
+test('湊書的字：剛開始全部拿來湊，之後手上沒書才留一個，書櫃滿了就不湊', () => {
+  const shelf = (open, unread, need = ['甲', '乙']) => [
+    ...Array.from({ length: open }, (_, i) => ({ open: true, need: [], count: i < unread ? 0 : 1 })), { open: false, need, count: 0 }]
+  assert.deepEqual(bookChars(shelf(FEW_OPEN - 1, 3)), ['甲', '乙'])
+  assert.deepEqual(bookChars(shelf(FEW_OPEN, 0)), ['甲'])
+  assert.deepEqual(bookChars(shelf(FEW_OPEN, 1)), [], '手上還有沒讀的書')
+  assert.deepEqual(bookChars(shelf(FEW_OPEN, 0), 1), [], '今天那一個已經學了，另一個給常用字')
+  assert.deepEqual(bookChars(shelf(SHELF_FULL, 0)), [])
 })

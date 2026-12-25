@@ -444,6 +444,8 @@
   .stop b { font-size: 13px; }
   .stop small { display: none; }
   .path-hero { width: 80px; }
+  /* 375 寬的小手機：角色和字要並排；掉成兩排的話卡片太高，大按鈕會躲到搞怪字那排後面 */
+  .path-text { flex-basis: 180px; }
   .path-text b { font-size: 21px; }
   .path-go { padding: 12px 20px; font-size: 18px; }
 }

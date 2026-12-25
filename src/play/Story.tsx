@@ -236,8 +236,8 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
     void loadScenes(tale.id).catch(() => undefined).then((scenes) => {
       // 已返回分類或改選另一本時，舊的載入結果不能再把書打開。
       if (id !== openingId.current) return
-      // 戲載不進來（檔案壞了、離線時還沒快取到）：回書架，不要卡在封面
-      if (!scenes) { clear(); stopSpeech(); setReading(null); return }
+      // 戲載不進來（檔案壞了、離線時還沒快取到）：回書架，不要卡在封面；帶路的孩子回首頁，不要丟在整面鎖住的書架前
+      if (!scenes) { clear(); stopSpeech(); if (direct) onBack(); else setReading(null); return }
       const r: Reading = { book: b, scenes, turn, had: new Set(b.stickers.filter((s) => s.got).map((s) => s.beat)) }
       setReading(r)
       setAt(-1)
@@ -569,7 +569,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
             )}
             <button className={'story-btn' + (left && !guided ? ' go' : '')} onClick={() => begin(book, special)}>🔁 再讀一次</button>
             {guided ? null : stopDone && nextStop
-              ? <button className="story-btn go" onClick={() => { tap(); clear(); stopSpeech(); onWalk(nextStop.go) }}>下一站：{nextStop.icon} {nextStop.title} →</button>
+              ? <button className="story-btn go next-stop" data-nudge={FIXED_LINES.guideNext} onClick={() => { tap(); clear(); stopSpeech(); onWalk(nextStop.go) }}>下一站：{nextStop.icon} {nextStop.title} →</button>
               : <button className="story-btn" onClick={() => { tap(); leave() }}>📚 選別本</button>}
           </div>
         </div>
@@ -645,7 +645,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
               {encore && choice && freeChoice(choice) && <button className="story-btn" onClick={() => changeEnding(choice)}>🌈 換結局</button>}
               {encore
                 ? <button className="story-btn go" onClick={album}>看貼紙 →</button>
-                : <button className="story-btn go pulse" data-nudge={guided ? FIXED_LINES.guideNext : undefined} onClick={turnPage}>{last ? '讀完了 ✓' : '下一頁 →'}</button>}
+                : <button className="story-btn go pulse" data-nudge={FIXED_LINES.guideNext} onClick={turnPage}>{last ? '讀完了 ✓' : '下一頁 →'}</button>}
             </div>
           )}
           {step === 'wait' && <p className="story-hint">👀 你先讀讀看，不會的字點一下</p>}

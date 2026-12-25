@@ -543,7 +543,7 @@ function SpellDone({ sun, world, fresh, next, written, upcoming, invite, onPick,
       {/* 他寫過的東西都住在這裡（從小鎮的紀錄推出來） */}
       <World dwellers={world} fresh={fresh} onPick={onPick} />
       <div className="spell-actions">
-        {next && <button className="spell-btn spell-go" onClick={() => onNext(next.go)}>下一站：{next.icon} {next.title} →</button>}
+        {next && <button className="spell-btn spell-go next-stop" data-nudge={FIXED_LINES.guideNext} onClick={() => onNext(next.go)}>下一站：{next.icon} {next.title} →</button>}
         <button className={'spell-btn' + (next ? '' : ' spell-go') + (invite ? ' spell-invite' : '')} onClick={onAgain}>🪄 再變三個
           {upcoming.length > 0 && <span className="spell-peek" aria-hidden>{upcoming.map((w, i) => (
             <i key={w.char} style={{ animationDelay: `${i * 0.2}s` }}>{emojiArt(w.emoji) ? <img src={emojiArt(w.emoji)!} alt="" draggable={false} /> : w.emoji}</i>

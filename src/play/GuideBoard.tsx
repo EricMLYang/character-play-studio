@@ -18,6 +18,9 @@ import { Confetti, emojiArt } from './ui'
 /** 今天認識的字最多排幾個 */
 const TODAY_MAX = 6
 
+/** 這次打開已經慶祝過哪一本 */
+let cheered = ''
+
 /**
  * 新來的孩子的首頁：一張圖、一顆橘色大按鈕，就是下一步（規則在 guide.ts）。
  * 上面那條小路讓他（和旁邊的大人）看得到今天還有幾步；讀完第一本以後，最下面排著他讀過的書和打開的玩具。
@@ -63,7 +66,9 @@ export default function GuideBoard({ guide, library, progress, quiet, toys, onGo
     if (locked) window.addEventListener('pointerdown', replay, { once: true })
     return () => { clearTimeout(first); window.removeEventListener('pointerdown', replay); stop.current() }
   }, [line, quiet])
-  useEffect(() => { if (over) cheer() }, [over])
+  // 同一本書只慶祝一次：玩完玩具回來又撒一次彩帶，就不像慶祝了
+  const [party] = useState(over && cheered !== book.story.id)
+  useEffect(() => { if (party) { cheered = book.story.id; cheer() } }, [party])
 
   const known = chars.filter((c) => c.done).length
   const stops = [
@@ -84,7 +89,7 @@ export default function GuideBoard({ guide, library, progress, quiet, toys, onGo
 
   return (
     <section className={`guide step-${step}`} aria-label="下一步">
-      {over && <Confetti />}
+      {party && <Confetti />}
       {step !== 'grad' && (
         <ol className="guide-road" aria-label="今天的進度">
           {stops.map((s) => (

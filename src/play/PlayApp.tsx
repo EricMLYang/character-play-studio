@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Library, Progress } from '../types'
 import { getLibrary } from '../lib/api'
 import { taiwanDay, starIndex } from '../../shared/domain.mjs'
+import { FIXED_LINES } from '../../shared/voice-lines.mjs'
 import { browseCharacters } from '../../shared/selection.mjs'
 import { hasPick, matchesPick, togglePick, type ZhuyinPick } from '../../shared/zhuyin.mjs'
 import { hasMovie } from '../anim/clips'
@@ -176,7 +177,9 @@ export default function PlayApp() {
   const [off, setOff] = useState(guideOff)
   const reads = booksRead(progress)
   const guide = useMemo(() => off ? undefined : guideFor(all, progress, { more: more === reads && more > 0, feed: partnerCount(starTotal) > 1 }), [all, progress, more, reads, off, starTotal])
-  useNudge(Boolean(guide))
+  /** 帶路的五天，加上之後書還讀得不多的頭幾週：停著不動照樣提醒，寶箱不打斷故事，新字一個接一個 */
+  const early = Boolean(guide) || reads < FEW_OPEN
+  useNudge(early)
   const setGuide = (on: boolean) => { setOff(!on); void setGuideOff(!on).catch(() => {}) }
   // 平常的首頁是大冒險；書還讀得不多的孩子停在今天的路，那裡一直看得到下一步
   const roadOpen = !guide && (road ?? reads < FEW_OPEN)
@@ -262,15 +265,22 @@ export default function PlayApp() {
 
   const entry = all.find((c) => c.char === active)
   const index = items.findIndex((c) => c.char === active)
-  /** 帶路時寶箱、加冕等他回到首頁再開：讀到一半跳出來，按了「去找牠」故事就斷了 */
-  const later = Boolean(guide) && (screen !== 'home' || Boolean(entry))
+  /** 頭幾週寶箱、加冕等他回到首頁再開：讀到一半跳出來，按了「去找牠」故事就斷了 */
+  const later = early && (screen !== 'home' || Boolean(entry))
   // 帶路時從首頁打開的是這一章的字：看完直接接下一個字，最後一個接故事；從玩具裡打開的看完就回去
   const chapter = guide && screen === 'home' && (guide.step === 'learn' || guide.step === 'read') && guide.chars.some((c) => c.char === active)
   const rest = chapter ? guide.chars.filter((c) => !c.done && c.char !== active) : []
-  const lesson = guide && (chapter ? {
-    left: rest.length, next: rest.length ? '下一個字' : '📖 讀故事',
+  // 帶路結束的頭幾週，從今天的路打開的新朋友照前五天的樣子：看完接下一個，最後一個看完回到路上（原本要從兩顆返回鍵裡猜一顆）
+  const friends = path.find((s) => s.id === 'new')?.chars ?? []
+  const friendsLeft = friends.filter((c) => c !== active && !progress.watched[c])
+  const lesson = guide ? (chapter ? {
+    left: rest.length, praise: rest.length ? FIXED_LINES.guideNextChar : FIXED_LINES.guideLastChar, next: rest.length ? '下一個字' : '📖 讀故事',
     onNext: () => rest.length ? go({ screen: 'home', char: rest[0].char }, { replace: true }) : enter('story', guide.book.story.id, true),
   } : { next: '看完了', onNext: close })
+    : early && roadOpen && !explore && screen === 'home' && active && friends.includes(active) ? {
+      left: friendsLeft.length, praise: friendsLeft.length ? FIXED_LINES.guideNextChar : FIXED_LINES.guideFriends, next: friendsLeft.length ? '下一個字' : '看完了',
+      onNext: () => friendsLeft.length ? go({ screen: 'home', char: friendsLeft[0] }, { replace: true }) : close(),
+    } : undefined
   const ctx: GameContext = {
     library: all, groups, hues, stars: starTotal, savedWords: mine.map((g) => g.key), progress, focus: path.flatMap((s) => s.chars), record, open, ride: startRide, guided: Boolean(guide),
     back: () => back({ screen: 'home' }), go: enter, want: route.want, path: guide ? [] : path,
@@ -287,7 +297,8 @@ export default function PlayApp() {
   }
 
   return (
-    <div className={'play' + (guide ? ' guided' : '')}>
+    // 頭幾週除了首頁都用帶路的樣子：不管在哪個畫面，橘色那顆就是下一步（guide.css）
+    <div className={'play' + (guide || lesson || (early && screen !== 'home') ? ' guided' : '')}>
       {/* 底下那片景（stageScenes.ts）；自己畫背景的遊戲（games.tsx 的 ownStage）不放 */}
       {!game?.ownStage && <Stage scene={scene} />}
       <div className="screen" ref={home}>
@@ -333,7 +344,7 @@ export default function PlayApp() {
             walked={walked}
             made={madeByHim}
             guide={guide}
-            covered={Boolean(entry || ride || chest || crown)}
+            early={early} covered={Boolean(entry || ride || chest || crown)}
             onMore={() => setMore(reads)}
             // 說了「整座樂園都打開了」，按下去就要看得到整架玩具；之後每天打開是今天的路
             onOpenAll={() => { setGuide(false); showExplore(true) }}
@@ -380,7 +391,7 @@ export default function PlayApp() {
         onGo={() => { serveNextWith(chest.id); setChest(null); enter('feed') }} />}
       {crown && !chest && !held && !later && <Crown char={crown.char} stars={crown.stars} onClose={() => setCrown(null)} />}
       {/* 戰報等他關掉字卡再出來：走完的那一下常常是在字卡上（看完第二個新字），蓋上去會打斷描字 */}
-      {day && !chest && !crown && !held && !entry && !ride && <DayCard progress={progress} onClose={() => setDay(false)} />}
+      {day && !(chest && !later) && !(crown && !later) && !held && !entry && !ride && <DayCard progress={progress} onClose={() => setDay(false)} />}
       {pop && !chest && !crown && (
         <>
           {/* 彩帶要從整個畫面的頂端灑下來，所以不能包在那顆小藥丸裡 */}

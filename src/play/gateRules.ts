@@ -1,6 +1,7 @@
 import type { CharEntry, Progress, StoryAnswer } from '../types'
 import { taiwanDay } from '../../shared/domain.mjs'
 import { BLANK, STORIES, beatOf, choiceChars, filled, isChoice, storyChars } from '../../shared/stories.mjs'
+import { AUTHOR_NAME, playerName } from '../lib/playerName'
 import { shuffle } from '../lib/random'
 import { pickDecoys } from './puzzles'
 
@@ -44,10 +45,12 @@ const OPTIONS = new Set(STORIES.flatMap(choiceChars))
 
 /** 他讀完的書裡出現過、但從沒當過選項的字 → 出現在哪幾本（最近讀的在前） */
 export function commonChars(progress: Progress) {
+  // 換了名字的孩子，故事裡沒有原本那個名字：不要教他別人名字裡的字
+  const other = playerName() === AUTHOR_NAME ? '' : AUTHOR_NAME
   const out = new Map<string, string[]>()
   const read = Object.entries(progress.stories ?? {}).filter(([, s]) => s.count > 0).sort((a, b) => b[1].last.localeCompare(a[1].last))
   for (const [id] of read) {
-    for (const c of CHARS_OF.get(id) ?? []) if (!OPTIONS.has(c)) out.set(c, [...(out.get(c) ?? []), id])
+    for (const c of CHARS_OF.get(id) ?? []) if (!OPTIONS.has(c) && !other.includes(c)) out.set(c, [...(out.get(c) ?? []), id])
   }
   return new Map([...out].filter(([, ids]) => ids.length >= COMMON_BOOKS))
 }

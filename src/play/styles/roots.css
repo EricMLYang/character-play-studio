@@ -162,3 +162,25 @@
   .ws-tray { flex-direction: column; gap: 8px; }
   .ws-piece { width: min(21vh, 84px); padding: 4px; border-radius: 18px; }
 }
+
+/* 直的手機：變身那排縮到一排放得下、家人一排三個。原本字卡會蓋到下面那排按鈕，「找家人」按不到（2026-12-25 手機走查） */
+@media (max-width: 700px) and (orientation: portrait) {
+  .roots-story { justify-content: safe center; gap: 16px; }
+  .roots-change { flex-shrink: 0; min-height: 0; gap: 8px; }
+  .roots-picture { font-size: 46px; }
+  .roots-origin, .roots-shape { width: 26vw; height: 26vw; border-radius: 20px; }
+  .roots-arrow { font-size: 28px; }
+  .roots-members { flex-shrink: 0; min-height: 0; gap: 8px; }
+  .roots-member { width: calc((100vw - 50px) / 3); padding: 6px 4px 8px; border-radius: 16px; }
+  .roots-member .roots-glyph { width: 17vw; height: 17vw; }
+}
+/* 橫的手機：整段縮矮，按鈕才留得在畫面裡 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .roots-story { justify-content: safe center; gap: 8px; }
+  .roots-change { flex-shrink: 0; min-height: 0; margin-bottom: 10px; }
+  .roots-picture { font-size: 46px; }
+  .roots-origin, .roots-shape { width: 76px; height: 76px; border-radius: 18px; }
+  .roots-members { flex-shrink: 0; min-height: 0; gap: 8px; }
+  .roots-member { width: 104px; padding: 4px 4px 6px; border-radius: 14px; }
+  .roots-member .roots-glyph { width: 52px; height: 52px; }
+}

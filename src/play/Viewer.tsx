@@ -31,9 +31,9 @@ export default function Viewer({
 }: {
   /**
    * 帶路中（guide.ts）：只留影片、描字和「下一步」，其他岔路先收起來。
-   * left 是這個字之後還有幾個字要認識（從玩具裡打開的字沒有），next 是按鈕上的字
+   * left 是這個字之後還有幾個字要認識（從玩具裡打開的字沒有），praise 是描完接著說的話，next 是按鈕上的字
    */
-  guide?: { left?: number; next: string; onNext: () => void }
+  guide?: { left?: number; praise?: string; next: string; onNext: () => void }
   entry: CharEntry
   count: number
   /** 他在小鎮裡的這個字（沒搬進來就是 undefined），決定描完要說「搬進來了」還是「長大了」。 */
@@ -91,7 +91,7 @@ export default function Viewer({
     if (spell && entry.emoji && from) setConjure({ key: Date.now(), strokes, from, power: powerOf(writeLevel(resident), blind) })
     voice.current?.()
     if (guide) {
-      voice.current = sayAll([entry.char, ...(guide.left === undefined ? [] : [guide.left ? FIXED_LINES.guideNextChar : FIXED_LINES.guideLastChar])], 0.85)
+      voice.current = sayAll([entry.char, ...(guide.praise ? [guide.praise] : [])], 0.85)
       return
     }
     const line = moved === 'in' ? FIXED_LINES.movedIn : moved === 'crown' ? FIXED_LINES.movedCrown

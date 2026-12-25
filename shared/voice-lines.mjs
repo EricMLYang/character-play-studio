@@ -93,6 +93,7 @@ export const FIXED_LINES = {
   guideStroke: '從亮亮的地方開始，跟著描！',
   guideNextChar: '好棒！再來認識下一個字！',
   guideLastChar: '好棒！字都認識了，去讀故事！',
+  guideFriends: '好棒！今天的新字都認識了！',
   /** 今日戰報（src/play/DayCard.tsx）：後面一個一個接今天的字 */
   dayCard: '今天你認識了這些字！',
   /** 字卡上「以前長這樣」（src/play/origins.ts）：前面先唸那個字 */

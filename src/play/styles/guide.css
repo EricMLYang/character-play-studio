@@ -84,7 +84,11 @@ button.guide-book { min-width: min(100%, 460px); box-shadow: 0 6px 0 rgba(0,0,0,
 .viewer-nav .nav-btn.lesson-next.ready { background: #FF6B35; color: #fff; box-shadow: 0 6px 0 #D14A18; animation: guideGo 1.2s ease-in-out infinite; }
 /* 帶路時從頭到尾只有一種顏色是「下一步」（提醒的那句話就說「按橘色的按鈕」） */
 .guided .story-btn.go { background: #FF6B35; box-shadow: 0 5px 0 #D14A18; }
+.guided .daycard .nav-btn { flex: none; min-width: 130px; white-space: nowrap; }
 .guided .chest-actions .primary { background: #FF6B35; color: #fff; box-shadow: 0 6px 0 #D14A18; }
+/* 頭幾週各個遊戲的結尾：下一站才是橘色，其他的退到旁邊（原本三顆一樣搶眼） */
+.guided .next-stop { background: #FF6B35; color: #fff; box-shadow: 0 5px 0 #D14A18; }
+.guided .story-done .story-btn.go:not(.next-stop):not(.pulse) { background: #fff; color: #2E2A26; box-shadow: 0 5px 0 rgba(0,0,0,.09); }
 .guided .stroke-again.blind { background: #fff; color: inherit; animation: none; }
 .guided .parent-label { display: inline; }
 

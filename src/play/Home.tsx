@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import type { CharEntry, Progress } from '../types'
 import { hasMovie } from '../anim/clips'
 
-import { tap } from '../lib/sfx'
+import { audioContext, tap } from '../lib/sfx'
 import { preloadVoice, sayAll } from '../lib/audio'
 import { FIXED_LINES } from '../../shared/voice-lines.mjs'
 import type { Filter } from './PlayApp'
@@ -41,12 +41,14 @@ export type ExploreMemo = { top: number; shelf: number; place: string }
 export default function Home({
   items, groups, total, watched, progress, stars, starCaps, allHaveMovies, starTotal, fullCount, todayCount, query, onQuery, filter, onFilter, onPick, onSurprise, onReset, places, onScreen, onRide, path, walked, onGo, made = [],
   zhuyin = null, zhuyinPool = [], onZhuyinToggle, onZhuyinPick, onZhuyinClear,
-  explore, onExplore, exploreMemo, road, setRoad, guide, covered, onMore, onOpenAll, parentPanel,
+  explore, onExplore, exploreMemo, road, setRoad, guide, early, covered, onMore, onOpenAll, parentPanel,
 }: {
   /** 新來的孩子（guide.ts）：首頁只放下一步，其他入口先收起來 */
   guide?: Guide
   /** 字卡蓋在上面（帶路的首頁先不講話） */
   covered: boolean
+  /** 頭幾週（PlayApp 的 early） */
+  early: boolean
   onMore: () => void
   onOpenAll: () => void
   /** 單機版的家長面板（DeviceParent），長按 👪 打開 */
@@ -227,7 +229,7 @@ export default function Home({
       {!guide && !explore && !road && <Launch progress={progress} quiet={mine} onRoad={()=>setRoad(true)} onScreen={onScreen}
         onStart={id=>onGo({kind:'game',id:'adventure',want:questWant('home',id)})}/>}
       {!guide && !explore && road && (
-        <PathBoard stops={path} walked={walked} starTotal={starTotal} todayCount={todayCount} made={made}
+        <PathBoard early={early} covered={covered || parent} stops={path} walked={walked} starTotal={starTotal} todayCount={todayCount} made={made}
           onGo={onGo} onMine={() => { tap(); setMine(true) }} onExplore={() => { tap(); onExplore(true) }} />
       )}
 
@@ -333,7 +335,11 @@ export default function Home({
  * 今天的路：上面一排五站（做完的打勾、現在這一站亮著），下面是站在這一站的角色，
  * 說這一站要做什麼、這一站的字，按一下直接過去。他讀不到字，那句話會唸出來。
  */
-function PathBoard({ stops, walked, starTotal, todayCount, made, onGo, onMine, onExplore }: {
+function PathBoard({ early, covered, stops, walked, starTotal, todayCount, made, onGo, onMine, onExplore }: {
+  /** 頭幾週：看完字卡回到路上再說一次下一步。書讀多的孩子自己會走，不用每次都講 */
+  early: boolean
+  /** 有東西蓋在上面（字卡、寶箱、家長面板） */
+  covered: boolean
   made: { char: string; emoji: string }[]
   stops: Stop[]
   walked: boolean
@@ -347,14 +353,18 @@ function PathBoard({ stops, walked, starTotal, todayCount, made, onGo, onMine, o
   /** 角色正在唸的那句。離開首頁要停掉，不然他已經進遊戲了還在背後講話 */
   const voice = useRef<(() => void) | null>(null)
   const line = walked ? FIXED_LINES.pathAllDone : now?.say
+  const quiet = early && covered
   const [reaction, react] = useReaction()
   const replay = () => { voice.current?.(); voice.current = sayAll([line!], 0.85) }
   useEffect(() => {
     preloadVoice(stops.map((s) => s.say).concat(FIXED_LINES.pathAllDone))
-    if (!line) return
+    if (!line || quiet) return
     const t = window.setTimeout(() => { voice.current?.(); voice.current = sayAll([line], 0.85) }, 500)
-    return () => { clearTimeout(t); voice.current?.() }
-  }, [line])
+    // 剛打開還沒碰過畫面的時候不准出聲：第一下不管點在哪裡，先把那句補唸出來（跟 GuideBoard 一樣）
+    const locked = early && audioContext()?.state === 'suspended'
+    if (locked) window.addEventListener('pointerdown', replay, { once: true })
+    return () => { clearTimeout(t); window.removeEventListener('pointerdown', replay); voice.current?.() }
+  }, [line, quiet])
   return (
     <section className="path" aria-label="今天的路">
       {/* 他寫出來的東西站在兩旁（他每次打開樂園都看得到自己寫的魚）；點了去魔法筆再變一個 */}
@@ -392,7 +402,7 @@ function PathBoard({ stops, walked, starTotal, todayCount, made, onGo, onMine, o
         )}
         {walked || !now
           ? <button className="path-go ghost" onClick={onExplore}>🎲 自己逛逛</button>
-          : <button className="path-go" onClick={() => { tap(); onGo(now.go) }}>{now.cta}</button>}
+          : <button className="path-go" data-nudge={line} onClick={() => { tap(); onGo(now.go) }}>{now.cta}</button>}
         {line && <button className="path-listen" onClick={replay} aria-label="再聽一次">🔊</button>}
       </div>
     </section>
@@ -531,6 +541,11 @@ function Trail({ stops, now, walked, onGo }: { stops: Stop[]; now: Stop | null; 
     ro.observe(el)
     return () => ro.disconnect()
   }, [stops, now, walked])
+  // 手機上六站排不下、要橫著捲：先捲到現在這一站，不然走到後面幾站時小主角在畫面外
+  useEffect(() => {
+    const el = box.current, li = el?.querySelector('.stop.now')?.parentElement
+    if (el && li) el.scrollLeft = li.offsetLeft + li.offsetWidth / 2 - el.clientWidth / 2
+  }, [now?.id])
   return (
     <ol className="path-road" ref={box}>
       {road && (

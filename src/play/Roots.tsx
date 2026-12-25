@@ -4,7 +4,7 @@ import HanziWriter from 'hanzi-writer'
 import type { CharEntry, Progress } from '../types'
 import { preloadVoice, say, stopSpeech, lasts } from '../lib/audio'
 import { blip, boing, cheer, ladder, magic, tap, whoosh } from '../lib/sfx'
-import { LINES } from '../../shared/voice-lines.mjs'
+import { FIXED_LINES, LINES } from '../../shared/voice-lines.mjs'
 import { RADICAL_FIXED, RADICAL_LINES } from '../../shared/radicals.mjs'
 import { SOUND_LINES } from '../../shared/phonetics.mjs'
 import { loadChar } from './Strokes'
@@ -286,7 +286,7 @@ function Story({ family, lead, progress, hue, onFind, onHall, onPick }: {
         {stage === 'end' ? (
           <>
             <button className="roots-btn" onClick={() => { tap(); play() }}>🔁 再看一次</button>
-            <button className="roots-btn go" onClick={() => { tap(); onFind() }}>🔍 找家人</button>
+            <button className="roots-btn go next-stop" data-nudge={FIXED_LINES.guideNext} onClick={() => { tap(); onFind() }}>🔍 找家人</button>
             <button className="roots-btn" onClick={() => { tap(); onHall() }}>🏠 換一家</button>
           </>
         ) : (
@@ -429,7 +429,7 @@ function Done({ family, progress, hue, onAgain, onHall, onBuild, next }: {
       </div>
       <p className="roots-common">{family.common}</p>
       <div className="roots-actions">
-        {next && <button className="roots-btn go" onClick={() => { tap(); next.go() }}>{next.label}</button>}
+        {next && <button className="roots-btn go next-stop" data-nudge={FIXED_LINES.guideNext} onClick={() => { tap(); next.go() }}>{next.label}</button>}
         {family.kind === 'radical' && <button className={'roots-btn' + (next ? '' : ' go')} onClick={() => { tap(); onBuild() }}>🔨 來蓋字</button>}
         <button className={'roots-btn' + (family.kind === 'radical' ? '' : ' go')} onClick={() => { tap(); onAgain() }}>🔍 再找一次</button>
         <button className="roots-btn" onClick={() => { tap(); onHall() }}>🏠 換一家</button>

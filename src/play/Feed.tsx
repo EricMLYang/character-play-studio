@@ -402,7 +402,7 @@ export default function Feed({ library, progress, stars, want, onRecall, onPick,
               )}
               <div className={'game-actions feed-later' + (phase === 'full' ? ' shown' : '')}>
                 {stopDone && nextStop ? <>
-                  <button className="nav-btn primary" onClick={() => { tap(); clear(); stopSpeech(); onWalk(nextStop.go) }}>下一站：{nextStop.icon} {nextStop.title} →</button>
+                  <button className="nav-btn primary next-stop" data-nudge={FIXED_LINES.guideNext} onClick={() => { tap(); clear(); stopSpeech(); onWalk(nextStop.go) }}>下一站：{nextStop.icon} {nextStop.title} →</button>
                   <button className="nav-btn" onClick={again}>🍽️ 再餵一次</button>
                 </> : <>
                   <button className="nav-btn primary" onClick={again}>🍽️ 再餵一次</button>

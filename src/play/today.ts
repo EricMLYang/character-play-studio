@@ -6,7 +6,7 @@ import { familiesIn, familyFor, foundIn } from './families'
 import { dueDishes } from './dishes'
 import { sleepersIn } from './naps'
 import { SPELLS } from '../../shared/spells.mjs'
-import { FEW_OPEN, nearFirst, nextBook, opensWith, shelfOf, storyToday } from './stories'
+import { bookChars, nextBook, opensWith, shelfOf, storyToday } from './stories'
 import { commonChars } from './gateRules'
 
 /**
@@ -88,8 +88,8 @@ export function todayPath(library: CharEntry[], progress: Progress, today = taiw
   // 故事屋：只差這一個字就能打開一本故事的字最優先（學新字有了「打開下一本」這個理由），再來才是能讓某一家湊起來的
   const shelf = shelfOf(library, progress)
   const common = commonChars(progress)
-  // 打得開的書還很少：先湊齊差最少字的那本，不要照字庫順序東教一個西教一個
-  const near = new Set(shelf.filter((b) => b.open).length < FEW_OPEN ? nearFirst(shelf).find((b) => !b.open)?.need : [])
+  // 書還不多：先湊齊差最少字的那本，不要照字庫順序東教一個西教一個，也不要讓新書斷掉
+  const near = new Set(bookChars(shelf, Object.values(watched).filter((w) => newToday(w, today)).length))
   const rank = (c: CharEntry) => {
     if (newToday(watched[c.char], today)) return 0
     if (near.has(c.char)) return 0.4

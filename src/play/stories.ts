@@ -72,6 +72,22 @@ export const FEW_OPEN = 20
 export const nearFirst = (shelf: Book[]) => [...shelf].sort((a, b) =>
   a.need.length - b.need.length || Number(a.count > 0) - Number(b.count > 0))
 
+/** 打得開的書到這個數，書櫃就算滿了，不再特別湊下一本 */
+export const SHELF_FULL = 60
+
+/**
+ * 今天的新字裡，哪幾個要先拿來湊下一本書（差最少字的那本缺的）。learned：今天已經學了幾個新字。
+ * 剛開始兩個字都拿來湊；打得開 FEW_OPEN 本以後，手上的書都讀完了才留一個，另一個學常用字；書櫃滿了就不特別湊。
+ * 用模擬挑的（2026-12-25，全新的孩子每天兩個新字、讀一本，走 90 天）：最久只隔 1 天沒有新書、讀得到 84 本；
+ * 原本滿 20 本就停手，第 26 天起連續 17 天沒有新書。
+ */
+export function bookChars(shelf: Book[], learned = 0): string[] {
+  const open = shelf.filter((b) => b.open)
+  const need = nearFirst(shelf).find((b) => !b.open)?.need ?? []
+  if (open.length < FEW_OPEN) return need
+  return open.length < SHELF_FULL && !learned && open.every((b) => b.count) ? need.slice(0, 1) : []
+}
+
 /** 看了這個字會多打開哪幾本（只差這一個字的）：今天的新字優先挑這種 */
 export function opensWith(char: string, shelf: Book[]) {
   return shelf.filter((b) => b.need.length === 1 && b.need[0] === char)

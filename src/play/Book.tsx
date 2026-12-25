@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CharEntry, Progress } from '../types'
 import { preloadVoice, say, stopSpeech, lasts } from '../lib/audio'
 import { blip, boing, cheer, tap, whoosh } from '../lib/sfx'
-import { LINES } from '../../shared/voice-lines.mjs'
+import { FIXED_LINES, LINES } from '../../shared/voice-lines.mjs'
 import { BOOK_FIXED, sentenceText } from '../../shared/books.mjs'
 import { askable, pickBook, segmentsOf, type Page, type ReadPage, type Word } from './books'
 import { Confetti, SubBar, emojiArt } from './ui'
@@ -253,7 +253,7 @@ export default function Book({ library, progress, focus, stars, path, onWalk, on
           </ul>
           <div className="book-actions">
             {stopDone && nextStop
-              ? <button className="book-btn go" onClick={() => { tap(); clear(); stopSpeech(); onWalk(nextStop.go) }}>下一站：{nextStop.icon} {nextStop.title} →</button>
+              ? <button className="book-btn go next-stop" data-nudge={FIXED_LINES.guideNext} onClick={() => { tap(); clear(); stopSpeech(); onWalk(nextStop.go) }}>下一站：{nextStop.icon} {nextStop.title} →</button>
               : <button className="book-btn go" onClick={onBack}>回今天的路 →</button>}
           </div>
         </div>

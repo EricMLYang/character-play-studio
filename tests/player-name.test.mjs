@@ -21,7 +21,8 @@ const N = await import('../src/lib/playerName.ts')
 const { PARTNERS, serveLine } = await import('../src/play/partners.ts')
 const { groupMovies } = await import('../src/play/words.ts')
 const { nameFamilies } = await import('../src/play/families.ts')
-const { storyLines } = await import('../shared/stories.mjs')
+const { STORIES, storyLines } = await import('../shared/stories.mjs')
+const { commonChars } = await import('../src/play/gateRules.ts')
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const entry = (char) => ({ char, zhuyin: '', meaning: '', priority: 1, media: [] })
@@ -91,4 +92,15 @@ test('孩子端顯示名字一律走 playerName：畫面程式裡不能寫死', 
     return code.includes(N.AUTHOR_NAME)
   })
   assert.deepEqual(bad.map((f) => path.relative(ROOT, f)), [])
+})
+
+test('換了名字：不把原本那個名字的字當成「故事裡一直出現的常用字」教他', async () => {
+  const at = '2026-12-01T00:00:00.000Z'
+  const progress = { watched: {}, stories: Object.fromEntries(STORIES.map((s) => [s.id, { count: 1, last: at, seen: {} }])) }
+  const taught = () => [...N.AUTHOR_NAME].filter((c) => commonChars(progress).has(c))
+  assert.ok(taught().length, '沒換名字的孩子照樣會學到自己的名字')
+  const rest = commonChars(progress).size - taught().length
+  await N.savePlayerName('小安')
+  assert.deepEqual(taught(), [])
+  assert.equal(commonChars(progress).size, rest, '只少了名字那幾個字')
 })
