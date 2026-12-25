@@ -256,7 +256,7 @@
   box-shadow: 0 3px 0 rgba(0,0,0,.06); }
 .device-parent-btn.warn { background: var(--c7); color: #fff; }
 /* 孩子的名字（NameForm.tsx）：第一次打開、家長面板、Studio 共用 */
-.name-form { width: 100%; display: grid; gap: 6px; }
+.name-form { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .name-form label { font-size: 15px; font-weight: 700; }
 .name-form div { display: flex; gap: 8px; }
 .name-form input { flex: 1; min-width: 0; padding: 11px 14px; border: 2px solid rgba(46,42,38,.18); border-radius: 14px; background: #fff; font: inherit; font-size: 20px; font-weight: 700; }
