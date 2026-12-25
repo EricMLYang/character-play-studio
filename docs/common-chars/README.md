@@ -11,6 +11,8 @@
 - 7 個：湊常用詞要的（因故邊點本教聲）。
 - 10 個：寫故事一直缺的（掉咬醒被放痛撞滾臭躲）。
 
+新字配了三本故事，讓他學了就用得到：〈寫一個朋友〉（友、寫、朋）、〈忍者找寶石〉（左、右、亮、躲、找）、〈朋友，出來玩！〉（船、出、送、褲）。
+
 字頻是教育部 2000 年的調查，課本生字是第三方網站整理的，數字當參考。不追一年級的目標 1,000 字：每個字都要有圖、語詞、小故事，品質比數量重要。
 
 ## 排進每天的路
@@ -27,7 +29,8 @@
 5. 語詞的圖看不出是那個詞的（因為、可以、又來了），加進 `src/play/puzzles.ts` 的 `SKIP_WORDS`／`NO_PICTURE` 和 `src/play/books.ts` 的 `BOOK_SKIP`，不然會考到沒有答案的題目。
 6. 部首的家、聲音的家（`shared/radicals.mjs`、`shared/phonetics.mjs`）：意思或念法真的連得上才加。加完跑 `python3 -I docs/common-chars/check/also_in.py --check`。
 7. 要排進每天的路，就加進 `shared/common-chars.mjs`。
-8. `npm test`、`npx tsc -b`，兩種版本都打包一次。
+8. 想配新故事，選項用新教的字；加了故事再跑一次 `npm run voice`。
+9. `npm test`、`npx tsc -b`，兩種版本都打包一次。
 
 提交 `data/characters.json` 時，伺服器寫的練習佇列不是這件事的產出，不要一起 commit。
 
