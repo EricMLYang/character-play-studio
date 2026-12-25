@@ -15171,6 +15171,66 @@
       "scene": "bounce"
     },
     {
+      "char": "找",
+      "zhuyin": "ㄓㄠˇ",
+      "meaning": "to look for",
+      "emoji": "🔎",
+      "words": [
+        {
+          "text": "找到",
+          "emoji": "🔎"
+        },
+        {
+          "text": "找東西",
+          "emoji": "🔦"
+        },
+        {
+          "text": "找人",
+          "emoji": "🕵️"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "躲貓貓，我來找你們了！咦，那是誰的腳？"
+      },
+      "status": "seed",
+      "priority": 393,
+      "media": [],
+      "feedback": [],
+      "scene": "zap"
+    },
+    {
+      "char": "躲",
+      "zhuyin": "ㄉㄨㄛˇ",
+      "meaning": "to hide",
+      "emoji": "🙈",
+      "words": [
+        {
+          "text": "躲貓貓",
+          "emoji": "🙈"
+        },
+        {
+          "text": "躲起來",
+          "emoji": "🌳"
+        },
+        {
+          "text": "躲雨",
+          "emoji": "☔"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "烏龜把頭縮進去，把腳也縮進去，躲起來了。"
+      },
+      "status": "seed",
+      "priority": 394,
+      "media": [],
+      "feedback": [],
+      "scene": "bounce"
+    },
+    {
       "char": "出",
       "zhuyin": "ㄔㄨ",
       "meaning": "to go out; to come out",
@@ -15195,7 +15255,7 @@
         "hook": "小雞敲破蛋殼，從蛋裡面跑出來，嘰嘰嘰！"
       },
       "status": "seed",
-      "priority": 393,
+      "priority": 395,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15225,10 +15285,70 @@
         "hook": "入跟人很像，是雙胞胎！拿著票，從入口走進去玩。"
       },
       "status": "seed",
-      "priority": 394,
+      "priority": 396,
       "media": [],
       "feedback": [],
       "scene": "bounce"
+    },
+    {
+      "char": "汽",
+      "zhuyin": "ㄑㄧˋ",
+      "meaning": "steam; car (in 汽車)",
+      "emoji": "🚙",
+      "words": [
+        {
+          "text": "汽車",
+          "emoji": "🚗"
+        },
+        {
+          "text": "汽水",
+          "emoji": "🥤"
+        },
+        {
+          "text": "汽船",
+          "emoji": "🚤"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "汽的左邊有三點水：水一直燒，好熱好熱，就變成白白的汽。"
+      },
+      "status": "seed",
+      "priority": 397,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
+    },
+    {
+      "char": "船",
+      "zhuyin": "ㄔㄨㄢˊ",
+      "meaning": "boat; ship",
+      "emoji": "🚢",
+      "words": [
+        {
+          "text": "小船",
+          "emoji": "⛵"
+        },
+        {
+          "text": "坐船",
+          "emoji": "🚢"
+        },
+        {
+          "text": "太空船",
+          "emoji": "🚀"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "船的左邊有一個舟，舟就是小船，在水上搖呀搖。"
+      },
+      "status": "seed",
+      "priority": 398,
+      "media": [],
+      "feedback": [],
+      "scene": "rain"
     },
     {
       "char": "女",
@@ -15255,7 +15375,7 @@
         "hook": "女像一個女生，兩隻腳交叉，開心跳著舞。"
       },
       "status": "seed",
-      "priority": 395,
+      "priority": 399,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15285,7 +15405,7 @@
         "hook": "兒的下面有兩隻腳：小寶寶學走路，一步一步走過來。"
       },
       "status": "seed",
-      "priority": 396,
+      "priority": 400,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15315,7 +15435,7 @@
         "hook": "自本來是畫鼻子，指著自己的鼻子說：是我自己！"
       },
       "status": "seed",
-      "priority": 397,
+      "priority": 401,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15345,7 +15465,7 @@
         "hook": "不用別人餵，自己拿湯匙、自己吃飯，好棒！"
       },
       "status": "seed",
-      "priority": 398,
+      "priority": 402,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15375,7 +15495,7 @@
         "hook": "學的下面有一個孩子：小朋友去上學，每天學會新的東西。"
       },
       "status": "seed",
-      "priority": 399,
+      "priority": 403,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15405,7 +15525,7 @@
         "hook": "坐上黃黃的校車，叭叭叭，開到學校去。"
       },
       "status": "seed",
-      "priority": 400,
+      "priority": 404,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15435,7 +15555,7 @@
         "hook": "拿起筆，在紙上一筆一筆慢慢畫，國字就寫出來了。"
       },
       "status": "seed",
-      "priority": 401,
+      "priority": 405,
       "media": [],
       "feedback": [],
       "scene": "zap"
@@ -15465,7 +15585,7 @@
         "hook": "字的上面是屋頂，下面是孩子：孩子坐在家裡寫字。"
       },
       "status": "seed",
-      "priority": 402,
+      "priority": 406,
       "media": [],
       "feedback": []
     },
@@ -15490,7 +15610,7 @@
         "hook": "她的左邊是女：說到女生，就用這個她。"
       },
       "status": "seed",
-      "priority": 403,
+      "priority": 407,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15516,7 +15636,7 @@
         "hook": "它是說東西的：溜溜球、小汽車、大石頭，都叫它。"
       },
       "status": "seed",
-      "priority": 404,
+      "priority": 408,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15546,7 +15666,7 @@
         "hook": "地的左邊有一個土：拖拉機在土地上跑，準備種菜。"
       },
       "status": "seed",
-      "priority": 405,
+      "priority": 409,
       "media": [],
       "feedback": [],
       "scene": "grow"
@@ -15576,7 +15696,7 @@
         "hook": "方方的積木有四個角，放在桌上，怎麼推都不會滾走。"
       },
       "status": "seed",
-      "priority": 406,
+      "priority": 410,
       "media": [],
       "feedback": [],
       "scene": "grow"
@@ -15606,7 +15726,7 @@
         "hook": "動的右邊有一個力：腳用力一推，滑板車就動起來了。"
       },
       "status": "seed",
-      "priority": 407,
+      "priority": 411,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15640,7 +15760,7 @@
         "hook": "物的左邊有一頭牛：牛是動物，斑馬、獅子也是動物。"
       },
       "status": "seed",
-      "priority": 408,
+      "priority": 412,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15666,7 +15786,7 @@
         "hook": "為什麼哭哭？因為冰淇淋掉到地上了。"
       },
       "status": "seed",
-      "priority": 409,
+      "priority": 413,
       "media": [],
       "feedback": []
     },
@@ -15695,7 +15815,7 @@
         "hook": "為什麼天黑了？因為太陽公公回家睡覺了。"
       },
       "status": "seed",
-      "priority": 410,
+      "priority": 414,
       "media": [],
       "feedback": []
     },
@@ -15720,7 +15840,7 @@
         "hook": "所就是地方：想尿尿的時候，快快跑去廁所！"
       },
       "status": "seed",
-      "priority": 411,
+      "priority": 415,
       "media": [],
       "feedback": [],
       "scene": "grow"
@@ -15750,7 +15870,7 @@
         "hook": "媽媽點點頭說可以，我就跑出去玩了！"
       },
       "status": "seed",
-      "priority": 412,
+      "priority": 416,
       "media": [],
       "feedback": []
     },
@@ -15775,7 +15895,7 @@
         "hook": "從前從前，有一隻愛放屁的小豬。故事開始了！"
       },
       "status": "seed",
-      "priority": 413,
+      "priority": 417,
       "media": [],
       "feedback": []
     },
@@ -15804,7 +15924,7 @@
         "hook": "事就是要做的事情：刷牙、洗臉、吃早餐，一件一件做好。"
       },
       "status": "seed",
-      "priority": 414,
+      "priority": 418,
       "media": [],
       "feedback": []
     },
@@ -15837,7 +15957,7 @@
         "hook": "噹噹噹，下課了，大家衝出去玩溜滑梯！"
       },
       "status": "seed",
-      "priority": 415,
+      "priority": 419,
       "media": [],
       "feedback": []
     },
@@ -15866,7 +15986,7 @@
         "hook": "木的下面加一橫，那是樹根。看書也會用到它：一本書、兩本書！"
       },
       "status": "seed",
-      "priority": 416,
+      "priority": 420,
       "media": [],
       "feedback": [],
       "scene": "grow"
@@ -15896,7 +16016,7 @@
         "hook": "教室裡有黑板、桌子和椅子，大家一起在裡面上課。"
       },
       "status": "seed",
-      "priority": 417,
+      "priority": 421,
       "media": [],
       "feedback": []
     },
@@ -15925,7 +16045,7 @@
         "hook": "很會做一件事的人，就叫師：老師、廚師、魔術師。"
       },
       "status": "seed",
-      "priority": 418,
+      "priority": 422,
       "media": [],
       "feedback": []
     },
@@ -15954,7 +16074,7 @@
         "hook": "穿一樣的衣服、坐同一間教室，我們是同學。"
       },
       "status": "seed",
-      "priority": 419,
+      "priority": 423,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -15984,7 +16104,7 @@
         "hook": "一班有好多小朋友，排成一排往前走，一個也不能少。"
       },
       "status": "seed",
-      "priority": 420,
+      "priority": 424,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -16014,7 +16134,7 @@
         "hook": "小兔子往洞裡一跳，咻，進去了！"
       },
       "status": "seed",
-      "priority": 421,
+      "priority": 425,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -16044,7 +16164,7 @@
         "hook": "住的左邊有一個人：有人住在裡面，晚上燈就亮了。"
       },
       "status": "seed",
-      "priority": 422,
+      "priority": 426,
       "media": [],
       "feedback": [],
       "scene": "grow"
@@ -16074,7 +16194,7 @@
         "hook": "兩就是二：一雙筷子有兩根，少一根就夾不起來。"
       },
       "status": "seed",
-      "priority": 423,
+      "priority": 427,
       "media": [],
       "feedback": []
     },
@@ -16103,7 +16223,7 @@
         "hook": "一個披薩切兩半：你一半，我一半，一樣大！"
       },
       "status": "seed",
-      "priority": 424,
+      "priority": 428,
       "media": [],
       "feedback": []
     },
@@ -16132,7 +16252,7 @@
         "hook": "每天早上，太陽都會出來，一天也沒有忘記。"
       },
       "status": "seed",
-      "priority": 425,
+      "priority": 429,
       "media": [],
       "feedback": [],
       "scene": "glow"
@@ -16162,7 +16282,7 @@
         "hook": "跌倒一次、兩次、三次，爬起來再騎，就學會騎車了。"
       },
       "status": "seed",
-      "priority": 426,
+      "priority": 430,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -16192,7 +16312,7 @@
         "hook": "拿的下面有一隻手：兩手一合，就把東西拿起來。"
       },
       "status": "seed",
-      "priority": 427,
+      "priority": 431,
       "media": [],
       "feedback": [],
       "scene": "zap"
@@ -16222,70 +16342,10 @@
         "hook": "手一放，氣球飛走了，飛到好高好高的天上。"
       },
       "status": "seed",
-      "priority": 428,
+      "priority": 432,
       "media": [],
       "feedback": [],
       "scene": "fly"
-    },
-    {
-      "char": "找",
-      "zhuyin": "ㄓㄠˇ",
-      "meaning": "to look for",
-      "emoji": "🔎",
-      "words": [
-        {
-          "text": "找到",
-          "emoji": "🔎"
-        },
-        {
-          "text": "找東西",
-          "emoji": "🔦"
-        },
-        {
-          "text": "找人",
-          "emoji": "🕵️"
-        }
-      ],
-      "concept": {
-        "object": "",
-        "morph": "",
-        "hook": "躲貓貓，我來找你們了！咦，那是誰的腳？"
-      },
-      "status": "seed",
-      "priority": 429,
-      "media": [],
-      "feedback": [],
-      "scene": "zap"
-    },
-    {
-      "char": "躲",
-      "zhuyin": "ㄉㄨㄛˇ",
-      "meaning": "to hide",
-      "emoji": "🙈",
-      "words": [
-        {
-          "text": "躲貓貓",
-          "emoji": "🙈"
-        },
-        {
-          "text": "躲起來",
-          "emoji": "🌳"
-        },
-        {
-          "text": "躲雨",
-          "emoji": "☔"
-        }
-      ],
-      "concept": {
-        "object": "",
-        "morph": "",
-        "hook": "烏龜把頭縮進去，把腳也縮進去，躲起來了。"
-      },
-      "status": "seed",
-      "priority": 430,
-      "media": [],
-      "feedback": [],
-      "scene": "bounce"
     },
     {
       "char": "發",
@@ -16312,7 +16372,7 @@
         "hook": "發的裡面有一把弓：手一放，箭咻一聲就發出去了。"
       },
       "status": "seed",
-      "priority": 431,
+      "priority": 433,
       "media": [],
       "feedback": [],
       "scene": "zap"
@@ -16342,7 +16402,7 @@
         "hook": "現的右邊有一個見：剛剛躲起來，現在看得見了，哇！"
       },
       "status": "seed",
-      "priority": 432,
+      "priority": 434,
       "media": [],
       "feedback": [],
       "scene": "glow"
@@ -16372,7 +16432,7 @@
         "hook": "怎的下面有一顆心：心裡好急，怎麼辦、怎麼辦？"
       },
       "status": "seed",
-      "priority": 433,
+      "priority": 435,
       "media": [],
       "feedback": []
     },
@@ -16401,7 +16461,7 @@
         "hook": "兩顆櫻桃一樣圓、一樣紅，誰也分不出來。"
       },
       "status": "seed",
-      "priority": 434,
+      "priority": 436,
       "media": [],
       "feedback": []
     },
@@ -16430,7 +16490,7 @@
         "hook": "點的左邊有一個黑：瓢蟲身上，有好多黑黑的小點點。"
       },
       "status": "seed",
-      "priority": 435,
+      "priority": 437,
       "media": [],
       "feedback": []
     },
@@ -16459,7 +16519,7 @@
         "hook": "小小的種子躺在土裡，喝了水，就冒出小芽。"
       },
       "status": "seed",
-      "priority": 436,
+      "priority": 438,
       "media": [],
       "feedback": [],
       "scene": "grow"
@@ -16489,7 +16549,7 @@
         "hook": "身像一個人站著，挺著圓圓的大肚子。"
       },
       "status": "seed",
-      "priority": 437,
+      "priority": 439,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -16519,7 +16579,7 @@
         "hook": "體的左邊是骨頭：身體裡面有好多好多骨頭，摸摸看！"
       },
       "status": "seed",
-      "priority": 438,
+      "priority": 440,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -16549,7 +16609,7 @@
         "hook": "聲的下面有一個耳朵：耳朵聽得到的，就是聲音。"
       },
       "status": "seed",
-      "priority": 439,
+      "priority": 441,
       "media": [],
       "feedback": []
     },
@@ -16578,7 +16638,7 @@
         "hook": "叮叮噹噹、咕嚕咕嚕，好聽的、好笑的，都是聲音。"
       },
       "status": "seed",
-      "priority": 440,
+      "priority": 442,
       "media": [],
       "feedback": []
     },
@@ -16607,7 +16667,7 @@
         "hook": "請的左邊是言，就是說話：客人來了，要說請進、請坐。"
       },
       "status": "seed",
-      "priority": 441,
+      "priority": 443,
       "media": [],
       "feedback": []
     },
@@ -16636,7 +16696,7 @@
         "hook": "收到禮物，要大聲說謝謝，還要笑一個。"
       },
       "status": "seed",
-      "priority": 442,
+      "priority": 444,
       "media": [],
       "feedback": []
     },
@@ -16661,7 +16721,7 @@
         "hook": "覺的下面有一個見：看見了、聽見了，心裡就有感覺。"
       },
       "status": "seed",
-      "priority": 443,
+      "priority": 445,
       "media": [],
       "feedback": []
     },
@@ -16690,7 +16750,7 @@
         "hook": "做得好、寫得好、吃得飽，得就站在中間。"
       },
       "status": "seed",
-      "priority": 444,
+      "priority": 446,
       "media": [],
       "feedback": []
     },
@@ -16719,7 +16779,7 @@
         "hook": "記的左邊是言：把想說的話寫下來，就不會忘記。"
       },
       "status": "seed",
-      "priority": 445,
+      "priority": 447,
       "media": [],
       "feedback": []
     },
@@ -16748,7 +16808,7 @@
         "hook": "眼睛看著字，嘴巴唸出來，就是讀。"
       },
       "status": "seed",
-      "priority": 446,
+      "priority": 448,
       "media": [],
       "feedback": []
     },
@@ -16777,7 +16837,7 @@
         "hook": "做的左邊有一個人：人動動手，就做出好多東西。"
       },
       "status": "seed",
-      "priority": 447,
+      "priority": 449,
       "media": [],
       "feedback": [],
       "scene": "zap"
@@ -16807,7 +16867,7 @@
         "hook": "作的左邊有一個人：消防員、警察、老師，每個人都在工作。"
       },
       "status": "seed",
-      "priority": 448,
+      "priority": 450,
       "media": [],
       "feedback": [],
       "scene": "zap"
@@ -16837,7 +16897,7 @@
         "hook": "先穿襪子，再穿鞋子，反過來就好笑了。"
       },
       "status": "seed",
-      "priority": 449,
+      "priority": 451,
       "media": [],
       "feedback": []
     },
@@ -16866,7 +16926,7 @@
         "hook": "又像一隻伸出來的手：拿了一個，又拿一個！"
       },
       "status": "seed",
-      "priority": 450,
+      "priority": 452,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -16896,7 +16956,7 @@
         "hook": "便當盒空空的，一粒飯也沒有：吃完了！"
       },
       "status": "seed",
-      "priority": 451,
+      "priority": 453,
       "media": [],
       "feedback": []
     },
@@ -16925,7 +16985,7 @@
         "hook": "一塊一塊疊上去，積木變成一座高高的大樓。"
       },
       "status": "seed",
-      "priority": 452,
+      "priority": 454,
       "media": [],
       "feedback": [],
       "scene": "grow"
@@ -16955,7 +17015,7 @@
         "hook": "春的下面有太陽：太陽暖暖的，花都開了。"
       },
       "status": "seed",
-      "priority": 453,
+      "priority": 455,
       "media": [],
       "feedback": [],
       "scene": "grow"
@@ -16981,7 +17041,7 @@
         "hook": "夏天好熱好熱，吃一大碗冰，牙齒都在發抖。"
       },
       "status": "seed",
-      "priority": 454,
+      "priority": 456,
       "media": [],
       "feedback": [],
       "scene": "glow"
@@ -17011,7 +17071,7 @@
         "hook": "秋的右邊有火：秋天的葉子紅紅的，像火一樣。"
       },
       "status": "seed",
-      "priority": 455,
+      "priority": 457,
       "media": [],
       "feedback": [],
       "scene": "grow"
@@ -17041,7 +17101,7 @@
         "hook": "冬的下面有兩點，像兩塊冰：冬天好冷，熊都去睡了。"
       },
       "status": "seed",
-      "priority": 456,
+      "priority": 458,
       "media": [],
       "feedback": [],
       "scene": "rain"
@@ -17071,7 +17131,7 @@
         "hook": "太陽從東邊出來，走了一整天，從西邊下山。"
       },
       "status": "seed",
-      "priority": 457,
+      "priority": 459,
       "media": [],
       "feedback": [],
       "scene": "glow"
@@ -17101,7 +17161,7 @@
         "hook": "一直往北走，走到最冷的地方，就會碰到北極熊。"
       },
       "status": "seed",
-      "priority": 458,
+      "priority": 460,
       "media": [],
       "feedback": [],
       "scene": "rain"
@@ -17131,7 +17191,7 @@
         "hook": "遠有一條好長好長的路，要走很久很久才會到。"
       },
       "status": "seed",
-      "priority": 459,
+      "priority": 461,
       "media": [],
       "feedback": [],
       "scene": "grow"
@@ -17161,7 +17221,7 @@
         "hook": "奶奶家就在隔壁，走兩步就到，好近好近。"
       },
       "status": "seed",
-      "priority": 460,
+      "priority": 462,
       "media": [],
       "feedback": [],
       "scene": "grow"
@@ -17191,7 +17251,7 @@
         "hook": "衣像一件衣服，上面是領子，兩邊是袖子。"
       },
       "status": "seed",
-      "priority": 461,
+      "priority": 463,
       "media": [],
       "feedback": []
     },
@@ -17220,7 +17280,7 @@
         "hook": "兩隻腳穿進同一個洞，褲子就穿錯了！"
       },
       "status": "seed",
-      "priority": 462,
+      "priority": 464,
       "media": [],
       "feedback": []
     },
@@ -17249,7 +17309,7 @@
         "hook": "雙的上面有兩隻小鳥，排在一起，剛好一雙。"
       },
       "status": "seed",
-      "priority": 463,
+      "priority": 465,
       "media": [],
       "feedback": [],
       "scene": "bounce"
@@ -17279,69 +17339,9 @@
         "hook": "襪子破了一個洞，大腳趾跑出來說：你好！"
       },
       "status": "seed",
-      "priority": 464,
-      "media": [],
-      "feedback": []
-    },
-    {
-      "char": "汽",
-      "zhuyin": "ㄑㄧˋ",
-      "meaning": "steam; car (in 汽車)",
-      "emoji": "🚙",
-      "words": [
-        {
-          "text": "汽車",
-          "emoji": "🚗"
-        },
-        {
-          "text": "汽水",
-          "emoji": "🥤"
-        },
-        {
-          "text": "汽船",
-          "emoji": "🚤"
-        }
-      ],
-      "concept": {
-        "object": "",
-        "morph": "",
-        "hook": "汽的左邊有三點水：水一直燒，好熱好熱，就變成白白的汽。"
-      },
-      "status": "seed",
-      "priority": 465,
-      "media": [],
-      "feedback": [],
-      "scene": "rain"
-    },
-    {
-      "char": "船",
-      "zhuyin": "ㄔㄨㄢˊ",
-      "meaning": "boat; ship",
-      "emoji": "🚢",
-      "words": [
-        {
-          "text": "小船",
-          "emoji": "⛵"
-        },
-        {
-          "text": "坐船",
-          "emoji": "🚢"
-        },
-        {
-          "text": "太空船",
-          "emoji": "🚀"
-        }
-      ],
-      "concept": {
-        "object": "",
-        "morph": "",
-        "hook": "船的左邊有一個舟，舟就是小船，在水上搖呀搖。"
-      },
-      "status": "seed",
       "priority": 466,
       "media": [],
-      "feedback": [],
-      "scene": "rain"
+      "feedback": []
     },
     {
       "char": "站",
