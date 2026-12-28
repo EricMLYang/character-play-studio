@@ -1,0 +1,88 @@
+{
+  "name": "飛腿鹿",
+  "look": "飛腿鹿——修長的雪白母鹿，淡紫斑點，兩支向後掃的水晶紫鹿角，銀白與深紫的跑者戰衣，銀色腿甲，腳跟有小小的紫色光翼。",
+  "about": "部件「⻊」，偷字怪系列跑最快的。2026-12-29 用 Codex 生的綠底姿勢表，長相照 assets/hero-sheets/concepts/ 的設計稿；D～F 表沒生，共用姿勢先借最接近的一張。朝左。",
+  "ref": "idle",
+  "refFill": 0.86,
+  "sheets": {
+    "A": {
+      "file": "swiftdeer-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "angry",
+        "cry",
+        "scared",
+        "smug"
+      ]
+    },
+    "B": {
+      "file": "swiftdeer-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "walk",
+        "sneak",
+        "flat",
+        "wait",
+        "back"
+      ]
+    },
+    "C": {
+      "file": "swiftdeer-C.png",
+      "poses": [
+        "ready",
+        "kick",
+        "dash",
+        "leap",
+        "brake",
+        "ball",
+        "stuck",
+        "help",
+        "show"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder"
+  },
+  "fallback": {
+    "eat": "laugh",
+    "fall": "dizzy",
+    "wave": "happy",
+    "push": "reach",
+    "cold": "scared",
+    "throw": "point",
+    "pull": "angry",
+    "lift": "happy",
+    "jump": "happy",
+    "hug": "happy",
+    "blow": "surprised",
+    "peek": "sneak",
+    "flee": "scared",
+    "sour": "scared",
+    "spicy": "cry",
+    "stinky": "wait",
+    "full": "smug",
+    "yawn": "laugh",
+    "sneeze": "surprised",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "scared",
+    "hungry": "cry",
+    "hot": "surprised",
+    "doze": "ponder",
+    "know": "point",
+    "stomp": "angry",
+    "bow": "sneak",
+    "duck": "scared",
+    "slip": "surprised",
+    "sleep": "flat",
+    "drool": "happy"
+  }
+}

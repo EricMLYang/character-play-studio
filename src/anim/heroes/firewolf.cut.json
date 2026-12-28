@@ -1,0 +1,88 @@
+{
+  "name": "火牙狼",
+  "look": "火牙狼——精瘦的炭黑色少年狼，耳尖和尾巴尖端燃著橘紅火焰，胸口一撮白毛，無袖深紅短戰衣、黑色綁腿，沒有披風。",
+  "about": "部件「火」，偷字怪系列的隊長。2026-12-29 用 Codex 生的綠底姿勢表，長相照 assets/hero-sheets/concepts/ 的設計稿；D～F 表沒生，共用姿勢先借最接近的一張。朝左。",
+  "ref": "idle",
+  "refFill": 0.86,
+  "sheets": {
+    "A": {
+      "file": "firewolf-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "angry",
+        "cry",
+        "scared",
+        "smug"
+      ]
+    },
+    "B": {
+      "file": "firewolf-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "walk",
+        "sneak",
+        "flat",
+        "wait",
+        "back"
+      ]
+    },
+    "C": {
+      "file": "firewolf-C.png",
+      "poses": [
+        "ready",
+        "slash",
+        "dash",
+        "torch",
+        "sniff",
+        "out",
+        "kneel",
+        "jump",
+        "show"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder"
+  },
+  "fallback": {
+    "eat": "laugh",
+    "fall": "dizzy",
+    "wave": "happy",
+    "push": "reach",
+    "cold": "scared",
+    "kick": "walk",
+    "throw": "point",
+    "pull": "angry",
+    "lift": "happy",
+    "hug": "happy",
+    "blow": "surprised",
+    "peek": "sneak",
+    "flee": "scared",
+    "sour": "scared",
+    "spicy": "cry",
+    "stinky": "wait",
+    "full": "smug",
+    "yawn": "laugh",
+    "sneeze": "surprised",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "scared",
+    "hungry": "cry",
+    "hot": "surprised",
+    "doze": "ponder",
+    "know": "point",
+    "stomp": "angry",
+    "bow": "sneak",
+    "duck": "scared",
+    "slip": "surprised",
+    "sleep": "flat",
+    "drool": "happy"
+  }
+}

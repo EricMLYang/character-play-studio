@@ -1,0 +1,101 @@
+{
+  "name": "鐵手猴",
+  "look": "鐵手猴——奶油金色的小猴子，頭頂一撮翹毛、額頭推著護目鏡，紫色工作吊帶褲、赤腳，雙手戴著巨大的深紫色機械鐵手套（指節有橘黃圓燈）。",
+  "about": "部件「扌」，偷字怪系列的巧手；bare 開頭的九張沒戴鐵手套。2026-12-29 用 Codex 生的綠底姿勢表，長相照 assets/hero-sheets/concepts/ 的設計稿；D～F 表沒生，共用姿勢先借最接近的一張。朝左。",
+  "ref": "idle",
+  "refFill": 0.86,
+  "sheets": {
+    "A": {
+      "file": "ironmonkey-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "angry",
+        "cry",
+        "scared",
+        "smug"
+      ]
+    },
+    "B": {
+      "file": "ironmonkey-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "walk",
+        "sneak",
+        "flat",
+        "wait",
+        "back"
+      ]
+    },
+    "C": {
+      "file": "ironmonkey-C.png",
+      "poses": [
+        "charge",
+        "punch",
+        "catch",
+        "push",
+        "pull",
+        "hug",
+        "build",
+        "hang",
+        "show"
+      ]
+    },
+    "G": {
+      "file": "ironmonkey-G.png",
+      "poses": [
+        "bare",
+        "bare-shock",
+        "bare-run",
+        "bare-think",
+        "bare-kind",
+        "bare-build",
+        "bare-push",
+        "bare-shout",
+        "bare-happy"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder"
+  },
+  "fallback": {
+    "eat": "laugh",
+    "dash": "walk",
+    "fall": "dizzy",
+    "wave": "happy",
+    "cold": "scared",
+    "kick": "walk",
+    "throw": "point",
+    "lift": "happy",
+    "jump": "happy",
+    "blow": "surprised",
+    "peek": "sneak",
+    "flee": "scared",
+    "sour": "scared",
+    "spicy": "cry",
+    "stinky": "wait",
+    "full": "smug",
+    "yawn": "laugh",
+    "sneeze": "surprised",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "scared",
+    "hungry": "cry",
+    "hot": "surprised",
+    "doze": "ponder",
+    "know": "point",
+    "stomp": "angry",
+    "bow": "sneak",
+    "duck": "scared",
+    "slip": "surprised",
+    "sleep": "flat",
+    "drool": "happy"
+  }
+}

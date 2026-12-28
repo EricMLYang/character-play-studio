@@ -601,6 +601,11 @@ npm run sheet:gen -- prop 9 scripts/sheets/props-9.txt             # 道具表�
 8. 抱頭蹲下：蹲低、雙手抱住頭、眼睛緊閉、害怕東西掉下來
 9. 滑倒的瞬間：雙腳往前滑飛起來、身體往後倒、雙手亂揮、嘴巴張大
 
+## 偷字怪系列的五位（2026-12-29）
+
+設計稿在 `concepts/`，A 表照設計稿生，B、C 表拿自己的 A 表當參考；九格清單是 `scripts/sheets/<id>-C.txt`（鐵手猴另有 `ironmonkey-G.txt`，沒戴鐵手套）。長相寫在各自 `.cut.json` 的 `look`。D～F 表沒生，共用姿勢先借。
+`firewolf` 火牙狼、`waveelephant` 大浪象、`ironmonkey` 鐵手猴、`swiftdeer` 飛腿鹿、`inkthief` 偷字怪。跑掉的鐵手套和包子在道具表 `props-85`（手套是紫色，洋紅底會去成灰色，所以那張換綠底）。
+
 ## 還沒接進引擎的新角色（2026-11-16，只有 A 表）
 
 爸爸說要再多幾個角色，先請 Codex 各生一張 A 表（`npm run sheet:gen -- hero <id> A scripts/sheets/hero-A.txt --new --look "……"`，綠底），九格都看過。還沒有 `.cut.json`、還沒切、劇本不能用；名字與長相都是暫定的。

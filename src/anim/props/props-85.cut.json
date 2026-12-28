@@ -1,0 +1,7 @@
+{
+  "about": "第八十五張（2026-12-29）：偷字怪系列用。glove 四格是鐵手猴的鐵手套自己跑掉（張開、握拳、兩指走路、爪子往下抓）；bun-run 有臉有腳會跑、bun 沒有臉、bun-boy 是楊捷睿變的包子、bun-steamer 一籠包子；bathtub 空的木頭浴缸。手套是紫色，洋紅底去背會變灰，所以這張換成綠底。",
+  "file": "props-85.png",
+  "key": "#00FF00",
+  "props": ["glove-open", "glove-fist", "glove-walk", "glove-claw", "bun-run", "bun", "bun-boy", "bun-steamer", "bathtub"],
+  "together": [["glove-open", "glove-fist", "glove-walk", "glove-claw"], ["bun", "bun-boy"]]
+}

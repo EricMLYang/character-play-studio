@@ -1,0 +1,89 @@
+{
+  "name": "偷字怪",
+  "look": "偷字怪——深靛黑色墨汁身體、下半身是捲曲的墨水尾巴沒有腳，白色半臉面具、亮金色眼睛，邊緣滴墨的深靛色斗篷（內裡暗紅），腰間掛一個布袋。壞壞的但很可愛，不恐怖。",
+  "about": "偷字怪系列的反派：他是沒寫完的「我」；unmask、show 拿下面具。2026-12-29 用 Codex 生的綠底姿勢表，長相照 assets/hero-sheets/concepts/ 的設計稿；D～F 表沒生，共用姿勢先借最接近的一張。朝左。",
+  "ref": "idle",
+  "refFill": 0.86,
+  "sheets": {
+    "A": {
+      "file": "inkthief-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "angry",
+        "cry",
+        "scared",
+        "smug"
+      ]
+    },
+    "B": {
+      "file": "inkthief-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "walk",
+        "sneak",
+        "flat",
+        "wait",
+        "back"
+      ]
+    },
+    "C": {
+      "file": "inkthief-C.png",
+      "poses": [
+        "grab",
+        "loot",
+        "flee",
+        "melt",
+        "sad",
+        "hide",
+        "write",
+        "unmask",
+        "show"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder"
+  },
+  "fallback": {
+    "eat": "laugh",
+    "dash": "walk",
+    "fall": "dizzy",
+    "wave": "happy",
+    "push": "reach",
+    "cold": "scared",
+    "kick": "walk",
+    "throw": "point",
+    "pull": "angry",
+    "lift": "happy",
+    "jump": "happy",
+    "hug": "happy",
+    "blow": "surprised",
+    "peek": "sneak",
+    "sour": "scared",
+    "spicy": "cry",
+    "stinky": "wait",
+    "full": "smug",
+    "yawn": "laugh",
+    "sneeze": "surprised",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "scared",
+    "hungry": "cry",
+    "hot": "surprised",
+    "doze": "ponder",
+    "know": "point",
+    "stomp": "angry",
+    "bow": "sneak",
+    "duck": "scared",
+    "slip": "surprised",
+    "sleep": "flat",
+    "drool": "happy"
+  }
+}

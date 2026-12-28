@@ -1,0 +1,88 @@
+{
+  "name": "大浪象",
+  "look": "大浪象——厚實高大的深海藍小象，兩片大耳朵邊緣像捲起的浪花，珍珠白貝殼肩甲與護腕，金色繩結腰帶，鼻口套一圈銀色水砲環。",
+  "about": "部件「氵」，偷字怪系列的重砲。2026-12-29 用 Codex 生的綠底姿勢表，長相照 assets/hero-sheets/concepts/ 的設計稿；D～F 表沒生，共用姿勢先借最接近的一張。朝左。",
+  "ref": "idle",
+  "refFill": 0.84,
+  "sheets": {
+    "A": {
+      "file": "waveelephant-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "angry",
+        "cry",
+        "scared",
+        "smug"
+      ]
+    },
+    "B": {
+      "file": "waveelephant-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "walk",
+        "sneak",
+        "flat",
+        "wait",
+        "back"
+      ]
+    },
+    "C": {
+      "file": "waveelephant-C.png",
+      "poses": [
+        "inhale",
+        "blast",
+        "spout",
+        "frozen",
+        "stomp",
+        "lift",
+        "swim",
+        "sit",
+        "show"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder"
+  },
+  "fallback": {
+    "eat": "laugh",
+    "dash": "walk",
+    "fall": "dizzy",
+    "wave": "happy",
+    "push": "reach",
+    "cold": "scared",
+    "kick": "walk",
+    "throw": "point",
+    "pull": "angry",
+    "jump": "happy",
+    "hug": "happy",
+    "blow": "surprised",
+    "peek": "sneak",
+    "flee": "scared",
+    "sour": "scared",
+    "spicy": "cry",
+    "stinky": "wait",
+    "full": "smug",
+    "yawn": "laugh",
+    "sneeze": "surprised",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "scared",
+    "hungry": "cry",
+    "hot": "surprised",
+    "doze": "ponder",
+    "know": "point",
+    "bow": "sneak",
+    "duck": "scared",
+    "slip": "surprised",
+    "sleep": "flat",
+    "drool": "happy"
+  }
+}
