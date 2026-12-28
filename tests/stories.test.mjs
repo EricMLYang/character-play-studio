@@ -286,3 +286,16 @@ test('餃子演出的重心和部件同步，戳肚子可以掙脫冰塊再跳�
     assert.equal(at(c, 3.6).width, 1)
   }
 })
+
+test('推部件的書：每個選項都有人出招，唸的提示跟飛走的那幾筆對得上', () => {
+  const push = STORIES.filter((s) => s.pages.some((p) => p.options?.some((o) => o.by)))
+  assert.ok(push.length)
+  const src = fs.readFileSync(new URL('../src/play/PushPart.tsx', import.meta.url), 'utf8')
+  for (const story of push) for (const o of story.pages.flatMap((p) => p.options ?? [])) {
+    assert.match(src, new RegExp(`\\n  ${o.by}: \\{`), `${story.id} 的「${o.char}」：PUSHERS 沒有 ${o.by}`)
+    const data = JSON.parse(fs.readFileSync(new URL(`../public/strokes/${o.char}.json`, import.meta.url), 'utf8'))
+    for (const i of o.part ?? []) assert.ok(data.strokes[i], `${o.char} 沒有第 ${i} 筆`)
+    const whole = !o.part && !data.radStrokes?.length
+    assert.equal(o.hint.includes('整個字'), whole, `${story.id} 的「${o.char}」：提示說「${o.hint}」，推的是${whole ? '整個字' : '一部分'}`)
+  }
+})

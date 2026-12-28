@@ -88,6 +88,10 @@ export function bookChars(shelf: Book[], learned = 0): string[] {
   return open.length < SHELF_FULL && !learned && open.every((b) => b.count) ? need.slice(0, 1) : []
 }
 
+/** 一系列連著看的書（Story.after 是上一本）：上一本打開了，下一本缺的字就先教，故事才不會斷在一半 */
+export const sequelChars = (shelf: Book[]) =>
+  shelf.filter((b) => b.open).flatMap((b) => shelf.find((next) => next.story.after === b.story.id && !next.open)?.need ?? [])
+
 /** 看了這個字會多打開哪幾本（只差這一個字的）：今天的新字優先挑這種 */
 export function opensWith(char: string, shelf: Book[]) {
   return shelf.filter((b) => b.need.length === 1 && b.need[0] === char)

@@ -13,7 +13,8 @@ export function timing(t:number){
   const span=(a:number,b:number,d=.35)=>ease(a,d)-ease(b,d)
   return {k,ease,arc,span}
 }
-export type Shot={page:string;c:string;t:number;pulse:number;hits:number}
+/** power 0～1：他把部件推回去的力氣（story/power.ts），推部件的書拿它放大招式；其他書不用理 */
+export type Shot={page:string;c:string;t:number;pulse:number;hits:number;power?:number}
 
 /** 舞台上的一點（800×450） */
 export type Point = [number, number]
@@ -37,6 +38,8 @@ export type Reel = { id: string } & ({
   spots?: Record<string, Point | Point[]>
   /** 這本自己的拆法：每塊是一串筆畫序號（照 public/strokes 的筆順）。沒寫的照 StoryReel 共用的拆法 */
   pieces?: Record<string, number[][] | 'whole'>
+  /** 推部件的書：部件是他親手推回去的（PushPart.tsx），戲從招式打中開始，不再飛一次部件卡 */
+  push?: boolean
   /** 主角吃掉道具或跑離落點：部件碰到以後不多停，提早飛回字裡 */
   quickReturn?: boolean
 } | {

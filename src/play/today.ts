@@ -7,7 +7,7 @@ import { familiesIn, familyFor, foundIn } from './families'
 import { dueDishes } from './dishes'
 import { sleepersIn } from './naps'
 import { SPELLS } from '../../shared/spells.mjs'
-import { bookChars, nextBook, opensWith, shelfOf, storyToday } from './stories'
+import { bookChars, nextBook, opensWith, sequelChars, shelfOf, storyToday } from './stories'
 import { commonChars } from './gateRules'
 
 /**
@@ -91,11 +91,14 @@ export function todayPath(library: CharEntry[], progress: Progress, today = taiw
   const common = commonChars(progress)
   // 書還不多：先湊齊差最少字的那本，不要照字庫順序東教一個西教一個，也不要讓新書斷掉
   const near = new Set(bookChars(shelf, Object.values(watched).filter((w) => newToday(w, today)).length))
+  // 系列書：讀完上一本，接下來兩天就湊齊下一本
+  const sequel = new Set(sequelChars(shelf))
   // 雙數日先教日常用字表（左右、朋友、學校……），單數日先教他讀過的書裡常出現的字：兩邊輪流，誰都不會被擠到最後
   const dailyFirst = Number(today.slice(-2)) % 2 === 0
   const rank = (c: CharEntry) => {
     if (newToday(watched[c.char], today)) return 0
     if (near.has(c.char)) return 0.4
+    if (sequel.has(c.char)) return 0.45
     if (opensWith(c.char, shelf).length) return 0.5
     const daily = commonOrder(c.char)
     if (daily !== undefined && dailyFirst) return 0.5 + (daily + 1) / 10000

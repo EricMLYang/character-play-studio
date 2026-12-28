@@ -1,0 +1,21 @@
+import {storyFilm} from '../films/storyFilm'
+export default storyFilm('seagone',{
+  beach:[[.4,'thump'],[1.6,'thump'],[2,'thump'],[2.45,'surf'],[3.55,'foam'],[4.8,'swish'],[5.52,'plop']],
+  drain:[[.1,'swish'],[1.05,'blip'],[1.5,'wave'],[2.5,'slide'],[3.6,'bubble'],[4.5,'hic'],[5.03,'plop'],[5.2,'whoosh']],
+  dry:[[.12,'boing'],[1.05,'swish'],[2.7,'blip'],[3.15,'thump'],[4.4,'boing'],[5.15,'deflate'],[5.4,'bell']],
+  'fish:水':[[.4,'gulp'],[1,'whoosh'],[1.42,'splash'],[2.2,'clang'],[3,'foam'],[3.6,'foam'],[5.5,'swish'],[6.25,'plop'],[6.72,'whoosh']],
+  'fish:河':[[.4,'gulp'],[1,'whoosh'],[1.42,'splash'],[2.4,'slide'],[3.75,'squish'],[4.4,'boing'],[5.95,'burst'],[6.55,'thump'],[7,'boing']],
+  full:[[.35,'boing'],[1,'gulp'],[2.1,'gulp'],[3.2,'gulp'],[3.4,'spring'],[4.15,'swish'],[4.55,'boing'],[5.3,'hic'],[5.5,'splash']],
+  spray:[[.2,'rumble'],[1.35,'burst'],[1.77,'poof'],[2.3,'wave'],[3.7,'whoosh'],[5.42,'plop'],[5.75,'blip']],
+  'turn:冰':[[.4,'gulp'],[1,'whoosh'],[1.42,'ice'],[1.8,'clink'],[2.62,'slam'],[4.45,'thump'],[5.2,'spring'],[6.05,'achoo'],[6.25,'burst']],
+  'turn:浪':[[.4,'gulp'],[1,'whoosh'],[1.42,'burst'],[2.05,'rumble'],[2.6,'wave'],[4,'surf'],[4.8,'spring'],[6.1,'splash'],[6.95,'cheer']],
+  fall:[[.46,'thump'],[.8,'swish'],[1.45,'thump'],[1.65,'wave'],[2.35,'punch'],[3.15,'dive'],[3.62,'plop'],[4.7,'ink']],
+  small:[[.3,'ink'],[.75,'blip'],[1.5,'swish'],[1.8,'blip'],[2.85,'blip'],[3.55,'swish'],[3.88,'deflate'],[5.4,'bubble']],
+  'save:泡':[[.4,'gulp'],[1,'foam'],[1.42,'burst'],[2.05,'bubble'],[3.05,'spring'],[3.95,'spring'],[5.1,'boing'],[6.62,'plop'],[7.24,'dive']],
+  'save:沙':[[.4,'gulp'],[1,'whoosh'],[1.42,'slam'],[2.4,'squish'],[3.05,'boing'],[3.75,'boing'],[4.45,'burst'],[5.1,'swish'],[6.62,'achoo']],
+  sorry:[[.95,'blip'],[1.5,'tap'],[2.15,'paper'],[3,'bell'],[3.8,'tap'],[4.3,'cheer'],[5.35,'clink']],
+  sea:[[.2,'swish'],[1.45,'gong'],[1.75,'wave'],[2.35,'spring'],[3.6,'splash'],[4.42,'boing'],[5.2,'surf']],
+  'last:游':[[.25,'boing'],[.95,'spring'],[1.42,'dive'],[2.2,'surf'],[3.4,'splash'],[4.35,'slide'],[5.3,'plop'],[6.35,'swish'],[6.8,'blip']],
+  'last:玩':[[.25,'boing'],[.95,'swish'],[1.42,'burst'],[2.2,'cheer'],[3.6,'splash'],[5.45,'deflate'],[6.12,'thump'],[7,'blip']],
+  'last:坐':[[.25,'boing'],[.92,'spring'],[1.42,'slam'],[2.35,'bell'],[3.1,'slide'],[4.3,'thump'],[4.95,'clink'],[6.1,'whoosh'],[6.4,'foam'],[6.95,'blip']],
+})

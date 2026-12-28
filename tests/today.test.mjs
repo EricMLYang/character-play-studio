@@ -76,6 +76,27 @@ test('新朋友兩邊輪流：雙數日先教日常用字表，單數日先教�
   assert.deepEqual(todayPath(lib, done, '2026-10-23').find((s) => s.id === 'new').chars, ['左', '右'])
 })
 
+test('系列書：上一本打開了，下一本缺的字馬上教，不會斷在一半', async () => {
+  const { STORIES, storyById, storyChars, choiceChars } = await import('../shared/stories.mjs')
+  const series = STORIES.filter((s) => s.after)
+  assert.ok(series.length >= 4)
+  for (const story of series) {
+    const prev = storyById(story.after)
+    assert.ok(prev, `${story.id} 的上一本 ${story.after} 不存在`)
+    // 書架新的在上面、推薦挑最上面那本：下一本要寫在上一本前面，他才會從第一本看起
+    assert.ok(STORIES.indexOf(story) < STORIES.indexOf(prev), `${story.id} 要寫在 ${prev.id} 前面`)
+  }
+  // 別的書都打得開、日常用字表還沒教完：系列缺的兩個字排在表前面
+  const { COMMON_CHARS } = await import('../shared/common-chars.mjs')
+  const story = storyById('handsrun'), need = ['毛', '推']
+  const chars = [...new Set([...STORIES.flatMap(storyChars), ...COMMON_CHARS])]
+  const lib = chars.map((c, i) => entry(c, i))
+  const known = [...new Set(STORIES.flatMap(choiceChars))].filter((c) => !need.includes(c))
+  const progress = { watched: watched(known, before), stories: Object.fromEntries(STORIES.map((s) => [s.id, { count: 1, first: before, last: before, seen: {} }])) }
+  assert.deepEqual(choiceChars(story).filter((c) => !known.includes(c)).sort(), [...need].sort())
+  assert.deepEqual(todayPath(lib, progress, '2026-10-22').find((s) => s.id === 'new').chars.sort(), need.sort())
+})
+
 test('日常用字表：每個字都在字庫裡、沒有重複、順序就是字庫的順序', async () => {
   const fs = await import('node:fs')
   const { COMMON_CHARS, commonOrder } = await import('../shared/common-chars.mjs')

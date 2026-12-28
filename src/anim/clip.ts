@@ -6,6 +6,7 @@
  * 舞台座標：160 × 90（16:9），地板大約在 y = 74。國字置中，高 63（約七成畫面）；劇本可以用 glyph 的 park 讓它縮小讓到上方、home 再回來。
  */
 
+import type { Foley } from '../lib/foley'
 import { PROP_BOX } from './props'
 export { PROP_BOX }
 
@@ -104,7 +105,7 @@ export type Build = {
 export type Cue =
   | { at: number; say: string }
   | { at: number; sfx: 'crack' | 'boing' | 'clink' | 'gulp' | 'rumble' | 'bubble' | 'poof' | 'plop' | 'cheer' | 'tap'
-      | 'bonk' | 'whoosh' | 'slide' | 'deflate' | 'toot' | 'splash' | 'hic' | 'blip' | 'laser' | 'achoo' }
+      | 'bonk' | 'whoosh' | 'slide' | 'deflate' | 'toot' | 'splash' | 'hic' | 'blip' | 'laser' | 'achoo' | Foley }
 
 /**
  * 國字的效果。wobble／pulse／shake 做完就回原狀。

@@ -58,3 +58,24 @@ test('新加的音效都比唸字小聲（peak ≤ 0.07）', () => {
   for (const m of kit.matchAll(/tone\([^)]*,\s*'(?:sine|triangle|square|sawtooth)',\s*([\d.]+)/g)) assert.ok(Number(m[1]) <= 0.07, m[0])
   for (const m of kit.matchAll(/noise\([^,]+,[^,]+,\s*([\d.]+)\)/g)) assert.ok(Number(m[1]) <= 0.07, m[0])
 })
+
+test('真實錄製的音效：表上每一個都有檔案，檔案也都在表上、都記了來源', async () => {
+  const src = fs.readFileSync(new URL('../src/lib/foley.ts', import.meta.url), 'utf8')
+  const names = [...src.match(/FOLEY = \[([^\]]+)\]/)[1].matchAll(/'(\w+)'/g)].map((m) => m[1])
+  const dir = new URL('../public/sfx/', import.meta.url)
+  assert.deepEqual(fs.readdirSync(dir).filter((f) => f.endsWith('.m4a') && !f.startsWith('music-')).sort(), names.map((n) => n + '.m4a').sort())
+  const readme = fs.readFileSync(new URL('README.md', dir), 'utf8')
+  for (const name of names) assert.match(readme, new RegExp('\\b' + name + '\\b'), `${name} 沒有寫來源`)
+})
+
+test('推部件：不管多輕都推得進去，用力有上限', async () => {
+  const src = fs.readFileSync(new URL('../src/story/power.ts', import.meta.url), 'utf8')
+  assert.match(src, /Math\.max\(\.25, Math\.min\(1,/)
+})
+
+test('故事的背景音樂：寫了 music 的書都有檔案，而且比唸字小聲', async () => {
+  const { STORIES } = await import('../shared/stories.mjs')
+  for (const { id, music } of STORIES.filter((s) => s.music)) assert.ok(fs.existsSync(new URL(`../public/sfx/music-${music}.m4a`, import.meta.url)), id)
+  const [, loud, ducked] = fs.readFileSync(new URL('../src/lib/music.ts', import.meta.url), 'utf8').match(/LOUD = ([\d.]+), DUCKED = ([\d.]+)/)
+  assert.ok(Number(loud) <= .1 && Number(ducked) <= .03)
+})

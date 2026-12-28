@@ -23,6 +23,10 @@ import { BLANK, STORY_FIXED, advances, askLead, beatOf, coverOf, filled, isChoic
 import { FEW_OPEN, nearFirst, freeChoice, litIndex, missing, nextBook, shelfOf, yourTurn, type Book } from './stories'
 import { gateQuestions, type GateQuestion } from './gateRules'
 import Gate from './Gate'
+import PushPart from './PushPart'
+import ReadAloud, { canEcho } from './ReadAloud'
+import { PushPower } from '../story/power'
+import { playMusic } from '../lib/music'
 import { Confetti, SubBar, emojiArt } from './ui'
 import { stopAfter, type Stop, type StopGo } from './today'
 import { holdCelebrations } from './hold'
@@ -43,11 +47,17 @@ import { BREAKFAST, BREAKFAST_STORY } from '../../shared/breakfast.mjs'
  * 舞台是識字動畫同一個播放器（AnimPlayer），每一段戲是一份沒有國字的劇本（src/story/scenes/）。
  * 紀錄：每看到一種結果記一筆 story（貼紙）、讀完記一筆 story done；自己選對字記一筆 book（算「在詞裡讀到」那顆星）。
  */
-type Step = 'bonus' | 'cover' | 'wait' | 'play' | 'held' | 'choose' | 'filled' | 'done'
+type Step = 'bonus' | 'cover' | 'wait' | 'play' | 'held' | 'choose' | 'filled' | 'push' | 'done'
 type Reading = { book: Book; scenes: Scenes; turn: boolean; had: Set<string> }
 
 const RATE = 0.85
 const PUNCT = /[。！？，]/
+
+/** 讀完要唸給他聽的那一句：他剛剛選出來的結局（翻到讀完頁時 picked 已經清掉，從選過的字找回來） */
+function endingOf(tale: Tale, tried: Record<string, string[]>) {
+  const page = tale.pages.filter(isChoice).at(-1)
+  return page?.options.find((o) => o.char === tried[page.id]?.at(-1))?.text ?? tale.title
+}
 
 export default function Story({ guided: guiding = false, want, onAdventure, onScene, library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onAnswer, onGate, onRead }: {
   /** 帶路中（guide.ts）：want 是要直接打開的那本，讀完、返回都回首頁 */
@@ -119,6 +129,8 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
   const [run, setRun] = useState(0)
   const [t, setT] = useState(0)
   const [picked, setPicked] = useState<StoryOption | null>(null)
+  /** 他剛剛把部件推回去的力氣（PushPart.tsx） */
+  const [power, setPower] = useState(.5)
   /** 這一遍每個選的頁選過哪幾個字 */
   const [tried, setTried] = useState<Record<string, string[]>>({})
   /** 剛剛點的那個字（跳一下） */
@@ -319,6 +331,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
     later(() => say(text, RATE), 200)
     later(() => {
       if (special && special.shots[opt.char]) setStep('bonus')
+      else if (opt.by) setStep('push')
       else playOption(p, opt)
     }, 200 + lasts(text) + 300)
   }
@@ -366,6 +379,9 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
   walk.current = { stopDone, nextStop }
   /** 這一遍新拿到的貼紙 */
   const fresh = reading && book ? book.stickers.filter((s) => s.got && !reading.had.has(s.beat)).map((s) => s.beat) : []
+  // 背景音樂跟著翻頁一直放，讀完（要錄音、聽他唸）就收掉
+  const music = reading && step !== 'done' ? tale?.music : undefined
+  useEffect(() => (music ? playMusic(music) : undefined), [music])
   useEffect(() => {
     if (step !== 'done' || !book) return
     let w = 500
@@ -376,6 +392,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
     }
     line(STORY_FIXED.storyDone)
     if (fresh.length) line(STORY_FIXED.storyNewSticker)
+    if (canEcho && book.story.echo) line(STORY_FIXED.storyAloud)
     // 帶路時大按鈕是「完成」，就不要再說「再讀一次，選別的字」
     if (guided) { if (!missing(book)) line(STORY_FIXED.storyAll); return }
     line(missing(book) ? STORY_FIXED.storyUnseen : STORY_FIXED.storyAll)
@@ -554,6 +571,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
               </button>
             ))}
           </div>
+          {tale.echo && !encore && <ReadAloud hero={tale.echo} line={endingOf(tale, tried)} faces={tale.id === 'whoami' ? ['unmask', 'show'] : undefined} />}
           <p className="story-done-note">{left ? `還有 ${left} 張貼紙沒找到，試試別的字！` : '這本的貼紙全部找到了！'}</p>
           <div className="story-actions">
             {guided&&<button className="story-btn go pulse" data-nudge={FIXED_LINES.guideNext} onClick={()=>{tap();leave()}}>完成 ✓</button>}
@@ -579,7 +597,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
 
   // ---------- 一頁 ----------
   const choice = page && isChoice(page) ? page : undefined
-  const text = withName(!page ? '' : !isChoice(page) ? page.text : step === 'filled' && picked ? filled(page, picked) : picked ? picked.text : page.ask)
+  const text = withName(!page ? '' : !isChoice(page) ? page.text : (step === 'filled' || step === 'push') && picked ? filled(page, picked) : picked ? picked.text : page.ask)
   const line = clip ? lineOf(clip) : undefined
   const lit = step === 'play' && line ? litIndex(text, t - line.at, lasts(line.say) / 1000) : -1
   const done = choice ? tried[choice.id] ?? [] : []
@@ -594,11 +612,13 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
         <div className="story-frame">
           <div className="story-stage" key={beat}>
             {clip
-              ? <StoryStage special={special} clip={clip} run={run} resting={resting === beat} playing={step === 'play'} onTime={setT} onEnd={ended} />
+              ? <PushPower.Provider value={power}><StoryStage special={special} clip={clip} run={run} resting={resting === beat} playing={step === 'play'} onTime={setT} onEnd={ended} /></PushPower.Provider>
               : <div className="story-title-card">
                   <img src={coverSrc(tale)} alt="" draggable={false} />
                   <b>{tale.title}</b>
                 </div>}
+            {step === 'push' && choice && picked?.by && <PushPart key={picked.char} char={picked.char} by={picked.by} part={picked.part}
+              onDone={(force) => { setPower(force); playOption(choice, picked) }} />}
             {step === 'wait' && (
               <button className="story-reveal" onClick={reveal} aria-label="讀好了，演給我看">
                 <span>▶</span>

@@ -1,0 +1,21 @@
+import {storyFilm} from '../films/storyFilm'
+export default storyFilm('whereroad',{
+  fast:[[.05,'swish'],[1.6,'whoosh'],[2.35,'slide'],[3.05,'swish'],[4.3,'slide'],[5,'cheer']],
+  metoo:[[.1,'whoosh'],[1.5,'thump'],[1.85,'thump'],[2.95,'swish'],[3.35,'spring'],[3.86,'slam'],[5.1,'blip'],[5.72,'boing']],
+  line:[[.1,'tap'],[1.75,'whoosh'],[2.6,'bell'],[3.8,'whoosh'],[4.75,'tap'],[5.4,'boing']],
+  'go:跑':[[.36,'spring'],[1.15,'swish'],[1.42,'burst'],[2.4,'whoosh'],[4.85,'slide'],[5.35,'plop'],[5.7,'plop'],[6.1,'plop'],[7.25,'boing']],
+  'go:跳':[[.36,'spring'],[1.3,'burst'],[2.08,'gong'],[2.5,'boing'],[4.25,'whoosh'],[5.32,'slam'],[5.95,'boing'],[6.5,'blip'],[7.2,'bonk']],
+  slow:[[.15,'swish'],[1.8,'deflate'],[2.4,'bell'],[3.6,'tap'],[4.3,'tap'],[4.5,'swish'],[4.8,'squish'],[5.6,'spring']],
+  gone:[[.1,'swish'],[.64,'blip'],[1.38,'paper'],[2.2,'blip'],[2.65,'whoosh'],[3.17,'thump'],[3.33,'thump'],[3.5,'thump'],[3.97,'slam']],
+  'road:鹿':[[.4,'spring'],[1.05,'swish'],[1.5,'crack'],[2,'rumble'],[2.7,'boing'],[3.6,'rumble'],[4.85,'slide'],[5.6,'blip'],[7.05,'slam']],
+  'road:路':[[.3,'spring'],[.95,'swish'],[1.4,'punch'],[2.13,'gong'],[2.6,'rumble'],[3.2,'paper'],[4.95,'bell'],[5.95,'spring'],[6.65,'thump']],
+  nofoot:[[.2,'swish'],[1.18,'squish'],[1.35,'ink'],[2.2,'blip'],[3.8,'boing'],[4.4,'boing'],[4.85,'poof']],
+  roll:[[.75,'whoosh'],[1.6,'rumble'],[2.2,'squish'],[2.4,'spring'],[3.13,'thump'],[4.03,'bonk'],[4.9,'boing'],[5.4,'boing']],
+  'foot:車':[[.45,'build'],[.85,'swish'],[1.42,'clang'],[2.95,'spring'],[3.9,'spring'],[4.76,'plop'],[5.19,'bonk'],[5.9,'burst'],[7,'slide']],
+  'foot:腳':[[.15,'whoosh'],[1,'swish'],[1.4,'punch'],[2.26,'bell'],[3.35,'burst'],[4.1,'slide'],[6.2,'swish'],[6.76,'whoosh']],
+  crash:[[.1,'swish'],[1.7,'blip'],[2.2,'slam'],[2.9,'bonk'],[3.52,'bonk'],[4.12,'bonk'],[4.65,'whoosh'],[5.6,'deflate']],
+  back:[[.35,'whoosh'],[.95,'slide'],[2.12,'swish'],[3,'slide'],[4.05,'tap'],[5.25,'bell']],
+  'last:飛':[[.4,'spring'],[1.4,'burst'],[1.7,'whoosh'],[2.7,'foam'],[4.7,'swish'],[5.19,'thump'],[6.95,'plop'],[7.25,'surf']],
+  'last:吃':[[.4,'spring'],[1,'swish'],[1.45,'slam'],[1.9,'rumble'],[3.6,'plop'],[4.3,'gulp'],[5.3,'hic'],[6.95,'plop'],[7.25,'surf']],
+  'last:笑':[[.3,'spring'],[1.02,'swish'],[1.42,'boing'],[2.86,'poof'],[3.95,'cheer'],[4.3,'rumble'],[5.7,'bonk'],[6.95,'plop'],[7.25,'surf']],
+})

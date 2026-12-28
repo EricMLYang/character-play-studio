@@ -2856,6 +2856,169 @@ const ALL_STORIES = [
       ] },
     ],
   },
+  // ---------- 偷字怪系列（2026-12-29）：五本連著看。每位隊員的能力就是一個部件，選了字要親手把部件推回去（by 是誰出招、
+  // part 是哪幾筆飛走，沒寫就用部首；src/play/PushPart.tsx）。echo 是讀完後聽他唸一句的角色（ReadAloud.tsx）
+  // **倒著放**：書架新的在上面、推薦也挑最上面那本，第五本放最前、第一本放最後，他看到的才是一到五
+  {
+    // 偷字怪是「我」少了右上那一點：沒寫完，所以不知道自己是誰。前四本他胸口的記號就是線索
+    id: 'whoami', after: 'handsrun', reelCover: true, title: '我是誰', hero: 'inkthief', emoji: '🖋️', echo: 'inkthief', music: 'adventure',
+    pages: [
+      { id: 'nofire', text: '夜晚，火都不見了！' },
+      { id: 'cold', text: '燈不亮了，飯也不熱了！' },
+      { id: 'seek', text: '火牙狼去找偷字怪。' },
+      { id: 'sense', ask: '他用＿找！', all: true, options: [
+        { char: '鼻', emoji: '🧦', by: 'firewolf', part: [0, 1, 2, 3, 4, 5], hint: '鼻，上面自！', text: '他用鼻子找到臭襪子！' },
+        { char: '耳', emoji: '👂', by: 'firewolf', hint: '耳，整個字一起來！', text: '他用耳朵聽，有人在哭！' },
+      ] },
+      { id: 'home', text: '偷字怪的家，都是字！' },
+      { id: 'who', text: '他說，我不知道我是誰！' },
+      { id: 'warm', ask: '給他＿！', options: [
+        { char: '雪', emoji: '⛄', by: 'waveelephant', hint: '雪，雨字頭！', text: '太冷了，他變成黑雪人！' },
+        { char: '火', emoji: '🔥', by: 'firewolf', hint: '火，整個字一起來！', text: '有火了，看到他少一點！', ok: true },
+      ] },
+      { id: 'missing', text: '他少了一點，不是一個字！' },
+      { id: 'look', text: '大家一起找那一點。' },
+      { id: 'name', ask: '他是＿！', options: [
+        { char: '找', emoji: '🔍', by: 'ironmonkey', hint: '找，提手旁！', text: '是找，他找來找去停不了！' },
+        { char: '我', emoji: '⭐', by: 'inkthief', part: [6], hint: '我，右上一點！', text: '多一點，我就是我！', ok: true },
+      ] },
+      { id: 'giveback', text: '他笑了，把字都送回去。' },
+      { id: 'gift', text: '大家給他一枝新的筆。' },
+      { id: 'last', ask: '他寫＿！', options: [
+        { char: '家', emoji: '🏠', by: 'inkthief', hint: '家，寶蓋頭！', text: '他寫了家，大家都進去！', ok: true },
+        { char: '花', emoji: '🌸', by: 'inkthief', hint: '花，草字頭！', text: '他寫了花，花開到天上！', ok: true },
+        { char: '光', emoji: '✨', by: 'inkthief', hint: '光，整個字一起來！', text: '他寫了光，夜晚都亮了！', ok: true },
+      ] },
+    ],
+  },
+  {
+    // 手和毛只差一點點：做錯了，偷字怪變成大毛球
+    id: 'handsrun', after: 'seagone', reelCover: true, title: '鐵手跑了', hero: 'ironmonkey', emoji: '🧤', echo: 'inkthief', music: 'adventure',
+    pages: [
+      { id: 'big', text: '鐵手猴的手好大！' },
+      { id: 'make', text: '他會做車，也會做蛋糕。' },
+      { id: 'want', text: '偷字怪好想要大手！' },
+      { id: 'do', ask: '鐵手會＿！', all: true, options: [
+        { char: '打', emoji: '🔨', by: 'ironmonkey', hint: '打，提手旁！', text: '打一下，車就做好了！' },
+        { char: '接', emoji: '🥚', by: 'ironmonkey', hint: '接，提手旁！', text: '接了好多蛋，都沒掉！' },
+      ] },
+      { id: 'night', text: '夜晚，他偷走了鐵手！' },
+      { id: 'wild', text: '鐵手跑了，牛也拿，車也拿！' },
+      { id: 'stop', ask: '快叫鐵手＿！', options: [
+        { char: '丟', emoji: '🐮', by: 'ironmonkey', hint: '丟，整個字一起來！', text: '它把牛丟到月亮上了！' },
+        { char: '抱', emoji: '🌳', by: 'ironmonkey', hint: '抱，提手旁！', text: '它抱住大樹，不跑了！', ok: true },
+      ] },
+      { id: 'cry', text: '偷字怪哭了，他的手好小。' },
+      { id: 'offer', text: '鐵手猴說，我幫你做！' },
+      { id: 'craft', ask: '做一個＿！', options: [
+        { char: '毛', emoji: '🧶', by: 'ironmonkey', hint: '毛，整個字一起來！', text: '做成毛，他變成大毛球！' },
+        { char: '手', emoji: '🙌', by: 'ironmonkey', hint: '手，整個字一起來！', text: '有大手了，他笑了！', ok: true },
+      ] },
+      { id: 'car', text: '他們一起做大車！' },
+      { id: 'heavy', text: '車太大了，它不動！' },
+      { id: 'last', ask: '大家一起＿！', options: [
+        { char: '推', emoji: '🚀', by: 'ironmonkey', hint: '推，提手旁！', text: '一起推，車飛上天了！', ok: true },
+        { char: '跳', emoji: '🌴', by: 'ironmonkey', hint: '跳，足字旁！', text: '一起跳，車跳到樹上了！', ok: true },
+        { char: '叫', emoji: '📣', by: 'ironmonkey', hint: '叫，口字旁！', text: '一起叫，車自己跑了！', ok: true },
+      ] },
+    ],
+  },
+  {
+    // 偷字怪是墨水做的：掉進水裡會化開，大浪象要救他
+    id: 'seagone', after: 'whereroad', reelCover: true, title: '海不見了', hero: 'waveelephant', emoji: '🐟', echo: 'inkthief', music: 'adventure',
+    pages: [
+      { id: 'beach', text: '大浪象去海邊玩。' },
+      { id: 'drain', text: '偷字怪偷走了海裡的水！' },
+      { id: 'dry', text: '海不見了，魚都坐在沙上！' },
+      { id: 'fish', ask: '給魚＿！', all: true, options: [
+        { char: '水', emoji: '💧', by: 'waveelephant', hint: '水，整個字一起來！', text: '水太少，只能洗臉！' },
+        { char: '河', emoji: '🏞️', by: 'waveelephant', hint: '河，三點水！', text: '河太小，大魚進不去！' },
+      ] },
+      { id: 'full', text: '大浪象有好多水！' },
+      { id: 'spray', text: '他用力一噴，水上天了！' },
+      { id: 'turn', ask: '水變成＿！', options: [
+        { char: '冰', emoji: '🧊', by: 'waveelephant', hint: '冰，兩點水！', text: '變成冰，他的鼻子動不了！' },
+        { char: '浪', emoji: '🌊', by: 'waveelephant', hint: '浪，三點水！', text: '大浪來了，魚都回家了！', ok: true },
+      ] },
+      { id: 'fall', text: '偷字怪掉到水裡了！' },
+      { id: 'small', text: '水黑了，他變小了！' },
+      { id: 'save', ask: '快給他＿！', options: [
+        { char: '泡', emoji: '🫧', by: 'waveelephant', hint: '泡，三點水！', text: '他在泡泡裡，飛走了！' },
+        { char: '沙', emoji: '⏳', by: 'waveelephant', hint: '沙，三點水！', text: '沙把水吃了，他變大了！', ok: true },
+      ] },
+      { id: 'sorry', text: '偷字怪把海拿出來。' },
+      { id: 'sea', text: '海回來了，好藍的海！' },
+      { id: 'last', ask: '大家一起＿！', options: [
+        { char: '游', emoji: '🏊', by: 'waveelephant', hint: '游，三點水！', text: '一起游，他坐在大魚上！', ok: true },
+        { char: '玩', emoji: '⛲', by: 'waveelephant', hint: '玩，左邊王！', text: '一起玩，大浪象噴他上天！', ok: true },
+        { char: '坐', emoji: '☀️', by: 'waveelephant', part: [0, 1, 2, 3], hint: '坐，兩個人！', text: '一起坐，太陽也來坐！', ok: true },
+      ] },
+    ],
+  },
+  {
+    // 路和鹿唸起來一樣，字不一樣：找錯了，來的是一群鹿
+    id: 'whereroad', after: 'wordthief', reelCover: true, title: '路不見了', hero: 'swiftdeer', emoji: '🦌', echo: 'inkthief', music: 'adventure',
+    pages: [
+      { id: 'fast', text: '飛腿鹿跑最快！' },
+      { id: 'metoo', text: '偷字怪說，我也很快！' },
+      { id: 'line', text: '大家來看，誰先跑到山上！' },
+      { id: 'go', ask: '飛腿鹿＿！', all: true, options: [
+        { char: '跑', emoji: '💨', by: 'swiftdeer', hint: '跑，足字旁！', text: '她跑太快，帽子都飛了！' },
+        { char: '跳', emoji: '🌙', by: 'swiftdeer', hint: '跳，足字旁！', text: '她跳太高，頭撞到月亮！' },
+      ] },
+      { id: 'slow', text: '偷字怪好慢，他又想偷字。' },
+      { id: 'gone', text: '路不見了，大家都掉下去！' },
+      { id: 'road', ask: '快找＿！', options: [
+        { char: '鹿', emoji: '🦌', by: 'swiftdeer', hint: '鹿，整個字一起來！', text: '來了好多鹿，可是沒有路！' },
+        { char: '路', emoji: '🛣️', by: 'swiftdeer', hint: '路，足字旁！', text: '路回來了，可以跑了！', ok: true },
+      ] },
+      { id: 'nofoot', text: '飛腿鹿的腳也不見了！' },
+      { id: 'roll', text: '她跑不動，只能用滾的！' },
+      { id: 'foot', ask: '快給她＿！', options: [
+        { char: '車', emoji: '🚗', by: 'ironmonkey', hint: '車，整個字一起來！', text: '車太小，她的角卡住了！' },
+        { char: '腳', emoji: '🦶', by: 'swiftdeer', hint: '腳，左邊月！', text: '有腳了，她一下就到前面！', ok: true },
+      ] },
+      { id: 'crash', text: '偷字怪太急，撞到大樹了！' },
+      { id: 'back', text: '飛腿鹿跑回來找他。' },
+      { id: 'last', ask: '他們一起＿！', options: [
+        { char: '飛', emoji: '☁️', by: 'swiftdeer', hint: '飛，整個字一起來！', text: '一起飛，飛到雲上了！', ok: true },
+        { char: '吃', emoji: '🍎', by: 'swiftdeer', hint: '吃，口字旁！', text: '一起吃，大樹掉下好多果！', ok: true },
+        { char: '笑', emoji: '😆', by: 'swiftdeer', hint: '笑，竹字頭！', text: '一起笑，山也笑了！', ok: true },
+      ] },
+    ],
+  },
+  {
+    // 跑、抱、泡都有「包」：偷走旁邊那一半，大家就變成包子
+    id: 'wordthief', reelCover: true, title: '偷字怪來了', hero: 'firewolf', emoji: '🥟', echo: 'inkthief', music: 'adventure',
+    pages: [
+      { id: 'come', text: '夜晚，偷字怪來了！' },
+      { id: 'steal', text: '他偷走半個字！' },
+      { id: 'bun', text: '跑少了腳，楊捷睿變包子了！' },
+      { id: 'legs', ask: '楊捷睿＿！', all: true, options: [
+        { char: '跑', emoji: '👟', by: 'swiftdeer', hint: '跑，足字旁！', text: '有腳了，他跑好快！' },
+        { char: '跳', emoji: '🌙', by: 'swiftdeer', hint: '跳，足字旁！', text: '他跳上天，包子也跳！' },
+      ] },
+      { id: 'again', text: '偷字怪又偷了一個字！' },
+      { id: 'mom', text: '媽媽想抱他，抱到大包子！' },
+      { id: 'hug', ask: '快＿他！', options: [
+        { char: '打', emoji: '🥊', by: 'ironmonkey', hint: '打，提手旁！', text: '打一下，包子飛上天了！' },
+        { char: '抱', emoji: '💗', by: 'ironmonkey', hint: '抱，提手旁！', text: '有手了，媽媽抱抱他！', ok: true },
+      ] },
+      { id: 'bath', text: '他去洗泡泡，水變成包子！' },
+      { id: 'help', text: '大浪象來幫忙了！' },
+      { id: 'water', ask: '給他＿！', options: [
+        { char: '河', emoji: '🌊', by: 'waveelephant', hint: '河，三點水！', text: '河來了，大家都在水裡游！' },
+        { char: '泡', emoji: '🫧', by: 'waveelephant', hint: '泡，三點水！', text: '水來了，好多泡泡！', ok: true },
+      ] },
+      { id: 'wolf', text: '火牙狼來了，偷字怪躲起來！' },
+      { id: 'where', text: '他躲在哪裡？' },
+      { id: 'last', ask: '用＿找他！', options: [
+        { char: '燈', emoji: '💡', by: 'firewolf', hint: '燈，火字旁！', text: '燈亮了，他在包子裡！', ok: true },
+        { char: '火', emoji: '🔥', by: 'firewolf', hint: '火，整個字一起來！', text: '火來了，包子熱了，大家吃！', ok: true },
+        { char: '包', emoji: '🥟', by: 'firewolf', hint: '包，包字頭！', text: '他愛吃包子，自己出來了！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const STORIES = SHARE ? ALL_STORIES.filter((s) => !HOME_STORIES.includes(s.id)) : ALL_STORIES
@@ -2931,6 +3094,9 @@ export const STORY_FIXED = {
   storyHello: '歡迎來到故事屋！挑一本來讀！',
   storyChoose: '換你決定！讀讀看，選一個字！',
   storyChooseShort: '你來選！',
+  storyPush: '按住它，用力推回去！',
+  storyAloud: '換你唸給他聽！按一下，大聲唸！',
+  storyEcho: '聽！他學你說話！',
   storyAgain: '哈哈！再選一次！',
   storyMore: '還有別的！再選一個！',
   storyDone: '故事讀完了！好厲害！',

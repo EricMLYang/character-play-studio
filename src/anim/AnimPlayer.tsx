@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'rea
 import { loadChar, type CharData } from '../play/Strokes'
 import { preloadVoice, say } from '../lib/audio'
 import * as sfx from '../lib/sfx'
+import { FOLEY, foley, preloadFoley, type Foley } from '../lib/foley'
 import Scenery, { FloorDecor, Foreground, Ground, isDark } from './Scenery'
 import { swipe } from './shape'
 import { EMOJI_3D } from './emoji3d'
@@ -9,6 +10,8 @@ import { PROP_BOX } from './props'
 import { FLIP_3D } from './flip3d'
 import { actorsAt, askAt, askFxAt, cameraAt, emptyFrameAt, fxAt, glyphAt, glyphDoneAt, hasGlyph, isV2, lightAt, landings, strokesAt, toStage, FLOOR, PROP_PREFIX, propSrc, GLYPH_MID, GLYPH_TRANSFORM, type Clip, type Vec } from './clip'
 import './anim.css'
+
+const isFoley = (name: string): name is Foley => (FOLEY as readonly string[]).includes(name)
 
 const StoryReel = lazy(() => import('../story/films/StoryReel'))
 
@@ -37,6 +40,7 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
     if (hasGlyph(clip)) loadChar(clip.char).then((d) => alive && setData(d)).catch(() => {})
     // 唸字音檔先抓好，cue 到的那一刻才不會慢半拍
     preloadVoice([clip.film?.hint, ...clip.cues.map((c) => ('say' in c ? c.say : undefined))])
+    preloadFoley(clip.cues.flatMap((c) => ('sfx' in c ? [c.sfx] : [])))
     return () => { alive = false }
   }, [clip])
 
@@ -90,6 +94,7 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
     for (const c of cues) {
       if (!crossed(c.at)) continue
       if ('say' in c) say(c.say, 0.8)
+      else if (isFoley(c.sfx)) foley(c.sfx)
       else sfx[c.sfx]()
     }
     for (const k of ticks) if (crossed(k.at)) sfx.stroke(k.i, k.n)

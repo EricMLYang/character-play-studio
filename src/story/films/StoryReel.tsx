@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { loadChar } from '../../play/Strokes'
 import type { StrokeData } from '../../play/building'
 import { Card } from '../../play/bonus/Kit'
 import { boing, clink } from '../../lib/sfx'
+import { PushPower } from '../power'
 import { timing, type Point, type Reel } from './ReelKit'
 
 /**
@@ -70,14 +71,15 @@ export function ReelFrame({ book, beat, time: t, hits = 0, age = 10 }: Frame & {
   const reel = reelOf(book)
   if ('Player' in reel) throw new Error(book + ' 自備播放器，不用 ReelFrame')
   const [page, c = ''] = beat.split(':')
+  const power = useContext(PushPower)
   const pulse = timing(age).arc(0, .77)
   const z = 1 + .045 * pulse + (c ? 0 : .045 * timing(t).ease(.5, 4))
   // aria-label 給 npm run anim:shot 認這一段載好了沒（跟 Mooncake 一樣）
   return <svg className="anim-stage" viewBox="0 0 800 450" aria-hidden="true" aria-label={`${beat} 的動畫`} data-ready="" data-reel={book} data-beat={beat}>
     <g transform={`translate(400 225) scale(${z}) translate(-400 -225)`}>
-      <reel.Scene page={page} t={t} c={c} hits={hits} pulse={pulse}/>
+      <reel.Scene page={page} t={t} c={c} hits={hits} pulse={pulse} power={power}/>
     </g>
-    {c && <Word key={c} c={c} t={t} reel={reel}/>}
+    {c && !reel.push && <Word key={c} c={c} t={t} reel={reel}/>}
   </svg>
 }
 
