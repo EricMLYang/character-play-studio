@@ -98,7 +98,7 @@
   .ride-cars .train-engine { font-size: 30px; }
   .ride-car { width: 48px; height: 48px; font-size: 30px; border-radius: 14px; }
   .ride-word { gap: 6px; padding: 10px; }
-  .ride-word-char { font-size: min(14vh, 64px); padding: 8px; border-radius: 18px; }
+  .ride-word-char { font-size: min(14vh, 64px, 15vw); padding: 8px; border-radius: 18px; }
 }
 
 /* 接出真的詞：詞的圖跳出來 */
@@ -124,6 +124,11 @@
   .train .game-tray { padding:4px 16px; }
   .rail-content .wf-nav { margin:0; }
   .rail-content { gap:8px; width:min(93%,calc((100dvh - 149px)*2.22)); }
+  /* 最後的畫面：圖和詞並排，「再坐一次」「再接一個」才留得在畫面裡（2026-12-30 play:poke 抓到） */
+  .ride-finale { flex-flow:row wrap; align-content:center; gap:12px 24px; }
+  .ride-finale .game-actions { width:100%; justify-content:center; margin:0; }
+  .ride-finale .ride-word { padding:10px 14px; }
+  .ride-finale .ride-word-char { font-size:min(15vh,120px); padding:8px 10px; }
 }
 @media (max-width:700px) {
   .rail-tabs { gap:3px; }
