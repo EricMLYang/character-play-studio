@@ -118,16 +118,29 @@ const SceneDefs = memo(function SceneDefs({ uid, c }: { uid: string; c: Pal }) {
       <stop offset="1" stopColor="#fff" stopOpacity="0" />
     </linearGradient>
     <filter id={`far${uid}`} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".45" /></filter>
-    <filter id={`soft${uid}`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4" /></filter>
+    {/* 糊糊的一團：用漸層畫，不用模糊濾鏡（Safari 每一格都要重算） */}
+    <radialGradient id={`puff${uid}`}>
+      {[[0, 0.92], [0.3, 0.84], [0.5, 0.56], [0.7, 0.24], [0.85, 0.07], [1, 0]].map(([at, o]) => <stop key={at} offset={at} stopColor="#fff" stopOpacity={o} />)}
+    </radialGradient>
+    {['#B07CFF', '#4FC3FF'].map((color, i) => <radialGradient key={color} id={`nebula${i}${uid}`}>
+      {[[0, 1], [0.7, 0.97], [0.8, 0.82], [0.88, 0.5], [0.95, 0.17], [1, 0]].map(([at, o]) => <stop key={at} offset={at} stopColor={color} stopOpacity={o} />)}
+    </radialGradient>)}
   </defs>
 })
 
 // ---------- 小零件 ----------
 
+/**
+ * 遠景輕輕模糊一點，像隔著一層空氣。Safari（iPad）不套：它每一格都要把整片背景重算一次，
+ * 草地、森林、城市、雪地、海底只剩每秒 13～20 格，拿掉就是 60 格，只差在山的邊緣利一點（2026-12-30 量的）。
+ */
+const APPLE = typeof navigator !== 'undefined' && Boolean(navigator.vendor?.startsWith('Apple'))
+const far = (uid: string) => (APPLE ? undefined : `url(#far${uid})`)
+
 /** 一朵有體積的雲：上面亮、底部帶一點天空的藍灰。 */
 function Cloud({ x, y, k = 1, uid, o = 0.95 }: { x: number; y: number; k?: number; uid: string; o?: number }) {
   return <g transform={`translate(${x} ${y}) scale(${k})`} opacity={o}>
-    <ellipse cx="0" cy="1.6" rx="12" ry="2.4" fill="#fff" opacity=".35" filter={`url(#soft${uid})`} />
+    <ellipse cx="0" cy="1.6" rx="15" ry="5.2" fill={`url(#puff${uid})`} opacity=".35" />
     <g fill={`url(#cloud${uid})`}>
       <ellipse cx="0" cy="0" rx="11" ry="3.6" />
       <circle cx="-5" cy="-2.2" r="4.2" />
@@ -198,7 +211,7 @@ const StaticBack = memo(function StaticBack({ kind, c, uid, noMoon, noSun }: { k
 const BACK: Partial<Record<Kind, (c: Pal, uid: string, noMoon?: boolean, noSun?: boolean) => JSX.Element>> = {
   hills: (c, uid, _m, noSun) => <>
     {!noSun && <Sun x={128} y={18} uid={uid} />}
-    <g filter={`url(#far${uid})`}>
+    <g filter={far(uid)}>
       <path d={ridge([16, 24, 19, 28, 22, 17, 25, 20], FLOOR)} fill={`url(#hillF${uid})`} />
     </g>
     <rect x="-20" y={FLOOR - 30} width="200" height="30" fill={`url(#haze${uid})`} />
@@ -206,14 +219,14 @@ const BACK: Partial<Record<Kind, (c: Pal, uid: string, noMoon?: boolean, noSun?:
 
   forest: (c, uid, _m, noSun) => <>
     {!noSun && <Sun x={34} y={14} r={5} uid={uid} />}
-    <g filter={`url(#far${uid})`} opacity=".8">
+    <g filter={far(uid)} opacity=".8">
       {Array.from({ length: 14 }, (_, i) => <Pine key={i} x={-14 + i * 14 + (i % 3) * 3} base={FLOOR} h={30 + ((i * 7) % 11)} fill={c.far} />)}
     </g>
     <rect x="-20" y={FLOOR - 40} width="200" height="40" fill={`url(#haze${uid})`} />
   </>,
 
   snow: (c, uid) => <>
-    <g filter={`url(#far${uid})`}>
+    <g filter={far(uid)}>
       <path d={`M-20,${FLOOR} L10,${FLOOR - 38} L28,${FLOOR - 26} L52,${FLOOR - 46} L80,${FLOOR - 20} L104,${FLOOR - 40} L128,${FLOOR - 24} L150,${FLOOR - 44} L180,${FLOOR} Z`}
         // 天色深（黃昏）時山要比天暗，不然天空會變成倒三角形的一塊
         fill={isDark(c.sky) ? mix(c.sky, '#2B2A5C', 0.65) : mix(c.far, '#8FA3C8', 0.35)} />
@@ -227,7 +240,7 @@ const BACK: Partial<Record<Kind, (c: Pal, uid: string, noMoon?: boolean, noSun?:
 
   desert: (c, uid, _m, noSun) => <>
     {!noSun && <circle cx="124" cy="20" r="40" fill={`url(#sun${uid})`} opacity=".7" />}
-    <g filter={`url(#far${uid})`}>
+    <g filter={far(uid)}>
       {/* 平頂山 */}
       <path d={`M-20,${FLOOR} L-20,${FLOOR - 14} L6,${FLOOR - 14} L10,${FLOOR - 22} L34,${FLOOR - 22} L40,${FLOOR - 12} L60,${FLOOR - 10} L64,${FLOOR} Z`} fill={mix(c.far, '#D9825B', 0.3)} />
       <path d={`M96,${FLOOR} L102,${FLOOR - 18} L126,${FLOOR - 18} L130,${FLOOR - 26} L150,${FLOOR - 26} L156,${FLOOR - 12} L180,${FLOOR - 12} L180,${FLOOR} Z`} fill={mix(c.far, '#D9825B', 0.22)} />
@@ -238,7 +251,7 @@ const BACK: Partial<Record<Kind, (c: Pal, uid: string, noMoon?: boolean, noSun?:
   city: (c, uid, _m, noSun) => <>
     {!noSun && <Sun x={136} y={14} r={5} uid={uid} />}
     {/* 遠方天際線：霧霧的一排 */}
-    <g filter={`url(#far${uid})`} fill={mix(c.far, '#7F8DB3', 0.4)} opacity=".75">
+    <g filter={far(uid)} fill={mix(c.far, '#7F8DB3', 0.4)} opacity=".75">
       {[[-20, 26], [-6, 34], [6, 22], [18, 40], [30, 28], [44, 46], [56, 30], [70, 36], [84, 24], [96, 42], [110, 32], [124, 38], [138, 26], [150, 34], [164, 28]].map(([x, h], i) => (
         <rect key={i} x={x} y={FLOOR - h} width="13" height={h} />
       ))}
@@ -259,9 +272,9 @@ const BACK: Partial<Record<Kind, (c: Pal, uid: string, noMoon?: boolean, noSun?:
 
   space: (c, uid) => <>
     {/* 星雲：幾團糊糊的彩色光 */}
-    <g filter={`url(#soft${uid})`} opacity=".5">
-      <ellipse cx="40" cy="22" rx="30" ry="10" fill="#B07CFF" opacity=".35" />
-      <ellipse cx="118" cy="34" rx="34" ry="12" fill="#4FC3FF" opacity=".25" />
+    <g opacity=".5">
+      <ellipse cx="40" cy="22" rx="33" ry="12.4" fill={`url(#nebula0${uid})`} opacity=".35" />
+      <ellipse cx="118" cy="34" rx="37" ry="14.4" fill={`url(#nebula1${uid})`} opacity=".25" />
     </g>
     <g>
       <circle cx="22" cy="18" r="7" fill="#FFB86B" />
@@ -275,7 +288,7 @@ const BACK: Partial<Record<Kind, (c: Pal, uid: string, noMoon?: boolean, noSun?:
   ocean: (c, uid) => <>
     {/* 海面的亮光從上面灑下來 */}
     <rect x="-20" y="-20" width="200" height="34" fill="#fff" opacity=".12" />
-    <g filter={`url(#far${uid})`} fill={mix(c.far, '#2B5D8C', 0.35)} opacity=".65">
+    <g filter={far(uid)} fill={mix(c.far, '#2B5D8C', 0.35)} opacity=".65">
       <path d={ridge([8, 16, 10, 22, 12, 9, 18, 11], FLOOR)} />
     </g>
   </>,
@@ -285,7 +298,7 @@ const BACK: Partial<Record<Kind, (c: Pal, uid: string, noMoon?: boolean, noSun?:
     {/* 海平線：遠的海比較淡，接近天空 */}
     <rect x="-20" y={FLOOR - 16} width="200" height="16" fill={mix(c.floor, c.bottom, 0.45)} />
     <rect x="-20" y={FLOOR - 16.4} width="200" height="0.8" fill="#fff" opacity=".6" />
-    <g filter={`url(#far${uid})`}>
+    <g filter={far(uid)}>
       <path d={`M2,${FLOOR - 16} q8,-7 18,-6 q6,-3 12,0 q4,1 6,6 Z`} fill={mix('#5FA35F', c.bottom, 0.45)} />
       <path d={`M138,${FLOOR - 16} q5,-4 10,-3 q5,-1 8,3 Z`} fill={mix('#5FA35F', c.bottom, 0.55)} />
     </g>
