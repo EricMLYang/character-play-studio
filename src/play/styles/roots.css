@@ -73,11 +73,12 @@
 .roots-find-shape { width: clamp(96px, 22vh, 190px); height: clamp(96px, 22vh, 190px); }
 .roots-find-home { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 34px; max-width: 220px; }
 .roots-find-home b { font-family: var(--kai); font-size: 26px; animation: dropIn .5s both; }
-.roots-find-cards { display: flex; gap: clamp(10px, 2vw, 22px); }
-.roots-card { display: grid; place-items: center; width: clamp(100px, 24vh, 210px); height: clamp(100px, 24vh, 210px); border-radius: 24px;
+.roots-find-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px, 2vw, 22px); }
+/* 三張排一排：大小要同時看寬度，只看高度的話直放的手機一張 202px，左右兩張各有一半在畫面外（2026-12-30 play:poke 抓到） */
+.roots-card { display: grid; place-items: center; width: clamp(90px, min(24vh, 28vw), 210px); height: clamp(90px, min(24vh, 28vw), 210px); border-radius: 24px;
   background: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.08); animation: cardIn .35s both; }
 .roots-card:active { transform: translateY(2px); }
-.roots-card-char { font-family: var(--kai); font-size: clamp(60px, 15vh, 132px); line-height: 1; }
+.roots-card-char { font-family: var(--kai); font-size: clamp(56px, min(15vh, 18vw), 132px); line-height: 1; }
 .roots-card.wrong { opacity: .35; animation: wobble .3s ease-in-out 2; }
 .roots-card.right { box-shadow: 0 0 0 5px var(--hue), 0 5px 0 rgba(0,0,0,.08); animation: breathe .8s ease-in-out 2; }
 .roots-card .roots-glyph { width: 86%; height: 86%; }
@@ -105,8 +106,8 @@
 .roots-member-word { font-family: var(--kai); font-size: clamp(26px, 5vh, 40px); line-height: 1.2; min-height: clamp(70px, 15vh, 136px); display: flex; align-items: center; justify-content: center; white-space: nowrap; }
 .roots-member.word { width: auto; min-width: clamp(100px, 19vh, 176px); padding-left: 14px; padding-right: 14px; }
 .roots-member-word .hit, .roots-card-char .hit { color: #0F7FA8; }
-.roots-card.word { width: auto; min-width: clamp(120px, 24vh, 210px); padding: 0 16px; }
-.roots-card.word .roots-card-char { font-size: clamp(36px, 9vh, 72px); }
+.roots-card.word { width: auto; min-width: clamp(90px, min(24vh, 28vw), 210px); padding: 0 min(16px, 2vw); }
+.roots-card.word .roots-card-char { font-size: clamp(30px, min(9vh, 11vw), 72px); }
 
 /* ---------- 蓋字工坊（Workshop.tsx）：部首家族的第三幕 ---------- */
 .ws { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(12px, 3vh, 28px); padding: 8px 16px 18px; }
