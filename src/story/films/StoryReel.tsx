@@ -4,27 +4,18 @@ import type { StrokeData } from '../../play/building'
 import { Card } from '../../play/bonus/Kit'
 import { boing, clink } from '../../lib/sfx'
 import { PushPower } from '../power'
+import { loadReel, reelOf } from './load'
 import { timing, type Point, type Reel } from './ReelKit'
 
 /**
  * 故事屋的關節動畫：AnimPlayer 遇到劇本有 film 的戲就交給這裡，照故事代號找那本的動畫。
  *
- * 一本一筆 Reel（欄位見 ReelKit.tsx），寫在 films/ 那本的檔裡、匯出成 reels，這裡自動收集。
+ * 一本一筆 Reel（欄位見 ReelKit.tsx），寫在 films/ 那本的檔裡、匯出成 reels，打開那本才載（load.ts）。
  * 這裡管大家共用的：點畫面的反應、輕微運鏡、選字後部件卡飛出去再合回來。
  * 加一本：films/ 加一個檔，畫好戲、匯出 reels，這裡不用改。
  */
-// 排除自己要寫成 !(StoryReel)：寫成 ['./*.tsx', '!./StoryReel.tsx'] 的話，開著的伺服器不會發現新加的檔（Vite 會把新檔全當成要排除的）
-const files = import.meta.glob<{ reels?: Reel[] }>('./!(StoryReel).tsx', { eager: true })
-export const REELS = Object.values(files).flatMap((file) => file.reels ?? [])
-
 type SceneReel = Exclude<Reel, { Player: unknown }>
 type Frame = { book: string; beat: string; time: number }
-
-function reelOf(id: string) {
-  const reel = REELS.find((r) => r.id === id)
-  if (!reel) throw new Error('films/ 沒有這本故事的動畫：' + id)
-  return reel
-}
 
 // 筆畫順序取自 public/strokes。提示和部首不同時，依實際說出的部件取筆畫（只在某一本這樣說的，寫在那本的 pieces）
 const PIECES: Record<string, number[][]> = {
@@ -70,6 +61,7 @@ function Word({ c, t, reel }: { c: string; t: number; reel: SceneReel }) {
 /** 一格畫面：那本的戲加上選字後的部件卡。連點時整個畫面彈一下（pulse），沒選字的頁慢慢推近 */
 export function ReelFrame({ book, beat, time: t, hits = 0, age = 10 }: Frame & { hits?: number; age?: number }) {
   const reel = reelOf(book)
+  if (!reel) throw new Error(book + ' 的動畫還沒載（先 loadReel）')
   if ('Player' in reel) throw new Error(book + ' 自備播放器，不用 ReelFrame')
   const [page, c = ''] = beat.split(':')
   const power = useContext(PushPower)
@@ -103,6 +95,8 @@ function Tappable({ reel, ...frame }: Frame & { reel: SceneReel }) {
 
 export default function StoryReel({ duration, ...frame }: Frame & { duration: number }) {
   const reel = reelOf(frame.book)
+  // 開書時早就載好了；只有改程式、畫面原地更新時會走到這裡，交給外面的 Suspense 等
+  if (!reel) throw loadReel(frame.book)
   if ('Player' in reel) return <reel.Player beat={frame.beat} time={frame.time} duration={duration}/>
   return <Tappable reel={reel} {...frame}/>
 }

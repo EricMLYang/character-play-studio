@@ -327,7 +327,7 @@ skyshot: { school: 'star', name: '一箭穿三星', icon: '🏹', lead: ['nock',
 2. `src/story/scenes/<故事 id>.ts` 用 `storyFilm` 配每段的聲效。
 3. `src/story/films/` 加一個檔畫每一頁、每個選字的戲，檔尾匯出 `reels`：故事代號、戲、主角名字（點畫面的按鈕叫「點點○○」）、連點第三下的音效。
    部件要落在戲裡的東西上就寫 `spots`；提示說的部件跟部首不同就寫 `pieces`（核對 `public/strokes` 的筆順）；主角吃掉道具或跑離落點加 `quickReturn`。欄位說明在 `ReelKit.tsx` 的 `Reel`。
-   同一位主角的兩本書可以放同一個檔、共用場景（例如 `Comet.tsx`）。`StoryReel.tsx` 自動收集，不用改；沒寫的字照它的共用規則（`PIECES`、`spotOf`，沒有部首資料的字整個飛）。
+   檔名就是故事代號，不分大小寫（`wordthief` → `WordThief.tsx`），打開那一本才會載。同一位主角的兩本書可以放同一個檔、共用場景（例如 `Comet.tsx`），代號要寫進 `films/load.ts` 的 `TWO_IN_ONE`。`StoryReel.tsx` 不用改；沒寫的字照它的共用規則（`PIECES`、`spotOf`，沒有部首資料的字整個飛）。
 4. 做完跑 `npm run story:walk -- <故事 id> --shots`：真的在孩子端讀一遍（選字、推部件、換結局），看每一步的截圖。
 5. 驗收用 `npm run story:check -- <故事 id>` 與 `tests/story-reels.test.mjs`（書單從登記表來，會擋：選字與貼紙數不對、哪一段畫不出來、表裡寫了這本沒用到的字、播放器裡寫死書的代號）。
 

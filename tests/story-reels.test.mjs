@@ -10,8 +10,22 @@ import {loadStoryScenes} from '../scripts/story-check.mjs'
 const vite=await createServer({configFile:false,server:{middlewareMode:true,ws:false,hmr:false,watch:null},
   esbuild:{jsx:'automatic'},optimizeDeps:{noDiscovery:true}})
 after(()=>vite.close())
-// 書單從 StoryReel 的登記表來（films/ 每個檔匯出的 reels）。自備播放器的《月餅》另見 tests/mooncake.test.mjs
-const {REELS,ReelFrame}=await vite.ssrLoadModule('/src/story/films/StoryReel.tsx')
+// 書單從 films/ 每個檔匯出的 reels 來。自備播放器的《月餅》另見 tests/mooncake.test.mjs
+const {ReelFrame}=await vite.ssrLoadModule('/src/story/films/StoryReel.tsx')
+const {loadReel,reelOf,hasReel}=await vite.ssrLoadModule('/src/story/films/load.ts')
+// 共用的零件，不是一本書
+const PARTS=['ReelKit.tsx','StoryReel.tsx','MoonArt.tsx','CrewKit.tsx','KingKit.tsx']
+const REELS=[]
+for(const file of fs.readdirSync('src/story/films').filter(f=>f.endsWith('.tsx')&&!PARTS.includes(f))){
+  const {reels}=await vite.ssrLoadModule('/src/story/films/'+file)
+  assert.ok(reels?.length,file+' 沒有匯出 reels')
+  for(const {id} of reels){
+    assert.ok(hasReel(id),`${file} 的 ${id} 照代號找不到：檔名要跟故事代號一樣（不分大小寫），一個檔放兩本的要寫進 films/load.ts 的 TWO_IN_ONE`)
+    await loadReel(id)
+    assert.ok(reelOf(id),id+' 找到別的檔去了')
+  }
+  REELS.push(...reels)
+}
 const reels=REELS.filter(reel=>reel.Scene)
 const books=reels.map(reel=>storyById(reel.id))
 
@@ -60,15 +74,9 @@ test('每一段都可獨立畫出開頭、連點反應、選字結果及收尾',
   }
 })
 
-test('films/ 的檔與登記表一一對上，劇本用到的動畫都有登記',async()=>{
+test('劇本用到的動畫都有戲，沒有哪一本登記兩次',async()=>{
   const ids=REELS.map(reel=>reel.id)
   assert.equal(new Set(ids).size,ids.length,'同一本登記了兩次')
-  // 共用的零件，不是一本書
-  const parts=['ReelKit.tsx','StoryReel.tsx','MoonArt.tsx','CrewKit.tsx','KingKit.tsx']
-  for(const file of fs.readdirSync('src/story/films').filter(f=>f.endsWith('.tsx')&&!parts.includes(f))){
-    const {reels}=await vite.ssrLoadModule('/src/story/films/'+file)
-    assert.ok(reels?.length,file+' 沒有匯出 reels')
-  }
   for(const story of STORIES){
     const scenes=await loadStoryScenes(story.id)
     const films=new Set(Object.values(scenes??{}).filter(clip=>clip.film).map(clip=>clip.film.id))

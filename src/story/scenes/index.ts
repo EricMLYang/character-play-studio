@@ -1,5 +1,5 @@
 import type { Clip } from '../../anim/clip'
-import { loadReel } from '../films/load'
+import { hasReel, loadReel } from '../films/load'
 
 /**
  * 故事的戲：這個資料夾裡一本故事一個檔（檔名是 shared/stories.mjs 的故事 id），
@@ -21,9 +21,8 @@ export async function loadScenes(id: string): Promise<Scenes | undefined> {
   if (hit) return hit
   const load = byId.get(id)
   if (!load) return undefined
-  const scenes = (await load()).default
-  // 關節動畫的書：播放器也要到齊才算載好，不然旁白開始唸了畫面還是空的
-  if (Object.values(scenes).some((clip) => clip.film)) await loadReel()
-  cache.set(id, scenes)
-  return scenes
+  // 關節動畫的書：那本的動畫也要到齊才算載好，不然旁白開始唸了畫面還是空的
+  const [file] = await Promise.all([load(), hasReel(id) && loadReel(id)])
+  cache.set(id, file.default)
+  return file.default
 }

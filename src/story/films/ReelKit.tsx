@@ -20,7 +20,7 @@ export type Shot={page:string;c:string;t:number;pulse:number;hits:number;power?:
 export type Point = [number, number]
 
 /**
- * 一本關節動畫故事。寫在那本的檔裡、匯出成 reels（一個檔可以放兩本），StoryReel 自動收集。
+ * 一本關節動畫故事。寫在那本的檔裡、匯出成 reels，load.ts 照檔名找到它（一個檔放兩本的要在那裡登記）。
  * 大部分的書只畫戲（Scene），點畫面的反應、運鏡和部件卡由 StoryReel 統一處理；
  * 《月餅》比 StoryReel 早做，部件卡和點畫面的反應都不一樣，所以自備播放器（Player）。
  */
