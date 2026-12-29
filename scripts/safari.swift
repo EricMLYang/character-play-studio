@@ -13,6 +13,9 @@ final class Tool: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
 
   override init() {
     let conf = WKWebViewConfiguration()
+    // 不看這台 Mac 自己裝的字型：iPad 上沒有那些字型，而且裝了幾千套時，第一次畫 🌧️ 這種 emoji 會停半秒，不是 App 的問題
+    let fonts = conf.preferences
+    if fonts.responds(to: Selector(("_setShouldAllowUserInstalledFonts:"))) { fonts.setValue(false, forKey: "shouldAllowUserInstalledFonts") }
     conf.websiteDataStore = .nonPersistent()           // 不留任何資料
     conf.mediaTypesRequiringUserActionForPlayback = []
     let hook = """
