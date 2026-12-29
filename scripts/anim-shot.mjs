@@ -22,18 +22,12 @@
 // 其他參數：--out <資料夾>（預設 .anim-shots/，已 .gitignore）、--width <每格寬，預設 640>、
 // --cols <每列幾格，預設 3>、--rows <每張幾列，預設 5>、--fps <mp4 的格數，預設 30>、--mp4-width <預設 960>
 //
-// 不碰孩子的紀錄：跟 npm run play 一樣把儲存根目錄換成暫存資料夾（試播頁本來也不寫紀錄，這是第二道防線）。
-// 不連外：Chrome 的 DNS 全部擋掉，只准連 127.0.0.1；控制 Chrome 用 Node 內建的 WebSocket 直接講 DevTools 協定，不用裝套件。
+// 不碰孩子的紀錄、不連外：隔離的伺服器與 Chrome 都在 scripts/browser.mjs。
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
-import net from 'node:net'
-import os from 'node:os'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { createServer } from 'vite'
+import { CHROME, ROOT, openLab, stitch } from './browser.mjs'
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const FFMPEG = fs.existsSync('/opt/homebrew/bin/ffmpeg') ? '/opt/homebrew/bin/ffmpeg' : 'ffmpeg'
 // 舞台在試播頁上的寬度（CSS px）；截圖時再縮放成要的大小
 const STAGE_W = 960
@@ -122,32 +116,10 @@ function fail(msg) { console.error(`anim:shot：${msg}`); process.exit(1) }
 const CROWD = [['獎盃', '.duel-cheer b'], ['名牌', '.duel-status'], ['比分', '.duel-score'], ['按鈕', '.duel-verdict'], ['題目', '.duel-word'], ['字卡', '.duel-cards']]
 const crowded = new Map()
 
-// ── 隔離的儲存根目錄（同 scripts/play.mjs）──────────────────
-const storage = fs.mkdtempSync(path.join(os.tmpdir(), 'cps-shot-'))
-process.env.CPS_STORAGE_ROOT = storage
-fs.mkdirSync(path.join(storage, 'data'), { recursive: true })
-fs.mkdirSync(path.join(storage, 'public'), { recursive: true })
-for (const name of ['characters.json', 'parts.json', 'prompt-template.json', 'progress.json']) {
-  const from = path.join(ROOT, 'data', name)
-  if (fs.existsSync(from)) fs.copyFileSync(from, path.join(storage, 'data', name))
-}
-if (fs.existsSync(path.join(ROOT, 'data/prompts'))) fs.cpSync(path.join(ROOT, 'data/prompts'), path.join(storage, 'data/prompts'), { recursive: true })
-for (const rel of ['media', 'public/strokes', 'public/voice']) {
-  const from = path.join(ROOT, rel)
-  if (fs.existsSync(from)) fs.symlinkSync(from, path.join(storage, rel))
-}
-const profile = path.join(storage, 'chrome-profile')
-
 /** 頁面裡的錯誤（例外、console.error、抓不到的檔案）先記著，每個字截完印出來 */
 const pageErrors = []
-let server = null
-let chrome = null
-const cleanup = async () => {
-  try { chrome?.kill('SIGKILL') } catch { /* 已經關了 */ }
-  try { await server?.close() } catch { /* 已經關了 */ }
-  fs.rmSync(storage, { recursive: true, force: true })
-}
-process.on('SIGINT', async () => { await cleanup(); process.exit(130) })
+let lab = null
+const cleanup = async () => { await lab?.close() }
 
 try {
   await main()
@@ -159,41 +131,12 @@ try {
 }
 
 async function main() {
-  const port = await freePort()
-  // hmr 關掉：截到一半有人存檔，頁面也不會被重新載入
-  server = await createServer({
-    configFile: path.join(ROOT, 'vite.config.ts'),
-    root: ROOT,
-    logLevel: 'warn',
-    server: { host: '127.0.0.1', port, strictPort: true, open: false, hmr: false },
-  })
-  await server.listen()
-  const base = `http://127.0.0.1:${port}`
-
-  chrome = spawn(CHROME, [
-    '--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-port=0',
-    '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-sync',
-    '--disable-background-networking', '--disable-component-update', '--disable-domain-reliability',
-    '--disable-features=Translate,OptimizationHints,MediaRouter,AutofillServerCommunication',
-    // 只准連本機：其他網址一律解析不到
-    '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1',
-    '--mute-audio', '--hide-scrollbars', '--force-color-profile=srgb', 'about:blank',
-  ], { stdio: ['ignore', 'ignore', 'pipe'] })
-  const wsUrl = await new Promise((resolve, reject) => {
-    let buf = ''
-    const timer = setTimeout(() => reject(new Error('Chrome 沒有啟動（10 秒）')), 10000)
-    chrome.stderr.on('data', (d) => {
-      buf += d
-      const m = buf.match(/DevTools listening on (ws:\/\/\S+)/)
-      if (m) { clearTimeout(timer); resolve(m[1]) }
-    })
-    chrome.on('exit', (code) => reject(new Error(`Chrome 結束了（${code}）`)))
-  })
-  const cdp = await connect(wsUrl)
-
+  lab = await openLab('cps-shot-')
+  const { base } = lab
+  const report = (error) => pageErrors.push(error)
   // 拼圖用一頁空白頁（canvas 拼縮圖、寫秒數）
-  const sheetPage = await cdp.page('about:blank')
-  const page = await cdp.page('about:blank')
+  const sheetPage = await lab.page(report)
+  const page = await lab.page(report)
   // 對戰拍整個畫面，預設 iPad 橫放（1024×768）
   const [vw, vh] = (opts.viewport || '1024x768').split('x').map(Number)
   const viewport = opts.battle ? { width: vw, height: vh } : { width: STAGE_W + 40, height: 1400 }
@@ -242,8 +185,8 @@ async function main() {
     }
     for (let k = 0; k < nSheets; k++) {
       const part = shots.slice(k * per, (k + 1) * per)
-      const title = `${opts.battle ? `${char.replace(':', ' vs ')}${opts.rival ? '（對手出招）' : ''}${size[1]}${opts.still ? '（減少動態）' : ''}` : char}${opts.tag ? `（${opts.tag}）` : ''}　${fmt(part[0].t)}–${fmt(part.at(-1).t)} 秒　每 ${opts.step} 秒一格　共 ${duration} 秒${nSheets > 1 ? `　第 ${k + 1}/${nSheets} 張` : ''}`
-      const png = await stitch(sheetPage, part, title)
+      const title = `${opts.battle ? `${char.replace(':', ' vs ')}${opts.rival ? '（對手出招）' : ''}${size[1]}${opts.still ? '（減少動態）' : ''}` : char}${opts.tag ? `（${opts.tag}）` : ''}　${fmt(part[0].t)}–${fmt(part.at(-1).t)} 秒　每 ${opts.step} 秒一格　共 ${+duration.toFixed(2)} 秒${nSheets > 1 ? `　第 ${k + 1}/${nSheets} 張` : ''}`
+      const png = await stitch(sheetPage, part.map(tagged), title, { cols: opts.cols })
       const file = path.join(opts.out, nSheets > 1 ? `${name}-${k + 1}of${nSheets}.png` : `${name}.png`)
       fs.writeFileSync(file, png)
       outputs.push(file)
@@ -267,13 +210,12 @@ async function main() {
     const per = opts.cols * opts.rows, nSheets = Math.ceil(stripShots.length / per)
     const name = `strip-${storyId || (opts.name ? 'name' : chars[0])}${opts.tag ? `-${opts.tag}` : ''}`
     for (let k = 0; k < nSheets; k++) {
-      const png = await stitch(sheetPage, stripShots.slice(k * per, (k + 1) * per), `${storyId || (opts.name ? '主角館' : '字')}　一段一列${nSheets > 1 ? `　第 ${k + 1}/${nSheets} 張` : ''}`)
+      const png = await stitch(sheetPage, stripShots.slice(k * per, (k + 1) * per).map(tagged), `${storyId || (opts.name ? '主角館' : '字')}　一段一列${nSheets > 1 ? `　第 ${k + 1}/${nSheets} 張` : ''}`, { cols: opts.cols, small: true })
       const file = path.join(opts.out, `${name}${nSheets > 1 ? `-${k + 1}of${nSheets}` : ''}.png`)
       fs.writeFileSync(file, png)
       outputs.push(file)
     }
   }
-  cdp.close()
   for (const f of outputs) console.log(f)
 }
 
@@ -390,36 +332,6 @@ async function shootBattle(page, t, width, format) {
   return Buffer.from(res.data, 'base64')
 }
 
-/** 用 canvas 把一串截圖拼成格狀，左上角標秒數，最上面一行標題。 */
-async function stitch(sheetPage, shots, title) {
-  const imgs = JSON.stringify(shots.map((s) => ({ t: s.t, label: s.label, src: `data:image/png;base64,${s.data.toString('base64')}` })))
-  const dataUrl = await sheetPage.eval(`(async () => {
-    const shots = ${imgs}
-    const cols = Math.min(${opts.cols}, shots.length), rows = Math.ceil(shots.length / cols)
-    const imgs = await Promise.all(shots.map((s) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = s.src })))
-    const w = imgs[0].naturalWidth, h = imgs[0].naturalHeight, gap = 6, head = 44
-    const c = document.createElement('canvas')
-    c.width = cols * w + (cols + 1) * gap
-    c.height = head + rows * h + (rows + 1) * gap
-    const g = c.getContext('2d')
-    g.fillStyle = '#26232B'; g.fillRect(0, 0, c.width, c.height)
-    g.fillStyle = '#fff'; g.font = 'bold 24px "PingFang TC", "Heiti TC", sans-serif'; g.textBaseline = 'middle'
-    g.fillText(${JSON.stringify(title)}, gap + 6, head / 2 + 3)
-    imgs.forEach((img, i) => {
-      const x = gap + (i % cols) * (w + gap), y = head + gap + Math.floor(i / cols) * (h + gap)
-      g.drawImage(img, x, y)
-      const label = shots[i].label ? shots[i].label : shots[i].t.toFixed(${opts.strip ? 1 : 2}) + 's'
-      g.font = 'bold ${opts.strip ? 16 : 22}px Menlo, "PingFang TC", monospace'
-      const tw = g.measureText(label).width
-      g.fillStyle = 'rgba(0,0,0,.72)'
-      g.beginPath(); g.roundRect(x + 6, y + 6, tw + 16, 30, 7); g.fill()
-      g.fillStyle = '#FFE14D'; g.fillText(label, x + 14, y + 22)
-    })
-    return c.toDataURL('image/png')
-  })()`)
-  return Buffer.from(dataUrl.split(',')[1], 'base64')
-}
-
 /** 從 from 到 to 每 1/fps 秒截一張，餵給 ffmpeg 做成無聲 mp4。 */
 async function video(page, from, to, file) {
   const ff = spawn(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(opts.fps), '-c:v', 'mjpeg', '-i', '-',
@@ -434,62 +346,7 @@ async function video(page, from, to, file) {
   await done
 }
 
-// ── DevTools 協定（Node 內建 WebSocket）────────────────────────
-
-function onEvent({ method, params }) {
-  if (method === 'Runtime.exceptionThrown') pageErrors.push(params.exceptionDetails.exception?.description?.split('\n')[0] ?? params.exceptionDetails.text)
-  else if (method === 'Runtime.consoleAPICalled' && params.type === 'error') pageErrors.push(params.args.map((a) => a.value ?? a.description ?? '').join(' '))
-  // favicon.ico 是瀏覽器自己去抓的，不算
-  else if (method === 'Log.entryAdded' && params.entry.level === 'error' && !params.entry.url?.endsWith('/favicon.ico')) pageErrors.push(`${params.entry.text}${params.entry.url ? ` ${params.entry.url}` : ''}`)
-}
-
-async function connect(url) {
-  const ws = new WebSocket(url)
-  await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = () => no(new Error('連不上 Chrome DevTools')) })
-  let id = 0
-  const waiting = new Map()
-  ws.onmessage = (ev) => {
-    const msg = JSON.parse(ev.data)
-    if (msg.method) return onEvent(msg)
-    const w = msg.id && waiting.get(msg.id)
-    if (!w) return
-    waiting.delete(msg.id)
-    if (msg.error) w.no(new Error(`${w.method}：${msg.error.message}`))
-    else w.ok(msg.result)
-  }
-  const send = (method, params = {}, sessionId) => new Promise((ok, no) => {
-    const msgId = ++id
-    waiting.set(msgId, { ok, no, method })
-    ws.send(JSON.stringify({ id: msgId, method, params, ...(sessionId ? { sessionId } : {}) }))
-  })
-  return {
-    close: () => ws.close(),
-    async page(url) {
-      const { targetId } = await send('Target.createTarget', { url })
-      const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true })
-      const p = {
-        send: (method, params) => send(method, params, sessionId),
-        async eval(expression) {
-          const r = await p.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })
-          if (r.exceptionDetails) throw new Error(`頁面裡出錯：${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`)
-          return r.result.value
-        },
-      }
-      await p.send('Page.enable')
-      await p.send('Runtime.enable')
-      await p.send('Log.enable')
-      return p
-    },
-  }
-}
-
-function freePort() {
-  return new Promise((ok, no) => {
-    const s = net.createServer()
-    s.unref()
-    s.on('error', no)
-    s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port === 5180 ? freePort() : port)) })
-  })
-}
+/** 每一格左上角的標籤：有名字寫名字（一段一列的第一格），沒有就寫秒數 */
+function tagged(shot) { return { data: shot.data, label: shot.label ?? `${shot.t.toFixed(opts.strip ? 1 : 2)}s` } }
 
 function fmt(n) { return String(Math.round(n * 1000) / 1000) }

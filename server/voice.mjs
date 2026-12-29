@@ -183,8 +183,10 @@ export function syncVoice({ texts, onProgress } = {}) {
       }
     }
     const next = { voice: VOICE_NAME, items }
-    fs.writeFileSync(`${INDEX()}.tmp`, JSON.stringify(next) + '\n')
-    fs.renameSync(`${INDEX()}.tmp`, INDEX())
+    // 暫存檔名帶程序編號：試玩伺服器（5199）跟 5180 同時開，寫的是同一份 index.json，同名會互相搬走
+    const tmp = `${INDEX()}.${process.pid}.tmp`
+    fs.writeFileSync(tmp, JSON.stringify(next) + '\n')
+    fs.renameSync(tmp, INDEX())
     return { voice: VOICE_NAME, total: Object.keys(items).length, written, failed }
   }
   const result = queue.then(run)

@@ -324,7 +324,8 @@ skyshot: { school: 'star', name: '一箭穿三星', icon: '🏹', lead: ['nock',
 3. `src/story/films/` 加一個檔畫每一頁、每個選字的戲，檔尾匯出 `reels`：故事代號、戲、主角名字（點畫面的按鈕叫「點點○○」）、連點第三下的音效。
    部件要落在戲裡的東西上就寫 `spots`；提示說的部件跟部首不同就寫 `pieces`（核對 `public/strokes` 的筆順）；主角吃掉道具或跑離落點加 `quickReturn`。欄位說明在 `ReelKit.tsx` 的 `Reel`。
    同一位主角的兩本書可以放同一個檔、共用場景（例如 `Comet.tsx`）。`StoryReel.tsx` 自動收集，不用改；沒寫的字照它的共用規則（`PIECES`、`spotOf`，沒有部首資料的字整個飛）。
-4. 驗收用 `npm run story:check -- <故事 id>` 與 `tests/story-reels.test.mjs`（書單從登記表來，會擋：選字與貼紙數不對、哪一段畫不出來、表裡寫了這本沒用到的字、播放器裡寫死書的代號）。
+4. 做完跑 `npm run story:walk -- <故事 id> --shots`：真的在孩子端讀一遍（選字、推部件、換結局），看每一步的截圖。
+5. 驗收用 `npm run story:check -- <故事 id>` 與 `tests/story-reels.test.mjs`（書單從登記表來，會擋：選字與貼紙數不對、哪一段畫不出來、表裡寫了這本沒用到的字、播放器裡寫死書的代號）。
 
 **🖋️ 偷字怪系列（2026-12-29，五本連著看）**　《偷字怪來了》《路不見了》《海不見了》《鐵手跑了》《我是誰》。偷字怪專偷部件，五位隊員的能力就是一個部件（火牙狼火、大浪象氵、鐵手猴扌、飛腿鹿⻊），最後發現偷字怪自己是少了一點的「我」。
 - **親手推部件**（`src/play/PushPart.tsx`）：選項寫了 `by`（誰出招）就先出現缺一塊的大字，他把部件拖回去或甩回去，推得越用力，接下來那一招越大（`src/story/power.ts`，動畫從 `Scene` 的 `power` 拿到）。輕輕點一下也會進去，沒有失敗。`part` 指定飛走哪幾筆，沒寫用部首。這種書的 `Reel` 要寫 `push: true`，不再飛一次部件卡。
@@ -649,6 +650,8 @@ npm run emoji3d   # 補 3D 圖（新劇本、沒有影片的新字用到新的 e
 npm run audit                # 照 docs/audit-standard.md 量故事、主角館、識字動畫的瑕疵（只列可疑的，不會擋）
 npm run story:check          # 檢查故事屋的場景：句子對不對、夠不夠長、兩段戲接不接得起來
 npm run anim:shot -- --story cold   # 一本故事每一段戲各出一張逐格總覽（.anim-shots/）
+npm run story:walk                  # 在真正的孩子端把每一本故事從頭讀到貼紙收滿，列出卡住、空白、字不對、按鈕超出畫面（約七分鐘）
+npm run story:walk -- cold --shots  # 只走一本，每一步截圖拼成一張；--phone 走手機直放
 npm run snap -- save              # 重整畫面程式之前：把故事屋動畫、番外篇、搞怪字、造詞工廠逐格存成基準（.snap/）
 npm run snap                      # 改完再比：列出哪一段、哪個時間點不一樣
 npm run dev:test  # http://127.0.0.1:5181/studio，獨立測試字庫，Ctrl+C 後清理

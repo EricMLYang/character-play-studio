@@ -21,6 +21,7 @@
     "anim:shot": "node scripts/anim-shot.mjs",
     "bonus:check": "node scripts/bonus-check.mjs",
     "story:check": "node scripts/story-check.mjs",
+    "story:walk": "node scripts/story-walk.mjs",
     "snap": "node scripts/snap.mjs",
     "audit": "node scripts/audit.mjs",
     "names:check": "node scripts/names-check.mjs",
