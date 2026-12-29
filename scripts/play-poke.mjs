@@ -13,6 +13,7 @@
 //   離開了      退到網站外面，或跑進家長的 Studio
 //   頁面錯誤    例外、console.error、抓不到的圖或聲音
 //   看不到      按鈕有一截在畫面外，又沒辦法捲過去
+//   字超出      名字比按鈕寬，會跟隔壁的疊在一起（2026-12-30：遊戲加到十一個，iPad 直拿時就排不下了）
 //   沒東西按    12 秒沒有任何按鈕可以按
 //
 // 按哪裡由 --seed 決定，但動畫有快慢，同一個 seed 每次會差一點點。不碰孩子的紀錄、不連外（scripts/browser.mjs）。
@@ -82,9 +83,29 @@ function inPage() {
     }
     return false
   }
+  /** 按鈕裡的字有沒有比按鈕寬。故意切掉的（overflow）、自己飄在旁邊的（absolute）不算 */
+  const wider = (el, r) => {
+    if (getComputedStyle(el).overflowX !== 'visible') return false
+    const words = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    while (words.nextNode()) {
+      if (!/[\u4e00-\u9fff]/.test(words.currentNode.data)) continue
+      let loose = true
+      for (let p = words.currentNode.parentElement; p !== el; p = p.parentElement) {
+        const how = getComputedStyle(p)
+        if (how.overflowX !== 'visible' || how.position === 'absolute') loose = false
+      }
+      const range = document.createRange()
+      range.selectNodeContents(words.currentNode)
+      const w = range.getBoundingClientRect()
+      if (loose && w.width && Math.max(r.left - w.left, w.right - r.right) > 3) return true
+    }
+    return false
+  }
+  const wideBefore = new Map()
+  let looks = 0
   window.__look = () => {
     const root = document.getElementById('root')
-    const buttons = [], cut = []
+    const buttons = [], cut = [], wide = [], careful = ++looks % 4 === 0   // 量字比較花時間，四次量一次
     for (const el of document.querySelectorAll('button:not(:disabled), [role=button]')) {
       const r = el.getBoundingClientRect()
       if (r.width < 8 || r.height < 8 || getComputedStyle(el).visibility === 'hidden') continue
@@ -97,13 +118,18 @@ function inPage() {
         cutBefore.set(el, { times, x: r.left, y: r.top })
         if (times === 3) cut.push(name)
       } else cutBefore.delete(el)
+      if (careful) {
+        const times = wider(el, r) ? (wideBefore.get(el) ?? 0) + 1 : 0
+        wideBefore.set(el, times)
+        if (times === 3) wide.push(name)
+      }
       const x = Math.min(innerWidth - 3, Math.max(3, r.left + r.width / 2)), y = Math.min(innerHeight - 3, Math.max(3, r.top + r.height / 2))
       const top = document.elementFromPoint(x, y)
       if (top && (el.contains(top) || top.contains(el))) buttons.push({ x, y, name })
     }
     const pads = [...document.querySelectorAll('.stroke-canvas svg, .push-block, [class*=stage] svg')].map((el) => el.getBoundingClientRect())
       .filter((r) => r.width > 30 && r.top < innerHeight && r.bottom > 0).map((r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }))
-    return { url: location.href, ready: !!root?.childElementCount && !root.querySelector(':scope > .boot'), oops: document.querySelector('.oops small')?.textContent, hash: location.hash, buttons, cut, pads }
+    return { url: location.href, ready: !!root?.childElementCount && !root.querySelector(':scope > .boot'), oops: document.querySelector('.oops small')?.textContent, hash: location.hash, buttons, cut, wide, pads }
   }
 }
 
@@ -154,6 +180,7 @@ async function poke(lab, page, errors, { screen, size }) {
     if (!now?.ready) { await nap(600); if (!(await look())?.ready) { await note(`當掉：整片白 ${errors.at(-1) ?? ''}`); await enter() } continue }
     if (now.oops !== undefined) { await note(`當掉：${now.oops}`); await enter(); continue }
     for (const what of now.cut) await note(`看不到：「${what}」有一截在畫面外`)
+    for (const what of now.wide) await note(`字超出：「${what}」的字比按鈕寬，會跟旁邊的疊在一起`)
     for (const error of errors.splice(0)) await note(`頁面錯誤：${error.slice(0, 200)}`)
     if (now.buttons.length) lastButton = Date.now()
     else if (Date.now() - lastButton > 12000) { await note(`沒東西按：${now.hash}`); await enter(); lastButton = Date.now(); continue }
