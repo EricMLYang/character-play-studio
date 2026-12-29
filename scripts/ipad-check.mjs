@@ -29,6 +29,12 @@ const argv = process.argv.slice(2)
 const opts = { jobs: 4, at: [0.35, 0.75], speed: true, all: false, worker: '' }
 const books = []
 const files = (dir) => fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.ts') && f !== 'index.ts').map((f) => f.slice(0, -3))
+/** 打錯的、沒有動畫的先講清楚，不要等到開了瀏覽器才噴程式錯誤 */
+const known = (dir, ids, what) => {
+  const all = new Set(files(dir)), none = ids.filter((id) => !all.has(id))
+  if (none.length) { console.error(`ipad:check：沒有${what}：${none.join('、')}`); process.exit(1) }
+  return ids
+}
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i]
   if (a === '--all') opts.all = true
@@ -37,8 +43,8 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--at') opts.at = argv[++i].split(',').map(Number)
   else if (a === '--worker') opts.worker = 'look'
   else if (a === '--time') opts.worker = 'time'
-  else if (a === '--char') books.push(...[...argv[++i]].map((id) => ({ kind: 'char', id, beats: [''] })))
-  else if (a === '--name') books.push(...argv[++i].split(',').map((id) => ({ kind: 'name', id, beats: [''] })))
+  else if (a === '--char') books.push(...known('src/anim/clips', [...argv[++i]], '這幾個字的動畫（有上架影片的字沒有動畫，不用檢查）').map((id) => ({ kind: 'char', id, beats: [''] })))
+  else if (a === '--name') books.push(...known('src/names/scenes', argv[++i].split(','), '這幾個名字').map((id) => ({ kind: 'name', id, beats: [''] })))
   else if (storyById(a)) books.push({ kind: 'story', id: a, beats: beatsOf(storyById(a)) })
   else { console.error(`ipad:check：沒有這本故事：${a}`); process.exit(1) }
 }
