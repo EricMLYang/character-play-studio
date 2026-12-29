@@ -9,9 +9,33 @@ export function audioContext() {
   const Ctor = window.AudioContext || (window as any).webkitAudioContext
   if (!Ctor) return null
   if (!ctx) ctx = new Ctor()
-  // 自動播放政策會讓 context 停在 suspended，第一次使用者互動時補救
-  if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+  wake()
   return ctx
+}
+
+/**
+ * 聲音停住了就叫醒。suspended 是還沒有人碰過畫面；interrupted 是 iPad 鎖螢幕、切到別的 App、來電（Safari 才有）。
+ * 兩種都不會自己好，不叫就一直沒聲音，他不會重新整理，iPad 版連重新整理都沒有。
+ */
+function wake() {
+  if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume().catch(() => {})
+}
+
+/** 回到畫面：先叫醒。Safari 有時說自己在跑、時鐘卻不動，等半秒還不動就關掉再開一次。 */
+function comeBack() {
+  if (!ctx || document.hidden) return
+  wake()
+  const ac = ctx, at = ac.currentTime
+  window.setTimeout(() => {
+    if (ac.state === 'running' && ac.currentTime === at) ac.suspend().then(() => ac.resume()).catch(() => {})
+  }, 500)
+}
+
+if (typeof window !== 'undefined') {
+  document.addEventListener('visibilitychange', comeBack)
+  window.addEventListener('pageshow', comeBack)
+  // Safari 常常要等他真的碰到畫面（手指放開、點一下）才准出聲，所以每次都順手看一眼；已經在出聲就什麼都不做
+  for (const type of ['touchend', 'click']) window.addEventListener(type, wake, { capture: true, passive: true })
 }
 
 /**

@@ -29,6 +29,17 @@ export default function VideoPlayer({ char, media, controls = false, onEnded, on
     v.play().catch(() => setBlocked(true))
   }, [media])
 
+  // 鎖螢幕、切到別的 App 時系統會把影片暫停。沒有控制列的（字火車）回來沒有東西可以按，自己接著播
+  useEffect(() => {
+    if (controls) return
+    const comeBack = () => {
+      const v = el.current
+      if (!document.hidden && v && v.paused && !v.ended) v.play().catch(() => setBlocked(true))
+    }
+    document.addEventListener('visibilitychange', comeBack)
+    return () => document.removeEventListener('visibilitychange', comeBack)
+  }, [controls])
+
   return (
     <>
       <video

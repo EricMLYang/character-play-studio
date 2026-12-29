@@ -4,6 +4,7 @@ import { Actor } from '../gag/Actor'
 import { Pig, type PigMood } from '../bonus/Pig'
 import { Engine, Prop } from '../factory/Film'
 import { clamp } from '../gag/gesture'
+import { runClock } from '../../lib/frameClock'
 
 const {sin,cos,PI}=Math
 const ink='#482c4b'
@@ -53,14 +54,8 @@ export default function Scene({q,stage,pick=-1,branch=-1,strokes,preview}:SceneP
   const [t,setTime]=useState(0)
   const id=useId()
   useEffect(()=>{
-    let frame=0,last=0
-    const start=performance.now()
-    const tick=(now:number)=>{
-      if(now-last>33){setTime((now-start)/1000);last=now}
-      frame=requestAnimationFrame(tick)
-    }
-    frame=requestAnimationFrame(tick)
-    return ()=>cancelAnimationFrame(frame)
+    let last=0
+    return runClock(now=>{if(now-last>.033){setTime(now);last=now}})
   },[])
   const beat=(start:number,duration:number)=>clamp((t-start)/duration)
   const picked=stage===0 && pick>=0?q.picks[pick]:undefined

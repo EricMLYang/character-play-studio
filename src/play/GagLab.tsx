@@ -8,6 +8,7 @@ import { SubBar } from './ui'
 import Strokes from './Strokes'
 import { power, release, tier, type Touch } from './gag/gesture'
 import { Cover, Stage, sound } from './gag/Stage'
+import { runClock } from '../lib/frameClock'
 
 type Props = Pick<GameContext, 'progress' | 'record' | 'library' | 'back' | 'want' | 'go'>
 const stars = (counts: number[]) => [0,1,2].map(i => counts[i] ? '★' : '☆').join('')
@@ -66,17 +67,17 @@ function ExperimentRoom({go, game, counts, onFound, write, next}: {
   const timer = useRef<number | undefined>(undefined)
   const [outcome, setOutcome] = useState({ result:0, at:0 })
   const [line,setLine] = useState(game.guide)
-  const [now, setNow] = useState(() => performance.now())
+  /** 實驗台自己的時鐘（毫秒）：手勢、結果演到哪都照它算 */
+  const clock = useRef(performance.now())
+  const [now, setNow] = useState(clock.current)
   const { result, at } = outcome
   useEffect(() => {
-    let frame = 0
     let last = 0
-    const tick = (t: number) => {
-      if (t-last >= 30) { last = t; setNow(t) }
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => { cancelAnimationFrame(frame); clearTimeout(timer.current); stopSpeech() }
+    const stop = runClock((t) => {
+      clock.current = t * 1000
+      if (clock.current-last >= 30) { last = clock.current; setNow(last) }
+    }, clock.current / 1000)
+    return () => { stop(); clearTimeout(timer.current); stopSpeech() }
   }, [])
   const speak = (text: string) => { setLine(text); stopSpeech(); say(text) }
   const reset = () => {
@@ -90,7 +91,7 @@ function ExperimentRoom({go, game, counts, onFound, write, next}: {
   const show = (level: number, replay = false) => {
     reset()
     if (!replay) onFound(level)
-    setOutcome({ result:level, at:performance.now() })
+    setOutcome({ result:level, at:clock.current })
     sound(game,level)
     speak(game.results[level-1])
   }
@@ -105,7 +106,7 @@ function ExperimentRoom({go, game, counts, onFound, write, next}: {
     stopSpeech()
     const pos = point(e)
     e.currentTarget.setPointerCapture(e.pointerId)
-    touch.current = { id:e.pointerId,start:pos,pos,since:performance.now(),distance:0 }
+    touch.current = { id:e.pointerId,start:pos,pos,since:clock.current,distance:0 }
     if (mode === 'tap') { n.current++; twinkle(Math.min(4,n.current-1),5) }
     else tap()
   }
@@ -121,7 +122,7 @@ function ExperimentRoom({go, game, counts, onFound, write, next}: {
     if (!g || e.pointerId !== g.id) return
     move(e)
     touch.current = undefined
-    const level = release(mode,g,n.current,performance.now())
+    const level = release(mode,g,n.current,clock.current)
     if (!level) { reset(); speak(game.guide); return }
     if (mode === 'tap' && n.current < 5) {
       timer.current = window.setTimeout(() => show(level),620)

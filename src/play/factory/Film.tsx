@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { Actor } from '../gag/Actor'
 import { clamp } from '../gag/gesture'
+import { runClock } from '../../lib/frameClock'
 import type { Theme } from '../../../shared/factory.mjs'
 
 const {sin,cos,PI}=Math
@@ -10,14 +11,11 @@ const ink='#392d49'
 export function useFilm(length=3.6) {
   const [time,setTime]=useState(0)
   useEffect(()=>{
-    const start=performance.now()
-    let frame=0, last=-40
-    const run=(now:number)=>{
-      if(now-last>=30){setTime(Math.min(length,(now-start)/1000));last=now}
-      if(now-start<length*1000) frame=requestAnimationFrame(run)
-    }
-    frame=requestAnimationFrame(run)
-    return ()=>cancelAnimationFrame(frame)
+    let last=-1
+    return runClock(now=>{
+      if(now-last>=.03||now>=length){setTime(Math.min(length,now));last=now}
+      return now<length
+    })
   },[length])
   return time
 }

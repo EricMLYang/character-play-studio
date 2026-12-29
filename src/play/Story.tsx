@@ -31,6 +31,7 @@ import { playMusic } from '../lib/music'
 import { Confetti, SubBar, emojiArt } from './ui'
 import { stopAfter, type Stop, type StopGo } from './today'
 import { holdCelebrations } from './hold'
+import { runClock } from '../lib/frameClock'
 import { BREAKFAST, BREAKFAST_STORY } from '../../shared/breakfast.mjs'
 
 /**
@@ -690,12 +691,7 @@ function StoryStage({ special, clip, run, resting, playing, onTime, onEnd }: { s
   const [over, setOver] = useState(resting)
   useEffect(() => { setT(resting ? clip.duration : 0); setOver(resting) }, [clip, run, resting])
   useEffect(() => {
-    if (!over) return
-    let raf = 0
-    let last = performance.now()
-    const step = (now: number) => { setT((v) => v + (now - last) / 1000); last = now; raf = requestAnimationFrame(step) }
-    raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
+    if (over) return runClock((_, step) => { setT((v) => v + step) })
   }, [over])
   return (
     <AnimPlayer key={run} clip={clip} playing={playing && !over} t={t}

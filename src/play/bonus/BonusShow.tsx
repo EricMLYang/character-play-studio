@@ -7,6 +7,7 @@ import type { StrokeData } from '../building'
 import { Frame } from './Kit'
 import { canTap, endAfterTap, lengthOfAct } from './motion'
 import type { Cue, Edition } from './types'
+import { runClock } from '../../lib/frameClock'
 
 export default function BonusShow({ edition, char, onFinish }: { edition: Edition; char: string; onFinish: () => void }) {
   const { Stage, shots, sounds } = edition
@@ -25,20 +26,16 @@ export default function BonusShow({ edition, char, onFinish }: { edition: Editio
   const finish = useRef(onFinish)
   finish.current = onFinish
   useEffect(() => {
-    const start = performance.now()
-    let frame = 0, last = -1
+    let last = -1
     const cues: Cue[] = [[.75, whoosh], ...sounds(char), [3.34, snap]]
     say(line, .85)
-    const tick = (now: number) => {
-      const time = (now - start) / 1000
-      if (time >= endAfterTap(duration, taps.current.at)) { finish.current(); return }
+    const stop = runClock((time) => {
+      if (time >= endAfterTap(duration, taps.current.at)) { finish.current(); return false }
       for (const [at, play] of cues) if (at > last && time >= at && time - at < .3) play()
       last = time
       setT(time)
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => { cancelAnimationFrame(frame); stopSpeech() }
+    })
+    return () => { stop(); stopSpeech() }
   }, [char, line, duration, sounds])
   const poke = () => {
     if (!canTap(t, taps.current.at, duration)) return

@@ -5,6 +5,7 @@ import { eggPose } from './eggMotion'
 import { loadChar } from './Strokes'
 import type { StrokeData } from './building'
 import { voiceDuration } from '../lib/audio'
+import { runClock } from '../lib/frameClock'
 import { litIndex } from './stories'
 
 const { sin, PI, abs } = Math
@@ -114,15 +115,8 @@ export default function EggStage({ char, baby, extra, hint, line, replay }: {
   useEffect(() => {
     let live = true
     if (char) loadChar(char).then(d => { if (live) setData(d) }).catch(() => {})
-    const start = performance.now()
-    let frame = 0
-    const tick = (now: number) => {
-      const time = (now - start) / 1000
-      setTime(time)
-      if (time < Math.max(duration + .5, 5)) frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => { live = false; cancelAnimationFrame(frame) }
+    const stop = runClock((time) => { setTime(time); return time < Math.max(duration + .5, 5) })
+    return () => { live = false; stop() }
   }, [char, duration])
   const p = eggPose(char, extra, t)
   const lit = litIndex(line, t - (hint ? .27 : 0), duration)

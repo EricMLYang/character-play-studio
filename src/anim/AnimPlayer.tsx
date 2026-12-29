@@ -9,6 +9,7 @@ import { loadReel } from '../story/films/load'
 import { EMOJI_3D } from './emoji3d'
 import { PROP_BOX } from './props'
 import { FLIP_3D } from './flip3d'
+import { runClock } from '../lib/frameClock'
 import { actorsAt, askAt, askFxAt, cameraAt, emptyFrameAt, fxAt, glyphAt, glyphDoneAt, hasGlyph, isV2, lightAt, landings, strokesAt, toStage, FLOOR, PROP_PREFIX, propSrc, GLYPH_MID, GLYPH_TRANSFORM, type Clip, type Vec } from './clip'
 import './anim.css'
 
@@ -67,16 +68,10 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
   // 時鐘：從目前的 t 接著播
   useEffect(() => {
     if (!playing) return
-    let raf = 0
-    const origin = performance.now() - t * 1000
-    const step = (now: number) => {
-      const next = (now - origin) / 1000
-      if (next >= clip.duration) { onTime(clip.duration); onEnd?.(); return }
+    return runClock((next) => {
+      if (next >= clip.duration) { onTime(clip.duration); onEnd?.(); return false }
       onTime(next)
-      raf = requestAnimationFrame(step)
-    }
-    raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
+    }, t)
     // t 只在開始播的那一刻讀一次
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, clip])

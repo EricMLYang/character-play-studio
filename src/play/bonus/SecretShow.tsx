@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { EXTRAS } from '../../../shared/story-extras.mjs'
 import { say, stopSpeech, voiceDuration } from '../../lib/audio'
 import { boing } from '../../lib/sfx'
+import { runClock } from '../../lib/frameClock'
 import { Pop, World, abs, sin, timing } from '../../story/films/ReelKit'
 import { SubBar } from '../ui'
 import type { Secret } from './types'
@@ -52,17 +53,15 @@ export default function SecretShow({ id, back }: { id: string; back: () => void 
   const total = starts[2] + lengths[2]
 
   useEffect(() => {
-    let raf = 0, last = 0
-    const start = performance.now()
-    const timers = starts.map((s, i) => window.setTimeout(() => { sounds[i](); say(lines[i], .85) }, s * 1000 + 100))
-    // 畫面最多每 32 毫秒更新一次，最後一格一定畫到
-    const tick = (now: number) => {
-      const t = (now - start) / 1000
-      if (now - last >= 32 || t >= total) { setTime(Math.min(total, t)); last = now }
-      if (t < total) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); stopSpeech() }
+    let last = -1, told = 0
+    const stop = runClock((t) => {
+      // 旁白跟著畫面的時鐘走，中途離開再回來，話和畫面還是對得上
+      if (told < starts.length && t >= starts[told] + .1) { sounds[told](); say(lines[told], .85); told++ }
+      // 畫面最多每 32 毫秒更新一次，最後一格一定畫到
+      if (t - last >= .032 || t >= total) { setTime(Math.min(total, t)); last = t }
+      return t < total
+    })
+    return () => { stop(); stopSpeech() }
   }, [id, run])
 
   const i = time >= starts[2] ? 2 : time >= starts[1] ? 1 : 0
