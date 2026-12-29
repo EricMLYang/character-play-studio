@@ -14,13 +14,31 @@ import { STORY_FIXED } from '../../shared/stories.mjs'
  * - 移動時直接改 DOM，不重畫 React：手指一秒六十次，iPad 上才跟得上。
  * - 撞進去的那一刻：停一下（hit-stop）、震一下、字亮起來、唸那個字。
  */
-type Look = { from: string; to: string; glow: string; sound: Foley; charge: string; strike: string }
+type Look = { from: string; to: string; glow: string; sound: Foley; charge: string; strike: string; /** 圖在哪位主角的資料夾；沒寫就是自己 */ who?: string }
 export const PUSHERS: Record<string, Look> = {
   firewolf: { from: '#4a1420', to: '#ff8a3c', glow: '#ff5a1f', sound: 'fire', charge: 'ready', strike: 'slash' },
   waveelephant: { from: '#0b2a6b', to: '#4fd0f0', glow: '#1aa7e8', sound: 'wave', charge: 'inhale', strike: 'blast' },
   ironmonkey: { from: '#33174f', to: '#ffc65c', glow: '#8a3fd1', sound: 'punch', charge: 'charge', strike: 'punch' },
   swiftdeer: { from: '#3b2a7a', to: '#e2c8ff', glow: '#a04dff', sound: 'swish', charge: 'ready', strike: 'kick' },
   inkthief: { from: '#1c1838', to: '#b9a7e8', glow: '#e0364f', sound: 'ink', charge: 'write', strike: 'write' },
+  // 大魔王系列：老朋友們輪流出招
+  yang: { from: '#12386b', to: '#8fd6ff', glow: '#ff8a1f', sound: 'swish', charge: 'lift', strike: 'throw' },
+  eric: { from: '#4a2c10', to: '#ffd27a', glow: '#ff7a2e', sound: 'thump', charge: 'jump', strike: 'push' },
+  bunny: { from: '#6b1f4a', to: '#ffc8de', glow: '#ff5f9a', sound: 'swish', charge: 'ready', strike: 'throw' },
+  thunder: { from: '#1c1f5a', to: '#ffe873', glow: '#ffb81f', sound: 'slam', charge: 'windup', strike: 'bang' },
+  hippo: { from: '#1d3a6b', to: '#b4ecff', glow: '#2fa8e0', sound: 'foam', charge: 'full', strike: 'spout' },
+  shinobi: { from: '#10263f', to: '#8fe8d6', glow: '#17b89a', sound: 'swish', charge: 'sign', strike: 'throw' },
+  golem: { from: '#3a3128', to: '#ecd3ac', glow: '#d9822b', sound: 'thump', charge: 'lift', strike: 'throw' },
+  strongman: { from: '#5a1a1a', to: '#ffc09a', glow: '#ff4f3c', sound: 'punch', charge: 'squat', strike: 'push' },
+  ironturtle: { from: '#123a2a', to: '#b4ee9f', glow: '#2fa85a', sound: 'clang', charge: 'ready', strike: 'shell' },
+  dragonking: { from: '#0b2f5a', to: '#8fe6ea', glow: '#12a5b8', sound: 'wave', charge: 'windup', strike: 'blow' },
+  flydragon: { from: '#2a2a6b', to: '#c2e4ff', glow: '#4f8dff', sound: 'swish', charge: 'climb', strike: 'fly' },
+  comet: { from: '#5a3200', to: '#ffdf7a', glow: '#ff9a1f', sound: 'swish', charge: 'ready', strike: 'dash' },
+  mawking: { from: '#4a0f1c', to: '#ff9a8a', glow: '#e0263c', sound: 'fire', charge: 'cook', strike: 'cook' },
+  stinkking: { from: '#2f3410', to: '#d6dc7a', glow: '#8a9a1f', sound: 'foam', charge: 'cook', strike: 'cook' },
+  // 洗乾淨的臭臭魔王：同一個人，另一組姿勢
+  fluffking: { who: 'stinkking', from: '#5a4a8a', to: '#f4ecff', glow: '#ff7fb0', sound: 'spring', charge: 'clean', strike: 'cleanHappy' },
+  ironking: { from: '#17183a', to: '#ffd873', glow: '#e04a2f', sound: 'clang', charge: 'idle', strike: 'punchBig' },
 }
 
 const WORD = { x: 250, y: 214, size: 290 }
@@ -35,7 +53,7 @@ export default function PushPart({ char, by, part, onDone }: {
   part?: number[]
   onDone: (power: number) => void
 }) {
-  const look = PUSHERS[by]
+  const look = PUSHERS[by], who = look.who ?? by
   const [data, setData] = useState<StrokeData>()
   const [phase, setPhase] = useState<'ready' | 'hold' | 'fly' | 'hit'>('ready')
   const [power, setPower] = useState(.5)
@@ -52,7 +70,7 @@ export default function PushPart({ char, by, part, onDone }: {
     let live = true
     // 筆順抓不到也不能卡住故事：直接往下演
     loadChar(char).then((d) => { if (live) setData(d) }).catch(() => { if (live) finish.current(.5) })
-    for (const pose of [look.charge, look.strike]) new Image().src = `/hero/${by}/${pose}.png`
+    for (const pose of [look.charge, look.strike]) new Image().src = `/hero/${who}/${pose}.png`
     preloadFoley([look.sound, 'thump'])
     say(STORY_FIXED.storyPush, .85)
     const nudge = window.setTimeout(() => say(STORY_FIXED.storyPush, .85), 9000)
@@ -128,7 +146,7 @@ export default function PushPart({ char, by, part, onDone }: {
       <g className="push-rays" stroke="#fff" strokeLinecap="round" opacity=".2">
         {Array.from({ length: 11 }, (_, i) => <path key={i} d={`M${820 - i * 13} ${20 + i * 41}L${470 + (i * 53) % 190} ${40 + i * 38}`} strokeWidth={3 + i % 3 * 3}/>)}
       </g>
-      <image className="push-hero" href={`/hero/${by}/${phase === 'fly' || hit ? look.strike : look.charge}.png`} x="452" y="46" width="390" height="390"/>
+      <image className="push-hero" href={`/hero/${who}/${phase === 'fly' || hit ? look.strike : look.charge}.png`} x="452" y="46" width="390" height="390"/>
       <g className="push-word">
         <rect x={WORD.x - 172} y={WORD.y - 172} width="344" height="344" rx="54" fill="#fffbea" stroke="#fff" strokeWidth="10"/>
         {data && <g transform={`translate(${WORD.x} ${WORD.y}) ${matrix(WORD.size)}`}>

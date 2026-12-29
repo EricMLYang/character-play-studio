@@ -113,7 +113,7 @@ test('選的頁：一個空格、至少兩個選項、選得到往下走的那�
   }
   assert.equal(filled(STORIES[0].pages[1], STORIES[0].pages[1].options[0]), '給他火！')
   assert.equal(askLead(STORIES[0].pages[1]), '給他')
-  assert.deepEqual(storiesNeeding('雷').map((s) => s.id), ['dark', 'kingbday', 'mooncake', 'dadbelly', 'sunawake'])
+  assert.deepEqual(storiesNeeding('雷').map((s) => s.id), ['dark', 'kingbday', 'mooncake', 'dadbelly', 'sunawake', 'stinky'])
 })
 
 test('每一段戲都有劇本，而且剛好唸那一句（規則在 scripts/story-check.mjs，npm run story:check 會多列出接不起來的地方）', async () => {
@@ -295,7 +295,8 @@ test('推部件的書：每個選項都有人出招，唸的提示跟飛走的�
     assert.match(src, new RegExp(`\\n  ${o.by}: \\{`), `${story.id} 的「${o.char}」：PUSHERS 沒有 ${o.by}`)
     const data = JSON.parse(fs.readFileSync(new URL(`../public/strokes/${o.char}.json`, import.meta.url), 'utf8'))
     for (const i of o.part ?? []) assert.ok(data.strokes[i], `${o.char} 沒有第 ${i} 筆`)
-    const whole = !o.part && !data.radStrokes?.length
+    // part 列出全部的筆畫（象：部首是下面的豕，他不認得）也算推整個字
+    const whole = o.part ? o.part.length === data.strokes.length : !data.radStrokes?.length
     assert.equal(o.hint.includes('整個字'), whole, `${story.id} 的「${o.char}」：提示說「${o.hint}」，推的是${whole ? '整個字' : '一部分'}`)
   }
 })

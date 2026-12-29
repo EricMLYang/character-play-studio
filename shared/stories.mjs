@@ -3019,6 +3019,176 @@ const ALL_STORIES = [
       ] },
     ],
   },
+  {
+    // 2026-12-30 大魔王系列第五本（完結）：三個從天上掉下來撞成一個，一口吃掉太陽。誰都太小了，大家就合成一個「大人」：
+    // 一撇一捺兩條腿站起來，爸爸是頭，楊捷睿坐在最上面。用力一打，太陽飛出來，魔王又變回三個小的，鞠躬說對不起。
+    // 三個結局是夜市：臭臭的豆（臭豆腐）、咬了一口的大餅、雪山那麼高的冰。
+    id: 'superking', after: 'threekings', reelCover: true, title: '超大魔王', hero: 'megaking', emoji: '😈', echo: 'megaking', music: 'adventure',
+    pages: [
+      { id: 'fall', text: '三個魔王從天上掉下來了！' },
+      { id: 'merge', text: '他們撞在一起，變成一個了！' },
+      { id: 'sun', text: '他一口吃了太陽，天黑了！' },
+      { id: 'fight', ask: '叫＿來打他！', all: true, options: [
+        { char: '豹', emoji: '🐆', by: 'comet', hint: '豹，豸字旁！', text: '豹太快，跑到他的嘴裡了！' },
+        { char: '象', emoji: '🐘', by: 'waveelephant', part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], hint: '象，整個字一起來！', text: '象的水，都變成雲了！' },
+      ] },
+      { id: 'small', text: '他太大了，大家都太小！' },
+      { id: 'join', ask: '大家變成一個大＿！', options: [
+        { char: '球', emoji: '🎳', by: 'yang', hint: '球，左邊王！', text: '魔王把大球丟出去了！' },
+        { char: '人', emoji: '💪', by: 'yang', hint: '人，整個字一起來！', text: '大家變成一個大人！', ok: true },
+      ] },
+      { id: 'stand', text: '大人站起來，好高好大！' },
+      { id: 'push', text: '魔王和大人推來推去！' },
+      { id: 'final', ask: '＿他的大肚子！', options: [
+        { char: '親', emoji: '💋', by: 'eric', hint: '親，右邊見！', text: '魔王臉紅了，笑到停不了！' },
+        { char: '打', emoji: '☀️', by: 'eric', hint: '打，提手旁！', text: '用力一打，太陽飛出來了！', ok: true },
+      ] },
+      { id: 'light', text: '天亮了，又變成三個小魔王！' },
+      { id: 'sorry', text: '三個魔王說，對不起！' },
+      { id: 'hungry', text: '打了一天，大家都餓了。' },
+      { id: 'last', ask: '魔王做＿給大家吃！', options: [
+        { char: '豆', emoji: '🫘', by: 'stinkking', hint: '豆，整個字一起來！', text: '臭臭的豆，大家說好好吃！', ok: true },
+        { char: '餅', emoji: '🥧', by: 'mawking', hint: '餅，食字旁！', text: '好大的餅，大嘴先吃一口！', ok: true },
+        { char: '冰', emoji: '🍧', by: 'ironking', hint: '冰，兩點水！', text: '好多冰，變成一個大雪山！', ok: true },
+      ] },
+    ],
+  },
+  {
+    // 2026-12-30 大魔王系列第四本：三個一起回來（小不點吃了「大」、毛球又去玩土、蟲把鐵甲裝回去），把爸爸帶走，誰去打都打不過。
+    // 楊捷睿沒有打，只問一句「你們誰最大？」，三個就自己吵起來、疊高高、打成一團，累到抱在一起睡著。
+    // 三個結局都把他們送到天上——下一本就從天上掉下來。
+    id: 'threekings', after: 'ironwall', reelCover: true, title: '三個魔王', hero: 'mawking', emoji: '👑', echo: 'ironking', music: 'adventure',
+    pages: [
+      { id: 'back', text: '三個魔王都回來了！' },
+      { id: 'dad', text: '他們把爸爸帶走了！' },
+      { id: 'save', text: '大家快去找爸爸！' },
+      { id: 'send', ask: '叫＿去打！', all: true, options: [
+        { char: '龜', emoji: '🐢', by: 'ironturtle', hint: '龜，整個字一起來！', text: '他們把龜丟來丟去！' },
+        { char: '龍', emoji: '🐲', by: 'dragonking', hint: '龍，整個字一起來！', text: '大嘴把龍的水都喝了！' },
+      ] },
+      { id: 'ask', text: '楊捷睿問，你們誰最大？' },
+      { id: 'most', ask: '看看誰最＿！', options: [
+        { char: '呆', emoji: '🤪', by: 'yang', hint: '呆，上面口！', text: '三個都好呆，大家都笑了！' },
+        { char: '高', emoji: '🗼', by: 'yang', hint: '高，整個字一起來！', text: '一個坐一個，好高好高！', ok: true },
+      ] },
+      { id: 'crash', text: '太高了，都掉下來了！' },
+      { id: 'fight', text: '三個魔王打起來了！' },
+      { id: 'catch', ask: '快＿爸爸！', options: [
+        { char: '丟', emoji: '☁️', by: 'strongman', hint: '丟，整個字一起來！', text: '爸爸又飛上天了！' },
+        { char: '接', emoji: '💗', by: 'strongman', hint: '接，提手旁！', text: '接到了！爸爸回來了！', ok: true },
+      ] },
+      { id: 'tired', text: '三個魔王打到累了。' },
+      { id: 'sleep', text: '他們抱在一起睡了！' },
+      { id: 'away', text: '快把他們送走！' },
+      { id: 'last', ask: '送他們到＿上！', options: [
+        { char: '月', emoji: '🌙', by: 'flydragon', hint: '月，整個字一起來！', text: '月公公聞到，臉都綠了！', ok: true },
+        { char: '雲', emoji: '🌧️', by: 'flydragon', hint: '雲，雨字頭！', text: '雲飛不動了，好累！', ok: true },
+        { char: '星', emoji: '⭐', by: 'flydragon', hint: '星，上面日！', text: '他們坐在星星上，下不來了！', ok: true },
+      ] },
+    ],
+  },
+  {
+    // 2026-12-30 大魔王系列第三本：又高又硬，大力士打到手腫、忍者的星星全彈回來、石頭人丟出去的頭飛走了。
+    // 可是肚子上有一扇小門，裡面是一隻戴皇冠的小毛蟲在開他。控制台的按鈕是字：打「睡」，鐵甲就睡了（打「飛」會飛到月亮）。
+    // 蟲沒有家了，哭；鐵甲做成車、龍、家，三個結局他都不用再裝大。
+    id: 'ironwall', after: 'stinky', reelCover: true, title: '鐵甲魔王', hero: 'ironking', emoji: '🚪', echo: 'ironking', music: 'adventure',
+    pages: [
+      { id: 'sound', text: '什麼聲音這麼大？' },
+      { id: 'come', text: '鐵甲魔王來了！' },
+      { id: 'hurt', text: '大力士打他，手好痛！' },
+      { id: 'throw', ask: '丟＿打他！', all: true, options: [
+        { char: '星', emoji: '⭐', by: 'shinobi', hint: '星，上面日！', text: '忍者丟星，星都飛回來了！' },
+        { char: '頭', emoji: 'prop:golem-head', by: 'golem', hint: '頭，右邊頁！', text: '石頭人丟頭，頭飛走了！' },
+      ] },
+      { id: 'door', text: '他的肚子上有一個門！' },
+      { id: 'bait', ask: '在門口放＿！', options: [
+        { char: '蜂', emoji: '🐝', by: 'yang', hint: '蜂，虫字旁！', text: '蜂飛進去，魔王跳來跳去！' },
+        { char: '糖', emoji: '🍭', by: 'yang', hint: '糖，米字旁！', text: '門開了，一隻小手拿了糖！', ok: true },
+      ] },
+      { id: 'bug', text: '裡面是一隻小小的蟲！' },
+      { id: 'words', text: '裡面有好多字，打哪一個？' },
+      { id: 'button', ask: '快打＿這個字！', options: [
+        { char: '飛', emoji: '🚀', by: 'yang', hint: '飛，整個字一起來！', text: '鐵甲飛上天，撞到月亮了！' },
+        { char: '睡', emoji: '💤', by: 'yang', hint: '睡，目字旁！', text: '鐵甲睡了，不動了！', ok: true },
+      ] },
+      { id: 'fall', text: '鐵甲都掉下來了！' },
+      { id: 'king', text: '蟲說，我是最大的魔王！' },
+      { id: 'cry', text: '蟲哭了，他沒有家了。' },
+      { id: 'last', ask: '用鐵甲做＿！', options: [
+        { char: '車', emoji: '🏎️', by: 'strongman', hint: '車，整個字一起來！', text: '做成大車，蟲來開！', ok: true },
+        { char: '龍', emoji: '🐉', by: 'strongman', hint: '龍，整個字一起來！', text: '做成鐵龍，大家坐上去！', ok: true },
+        { char: '家', emoji: '🏠', by: 'strongman', hint: '家，寶蓋頭！', text: '做成家，好多蟲來住！', ok: true },
+      ] },
+    ],
+  },
+  {
+    // 2026-12-30 大魔王系列第二本：好臭，大家先看爸爸的腳。臭臭魔王從來沒洗過澡，最怕水；雷公一打雷，臭氣整個燒起來，大家都黑了。
+    // 大腳怪跟他比臭。一洗，毛裡掉出一座小山的東西，連小偷都躲在裡面。洗完是一顆白白的大毛球，
+    // 他愛上洗泡泡不出來，換大家排隊排到臭了。
+    id: 'stinky', after: 'bigmouth', reelCover: true, title: '臭臭魔王', hero: 'stinkking', emoji: '🧦', echo: 'stinkking', music: 'adventure',
+    pages: [
+      { id: 'smell', text: '什麼東西這麼臭？' },
+      { id: 'come', text: '臭臭魔王來了！' },
+      { id: 'down', text: '花都低頭，鳥也掉下來了！' },
+      { id: 'hit', ask: '用＿打他！', all: true, options: [
+        { char: '花', emoji: '💐', by: 'bunny', hint: '花，草字頭！', text: '他聞一聞花，花就黑了！' },
+        { char: '雷', emoji: '⚡', by: 'thunder', hint: '雷，雨字頭！', text: '雷打到臭氣，大家都黑了！' },
+      ] },
+      { id: 'foot', text: '大腳怪說，我的腳也很臭！' },
+      { id: 'call', ask: '叫＿來洗他！', options: [
+        { char: '牛', emoji: '🐄', by: 'yang', hint: '牛，整個字一起來！', text: '牛用嘴洗他，牛也臭了！' },
+        { char: '雨', emoji: '🌧️', by: 'thunder', hint: '雨，整個字一起來！', text: '大雨來了，魔王好怕水！', ok: true },
+      ] },
+      { id: 'things', text: '他的毛裡掉出好多東西！' },
+      { id: 'thief', text: '小偷也躲在他的毛裡！' },
+      { id: 'wash', ask: '快幫他洗＿！', options: [
+        { char: '牙', emoji: '🪥', by: 'hippo', hint: '牙，整個字一起來！', text: '牙白了，可是嘴好臭！' },
+        { char: '頭', emoji: '🧼', by: 'hippo', hint: '頭，右邊頁！', text: '好多泡泡，他變白了！', ok: true },
+      ] },
+      { id: 'clean', text: '他是一個白白的大毛球！' },
+      { id: 'more', text: '他說，洗泡泡真好玩！' },
+      { id: 'queue', text: '他不出來，大家都臭了！' },
+      { id: 'last', ask: '大毛球最愛＿！', options: [
+        { char: '抱', emoji: '💗', by: 'fluffking', hint: '抱，提手旁！', text: '大家去抱他，人都不見了！', ok: true },
+        { char: '蝶', emoji: '🦋', by: 'fluffking', hint: '蝶，虫字旁！', text: '好多蝶飛到他的頭上！', ok: true },
+        { char: '土', emoji: '👣', by: 'fluffking', hint: '土，整個字一起來！', text: '他又去玩土，又臭了！', ok: true },
+      ] },
+    ],
+  },
+  {
+    // 2026-12-30 大魔王系列第一本：開車出門，前面的「山洞」有牙齒，讀的人先看到。大嘴魔王吃什麼字就變成什麼——
+    // 吃蛙變大蛙（跳到停不了）、吃豹變成豹（跑太快撞山）、吃了大山就變成山。爸爸在他肚子裡開車、睡覺、跳床。
+    // 贏的辦法是讀字：給他吃「小」。變小以後連爸爸的腳都咬不動，哭了；三個結局都是他有東西吃、不搗蛋了。
+    id: 'bigmouth', reelCover: true, title: '大嘴魔王', hero: 'mawking', emoji: '👅', echo: 'mawking', music: 'adventure',
+    pages: [
+      { id: 'cave', text: '前面有一個大山洞！' },
+      { id: 'mouth', text: '不是山洞，是大嘴魔王！' },
+      { id: 'eaten', text: '他一口吃了車，也吃了爸爸！' },
+      { id: 'feed', ask: '給他吃＿！', all: true, options: [
+        { char: '蛙', emoji: '🐸', by: 'yang', hint: '蛙，虫字旁！', text: '他變成大蛙，跳到停不了！' },
+        { char: '豹', emoji: '🐆', by: 'yang', hint: '豹，豸字旁！', text: '他變成豹，跑太快撞到山！' },
+      ] },
+      { id: 'drive', text: '爸爸在他的肚子裡開車！' },
+      { id: 'inside', ask: '爸爸在裡面＿！', options: [
+        { char: '睡', emoji: '💤', by: 'eric', hint: '睡，目字旁！', text: '爸爸睡了，魔王也想睡了！' },
+        { char: '跳', emoji: '👟', by: 'eric', hint: '跳，足字旁！', text: '爸爸一跳，從嘴裡飛出來了！', ok: true },
+      ] },
+      { id: 'angry', text: '魔王氣了，一口吃了大山！' },
+      { id: 'huge', text: '他變成山，頭在雲上面！' },
+      { id: 'trick', ask: '快給他吃＿！', options: [
+        { char: '大', emoji: '🌙', by: 'yang', hint: '大，整個字一起來！', text: '他變大了，頭撞到月亮了！' },
+        { char: '小', emoji: '👑', by: 'yang', hint: '小，整個字一起來！', text: '他變小了，小小的一個！', ok: true },
+      ] },
+      { id: 'tiny', text: '大嘴魔王只有蟲那麼大！' },
+      { id: 'bite', text: '他想吃爸爸，可是嘴太小！' },
+      { id: 'cry', text: '他哭了，他的肚子好餓。' },
+      { id: 'last', ask: '給他一個＿！', options: [
+        { char: '豆', emoji: '🫘', by: 'yang', hint: '豆，整個字一起來！', text: '一個豆，他吃了三天！', ok: true },
+        { char: '餅', emoji: '🍪', by: 'yang', hint: '餅，食字旁！', text: '他住在餅裡，吃到睡了！', ok: true },
+        { char: '蛋', emoji: '🐣', by: 'yang', hint: '蛋，下面虫！', text: '小鴨出來了，叫他媽媽！', ok: true },
+      ] },
+    ],
+  },
 ]
 
 export const STORIES = SHARE ? ALL_STORIES.filter((s) => !HOME_STORIES.includes(s.id)) : ALL_STORIES

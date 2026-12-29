@@ -33,7 +33,7 @@ test('每本關節動畫故事各有四次選字、九張貼紙、三個可更�
       assert.ok(clip.cues.find(c=>c.say).at>2)
       const data=JSON.parse(fs.readFileSync('public/strokes/'+o.char+'.json'))
       assert.ok(data.strokes.length)
-      if(!'鼻石雨豆耳牙牛龜黑馬兔米火大小飛手丟鳥山犬水日目車魚鹿毛光'.includes(o.char))assert.ok(data.radStrokes?.length)
+      if(!'鼻石雨豆耳牙牛龜黑馬兔米火大小飛手丟鳥山犬水日目車魚鹿毛光土龍高月人'.includes(o.char))assert.ok(data.radStrokes?.length)
     }
   }
 })
@@ -64,7 +64,7 @@ test('films/ 的檔與登記表一一對上，劇本用到的動畫都有登記'
   const ids=REELS.map(reel=>reel.id)
   assert.equal(new Set(ids).size,ids.length,'同一本登記了兩次')
   // 共用的零件，不是一本書
-  const parts=['ReelKit.tsx','StoryReel.tsx','MoonArt.tsx','CrewKit.tsx']
+  const parts=['ReelKit.tsx','StoryReel.tsx','MoonArt.tsx','CrewKit.tsx','KingKit.tsx']
   for(const file of fs.readdirSync('src/story/films').filter(f=>f.endsWith('.tsx')&&!parts.includes(f))){
     const {reels}=await vite.ssrLoadModule('/src/story/films/'+file)
     assert.ok(reels?.length,file+' 沒有匯出 reels')

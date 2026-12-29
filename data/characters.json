@@ -19643,6 +19643,35 @@
       "media": [],
       "feedback": [],
       "scene": "zap"
+    },
+    {
+      "char": "魔",
+      "zhuyin": "ㄇㄛˊ",
+      "meaning": "demon; magic",
+      "emoji": "😈",
+      "words": [
+        {
+          "text": "大魔王",
+          "emoji": "😈"
+        },
+        {
+          "text": "魔法",
+          "emoji": "🪄"
+        },
+        {
+          "text": "魔術",
+          "emoji": "🎩"
+        }
+      ],
+      "concept": {
+        "object": "",
+        "morph": "",
+        "hook": "魔有一個大屋頂、兩棵樹，樹下躲著一個鬼：大魔王跑出來了！"
+      },
+      "status": "seed",
+      "priority": 546,
+      "media": [],
+      "feedback": []
     }
   ],
   "production": {
