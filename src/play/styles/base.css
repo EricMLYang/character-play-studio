@@ -26,6 +26,14 @@ html, body { overscroll-behavior: none; }
 button:disabled { cursor: default; }
 .boot { display: grid; place-items: center; height: 100%; font-size: 24px; opacity: .5; }
 
+/* 哪個畫面當掉時（Oops.tsx） */
+.oops { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; background: linear-gradient(#a4e3ff, #fff6cf 73%, #d8f4b6); }
+.oops img { width: min(44vh, 62vw); }
+.oops button { border-radius: 30px; font-weight: 900; }
+.oops-again { padding: 16px 38px; background: #fb673e; color: #fff; font-size: clamp(24px, 3.4vmin, 34px); box-shadow: 0 6px #c94533; }
+.oops-home { padding: 10px 24px; background: #fff; font-size: 19px; box-shadow: 0 4px #42304b23; }
+.oops small { position: absolute; inset: auto 12px 8px; text-align: center; font-size: 11px; opacity: .45; }
+
 .play { position: relative; height: 100%; overflow: hidden; }
 
 /* 背景是 stage.css 的舞台（以前是三顆模糊的軟球）；drift 小鎮的雲還在用 */

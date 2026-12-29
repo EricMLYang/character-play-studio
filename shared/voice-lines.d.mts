@@ -17,7 +17,7 @@ export const FIXED_LINES: Record<
   | 'pathRecall' | 'pathNew' | 'pathWrite' | 'pathFamily' | 'pathRead' | 'pathStory' | 'pathHome' | 'pathAllDone'
   | 'guideRescue' | 'guideLearn' | 'guideRead' | 'guideRest' | 'guideToy' | 'guideGrad' | 'guideTap' | 'guideNext' | 'guideTrace' | 'guideStroke' | 'guideNextChar' | 'guideLastChar' | 'guideFriends'
   | 'dayCard' | 'originSay' | 'pathWake' | 'wakeAsk' | 'wakeUp' | 'guessWho'
-  | 'puzzleHello' | 'puzzleRecap' | 'puzzlePicture' | 'puzzleNew' | 'puzzlePerfect' | 'clipAsk', string>
+  | 'puzzleHello' | 'puzzleRecap' | 'puzzlePicture' | 'puzzleNew' | 'puzzlePerfect' | 'clipAsk' | 'oops', string>
 export const PARTNER_SERVES: string[]
 /** 系統語音單獨唸會唸錯音的字 → 改唸哪個同音字 */
 export const READINGS: Record<string, string>

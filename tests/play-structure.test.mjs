@@ -229,3 +229,10 @@ test('收檔清單（import.meta.glob）不用「!」排除：Vite 會把新檔�
     .filter((f) => [...readFileSync(new URL(encodeURI(f), src), 'utf8').matchAll(/import\.meta\.glob(?:<[^(]*>)?\(([^)]*)\)?/g)].some((m) => /['"`]!/.test(m[1])))
   assert.deepEqual(bad, [], "改成 './!(index).ts' 這種寫法")
 })
+
+test('孩子端整個包在 Oops 裡：哪個畫面當掉了，看到的是跌倒的小豬和「再玩一次」，不是整片白', () => {
+  const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
+  assert.match(read('src/main.tsx'), /<Oops><PlayApp \/><\/Oops>/)
+  assert.ok(LINES && read('shared/voice-lines.mjs').includes("oops: '"), '那句話要有音檔')
+  assert.ok(existsSync(new URL('../public/hero/pig/dizzy.png', import.meta.url)))
+})

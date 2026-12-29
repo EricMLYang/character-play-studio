@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import PlayApp from './play/PlayApp'
+import Oops from './play/Oops'
 
 import { STANDALONE } from './lib/target'
 import { loadPlayerName } from './lib/playerName'
@@ -17,7 +18,7 @@ const isAnim = AnimLab && location.pathname.startsWith('/anim')
 void Promise.all([loadPlayerName(), loadGuideSwitch()]).finally(() => createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <Suspense fallback={<div className="boot">載入中…</div>}>
-      {isAnim ? <AnimLab /> : isStudio ? <StudioApp /> : <PlayApp />}
+      {isAnim ? <AnimLab /> : isStudio ? <StudioApp /> : <Oops><PlayApp /></Oops>}
     </Suspense>
   </React.StrictMode>,
 ))
