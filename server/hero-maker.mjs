@@ -56,7 +56,8 @@ export function listHeroes() {
       id, name: cfg?.name ?? (look?.includes('——') ? look.split('——')[0] : undefined) ?? old?.name ?? id,
       look: look ?? '', star: !!cfg, custom: id in custom, sheets, poses,
       missing: sheets.some((s) => s.tag === 'A') && !cfg ? TAGS.filter((t) => !sheets.some((s) => s.tag === t)) : [],
-      magenta: !!cfg && Object.values(cfg.sheets).some((s) => s.key === '#FF00FF'),
+      // 還沒切圖的（只先做 A 表）看上傳時記下的底色：Studio 的「補齊」拿這個當預設勾選
+      magenta: cfg ? Object.values(cfg.sheets).some((s) => s.key === '#FF00FF') : fs.existsSync(magentaFile(id)),
     }
   })
 }
