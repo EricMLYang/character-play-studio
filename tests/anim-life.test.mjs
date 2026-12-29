@@ -148,6 +148,31 @@ test('自動取景：劇本自己運鏡的時段照劇本', () => {
   assert.ok(Math.abs(cameraAt(clip, 1.99).z - cameraAt(clip, 2.01).z) < 0.05)
 })
 
+test('開場就定好的構圖（at 0、幾乎沒有漸變）：第 0 格就是那個樣子，不會先在別的地方再晃過來', () => {
+  // 沒有國字的戲（名字動畫、故事）從第 0 秒就在自動取景，以前會跟劇本的鏡頭疊在一起
+  const clip = clipOf({
+    builds: [],
+    moves: [{ at: 0.1, dur: 1, actor: 'pig', do: 'moveTo', to: { x: 50, y: 71 } }],
+    camera: [{ at: 0, dur: 0.01, do: 'zoom', amount: 1.4, to: { x: 110, y: 50 } }],
+  })
+  assert.ok(Math.abs(cameraAt(clip, 0).z - 1.4) < 0.01, `第 0 格就要推到 1.4 倍（${cameraAt(clip, 0).z}）`)
+  const first = viewAt(clip, 0)
+  for (const t of [0.02, 0.05, 0.1, 0.2, 0.3]) for (const side of ['x0', 'x1', 'y0', 'y1']) {
+    assert.ok(Math.abs(viewAt(clip, t)[side] - first[side]) < 0.5, `${t} 秒的 ${side}：${first[side]} → ${viewAt(clip, t)[side]}`)
+  }
+})
+
+test('一邊跳一邊換位置，兩個動作同時落地：只壓扁一次、腳邊的煙只揚一次', () => {
+  const clip = clipOf({
+    actors: [{ id: 'pig', emoji: 'hero:pig/idle', x: 60, y: 60, size: 14 }],
+    moves: [{ at: 1, dur: 0.4, actor: 'pig', do: 'moveTo', to: { x: 60, y: 71 } }, { at: 1, dur: 0.4, actor: 'pig', do: 'hop', amount: 7 }],
+  })
+  assert.equal(lifeOf(clip).get('pig').beats.filter((b) => b.kind === 'land').length, 1)
+  const keys = fxAt(clip, 1.5).map((f) => f.key)
+  assert.ok(keys.length >= 2)
+  assert.equal(new Set(keys).size, keys.length, '同一個代號畫兩次，React 會漏掉或多留一個')
+})
+
 test('國字拼好以後，鏡頭推近時國字整個還在畫面裡', () => {
   const clip = clipOf({ moves: [{ at: 7, dur: 1, actor: 'pig', do: 'hop' }, { at: 7.2, dur: 0.8, actor: 'pig', do: 'shake' }] })
   for (let t = 6; t < 10; t += 0.1) {

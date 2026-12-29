@@ -307,6 +307,7 @@ emoji 角色站在地板上：`y ≈ 77 − 0.42 × size`（size 13 → y 71）�
   現成的小工具在 `src/anim/shape.ts`：`smooth` 圓順的線、`dots` 一團圓點、`taper` 頭粗尾細、`rope` 帶描邊會長出來的帶子、`soundWaves` 吼聲、`windStreaks` 風、`raindrops` 雨。範例：海、湖、哭、根、麵、蛇。
 - **camera**：做完就回原狀 `{ at, dur, do: 'punch'|'shake', amount?, to? }`；會留下結果（維持到下一個）：
   `{ do: 'zoom', amount?(倍率，1 = 全景), to? | actor? }`、`{ do: 'follow', actor, amount? }`（跟拍）。視野永遠不會推出背景外面。
+  一開場就要的構圖寫 `at: 0, dur: 0.01`：從第 0 格就是那個樣子（舊劇本用負的 `at` 繞過，現在不必了）。
 - **lights**：`{ at, dur, level }`，0 正常、1 全黑、負數是白色閃光（相機閃光燈：-0.9 再 0.3 秒回到 0）
 - **glyph**：做完回原狀 `{ at, dur, do: 'wobble'|'pulse'|'shake' }`；會留下結果（國字讓位）：
   `{ at, dur, do: 'park', to?: {x,y}(國字中心，預設 {80, 21.5}), amount?(倍率，預設 0.55), ease? }` 與 `{ at, dur, do: 'home', ease? }`。

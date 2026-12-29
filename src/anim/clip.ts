@@ -659,7 +659,10 @@ export function lifeOf(clip: Clip): Map<string, Life> {
       // 劇本在落地那一刻自己寫了壓扁，或馬上又彈起來：不重複
       if (scripted(['squash'], tl - 0.12, tl + 0.15) || mine.some((o) => o.do === 'squash' && live(o, tl, tl + 0.01))) return
       if (scripted(['hop', 'bounce', 'drop'], tl - 0.05, tl + 0.1)) return
-      L.beats.push({ at: tl, d: 0.24, kind: 'land', k: 0.12 + 0.12 * clamp(h / 16) })
+      // 一邊跳一邊換位置，兩個動作同時落地：只壓扁一次、腳邊的煙也只揚一次
+      const k = 0.12 + 0.12 * clamp(h / 16), same = L.beats.find((b) => b.kind === 'land' && Math.abs(b.at - tl) < 0.01)
+      if (same) { same.k = Math.max(same.k, k); return }
+      L.beats.push({ at: tl, d: 0.24, kind: 'land', k })
       busy.push([tl, tl + 0.4])
     }
 
@@ -1281,6 +1284,12 @@ function keepGlyphInView(clip: Clip, t: number, cam: { z: number; cx: number; cy
   return { z, cx, cy, dx, dy, px, py }
 }
 
+/**
+ * 開場就定好的構圖（at 0、幾乎沒有漸變）：第 0 格就是那個樣子，自動取景也從頭讓開。
+ * 以前當成「從全景推過去」：第 0 格先放全景，接著 0.25 秒跟自動取景疊在一起，一開場畫面就晃到別的地方再回來。
+ */
+const isOpening = (c: CamLasting) => c.at <= 0 && c.dur <= 0.05
+
 const lastingOps = (clip: Clip) => (clip.camera ?? []).filter((c): c is CamLasting => c.do === 'zoom' || c.do === 'follow').sort((a, b) => a.at - b.at)
 
 /** 劇本自己寫的 zoom／follow 在 t 的鏡頭（沒寫就是全景）。 */
@@ -1296,7 +1305,7 @@ function scriptedCam(clip: Clip, lasting: CamLasting[], t: number, actors?: Acto
     const c = lasting[i]
     if (at < c.at) return stateAt(i - 1, at)
     const from = stateAt(i - 1, c.at)
-    const p = easeInOut(clamp(c.dur > 0 ? (at - c.at) / c.dur : 1))
+    const p = isOpening(c) ? 1 : easeInOut(clamp(c.dur > 0 ? (at - c.at) / c.dur : 1))
     const z = c.do === 'follow' ? (c.amount ?? 1.5) : (c.amount ?? 1.4)
     const center = c.do === 'follow' ? where(c.actor, at, { x: from.cx, y: from.cy })
       : c.to ?? where(c.actor, at, { x: HOME.cx, y: HOME.cy })
@@ -1458,7 +1467,7 @@ export function autoCamGrid(clip: Clip) {
   const ahead = new Float32Array(n)
   for (let i = n - 1, d = 1e9; i >= 0; i--) { d = hard[i] ? 0 : d + CAM_DT; ahead[i] = d }
   // 劇本開始推的那一刻：自動取景在劇本那一段 zoom／follow 的時間裡慢慢退掉（兩個疊在一起，畫面不會跳）
-  const handoff = (t: number) => lasting.find((c) => t >= c.at && t <= c.at + Math.max(c.dur, 0.25) && scriptedCam(clip, lasting, c.at - 0.001).z <= 1.005)
+  const handoff = (t: number) => lasting.find((c) => !isOpening(c) && t >= c.at && t <= c.at + Math.max(c.dur, 0.25) && scriptedCam(clip, lasting, c.at - 0.001).z <= 1.005)
   for (let i = 0, since = 1e9, sinceScript = 1e9, held = 1; i < n; i++) {
     const t = i * CAM_DT
     since = hard[i] ? 0 : since + CAM_DT
