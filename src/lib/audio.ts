@@ -10,45 +10,87 @@ import { withName } from './playerName'
 type Item = { file: string; dur: number }
 
 let items: Record<string, Item> = {}
-const buffers = new Map<string, Promise<AudioBuffer | null>>()
 let current: { stop: () => void } | null = null
 /** 音檔唸到幾點（performance.now 的毫秒）；isSpeaking 用 */
 let speakingUntil = 0
 
-if (typeof fetch !== 'undefined' && typeof window !== 'undefined') {
-  fetch('/voice/index.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.items) items = j.items }).catch(() => {})
+/** 抓音檔清單。沒抓到就等久一點再試（1、2、4……32 秒）：只試一次的話，網路斷一下，整場就都變成系統朗讀 */
+function loadList(wait = 1000) {
+  fetch('/voice/index.json')
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.statusText))))
+    .then((j) => { if (j?.items) items = j.items })
+    .catch(() => { if (wait <= 32_000) setTimeout(loadList, wait, wait * 2) })
 }
+if (typeof fetch !== 'undefined' && typeof window !== 'undefined') loadList()
 
 /** 音檔長度（秒）；沒有音檔回 undefined。 */
 export const voiceDuration = (text: string) => items[withName(text)]?.dur
 
-function load(text: string): Promise<AudioBuffer | null> {
-  const item = items[text]
-  if (!item) return Promise.resolve(null)
-  let p = buffers.get(item.file)
+// ---------- 音檔放在哪 ----------
+// 抓下來的原檔一句約 20KB，留著；解開的聲音一秒 0.2MB（原檔的二十倍），只留最近用到的 KEEP 句，要唸時再解只要幾毫秒。
+// 以前解開的全部留到關掉為止：進一次搞怪字就 70MB，玩越久佔越多（2026-12-30 量的）。
+const KEEP = 48
+/** 這麼多句以內是馬上要唸的，先解開；再長的（書架上每一本的書名）只先抓下來 */
+const SOON = 12
+/** 先抓著等的，一次抓幾個 */
+const LANES = 3
+const files = new Map<string, Promise<ArrayBuffer | null>>()
+/** 順序就是多久沒用到，最前面的最久 */
+const opened = new Map<string, Promise<AudioBuffer | null>>()
+let waiting: string[] = []
+let busy = 0
+
+function grab(file: string) {
+  let p = files.get(file)
   if (!p) {
-    p = fetch(`/voice/${item.file}`)
+    p = fetch(`/voice/${file}`)
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.statusText))))
-      .then((buf) => { const ac = audioContext(); return ac ? ac.decodeAudioData(buf) : null })
-      .catch(() => null)
-    buffers.set(item.file, p)
+      // 網路斷一下沒抓到：不要記著，下次再抓
+      .catch(() => { files.delete(file); return null })
+    files.set(file, p)
   }
   return p
 }
 
-/** 先把等一下會唸的句子抓下來解碼，開口時不用等。 */
-export function preloadVoice(texts: (string | undefined)[]) {
-  for (const raw of texts) {
-    const t = raw && withName(raw)
-    if (t && items[t]) void load(t)
+function open(file: string) {
+  let p = opened.get(file)
+  opened.delete(file)
+  p ??= grab(file)
+    // 解開會把原檔用掉，給它一份拷貝
+    .then((data) => (data && audioContext()?.decodeAudioData(data.slice(0))) || null)
+    .catch(() => null)
+    .then((buffer) => { if (!buffer) opened.delete(file); return buffer })
+  opened.set(file, p)
+  if (opened.size > KEEP) opened.delete(opened.keys().next().value!)
+  return p
+}
+
+function pump() {
+  while (busy < LANES && waiting.length) {
+    const file = waiting.shift()!
+    if (files.has(file)) continue
+    busy++
+    void grab(file).then(() => { busy--; pump() })
   }
+}
+
+/**
+ * 先把等一下會唸的句子抓下來，開口時不用等。
+ * 一長串的要排隊：字的家族一進門就要五百句，全部一起抓的話，他馬上點的那一句會排在五百句後面。
+ * 要唸的那句（say）不用排，直接抓；換到別的畫面時，新的那一串排前面。
+ */
+export function preloadVoice(texts: (string | undefined)[]) {
+  const wanted = [...new Set(texts.flatMap((raw) => (raw && items[withName(raw)]?.file) || []))]
+  if (wanted.length <= SOON) { wanted.forEach((file) => void open(file)); return }
+  waiting = [...wanted, ...waiting.filter((file) => !wanted.includes(file))]
+  pump()
 }
 
 function playFile(text: string, volume: number) {
   let source: AudioBufferSourceNode | null = null
   let cancelled = false
   current = { stop: () => { cancelled = true; try { source?.stop() } catch { /* 已經停了 */ } } }
-  void load(text).then((buffer) => {
+  void open(items[text].file).then((buffer) => {
     const ac = audioContext()
     if (cancelled || !ac) return
     if (!buffer) { speak(text, 0.75, volume); return }

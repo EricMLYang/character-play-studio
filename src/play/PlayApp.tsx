@@ -105,15 +105,22 @@ export default function PlayApp() {
   }, [])
 
   useEffect(() => {
-    getLibrary().then((l) => {
+    let again = 0, gone = false
+    const load = () => getLibrary().then((l) => {
       setParts(l.parts)
       setSounds(l.characters)
       setLib(l)
       setProgress(replayPending({ ...EMPTY, ...l.progress }, l.progress.completedEvents))
       sync()
-    }).catch(() => setError('暫時開不起來，請確認服務已啟動後重新整理。'))
+    }).catch(() => {
+      if (gone) return
+      // 他讀不懂這行字、也不會重新整理：每三秒自己再試，Mac 睡醒、Wi-Fi 慢半拍都會自己好
+      setError('連不上，正在再試一次…（請確認 Mac 開著、服務有啟動）')
+      again = window.setTimeout(load, 3000)
+    })
+    void load()
     window.addEventListener('online', sync)
-    return () => window.removeEventListener('online', sync)
+    return () => { gone = true; clearTimeout(again); window.removeEventListener('online', sync) }
   }, [sync])
 
   /** 他在詞語拼圖拼過的詞（字卡頁的語詞旁邊標拼圖） */
