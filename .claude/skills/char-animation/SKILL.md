@@ -57,6 +57,8 @@ npx tsc -b && npm test
 npm run anim:check -- 字1 字2   # 檢查唸字次數與時機、筆畫有沒有漏、角色 id 與主角圖、國字完成後有沒有被擋住或被鏡頭切掉、效果有沒有出界
 ```
 
+最後跑 `npm run ipad:check -- --char 字1字2`：同一格用 Chrome 和 Safari 引擎（iPad）各畫一次，列出哪裡不一樣、哪一支會卡。
+
 `anim:check` 的「錯誤」一定要修；「注意」看情況：東西飛過字前面不到 0.5 秒、刻意從畫面外進來的效果可以留著。
 唸字的「會被打斷」是用**真實音檔長度**算的（`public/voice/index.json`，dev server 開著就會自動把新劇本的句子做好；
 沒有就先跑 `npm run voice`），所以這一項要認真修：把下一句往後挪，或把前一句提早。
@@ -283,7 +285,7 @@ ffmpeg -i 字-old.mp4 -i 字-new.mp4 -filter_complex hstack -c:v libx264 -pix_fm
 `night`（月亮＋星星，天空顏色要夠深）、`forest`（樹林剪影）、`track`（觀眾席＋跑道線）。故事發生在哪就選哪個，每批盡量不要都一樣。
 emoji 角色站在地板上：`y ≈ 77 − 0.42 × size`（size 13 → y 71）。
 
-- **actors**：`{ id, emoji, x, y, size, hidden?, flip?, float?(不畫影子), top?(畫在關燈黑幕上), tint?(CSS filter), pivot?('center'：旋轉以自己中心為支點) }`。陣列順序＝繪製順序。
+- **actors**：`{ id, emoji, x, y, size, hidden?, flip?, float?(不畫影子), top?(畫在關燈黑幕上), tint?(CSS filter 的寫法：brightness、saturate、sepia、hue-rotate、grayscale、contrast、invert、opacity、drop-shadow、blur；Safari 也看得到，見 src/anim/Tinted.tsx), pivot?('center'：旋轉以自己中心為支點) }`。陣列順序＝繪製順序。
   - **把東西分成兩半 `half: 'left' | 'right'`**：只畫圖的左半／右半（正中間直直切開，切口有描邊，擋字與影子只算那半邊）。同一張圖放兩個角色疊在同一個位置就是整個，各自 `moveTo` 往兩邊就分開了；`swap` 可以帶 `half`（`'whole'` 回到整張），例如劈開時換成 `prop:watermelon-half` 整張。樣板：「分」。
   - **橫著切 `half: 'top' | 'bottom'` ＋ `cut`**（從圖的最上面往下算的比例，預設 0.5）：只畫上面一截／下面一截。上面那截沒有腳、不畫影子。 `swap` 也可以帶 `cut` 換切的位置——同一張圖一口一口被吃短（整棵→半棵→菜梗），樣板：「菜」。
     把身體跟腳分開、中間接 fx `tube`，就是伸長的腿（樣板：「腿」，機器人身體 `cut: 0.77`、腳 `cut: 0.8`）。

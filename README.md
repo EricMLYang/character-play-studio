@@ -329,6 +329,8 @@ skyshot: { school: 'star', name: '一箭穿三星', icon: '🏹', lead: ['nock',
    部件要落在戲裡的東西上就寫 `spots`；提示說的部件跟部首不同就寫 `pieces`（核對 `public/strokes` 的筆順）；主角吃掉道具或跑離落點加 `quickReturn`。欄位說明在 `ReelKit.tsx` 的 `Reel`。
    檔名就是故事代號，不分大小寫（`wordthief` → `WordThief.tsx`），打開那一本才會載。同一位主角的兩本書可以放同一個檔、共用場景（例如 `Comet.tsx`），代號要寫進 `films/load.ts` 的 `TWO_IN_ONE`。`StoryReel.tsx` 不用改；沒寫的字照它的共用規則（`PIECES`、`spotOf`，沒有部首資料的字整個飛）。
 4. 做完跑 `npm run story:walk -- <故事 id> --shots`：真的在孩子端讀一遍（選字、推部件、換結局），看每一步的截圖。
+   再跑 `npm run ipad:check -- <故事 id>`：Safari 畫得一不一樣、哪一段會卡。變黑、變綠用 `KingKit.tsx` 的 `Dark`（蓋剪影），不要自己包 `<filter>`；
+   一張圖要染色用 `src/anim/Tinted.tsx` 的 `TintedImage`。
 5. 驗收用 `npm run story:check -- <故事 id>` 與 `tests/story-reels.test.mjs`（書單從登記表來，會擋：選字與貼紙數不對、哪一段畫不出來、表裡寫了這本沒用到的字、播放器裡寫死書的代號）。
 
 **🖋️ 偷字怪系列（2026-12-29，五本連著看）**　《偷字怪來了》《路不見了》《海不見了》《鐵手跑了》《我是誰》。偷字怪專偷部件，五位隊員的能力就是一個部件（火牙狼火、大浪象氵、鐵手猴扌、飛腿鹿⻊），最後發現偷字怪自己是少了一點的「我」。
@@ -658,6 +660,8 @@ npm run story:walk                  # 在真正的孩子端把每一本故事從
 npm run story:walk -- cold --shots  # 只走一本，每一步截圖拼成一張；--phone 走手機直放
 npm run play:poke                   # 照小孩的樣子把每個畫面、四種尺寸各亂按一通，列出當掉、頁面錯誤、按鈕跑出畫面（約四分鐘）
 npm run play:poke -- battle town    # 只按這幾個；--viewport 390x844、--secs 60、--seed 7
+npm run ipad:check -- cold          # 同一格用 Chrome 和 Safari 引擎（跟 iPad 同一套，Mac 內建）各畫一次，列出哪裡不一樣、哪一段會卡
+npm run ipad:check -- --char 窗燈   # 字的動畫；--name nian 主角館；--all 全部（只比畫面，約五分鐘）
 npm run snap -- save              # 重整畫面程式之前：把故事屋動畫、番外篇、搞怪字、造詞工廠逐格存成基準（.snap/）
 npm run snap                      # 改完再比：列出哪一段、哪個時間點不一樣
 npm run dev:test  # http://127.0.0.1:5181/studio，獨立測試字庫，Ctrl+C 後清理
@@ -669,6 +673,10 @@ PORT=5198 npm run play    # 想同時開好幾個版本比對時換埠
 `npm run snap` 用伺服器端渲染畫出每一格（不開瀏覽器、不碰紀錄、不出聲），整段 SVG 一個字元都要一樣；
 只該搬程式、不該改畫面的重整，改前存、改完比到「跟基準一樣」才算數。比不到的是聲音和筆畫（SSR 還沒載入筆畫，部件卡顯示整個字）。
 `npm run snap -- reel` 只比一種（reel 故事屋關節動畫、extra 番外篇、gag 搞怪字、factory 造詞工廠），要加別的畫面寫在 `scripts/snap.mjs` 的 `SURFACES`。
+
+**動畫在 iPad 上的兩件事**（2026-12-30 用 Safari 引擎比出來的，`npm run ipad:check` 會抓）：
+- SVG 裡面的東西寫 CSS 的 `filter: brightness()…`，Safari 完全不理。劇本的 `tint` 照寫沒關係，播放器會換成它認得的（`src/anim/Tinted.tsx`）；自己畫的用 `<Tinted>`。
+- SVG 自己的 `<filter>` Safari 認得，但每一格都重算：包住一大塊就只剩每秒 13～20 格。會動的畫面裡盡量不用，模糊改用漸層、染色先存成圖。
 
 手機版要實測的話，在 `npm run play` 開著的頁面裡塞一個 iframe 指回同一個網址，寬高設成
 **390×844（直的）與 844×390（橫的）兩種**（Chrome 的視窗縮放在這台機器上沒作用）。

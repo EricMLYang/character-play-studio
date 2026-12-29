@@ -5,6 +5,7 @@
 ## 日常規矩
 - 改完跑 `npm test`、`npx tsc -b`；動到孩子端就 `npm run app:build` 確認 iPad 版還打包得起來。
 - 動到某個遊戲的畫面，再跑 `npm run play:poke -- <畫面>`（亂按、四種尺寸）；動到故事屋的跑 `npm run story:walk -- <故事>`（從頭讀到尾）。兩個都不碰孩子的紀錄，不用先開 `npm run play`。
+- 做了新動畫或改了動畫播放器，跑 `npm run ipad:check -- <故事>`（字用 `--char`、主角館用 `--name`）：平常都用 Chrome 看，iPad 的 Safari 畫出來可能不一樣、會卡。
 - Commit 直接進 `main`，逐一 stage 檔案（不要 `git add -A`）。`data/characters.json` 常有伺服器寫入的變動，不是你的產出就別一起 commit。
 - 試玩孩子端一律用 `npm run play`（隔離的資料目錄）。直接開 5180 玩會寫進小孩的真實紀錄 `data/progress.json`。
 - `npm run play` 用完就關，不要用 nohup 丟在背景。它的 Studio 存不下來（伺服器會擋、頂上有紅條）；家長的網址永遠是 5180（#298：開著沒關三天，21 支上架影片差點不見）。

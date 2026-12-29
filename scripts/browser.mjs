@@ -50,7 +50,8 @@ export async function openLab(prefix, { chromeArgs = [] } = {}) {
     try { await server?.close() } catch { /* 已經關了 */ }
     fs.rmSync(storage, { recursive: true, force: true, maxRetries: 3 })
   }
-  process.on('SIGINT', async () => { await close(); process.exit(130) })
+  // Ctrl+C、被 timeout 停掉、派工的那一頭先走了（disconnect），都要收乾淨：不然 Chrome 和一份 80MB 的暫存會一直留著
+  for (const [event, code] of [['SIGINT', 130], ['SIGTERM', 143], ['disconnect', 1]]) process.once(event, async () => { await close(); process.exit(code) })
   try {
     const port = await freePort()
     // hmr 關掉：跑到一半有人存檔，頁面也不會被重新載入
@@ -197,7 +198,8 @@ export async function stitch(sheetPage, shots, title, { cols, small = false, typ
     g.fillText(${JSON.stringify(title)}, gap + 6, head / 2 + 3)
     imgs.forEach((img, i) => {
       const x = gap + (i % cols) * (w + gap), y = head + gap + Math.floor(i / cols) * (h + gap)
-      g.drawImage(img, x, y)
+      // 大小照第一張（Safari 引擎截的圖是兩倍大）
+      g.drawImage(img, x, y, w, h)
       const label = shots[i].label
       g.font = 'bold ${small ? 16 : 22}px Menlo, "PingFang TC", monospace'
       const tw = g.measureText(label).width

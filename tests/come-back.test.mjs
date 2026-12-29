@@ -36,6 +36,7 @@ test('會動的畫面都走 runClock，不要自己拿「現在 − 開始」當
     'src/lib/frameClock.ts': '時鐘本身',
     'src/play/Stage.tsx': '手指移動，一格只套一次',
     'src/play/PushPart.tsx': '部件飛進去，三分之一秒就結束',
+    'src/anim/IpadCheck.tsx': '量每一格要多久，不是在播',
   }
   const walk = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((f) => f.isDirectory() ? walk(`${dir}/${f.name}`) : [`${dir}/${f.name}`])
   const own = walk('src').filter((f) => /\.tsx?$/.test(f) && fs.readFileSync(path.join(ROOT, f), 'utf8').includes('requestAnimationFrame'))

@@ -30,7 +30,7 @@
 | `/emoji3d/` | Fluent 3D emoji（MIT；漸層減色會出顆粒，沒壓） | 20 MB |
 | `/strokes/` | 筆順資料（hanzi-writer-data） | 1.2 MB |
 
-估計 App 大小約 **310 MB**，iPad 裝得下，不用另外下載內容。
+App 大小約 **805 MB**（2026-12-30 實測 `npm run app:build`：字 546 個、影片圖片 138 個 317 MB、語音 12502 句、主角圖 2770 張、道具圖 671 張），iPad 裝得下，不用另外下載內容。上表是 2026-10 的數字。
 （2026-11-15 實測 `npm run app:build`：字 380 個、素材 104 個（195 MB），共 **369 MB**；壓主角／道具圖、拿掉 `.work/` 之前約 460 MB。上表 media、voice 的數字是當初的估計。）
 
 其他有利條件：
@@ -97,7 +97,7 @@
 - iPad 支援四個方向，或宣告「需要全螢幕」，不然上傳驗證會失敗
 - 加密聲明 `ITSAppUsesNonExemptEncryption = NO`，上傳時就不會每次被問
 - 隱私清單（`PrivacyInfo.xcprivacy`）：宣告不追蹤、不收集資料；存檔用到的系統 API 照規定寫上用途
-- 最低 iOS 版本：看小孩那台 iPad 的版本決定
+- 最低 iOS 版本：看小孩那台 iPad 的版本決定。畫面用到 `color-mix()`、`:has()`，至少要 iPadOS 16.2（2026-12-30 查的）
 
 **(4) 打包腳本預先寫好**
 - 免費版：`npx cap run ios`，直接裝到接上的 iPad

@@ -139,6 +139,7 @@ npm run anim:shot -- --name dino,wolf --tag final --width 400 --cols 6 --rows 7 
 - [ ] 道具站在該站的地方（車在坡上、警燈在頭上，不是飄在半空）
 - [ ] 亮相時主角佔畫面高度 40% 以上
 
+收工前跑 `npm run ipad:check -- --name <id>`：用 Safari 引擎（iPad）畫出來一不一樣、會不會卡。
 Chrome 分頁在背景時動畫不會跑，驗動畫一律用 `anim:shot`。試播頁：`/anim?name=<id>`。
 你聽不到聲音：名字唸的時機用 `names:check` 驗；發音（多音字：警「長」唸 ㄓㄤˇ）與音效請使用者戴耳機確認。
 

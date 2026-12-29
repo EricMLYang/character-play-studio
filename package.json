@@ -23,6 +23,7 @@
     "story:check": "node scripts/story-check.mjs",
     "story:walk": "node scripts/story-walk.mjs",
     "play:poke": "node scripts/play-poke.mjs",
+    "ipad:check": "node scripts/ipad-check.mjs",
     "snap": "node scripts/snap.mjs",
     "audit": "node scripts/audit.mjs",
     "names:check": "node scripts/names-check.mjs",
