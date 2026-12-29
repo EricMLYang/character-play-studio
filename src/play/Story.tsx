@@ -520,8 +520,8 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
               <div className="shelf-card">
               <button className="story-cover" onClick={open} aria-label={b.open ? `讀「${b.story.title}」` : `「${b.story.title}」還沒打開`}>
                 <span className="story-cover-art" aria-hidden>
-                  <img src={coverSrc(b.story, b.open)} alt="" draggable={false} />
-                  <Emoji emoji={b.story.emoji} className="story-cover-emoji" />
+                  <img loading="lazy" src={coverSrc(b.story, b.open)} alt="" draggable={false} />
+                  <Emoji lazy emoji={b.story.emoji} className="story-cover-emoji" />
                 </span>
                 <b className="story-cover-title">{b.story.title}</b>
                 <span className="story-cover-tag">{!b.open ? (few ? `🔒 再認識 ${b.need.length} 個字` : '🔒') : tab==='gifts'&&gift?'🎁 看彩蛋':tab==='last'&&last?'⭐ 補貼紙':saved?'▶ 接著讀 '+(saved.index+1)+'/'+b.story.pages.length : b.count === 0 ? '🆕 新故事' : missing(b) ? `讀過 ${b.count} 次` : '👑 全部找到'}</span>
@@ -537,7 +537,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
               {gift&&tab!=='gifts'&&<button className="shelf-link gift" onClick={()=>showSecret(b)}>🎁 {EXTRAS[id].title}</button>}
               {b.open
                 ? <button disabled={!b.count} onClick={()=>begin(b,undefined,last?'last':'album')} className="story-stickers" aria-label={`貼紙 ${b.stickers.filter((s) => s.got).length} / ${b.stickers.length}`}>
-                    {b.stickers.map((s) => <span key={s.beat} className={'story-dot' + (s.got ? ' got' : '')} aria-hidden>{s.got ? <Emoji emoji={s.emoji} /> : '?'}</span>)}
+                    {b.stickers.map((s) => <span key={s.beat} className={'story-dot' + (s.got ? ' got' : '')} aria-hidden>{s.got ? <Emoji lazy emoji={s.emoji} /> : '?'}</span>)}
                   </button>
                 : <div className="story-need">
                     <span>先認識</span>
@@ -708,8 +708,12 @@ export function coverSrc(story: Tale, open = true) {
   return art.startsWith(PROP_PREFIX) ? propSrc(art) : `/hero/${art.slice('hero:'.length)}.png`
 }
 
-/** 有 3D 圖就用圖（貼紙放大了才好看），沒有就用 emoji 字 */
-function Emoji({ emoji, className = '' }: { emoji: string; className?: string }) {
+/**
+ * 有 3D 圖就用圖（貼紙放大了才好看），沒有就用 emoji 字。
+ * lazy 給書架用：一百多本的封面與貼紙一次全載要一百多 MB（iPad 吃不消），捲到才載。loading 一定要寫在 src 前面，
+ * React 照順序設，src 先設好就已經開始載了。
+ */
+function Emoji({ emoji, className = '', lazy = false }: { emoji: string; className?: string; lazy?: boolean }) {
   const art = emojiArt(emoji)
-  return art ? <img className={`story-emoji ${className}`} src={art} alt="" draggable={false} /> : <span className={`story-emoji ${className}`}>{emoji}</span>
+  return art ? <img loading={lazy ? 'lazy' : undefined} className={`story-emoji ${className}`} src={art} alt="" draggable={false} /> : <span className={`story-emoji ${className}`}>{emoji}</span>
 }

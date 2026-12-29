@@ -223,10 +223,10 @@ export default function Names({ library, progress, onBack, onDone }: {
             <button key={c.name.id} className={'names-card' + (c.count ? ' got' : ' todo') + (c.redo ? ' redo' : '') + (stamped === c.name.id ? ' stamped' : '')} style={{ ['--i' as any]: i }}
               data-name={c.name.id} data-got={c.count ? '1' : '0'} data-new={c.redo ? '1' : '0'}
               onClick={() => open(c)} aria-label={c.name.text + (c.count ? '，拿到了' : '') + (c.redo ? '，有新的動畫' : '')}>
-              <span className="names-card-art" aria-hidden><Emoji emoji={c.name.emoji} /></span>
+              <span className="names-card-art" aria-hidden><Emoji lazy emoji={c.name.emoji} /></span>
               <b className="names-card-title">{c.name.text}</b>
               <span className="names-card-parts" aria-hidden>
-                {c.name.parts.map((p, k) => <i key={k} className="names-card-part" data-part={k}><Emoji emoji={p.emoji} /></i>)}
+                {c.name.parts.map((p, k) => <i key={k} className="names-card-part" data-part={k}><Emoji lazy emoji={p.emoji} /></i>)}
               </span>
               {c.count > 0 && <span className="names-card-got" aria-hidden><Emoji emoji="⭐" /></span>}
               {c.redo && <span className="names-card-new" aria-hidden>🆕</span>}
@@ -364,8 +364,8 @@ function NameStage({ clip, run, onTime, onEnd }: { clip: Clip; run: number; onTi
   )
 }
 
-/** 有 3D 圖或專門畫的圖（prop:）就用圖（emojiArt），沒有就用 emoji 字。牆、拼字、亮相所有的主角與圖位都走這裡，大小一樣是 1em */
-function Emoji({ emoji, className = '' }: { emoji: string; className?: string }) {
+/** 有 3D 圖或專門畫的圖（prop:）就用圖（emojiArt），沒有就用 emoji 字。牆、拼字、亮相所有的主角與圖位都走這裡，大小一樣是 1em。lazy：牆上那幾十張捲到才載（loading 要寫在 src 前面，見 Story.tsx 的 Emoji） */
+function Emoji({ emoji, className = '', lazy = false }: { emoji: string; className?: string; lazy?: boolean }) {
   const art = emojiArt(emoji)
-  return art ? <img className={`names-emoji ${className}`} src={art} alt="" draggable={false} /> : <span className={`names-emoji ${className}`}>{emoji}</span>
+  return art ? <img loading={lazy ? 'lazy' : undefined} className={`names-emoji ${className}`} src={art} alt="" draggable={false} /> : <span className={`names-emoji ${className}`}>{emoji}</span>
 }

@@ -61,7 +61,7 @@ export default function Picker({ pair, onPair, speak, onStart }: {
       <div className="duel-roster">
         {ROSTER.map((f) => (
           <button key={f.id} aria-pressed={pair.includes(f)} className={'side' + pair.indexOf(f)} onClick={() => choose(f)}>
-            <img src={art(f, f.base)} alt="" loading="lazy" /><strong>{withName(f.name)}</strong>
+            <img loading="lazy" src={art(f, f.base)} alt="" /><strong>{withName(f.name)}</strong>
             {pair.includes(f) && <small>{pair[0] === f ? L.you : L.foe}</small>}
           </button>
         ))}

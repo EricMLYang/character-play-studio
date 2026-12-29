@@ -118,7 +118,7 @@ function HeroDetail({ hero, bust, busy, onStarted, onError }: { hero: HeroInfo; 
         <figure key={s.file} className="st-hero-sheet">
           <figcaption>{s.tag} 表・{SHEET_TITLE[s.tag] ?? SHEET_TITLE.G}</figcaption>
           <div className="st-hero-sheet-img">
-            <img src={`/hero-sheets/${s.file}?${bust}`} alt={`${hero.name} ${s.tag} 表`} loading="lazy" />
+            <img loading="lazy" src={`/hero-sheets/${s.file}?${bust}`} alt={`${hero.name} ${s.tag} 表`} />
             <ol>{Array.from({ length: 9 }, (_, i) => <li key={i} title={s.cells[i] ?? ''}><span>{s.poses[i] ?? ''}</span></li>)}</ol>
           </div>
         </figure>
@@ -128,7 +128,7 @@ function HeroDetail({ hero, bust, busy, onStarted, onError }: { hero: HeroInfo; 
         <h4>切好的姿勢（{hero.poses.length}）<span className="st-dim">劇本寫 hero:{hero.id}/姿勢名</span></h4>
         <div className="st-hero-poses">
           {hero.poses.map((p) => (
-            <figure key={p}><img src={`/hero/${hero.id}/${p}.png?${bust}`} alt="" loading="lazy" /><figcaption>{p}</figcaption></figure>
+            <figure key={p}><img loading="lazy" src={`/hero/${hero.id}/${p}.png?${bust}`} alt="" /><figcaption>{p}</figcaption></figure>
           ))}
         </div>
       </>}
