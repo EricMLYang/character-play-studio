@@ -15,6 +15,7 @@ import type { CharEntry, Progress, StoryAnswer } from '../types'
 import AnimPlayer from '../anim/AnimPlayer'
 import { PROP_PREFIX, propSrc, type Clip } from '../anim/clip'
 import { hasScenes, loadScenes, type Scenes } from '../story/scenes'
+import { loadReel } from '../story/films/load'
 import { lineOf } from '../story/scene'
 import { preloadVoice, say, stopSpeech, lasts } from '../lib/audio'
 import { withName } from '../lib/playerName'
@@ -153,7 +154,9 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
   useEffect(() => {
     preloadVoice([...Object.values(STORY_FIXED), ...shelf.map((b) => b.story.title)])
     if (!gate && !direct) say(STORY_FIXED.storyHello, RATE)
-    return () => { openingId.current++; clear(); stopSpeech(); holdCelebrations(false) }
+    // 他還在挑書的時候，先把關節動畫的播放器載好（films/load.ts）
+    const warm = window.setTimeout(() => { loadReel().catch(() => {}) }, 600)
+    return () => { clearTimeout(warm); openingId.current++; clear(); stopSpeech(); holdCelebrations(false) }
   }, [])
   // 故事還在演的時候，加冕、寶箱先等（跟魔法筆一樣）；讀完或回書架就放行
   useEffect(() => { holdCelebrations(Boolean(gate) || (Boolean(reading) && step !== 'done')) }, [gate, reading, step])

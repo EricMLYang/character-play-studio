@@ -5,6 +5,7 @@ import * as sfx from '../lib/sfx'
 import { FOLEY, foley, preloadFoley, type Foley } from '../lib/foley'
 import Scenery, { FloorDecor, Foreground, Ground, isDark } from './Scenery'
 import { swipe } from './shape'
+import { loadReel } from '../story/films/load'
 import { EMOJI_3D } from './emoji3d'
 import { PROP_BOX } from './props'
 import { FLIP_3D } from './flip3d'
@@ -13,7 +14,7 @@ import './anim.css'
 
 const isFoley = (name: string): name is Foley => (FOLEY as readonly string[]).includes(name)
 
-const StoryReel = lazy(() => import('../story/films/StoryReel'))
+const StoryReel = lazy(loadReel)
 
 /**
  * 播放一份劇本。畫面只看 t：播放時用 rAF 推進 t，拖曳或 frozenAt 時直接指定 t。
