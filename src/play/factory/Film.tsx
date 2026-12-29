@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import { Actor } from '../gag/Actor'
+import Tinted from '../../anim/Tinted'
 import { clamp } from '../gag/gesture'
 import { runClock } from '../../lib/frameClock'
 import type { Theme } from '../../../shared/factory.mjs'
@@ -75,7 +76,7 @@ export function FilmFrame({theme,word,t}:{theme:Theme;word:string;t:number}){
         <path d="M114 332L285 158H452L663 332Z" fill="#835467" stroke={ink} strokeWidth="7"/>
         <path d="M249 199L285 158H452L512 208Q471 176 450 234Q385 162 350 217T249 199" fill="#ff743e"/>
         {Array.from({length:15},(_,i)=><circle key={i} cx={366+sin(i*8)*p*139} cy={149-p*68+cos(i)*65+q*125} r={p*(9+i%5)} fill={i%2?'#ff5839':'#ffe350'}/>)}
-        <g style={{filter:`grayscale(${q}) brightness(${1-.61*q})`}}>{hero(362+256*q,154-131*sin(PI*p)+87*q,360*p,.72)}</g>
+        <Tinted css={`grayscale(${q}) brightness(${1-.61*q})`}>{hero(362+256*q,154-131*sin(PI*p)+87*q,360*p,.72)}</Tinted>
         <Prop x={622} y={127} size={53*u}>💨</Prop>
       </>
       case '火箭':return <>

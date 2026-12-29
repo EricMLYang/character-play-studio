@@ -4,6 +4,7 @@ import { preloadVoice, say } from '../lib/audio'
 import * as sfx from '../lib/sfx'
 import { FOLEY, foley, preloadFoley, type Foley } from '../lib/foley'
 import Scenery, { FloorDecor, Foreground, Ground, isDark } from './Scenery'
+import Tinted, { TintedImage } from './Tinted'
 import { swipe } from './shape'
 import { loadPlayer } from '../story/films/load'
 import { EMOJI_3D } from './emoji3d'
@@ -159,28 +160,34 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
     // 身體中心離腳底多高（已經壓扁／拉長過）：以中心轉就先移到這裡、轉完再移回來
     const hc = a.size * 0.42 * Math.abs(sy)
     const spin = a.rc ? ` translate(0 ${-hc}) rotate(${a.rc}) translate(0 ${hc})` : ''
-    // 白色貼紙描邊＋軟陰影：emoji 看起來像一張張立體貼紙，不再平貼在背景上
-    const filter = [a.tint, art === '3d' ? SOFT : STICKER, a.glow && `drop-shadow(0 0 ${2 + a.glow * 4}px #FFD400) brightness(${1 + a.glow * 0.6})`].filter(Boolean).join(' ')
+    const special = a.half ? undefined : actorArt?.(a.emoji, a.size, t)
+    // 只畫一半的：顏色染在整張圖上再切，外框的光（drop-shadow）等切完才加，才會沿著切口走
+    const cutAt = a.half ? (a.tint ?? '').search(/drop-shadow/) : -1
+    const [dyeing, edge] = cutAt < 0 ? [a.tint, ''] : [a.tint!.slice(0, cutAt), a.tint!.slice(cutAt)]
+    const body = a.half
+      ? <Tinted css={edge} size={a.size}>
+          {/* 只畫左半或右半（把東西分成兩半）、上面或下面一截（身體跟腳分開）：clipPath 在角色自己的座標裡，翻面、旋轉都跟著走 */}
+          <clipPath id={`half${uid}-${a.id}`}>
+            {isEgg(a.emoji)
+              ? <path d={eggHalf(a.half, a.cut ?? 0.5, a.size)} />
+              : a.half === 'top' || a.half === 'bottom'
+                ? <rect x={-a.size} y={a.half === 'top' ? -a.size : ((a.cut ?? 0.5) - 0.5) * a.size} width={a.size * 2}
+                    height={a.half === 'top' ? (a.cut ?? 0.5) * a.size + a.size / 2 : a.size * 2} />
+                : <rect x={a.half === 'left' ? -a.size : 0} y={-a.size} width={a.size} height={a.size * 2} />}
+          </clipPath>
+          <g clipPath={`url(#half${uid}-${a.id})`}><Emoji char={a.emoji} size={a.size} art={art} tint={dyeing} /></g>
+          {isEgg(a.emoji) && <polyline points={eggCrack(a.half, a.cut ?? 0.5, a.size)} fill="none" stroke="#1C1210"
+            strokeWidth={0.02 * a.size} strokeLinejoin="round" strokeLinecap="round" />}
+        </Tinted>
+      : special ? <Tinted css={a.tint} size={a.size}>{special}</Tinted> : <Emoji char={a.emoji} size={a.size} art={art} tint={a.tint} />
     return (
       <g key={a.id} opacity={a.o}
-        transform={`translate(${a.x} ${base}) rotate(${rf})${spin} skewX(${-a.lean}) scale(${sx} ${sy}) translate(0 ${-a.size * 0.42})`}
-        style={filter ? { filter } : undefined}>
-        {a.half
-          ? <>
-              {/* 只畫左半或右半（把東西分成兩半）、上面或下面一截（身體跟腳分開）：clipPath 在角色自己的座標裡，翻面、旋轉都跟著走 */}
-              <clipPath id={`half${uid}-${a.id}`}>
-                {isEgg(a.emoji)
-                  ? <path d={eggHalf(a.half, a.cut ?? 0.5, a.size)} />
-                  : a.half === 'top' || a.half === 'bottom'
-                    ? <rect x={-a.size} y={a.half === 'top' ? -a.size : ((a.cut ?? 0.5) - 0.5) * a.size} width={a.size * 2}
-                        height={a.half === 'top' ? (a.cut ?? 0.5) * a.size + a.size / 2 : a.size * 2} />
-                    : <rect x={a.half === 'left' ? -a.size : 0} y={-a.size} width={a.size} height={a.size * 2} />}
-              </clipPath>
-              <g clipPath={`url(#half${uid}-${a.id})`}><Emoji char={a.emoji} size={a.size} art={art} /></g>
-              {isEgg(a.emoji) && <polyline points={eggCrack(a.half, a.cut ?? 0.5, a.size)} fill="none" stroke="#1C1210"
-                strokeWidth={0.02 * a.size} strokeLinejoin="round" strokeLinecap="round" />}
-            </>
-          : actorArt?.(a.emoji, a.size, t) ?? <Emoji char={a.emoji} size={a.size} art={art} />}
+        transform={`translate(${a.x} ${base}) rotate(${rf})${spin} skewX(${-a.lean}) scale(${sx} ${sy}) translate(0 ${-a.size * 0.42})`}>
+        <Tinted css={a.glow ? `drop-shadow(0 0 ${2 + a.glow * 4}px #FFD400) brightness(${1 + a.glow * 0.6})` : ''} size={a.size}>
+          {/* 白色貼紙描邊＋軟陰影：emoji 看起來像一張張立體貼紙，不再平貼在背景上。
+              這層寫成 CSS，Safari 不會畫：只是好看，每個角色都套一層 SVG 濾鏡 iPad 會吃力 */}
+          <g style={{ filter: art === '3d' ? SOFT : STICKER }}>{body}</g>
+        </Tinted>
       </g>
     )
   }
@@ -188,8 +195,9 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
   // 國字那一層：平常畫在角色後面；問他（ask）的時候畫在黑幕上面
   // 以中心為支點：讓位（park）時縮小移到上方，home 回到正中央
   const glyphLayer = (
-    <g transform={`translate(${g.x + g.dx} ${g.y}) rotate(${g.r}) scale(${g.s * g.k}) translate(${-GLYPH_MID.x} ${-GLYPH_MID.y})`}
-      style={{ filter: ask > 0 ? `drop-shadow(0 1.2px 0 rgba(0,0,0,.18)) drop-shadow(0 0 ${1 + 3 * ask}px rgba(255,236,160,${0.9 * ask}))` : 'drop-shadow(0 1.2px 0 rgba(0,0,0,.18))' }}>
+    <g transform={`translate(${g.x + g.dx} ${g.y}) rotate(${g.r}) scale(${g.s * g.k}) translate(${-GLYPH_MID.x} ${-GLYPH_MID.y})`}>
+      <Tinted css={ask > 0 ? `drop-shadow(0 1.2px 0 rgba(0,0,0,.18)) drop-shadow(0 0 ${1 + 3 * ask}px rgba(255,236,160,${0.9 * ask}))` : ''} size={70}>
+      <g style={ask > 0 ? undefined : { filter: 'drop-shadow(0 1.2px 0 rgba(0,0,0,.18))' }}>
       {/* v2 的空字框：白色半透明的底＋深色虛線邊，淺色、深色背景上都看得到，又一看就知道是「空的」；唸字時亮一下 */}
       {frame && data && <g transform={GLYPH_TRANSFORM}>
         {frame.strokes.map((f) => (
@@ -221,6 +229,8 @@ export default function AnimPlayer({ clip, playing, t, onTime, onEnd, actorArt, 
           <rect x={x - 10} y="8" width="20" height="76" fill={`url(#${shine})`} transform={`skewX(-18) translate(14 0)`} />
         </g>
       })}
+      </g>
+      </Tinted>
     </g>
   )
 
@@ -468,18 +478,11 @@ export function NightNote({ pair, size }: { pair: boolean; size: number }) {
 }
 
 /** 一個 emoji，置中在 (0,0)。3D 圖的四邊留白比 emoji 字多一點，放大一點才會一樣大。 */
-function Emoji({ char, size, art }: { char: string; size: number; art: Art }) {
-  if (char.startsWith(HERO_PREFIX)) {
-    return <image href={`/hero/${char.slice(HERO_PREFIX.length)}.png`} x={-size / 2} y={-size / 2} width={size} height={size} />
-  }
+function Emoji({ char, size, art, tint }: { char: string; size: number; art: Art; tint?: string }) {
+  if (char.startsWith(HERO_PREFIX)) return <TintedImage href={`/hero/${char.slice(HERO_PREFIX.length)}.png`} size={size} css={tint} />
   // 自製道具圖（沒有合適 emoji 的東西）：跟主角圖一樣是 512×512、四周留 4%、底部對齊，emoji 與 3D 模式都畫同一張
-  if (char.startsWith(PROP_PREFIX)) {
-    return <image href={propSrc(char)} x={-size / 2} y={-size / 2} width={size} height={size} />
-  }
+  if (char.startsWith(PROP_PREFIX)) return <TintedImage href={propSrc(char)} size={size} css={tint} />
   const code = art === '3d' ? codeOf(char) : ''
-  if (code && EMOJI_3D.has(code)) {
-    const s = size * 1.08
-    return <image href={`/emoji3d/${code}.png`} x={-s / 2} y={-s / 2} width={s} height={s} />
-  }
-  return <text fontSize={size} textAnchor="middle" dominantBaseline="central">{char}</text>
+  if (code && EMOJI_3D.has(code)) return <TintedImage href={`/emoji3d/${code}.png`} size={size * 1.08} css={tint} />
+  return <Tinted css={tint} size={size}><text fontSize={size} textAnchor="middle" dominantBaseline="central">{char}</text></Tinted>
 }

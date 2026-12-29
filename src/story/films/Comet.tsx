@@ -1,6 +1,7 @@
 import {useId} from 'react'
 import {Art,At,Pop,Zzz,ink,seq,sides,sin,cos,abs,PI,timing,type Shot,type Reel,type Point} from './ReelKit'
 import {boing,burp} from '../../lib/sfx'
+import {TintedImage} from '../../anim/Tinted'
 
 // 兩本書的選字沒有重複。部件飛到手、腳、燈、葉片等實際落點。
 const spots:Record<string,Point>={
@@ -70,8 +71,8 @@ export function Shadow({x,feet,offset,pose,lift,tilt,opacity=1}:{x:number;feet:n
   const h=.52+.36*Math.min(1,abs(offset)/200)
   return <g opacity={opacity*.84} transform={`translate(${x} ${feet})`}>
     <ellipse cx={offset/2} cy="-4" rx={abs(offset)*.6+34} ry="10" fill="#34224c" opacity={.5*Math.max(0,1-lift/32)}/>
-    <g transform={`translate(${offset} ${-105*h-lift*.88}) scale(.91 ${h}) rotate(${tilt})`} style={{filter:'brightness(.22) sepia(.4) hue-rotate(194deg)'}}>
-      <Art name={'comet/'+pose} x={0} y={0} size={240}/>
+    <g transform={`translate(${offset} ${-105*h-lift*.88}) scale(.91 ${h}) rotate(${tilt})`}>
+      <TintedImage href={`/hero/comet/${pose}.png`} css="brightness(.22) sepia(.4) hue-rotate(194deg)" size={240}/>
     </g>
   </g>
 }
