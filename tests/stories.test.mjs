@@ -20,7 +20,7 @@ const { readStory, validBook, charStars } = await import('../shared/domain.mjs')
 const { recordEvent } = await import('../shared/play-events.mjs')
 const { mergeExport } = await import('../shared/progress-export.mjs')
 const { FIXED_LINES } = await import('../shared/voice-lines.mjs')
-const { shelfOf, nextBook, yourTurn, storyToday, opensWith, litIndex, missing, freeChoice } = await import('../src/play/stories.ts')
+const { shelfOf, nextBook, freshBook, yourTurn, storyToday, opensWith, litIndex, missing, freeChoice } = await import('../src/play/stories.ts')
 const { todayPath } = await import('../src/play/today.ts')
 const { POSES } = await import('../src/play/poses.ts')
 const { lineOf } = await import('../src/story/scene.ts')
@@ -207,6 +207,13 @@ test('推薦：沒讀過的先，再來是貼紙沒收齊的，最後是最久�
   const { [newest.id]: _unread, ...readOthers } = others
   shelf = shelfOf(library, { watched: all, stories: { [a.id]: log(a, at), ...readOthers } })
   assert.equal(nextBook(shelf).story.id, newest.id, '沒讀過的有好幾本就挑最新的')
+  // 首頁的新書封面：同一本；最新那本還鎖著就往下找，全部讀過就不放
+  assert.equal(freshBook(shelf).story.id, newest.id)
+  const { [choiceChars(newest)[0]]: _need, ...lessWatched } = all
+  const locked = shelfOf(library, { watched: lessWatched, stories: readOthers })
+  assert.equal(locked[0].open, false)
+  assert.notEqual(freshBook(locked)?.story.id, newest.id)
+  assert.equal(freshBook(shelfOf(library, { watched: all, stories: { [a.id]: log(a, at), [b.id]: log(b, at), ...others } })), undefined)
   shelf = shelfOf(library, { watched: all, stories: { [a.id]: log(a, at, {}), [b.id]: log(b, at), ...others } })
   assert.equal(nextBook(shelf).story.id, a.id, '貼紙沒收齊的')
   shelf = shelfOf(library, { watched: all, stories: { [a.id]: log(a, '2026-11-10T00:00:00Z'), [b.id]: log(b, at), ...others } })

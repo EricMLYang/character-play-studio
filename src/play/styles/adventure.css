@@ -16,6 +16,12 @@
 .adv-links,.adv-cards,.adv-prizes { display:flex; gap:clamp(9px,1.5vw,20px); justify-content:center; }
 .adv-links button { background:#fffdf8; }
 .adv-links button:last-child { background:#ddf5ed; }
+.adv-links { align-items:center; }
+/* 新書的封面（games.tsx 的 poster）：比旁邊的按鈕高一截，圖往上探出來 */
+.adv-links .adv-new { position:relative; display:flex; align-items:center; gap:8px; background:#fff1b8; padding-block:0; }
+.adv-new img { width:clamp(76px,14vh,124px); aspect-ratio:1; margin:-22px 0 -4px -6px; animation:advPeek 2.4s ease-in-out infinite; transform-origin:50% 100%; }
+.adv-new i { position:absolute; top:-12px; right:-6px; font-style:normal; }
+@keyframes advPeek { 0%,70%,100% { transform:none; } 80% { transform:scale(1.07,.93); } 88% { transform:translateY(-6px) scale(.96,1.05); } }
 .adv-menu { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; }
 .adv-menu button { display:grid; place-items:center; padding:8px 4px; font-size:clamp(15px,1.8vw,24px); }
 .adv-menu svg { height:clamp(62px,12vh,155px); max-width:95%; }
@@ -53,8 +59,9 @@
   .quest-home .home-title { font-size:18px; white-space:nowrap; }
   .quest-home .chip { padding:5px 8px; }
   .quest-home .home-bar .bank { padding:0 6px; font-size:16px; }
-  .adv-links { gap:6px; }
-  .adv-links button { font-size:14px; padding:6px 8px; }
+  .adv-links { gap:6px; flex-wrap:wrap; }
+  .adv-links .adv-new { flex:0 0 auto; margin:12px 20% 2px; padding-block:0; font-size:19px; }
+  .adv-links button { font-size:14px; padding:6px 8px; white-space:nowrap; }
   .adv-launch { padding:6px 0 15px; gap:15px; }
   .adv-menu { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
   .adv-menu svg { height:65px; }
@@ -85,5 +92,5 @@
   .quest-home .adv-preview { max-width:calc((100dvh - 205px)*2); }
 }
 @media (prefers-reduced-motion:reduce) {
-  .adv-prizes svg { animation:none; }
+  .adv-prizes svg, .adv-new img { animation:none; }
 }

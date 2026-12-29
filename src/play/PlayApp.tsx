@@ -338,7 +338,7 @@ export default function PlayApp() {
             onZhuyinPick={(sym) => setZhuyin((z) => togglePick(z || {}, sym))}
             onZhuyinClear={() => setZhuyin({})}
             // 遊戲架照 GAMES 的順序排（他最常玩的在前面，games.tsx）
-            places={GAMES.map((g) => ({ id: g.id, icon: g.icon, title: g.title, subtitle: g.subtitle(progress), fresh: Boolean(g.fresh) && !seen.includes(g.id) }))}
+            places={GAMES.map((g) => ({ id: g.id, icon: g.icon, title: g.title, subtitle: g.subtitle(progress), fresh: Boolean(g.fresh) && !seen.includes(g.id), poster: g.poster?.(all, progress) }))}
             onScreen={toScreen}
             onRide={startRide}
             path={path}

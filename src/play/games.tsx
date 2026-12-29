@@ -13,7 +13,9 @@ import Factory from './Factory'
 import Roots from './Roots'
 import Book from './Book'
 import Spell from './Spell'
-import Story from './Story'
+import Story, { coverSrc } from './Story'
+import { freshBook, shelfOf } from './stories'
+import { hasScenes } from '../story/scenes'
 import Names from './Names'
 import { knownCount } from './dishes'
 import { collectedNames } from '../../shared/names.mjs'
@@ -97,6 +99,8 @@ export type Game = {
   fresh?: boolean
   /** 入口按鈕上的小字 */
   subtitle: (progress: Progress) => string
+  /** 有新東西時，首頁放一張封面直接帶他去：src 圖、title 名字、want 是進去要打開的那一個。沒有新的就不放 */
+  poster?: (library: CharEntry[], progress: Progress) => { src: string; title: string; want: string } | undefined
   render: (ctx: GameContext) => ReactNode
   /** 底下那片景（stageScenes.ts 的 SCENES），走進來的小旋律也照它（sfx.ts 的 arrive）；沒寫是草地 */
   scene?: SceneId
@@ -109,6 +113,11 @@ export const GAMES: Game[] = [
     // 2026-11-12：他讀的字，決定故事怎麼演（Story.tsx、shared/stories.mjs）。之前沒有「讀一段有意思的話、而且讀了有用」的地方
     id: 'story', icon: '📚', title: '故事屋', fresh: true,
     subtitle: (p) => { const n = Object.values(p.stories || {}).reduce((sum, s) => sum + Object.keys(s.seen || {}).length, 0); return n ? `${n} 張貼紙` : '你讀的字會演出來' },
+    // 他最常玩故事屋，可是首頁看不出有新書：25 本沒讀過，按鈕長得跟平常一樣（2026-12-30 看紀錄）
+    poster: (library, progress) => {
+      const book = freshBook(shelfOf(library, progress).filter((b) => hasScenes(b.story.id)))
+      return book && { src: coverSrc(book.story), title: book.story.title, want: book.story.id }
+    },
     render: (ctx) => (
       <Story onAdventure={id=>ctx.go('adventure',questWant('story',id))} onScene={char => ctx.record({ kind: 'partScene', char })} library={ctx.library} progress={ctx.progress} path={ctx.path} onWalk={ctx.walk} onPick={ctx.open} onBack={ctx.back}
         guided={ctx.guided} want={ctx.want}

@@ -87,7 +87,7 @@ export default function Home({
   onSurprise: () => void
   onReset: () => void
   /** 「自己逛逛」裡可以去的地方（games.tsx 的 GAMES） */
-  places: { id: string; icon: string; title: string; subtitle: string; fresh: boolean }[]
+  places: { id: string; icon: string; title: string; subtitle: string; fresh: boolean; poster?: { src: string; title: string; want: string } }[]
   onScreen: (id: string) => void
   /** 坐一次他自己接的字火車；名字那組也用它把三集連著播 */
   onRide: (text: string) => void
@@ -227,6 +227,7 @@ export default function Home({
       {guide && <GuideBoard guide={guide} library={items} progress={progress} quiet={covered || parent} onGo={onGo} onMore={onMore} onToy={onScreen} onOpenAll={onOpenAll}
         toys={guide.toys.flatMap((id) => places.filter((p) => p.id === id))} />}
       {!guide && !explore && !road && <Launch progress={progress} quiet={mine} onRoad={()=>setRoad(true)} onScreen={onScreen}
+        posters={places.flatMap(p=>p.poster?[{id:p.id,...p.poster}]:[])} onPoster={(id,want)=>onGo({kind:'game',id,want})}
         onStart={id=>onGo({kind:'game',id:'adventure',want:questWant('home',id)})}/>}
       {!guide && !explore && road && (
         <PathBoard early={early} covered={covered || parent} stops={path} walked={walked} starTotal={starTotal} todayCount={todayCount} made={made}

@@ -11,7 +11,10 @@ import {SubBar} from '../ui'
 import {holdCelebrations} from '../hold'
 import Scene,{Badge} from './Scene'
 
-export function Launch({progress,onStart,onRoad,onScreen,quiet}:{progress:Progress;onStart:(id:string)=>void;onRoad:()=>void;onScreen:(id:string)=>void;quiet:boolean}){
+type Poster={id:string;src:string;title:string;want:string}
+export function Launch({progress,onStart,onRoad,onScreen,posters,onPoster,quiet}:{progress:Progress;onStart:(id:string)=>void;onRoad:()=>void;onScreen:(id:string)=>void;
+  /** 有新東西的遊戲（games.tsx 的 poster，現在是故事屋的新書）：封面排在最前面，點了直接打開那一個 */
+  posters:Poster[];onPoster:(id:string,want:string)=>void;quiet:boolean}){
   const [selected,setSelected]=useState('')
   const q=questById(selected)??recommendQuest(progress,taiwanDay())
   const log=progress.quests?.[q.id]
@@ -48,6 +51,9 @@ export function Launch({progress,onStart,onRoad,onScreen,quiet}:{progress:Progre
       </div>
     </div>}
     <nav className="adv-links">
+      {posters.map(p=><button key={p.id} className="adv-new" aria-label={`新的：${p.title}`} onClick={()=>{tap();onPoster(p.id,p.want)}}>
+        <img src={p.src} alt="" draggable={false}/>{p.title}<i aria-hidden>🆕</i>
+      </button>)}
       <button onClick={()=>onScreen('story')}>📚 故事屋</button>
       <button onClick={()=>onScreen('puzzle')}>🏭 造詞工廠</button>
       <button onClick={onRoad}>🛤️ 今天的路</button>

@@ -61,8 +61,9 @@ function endingOf(tale: Tale, tried: Record<string, string[]>) {
 }
 
 export default function Story({ guided: guiding = false, want, onAdventure, onScene, library, progress, path, onWalk, onPick, onBack, onBreakfast, onSticker, onDone, onAnswer, onGate, onRead }: {
-  /** 帶路中（guide.ts）：want 是要直接打開的那本，讀完、返回都回首頁 */
+  /** 帶路中（guide.ts）：讀完、返回都回首頁 */
   guided?: boolean
+  /** 進來要直接打開的那本：帶路的下一步，或首頁那張新書封面 */
   want?: string
   onAdventure: (id:string)=>void
   onScene: (char: string) => void
@@ -137,8 +138,9 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
   /** 剛剛點的那個字（跳一下） */
   const [poked, setPoked] = useState(-1)
   const openingId = useRef(0)
-  /** 帶路直接打開的那本 */
-  const direct = guided && want ? shelf.find((b) => b.story.id === want && b.open) : undefined
+  /** 進來要直接打開的那本；direct 是帶路打開的（讀完、返回都回首頁，不進書架） */
+  const wanted = want ? shelf.find((b) => b.story.id === want && b.open) : undefined
+  const direct = guided ? wanted : undefined
   const opened = useRef(false)
   const timers = useRef<number[]>([])
   const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)) }
@@ -153,7 +155,7 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
 
   useEffect(() => {
     preloadVoice([...Object.values(STORY_FIXED), ...shelf.map((b) => b.story.title)])
-    if (!gate && !direct) say(STORY_FIXED.storyHello, RATE)
+    if (!gate && !wanted) say(STORY_FIXED.storyHello, RATE)
     // 他還在挑書的時候，先把關節動畫的播放器載好（films/load.ts）
     const warm = window.setTimeout(() => { loadReel().catch(() => {}) }, 600)
     return () => { clearTimeout(warm); openingId.current++; clear(); stopSpeech(); holdCelebrations(false) }
@@ -207,10 +209,11 @@ export default function Story({ guided: guiding = false, want, onAdventure, onSc
   },[tale,page,special,tried,picked,encore,step])
 
   useEffect(() => {
-    if (!loaded || !direct || opened.current) return
+    // 該過三關的先過，過了就打開他點的那本
+    if (!loaded || !wanted || gate || opened.current) return
     opened.current = true
-    begin(direct, undefined, bookmark(direct, local) ? 'resume' : 'start', true)
-  }, [loaded])
+    begin(wanted, undefined, bookmark(wanted, local) ? 'resume' : 'start', true)
+  }, [loaded, gate])
 
   const showSecret=(b:Book)=>{
     if(!unlocked(b))return

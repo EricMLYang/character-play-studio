@@ -44,13 +44,16 @@ export const freeChoice = (page: StoryPage): page is ChoicePage =>
 /** 還有幾張貼紙沒拿到 */
 export const missing = (book: Book) => book.stickers.filter((s) => !s.got).length
 
+/** 新書：還沒讀過、現在就打得開的，好幾本就挑書架上最上面（最新）的那本。首頁拿它的封面告訴他有新故事 */
+export const freshBook = (shelf: Book[]) => shelf.find((b) => b.open && b.count === 0)
+
 /**
  * 接下來推薦哪一本（書架上會跳的那本）：還沒讀過的先（有好幾本就挑書架上最上面、也就是最新的那本），
  * 再來是貼紙還沒收齊的，都收齊了就挑最久沒讀的。都打不開就沒有。
  */
 export function nextBook(shelf: Book[]): Book | undefined {
   const open = shelf.filter((b) => b.open)
-  return open.find((b) => b.count === 0)
+  return freshBook(shelf)
     ?? open.filter((b) => missing(b) > 0).sort((a, b) => (a.last ?? '').localeCompare(b.last ?? ''))[0]
     ?? [...open].sort((a, b) => (a.last ?? '').localeCompare(b.last ?? ''))[0]
 }
