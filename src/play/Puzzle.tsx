@@ -247,7 +247,7 @@ export default function Puzzle({ library, hues, progress, want, onSolve, onPick,
                     <button key={w} className="puz-sticker" onClick={() => { tap(); say(w, 0.8) }} aria-label={`聽「${w}」`}>
                       <span className="puz-sticker-pic" aria-hidden>{pictures.get(w) || '✨'}</span>
                       <span className="puz-sticker-word">
-                        {[...w].map((c, i) => <span key={i} className={c === row.char ? 'mine' : ''}>{c}</span>)}
+                        {[...w].map((c, i) => <span key={i} className={c === row.char ? 'puz-own' : ''}>{c}</span>)}
                       </span>
                     </button>
                   ))}

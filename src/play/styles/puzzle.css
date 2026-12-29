@@ -105,7 +105,8 @@
 .puz-done .puz-sticker-pic { font-size: 70px; }
 .puz-done .puz-sticker-word { font-size: 40px; }
 .puz-sticker-word { font-family: var(--kai); font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: 2px; }
-.puz-sticker-word .mine { color: var(--c0); }
+/* 不要叫 mine：home.css 的 .mine 是整個畫面的視窗，字會飛到正中間（2026-10-22 到 12-30 圖鑑的詞都少一個字） */
+.puz-sticker-word .puz-own { color: var(--c0); }
 .puz-sticker .puz-new { position: absolute; top: -8px; right: -8px; rotate: 12deg; }
 .puz-sticker.reading { transform: translateY(-8px) scale(1.12); box-shadow: 0 0 0 5px var(--c2), 0 8px 0 rgba(0,0,0,.1), 0 0 30px rgba(255,197,61,.7); }
 

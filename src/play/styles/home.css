@@ -372,8 +372,9 @@
 /* 五站一高一低，路彎過去 */
 .path-road li.low { translate: 0 22px; }
 /* 路本身（Home.tsx 的 Trail 量好每一站的位置畫的）：沙色的路、白色虛線、走過的那段是金色 */
-.trail { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
-.trail path { fill: none; stroke-linecap: round; }
+/* 不要叫 trail：上面「我的路」那張清單也叫這個，會被壓成一條縫、點不到 */
+.road-line { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.road-line path { fill: none; stroke-linecap: round; }
 .trail-ground { stroke: #F1D9A8; stroke-width: 30; }
 .trail-dash { stroke: #fff; stroke-width: 4; stroke-dasharray: 10 14; opacity: .85; }
 .trail-gold { stroke: #FFC53D; stroke-width: 12; stroke-dasharray: 1; stroke-dashoffset: 1; animation: trailGo 1.2s .3s cubic-bezier(.4,0,.2,1) forwards; }

@@ -550,7 +550,7 @@ function Trail({ stops, now, walked, onGo }: { stops: Stop[]; now: Stop | null; 
   return (
     <ol className="path-road" ref={box}>
       {road && (
-        <svg className="trail" width={road.w} height={road.h} aria-hidden>
+        <svg className="road-line" width={road.w} height={road.h} aria-hidden>
           <path d={road.d} className="trail-ground" />
           <path d={road.d} className="trail-dash" />
           {road.gold.includes('C') && <path d={road.gold} className="trail-gold" pathLength={1} />}
