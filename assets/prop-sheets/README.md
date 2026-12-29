@@ -616,3 +616,5 @@ props-65 要注意（九格清單在 `scripts/sheets/props-65.txt`，2026-12-17 
 props-66 只有一格（2026-12-24，`bird`）：不是生圖，是 `assets/prop-sheets/props-66.svg` 轉成的，要改就改 SVG、用瀏覽器截成 1024×1024 再 `npm run prop:cut -- props-66`。畫風照 `chick`：粗黑框、大眼睛、朝左；腳在 v 0.96，站在別人頭上、鼻子上時用腳底對齊。
 
 props-67 只有一格（2026-12-24，`bear-black`）：現成的 `bear` 在本機調成黑毛，姿勢一樣。要黑熊就用它，不要用 🐻‍⬛（沒有 3D 圖，會裂成兩塊）。
+
+props-86、props-87（2026-12-30，故事屋「大魔王」系列）：小蟲六張（`kingworm` 站著、`-yell` 大叫、`-candy` 抱糖果、`-drive` 開鐵甲、`-cry`、`-cook` 廚師帽）、鐵甲變的車和飛龍（`iron-car`、`iron-dragon`）、`helmet-house` 頭盔做的家、`food-cart` 攤車、`stinky-tofu`、`big-pancake`（已經被咬一口；要完整的就拿左半邊跟它的鏡子拼，見 `SuperKing.tsx` 的 `Cake`）、`shaved-ice`、`cookie-ring`、`bean-bite`、`egg-duckling`、`hair-knot`、`rope-bow`。

@@ -1,0 +1,90 @@
+{
+  "name": "鐵甲魔王",
+  "look": "鐵甲魔王——又高又壯的黑鐵盔甲巨人，像一座會走路的城堡：頭盔是城堡塔樓的形狀（頂端有一格一格的城牆垛口、插一根小金旗桿和一面紅色小三角旗），頭盔兩邊伸出兩支大大的彎角，中間黑黑的眼縫裡有兩個發紅光的眼睛，眼睛的形狀會跟著心情變（笑的時候彎彎的、嚇到變圓、生氣變斜）；肩膀超級寬，兩片巨大的肩甲上有金色粗短尖刺；盔甲是很深的藍黑色鐵、邊邊鑲金色、有一顆顆鉚釘，兩隻超大的鐵拳頭，腿粗粗短短、靴子邊邊像城牆；圓圓的鐵肚子正中間有一扇小小的圓頂木門（咖啡色木板、金色門框和小門把，平常是關著的），背後一件破破的暗紅色披風。很有壓迫感又有點好笑，不恐怖。",
+  "about": "大魔王系列的第三位：打不動，可是肚子上有一扇小門，裡面是一隻戴皇冠的小毛蟲（道具表 props-86）。2026-12-30 用 Codex 照 assets/hero-sheets/concepts/ 的設計稿生的。D～F 表沒生，共用姿勢先借最接近的一張。朝左。",
+  "ref": "idle",
+  "refFill": 0.86,
+  "sheets": {
+    "A": {
+      "file": "ironking-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "angry",
+        "cry",
+        "scared",
+        "smug"
+      ]
+    },
+    "B": {
+      "file": "ironking-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "walk",
+        "sneak",
+        "flat",
+        "wait",
+        "back"
+      ]
+    },
+    "C": {
+      "file": "ironking-C.png",
+      "poses": [
+        "stompBig",
+        "punchBig",
+        "block",
+        "doorOpen",
+        "doorPeek",
+        "dance",
+        "asleep",
+        "rocket",
+        "broken"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder"
+  },
+  "fallback": {
+    "eat": "laugh",
+    "dash": "walk",
+    "fall": "dizzy",
+    "wave": "happy",
+    "push": "punchBig",
+    "cold": "scared",
+    "kick": "stompBig",
+    "throw": "punchBig",
+    "pull": "angry",
+    "lift": "happy",
+    "jump": "happy",
+    "hug": "happy",
+    "blow": "surprised",
+    "peek": "sneak",
+    "flee": "scared",
+    "sour": "scared",
+    "spicy": "cry",
+    "stinky": "wait",
+    "full": "smug",
+    "yawn": "laugh",
+    "sneeze": "surprised",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "scared",
+    "hungry": "cry",
+    "hot": "surprised",
+    "doze": "asleep",
+    "know": "point",
+    "stomp": "stompBig",
+    "bow": "sneak",
+    "duck": "scared",
+    "slip": "dizzy",
+    "sleep": "asleep",
+    "drool": "happy"
+  }
+}

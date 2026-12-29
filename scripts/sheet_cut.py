@@ -40,14 +40,18 @@ def parse_key(hex_color):
         raise SystemExit(f'背景色 {hex_color} 不能用：要是純綠 #00FF00、洋紅 #FF00FF 這種「通道不是全滿就是全空」的顏色')
     return np.array(rgb, np.float32), on, off
 
-def key(img, hex_color='#00FF00'):
-    """照背景色去背，回傳 RGBA 陣列。"""
+def key(img, hex_color='#00FF00', inner=False):
+    """照背景色去背，回傳 RGBA 陣列。inner：身上本來就有偏背景色的顏色（洋紅底、紫披風），只去掉靠近背景的。"""
     bg, on, off = parse_key(hex_color)
     rgb = np.array(img.convert('RGB'), dtype=np.float32)
     lo = rgb[..., on].min(-1)       # 亮的通道裡最小的
     cap = rgb[..., off].max(-1)     # 暗的通道裡最大的
     spill = lo - cap
     a = np.clip((KEY_CLEAR - spill) / (KEY_CLEAR - KEY_SOLID), 0, 1)
+    if inner:
+        # 離真正的背景超過四格的都是角色身上的顏色，照原樣留著（外圈有深色描邊，不會吃到披風）
+        bg_near = np.array(Image.fromarray(((spill >= KEY_CLEAR - 15) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))) > 0
+        a = np.where(bg_near, a, 1.0)
     # 半透明的邊：看到的顏色 = a×原色 + (1-a)×背景色，反推原色
     edge = (a > 0.05) & (a < 1)
     rgb[edge] = (rgb[edge] - (1 - a[edge, None]) * bg) / a[edge, None]
@@ -82,14 +86,14 @@ def gaps(profile, n, length):
         cuts.append((best[0] + best[1]) // 2)
     return [0, *cuts, length]
 
-def cells(path, name, grid, names, bg='#00FF00', speck=40, halo=0):
+def cells(path, name, grid, names, bg='#00FF00', speck=40, halo=0, inner=False):
     """
     切一張九宮格，回傳 {名字: RGBA 圖（裁到內容）}。names 照「左到右、上到下」每格的名字，None 跳過。
     speck：比這個小的零星色塊當雜點清掉（淚滴、發抖的線、雪花是分開的小塊但夠大，留著）。
     halo：大於 0 就把離實心內容超過這麼多像素的淡色（半透明）雜訊清掉——生圖的邊框常有一圈淡淡的不是背景色的像素，
       會把裁切範圍撐大（道具表用；主角姿勢表不用，切出來的圖才跟以前一模一樣）。
     """
-    px = key(Image.open(path), bg)
+    px = key(Image.open(path), bg, inner)
     solid = px[..., 3] > 128
     cols, rows = grid
     ys = gaps(solid.sum(1), rows, solid.shape[0])

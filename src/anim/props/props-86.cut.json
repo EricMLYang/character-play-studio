@@ -1,0 +1,6 @@
+{
+  "about": "第八十六張（2026-12-30）：大魔王系列用。kingworm 五格是鐵甲魔王肚子裡的小毛蟲國王（插手、大喊、抱著大糖果、開車、大哭），kingworm-cook 是結尾擺攤的樣子；helmet-house 頭盔做的房子、iron-car 盔甲做的車（座位空著，朝左）、iron-dragon 盔甲做的龍（朝左）。",
+  "file": "props-86.png",
+  "props": ["kingworm", "kingworm-yell", "kingworm-candy", "kingworm-drive", "kingworm-cry", "kingworm-cook", "helmet-house", "iron-car", "iron-dragon"],
+  "together": [["kingworm", "kingworm-yell", "kingworm-candy", "kingworm-drive", "kingworm-cry", "kingworm-cook"]]
+}

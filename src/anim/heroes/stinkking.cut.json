@@ -1,0 +1,93 @@
+{
+  "name": "臭臭魔王",
+  "look": "臭臭魔王——像一座會走路的垃圾山：一大坨橄欖綠色、打結又黏答答的長毛從頭蓋到腳，上窄下寬的三角形身體；毛裡露出兩顆昏昏欲睡的黃眼睛和一張歪著嘴的大嘴（缺兩顆牙）；頭上歪戴一頂用魚骨頭和空罐頭做的皇冠，毛裡黏著一隻破襪子、一片香蕉皮、一支紅色舊牙刷，肩膀上長兩朵小紅菇；兩隻又大又髒的膚色大手、兩隻大腳丫，毛的尾端滴著綠色黏液。髒得很好笑、很得意自己的臭，不恐怖。身邊不要畫臭氣和蒼蠅。",
+  "about": "大魔王系列的第二位：從來不洗澡、最怕水。2026-12-30 用 Codex 照 assets/hero-sheets/concepts/ 的設計稿生的；綠色的角色，用洋紅底。D～F 表沒生，共用姿勢先借最接近的一張。朝左。",
+  "ref": "idle",
+  "refFill": 0.86,
+  "sheets": {
+    "A": {
+      "file": "stinkking-A.png",
+      "key": "#FF00FF",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "angry",
+        "cry",
+        "scared",
+        "smug"
+      ]
+    },
+    "B": {
+      "file": "stinkking-B.png",
+      "key": "#FF00FF",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "walk",
+        "sneak",
+        "flat",
+        "wait",
+        "back"
+      ]
+    },
+    "C": {
+      "file": "stinkking-C.png",
+      "key": "#FF00FF",
+      "poses": [
+        "armpit",
+        "breath",
+        "sniff",
+        "wet",
+        "foam",
+        "clean",
+        "cleanHappy",
+        "cleanLove",
+        "cook"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder"
+  },
+  "fallback": {
+    "eat": "laugh",
+    "dash": "walk",
+    "fall": "dizzy",
+    "wave": "armpit",
+    "push": "reach",
+    "cold": "wet",
+    "kick": "walk",
+    "throw": "point",
+    "pull": "angry",
+    "lift": "happy",
+    "jump": "happy",
+    "hug": "happy",
+    "blow": "breath",
+    "peek": "sneak",
+    "flee": "scared",
+    "sour": "scared",
+    "spicy": "cry",
+    "stinky": "sniff",
+    "full": "sniff",
+    "yawn": "breath",
+    "sneeze": "breath",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "scared",
+    "hungry": "cry",
+    "hot": "surprised",
+    "doze": "ponder",
+    "know": "point",
+    "stomp": "angry",
+    "bow": "sneak",
+    "duck": "scared",
+    "slip": "dizzy",
+    "sleep": "flat",
+    "drool": "smug"
+  }
+}

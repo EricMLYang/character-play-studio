@@ -1,0 +1,105 @@
+{
+  "name": "大嘴魔王",
+  "look": "大嘴魔王——又大又圓、深紅色毛茸茸的魔王，身體幾乎就是一張嘴：嘴巴從左耳開到右耳、佔掉身體一大半，上下兩排又大又方的白牙（上排有一顆金牙），一條又長又厚的藍色舌頭；頭頂兩支彎彎的黑色大角，兩角中間歪戴一頂鑲紅寶石的小金皇冠，兩顆亮黃色的小眼睛、粗粗的黑眉毛；手短短、腳短短，黑色的爪子，背上一件破破的深紫色小披風，後面一條帶金色尖刺的深紅色尾巴。很兇、很貪吃，又很好笑，不恐怖。",
+  "about": "大魔王系列的第一位：吃什麼字就變成什麼。gape 嘴巴張成山洞、chomp 嚼、lick 伸舌頭、burp、roar、ache 肚子痛、cook 廚師；G 表是變身（frog、leopard、peak 大山、tiny 小不點）。2026-12-30 用 Codex 照 assets/hero-sheets/concepts/ 的設計稿生的；D～F 表沒生，共用姿勢先借最接近的一張。朝左。",
+  "ref": "idle",
+  "refFill": 0.86,
+  "sheets": {
+    "A": {
+      "file": "mawking-A.png",
+      "poses": [
+        "idle",
+        "happy",
+        "laugh",
+        "surprised",
+        "dizzy",
+        "angry",
+        "cry",
+        "scared",
+        "smug"
+      ]
+    },
+    "B": {
+      "file": "mawking-B.png",
+      "poses": [
+        "reach",
+        "point",
+        "listen",
+        "ponder",
+        "walk",
+        "sneak",
+        "flat",
+        "wait",
+        "back"
+      ]
+    },
+    "C": {
+      "file": "mawking-C.png",
+      "poses": [
+        "gape",
+        "chomp",
+        "lick",
+        "full",
+        "burp",
+        "roar",
+        "belly",
+        "stuck",
+        "cook"
+      ]
+    },
+    "G": {
+      "file": "mawking-G.png",
+      "key": "#FF00FF",
+      "inner": true,
+      "poses": [
+        "frog",
+        "frogJump",
+        "leopard",
+        "leopardDizzy",
+        "mountain",
+        "tiny",
+        "tinyBite",
+        "tinyCry",
+        "tinyRun"
+      ]
+    }
+  },
+  "alias": {
+    "think": "ponder"
+  },
+  "fallback": {
+    "eat": "chomp",
+    "dash": "walk",
+    "fall": "stuck",
+    "wave": "happy",
+    "push": "reach",
+    "cold": "scared",
+    "kick": "walk",
+    "throw": "point",
+    "pull": "angry",
+    "lift": "happy",
+    "jump": "happy",
+    "hug": "gape",
+    "blow": "burp",
+    "peek": "sneak",
+    "flee": "scared",
+    "sour": "belly",
+    "spicy": "lick",
+    "stinky": "wait",
+    "yawn": "burp",
+    "sneeze": "burp",
+    "giggle": "laugh",
+    "tired": "dizzy",
+    "hold": "belly",
+    "hungry": "cry",
+    "hot": "surprised",
+    "doze": "ponder",
+    "know": "point",
+    "stomp": "roar",
+    "bow": "sneak",
+    "duck": "scared",
+    "slip": "stuck",
+    "sleep": "flat",
+    "drool": "lick"
+  }
+}
