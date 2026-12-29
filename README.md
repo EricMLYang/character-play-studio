@@ -674,9 +674,10 @@ PORT=5198 npm run play    # 想同時開好幾個版本比對時換埠
 只該搬程式、不該改畫面的重整，改前存、改完比到「跟基準一樣」才算數。比不到的是聲音和筆畫（SSR 還沒載入筆畫，部件卡顯示整個字）。
 `npm run snap -- reel` 只比一種（reel 故事屋關節動畫、extra 番外篇、gag 搞怪字、factory 造詞工廠），要加別的畫面寫在 `scripts/snap.mjs` 的 `SURFACES`。
 
-**動畫在 iPad 上的兩件事**（2026-12-30 用 Safari 引擎比出來的，`npm run ipad:check` 會抓）：
+**動畫在 iPad 上的三件事**（2026-12-30 用 Safari 引擎比出來的，`npm run ipad:check` 會抓）：
 - SVG 裡面的東西寫 CSS 的 `filter: brightness()…`，Safari 完全不理。劇本的 `tint` 照寫沒關係，播放器會換成它認得的（`src/anim/Tinted.tsx`）；自己畫的用 `<Tinted>`。
 - SVG 自己的 `<filter>` Safari 認得，但每一格都重算：包住一大塊就只剩每秒 13～20 格。會動的畫面裡盡量不用，模糊改用漸層、染色先存成圖。
+- iPad 沒有楷書，`<text>` 寫的字會變成黑體。動畫裡要給他讀的字用 `<Glyph>`（`src/story/films/Glyph.tsx`，拿筆順資料畫）。畫面上的句子、字卡還是會變，字型要不要包進 App 還沒決定（`docs/ipad-app-plan.md`「新發現：iPad 上沒有楷書字型」）。
 
 手機版要實測的話，在 `npm run play` 開著的頁面裡塞一個 iframe 指回同一個網址，寬高設成
 **390×844（直的）與 844×390（橫的）兩種**（Chrome 的視窗縮放在這台機器上沒作用）。

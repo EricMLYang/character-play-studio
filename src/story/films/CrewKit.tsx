@@ -2,7 +2,7 @@ import type {ReactNode} from 'react'
 import {At,Flame,ink,seq,sin,cos,PI,abs,timing,type Point} from './ReelKit'
 import {swipe} from '../../anim/shape'
 import {Img} from '../../anim/Tinted'
-import {useGlyph} from './WriteFriend'
+import {useGlyph} from './Glyph'
 
 // 偷字怪系列五本共用的零件：會呼吸的角色、照時間表換姿勢、五種招式、墨水、鏡頭震動、缺一塊的字。
 // 招式都吃 power（他把部件推回去的力氣 0～1，story/power.ts）：用力推，水柱就粗、火就大、踢得就遠。

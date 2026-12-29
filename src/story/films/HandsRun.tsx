@@ -1,7 +1,7 @@
 import {createContext,useContext,useId,type ReactNode} from 'react'
 import {Art,At,PI,Pop,Zzz,abs,cos,ink,seq,sides,sin,timing,type Point,type Reel,type Shot} from './ReelKit'
 import {Fist,GROUND as G,Glow,Impact,Speed,Tile,clamp,mix,poses,shake,stop,track} from './CrewKit'
-import {useGlyph} from './WriteFriend'
+import {useGlyph} from './Glyph'
 import {swipe} from '../../anim/shape'
 import {clink} from '../../lib/sfx'
 

@@ -1,9 +1,9 @@
-import {useEffect,useId,useState,type ReactNode} from 'react'
-import {loadChar} from '../../play/Strokes'
+import {useId,type ReactNode} from 'react'
 import type {StrokeData} from '../../play/building'
 import {Art,At,Pop,ink,seq,sides,sin,cos,abs,PI,timing,type Point,type Reel,type Shot} from './ReelKit'
 import {Actor,Bitten,Puff,Shadow,Sweat} from './PullDoor'
 import {Sun} from './Comet'
+import {Glyph,useGlyph} from './Glyph'
 import {poof} from '../../lib/sfx'
 
 // 《寫一個朋友》：寫什麼就來什麼。字一筆一筆照真的筆順寫在半空中，多出來的那一點、那一筆從字卡飛過來，
@@ -21,12 +21,6 @@ const PART:Record<string,number[]>={犬:[3],目:[3],冰:[0,1],友:[2,3],餅:seq(
 const GRIP:Record<string,Point>={idle:[.25,.73],point:[.2,.36],reach:[.16,.52],know:[.25,.23],happy:[.18,.41],wave:[.24,.34],
   walk:[.22,.54],dash:[.17,.64],surprised:[.2,.72],tired:[.28,.79],laugh:[.27,.63],scared:[.42,.66],listen:[.42,.7],ponder:[.4,.6],smug:[.23,.74],throw:[.1,.48],slip:[.23,.36],sneak:[.2,.58]}
 
-/** 筆順資料：換字才重抓 */
-export function useGlyph(char:string){
-  const [data,set]=useState<StrokeData>()
-  useEffect(()=>{let on=true;if(char)loadChar(char).then(d=>{if(on)set(d)}).catch(()=>{});return()=>{on=false}},[char])
-  return char?data:undefined
-}
 /** 中線走到 u（0～1）的那一點，照長度算 */
 function along(line:number[][],u:number):Point{
   const seg=line.slice(1).map((p,i)=>Math.hypot(p[0]-line[i][0],p[1]-line[i][1])),all=seg.reduce((a,b)=>a+b,0)
@@ -258,7 +252,7 @@ export function WriteFriend({page:p,c,t,hits,pulse}:Shot){
     r=t<2.1?4*sin(t*7):t>3.4&&t<4.5?3*sin(t*10):0;if(t>=4.5&&t<5.2)y-=14*abs(sin(t*9))
     const sx=t<4.5?mix(SPOT[0],HOME+142,near):mix(HOME+142,990,go*go*.4+go*.6),sy=t<2.2?SPOT[1]:mix(SPOT[1],FOOT-104,e(2.4,.4))-(t>2.7&&t<3.4?52*abs(sin((t-2.75)*5)):0)-(t>=4.5?46*abs(sin(t*9)):0)
     const wish=e(.05,.3)*(1-e(2.2,.14))
-    front.push(<Thought key="th" x={150} y={100} s={.92*wish} tx={250} ty={196}><text textAnchor="middle" y="30" fontSize="96" fontWeight="700" fill={ink} style={{fontFamily:'var(--kai)'}}>友</text></Thought>,<Pop key="tp" x={150} y={100} k={k(2.2,.42)} color="#fff"/>)
+    front.push(<Thought key="th" x={150} y={100} s={.92*wish} tx={250} ty={196}><Glyph char="友" y={-4} size={104} color={ink}/></Thought>,<Pop key="tp" x={150} y={100} k={k(2.2,.42)} color="#fff"/>)
     front.push(<Scrawl key="s" x={sx} y={sy} t={t} u={u} alive={alive} r={t<2.2?0:12*sin(t*(t<4.5?7:14))} s={1.12+.14*a(2.2,.35)} tongue={span(3.5,4.5,.2)}/>)
     if(t>3.35)front.push(<g key="m" transform={`translate(${x+34} ${y-128}) rotate(${r})`} opacity={1-e(5.7,.4)}>{[[0,0,15],[-16,12,8],[14,-13,7],[18,10,6]].map(([cx,cy,q],i)=><circle key={i} cx={cx} cy={cy} r={q*e(3.35,.15)} fill="#2b2340"/>)}</g>)
     front.push(<Pop key="p" x={HOME+44} y={262} k={k(3.35,.45)} color="#2b2340"/>)

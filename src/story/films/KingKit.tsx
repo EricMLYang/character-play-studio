@@ -3,7 +3,7 @@ import {At,PI,Pop,abs,cos,ink,seq,sides,sin,timing,type Point,type Reel,type Sho
 import {Crew,GROUND as G,Glow,Tile,clamp,mix} from './CrewKit'
 import {swipe} from '../../anim/shape'
 import {Cover,Img} from '../../anim/Tinted'
-import {useGlyph} from './WriteFriend'
+import {useGlyph} from './Glyph'
 
 // 大魔王系列五本共用的零件：會被點到跳起來的角色、鏡頭、名字登場、選字飛出去、變身的煙、臭氣、各種場景。
 // 招式、換姿勢、照時間表走（Crew、track、poses、Impact…）用 CrewKit 的，這裡只放魔王系列自己的。

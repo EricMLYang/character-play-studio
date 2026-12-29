@@ -1,5 +1,6 @@
 import {useId,type ReactNode} from 'react'
 import {Art,At,Pop,World,ink,sin,cos,abs,seq,sides,timing,type Shot,type Reel} from './ReelKit'
+import {Glyph} from './Glyph'
 import {rumble} from '../../lib/sfx'
 
 // 《大力神開門》：主角用姿勢圖，房子、門、蛋糕和所有會變形的東西用 SVG 畫。
@@ -39,7 +40,7 @@ function Door({kind='wood',t=0,wiggle=0}:{kind?:'wood'|'餅'|'冰';t?:number;wig
     <At x={4} y={-DH+48} r={4*sin(t*2)+wiggle*9} s={1+wiggle*.24}>
       <rect x="-37" y="-38" width="74" height="74" rx="10" fill="#fffdf0" stroke="#e24b4b" strokeWidth="6"/>
       <circle cy="-31" r="5" fill="#e24b4b"/>
-      <text textAnchor="middle" y="24" fontSize="58" fontWeight="700" fill="#2b2340" style={{fontFamily:'var(--kai)'}}>拉</text>
+      <Glyph char="拉" y={3} size={62} color="#2b2340"/>
     </At>
   </g>
 }

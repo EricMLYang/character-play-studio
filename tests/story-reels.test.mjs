@@ -14,7 +14,7 @@ after(()=>vite.close())
 const {ReelFrame}=await vite.ssrLoadModule('/src/story/films/StoryReel.tsx')
 const {loadReel,reelOf,hasReel}=await vite.ssrLoadModule('/src/story/films/load.ts')
 // 共用的零件，不是一本書
-const PARTS=['ReelKit.tsx','StoryReel.tsx','MoonArt.tsx','CrewKit.tsx','KingKit.tsx']
+const PARTS=['ReelKit.tsx','StoryReel.tsx','MoonArt.tsx','CrewKit.tsx','KingKit.tsx','Glyph.tsx']
 const REELS=[]
 for(const file of fs.readdirSync('src/story/films').filter(f=>f.endsWith('.tsx')&&!PARTS.includes(f))){
   const {reels}=await vite.ssrLoadModule('/src/story/films/'+file)

@@ -100,3 +100,12 @@ test('樣式檔也一樣：filter 不能套在 SVG 裡面的東西上', () => {
     }
   }
 })
+
+test('關節動畫裡要給他讀的字用 <Glyph> 畫，不用系統的楷書（iPad 上沒有，會變成黑體）', () => {
+  // 只剩喊出來、不是要他讀的：不要！、誰在拉？、哈…
+  const allowed = { 'ComeOut.tsx': 1, 'NinjaCave.tsx': 3 }
+  const dir = 'src/story/films'
+  const used = Object.fromEntries(fs.readdirSync(dir).filter((f) => f.endsWith('.tsx'))
+    .map((f) => [f, (fs.readFileSync(path.join(dir, f), 'utf8').match(/fontFamily:\s*'var\(--kai\)'/g) ?? []).length]).filter(([, n]) => n))
+  assert.deepEqual(used, allowed)
+})

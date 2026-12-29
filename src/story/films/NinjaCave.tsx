@@ -2,7 +2,7 @@ import type {ReactNode} from 'react'
 import type {StrokeData} from '../../play/building'
 import {Art,At,Gust,Pop,Zzz,ink,seq,sides,sin,cos,abs,PI,timing,type Point,type Reel,type Shot} from './ReelKit'
 import {Actor,Bitten,Puff,Shadow,Sweat} from './PullDoor'
-import {useGlyph} from './WriteFriend'
+import {useGlyph} from './Glyph'
 import {achoo} from '../../lib/sfx'
 
 // 《忍者找寶石》：山上的兩個洞是大怪獸的鼻孔。孩子一看就知道那是一張睡著的臉，只有忍者不知道。
