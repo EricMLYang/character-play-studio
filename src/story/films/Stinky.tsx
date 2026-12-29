@@ -2,6 +2,7 @@ import {useId,type ReactNode} from 'react'
 import {PI,Pop,abs,cos,ink,seq,sides,sin,timing,type Point,type Reel,type Shot} from './ReelKit'
 import {GROUND as G,Impact,Puddle,Water,mix,poses,shake,stop,track} from './CrewKit'
 import {Bolt,Bubbles,C,Dark,Dizzy,Flies,Fog,HIT,Hearts,Meadow,NameSlam,Pic,Puff,Rain,Rays,Shards,Soot,Spark,Stand,Steam,Stink,Suck,View,WordShot,bounce,cycle,kingReel,lerp,on,step,still,toss} from './KingKit'
+import {Img} from '../../anim/Tinted'
 import {cheer} from '../../lib/sfx'
 
 // 《臭臭魔王》：打不怕、只怕洗澡。魔王在左邊（面向右），楊捷睿、爸爸、兔子在右邊捏鼻子。
@@ -152,7 +153,7 @@ function Call({t:raw,c,power:p=.5}:Shot){
     return <View q={shake(raw,HIT,p*.6)??shake(t,FALL+.2,.6)} z={track(t,[[2.2,1],[2.7,1.16],[4.4,1.16],[4.9,1]])} x={track(t,[[2.2,400],[2.7,300],[4.4,300],[4.9,400]])} y={track(t,[[2.2,225],[2.7,250],[4.9,225]])}><Sick t={t}/>
       <Stinker t={t} act={poses(t,[[0,'laugh'],[1.1,'surprised'],[2.4,'laugh'],[4.3,'happy'],[FALL+.2,'surprised'],[5.8,'laugh'],[7.4,'smug']])} r={now?6*sin(t*20):0} hop={now?12*abs(sin(t*12)):0}/>
       <Gang t={t} boy={thrower(t,[[1.7,'happy'],[2.6,'laugh'],[4.2,'surprised'],[UP,'point'],[7.1,'stinky']])} dad={poses(t,[[0,'stinky'],[1.6,'surprised'],[2.7,'happy'],[4.2,'surprised'],[UP+.1,'laugh'],[7.15,'stinky']])} bun={poses(t,[[0,'stinky'],[1.6,'happy'],[4.3,'surprised'],[7.2,'stinky']])} hop={[24*a(FALL+.2,.3),20*a(FALL+.2,.3),24*a(FALL+.2,.3)]}/>
-      {t>=HIT&&x<920&&<Dark k={.62*sick} tint={[.13,.34,.01]}>{over?<g transform={`translate(${x} ${G-bounce(t-FALL-.2,40)}) rotate(${-180*k(FALL,.2)})`}><image href="/props/cow-stand.png" x={-size/2} y={-.06*size} width={size} height={size}/></g>:<Stand name="prop:cow-stand" x={x} size={size} t={t} flip={t>=UP} hop={t>=UP?step(t,18,16):t>1.9&&t<2.35?step(t,12):0} squash={.24*a(HIT,.3)} r={t>4.4&&t<FALL?8*sin(t*13):0} foot={.44}/>}</Dark>}
+      {t>=HIT&&x<920&&<Dark k={.62*sick} tint={[.13,.34,.01]}>{over?<g transform={`translate(${x} ${G-bounce(t-FALL-.2,40)}) rotate(${-180*k(FALL,.2)})`}><Img href="/props/cow-stand.png" x={-size/2} y={-.06*size} size={size}/></g>:<Stand name="prop:cow-stand" x={x} size={size} t={t} flip={t>=UP} hop={t>=UP?step(t,18,16):t>1.9&&t<2.35?step(t,12):0} squash={.24*a(HIT,.3)} r={t>4.4&&t<FALL?8*sin(t*13):0} foot={.44}/>}</Dark>}
       {now&&<g fill="none" strokeLinecap="round"><path d={`M${m[0]} ${m[1]}Q${m[0]-40} ${mix(m[1],tip[1],.4)+26} ${tip[0]} ${tip[1]}`} stroke="#8d2340" strokeWidth="38"/><path d={`M${m[0]} ${m[1]}Q${m[0]-40} ${mix(m[1],tip[1],.4)+26} ${tip[0]} ${tip[1]}`} stroke="#ff8fa6" strokeWidth="28"/></g>}
       {t>2.6&&t<4.4&&<Spark x={BX+90} y={250} t={t} k={.6} r={60} n={4}/>}<Dizzy x={x-40} y={over?G-120:G-size*.9} t={t} k={t>4.4&&t<UP+.2?1:0}/>{sick>.2&&<Flies x={x} y={G-size*.6} t={t} n={3} r={90}/>}{over&&<Stink x={x} y={G-size*.8} t={t} k={1} n={4} w={150} h={90} s={.8}/>}
       <Puff x={442} y={G-60} k={k(HIT,.6)} s={1.2}/><Shards x={408} y={G} k={k(FALL+.2,.6)} n={9} reach={170} color="#8a6b3a"/>

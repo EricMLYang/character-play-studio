@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react'
 import {At,Flame,ink,seq,sin,cos,PI,abs,timing,type Point} from './ReelKit'
 import {swipe} from '../../anim/shape'
+import {Img} from '../../anim/Tinted'
 import {useGlyph} from './WriteFriend'
 
 // 偷字怪系列五本共用的零件：會呼吸的角色、照時間表換姿勢、五種招式、墨水、鏡頭震動、缺一塊的字。
@@ -44,7 +45,7 @@ export function Crew({who,act,x,y=GROUND,size=290,right=false,t,r=0,hop=0,squash
   return <>
     {shadow&&<ellipse cx={x} cy={y+3} rx={size*.29*(1-Math.min(.6,hop/420))} ry={size*.04} fill="#1d183844"/>}
     <g transform={`translate(${x} ${y-hop}) rotate(${r+1.1*sin(t*2.3+x)}) scale(${(right?-1:1)*(1-v)} ${1+v})`}>
-      <image href={`/hero/${who}/${act.pose}.png`} x={-size/2} y={-.953*size} width={size} height={size}/>
+      <Img href={`/hero/${who}/${act.pose}.png`} x={-size/2} y={-.953*size} size={size}/>
     </g>
   </>
 }

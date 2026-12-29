@@ -16,34 +16,35 @@ const themeOf = (id: Trail) => STROKE_THEMES.find((t) => t.id === id) ?? STROKE_
 export default function StrokeFx({ hits, burst }: { hits: Hit[]; burst: Burst | null }) {
   return (
     <div className="stroke-fx" aria-hidden>
-      <svg className="fx-lines">
-        {hits.map((h) => <Lines key={h.id} hit={h} />)}
-      </svg>
+      {hits.map((h) => <Lines key={h.id} hit={h} />)}
       {hits.map((h) => <Bits key={h.id} hit={h} />)}
       {burst && <BurstRing key={burst.id} burst={burst} />}
     </div>
   )
 }
 
-/** 那一條線：pathLength=1，CSS 用 dashoffset 從 1 畫到 0，就是順著他寫的方向一路畫過去 */
+/**
+ * 那一條線：pathLength=1，CSS 用 dashoffset 從 1 畫到 0，就是順著他寫的方向一路畫過去。
+ * 每一筆自己一個 <svg>：光暈是 CSS 的 drop-shadow，Safari（iPad）只認掛在最外層 <svg> 上的，掛在裡面的 <g> 沒效果。
+ */
 function Lines({ hit }: { hit: Hit }) {
   const theme = themeOf(hit.theme)
   if (!theme.line || hit.points.length < 2) return null
   const d = pathOf(hit.points)
   if (hit.theme === 'bolt') {
     const bolt = pathOf(zigzag(hit.points, 10))
-    return <g className="fx-trail fx-trail-bolt"><path d={bolt} pathLength={1} /><path className="core" d={bolt} pathLength={1} /></g>
+    return <svg className="fx-lines fx-trail fx-trail-bolt"><path d={bolt} pathLength={1} /><path className="core" d={bolt} pathLength={1} /></svg>
   }
   if (hit.theme === 'rainbow') {
     return (
-      <g className="fx-trail fx-trail-rainbow">
+      <svg className="fx-lines fx-trail fx-trail-rainbow">
         {['#FF6B6B', '#FF9F43', '#FFC53D', '#6BD37B', '#4CC3FF', '#8A6BFF'].map((c, i) => (
           <path key={c} d={d} pathLength={1} style={css({ stroke: c, strokeWidth: 26 - i * 4 })} />
         ))}
-      </g>
+      </svg>
     )
   }
-  return <g className={`fx-trail fx-trail-${hit.theme}`}><path d={d} pathLength={1} /><path className="core" d={d} pathLength={1} /></g>
+  return <svg className={`fx-lines fx-trail fx-trail-${hit.theme}`}><path d={d} pathLength={1} /><path className="core" d={d} pathLength={1} /></svg>
 }
 
 /** 沿著線冒出來的小東西：照筆順方向一個接一個（--i 決定先後） */

@@ -2,6 +2,7 @@ import {createContext,useContext,useId,type ComponentType,type ReactNode} from '
 import {At,PI,Pop,abs,cos,ink,seq,sides,sin,timing,type Point,type Reel,type Shot} from './ReelKit'
 import {Crew,GROUND as G,Glow,Tile,clamp,mix} from './CrewKit'
 import {swipe} from '../../anim/shape'
+import {Cover,Img} from '../../anim/Tinted'
 import {useGlyph} from './WriteFriend'
 
 // 大魔王系列五本共用的零件：會被點到跳起來的角色、鏡頭、名字登場、選字飛出去、變身的煙、臭氣、各種場景。
@@ -24,11 +25,12 @@ export const roll=(x:number,hop:number,size:number,deg:number)=>{const a=deg*PI/
 /** 角色圖上的一點（0～1）在舞台的哪裡 */
 export const on=(x:number,y:number,size:number,nx:number,ny:number,right=false):Point=>[x+(right?-1:1)*(nx-.5)*size,y+(ny-.953)*size]
 
-/** 變黑（被燒焦、影子）：Safari 不吃 SVG 元素上的 CSS filter，所以用 feColorMatrix。k 0～1 */
+/** 變黑（被燒焦、影子）、臭到發綠：裡面的角色圖、道具圖上面蓋一張單色剪影。tint 是線性的紅綠藍（0～1），k 0～1 */
 export function Dark({k=1,tint=[.05,.04,.08],children}:{k?:number;tint?:[number,number,number];children:ReactNode}){
-  const id=useId(),v=1-k
-  if(k<=0)return <>{children}</>
-  return <><filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="matrix" values={`${v} 0 0 0 ${tint[0]*k} 0 ${v} 0 0 ${tint[1]*k} 0 0 ${v} 0 ${tint[2]*k} 0 0 0 1 0`}/></filter><g filter={`url(#${id})`}>{children}</g></>
+  const out=(v:number)=>v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055,to=tint.map(out)
+  // 蓋多濃：讓白色的地方變成跟原本算的一樣深
+  const thick=tint.reduce((sum,v,i)=>sum+(1-out(1-k+k*v))/(1-to[i])/3,0)
+  return <Cover.Provider value={k>0?{ink:`paint(${to.map(v=>Math.round(v*255)).join(' ')})`,k:Math.min(1,thick)}:null}>{children}</Cover.Provider>
 }
 
 type CrewProps=Parameters<typeof Crew>[0]
@@ -43,14 +45,14 @@ const href=(name:string)=>name.startsWith('prop:')?'/props/'+name.slice(5)+'.png
 /** 一張圖，(x,y) 是中心。w、h 是壓扁拉長（1 是原樣） */
 export function Pic({name,x,y,size,r=0,flip=false,w=1,h=1,o=1}:{name:string;x:number;y:number;size:number;r?:number;flip?:boolean;w?:number;h?:number;o?:number}){
   if(size<=0||o<=0)return null
-  return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${(flip?-1:1)*w} ${h})`} opacity={o<1?o:undefined}><image href={href(name)} x={-size/2} y={-size/2} width={size} height={size}/></g>
+  return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${(flip?-1:1)*w} ${h})`} opacity={o<1?o:undefined}><Img href={href(name)} x={-size/2} y={-size/2} size={size}/></g>
 }
 /** 站在地上的道具或配角：(x,y) 是腳底，會呼吸、會被點到跳起來。foot 是圖的中心到腳底佔幾成 */
 export function Stand({name,x,y=G,size,t,r=0,flip=false,hop=0,squash=0,shadow=true,foot=.46}:{
   name:string;x:number;y?:number;size:number;t:number;r?:number;flip?:boolean;hop?:number;squash?:number;shadow?:boolean;foot?:number}){
   const {pulse}=useContext(Tap),up=hop+24*pulse,v=.014*sin(t*4.4+x)-squash
   return <>{shadow&&<ellipse cx={x} cy={y+3} rx={size*.33*(1-Math.min(.6,up/420))} ry={size*.045} fill="#1d183844"/>}
-    <g transform={`translate(${x} ${y-up}) rotate(${r}) scale(${(flip?-1:1)*(1-v)} ${1+v})`}><image href={href(name)} x={-size/2} y={-(.5+foot)*size} width={size} height={size}/></g></>
+    <g transform={`translate(${x} ${y-up}) rotate(${r}) scale(${(flip?-1:1)*(1-v)} ${1+v})`}><Img href={href(name)} x={-size/2} y={-(.5+foot)*size} size={size}/></g></>
 }
 
 /** 鏡頭：z 倍、看著 (x,y)。會自己夾住，不會照到場景外面；q 給 shake() 的結果 */
@@ -163,7 +165,8 @@ export function NameSlam({text,t,at,gone=99,x=400,y=84,size=104,each=.17,color='
   if(eat&&t>=gone)return <g>{list.map((c,i)=>{const u=k(gone+i*.16,.3)**1.6,px=x+(i-(list.length-1)/2)*gap
     return u<1&&<Tile key={i} char={c} x={mix(px,eat[0],u)} y={mix(y,eat[1],u)-40*sin(PI*u)} size={size*(1-.72*u)} r={(i%2?4:-4)-420*u} color={color}/>})}</g>
   if(faint&&t>=gone)return <g>{list.map((c,i)=>{const u=k(gone+i*.14,.5)**2,px=x+(i-(list.length-1)/2)*gap,off=k(gone+i*.14+.75,.25)
-    return off<1&&<g key={i}><Dark k={.45*k(gone-.3,.4)} tint={[.35,.45,.1]}><Tile char={c} x={px+(i%2?16:-16)*u} y={mix(y,G-size*.36,u)-bounce(t-gone-i*.14-.5,24)} size={size*(1-off)} r={(i%2?4:-4)+(i%2?86:-86)*u} color={color}/></Dark><Puff x={px} y={G-size*.3} k={off} s={.5}/></g>})}</g>
+    const q={x:px+(i%2?16:-16)*u,y:mix(y,G-size*.36,u)-bounce(t-gone-i*.14-.5,24),r:(i%2?4:-4)+(i%2?86:-86)*u},S=size*(1-off)
+    return off<1&&<g key={i}><Tile char={c} {...q} size={S} color={color}/><At {...q}><rect x={-S/2} y={-S/2} width={S} height={S} rx={S*.17} fill="#a0b359" opacity={.4*k(gone-.3,.4)}/></At><Puff x={px} y={G-size*.3} k={off} s={.5}/></g>})}</g>
   return <g>{list.map((c,i)=>{const s0=at+i*each,u=k(s0,.14),px=x+(i-(list.length-1)/2)*gap
     return u>0&&<g key={i}><Tile char={c} x={px} y={y-out*220+3*sin(t*3+i)} size={size*(u<1?mix(2.2,1,u):1+.14*sin(PI*k(s0+.14,.22)))} r={(i%2?4:-4)+(u<1?0:2*sin(t*2.4+i))} hot={[]} color={color}/>
       <Pop x={px} y={y} k={k(s0+.12,.32)} color="#ffb02e"/></g>})}</g>

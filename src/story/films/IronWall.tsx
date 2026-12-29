@@ -2,6 +2,7 @@ import {useId,type ReactNode} from 'react'
 import {Flame,PI,Pop,Zzz,abs,cos,ink,seq,sin,timing,type Point,type Reel,type Shot} from './ReelKit'
 import {GROUND as G,Impact,Speed,Tile,mix,poses,shake,stop,track} from './CrewKit'
 import {Backdrop,Bolt,C,Confetti,Dark,Dizzy,HIT,Hearts,NameSlam,Peak,Pic,Puff,Puffy,Rays,Shards,Spark,Stand,Steam,View,WordShot,bounce,cycle,kingReel,lerp,on,repeat,step,still} from './KingKit'
+import {Img} from '../../anim/Tinted'
 import {cheer} from '../../lib/sfx'
 
 // 《鐵甲魔王》：打不壞，因為裡面有一隻小小的蟲在開。魔王在左邊（面向右），楊捷睿、忍者、大力士、石頭人在右邊排一排。
@@ -53,7 +54,7 @@ function Sound({t}:Shot){
     {t<DROP+.1?<Weight x={cx} y={G-222-jump(0,1.5)+(t>3.5?230*k(3.52,.14)**2:0)} r={3*sin(t*9)}/>:<Weight x={mix(cx,cx+26,e(4.5,.3))} y={mix(G-42,G+34,e(4.45,.3))-bounce(t-DROP,20)-60*a(4.45,.3)} r={mix(0,-6,e(4.45,.3))}/>}
     <Impact x={cx} y={G-60} k={k(DROP,.35)} power={.5}/><Dizzy x={cx-60} y={G-90} t={t} k={crushed?.8:0}/>
     {/* 一片好大的影子蓋過來 */}
-    {shadow>0&&<g opacity={.5*shadow}><Dark k={1} tint={[.02,.01,.08]}><g><image href="/hero/ironking/idle.png" x={-820+shadow*660} y={-70} width="660" height="660"/></g></Dark></g>}
+    {shadow>0&&<g opacity={.5*shadow}><Dark k={1} tint={[.02,.01,.08]}><Img href="/hero/ironking/idle.png" x={-820+shadow*660} y={-70} size={660}/></Dark></g>}
   </View>
 }
 function Come({t}:Shot){

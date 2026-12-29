@@ -37,6 +37,8 @@ test('算出來的顏色跟瀏覽器的 CSS 濾鏡一樣', () => {
   // 每一步都夾在 0～255 再往下算：先爆亮再變暗，回不到原來的顏色
   assert.deepEqual(dot('brightness(3) brightness(.5)', [200, 100, 50, 255]), [128, 128, 75, 255])
   assert.deepEqual(steps('brightness(1.2) drop-shadow(0 .9px 4px rgba(255,214,90,0.95))').at(-1), { kind: 'shadow', dx: 0, dy: 0.9, blur: 4, color: 'rgba(255,214,90,0.95)' })
+  // 剪影：不管原本什麼顏色，都塗成那一個顏色，透明的地方還是透明
+  assert.deepEqual(dot('paint(40 30 60)', [200, 100, 50, 128]), [40, 30, 60, 128])
   assert.throws(() => steps('glow(3)'), /不認得/)
 })
 
@@ -65,6 +67,36 @@ test('SVG 裡面要變色、發光一律用 <Tinted>：直接寫 CSS 濾鏡，�
     for (const [i, text] of fs.readFileSync(file, 'utf8').split('\n').entries()) {
       if (!/style=\{.*\bfilter:/.test(text) || FINE.some((ok) => text.includes(ok))) continue
       assert.fail(`${file}:${i + 1} 直接寫了 CSS 濾鏡，改用 src/anim/Tinted.tsx：${text.trim().slice(0, 100)}`)
+    }
+  }
+})
+
+test('關節動畫不自己包 <filter>：Safari 每一格都重算，一個角色就掉到每秒 20 格', () => {
+  for (const f of fs.readdirSync('src/story/films').filter((f) => f.endsWith('.tsx'))) {
+    assert.doesNotMatch(fs.readFileSync(`src/story/films/${f}`, 'utf8'), /<filter\b|<fe[A-Z]/, `${f}：變黑、變綠用 KingKit 的 Dark，染色用 Tinted.tsx 的 TintedImage`)
+  }
+})
+
+test('樣式檔也一樣：filter 不能套在 SVG 裡面的東西上', () => {
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? walk(path.join(dir, f.name)) : [path.join(dir, f.name)]))
+  const files = walk('src').filter((f) => !f.includes('/studio/'))
+  // SVG 裡面的東西掛過哪些 class；`fx-trail-${…}` 這種記開頭
+  const inner = new Set()
+  for (const file of files.filter((f) => f.endsWith('.tsx'))) {
+    for (const [, plain, made] of fs.readFileSync(file, 'utf8').matchAll(/<(?:g|path|circle|ellipse|rect|text|image|line|polyline|polygon|use|tspan)\b[^>]*?className=(?:"([^"]+)"|\{`([^`]+)`\})/g)) {
+      for (const c of (plain ?? made).split(/\s+/)) if (c.split('${')[0].length > 2) inner.add(c.includes('${') ? `${c.split('${')[0]}*` : c)
+    }
+  }
+  assert.ok(inner.size > 20, `只找到 ${inner.size} 個 class，是不是寫法換了`)
+  const isInner = (c) => inner.has(c) || [...inner].some((i) => i.endsWith('*') && c.startsWith(i.slice(0, -1)))
+  for (const file of files.filter((f) => f.endsWith('.css'))) {
+    for (const [, selector, body] of fs.readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (!/(^|[;\s])filter\s*:(?!\s*none)/.test(body)) continue
+      for (const one of selector.split(',')) {
+        const last = one.trim().split(/[\s>+~]+/).at(-1)
+        assert.ok(!/^(g|path|circle|ellipse|rect|text|image|line|polyline|use)\b/.test(last) && ![...last.matchAll(/\.([\w-]+)/g)].some((m) => isInner(m[1])),
+          `${file}：${one.trim()} 是 SVG 裡面的東西，iPad 上 filter 沒效果`)
+      }
     }
   }
 })

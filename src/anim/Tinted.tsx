@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useId, useState, type ReactNode } from 'react'
 
 /**
  * 染色、發光：劇本照 CSS 的寫法寫（`brightness(.4) saturate(.5)`、`drop-shadow(0 0 4px #FFE27A)`），這裡換成 Safari 也認得的做法。
@@ -47,6 +47,8 @@ export function steps(css: string): Step[] {
       case 'hue-rotate': return { kind: 'color', rows: hue(v) }
       case 'opacity': return { kind: 'alpha', k: v }
       case 'blur': return { kind: 'blur', blur: v }
+      // 不是 CSS 的：整張塗成一個顏色，只留形狀（剪影）。paint(40 30 60)
+      case 'paint': return { kind: 'color', rows: arg.trim().split(/\s+/).flatMap((c) => [0, 0, 0, +c / 255]) }
       case 'drop-shadow': {
         const m = /^(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+(?:([\d.]+)(?:px)?\s+)?(\S.*)$/.exec(arg.trim())
         if (m) return { kind: 'shadow', dx: +m[1], dy: +m[2], blur: +(m[3] ?? 0), color: m[4] }
@@ -203,4 +205,17 @@ function useDyed(href: string, css: string | undefined, size: number) {
 export function TintedImage({ href, css, size }: { href: string; css?: string; size: number }) {
   const done = useDyed(href, css, size), s = size * (done?.grow ?? 1)
   return <Tinted css={done ? '' : css} size={size}><image href={done?.url ?? href} x={-s / 2} y={-s / 2} width={s} height={s} /></Tinted>
+}
+
+/** 變黑、變綠：裡面用 <Img> 畫的圖，上面都再蓋一張同形狀的單色剪影。ink 是剪影怎麼染、k 是蓋多濃（0～1） */
+export const Cover = createContext<{ ink: string; k: number } | null>(null)
+
+/** 關節動畫裡的角色圖、道具圖。要整隻變黑時不用濾鏡（Safari 每格重算，一個角色就掉到 20 格），蓋剪影就好 */
+export function Img({ href, x, y, size }: { href: string; x: number; y: number; size: number }) {
+  const cover = useContext(Cover), flat = useDyed(href, cover?.ink, size)
+  const box = { x, y, width: size, height: size }
+  return <>
+    <image href={href} {...box} />
+    {cover && <g opacity={cover.k}><Tinted css={flat ? '' : cover.ink}><image href={flat?.url ?? href} {...box} /></Tinted></g>}
+  </>
 }
