@@ -10,7 +10,8 @@ import type { Clip } from '../clip'
  * 按需載入：189 支劇本如果開頁就全部載入，主程式會超過 1MB，手機連進來很慢。
  * 「哪些字有動畫」看檔名就知道（不必載入內容）；真的要播時才用 loadClip 下載那一支。
  */
-const loaders = import.meta.glob<{ default: Clip }>(['./*.ts', '!./index.ts'])
+// 排除自己要寫成 !(index)：寫成 ['./*.ts', '!./index.ts'] 的話，開著的伺服器不會發現新加的檔（Vite 會把新檔全當成要排除的）
+const loaders = import.meta.glob<{ default: Clip }>('./!(index).ts')
 const byChar = new Map(Object.entries(loaders).map(([path, load]) => [path.slice(2, -3), load]))
 
 /** 有動畫劇本的字，照注音順序 */

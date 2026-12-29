@@ -5,7 +5,8 @@ import type { Clip } from '../../anim/clip'
  * export default 一份沒有國字的劇本（scene({...})，src/story/scene.ts）。
  * 按需載入：點開那張卡片才下載它的動畫。寫法與所有權規則：.claude/skills/name-scenes/SKILL.md。
  */
-const loaders = import.meta.glob<{ default: Clip }>(['./*.ts', '!./index.ts'])
+// 排除自己要寫成 !(index)：寫成 ['./*.ts', '!./index.ts'] 的話，開著的伺服器不會發現新加的檔（Vite 會把新檔全當成要排除的）
+const loaders = import.meta.glob<{ default: Clip }>('./!(index).ts')
 const byId = new Map(Object.entries(loaders).map(([path, load]) => [path.slice(2, -3), load]))
 
 /** 有動畫的名字（沒有的先不上牆） */

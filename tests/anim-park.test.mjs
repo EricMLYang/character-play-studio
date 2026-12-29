@@ -93,7 +93,7 @@ test('擋字照國字當下的位置算：讓位後站在中間不算擋住', ()
 
 test('舊版劇本 clips-old 只給試播頁：正式劇本清單、孩子端、iPad 版都不會載入', () => {
   const index = fs.readFileSync(new URL('../src/anim/clips/index.ts', import.meta.url), 'utf8')
-  assert.match(index, /import\.meta\.glob<[^>]+>\(\['\.\/\*\.ts', '!\.\/index\.ts'\]\)/)
+  assert.match(index, /import\.meta\.glob<[^>]+>\('\.\/!\(index\)\.ts'\)/)
   const users = ['src/play', 'src/lib', 'src/studio'].flatMap((d) => walk(new URL(`../${d}/`, import.meta.url)))
   for (const f of users) assert.ok(!fs.readFileSync(f, 'utf8').includes('clips-old'), `${f} 不該用到 clips-old`)
   // 每一支舊版都要有對應的正式劇本（重做過才留舊版）

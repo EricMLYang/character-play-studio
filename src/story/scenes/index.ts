@@ -8,7 +8,8 @@ import { loadReel } from '../films/load'
  */
 export type Scenes = Record<string, Clip>
 
-const loaders = import.meta.glob<{ default: Scenes }>(['./*.ts', '!./index.ts'])
+// 排除自己要寫成 !(index)：寫成 ['./*.ts', '!./index.ts'] 的話，開著的伺服器不會發現新加的檔（Vite 會把新檔全當成要排除的）
+const loaders = import.meta.glob<{ default: Scenes }>('./!(index).ts')
 const byId = new Map(Object.entries(loaders).map(([path, load]) => [path.slice(2, -3), load]))
 
 /** 有戲可以演的故事 */

@@ -112,4 +112,6 @@ npm run play        # http://127.0.0.1:5199/#/story（隔離資料，不會寫�
 
 不要對著 5180 試玩。Chrome 分頁在背景時動畫不會跑，驗動畫用 `anim:shot`，不要用播放。
 
-新增場景檔以後，一直開著的 5180 不一定會發現（`src/story/scenes/index.ts` 用 `import.meta.glob` 收檔）：`touch src/story/scenes/index.ts` 讓它重讀，再看書架右上角的「N / M 本」對不對。
+新增場景檔以後，開著的 5180 會自己發現，重新整理就看得到（看書架右上角的「N / M 本」對不對）。
+
+整本寫完再跑一次 `npm run story:walk -- <id> --shots`：真的在孩子端從頭讀到貼紙收滿，會列出卡住、空白、字不對、沒有音檔、超出畫面。

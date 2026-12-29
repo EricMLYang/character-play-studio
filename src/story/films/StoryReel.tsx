@@ -13,7 +13,8 @@ import { timing, type Point, type Reel } from './ReelKit'
  * 這裡管大家共用的：點畫面的反應、輕微運鏡、選字後部件卡飛出去再合回來。
  * 加一本：films/ 加一個檔，畫好戲、匯出 reels，這裡不用改。
  */
-const files = import.meta.glob<{ reels?: Reel[] }>(['./*.tsx', '!./StoryReel.tsx'], { eager: true })
+// 排除自己要寫成 !(StoryReel)：寫成 ['./*.tsx', '!./StoryReel.tsx'] 的話，開著的伺服器不會發現新加的檔（Vite 會把新檔全當成要排除的）
+const files = import.meta.glob<{ reels?: Reel[] }>('./!(StoryReel).tsx', { eager: true })
 export const REELS = Object.values(files).flatMap((file) => file.reels ?? [])
 
 type SceneReel = Exclude<Reel, { Player: unknown }>

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { PART_CHARS, PART_FILMS, PART_LINES, PART_HINTS } from '../shared/part-tales.mjs'
 import { registerHooks } from 'node:module'
 
@@ -221,4 +221,11 @@ test('洗牌、抽一個、估一句唸多久都只有一份（src/lib/random.ts
   assert.deepEqual(deck, before, '不改原本的陣列')
   assert.equal(pick(['a', 'b', 'c'], () => 0.99), 'c')
   assert.equal(pick([], Math.random), undefined)
+})
+
+test('收檔清單（import.meta.glob）不用「!」排除：Vite 會把新檔全當成要排除的，開著的 5180 看不到新書（#306）', () => {
+  const src = new URL('../src/', import.meta.url)
+  const bad = readdirSync(src, { recursive: true }).filter((f) => /\.tsx?$/.test(f))
+    .filter((f) => [...readFileSync(new URL(encodeURI(f), src), 'utf8').matchAll(/import\.meta\.glob(?:<[^(]*>)?\(([^)]*)\)?/g)].some((m) => /['"`]!/.test(m[1])))
+  assert.deepEqual(bad, [], "改成 './!(index).ts' 這種寫法")
 })
