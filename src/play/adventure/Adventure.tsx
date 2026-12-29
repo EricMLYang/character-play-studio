@@ -113,7 +113,8 @@ export default function Adventure({ctx}:{ctx:GameContext}){
   const exit=()=>{if(stage<3)emit('leave');back()}
   function advance(){
     tap()
-    setStage(s=>s+1);setPick(-1);setTake(0)
+    // 照畫面上這一幕算：連點也只往下一幕，不會加過頭、跑到沒有的那一幕當掉
+    setStage(stage+1);setPick(-1);setTake(0)
   }
   function choose(i:number){
     if(stage===0){

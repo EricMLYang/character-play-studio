@@ -268,6 +268,10 @@
   .feed-done-row { flex-wrap: nowrap; gap: 6px; }
   .feed-done-char { width: 52px; height: 60px; font-size: 26px; border-radius: 16px; }
   .feed-done-char span { font-size: 18px; }
+  /* 還沒看過幾個字的畫面：怪獸縮小、兩顆按鈕排成一排，不然第二顆整個在畫面底下外面（2026-12-30 play:poke 抓到） */
+  .feed-empty { display: grid; grid-template-columns: auto auto; place-content: center; justify-items: center; gap: 8px 14px; padding: 0 16px 8px; }
+  .feed-empty .feed-monster { width: min(30vh, 60vw); }
+  .feed-empty > :is(img, p, .nav-btn:last-child:nth-child(3)) { grid-column: 1 / -1; }
 }
 /* iPad 直放（寬 701 以上的直的）：盤子那一欄只有四百多寬，三張卡的時候第三張切到畫面右邊外面（820×1180 量到右緣 839），三張再縮一點 */
 @media (orientation: portrait) and (min-width: 701px) {

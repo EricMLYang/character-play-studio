@@ -1,10 +1,11 @@
-// 照六歲小孩的樣子，把孩子端每一個畫面亂按一通：點按鈕、連點四下（有時排在同一瞬間，平板忙的時候就是這樣）、點空白、按住、拖來拖去。
+// 照六歲小孩的樣子，把孩子端每一個畫面亂按一通：點按鈕、連點四下（一半的時候把處理器放慢六倍，像忙不過來的平板：四下會排隊、前一下還沒處理完下一下就到了）、點空白、按住、拖來拖去。
 //
 // 為什麼要這個：測試只驗規則，走讀（story:walk）只照順序按；他不會照順序。
 //
 //   npm run play:poke                      每一個畫面 × 四種尺寸，各按 12 秒（約四分鐘）
 //   npm run play:poke -- battle town       只按這幾個（網址 #/ 後面那個字；home、home.explore、home.road 是首頁的三面）
 //   npm run play:poke -- town --viewport 390x844 --secs 60 --seed 7
+//   --new   一筆紀錄都沒有，像第一次打開（平常用孩子紀錄的副本）
 //   --jobs <同時幾個，預設 5>
 //
 // 會列出來的事（附上之前按過的六下，還有當下的截圖 .anim-shots/poke-*.png）：
@@ -25,11 +26,12 @@ const SCREENS = ['home', 'home.explore', 'home.road',
   ...[...fs.readFileSync(path.join(ROOT, 'src/play/games.tsx'), 'utf8').matchAll(/\bid: '(\w+)', (?:icon|title|scene|render|ownStage)/g)].map((m) => m[1])]
 
 const argv = process.argv.slice(2)
-const opts = { jobs: 5, secs: 12, seed: 1, viewport: '', worker: false }
+const opts = { jobs: 5, secs: 12, seed: 1, viewport: '', fresh: false, worker: false }
 const picked = []
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i]
   if (a === '--worker') opts.worker = true
+  else if (a === '--new') opts.fresh = true
   else if (a === '--viewport') opts.viewport = argv[++i]
   else if (['--jobs', '--secs', '--seed'].includes(a)) opts[a.slice(2)] = Number(argv[++i])
   else picked.push(a)
@@ -49,7 +51,7 @@ async function main() {
   const started = Date.now()
   let bad = 0, taps = 0
   await deal({
-    script: fileURLToPath(import.meta.url), args: ['--secs', String(opts.secs), '--seed', String(opts.seed)], jobs: opts.jobs, items,
+    script: fileURLToPath(import.meta.url), args: ['--secs', String(opts.secs), '--seed', String(opts.seed), ...(opts.fresh ? ['--new'] : [])], jobs: opts.jobs, items,
     onResult(r) {
       taps += r.taps
       if (r.notes.length) bad++
@@ -64,6 +66,7 @@ async function main() {
 async function worker() {
   const errors = []
   const lab = await openLab('cps-poke-', { chromeArgs: ['--autoplay-policy=no-user-gesture-required'] })
+  if (opts.fresh) fs.rmSync(path.join(lab.storage, 'data/progress.json'), { force: true })
   const page = await lab.page((error) => errors.push(error))
   await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `(${inPage})()` })
   takeJobs(lab, (job) => poke(lab, page, errors, job).catch((error) => ({ ...job, taps: 0, notes: [[`沒按成：${error.message}`, '']] })))
@@ -121,12 +124,23 @@ async function poke(lab, page, errors, { screen, size }) {
   const mouse = (type, x, y) => page.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 })
   const tap = async (x, y, hold = 0) => { await mouse('mousePressed', x, y); if (hold) await nap(hold); await mouse('mouseReleased', x, y) }
   const look = () => page.eval('window.__look?.()').catch(() => undefined)
+  /** 像忙不過來的平板：連點四下排著隊，前一下還沒處理完下一下就到了 */
+  const busy = async (b) => {
+    await page.send('Emulation.setCPUThrottlingRate', { rate: 6 })
+    const sent = []
+    for (let i = 0; i < 4; i++) { sent.push(tap(b.x, b.y)); await nap(30) }
+    await Promise.all(sent)
+    await nap(400)
+    await page.send('Emulation.setCPUThrottlingRate', { rate: 1 })
+  }
 
   const enter = async () => {
     await page.send('Page.navigate', { url: 'about:blank' })
-    await page.send('Page.navigate', { url: `${lab.base}/#/${name === 'home' ? '' : name}` })
+    await page.send('Page.navigate', { url: `${lab.base}/#/` })
     for (let i = 0; i < 250 && !(await look())?.ready; i++) await nap(60)
-    await nap(400)
+    // 跟從首頁走進去一樣（src/play/route.ts 的 go），返回鍵才會真的往回退
+    if (name !== 'home') await page.eval(`history.pushState({ cpsDepth: 1 }, '', '#/${name}'); dispatchEvent(new PopStateEvent('popstate'))`)
+    await nap(500)
     if (side) await page.eval(`[...document.querySelectorAll('button')].find((b) => b.textContent.includes('${side === 'explore' ? '自己逛逛' : '今天的路'}'))?.click()`)
   }
 
@@ -160,10 +174,22 @@ async function poke(lab, page, errors, { screen, size }) {
       let b = any(now.buttons)
       if (/回首頁|←/.test(b.name)) b = any(now.buttons)
       const times = rnd() < 0.2 ? 4 : 1, rush = times > 1 && rnd() < 0.5
-      if (rush) await page.eval(`(() => { const b = document.elementFromPoint(${b.x}, ${b.y})?.closest('button, [role=button]'); for (let i = 0; i < 4; i++) b?.click() })()`)
+      if (rush) await busy(b)
       else for (let i = 0; i < times; i++) await tap(b.x, b.y, times === 1 && rnd() < 0.08 ? 700 : 0)
       taps += times
-      trail.push(b.name + (rush ? '×4（同時）' : times > 1 ? '×4' : ''))
+      trail.push(b.name + (rush ? '×4（慢平板）' : times > 1 ? '×4' : ''))
+    }
+  }
+  // 最後一定連點返回：在慢平板上最容易一路退到網站外面（2026-12-30：舊的寫法 24 次裡 23 次）
+  if (name !== 'home') {
+    await enter()
+    const back = (await look())?.buttons.find((b) => /^[←‹]/.test(b.name))
+    if (back) {
+      trail.push(`${back.name}×4（慢平板）`)
+      await busy(back)
+      await nap(600)
+      const now = await look()
+      if (!now?.url.startsWith(`${lab.base}/`)) await note(`離開了：連點返回退到 ${now?.url ?? '網站外面'}`)
     }
   }
   return { screen, size, taps, notes: [...notes] }
