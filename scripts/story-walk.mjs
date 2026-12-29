@@ -103,8 +103,15 @@ function inPage(speed) {
   window.setInterval = (fn, ms = 0, ...args) => every(fn, ms / speed, ...args)
   performance.now = () => start + (now() - start) * speed
   window.requestAnimationFrame = (fn) => frame(() => fn(performance.now()))
-  const walk = window.__walk = { live: [], blank: 0 }
-  if (window.speechSynthesis) speechSynthesis.speak = (u) => { walk.live.push(u.text); later(() => u.onend?.(new Event('end')), 300) }
+  const walk = window.__walk = { live: [], blank: 0, listed: false }
+  // 音檔清單到了才開始記：時間快轉以後，進門第一句會趕在清單載完之前就要唸，那不算「沒有音檔」（正常速度不會這樣）
+  const get = window.fetch
+  window.fetch = (url, ...rest) => {
+    const got = get(url, ...rest)
+    if (String(url).endsWith('/voice/index.json')) got.then((r) => r.clone().text()).then(() => later(() => { walk.listed = true }, 300), () => {})
+    return got
+  }
+  if (window.speechSynthesis) speechSynthesis.speak = (u) => { if (walk.listed) walk.live.push(u.text); later(() => u.onend?.(new Event('end')), 300) }
   let empty = 0
   const look = () => {
     const stage = document.querySelector('.step-play .story-stage')
