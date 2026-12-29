@@ -3,7 +3,7 @@
 // 為什麼要這個：story:check 只看劇本、anim:shot 只看單一段戲，書在 App 裡串起來才會壞的事兩個都看不到。
 // 2026-12-30 第一次跑就抓到：伺服器剛開時，旁白唸完了第一頁的舞台還是空的。
 //
-//   npm run story:walk                        全部的書（四本同時走，約十分鐘）
+//   npm run story:walk                        全部的書（四本同時走，約八分鐘）
 //   npm run story:walk -- superking bigmouth  只走這幾本
 //   npm run story:walk -- superking --shots   順便把每一步截圖拼成一張（.anim-shots/walk-superking.png）
 //   npm run story:walk -- superking --phone   手機直放；--viewport 768x1024 指定大小（預設 iPad 橫放 1024x768）
@@ -19,12 +19,11 @@
 //   頁面錯誤    例外、console.error、抓不到的圖或聲音
 //
 // 不碰孩子的紀錄、不連外（scripts/browser.mjs）。書都當作已經打開、過三關先不出現。
-import { fork } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { STORIES, isChoice, storyById } from '../shared/stories.mjs'
-import { ROOT, openLab, stitch } from './browser.mjs'
+import { ROOT, deal, openLab, stitch, takeJobs } from './browser.mjs'
 
 const argv = process.argv.slice(2)
 const opts = { jobs: 4, speed: 6, viewport: '1024x768', shots: false, worker: false }
@@ -44,36 +43,25 @@ const nap = (ms) => new Promise((r) => setTimeout(r, ms))
 if (opts.worker) await worker()
 else await main()
 
-// ── 分工：一個程序一台伺服器、一個 Chrome（同一個 Chrome 的背景分頁會被降速，動畫演不完）──────────
-
 async function main() {
   const unknown = ids.filter((id) => !storyById(id))
   if (unknown.length || !(opts.jobs > 0) || !(opts.speed > 0) || !(WIDTH > 0 && HEIGHT > 0)) {
     console.error(unknown.length ? `沒有這本故事：${unknown.join('、')}` : '--jobs、--speed 要大於 0，--viewport 要像 768x1024')
     process.exit(1)
   }
-  const queue = ids.length ? [...ids] : STORIES.map((s) => s.id)
-  const total = queue.length, started = Date.now(), bad = []
+  const items = ids.length ? ids : STORIES.map((s) => s.id)
+  const total = items.length, started = Date.now(), bad = []
   let done = 0
-  await Promise.all(Array.from({ length: Math.min(opts.jobs, total) }, () => new Promise((resolve) => {
-    const child = fork(fileURLToPath(import.meta.url), ['--worker', '--speed', String(opts.speed), '--viewport', opts.viewport, ...(opts.shots ? ['--shots'] : [])])
-    let current
-    const next = () => { current = queue.shift(); child.send(current ? { id: current } : { quit: true }) }
-    child.on('message', (msg) => {
-      if (msg.result) {
-        const { id, problems, secs, stickers, shot } = msg.result
-        done++
-        if (problems.length) bad.push(id)
-        console.log(`${problems.length ? '✗' : '✓'} ${id}「${storyById(id).title}」 貼紙 ${stickers}，${secs} 秒（${done}/${total}）${problems.map((p) => `\n    ${p}`).join('')}${shot ? `\n    ${shot}` : ''}`)
-        current = undefined
-      }
-      next()
-    })
-    child.on('exit', () => {
-      if (current) { bad.push(current); console.log(`✗ ${current} 走到一半程序就結束了`) }
-      resolve()
-    })
-  })))
+  await deal({
+    script: fileURLToPath(import.meta.url), jobs: opts.jobs, items,
+    args: ['--speed', String(opts.speed), '--viewport', opts.viewport, ...(opts.shots ? ['--shots'] : [])],
+    onResult({ id, problems, secs, stickers, shot }) {
+      done++
+      if (problems.length) bad.push(id)
+      console.log(`${problems.length ? '✗' : '✓'} ${id}「${storyById(id).title}」 貼紙 ${stickers}，${secs} 秒（${done}/${total}）${problems.map((p) => `\n    ${p}`).join('')}${shot ? `\n    ${shot}` : ''}`)
+    },
+    onLost(id) { bad.push(id); console.log(`✗ ${id} 走到一半程序就結束了`) },
+  })
   console.log(bad.length ? `\n${total} 本裡有 ${bad.length} 本要看：${bad.join('、')}` : `\n${total} 本都走得完，沒有發現問題`)
   console.log(`花了 ${Math.round((Date.now() - started) / 1000)} 秒`)
   process.exit(bad.length ? 1 : 0)
@@ -86,11 +74,7 @@ async function worker() {
   if (sheetPage) await page.send('Page.bringToFront')
   await page.send('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false })
   await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `(${inPage})(${opts.speed})` })
-  process.on('message', async (msg) => {
-    if (msg.quit) { await lab.close(); process.exit(0) }
-    process.send({ result: await walk(lab, page, sheetPage, msg.id) })
-  })
-  process.send({ ready: true })
+  takeJobs(lab, (id) => walk(lab, page, sheetPage, id))
 }
 
 // ── 頁面裡先放好的東西 ──────────────────────────────────────

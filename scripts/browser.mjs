@@ -1,8 +1,8 @@
-// 給腳本用的瀏覽器：在背景開真正的 Chrome，看真正的頁面（anim:shot 截動畫、story:walk 把故事走一遍）。
+// 給腳本用的瀏覽器：在背景開真正的 Chrome，看真正的頁面（anim:shot 截動畫、story:walk 把故事走一遍、play:poke 亂按）。
 //
 // 不碰孩子的紀錄：跟 npm run play 一樣把儲存根目錄換成暫存資料夾，關掉時整個刪掉。
 // 不連外：Chrome 的 DNS 全部擋掉，只准連 127.0.0.1；控制 Chrome 用 Node 內建的 WebSocket 直接講 DevTools 協定，不用裝套件。
-import { spawn } from 'node:child_process'
+import { fork, spawn } from 'node:child_process'
 import fs from 'node:fs'
 import net from 'node:net'
 import os from 'node:os'
@@ -151,6 +151,30 @@ function freePort() {
     s.on('error', no)
     s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port === 5180 ? freePort() : port)) })
   })
+}
+
+/**
+ * 分工：開幾個程序，一個程序一台伺服器、一個 Chrome（同一個 Chrome 的背景分頁會被降速，動畫演不完）。
+ * 每個程序跑 script --worker <args>，裡面呼叫 takeJobs。做完一件叫一次 onResult；做到一半程序死掉的那件叫 onLost。
+ */
+export async function deal({ script, args, jobs, items, onResult, onLost }) {
+  const queue = [...items]
+  await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, () => new Promise((resolve) => {
+    const child = fork(script, ['--worker', ...args])
+    let current
+    const next = () => { current = queue.shift(); child.send(current === undefined ? { quit: true } : { job: current }) }
+    child.on('message', (msg) => { if (msg.result) onResult(msg.result); next() })
+    child.on('exit', () => { if (current !== undefined) onLost(current); resolve() })
+  })))
+}
+
+/** 分工的那一頭：一次做一件、做完回報，沒事了就收 */
+export function takeJobs(lab, work) {
+  process.on('message', async (msg) => {
+    if (msg.quit) { await lab.close(); process.exit(0) }
+    process.send({ result: await work(msg.job) })
+  })
+  process.send({ ready: true })
 }
 
 /**

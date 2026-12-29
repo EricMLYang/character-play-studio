@@ -656,6 +656,8 @@ npm run story:check          # 檢查故事屋的場景：句子對不對、夠�
 npm run anim:shot -- --story cold   # 一本故事每一段戲各出一張逐格總覽（.anim-shots/）
 npm run story:walk                  # 在真正的孩子端把每一本故事從頭讀到貼紙收滿，列出卡住、空白、字不對、按鈕超出畫面（約七分鐘）
 npm run story:walk -- cold --shots  # 只走一本，每一步截圖拼成一張；--phone 走手機直放
+npm run play:poke                   # 照小孩的樣子把每個畫面、四種尺寸各亂按一通，列出當掉、頁面錯誤、按鈕跑出畫面（約四分鐘）
+npm run play:poke -- battle town    # 只按這幾個；--viewport 390x844、--secs 60、--seed 7
 npm run snap -- save              # 重整畫面程式之前：把故事屋動畫、番外篇、搞怪字、造詞工廠逐格存成基準（.snap/）
 npm run snap                      # 改完再比：列出哪一段、哪個時間點不一樣
 npm run dev:test  # http://127.0.0.1:5181/studio，獨立測試字庫，Ctrl+C 後清理
